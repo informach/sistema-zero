@@ -8738,28 +8738,42 @@
                         {
                           "shape": "text",
                           "origin": [40, 130],
-                          "text": "Quantidade: 2",
+                          "text": "Pacote: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 130],
-                          "text": "Quantidade: 1",
+                          "text": "Pacote: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [40, 180],
-                          "text": "Custo: 6",
+                          "text": "Preço: 6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 180],
-                          "text": "Custo: 4",
+                          "text": "Preço: 4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 230],
+                          "text": "Entrega: 0",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [360, 230],
+                          "text": "Entrega: 0",
                           "size": 18,
                           "color": "ink"
                         }
@@ -8853,28 +8867,42 @@
                         {
                           "shape": "text",
                           "origin": [40, 130],
-                          "text": "Quantidade: 2",
+                          "text": "Pacote: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 130],
-                          "text": "Quantidade: 1",
+                          "text": "Pacote: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [40, 180],
-                          "text": "Custo: 6",
+                          "text": "Preço: 6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 180],
-                          "text": "Custo: 4",
+                          "text": "Preço: 4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 230],
+                          "text": "Entrega: 0",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [360, 230],
+                          "text": "Entrega: 0",
                           "size": 18,
                           "color": "ink"
                         }
@@ -8992,28 +9020,42 @@
                         {
                           "shape": "text",
                           "origin": [40, 130],
-                          "text": "Quantidade: 2",
+                          "text": "Pacote: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 130],
-                          "text": "Quantidade: 1",
+                          "text": "Pacote: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [40, 180],
-                          "text": "Custo: 6",
+                          "text": "Preço: 6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 180],
-                          "text": "Custo: 4",
+                          "text": "Preço: 4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 230],
+                          "text": "Entrega: 0",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [360, 230],
+                          "text": "Entrega: 0",
                           "size": 18,
                           "color": "ink"
                         }
@@ -9107,28 +9149,42 @@
                         {
                           "shape": "text",
                           "origin": [40, 130],
-                          "text": "Quantidade: 2",
+                          "text": "Pacote: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 130],
-                          "text": "Quantidade: 1",
+                          "text": "Pacote: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [40, 180],
-                          "text": "Custo: 6",
+                          "text": "Preço: 6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 180],
-                          "text": "Custo: 4",
+                          "text": "Preço: 4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 230],
+                          "text": "Entrega: 0",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [360, 230],
+                          "text": "Entrega: 0",
                           "size": 18,
                           "color": "ink"
                         }

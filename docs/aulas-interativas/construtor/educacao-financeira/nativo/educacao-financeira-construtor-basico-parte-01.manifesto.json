@@ -132,12 +132,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??",
+                    "prompt": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??",
+                      "description": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -226,12 +226,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
+                    "prompt": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??",
+                      "description": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -332,12 +332,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??",
+                    "prompt": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??",
+                      "description": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -426,12 +426,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
+                    "prompt": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??",
+                      "description": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -626,12 +626,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?",
+                    "prompt": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?",
+                      "description": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -720,12 +720,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.",
+                    "prompt": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?",
+                      "description": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -826,12 +826,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?",
+                    "prompt": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?",
+                      "description": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -920,12 +920,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.",
+                    "prompt": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?",
+                      "description": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -1120,68 +1120,57 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??",
+                    "prompt": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??",
+                      "description": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "O que precisa?",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 170],
+                          "text": "O que permite?",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -1232,68 +1221,57 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.",
+                    "prompt": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??",
+                      "description": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "O que precisa?",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 170],
+                          "text": "O que permite?",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -1356,68 +1334,57 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??",
+                    "prompt": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??",
+                      "description": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "O que precisa?",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 170],
+                          "text": "O que permite?",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -1468,68 +1435,57 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.",
+                    "prompt": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??",
+                      "description": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "O que precisa?",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 170],
+                          "text": "O que permite?",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -1686,12 +1642,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?",
+                    "prompt": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?",
+                      "description": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -1780,12 +1736,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.",
+                    "prompt": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?",
+                      "description": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -1886,12 +1842,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?",
+                    "prompt": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?",
+                      "description": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -1980,12 +1936,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.",
+                    "prompt": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?",
+                      "description": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2178,12 +2134,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?",
+                    "prompt": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?",
+                      "description": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2265,12 +2221,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.",
+                    "prompt": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?",
+                      "description": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2364,12 +2320,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?",
+                    "prompt": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?",
+                      "description": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2451,12 +2407,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.",
+                    "prompt": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?",
+                      "description": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2644,12 +2600,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??",
+                    "prompt": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??",
+                      "description": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2738,12 +2694,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
+                    "prompt": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??",
+                      "description": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2844,12 +2800,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??",
+                    "prompt": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??",
+                      "description": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2938,12 +2894,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
+                    "prompt": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??",
+                      "description": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3138,12 +3094,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??",
+                    "prompt": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??",
+                      "description": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3232,12 +3188,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.",
+                    "prompt": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??",
+                      "description": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3338,12 +3294,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??",
+                    "prompt": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??",
+                      "description": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3432,12 +3388,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.",
+                    "prompt": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??",
+                      "description": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3632,12 +3588,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?",
+                    "prompt": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?",
+                      "description": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3711,12 +3667,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
+                    "prompt": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?",
+                      "description": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3802,12 +3758,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?",
+                    "prompt": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?",
+                      "description": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3881,12 +3837,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
+                    "prompt": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?",
+                      "description": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4066,12 +4022,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?",
+                    "prompt": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?",
+                      "description": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4145,12 +4101,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.",
+                    "prompt": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?",
+                      "description": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4236,12 +4192,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?",
+                    "prompt": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?",
+                      "description": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4315,12 +4271,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.",
+                    "prompt": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?",
+                      "description": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4500,12 +4456,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?",
+                    "prompt": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?",
+                      "description": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4579,12 +4535,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.",
+                    "prompt": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?",
+                      "description": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4670,12 +4626,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?",
+                    "prompt": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?",
+                      "description": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4749,12 +4705,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.",
+                    "prompt": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?",
+                      "description": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4934,12 +4890,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?",
+                    "prompt": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?",
+                      "description": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5035,12 +4991,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?",
+                      "description": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5148,12 +5104,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?",
+                    "prompt": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?",
+                      "description": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5249,12 +5205,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?",
+                      "description": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5456,12 +5412,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??",
+                    "prompt": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??",
+                      "description": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5543,12 +5499,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.",
+                    "prompt": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??",
+                      "description": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5642,12 +5598,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??",
+                    "prompt": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??",
+                      "description": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5729,12 +5685,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.",
+                    "prompt": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??",
+                      "description": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5922,12 +5878,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?",
+                    "prompt": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?",
+                      "description": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6001,12 +5957,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.",
+                    "prompt": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?",
+                      "description": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6092,12 +6048,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?",
+                    "prompt": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?",
+                      "description": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6171,12 +6127,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.",
+                    "prompt": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?",
+                      "description": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6356,12 +6312,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?",
+                    "prompt": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?",
+                      "description": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6435,12 +6391,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
+                    "prompt": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?",
+                      "description": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6526,12 +6482,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?",
+                    "prompt": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?",
+                      "description": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6605,12 +6561,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
+                    "prompt": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?",
+                      "description": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6790,12 +6746,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?",
+                    "prompt": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?",
+                      "description": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6884,12 +6840,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.",
+                    "prompt": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?",
+                      "description": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6990,12 +6946,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?",
+                    "prompt": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?",
+                      "description": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7084,12 +7040,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.",
+                    "prompt": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?",
+                      "description": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7284,12 +7240,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?",
+                    "prompt": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?",
+                      "description": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7385,12 +7341,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.",
+                    "prompt": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?",
+                      "description": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7498,12 +7454,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?",
+                    "prompt": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?",
+                      "description": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7599,12 +7555,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.",
+                    "prompt": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?",
+                      "description": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7806,12 +7762,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??",
+                    "prompt": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??",
+                      "description": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7930,12 +7886,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
+                    "prompt": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??",
+                      "description": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8066,12 +8022,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??",
+                    "prompt": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??",
+                      "description": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8190,12 +8146,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
+                    "prompt": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??",
+                      "description": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8420,12 +8376,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?",
+                    "prompt": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?",
+                      "description": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8499,12 +8455,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.",
+                    "prompt": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?",
+                      "description": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8590,12 +8546,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?",
+                    "prompt": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?",
+                      "description": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8669,12 +8625,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.",
+                    "prompt": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?",
+                      "description": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8854,12 +8810,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?",
+                    "prompt": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?",
+                      "description": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8933,12 +8889,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
+                    "prompt": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?",
+                      "description": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9024,12 +8980,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?",
+                    "prompt": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?",
+                      "description": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9103,12 +9059,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
+                    "prompt": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?",
+                      "description": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9288,12 +9244,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?",
+                    "prompt": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?",
+                      "description": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9412,12 +9368,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.",
+                    "prompt": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?",
+                      "description": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9548,12 +9504,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?",
+                    "prompt": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?",
+                      "description": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9672,12 +9628,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.",
+                    "prompt": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?",
+                      "description": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9902,12 +9858,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??",
+                    "prompt": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??",
+                      "description": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9981,12 +9937,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.",
+                    "prompt": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??",
+                      "description": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10072,12 +10028,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??",
+                    "prompt": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??",
+                      "description": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10151,12 +10107,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.",
+                    "prompt": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??",
+                      "description": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10334,12 +10290,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?",
+                    "prompt": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?",
+                      "description": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10413,12 +10369,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
+                    "prompt": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?",
+                      "description": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10504,12 +10460,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?",
+                    "prompt": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?",
+                      "description": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10583,12 +10539,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
+                    "prompt": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?",
+                      "description": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10768,12 +10724,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?",
+                    "prompt": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?",
+                      "description": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10868,12 +10824,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.",
+                    "prompt": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?",
+                      "description": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10980,12 +10936,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?",
+                    "prompt": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?",
+                      "description": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11080,12 +11036,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.",
+                    "prompt": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?",
+                      "description": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11286,12 +11242,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?",
+                    "prompt": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?",
+                      "description": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11387,12 +11343,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.",
+                    "prompt": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?",
+                      "description": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11500,12 +11456,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?",
+                    "prompt": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?",
+                      "description": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11601,12 +11557,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.",
+                    "prompt": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?",
+                      "description": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11808,12 +11764,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?",
+                    "prompt": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?",
+                      "description": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11887,12 +11843,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.",
+                    "prompt": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?",
+                      "description": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11978,12 +11934,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?",
+                    "prompt": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?",
+                      "description": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12057,12 +12013,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.",
+                    "prompt": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?",
+                      "description": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12242,12 +12198,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?",
+                    "prompt": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?",
+                      "description": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12321,12 +12277,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.",
+                    "prompt": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?",
+                      "description": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12412,12 +12368,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?",
+                    "prompt": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?",
+                      "description": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12491,12 +12447,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.",
+                    "prompt": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?",
+                      "description": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.",
                       "width": 600,
                       "height": 280,
                       "elements": [

@@ -13,7 +13,7 @@ const figure = {
   width: 600,
   height: 300,
   elements: [{ shape: 'circle', center: [50, 70], radius: 20, color: 'teal', outline: false }],
-}
+} as const
 describe('ilustração matemática pública', () => {
   test('o player recebe o desenho sem a solução privada da pergunta', () => {
     const definition = ActivityInteractionDefinitionSchema.parse({ ...questionNumeric, figure })

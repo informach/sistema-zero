@@ -226,12 +226,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas?\n\nUma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas?",
+                      "description": "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -426,12 +426,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas?\n\nUma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas?",
+                      "description": "Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -720,12 +720,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título?\n\nUm banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título?",
+                      "description": "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -920,12 +920,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título?\n\nUm banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título?",
+                      "description": "Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -1130,58 +1130,55 @@
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [365, 110],
+                          "width": 140,
+                          "height": 85,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [375, 150],
+                          "text": "Brinde",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "Total da compra",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -1232,68 +1229,65 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda?\n\nUm anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda?",
+                      "description": "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [365, 110],
+                          "width": 140,
+                          "height": 85,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [375, 150],
+                          "text": "Brinde",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "Total da compra",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -1366,58 +1360,55 @@
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [365, 110],
+                          "width": 140,
+                          "height": 85,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [375, 150],
+                          "text": "Brinde",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "Total da compra",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -1468,68 +1459,65 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda?\n\nUm anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda?",
+                      "description": "Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [365, 110],
+                          "width": 140,
+                          "height": 85,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [375, 150],
+                          "text": "Brinde",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "Total da compra",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -1869,7 +1857,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A personagem tem 9 e já comprometeu 4. Uma nova compra custa 6. Sem nova entrada, qual conclusão vale?",
+                      "description": "A personagem tem 10 e já comprometeu 5. Uma nova compra custa 6. Sem nova entrada, qual conclusão vale?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -1952,6 +1940,13 @@
                           "outline": false
                         },
                         {
+                          "shape": "circle",
+                          "center": [175, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -1990,6 +1985,13 @@
                         {
                           "shape": "circle",
                           "center": [480, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [520, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -2249,7 +2251,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A personagem tem 9 e já comprometeu 4. Uma nova compra custa 6. Sem nova entrada, qual conclusão vale?",
+                      "description": "A personagem tem 10 e já comprometeu 5. Uma nova compra custa 6. Sem nova entrada, qual conclusão vale?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2332,6 +2334,13 @@
                           "outline": false
                         },
                         {
+                          "shape": "circle",
+                          "center": [175, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -2370,6 +2379,13 @@
                         {
                           "shape": "circle",
                           "center": [480, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [520, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -2644,7 +2660,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O pacote de 2 itens custa 9 reais; uma unidade custa 5. A personagem precisa de um único item e não dará uso ao outro. Qual justificativa considera o objetivo?",
+                      "description": "O pacote de 2 itens custa 11 reais; uma unidade custa 6. A personagem precisa de um único item e não dará uso ao outro. Qual justificativa considera o objetivo?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2688,7 +2704,7 @@
                         {
                           "shape": "text",
                           "origin": [360, 150],
-                          "text": "9",
+                          "text": "11",
                           "size": 36,
                           "color": "ink"
                         }
@@ -2870,7 +2886,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O pacote de 2 itens custa 9 reais; uma unidade custa 5. A personagem precisa de um único item e não dará uso ao outro. Qual justificativa considera o objetivo?",
+                      "description": "O pacote de 2 itens custa 11 reais; uma unidade custa 6. A personagem precisa de um único item e não dará uso ao outro. Qual justificativa considera o objetivo?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2914,7 +2930,7 @@
                         {
                           "shape": "text",
                           "origin": [360, 150],
-                          "text": "9",
+                          "text": "11",
                           "size": 36,
                           "color": "ink"
                         }
@@ -3951,9 +3967,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "16",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -4009,7 +4025,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Duas coleções têm 8 e 16 itens. Separamos metade de cada uma. Qual comparação está correta?",
+                      "description": "Duas coleções têm 12 e 24 itens. Separamos metade de cada uma. Qual comparação está correta?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4085,6 +4101,34 @@
                           "outline": false
                         },
                         {
+                          "shape": "circle",
+                          "center": [135, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [175, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [215, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [255, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -4101,9 +4145,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "24",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -4275,9 +4319,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "16",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -4333,7 +4377,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Duas coleções têm 8 e 16 itens. Separamos metade de cada uma. Qual comparação está correta?",
+                      "description": "Duas coleções têm 12 e 24 itens. Separamos metade de cada uma. Qual comparação está correta?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4409,6 +4453,34 @@
                           "outline": false
                         },
                         {
+                          "shape": "circle",
+                          "center": [135, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [175, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [215, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [255, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -4425,9 +4497,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "24",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -7115,12 +7187,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível?\n\nApós uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível?",
+                      "description": "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7285,12 +7357,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível?\n\nApós uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível?",
+                      "description": "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7549,12 +7621,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção?\n\nO valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção?",
+                      "description": "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7719,12 +7791,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção?\n\nO valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção?",
+                      "description": "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7998,12 +8070,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação?\n\nDuas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação?",
+                      "description": "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8198,12 +8270,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação?\n\nDuas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação?",
+                      "description": "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8499,12 +8571,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos?\n\nUm título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos?",
+                      "description": "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8713,12 +8785,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos?\n\nUm título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos?",
+                      "description": "Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9044,12 +9116,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento?\n\nUm título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento?",
+                      "description": "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9304,12 +9376,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento?\n\nUm título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento?",
+                      "description": "Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9613,12 +9685,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado?\n\nDuas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado?",
+                      "description": "Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9783,12 +9855,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado?\n\nDuas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado?",
+                      "description": "Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10047,12 +10119,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe?\n\nUma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe?",
+                      "description": "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10217,12 +10289,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe?\n\nUma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe?",
+                      "description": "Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10526,12 +10598,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar?\n\nUm material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar?",
+                      "description": "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10786,12 +10858,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar?\n\nUm material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar?",
+                      "description": "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11095,12 +11167,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los?\n\nRDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los?",
+                      "description": "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11265,12 +11337,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los?\n\nRDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los?",
+                      "description": "RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11529,12 +11601,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?\n\nUma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?",
+                      "description": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11699,12 +11771,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?\n\nUma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?",
+                      "description": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12751,12 +12823,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir?\n\nUm fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir?",
+                      "description": "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12965,12 +13037,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir?\n\nUm fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir?",
+                      "description": "Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -13251,12 +13323,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança?\n\nUma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança?",
+                      "description": "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -13421,12 +13493,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança?\n\nUma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança?",
+                      "description": "Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -13685,12 +13757,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de acertar um exemplo conhecido, como conferir compreensão?\n\nDepois de acertar um exemplo conhecido, como conferir compreensão? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Depois de acertar um exemplo conhecido, como conferir compreensão? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Depois de acertar um exemplo conhecido, como conferir compreensão?",
+                      "description": "Depois de acertar um exemplo conhecido, como conferir compreensão? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -13855,12 +13927,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de acertar um exemplo conhecido, como conferir compreensão?\n\nDepois de acertar um exemplo conhecido, como conferir compreensão? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Depois de acertar um exemplo conhecido, como conferir compreensão? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Depois de acertar um exemplo conhecido, como conferir compreensão?",
+                      "description": "Depois de acertar um exemplo conhecido, como conferir compreensão? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [

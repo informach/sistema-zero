@@ -143,89 +143,153 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Disponível",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [55, 110],
-                          "radius": 15,
+                          "center": [48.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [95, 110],
-                          "radius": 15,
+                          "center": [78.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [135, 110],
-                          "radius": 15,
+                          "center": [108.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [175, 110],
-                          "radius": 15,
+                          "center": [48.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [215, 110],
-                          "radius": 15,
+                          "center": [78.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "5",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "Escolha A",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [360, 110],
-                          "radius": 15,
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [400, 110],
-                          "radius": 15,
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [440, 110],
-                          "radius": 15,
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 235],
+                          "text": "3",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Escolha B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
                         }
                       ]
                     },
@@ -275,12 +339,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 fichas. Uma escolha custa 3 e outra custa 4. É possível fazer as duas sem receber mais?\n\nAgora havia seis fichas e duas foram usadas. Mostre o que ficou.",
+                    "prompt": "Agora havia seis fichas e duas foram usadas. Mostre o que ficou.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Há 5 fichas. Uma escolha custa 3 e outra custa 4. É possível fazer as duas sem receber mais?",
+                      "description": "Agora havia seis fichas e duas foram usadas. Mostre o que ficou.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -335,6 +399,13 @@
                           "outline": false
                         },
                         {
+                          "shape": "circle",
+                          "center": [255, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -345,7 +416,7 @@
                         {
                           "shape": "text",
                           "origin": [350, 60],
-                          "text": "Movimento",
+                          "text": "Saíram",
                           "size": 22,
                           "color": "ink"
                         },
@@ -359,13 +430,6 @@
                         {
                           "shape": "circle",
                           "center": [400, 110],
-                          "radius": 15,
-                          "color": "amber",
-                          "outline": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [440, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -441,89 +505,153 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Disponível",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [55, 110],
-                          "radius": 15,
+                          "center": [48.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [95, 110],
-                          "radius": 15,
+                          "center": [78.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [135, 110],
-                          "radius": 15,
+                          "center": [108.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [175, 110],
-                          "radius": 15,
+                          "center": [48.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [215, 110],
-                          "radius": 15,
+                          "center": [78.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "5",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "Escolha A",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [360, 110],
-                          "radius": 15,
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [400, 110],
-                          "radius": 15,
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [440, 110],
-                          "radius": 15,
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 235],
+                          "text": "3",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Escolha B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
                         }
                       ]
                     },
@@ -573,12 +701,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 fichas. Uma escolha custa 3 e outra custa 4. É possível fazer as duas sem receber mais?\n\nAgora havia seis fichas e duas foram usadas. Mostre o que ficou.",
+                    "prompt": "Agora havia seis fichas e duas foram usadas. Mostre o que ficou.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Há 5 fichas. Uma escolha custa 3 e outra custa 4. É possível fazer as duas sem receber mais?",
+                      "description": "Agora havia seis fichas e duas foram usadas. Mostre o que ficou.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -633,6 +761,13 @@
                           "outline": false
                         },
                         {
+                          "shape": "circle",
+                          "center": [255, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -643,7 +778,7 @@
                         {
                           "shape": "text",
                           "origin": [350, 60],
-                          "text": "Movimento",
+                          "text": "Saíram",
                           "size": 22,
                           "color": "ink"
                         },
@@ -657,13 +792,6 @@
                         {
                           "shape": "circle",
                           "center": [400, 110],
-                          "radius": 15,
-                          "color": "amber",
-                          "outline": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [440, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -833,39 +961,39 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
-                          "color": "teal",
+                          "origin": [25, 65],
+                          "width": 220,
+                          "height": 140,
+                          "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
+                          "origin": [65, 135],
+                          "text": "Cartão",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [335, 40],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
+                          "origin": [360, 85],
+                          "text": "Conta vazia",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [420, 155],
+                          "text": "0",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -916,12 +1044,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O desenho mostra um cartão e uma conta vazia. Só ter o cartão significa ter dinheiro de presente?\n\nA conta desenhada tem cinco fichas. Um pagamento usa duas. Mostre a conta depois.",
+                    "prompt": "A conta desenhada tem cinco fichas. Um pagamento usa duas. Mostre a conta depois.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O desenho mostra um cartão e uma conta vazia. Só ter o cartão significa ter dinheiro de presente?",
+                      "description": "A conta desenhada tem cinco fichas. Um pagamento usa duas. Mostre a conta depois.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -941,6 +1069,41 @@
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [55, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [95, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [135, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [175, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [215, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -951,16 +1114,16 @@
                         {
                           "shape": "text",
                           "origin": [350, 60],
-                          "text": "Movimento",
+                          "text": "Saíram",
                           "size": 22,
                           "color": "ink"
                         },
                         {
-                          "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [360, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
                         }
                       ]
                     },
@@ -1033,39 +1196,39 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
-                          "color": "teal",
+                          "origin": [25, 65],
+                          "width": 220,
+                          "height": 140,
+                          "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
+                          "origin": [65, 135],
+                          "text": "Cartão",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [335, 40],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
+                          "origin": [360, 85],
+                          "text": "Conta vazia",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [420, 155],
+                          "text": "0",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -1116,12 +1279,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O desenho mostra um cartão e uma conta vazia. Só ter o cartão significa ter dinheiro de presente?\n\nA conta desenhada tem cinco fichas. Um pagamento usa duas. Mostre a conta depois.",
+                    "prompt": "A conta desenhada tem cinco fichas. Um pagamento usa duas. Mostre a conta depois.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O desenho mostra um cartão e uma conta vazia. Só ter o cartão significa ter dinheiro de presente?",
+                      "description": "A conta desenhada tem cinco fichas. Um pagamento usa duas. Mostre a conta depois.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -1141,6 +1304,41 @@
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [55, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [95, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [135, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [175, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [215, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -1151,16 +1349,16 @@
                         {
                           "shape": "text",
                           "origin": [350, 60],
-                          "text": "Movimento",
+                          "text": "Saíram",
                           "size": 22,
                           "color": "ink"
                         },
                         {
-                          "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [360, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
                         }
                       ]
                     },
@@ -1426,68 +1624,57 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A personagem tem proteção e guardou fichas para um brinquedo. Pode ser uma escolha diferente da anterior?\n\nA personagem já ganhou o material que faltava. Agora aparecem duas escolhas que ela pode adiar. Mostre o que mudou.",
+                    "prompt": "A personagem já ganhou o material que faltava. Agora aparecem duas escolhas que ela pode adiar. Mostre o que mudou.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A personagem tem proteção e guardou fichas para um brinquedo. Pode ser uma escolha diferente da anterior?",
+                      "description": "A personagem já ganhou o material que faltava. Agora aparecem duas escolhas que ela pode adiar. Mostre o que mudou.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "O que precisa?",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 170],
+                          "text": "O que permite?",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -1662,68 +1849,57 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A personagem tem proteção e guardou fichas para um brinquedo. Pode ser uma escolha diferente da anterior?\n\nA personagem já ganhou o material que faltava. Agora aparecem duas escolhas que ela pode adiar. Mostre o que mudou.",
+                    "prompt": "A personagem já ganhou o material que faltava. Agora aparecem duas escolhas que ela pode adiar. Mostre o que mudou.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A personagem tem proteção e guardou fichas para um brinquedo. Pode ser uma escolha diferente da anterior?",
+                      "description": "A personagem já ganhou o material que faltava. Agora aparecem duas escolhas que ela pode adiar. Mostre o que mudou.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "shape": "rect",
+                          "origin": [30, 35],
+                          "width": 240,
+                          "height": 190,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [50, 80],
+                          "text": "Situação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 35],
+                          "width": 240,
+                          "height": 190,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 80],
+                          "text": "Escolha",
                           "size": 22,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
-                          "size": 22,
+                          "origin": [50, 170],
+                          "text": "O que precisa?",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [350, 170],
+                          "text": "O que permite?",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -2007,85 +2183,142 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 fichas. Duas já foram separadas para um compromisso. Restam quantas para uma nova escolha?\n\nComece com seis fichas. Primeiro saem duas; depois sai mais uma. Mostre o que ficou.",
+                    "prompt": "Comece com seis fichas. Primeiro saem duas; depois sai mais uma. Mostre o que ficou.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Há 5 fichas. Duas já foram separadas para um compromisso. Restam quantas para uma nova escolha?",
+                      "description": "Comece com seis fichas. Primeiro saem duas; depois sai mais uma. Mostre o que ficou.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Começo",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [55, 110],
-                          "radius": 15,
+                          "center": [48.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [95, 110],
-                          "radius": 15,
+                          "center": [78.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [135, 110],
-                          "radius": 15,
+                          "center": [108.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [175, 110],
-                          "radius": 15,
+                          "center": [48.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [215, 110],
-                          "radius": 15,
+                          "center": [78.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [108.0, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "6",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "Saem primeiro",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [216.66666666666666, 235],
+                          "text": "2",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Saem depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "1",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -2277,85 +2510,142 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 fichas. Duas já foram separadas para um compromisso. Restam quantas para uma nova escolha?\n\nComece com seis fichas. Primeiro saem duas; depois sai mais uma. Mostre o que ficou.",
+                    "prompt": "Comece com seis fichas. Primeiro saem duas; depois sai mais uma. Mostre o que ficou.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Há 5 fichas. Duas já foram separadas para um compromisso. Restam quantas para uma nova escolha?",
+                      "description": "Comece com seis fichas. Primeiro saem duas; depois sai mais uma. Mostre o que ficou.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Começo",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [55, 110],
-                          "radius": 15,
+                          "center": [48.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [95, 110],
-                          "radius": 15,
+                          "center": [78.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [135, 110],
-                          "radius": 15,
+                          "center": [108.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [175, 110],
-                          "radius": 15,
+                          "center": [48.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [215, 110],
-                          "radius": 15,
+                          "center": [78.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [108.0, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "6",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "Saem primeiro",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [216.66666666666666, 235],
+                          "text": "2",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Saem depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "1",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -2611,57 +2901,156 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em A, o item custa 3 e a entrega custa 2. Em B, o mesmo item custa 4 com entrega incluída. Qual total é menor?\n\nO mesmo item custa quatro fichas em A e cinco em B. Agora A cobra mais duas pela entrega. Mostre o total de cada lugar.",
+                    "prompt": "O mesmo item custa quatro fichas em A e cinco em B. Agora A cobra mais duas pela entrega. Mostre o total de cada lugar.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Em A, o item custa 3 e a entrega custa 2. Em B, o mesmo item custa 4 com entrega incluída. Qual total é menor?",
+                      "description": "O mesmo item custa quatro fichas em A e cinco em B. Agora A cobra mais duas pela entrega. Mostre o total de cada lugar.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "A: item",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [48.0, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [78.0, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [108.0, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [48.0, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "B: incluída",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 150],
-                          "text": "3",
-                          "size": 36,
+                          "origin": [216.66666666666666, 235],
+                          "text": "5",
+                          "size": 24,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [360, 150],
+                          "origin": [403.3333333333333, 65],
+                          "text": "A: entrega",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
                           "text": "2",
-                          "size": 36,
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -2825,57 +3214,156 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em A, o item custa 3 e a entrega custa 2. Em B, o mesmo item custa 4 com entrega incluída. Qual total é menor?\n\nO mesmo item custa quatro fichas em A e cinco em B. Agora A cobra mais duas pela entrega. Mostre o total de cada lugar.",
+                    "prompt": "O mesmo item custa quatro fichas em A e cinco em B. Agora A cobra mais duas pela entrega. Mostre o total de cada lugar.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Em A, o item custa 3 e a entrega custa 2. Em B, o mesmo item custa 4 com entrega incluída. Qual total é menor?",
+                      "description": "O mesmo item custa quatro fichas em A e cinco em B. Agora A cobra mais duas pela entrega. Mostre o total de cada lugar.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "A: item",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [48.0, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [78.0, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [108.0, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [48.0, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "B: incluída",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 150],
-                          "text": "3",
-                          "size": 36,
+                          "origin": [216.66666666666666, 235],
+                          "text": "5",
+                          "size": 24,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
                           "shape": "text",
-                          "origin": [360, 150],
+                          "origin": [403.3333333333333, 65],
+                          "text": "A: entrega",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
                           "text": "2",
-                          "size": 36,
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -3187,114 +3675,178 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A meta era 6. A personagem já tem 4. Se guardar mais 2, chega à meta?\n\nO alvo agora é oito. Já há quatro marcas preenchidas. Cada cartão acrescenta duas. Mostre quantos cartões faltam.",
+                    "prompt": "O alvo agora é oito. Já há quatro marcas preenchidas. Cada cartão acrescenta duas. Mostre quantos cartões faltam.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A meta era 6. A personagem já tem 4. Se guardar mais 2, chega à meta?",
+                      "description": "O alvo agora é oito. Já há quatro marcas preenchidas. Cada cartão acrescenta duas. Mostre quantos cartões faltam.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
+                          "origin": [30.0, 65],
                           "text": "Meta",
-                          "size": 22,
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [55, 110],
-                          "radius": 15,
+                          "center": [48.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [95, 110],
-                          "radius": 15,
+                          "center": [78.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [135, 110],
-                          "radius": 15,
+                          "center": [108.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [175, 110],
-                          "radius": 15,
+                          "center": [48.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [215, 110],
-                          "radius": 15,
+                          "center": [78.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [255, 110],
-                          "radius": 15,
+                          "center": [108.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [48.0, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [78.0, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "8",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
+                          "origin": [216.66666666666666, 65],
                           "text": "Já tem",
-                          "size": 22,
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [360, 110],
-                          "radius": 15,
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [400, 110],
-                          "radius": 15,
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [440, 110],
-                          "radius": 15,
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [480, 110],
-                          "radius": 15,
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 235],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Por cartão",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "2",
+                          "size": 24,
+                          "color": "ink"
                         }
                       ]
                     },
@@ -3513,114 +4065,178 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A meta era 6. A personagem já tem 4. Se guardar mais 2, chega à meta?\n\nO alvo agora é oito. Já há quatro marcas preenchidas. Cada cartão acrescenta duas. Mostre quantos cartões faltam.",
+                    "prompt": "O alvo agora é oito. Já há quatro marcas preenchidas. Cada cartão acrescenta duas. Mostre quantos cartões faltam.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A meta era 6. A personagem já tem 4. Se guardar mais 2, chega à meta?",
+                      "description": "O alvo agora é oito. Já há quatro marcas preenchidas. Cada cartão acrescenta duas. Mostre quantos cartões faltam.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
+                          "origin": [30.0, 65],
                           "text": "Meta",
-                          "size": 22,
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [55, 110],
-                          "radius": 15,
+                          "center": [48.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [95, 110],
-                          "radius": 15,
+                          "center": [78.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [135, 110],
-                          "radius": 15,
+                          "center": [108.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [175, 110],
-                          "radius": 15,
+                          "center": [48.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [215, 110],
-                          "radius": 15,
+                          "center": [78.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [255, 110],
-                          "radius": 15,
+                          "center": [108.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [48.0, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [78.0, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "8",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
+                          "origin": [216.66666666666666, 65],
                           "text": "Já tem",
-                          "size": 22,
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [360, 110],
-                          "radius": 15,
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [400, 110],
-                          "radius": 15,
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [440, 110],
-                          "radius": 15,
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [480, 110],
-                          "radius": 15,
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 235],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Por cartão",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "2",
+                          "size": 24,
+                          "color": "ink"
                         }
                       ]
                     },
@@ -3776,12 +4392,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?",
+                    "prompt": "A personagem quer guardar 2 fichas para usar depois. Qual escolha faz isso?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?",
+                      "description": "A personagem quer guardar 2 fichas para usar depois. Qual escolha faz isso?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3884,12 +4500,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?\n\nA caixa ficou com quatro fichas. Ninguém colocou ou retirou nada. Mostre o que há na próxima rodada, sem rendimento.",
+                    "prompt": "A caixa ficou com quatro fichas. Ninguém colocou ou retirou nada. Mostre o que há na próxima rodada, sem rendimento.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?",
+                      "description": "A caixa ficou com quatro fichas. Ninguém colocou ou retirou nada. Mostre o que há na próxima rodada, sem rendimento.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -3918,6 +4534,20 @@
                         {
                           "shape": "circle",
                           "center": [95, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [135, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [175, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -4004,12 +4634,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?",
+                    "prompt": "A personagem quer guardar 2 fichas para usar depois. Qual escolha faz isso?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?",
+                      "description": "A personagem quer guardar 2 fichas para usar depois. Qual escolha faz isso?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4112,12 +4742,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?\n\nA caixa ficou com quatro fichas. Ninguém colocou ou retirou nada. Mostre o que há na próxima rodada, sem rendimento.",
+                    "prompt": "A caixa ficou com quatro fichas. Ninguém colocou ou retirou nada. Mostre o que há na próxima rodada, sem rendimento.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?",
+                      "description": "A caixa ficou com quatro fichas. Ninguém colocou ou retirou nada. Mostre o que há na próxima rodada, sem rendimento.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4146,6 +4776,20 @@
                         {
                           "shape": "circle",
                           "center": [95, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [135, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [175, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -4324,12 +4968,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?",
+                    "prompt": "A caixa A abre hoje; B abre após 3 rodadas. A personagem precisa após 4 rodadas. Saber apenas esses prazos basta para decidir?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?",
+                      "description": "A caixa A abre hoje; B abre após 3 rodadas. A personagem precisa após 4 rodadas. Saber apenas esses prazos basta para decidir?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4425,12 +5069,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?\n\nUma caixa abre hoje. Outra abre depois de três rodadas. A personagem precisa da ficha na segunda rodada. Mostre qual atende ao prazo.",
+                    "prompt": "Uma caixa abre hoje. Outra abre depois de três rodadas. A personagem precisa da ficha na segunda rodada. Mostre qual atende ao prazo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?",
+                      "description": "Uma caixa abre hoje. Outra abre depois de três rodadas. A personagem precisa da ficha na segunda rodada. Mostre qual atende ao prazo.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4538,12 +5182,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?",
+                    "prompt": "A caixa A abre hoje; B abre após 3 rodadas. A personagem precisa após 4 rodadas. Saber apenas esses prazos basta para decidir?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?",
+                      "description": "A caixa A abre hoje; B abre após 3 rodadas. A personagem precisa após 4 rodadas. Saber apenas esses prazos basta para decidir?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4639,12 +5283,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?\n\nUma caixa abre hoje. Outra abre depois de três rodadas. A personagem precisa da ficha na segunda rodada. Mostre qual atende ao prazo.",
+                    "prompt": "Uma caixa abre hoje. Outra abre depois de três rodadas. A personagem precisa da ficha na segunda rodada. Mostre qual atende ao prazo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?",
+                      "description": "Uma caixa abre hoje. Outra abre depois de três rodadas. A personagem precisa da ficha na segunda rodada. Mostre qual atende ao prazo.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -4968,12 +5612,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver. Qual informação precisa ser comparada?\n\nUm cartão promete devolver depois de duas rodadas; outro, depois de quatro. A personagem precisa após três. Mostre qual prazo pode atender.",
+                    "prompt": "Um cartão promete devolver depois de duas rodadas; outro, depois de quatro. A personagem precisa após três. Mostre qual prazo pode atender.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver. Qual informação precisa ser comparada?",
+                      "description": "Um cartão promete devolver depois de duas rodadas; outro, depois de quatro. A personagem precisa após três. Mostre qual prazo pode atender.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5228,12 +5872,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver. Qual informação precisa ser comparada?\n\nUm cartão promete devolver depois de duas rodadas; outro, depois de quatro. A personagem precisa após três. Mostre qual prazo pode atender.",
+                    "prompt": "Um cartão promete devolver depois de duas rodadas; outro, depois de quatro. A personagem precisa após três. Mostre qual prazo pode atender.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver. Qual informação precisa ser comparada?",
+                      "description": "Um cartão promete devolver depois de duas rodadas; outro, depois de quatro. A personagem precisa após três. Mostre qual prazo pode atender.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5580,12 +6224,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A seta mostra um empréstimo ao governo. Isso é o mesmo que guardar fichas numa caixa de casa?\n\nAgora a seta mostra um empréstimo a um banco, em vez do governo. Mostre quem recebeu e diga se continua sendo o mesmo devedor.",
+                    "prompt": "Agora a seta mostra um empréstimo a um banco, em vez do governo. Mostre quem recebeu e diga se continua sendo o mesmo devedor.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A seta mostra um empréstimo ao governo. Isso é o mesmo que guardar fichas numa caixa de casa?",
+                      "description": "Agora a seta mostra um empréstimo a um banco, em vez do governo. Mostre quem recebeu e diga se continua sendo o mesmo devedor.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5840,12 +6484,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A seta mostra um empréstimo ao governo. Isso é o mesmo que guardar fichas numa caixa de casa?\n\nAgora a seta mostra um empréstimo a um banco, em vez do governo. Mostre quem recebeu e diga se continua sendo o mesmo devedor.",
+                    "prompt": "Agora a seta mostra um empréstimo a um banco, em vez do governo. Mostre quem recebeu e diga se continua sendo o mesmo devedor.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A seta mostra um empréstimo ao governo. Isso é o mesmo que guardar fichas numa caixa de casa?",
+                      "description": "Agora a seta mostra um empréstimo a um banco, em vez do governo. Mostre quem recebeu e diga se continua sendo o mesmo devedor.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6079,102 +6723,174 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Valor inicial",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [55, 110],
-                          "radius": 15,
+                          "center": [48.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [95, 110],
-                          "radius": 15,
+                          "center": [78.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [135, 110],
-                          "radius": 15,
+                          "center": [108.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [175, 110],
-                          "radius": 15,
+                          "center": [48.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [215, 110],
-                          "radius": 15,
+                          "center": [78.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "5",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Depois",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "Pode diminuir",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
-                          "shape": "line",
-                          "points": [[260, 145], [325, 145], [311, 133], [325, 145], [311, 157]],
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 235],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
-                          "dashed": false
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Pode aumentar",
+                          "size": 18,
+                          "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [360, 110],
-                          "radius": 15,
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [400, 110],
-                          "radius": 15,
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [440, 110],
-                          "radius": 15,
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [480, 110],
-                          "radius": 15,
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "6",
+                          "size": 24,
+                          "color": "ink"
                         }
                       ]
                     },
@@ -6224,12 +6940,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cartão pode ir de 5 para 4 ou de 5 para 6. Podemos prometer que sempre sobe?\n\nA participação valia cinco e agora vale seis. Mostre o que mudou e se isso promete que subirá de novo.",
+                    "prompt": "A participação valia cinco e agora vale seis. Mostre o que mudou e se isso promete que subirá de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um cartão pode ir de 5 para 4 ou de 5 para 6. Podemos prometer que sempre sobe?",
+                      "description": "A participação valia cinco e agora vale seis. Mostre o que mudou e se isso promete que subirá de novo.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6328,6 +7044,20 @@
                         {
                           "shape": "circle",
                           "center": [480, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [520, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [560, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -6403,102 +7133,174 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Valor inicial",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [55, 110],
-                          "radius": 15,
+                          "center": [48.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [95, 110],
-                          "radius": 15,
+                          "center": [78.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [135, 110],
-                          "radius": 15,
+                          "center": [108.0, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [175, 110],
-                          "radius": 15,
+                          "center": [48.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [215, 110],
-                          "radius": 15,
+                          "center": [78.0, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 235],
+                          "text": "5",
+                          "size": 24,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Depois",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "Pode diminuir",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
-                          "shape": "line",
-                          "points": [[260, 145], [325, 145], [311, 133], [325, 145], [311, 157]],
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 235],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
-                          "dashed": false
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Pode aumentar",
+                          "size": 18,
+                          "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [360, 110],
-                          "radius": 15,
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [400, 110],
-                          "radius": 15,
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [440, 110],
-                          "radius": 15,
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [480, 110],
-                          "radius": 15,
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
                           "color": "amber",
                           "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "6",
+                          "size": 24,
+                          "color": "ink"
                         }
                       ]
                     },
@@ -6548,12 +7350,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cartão pode ir de 5 para 4 ou de 5 para 6. Podemos prometer que sempre sobe?\n\nA participação valia cinco e agora vale seis. Mostre o que mudou e se isso promete que subirá de novo.",
+                    "prompt": "A participação valia cinco e agora vale seis. Mostre o que mudou e se isso promete que subirá de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um cartão pode ir de 5 para 4 ou de 5 para 6. Podemos prometer que sempre sobe?",
+                      "description": "A participação valia cinco e agora vale seis. Mostre o que mudou e se isso promete que subirá de novo.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6652,6 +7454,20 @@
                         {
                           "shape": "circle",
                           "center": [480, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [520, 110],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [560, 110],
                           "radius": 15,
                           "color": "amber",
                           "outline": false
@@ -6909,12 +7725,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No lugar organizado, uma pessoa quer comprar e outra vender. O lugar garante que ninguém terá um resultado menor?\n\nNo lugar organizado, o preço do cartão ficou menor. Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.",
+                    "prompt": "No lugar organizado, o preço do cartão ficou menor. Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "No lugar organizado, uma pessoa quer comprar e outra vender. O lugar garante que ninguém terá um resultado menor?",
+                      "description": "No lugar organizado, o preço do cartão ficou menor. Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7123,12 +7939,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No lugar organizado, uma pessoa quer comprar e outra vender. O lugar garante que ninguém terá um resultado menor?\n\nNo lugar organizado, o preço do cartão ficou menor. Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.",
+                    "prompt": "No lugar organizado, o preço do cartão ficou menor. Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "No lugar organizado, uma pessoa quer comprar e outra vender. O lugar garante que ninguém terá um resultado menor?",
+                      "description": "No lugar organizado, o preço do cartão ficou menor. Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8584,28 +9400,42 @@
                         {
                           "shape": "text",
                           "origin": [40, 130],
-                          "text": "Quantidade: 2",
+                          "text": "Pacote: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 130],
-                          "text": "Quantidade: 1",
+                          "text": "Pacote: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [40, 180],
-                          "text": "Custo: 8",
+                          "text": "Preço: 6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 180],
-                          "text": "Custo: 4",
+                          "text": "Preço: 4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 230],
+                          "text": "Entrega: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [360, 230],
+                          "text": "Entrega: 0",
                           "size": 18,
                           "color": "ink"
                         }
@@ -8699,28 +9529,42 @@
                         {
                           "shape": "text",
                           "origin": [40, 130],
-                          "text": "Quantidade: 2",
+                          "text": "Pacote: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 130],
-                          "text": "Quantidade: 1",
+                          "text": "Pacote: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [40, 180],
-                          "text": "Custo: 8",
+                          "text": "Preço: 6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 180],
-                          "text": "Custo: 4",
+                          "text": "Preço: 4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 230],
+                          "text": "Entrega: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [360, 230],
+                          "text": "Entrega: 0",
                           "size": 18,
                           "color": "ink"
                         }
@@ -8838,28 +9682,42 @@
                         {
                           "shape": "text",
                           "origin": [40, 130],
-                          "text": "Quantidade: 2",
+                          "text": "Pacote: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 130],
-                          "text": "Quantidade: 1",
+                          "text": "Pacote: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [40, 180],
-                          "text": "Custo: 8",
+                          "text": "Preço: 6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 180],
-                          "text": "Custo: 4",
+                          "text": "Preço: 4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 230],
+                          "text": "Entrega: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [360, 230],
+                          "text": "Entrega: 0",
                           "size": 18,
                           "color": "ink"
                         }
@@ -8953,28 +9811,42 @@
                         {
                           "shape": "text",
                           "origin": [40, 130],
-                          "text": "Quantidade: 2",
+                          "text": "Pacote: 2",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 130],
-                          "text": "Quantidade: 1",
+                          "text": "Pacote: 1",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [40, 180],
-                          "text": "Custo: 8",
+                          "text": "Preço: 6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
                           "origin": [360, 180],
-                          "text": "Custo: 4",
+                          "text": "Preço: 4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 230],
+                          "text": "Entrega: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [360, 230],
+                          "text": "Entrega: 0",
                           "size": 18,
                           "color": "ink"
                         }

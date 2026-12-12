@@ -177,7 +177,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?\n\nDuas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -285,7 +285,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?\n\nDuas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -484,7 +484,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?\n\nUma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -592,7 +592,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?\n\nUma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -791,7 +791,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?\n\nA mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -899,7 +899,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?\n\nA mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -2196,7 +2196,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                    "prompt": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2233,7 +2233,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um item deR$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                    "prompt": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2294,7 +2294,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                    "prompt": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2331,7 +2331,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um item deR$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                    "prompt": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2483,7 +2483,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Capital deR$ 100,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
+                    "prompt": "Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2520,7 +2520,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Capital deR$ 200,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
+                    "prompt": "Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2581,7 +2581,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Capital deR$ 100,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
+                    "prompt": "Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2618,7 +2618,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Capital deR$ 200,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
+                    "prompt": "Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2770,7 +2770,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Capital deR$ 100,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
+                    "prompt": "Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2807,7 +2807,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Capital deR$ 200,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
+                    "prompt": "Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2868,7 +2868,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Capital deR$ 100,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
+                    "prompt": "Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -2905,7 +2905,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Capital deR$ 200,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
+                    "prompt": "Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -3723,7 +3723,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?\n\nUma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -3831,7 +3831,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?\n\nUma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -4030,7 +4030,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?\n\nUma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -4138,7 +4138,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?\n\nUma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -4337,7 +4337,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?\n\nUma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -4445,7 +4445,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?\n\nUma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -4644,7 +4644,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?\n\nA reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -4752,7 +4752,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?\n\nA reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -4951,7 +4951,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A regra diz 100% de um indicador que muda. O que é conhecido antes?\n\nA regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -5059,7 +5059,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A regra diz 100% de um indicador que muda. O que é conhecido antes?\n\nA regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -5545,7 +5545,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?\n\nA pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -5653,7 +5653,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?\n\nA pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -5852,7 +5852,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?\n\nUma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -5960,7 +5960,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?\n\nUma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6159,7 +6159,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?\n\nA empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6267,7 +6267,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?\n\nA empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6464,7 +6464,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?\n\nUma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6572,7 +6572,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?\n\nUma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -7058,7 +7058,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?\n\nUma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -7166,7 +7166,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?\n\nUma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -7648,7 +7648,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com taxa hipotética de 10% por período, qual valor de hoje equivale aR$ 121,00 daqui a 2 períodos, sem custos?",
+                    "prompt": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 121,00 daqui a 2 períodos, sem custos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -7685,7 +7685,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com taxa hipotética de 10% por período, qual valor de hoje equivale aR$ 242,00 daqui a 2 períodos, sem custos?",
+                    "prompt": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 242,00 daqui a 2 períodos, sem custos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -7746,7 +7746,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com taxa hipotética de 10% por período, qual valor de hoje equivale aR$ 121,00 daqui a 2 períodos, sem custos?",
+                    "prompt": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 121,00 daqui a 2 períodos, sem custos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -7783,7 +7783,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com taxa hipotética de 10% por período, qual valor de hoje equivale aR$ 242,00 daqui a 2 períodos, sem custos?",
+                    "prompt": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 242,00 daqui a 2 períodos, sem custos?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -7983,7 +7983,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?\n\nUma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8091,7 +8091,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?\n\nUma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8290,7 +8290,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?\n\nO problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8398,7 +8398,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?\n\nO problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "kind": "justification",
                     "config": {

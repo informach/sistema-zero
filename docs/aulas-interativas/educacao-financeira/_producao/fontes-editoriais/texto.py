@@ -8,4 +8,6 @@ def clean(value):
     value=re.sub(r'(?<=\d)(?=['+LETTERS+r'])', ' ',value)
     value=re.sub(r'(?<=%)(?=['+LETTERS+r'])', ' ',value)
     value=re.sub(r'\bB\s*3\b','B3',value)
+    value=re.sub(r'(?<=['+LETTERS+r'])(?=R\$)', ' ',value)
+    value=re.sub(r'\?{2,}', '?',value)
     return value

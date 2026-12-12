@@ -1,7 +1,7 @@
 {
   "key": "olitef-construtor-intermediario-autoral",
   "name": "Educação financeira • Construtor • Intermediário",
-  "internalAlignment": "OLITEF2027",
+  "internalAlignment": "OLITEF 2027",
   "ageBand": "construtor",
   "difficultyWithinBand": "intermediario",
   "state": "autoria-local-nao-publicada",
@@ -10,7 +10,7 @@
       "key": "olitef-construtor-intermediario-autoral-dinheiro",
       "title": "Para que existe dinheiro?",
       "concept": "dinheiro",
-      "macro": "MA01/MT01",
+      "macro": "MA 01/MT 01",
       "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a01-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -36,8 +36,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-bdfad3628ef085c33e7f",
-            "feedback": "zappy-educacao-financeira-7940461954a93723c802"
+            "instruction": "zappy-educacao-financeira-bdfad 3628 ef 085 c 33 e 7 f",
+            "feedback": "zappy-educacao-financeira-7940461954 a 93723 c 802"
           },
           "spokenInstructionChunks": [
             "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?"
@@ -46,7 +46,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-dinheiro-q1-etapa-1",
               "instruction": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?",
-              "voiceKey": "zappy-educacao-financeira-bdfad3628ef085c33e7f",
+              "voiceKey": "zappy-educacao-financeira-bdfad 3628 ef 085 c 33 e 7 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -69,8 +69,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-03f655d796db2039671f",
-            "feedback": "zappy-educacao-financeira-7940461954a93723c802"
+            "instruction": "zappy-educacao-financeira-03 f 655 d 796 db 2039671 f",
+            "feedback": "zappy-educacao-financeira-7940461954 a 93723 c 802"
           },
           "spokenInstructionChunks": [
             "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -79,7 +79,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-dinheiro-q2-etapa-1",
               "instruction": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-03f655d796db2039671f",
+              "voiceKey": "zappy-educacao-financeira-03 f 655 d 796 db 2039671 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -104,7 +104,7 @@
       "key": "olitef-construtor-intermediario-autoral-pagamentos",
       "title": "Dinheiro, conta, Pix e instituições",
       "concept": "pagamentos",
-      "macro": "MA01/MT01",
+      "macro": "MA 01/MT 01",
       "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a01-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -130,8 +130,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-f0ef17a541f83eea4a0d",
-            "feedback": "zappy-educacao-financeira-a3e394966c055b713bfc"
+            "instruction": "zappy-educacao-financeira-f 0 ef 17 a 541 f 83 eea 4 a 0 d",
+            "feedback": "zappy-educacao-financeira-a 3 e 394966 c 055 b 713 bfc"
           },
           "spokenInstructionChunks": [
             "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?"
@@ -140,7 +140,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-pagamentos-q1-etapa-1",
               "instruction": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?",
-              "voiceKey": "zappy-educacao-financeira-f0ef17a541f83eea4a0d",
+              "voiceKey": "zappy-educacao-financeira-f 0 ef 17 a 541 f 83 eea 4 a 0 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -163,8 +163,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-43c83b97a2e421c4c3ff",
-            "feedback": "zappy-educacao-financeira-a3e394966c055b713bfc"
+            "instruction": "zappy-educacao-financeira-43 c 83 b 97 a 2 e 421 c 4 c 3 ff",
+            "feedback": "zappy-educacao-financeira-a 3 e 394966 c 055 b 713 bfc"
           },
           "spokenInstructionChunks": [
             "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -173,7 +173,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-pagamentos-q2-etapa-1",
               "instruction": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-43c83b97a2e421c4c3ff",
+              "voiceKey": "zappy-educacao-financeira-43 c 83 b 97 a 2 e 421 c 4 c 3 ff",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -198,7 +198,7 @@
       "key": "olitef-construtor-intermediario-autoral-necessidades",
       "title": "O que importa nesta escolha?",
       "concept": "necessidades",
-      "macro": "MA01/MT04",
+      "macro": "MA 01/MT 04",
       "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a02-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -224,8 +224,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4804054247d1be0da4a9",
-            "feedback": "zappy-educacao-financeira-a6027c22ffc2188af470"
+            "instruction": "zappy-educacao-financeira-4804054247 d 1 be 0 da 4 a 9",
+            "feedback": "zappy-educacao-financeira-a 6027 c 22 ffc 2188 af 470"
           },
           "spokenInstructionChunks": [
             "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?"
@@ -234,7 +234,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-necessidades-q1-etapa-1",
               "instruction": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?",
-              "voiceKey": "zappy-educacao-financeira-4804054247d1be0da4a9",
+              "voiceKey": "zappy-educacao-financeira-4804054247 d 1 be 0 da 4 a 9",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -257,8 +257,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-b0195ea9720916dd3516",
-            "feedback": "zappy-educacao-financeira-a6027c22ffc2188af470"
+            "instruction": "zappy-educacao-financeira-b 0195 ea 9720916 dd 3516",
+            "feedback": "zappy-educacao-financeira-a 6027 c 22 ffc 2188 af 470"
           },
           "spokenInstructionChunks": [
             "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -267,7 +267,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-necessidades-q2-etapa-1",
               "instruction": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-b0195ea9720916dd3516",
+              "voiceKey": "zappy-educacao-financeira-b 0195 ea 9720916 dd 3516",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -292,7 +292,7 @@
       "key": "olitef-construtor-intermediario-autoral-orcamento",
       "title": "Entradas, saídas e saldo",
       "concept": "orcamento",
-      "macro": "MA01/MT04",
+      "macro": "MA 01/MT 04",
       "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a02-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -310,8 +310,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-a2da98cc051a411e73d5",
-            "feedback": "zappy-educacao-financeira-ee36f75b5e41be37357d"
+            "instruction": "zappy-educacao-financeira-a 2 da 98 cc 051 a 411 e 73 d 5",
+            "feedback": "zappy-educacao-financeira-ee 36 f 75 b 5 e 41 be 37357 d"
           },
           "spokenInstructionChunks": [
             "Entraram 100 reais e saíram 50. Depois entrou mais 5. Quanto ficou?"
@@ -320,7 +320,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-orcamento-q1-etapa-1",
               "instruction": "Entraram 100 reais e saíram 50. Depois entrou mais 5. Quanto ficou?",
-              "voiceKey": "zappy-educacao-financeira-a2da98cc051a411e73d5",
+              "voiceKey": "zappy-educacao-financeira-a 2 da 98 cc 051 a 411 e 73 d 5",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -339,8 +339,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-f1e1be12990a6cda9906",
-            "feedback": "zappy-educacao-financeira-3941e636a64c152d5ab5"
+            "instruction": "zappy-educacao-financeira-f 1 e 1 be 12990 a 6 cda 9906",
+            "feedback": "zappy-educacao-financeira-3941 e 636 a 64 c 152 d 5 ab 5"
           },
           "spokenInstructionChunks": [
             "Entraram 120 reais e saíram 60. Depois entrou mais 10. Quanto ficou?"
@@ -349,7 +349,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-orcamento-q2-etapa-1",
               "instruction": "Entraram 120 reais e saíram 60. Depois entrou mais 10. Quanto ficou?",
-              "voiceKey": "zappy-educacao-financeira-f1e1be12990a6cda9906",
+              "voiceKey": "zappy-educacao-financeira-f 1 e 1 be 12990 a 6 cda 9906",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -374,7 +374,7 @@
       "key": "olitef-construtor-intermediario-autoral-precos",
       "title": "Comparar o que realmente se compra",
       "concept": "precos",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a03-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -392,8 +392,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-893485bd87442a67978c",
-            "feedback": "zappy-educacao-financeira-1532e09b0eb22556bb9d"
+            "instruction": "zappy-educacao-financeira-893485 bd 87442 a 67978 c",
+            "feedback": "zappy-educacao-financeira-1532 e 09 b 0 eb 22556 bb 9 d"
           },
           "spokenInstructionChunks": [
             "O mesmo item custa 35 reais mais 9 de entrega em A. Em B custa 46 com entrega incluída. Quantos reais A custa a menos?"
@@ -402,7 +402,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-precos-q1-etapa-1",
               "instruction": "O mesmo item custa 35 reais mais 9 de entrega em A. Em B custa 46 com entrega incluída. Quantos reais A custa a menos?",
-              "voiceKey": "zappy-educacao-financeira-893485bd87442a67978c",
+              "voiceKey": "zappy-educacao-financeira-893485 bd 87442 a 67978 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -421,8 +421,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-3e2e6a73ed936b74b9a0",
-            "feedback": "zappy-educacao-financeira-45f4b134c757cab81237"
+            "instruction": "zappy-educacao-financeira-3 e 2 e 6 a 73 ed 936 b 74 b 9 a 0",
+            "feedback": "zappy-educacao-financeira-45 f 4 b 134 c 757 cab 81237"
           },
           "spokenInstructionChunks": [
             "O mesmo item custa 40 reais mais 10 de entrega em A. Em B custa 52 com entrega incluída. Quantos reais A custa a menos?"
@@ -431,7 +431,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-precos-q2-etapa-1",
               "instruction": "O mesmo item custa 40 reais mais 10 de entrega em A. Em B custa 52 com entrega incluída. Quantos reais A custa a menos?",
-              "voiceKey": "zappy-educacao-financeira-3e2e6a73ed936b74b9a0",
+              "voiceKey": "zappy-educacao-financeira-3 e 2 e 6 a 73 ed 936 b 74 b 9 a 0",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -456,7 +456,7 @@
       "key": "olitef-construtor-intermediario-autoral-metas",
       "title": "Quanto falta e em quanto tempo?",
       "concept": "metas",
-      "macro": "MA01/MT04",
+      "macro": "MA 01/MT 04",
       "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a03-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -474,8 +474,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-2443f8b0a409abf2c74f",
-            "feedback": "zappy-educacao-financeira-d501ee09ba1e2feec487"
+            "instruction": "zappy-educacao-financeira-2443 f 8 b 0 a 409 abf 2 c 74 f",
+            "feedback": "zappy-educacao-financeira-d 501 ee 09 ba 1 e 2 feec 487"
           },
           "spokenInstructionChunks": [
             "A meta é de 100. Já existem 20. Em cada rodada serão guardados mais 20, sem juros. Quantas novas rodadas completas são necessárias?"
@@ -484,7 +484,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-metas-q1-etapa-1",
               "instruction": "A meta é de 100. Já existem 20. Em cada rodada serão guardados mais 20, sem juros. Quantas novas rodadas completas são necessárias?",
-              "voiceKey": "zappy-educacao-financeira-2443f8b0a409abf2c74f",
+              "voiceKey": "zappy-educacao-financeira-2443 f 8 b 0 a 409 abf 2 c 74 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -503,8 +503,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-454debc6fbf7132dd6fe",
-            "feedback": "zappy-educacao-financeira-7cc0a29182baf414325f"
+            "instruction": "zappy-educacao-financeira-454 debc 6 fbf 7132 dd 6 fe",
+            "feedback": "zappy-educacao-financeira-7 cc 0 a 29182 baf 414325 f"
           },
           "spokenInstructionChunks": [
             "A meta é de 110. Já existem 20. Em cada rodada serão guardados mais 25, sem juros. Quantas novas rodadas completas são necessárias?"
@@ -513,7 +513,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-metas-q2-etapa-1",
               "instruction": "A meta é de 110. Já existem 20. Em cada rodada serão guardados mais 25, sem juros. Quantas novas rodadas completas são necessárias?",
-              "voiceKey": "zappy-educacao-financeira-454debc6fbf7132dd6fe",
+              "voiceKey": "zappy-educacao-financeira-454 debc 6 fbf 7132 dd 6 fe",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -538,7 +538,7 @@
       "key": "olitef-construtor-intermediario-autoral-porcentagem",
       "title": "Uma parte de qual total?",
       "concept": "porcentagem",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a04-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -556,8 +556,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-b806db1ad91c295d6b0d",
-            "feedback": "zappy-educacao-financeira-c3e8f9fc6c7014978fa9"
+            "instruction": "zappy-educacao-financeira-b 806 db 1 ad 91 c 295 d 6 b 0 d",
+            "feedback": "zappy-educacao-financeira-c 3 e 8 f 9 fc 6 c 7014978 fa 9"
           },
           "spokenInstructionChunks": [
             "Uma coleção tem 80. A metade será separada. Quantos ficam nessa metade?"
@@ -566,7 +566,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-porcentagem-q1-etapa-1",
               "instruction": "Uma coleção tem 80. A metade será separada. Quantos ficam nessa metade?",
-              "voiceKey": "zappy-educacao-financeira-b806db1ad91c295d6b0d",
+              "voiceKey": "zappy-educacao-financeira-b 806 db 1 ad 91 c 295 d 6 b 0 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -585,8 +585,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-80f66ab8320a5e410eed",
-            "feedback": "zappy-educacao-financeira-04c04ca77d7d4d473155"
+            "instruction": "zappy-educacao-financeira-80 f 66 ab 8320 a 5 e 410 eed",
+            "feedback": "zappy-educacao-financeira-04 c 04 ca 77 d 7 d 4 d 473155"
           },
           "spokenInstructionChunks": [
             "Uma coleção tem 120. A metade será separada. Quantos ficam nessa metade?"
@@ -595,7 +595,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-porcentagem-q2-etapa-1",
               "instruction": "Uma coleção tem 120. A metade será separada. Quantos ficam nessa metade?",
-              "voiceKey": "zappy-educacao-financeira-80f66ab8320a5e410eed",
+              "voiceKey": "zappy-educacao-financeira-80 f 66 ab 8320 a 5 e 410 eed",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -620,35 +620,35 @@
       "key": "olitef-construtor-intermediario-autoral-descontos",
       "title": "Desconto, aumento e nova base",
       "concept": "descontos",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a04-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
       "questions": [
         {
           "responseType": "numeric",
-          "prompt": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+          "prompt": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
           "correctAnswer": 99.0,
           "unit": "reais",
           "explanation": "Use os fatores 1.1 e 0.9. As bases das duas mudanças são diferentes.",
           "family": "mudancas-sucessivas",
           "tolerance": 0.005,
           "key": "olitef-construtor-intermediario-autoral-descontos-q1",
-          "promptAudioText": "Um item deR$ 100,00 aumenta 10% e depois recebe 10%de desconto sobre o novo preço. Quanto custa ao final?",
+          "promptAudioText": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-85f6579a6105d19f7890",
-            "feedback": "zappy-educacao-financeira-8cbf978cbd630c99e410"
+            "instruction": "zappy-educacao-financeira-85 f 6579 a 6105 d 19 f 7890",
+            "feedback": "zappy-educacao-financeira-8 cbf 978 cbd 630 c 99 e 410"
           },
           "spokenInstructionChunks": [
-            "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?"
+            "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?"
           ],
           "didacticSequence": [
             {
               "key": "olitef-construtor-intermediario-autoral-descontos-q1-etapa-1",
-              "instruction": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
-              "voiceKey": "zappy-educacao-financeira-85f6579a6105d19f7890",
+              "instruction": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+              "voiceKey": "zappy-educacao-financeira-85 f 6579 a 6105 d 19 f 7890",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -656,28 +656,28 @@
         },
         {
           "responseType": "numeric",
-          "prompt": "Um item deR$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+          "prompt": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
           "correctAnswer": 198.0,
           "unit": "reais",
           "explanation": "Use os fatores 1.1 e 0.9. As bases das duas mudanças são diferentes.",
           "family": "mudancas-sucessivas",
           "tolerance": 0.005,
           "key": "olitef-construtor-intermediario-autoral-descontos-q2",
-          "promptAudioText": "Um item deR$ 200,00 aumenta 10% e depois recebe 10%de desconto sobre o novo preço. Quanto custa ao final?",
+          "promptAudioText": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-2b70d9d789595c792cd7",
-            "feedback": "zappy-educacao-financeira-8cbf978cbd630c99e410"
+            "instruction": "zappy-educacao-financeira-2 b 70 d 9 d 789595 c 792 cd 7",
+            "feedback": "zappy-educacao-financeira-8 cbf 978 cbd 630 c 99 e 410"
           },
           "spokenInstructionChunks": [
-            "Um item deR$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?"
+            "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?"
           ],
           "didacticSequence": [
             {
               "key": "olitef-construtor-intermediario-autoral-descontos-q2-etapa-1",
-              "instruction": "Um item deR$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
-              "voiceKey": "zappy-educacao-financeira-2b70d9d789595c792cd7",
+              "instruction": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+              "voiceKey": "zappy-educacao-financeira-2 b 70 d 9 d 789595 c 792 cd 7",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -702,7 +702,7 @@
       "key": "olitef-construtor-intermediario-autoral-juros-simples",
       "title": "O valor inicial como referência",
       "concept": "juros-simples",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a05-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -728,8 +728,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
-            "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
+            "instruction": "zappy-educacao-financeira-aaefaddbf 9 c 4 ec 00 e 41 a",
+            "feedback": "zappy-educacao-financeira-e 1 a 663932274 b 7 ee 106 f"
           },
           "spokenInstructionChunks": [
             "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?"
@@ -738,7 +738,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-juros-simples-q1-etapa-1",
               "instruction": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
+              "voiceKey": "zappy-educacao-financeira-aaefaddbf 9 c 4 ec 00 e 41 a",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -765,8 +765,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
-            "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
+            "instruction": "zappy-educacao-financeira-aaefaddbf 9 c 4 ec 00 e 41 a",
+            "feedback": "zappy-educacao-financeira-e 1 a 663932274 b 7 ee 106 f"
           },
           "spokenInstructionChunks": [
             "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?"
@@ -775,7 +775,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-juros-simples-q2-etapa-1",
               "instruction": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
+              "voiceKey": "zappy-educacao-financeira-aaefaddbf 9 c 4 ec 00 e 41 a",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -800,7 +800,7 @@
       "key": "olitef-construtor-intermediario-autoral-juros-compostos",
       "title": "Quando os juros entram na base",
       "concept": "juros-compostos",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a05-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -826,8 +826,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
-            "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
+            "instruction": "zappy-educacao-financeira-aaefaddbf 9 c 4 ec 00 e 41 a",
+            "feedback": "zappy-educacao-financeira-e 1 a 663932274 b 7 ee 106 f"
           },
           "spokenInstructionChunks": [
             "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?"
@@ -836,7 +836,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-juros-compostos-q1-etapa-1",
               "instruction": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
+              "voiceKey": "zappy-educacao-financeira-aaefaddbf 9 c 4 ec 00 e 41 a",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -863,8 +863,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
-            "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
+            "instruction": "zappy-educacao-financeira-aaefaddbf 9 c 4 ec 00 e 41 a",
+            "feedback": "zappy-educacao-financeira-e 1 a 663932274 b 7 ee 106 f"
           },
           "spokenInstructionChunks": [
             "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?"
@@ -873,7 +873,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-juros-compostos-q2-etapa-1",
               "instruction": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
+              "voiceKey": "zappy-educacao-financeira-aaefaddbf 9 c 4 ec 00 e 41 a",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -898,7 +898,7 @@
       "key": "olitef-construtor-intermediario-autoral-credito",
       "title": "Uma parcela faz parte de um compromisso",
       "concept": "credito",
-      "macro": "MA01/MT04",
+      "macro": "MA 01/MT 04",
       "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a06-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -916,8 +916,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-3c88a954240a6a93e832",
-            "feedback": "zappy-educacao-financeira-d73fb0583c489c3f5c6a"
+            "instruction": "zappy-educacao-financeira-3 c 88 a 954240 a 6 a 93 e 832",
+            "feedback": "zappy-educacao-financeira-d 73 fb 0583 c 489 c 3 f 5 c 6 a"
           },
           "spokenInstructionChunks": [
             "Um item custa 180 reais à vista ou 4 parcelas de 50. Qual é o custo adicional nominal do parcelamento?"
@@ -926,7 +926,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-credito-q1-etapa-1",
               "instruction": "Um item custa 180 reais à vista ou 4 parcelas de 50. Qual é o custo adicional nominal do parcelamento?",
-              "voiceKey": "zappy-educacao-financeira-3c88a954240a6a93e832",
+              "voiceKey": "zappy-educacao-financeira-3 c 88 a 954240 a 6 a 93 e 832",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -945,8 +945,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-21eef167eea2f35a0e2d",
-            "feedback": "zappy-educacao-financeira-6adb65b972c4251fa814"
+            "instruction": "zappy-educacao-financeira-21 eef 167 eea 2 f 35 a 0 e 2 d",
+            "feedback": "zappy-educacao-financeira-6 adb 65 b 972 c 4251 fa 814"
           },
           "spokenInstructionChunks": [
             "Um item custa 200 reais à vista ou 4 parcelas de 60. Qual é o custo adicional nominal do parcelamento?"
@@ -955,7 +955,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-credito-q2-etapa-1",
               "instruction": "Um item custa 200 reais à vista ou 4 parcelas de 60. Qual é o custo adicional nominal do parcelamento?",
-              "voiceKey": "zappy-educacao-financeira-21eef167eea2f35a0e2d",
+              "voiceKey": "zappy-educacao-financeira-21 eef 167 eea 2 f 35 a 0 e 2 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -980,7 +980,7 @@
       "key": "olitef-construtor-intermediario-autoral-inflacao",
       "title": "O mesmo dinheiro compra a mesma coisa?",
       "concept": "inflacao",
-      "macro": "MA01/MT03",
+      "macro": "MA 01/MT 03",
       "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a06-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1006,8 +1006,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4f4577521000de1c0224",
-            "feedback": "zappy-educacao-financeira-53561614314633ff395f"
+            "instruction": "zappy-educacao-financeira-4 f 4577521000 de 1 c 0224",
+            "feedback": "zappy-educacao-financeira-53561614314633 ff 395 f"
           },
           "spokenInstructionChunks": [
             "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?"
@@ -1016,7 +1016,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-inflacao-q1-etapa-1",
               "instruction": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
-              "voiceKey": "zappy-educacao-financeira-4f4577521000de1c0224",
+              "voiceKey": "zappy-educacao-financeira-4 f 4577521000 de 1 c 0224",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1043,8 +1043,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4f4577521000de1c0224",
-            "feedback": "zappy-educacao-financeira-53561614314633ff395f"
+            "instruction": "zappy-educacao-financeira-4 f 4577521000 de 1 c 0224",
+            "feedback": "zappy-educacao-financeira-53561614314633 ff 395 f"
           },
           "spokenInstructionChunks": [
             "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?"
@@ -1053,7 +1053,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-inflacao-q2-etapa-1",
               "instruction": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
-              "voiceKey": "zappy-educacao-financeira-4f4577521000de1c0224",
+              "voiceKey": "zappy-educacao-financeira-4 f 4577521000 de 1 c 0224",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1078,7 +1078,7 @@
       "key": "olitef-construtor-intermediario-autoral-selic",
       "title": "A taxa de referência e o Copom",
       "concept": "selic",
-      "macro": "MA01/MT03",
+      "macro": "MA 01/MT 03",
       "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a07-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1104,8 +1104,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-bffb2807dc9744f4abff",
-            "feedback": "zappy-educacao-financeira-d2c0cd17b050f1ef43ab"
+            "instruction": "zappy-educacao-financeira-bffb 2807 dc 9744 f 4 abff",
+            "feedback": "zappy-educacao-financeira-d 2 c 0 cd 17 b 050 f 1 ef 43 ab"
           },
           "spokenInstructionChunks": [
             "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?"
@@ -1114,7 +1114,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-selic-q1-etapa-1",
               "instruction": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?",
-              "voiceKey": "zappy-educacao-financeira-bffb2807dc9744f4abff",
+              "voiceKey": "zappy-educacao-financeira-bffb 2807 dc 9744 f 4 abff",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1137,8 +1137,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d442868a60551661f257",
-            "feedback": "zappy-educacao-financeira-d2c0cd17b050f1ef43ab"
+            "instruction": "zappy-educacao-financeira-d 442868 a 60551661 f 257",
+            "feedback": "zappy-educacao-financeira-d 2 c 0 cd 17 b 050 f 1 ef 43 ab"
           },
           "spokenInstructionChunks": [
             "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1147,7 +1147,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-selic-q2-etapa-1",
               "instruction": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-d442868a60551661f257",
+              "voiceKey": "zappy-educacao-financeira-d 442868 a 60551661 f 257",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1172,7 +1172,7 @@
       "key": "olitef-construtor-intermediario-autoral-pib",
       "title": "Produção não conta toda a história",
       "concept": "pib",
-      "macro": "MA01/MT03",
+      "macro": "MA 01/MT 03",
       "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a07-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1198,8 +1198,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-f63bccc4c7618784ebf0",
-            "feedback": "zappy-educacao-financeira-1484f19f04f813a0fc4e"
+            "instruction": "zappy-educacao-financeira-f 63 bccc 4 c 7618784 ebf 0",
+            "feedback": "zappy-educacao-financeira-1484 f 19 f 04 f 813 a 0 fc 4 e"
           },
           "spokenInstructionChunks": [
             "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?"
@@ -1208,7 +1208,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-pib-q1-etapa-1",
               "instruction": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?",
-              "voiceKey": "zappy-educacao-financeira-f63bccc4c7618784ebf0",
+              "voiceKey": "zappy-educacao-financeira-f 63 bccc 4 c 7618784 ebf 0",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1231,8 +1231,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-ce7d00d001f5efd7a91e",
-            "feedback": "zappy-educacao-financeira-1484f19f04f813a0fc4e"
+            "instruction": "zappy-educacao-financeira-ce 7 d 00 d 001 f 5 efd 7 a 91 e",
+            "feedback": "zappy-educacao-financeira-1484 f 19 f 04 f 813 a 0 fc 4 e"
           },
           "spokenInstructionChunks": [
             "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1241,7 +1241,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-pib-q2-etapa-1",
               "instruction": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-ce7d00d001f5efd7a91e",
+              "voiceKey": "zappy-educacao-financeira-ce 7 d 00 d 001 f 5 efd 7 a 91 e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1266,7 +1266,7 @@
       "key": "olitef-construtor-intermediario-autoral-poupar",
       "title": "Guardar, investir e ter um objetivo",
       "concept": "poupar",
-      "macro": "MA02/MT01",
+      "macro": "MA 02/MT 01",
       "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a08-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1292,8 +1292,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-387bb8063009e3448710",
-            "feedback": "zappy-educacao-financeira-e54babf116cb1bbfebb8"
+            "instruction": "zappy-educacao-financeira-387 bb 8063009 e 3448710",
+            "feedback": "zappy-educacao-financeira-e 54 babf 116 cb 1 bbfebb 8"
           },
           "spokenInstructionChunks": [
             "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?"
@@ -1302,7 +1302,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-poupar-q1-etapa-1",
               "instruction": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?",
-              "voiceKey": "zappy-educacao-financeira-387bb8063009e3448710",
+              "voiceKey": "zappy-educacao-financeira-387 bb 8063009 e 3448710",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1325,8 +1325,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-70eb22d295af824be24d",
-            "feedback": "zappy-educacao-financeira-e54babf116cb1bbfebb8"
+            "instruction": "zappy-educacao-financeira-70 eb 22 d 295 af 824 be 24 d",
+            "feedback": "zappy-educacao-financeira-e 54 babf 116 cb 1 bbfebb 8"
           },
           "spokenInstructionChunks": [
             "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1335,7 +1335,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-poupar-q2-etapa-1",
               "instruction": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-70eb22d295af824be24d",
+              "voiceKey": "zappy-educacao-financeira-70 eb 22 d 295 af 824 be 24 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1360,7 +1360,7 @@
       "key": "olitef-construtor-intermediario-autoral-risco",
       "title": "Risco, retorno, prazo e liquidez",
       "concept": "risco",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a08-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1386,8 +1386,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-ae9231448dd35d3d3220",
-            "feedback": "zappy-educacao-financeira-539ab4bc04a61b35e5df"
+            "instruction": "zappy-educacao-financeira-ae 9231448 dd 35 d 3 d 3220",
+            "feedback": "zappy-educacao-financeira-539 ab 4 bc 04 a 61 b 35 e 5 df"
           },
           "spokenInstructionChunks": [
             "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?"
@@ -1396,7 +1396,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-risco-q1-etapa-1",
               "instruction": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?",
-              "voiceKey": "zappy-educacao-financeira-ae9231448dd35d3d3220",
+              "voiceKey": "zappy-educacao-financeira-ae 9231448 dd 35 d 3 d 3220",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1419,8 +1419,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-ac010ca51a45e4ec4c63",
-            "feedback": "zappy-educacao-financeira-539ab4bc04a61b35e5df"
+            "instruction": "zappy-educacao-financeira-ac 010 ca 51 a 45 e 4 ec 4 c 63",
+            "feedback": "zappy-educacao-financeira-539 ab 4 bc 04 a 61 b 35 e 5 df"
           },
           "spokenInstructionChunks": [
             "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1429,7 +1429,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-risco-q2-etapa-1",
               "instruction": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-ac010ca51a45e4ec4c63",
+              "voiceKey": "zappy-educacao-financeira-ac 010 ca 51 a 45 e 4 ec 4 c 63",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1454,7 +1454,7 @@
       "key": "olitef-construtor-intermediario-autoral-renda-fixa",
       "title": "O que fica combinado na renda fixa?",
       "concept": "renda-fixa",
-      "macro": "MA02/MT01",
+      "macro": "MA 02/MT 01",
       "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a09-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1476,12 +1476,12 @@
             "O resultado exato em reais, sem saber indicador ou capital.": "Reveja esta relação: Pós-fixado não significa ausência de regra.",
             "A regra contratada, embora o resultado dependa do indicador.": "Isso. Pós-fixado não significa ausência de regra."
           },
-          "promptAudioText": "A regra diz 100%de um indicador que muda. O que é conhecido antes?",
+          "promptAudioText": "A regra diz 100% de um indicador que muda. O que é conhecido antes?",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-8cf6db73d33f7508a43c",
-            "feedback": "zappy-educacao-financeira-432199f3a448aa23dd78"
+            "instruction": "zappy-educacao-financeira-8 cf 6 db 73 d 33 f 7508 a 43 c",
+            "feedback": "zappy-educacao-financeira-432199 f 3 a 448 aa 23 dd 78"
           },
           "spokenInstructionChunks": [
             "A regra diz 100% de um indicador que muda. O que é conhecido antes?"
@@ -1490,7 +1490,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-renda-fixa-q1-etapa-1",
               "instruction": "A regra diz 100% de um indicador que muda. O que é conhecido antes?",
-              "voiceKey": "zappy-educacao-financeira-8cf6db73d33f7508a43c",
+              "voiceKey": "zappy-educacao-financeira-8 cf 6 db 73 d 33 f 7508 a 43 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1509,12 +1509,12 @@
           ],
           "access": "Aceitar fala, áudio, desenho, demonstração ou escrita; registrar o apoio de leitura utilizado.",
           "key": "olitef-construtor-intermediario-autoral-renda-fixa-q2",
-          "promptAudioText": "A regra diz 100%de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+          "promptAudioText": "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-0ab10cd2507cd4dc97ed",
-            "feedback": "zappy-educacao-financeira-432199f3a448aa23dd78"
+            "instruction": "zappy-educacao-financeira-0 ab 10 cd 2507 cd 4 dc 97 ed",
+            "feedback": "zappy-educacao-financeira-432199 f 3 a 448 aa 23 dd 78"
           },
           "spokenInstructionChunks": [
             "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1523,7 +1523,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-renda-fixa-q2-etapa-1",
               "instruction": "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-0ab10cd2507cd4dc97ed",
+              "voiceKey": "zappy-educacao-financeira-0 ab 10 cd 2507 cd 4 dc 97 ed",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1548,7 +1548,7 @@
       "key": "olitef-construtor-intermediario-autoral-indexadores",
       "title": "CDI, IPCA e comparações de rendimento",
       "concept": "indexadores",
-      "macro": "MA02/MT01",
+      "macro": "MA 02/MT 01",
       "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a09-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1574,8 +1574,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-1ff574d1ac7923c10413",
-            "feedback": "zappy-educacao-financeira-a44f38bf9d4f78fce18a"
+            "instruction": "zappy-educacao-financeira-1 ff 574 d 1 ac 7923 c 10413",
+            "feedback": "zappy-educacao-financeira-a 44 f 38 bf 9 d 4 f 78 fce 18 a"
           },
           "spokenInstructionChunks": [
             "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir?"
@@ -1584,7 +1584,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-indexadores-q1-etapa-1",
               "instruction": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir?",
-              "voiceKey": "zappy-educacao-financeira-1ff574d1ac7923c10413",
+              "voiceKey": "zappy-educacao-financeira-1 ff 574 d 1 ac 7923 c 10413",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1607,8 +1607,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-8577f7ee58b04ab97ebd",
-            "feedback": "zappy-educacao-financeira-a44f38bf9d4f78fce18a"
+            "instruction": "zappy-educacao-financeira-8577 f 7 ee 58 b 04 ab 97 ebd",
+            "feedback": "zappy-educacao-financeira-a 44 f 38 bf 9 d 4 f 78 fce 18 a"
           },
           "spokenInstructionChunks": [
             "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1617,7 +1617,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-indexadores-q2-etapa-1",
               "instruction": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-8577f7ee58b04ab97ebd",
+              "voiceKey": "zappy-educacao-financeira-8577 f 7 ee 58 b 04 ab 97 ebd",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1642,7 +1642,7 @@
       "key": "olitef-construtor-intermediario-autoral-poupanca",
       "title": "Poupar é uma ação; poupança é um produto",
       "concept": "poupanca",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a10-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1668,8 +1668,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7ada3784cda703187986",
-            "feedback": "zappy-educacao-financeira-95d8193316667bee0f34"
+            "instruction": "zappy-educacao-financeira-7 ada 3784 cda 703187986",
+            "feedback": "zappy-educacao-financeira-95 d 8193316667 bee 0 f 34"
           },
           "spokenInstructionChunks": [
             "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?"
@@ -1678,7 +1678,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-poupanca-q1-etapa-1",
               "instruction": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?",
-              "voiceKey": "zappy-educacao-financeira-7ada3784cda703187986",
+              "voiceKey": "zappy-educacao-financeira-7 ada 3784 cda 703187986",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1701,8 +1701,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4f4c6afc90883100a9f0",
-            "feedback": "zappy-educacao-financeira-95d8193316667bee0f34"
+            "instruction": "zappy-educacao-financeira-4 f 4 c 6 afc 90883100 a 9 f 0",
+            "feedback": "zappy-educacao-financeira-95 d 8193316667 bee 0 f 34"
           },
           "spokenInstructionChunks": [
             "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1711,7 +1711,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-poupanca-q2-etapa-1",
               "instruction": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-4f4c6afc90883100a9f0",
+              "voiceKey": "zappy-educacao-financeira-4 f 4 c 6 afc 90883100 a 9 f 0",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1736,7 +1736,7 @@
       "key": "olitef-construtor-intermediario-autoral-titulos-publicos",
       "title": "Os títulos do Tesouro e seus objetivos",
       "concept": "titulos-publicos",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a10-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1762,8 +1762,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7f591928c9b946a7d134",
-            "feedback": "zappy-educacao-financeira-a0288a4b2c52d87b8650"
+            "instruction": "zappy-educacao-financeira-7 f 591928 c 9 b 946 a 7 d 134",
+            "feedback": "zappy-educacao-financeira-a 0288 a 4 b 2 c 52 d 87 b 8650"
           },
           "spokenInstructionChunks": [
             "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?"
@@ -1772,7 +1772,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-titulos-publicos-q1-etapa-1",
               "instruction": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?",
-              "voiceKey": "zappy-educacao-financeira-7f591928c9b946a7d134",
+              "voiceKey": "zappy-educacao-financeira-7 f 591928 c 9 b 946 a 7 d 134",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1795,8 +1795,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-3295863b14ea7557f853",
-            "feedback": "zappy-educacao-financeira-a0288a4b2c52d87b8650"
+            "instruction": "zappy-educacao-financeira-3295863 b 14 ea 7557 f 853",
+            "feedback": "zappy-educacao-financeira-a 0288 a 4 b 2 c 52 d 87 b 8650"
           },
           "spokenInstructionChunks": [
             "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1805,7 +1805,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-titulos-publicos-q2-etapa-1",
               "instruction": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-3295863b14ea7557f853",
+              "voiceKey": "zappy-educacao-financeira-3295863 b 14 ea 7557 f 853",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1830,7 +1830,7 @@
       "key": "olitef-construtor-intermediario-autoral-cdb",
       "title": "Quem recebe o empréstimo?",
       "concept": "cdb",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a11-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1856,8 +1856,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-6e0cc5236b579c51fb07",
-            "feedback": "zappy-educacao-financeira-d7e6309d799ec8f1dc81"
+            "instruction": "zappy-educacao-financeira-6 e 0 cc 5236 b 579 c 51 fb 07",
+            "feedback": "zappy-educacao-financeira-d 7 e 6309 d 799 ec 8 f 1 dc 81"
           },
           "spokenInstructionChunks": [
             "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?"
@@ -1866,7 +1866,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-cdb-q1-etapa-1",
               "instruction": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?",
-              "voiceKey": "zappy-educacao-financeira-6e0cc5236b579c51fb07",
+              "voiceKey": "zappy-educacao-financeira-6 e 0 cc 5236 b 579 c 51 fb 07",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1889,8 +1889,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7280372d2a4a2bf09a95",
-            "feedback": "zappy-educacao-financeira-d7e6309d799ec8f1dc81"
+            "instruction": "zappy-educacao-financeira-7280372 d 2 a 4 a 2 bf 09 a 95",
+            "feedback": "zappy-educacao-financeira-d 7 e 6309 d 799 ec 8 f 1 dc 81"
           },
           "spokenInstructionChunks": [
             "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1899,7 +1899,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-cdb-q2-etapa-1",
               "instruction": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-7280372d2a4a2bf09a95",
+              "voiceKey": "zappy-educacao-financeira-7280372 d 2 a 4 a 2 bf 09 a 95",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1924,7 +1924,7 @@
       "key": "olitef-construtor-intermediario-autoral-garantias",
       "title": "Proteção tem cobertura e limite",
       "concept": "garantias",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a11-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -1950,8 +1950,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d5d4dcf30aca315af391",
-            "feedback": "zappy-educacao-financeira-792c4a8245a56146043f"
+            "instruction": "zappy-educacao-financeira-d 5 d 4 dcf 30 aca 315 af 391",
+            "feedback": "zappy-educacao-financeira-792 c 4 a 8245 a 56146043 f"
           },
           "spokenInstructionChunks": [
             "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?"
@@ -1960,7 +1960,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-garantias-q1-etapa-1",
               "instruction": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?",
-              "voiceKey": "zappy-educacao-financeira-d5d4dcf30aca315af391",
+              "voiceKey": "zappy-educacao-financeira-d 5 d 4 dcf 30 aca 315 af 391",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1983,8 +1983,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-41c23e752b2d26ced8c0",
-            "feedback": "zappy-educacao-financeira-792c4a8245a56146043f"
+            "instruction": "zappy-educacao-financeira-41 c 23 e 752 b 2 d 26 ced 8 c 0",
+            "feedback": "zappy-educacao-financeira-792 c 4 a 8245 a 56146043 f"
           },
           "spokenInstructionChunks": [
             "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -1993,7 +1993,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-garantias-q2-etapa-1",
               "instruction": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-41c23e752b2d26ced8c0",
+              "voiceKey": "zappy-educacao-financeira-41 c 23 e 752 b 2 d 26 ced 8 c 0",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2018,7 +2018,7 @@
       "key": "olitef-construtor-intermediario-autoral-acoes",
       "title": "Emprestar e ser sócio são papéis diferentes",
       "concept": "acoes",
-      "macro": "MA03/MT01",
+      "macro": "MA 03/MT 01",
       "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a12-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -2036,8 +2036,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-33c8619ee03e91b5fffd",
-            "feedback": "zappy-educacao-financeira-2a2261afc93590100709"
+            "instruction": "zappy-educacao-financeira-33 c 8619 ee 03 e 91 b 5 fffd",
+            "feedback": "zappy-educacao-financeira-2 a 2261 afc 93590100709"
           },
           "spokenInstructionChunks": [
             "Uma participação custou 50, distribuiu 6 e foi vendida por 46. Qual o resultado bruto, sem custos?"
@@ -2046,7 +2046,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-acoes-q1-etapa-1",
               "instruction": "Uma participação custou 50, distribuiu 6 e foi vendida por 46. Qual o resultado bruto, sem custos?",
-              "voiceKey": "zappy-educacao-financeira-33c8619ee03e91b5fffd",
+              "voiceKey": "zappy-educacao-financeira-33 c 8619 ee 03 e 91 b 5 fffd",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2065,8 +2065,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4fa1b906fd2de3d3c91a",
-            "feedback": "zappy-educacao-financeira-2a2261afc93590100709"
+            "instruction": "zappy-educacao-financeira-4 fa 1 b 906 fd 2 de 3 d 3 c 91 a",
+            "feedback": "zappy-educacao-financeira-2 a 2261 afc 93590100709"
           },
           "spokenInstructionChunks": [
             "Uma participação custou 60, distribuiu 8 e foi vendida por 56. Qual o resultado bruto, sem custos?"
@@ -2075,7 +2075,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-acoes-q2-etapa-1",
               "instruction": "Uma participação custou 60, distribuiu 8 e foi vendida por 56. Qual o resultado bruto, sem custos?",
-              "voiceKey": "zappy-educacao-financeira-4fa1b906fd2de3d3c91a",
+              "voiceKey": "zappy-educacao-financeira-4 fa 1 b 906 fd 2 de 3 d 3 c 91 a",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2100,7 +2100,7 @@
       "key": "olitef-construtor-intermediario-autoral-bolsa",
       "title": "Bolsa, índices e diferentes fundos",
       "concept": "bolsa",
-      "macro": "MA03/MT02–03",
+      "macro": "MA 03/MT 02–03",
       "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a12-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -2126,8 +2126,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-58bde579e1b9607c73f6",
-            "feedback": "zappy-educacao-financeira-abfe734e598f77d6b808"
+            "instruction": "zappy-educacao-financeira-58 bde 579 e 1 b 9607 c 73 f 6",
+            "feedback": "zappy-educacao-financeira-abfe 734 e 598 f 77 d 6 b 808"
           },
           "spokenInstructionChunks": [
             "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?"
@@ -2136,7 +2136,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-bolsa-q1-etapa-1",
               "instruction": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?",
-              "voiceKey": "zappy-educacao-financeira-58bde579e1b9607c73f6",
+              "voiceKey": "zappy-educacao-financeira-58 bde 579 e 1 b 9607 c 73 f 6",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2159,8 +2159,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-e611c16b576b9369167f",
-            "feedback": "zappy-educacao-financeira-abfe734e598f77d6b808"
+            "instruction": "zappy-educacao-financeira-e 611 c 16 b 576 b 9369167 f",
+            "feedback": "zappy-educacao-financeira-abfe 734 e 598 f 77 d 6 b 808"
           },
           "spokenInstructionChunks": [
             "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -2169,7 +2169,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-bolsa-q2-etapa-1",
               "instruction": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-e611c16b576b9369167f",
+              "voiceKey": "zappy-educacao-financeira-e 611 c 16 b 576 b 9369167 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2194,7 +2194,7 @@
       "key": "olitef-construtor-intermediario-autoral-digital",
       "title": "Ofertas, pressão e proteção dos dados",
       "concept": "digital",
-      "macro": "MA01/MT04; transversal",
+      "macro": "MA 01/MT 04; transversal",
       "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a13-p01",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -2220,8 +2220,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-39536e68fd504a7660b4",
-            "feedback": "zappy-educacao-financeira-35cb24254fd9f0681321"
+            "instruction": "zappy-educacao-financeira-39536 e 68 fd 504 a 7660 b 4",
+            "feedback": "zappy-educacao-financeira-35 cb 24254 fd 9 f 0681321"
           },
           "spokenInstructionChunks": [
             "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?"
@@ -2230,7 +2230,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-digital-q1-etapa-1",
               "instruction": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?",
-              "voiceKey": "zappy-educacao-financeira-39536e68fd504a7660b4",
+              "voiceKey": "zappy-educacao-financeira-39536 e 68 fd 504 a 7660 b 4",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2253,8 +2253,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9cf66cd52fbf638ff07e",
-            "feedback": "zappy-educacao-financeira-35cb24254fd9f0681321"
+            "instruction": "zappy-educacao-financeira-9 cf 66 cd 52 fbf 638 ff 07 e",
+            "feedback": "zappy-educacao-financeira-35 cb 24254 fd 9 f 0681321"
           },
           "spokenInstructionChunks": [
             "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -2263,7 +2263,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-digital-q2-etapa-1",
               "instruction": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-9cf66cd52fbf638ff07e",
+              "voiceKey": "zappy-educacao-financeira-9 cf 66 cd 52 fbf 638 ff 07 e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2288,7 +2288,7 @@
       "key": "olitef-construtor-intermediario-autoral-prova",
       "title": "Como pensar e conferir suas respostas",
       "concept": "prova",
-      "macro": "Transversal: MA01–MA03",
+      "macro": "Transversal: MA 01–MA 03",
       "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a13-p02",
       "supports": "Separar instrução, tentativa e conferência. Deixar regras e valores visíveis; ligar desenho, tabela e conta progressivamente. Permitir explicar por áudio ou demonstração.",
@@ -2314,8 +2314,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cc98ba2dfefdbb6e7fb7",
-            "feedback": "zappy-educacao-financeira-e866832bd551e526512d"
+            "instruction": "zappy-educacao-financeira-cc 98 ba 2 dfefdbb 6 e 7 fb 7",
+            "feedback": "zappy-educacao-financeira-e 866832 bd 551 e 526512 d"
           },
           "spokenInstructionChunks": [
             "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?"
@@ -2324,7 +2324,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-prova-q1-etapa-1",
               "instruction": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?",
-              "voiceKey": "zappy-educacao-financeira-cc98ba2dfefdbb6e7fb7",
+              "voiceKey": "zappy-educacao-financeira-cc 98 ba 2 dfefdbb 6 e 7 fb 7",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2347,8 +2347,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-b7fe506f2d95c464c6b6",
-            "feedback": "zappy-educacao-financeira-e866832bd551e526512d"
+            "instruction": "zappy-educacao-financeira-b 7 fe 506 f 2 d 95 c 464 c 6 b 6",
+            "feedback": "zappy-educacao-financeira-e 866832 bd 551 e 526512 d"
           },
           "spokenInstructionChunks": [
             "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão."
@@ -2357,7 +2357,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-prova-q2-etapa-1",
               "instruction": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-              "voiceKey": "zappy-educacao-financeira-b7fe506f2d95c464c6b6",
+              "voiceKey": "zappy-educacao-financeira-b 7 fe 506 f 2 d 95 c 464 c 6 b 6",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2383,7 +2383,7 @@
       "title": "Instituições e supervisão",
       "concept": "pagamentos",
       "microtopicExtension": true,
-      "macro": "MA01/MT01",
+      "macro": "MA 01/MT 01",
       "objective": "Distinguir funções e condições: Instituições e supervisão",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a01-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -2409,8 +2409,8 @@
           },
           "promptAudioText": "Um quadro mostra Banco Central, CVM, Susep e Previc em campos diferentes. Podemos trocar todos os nomes sem mudar a informação?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-02ab5d6118c7784a3645",
-            "feedback": "zappy-educacao-financeira-8bd81d9f0a803c6d2592"
+            "instruction": "zappy-educacao-financeira-02 ab 5 d 6118 c 7784 a 3645",
+            "feedback": "zappy-educacao-financeira-8 bd 81 d 9 f 0 a 803 c 6 d 2592"
           },
           "spokenInstructionChunks": [
             "Um quadro mostra Banco Central, CVM, Susep e Previc em campos diferentes. Podemos trocar todos os nomes sem mudar a informação?"
@@ -2419,7 +2419,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-01-q1-etapa-1",
               "instruction": "Um quadro mostra Banco Central, CVM, Susep e Previc em campos diferentes. Podemos trocar todos os nomes sem mudar a informação?",
-              "voiceKey": "zappy-educacao-financeira-02ab5d6118c7784a3645",
+              "voiceKey": "zappy-educacao-financeira-02 ab 5 d 6118 c 7784 a 3645",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2441,8 +2441,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-e5bd650519a53e8a25de"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-e 5 bd 650519 a 53 e 8 a 25 de"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -2451,7 +2451,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-01-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2477,7 +2477,7 @@
       "title": "A referência de uma regra",
       "concept": "indexadores",
       "microtopicExtension": true,
-      "macro": "MA02/MT01",
+      "macro": "MA 02/MT 01",
       "objective": "Distinguir funções e condições: A referência de uma regra",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a09-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -2503,8 +2503,8 @@
           },
           "promptAudioText": "Um cartão usa CDI como referência de juros; outro usa IPCA ligado à inflação. Os dois respondem à mesma pergunta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-1272ea641e9833186ff2",
-            "feedback": "zappy-educacao-financeira-6dafdaa015cfd35de98b"
+            "instruction": "zappy-educacao-financeira-1272 ea 641 e 9833186 ff 2",
+            "feedback": "zappy-educacao-financeira-6 dafdaa 015 cfd 35 de 98 b"
           },
           "spokenInstructionChunks": [
             "Um cartão usa CDI como referência de juros; outro usa IPCA ligado à inflação. Os dois respondem à mesma pergunta?"
@@ -2513,7 +2513,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-02-q1-etapa-1",
               "instruction": "Um cartão usa CDI como referência de juros; outro usa IPCA ligado à inflação. Os dois respondem à mesma pergunta?",
-              "voiceKey": "zappy-educacao-financeira-1272ea641e9833186ff2",
+              "voiceKey": "zappy-educacao-financeira-1272 ea 641 e 9833186 ff 2",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2535,8 +2535,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-e6c19bd9bfaee7a54b5d"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-e 6 c 19 bd 9 bfaee 7 a 54 b 5 d"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -2545,7 +2545,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-02-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2571,7 +2571,7 @@
       "title": "Acesso e crédito do rendimento",
       "concept": "poupanca",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Acesso e crédito do rendimento",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a10-p01",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -2597,8 +2597,8 @@
           },
           "promptAudioText": "Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-462d272100bd76698459",
-            "feedback": "zappy-educacao-financeira-84e660fcf23dacb2ceba"
+            "instruction": "zappy-educacao-financeira-462 d 272100 bd 76698459",
+            "feedback": "zappy-educacao-financeira-84 e 660 fcf 23 dacb 2 ceba"
           },
           "spokenInstructionChunks": [
             "Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido?"
@@ -2607,7 +2607,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-03-q1-etapa-1",
               "instruction": "Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido?",
-              "voiceKey": "zappy-educacao-financeira-462d272100bd76698459",
+              "voiceKey": "zappy-educacao-financeira-462 d 272100 bd 76698459",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2629,8 +2629,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-fc8ccf2bc8816f829308"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-fc 8 ccf 2 bc 8816 f 829308"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -2639,7 +2639,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-03-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2665,7 +2665,7 @@
       "title": "Selic, Prefixado e IPCA+",
       "concept": "titulos-publicos",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Selic, Prefixado e IPCA+",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a10-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -2691,8 +2691,8 @@
           },
           "promptAudioText": "Um cartão tem taxa definida; outro acompanha uma referência que pode mudar. Os valores futuros são conhecidos do mesmo modo?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-6b0e343ab46cc945eea9",
-            "feedback": "zappy-educacao-financeira-cd36d356065ad399f7fa"
+            "instruction": "zappy-educacao-financeira-6 b 0 e 343 ab 46 cc 945 eea 9",
+            "feedback": "zappy-educacao-financeira-cd 36 d 356065 ad 399 f 7 fa"
           },
           "spokenInstructionChunks": [
             "Um cartão tem taxa definida; outro acompanha uma referência que pode mudar. Os valores futuros são conhecidos do mesmo modo?"
@@ -2701,7 +2701,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-04-q1-etapa-1",
               "instruction": "Um cartão tem taxa definida; outro acompanha uma referência que pode mudar. Os valores futuros são conhecidos do mesmo modo?",
-              "voiceKey": "zappy-educacao-financeira-6b0e343ab46cc945eea9",
+              "voiceKey": "zappy-educacao-financeira-6 b 0 e 343 ab 46 cc 945 eea 9",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2723,8 +2723,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-e4c560dc8a97448c9e71"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-e 4 c 560 dc 8 a 97448 c 9 e 71"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -2733,7 +2733,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-04-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2759,7 +2759,7 @@
       "title": "Educa+ e RendA+",
       "concept": "titulos-publicos",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Educa+ e RendA+",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a10-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -2785,8 +2785,8 @@
           },
           "promptAudioText": "O quadro de consulta mostra pagamentos por 5 anos no Educa+e 20 no RendA+. São fluxos com a mesma duração?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-594a91e5b3745eaf87fc",
-            "feedback": "zappy-educacao-financeira-bbd131b73aa5b95a88c1"
+            "instruction": "zappy-educacao-financeira-594 a 91 e 5 b 3745 eaf 87 fc",
+            "feedback": "zappy-educacao-financeira-bbd 131 b 73 aa 5 b 95 a 88 c 1"
           },
           "spokenInstructionChunks": [
             "O quadro de consulta mostra pagamentos por 5 anos no Educa+e 20 no RendA+. São fluxos com a mesma duração?"
@@ -2795,7 +2795,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-05-q1-etapa-1",
               "instruction": "O quadro de consulta mostra pagamentos por 5 anos no Educa+e 20 no RendA+. São fluxos com a mesma duração?",
-              "voiceKey": "zappy-educacao-financeira-594a91e5b3745eaf87fc",
+              "voiceKey": "zappy-educacao-financeira-594 a 91 e 5 b 3745 eaf 87 fc",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2817,8 +2817,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-4ad635b285a770b3481b"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-4 ad 635 b 285 a 770 b 3481 b"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -2827,7 +2827,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-05-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2853,7 +2853,7 @@
       "title": "Tesouro Reserva e condições próprias",
       "concept": "titulos-publicos",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Tesouro Reserva e condições próprias",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a10-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -2879,8 +2879,8 @@
           },
           "promptAudioText": "Um material informa que o Tesouro Reserva tem condições próprias e janelas de manutenção. Podemos dizer que nunca existe uma interrupção?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-391310bce5651d303810",
-            "feedback": "zappy-educacao-financeira-fda42cfc9c748229423e"
+            "instruction": "zappy-educacao-financeira-391310 bce 5651 d 303810",
+            "feedback": "zappy-educacao-financeira-fda 42 cfc 9 c 748229423 e"
           },
           "spokenInstructionChunks": [
             "Um material informa que o Tesouro Reserva tem condições próprias e janelas de manutenção. Podemos dizer que nunca existe uma interrupção?"
@@ -2889,7 +2889,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-06-q1-etapa-1",
               "instruction": "Um material informa que o Tesouro Reserva tem condições próprias e janelas de manutenção. Podemos dizer que nunca existe uma interrupção?",
-              "voiceKey": "zappy-educacao-financeira-391310bce5651d303810",
+              "voiceKey": "zappy-educacao-financeira-391310 bce 5651 d 303810",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2911,8 +2911,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-c5355cb3a720da4e3589"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-c 5355 cb 3 a 720 da 4 e 3589"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -2921,7 +2921,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-06-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2947,7 +2947,7 @@
       "title": "LCI e LCA",
       "concept": "cdb",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: LCI e LCA",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a11-p01",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -2973,8 +2973,8 @@
           },
           "promptAudioText": "Um cartão representa LCI e outro representa propriedade de uma casa. Eles significam a mesma relação?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-767ed9248b3f7ddc125b",
-            "feedback": "zappy-educacao-financeira-eab23302e91c1695756b"
+            "instruction": "zappy-educacao-financeira-767 ed 9248 b 3 f 7 ddc 125 b",
+            "feedback": "zappy-educacao-financeira-eab 23302 e 91 c 1695756 b"
           },
           "spokenInstructionChunks": [
             "Um cartão representa LCI e outro representa propriedade de uma casa. Eles significam a mesma relação?"
@@ -2983,7 +2983,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-07-q1-etapa-1",
               "instruction": "Um cartão representa LCI e outro representa propriedade de uma casa. Eles significam a mesma relação?",
-              "voiceKey": "zappy-educacao-financeira-767ed9248b3f7ddc125b",
+              "voiceKey": "zappy-educacao-financeira-767 ed 9248 b 3 f 7 ddc 125 b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3005,8 +3005,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-b7edfa9c3c7af87a037e"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-b 7 edfa 9 c 3 c 7 af 87 a 037 e"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -3015,7 +3015,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-07-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3041,7 +3041,7 @@
       "title": "RDC, RDB e mecanismos de proteção",
       "concept": "cdb",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: RDC, RDB e mecanismos de proteção",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a11-p01",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3067,8 +3067,8 @@
           },
           "promptAudioText": "Um cartão de cooperativa diz RDC. Outro de depósito bancário diz RDB. Podemos tratar a troca de letras como informação irrelevante?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d055d7cb0fea59e1fd73",
-            "feedback": "zappy-educacao-financeira-3d0d91b53065e33be72f"
+            "instruction": "zappy-educacao-financeira-d 055 d 7 cb 0 fea 59 e 1 fd 73",
+            "feedback": "zappy-educacao-financeira-3 d 0 d 91 b 53065 e 33 be 72 f"
           },
           "spokenInstructionChunks": [
             "Um cartão de cooperativa diz RDC. Outro de depósito bancário diz RDB. Podemos tratar a troca de letras como informação irrelevante?"
@@ -3077,7 +3077,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-08-q1-etapa-1",
               "instruction": "Um cartão de cooperativa diz RDC. Outro de depósito bancário diz RDB. Podemos tratar a troca de letras como informação irrelevante?",
-              "voiceKey": "zappy-educacao-financeira-d055d7cb0fea59e1fd73",
+              "voiceKey": "zappy-educacao-financeira-d 055 d 7 cb 0 fea 59 e 1 fd 73",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3099,8 +3099,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-34d255d590a389283812"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-34 d 255 d 590 a 389283812"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -3109,7 +3109,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-08-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3135,7 +3135,7 @@
       "title": "Cobertura por produto e instituição",
       "concept": "garantias",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Cobertura por produto e instituição",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a11-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3161,8 +3161,8 @@
           },
           "promptAudioText": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-f72d2b75c0b6be1da502",
-            "feedback": "zappy-educacao-financeira-03890747312ebff875ee"
+            "instruction": "zappy-educacao-financeira-f 72 d 2 b 75 c 0 b 6 be 1 da 502",
+            "feedback": "zappy-educacao-financeira-03890747312 ebff 875 ee"
           },
           "spokenInstructionChunks": [
             "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária?"
@@ -3171,7 +3171,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-09-q1-etapa-1",
               "instruction": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária?",
-              "voiceKey": "zappy-educacao-financeira-f72d2b75c0b6be1da502",
+              "voiceKey": "zappy-educacao-financeira-f 72 d 2 b 75 c 0 b 6 be 1 da 502",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3193,8 +3193,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-a23930abd3e618e192eb"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-a 23930 abd 3 e 618 e 192 eb"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -3203,7 +3203,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-09-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3229,7 +3229,7 @@
       "title": "FII e Fiagro",
       "concept": "bolsa",
       "microtopicExtension": true,
-      "macro": "MA03/MT02–03",
+      "macro": "MA 03/MT 02–03",
       "objective": "Distinguir funções e condições: FII e Fiagro",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a12-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3255,8 +3255,8 @@
           },
           "promptAudioText": "Um fundo se liga a ativos imobiliários e outro às cadeias do agronegócio. Precisamos olhar a carteira para compreender sua proposta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-a63e71190020e91680b5",
-            "feedback": "zappy-educacao-financeira-bcc36d2cb857a3cf29ca"
+            "instruction": "zappy-educacao-financeira-a 63 e 71190020 e 91680 b 5",
+            "feedback": "zappy-educacao-financeira-bcc 36 d 2 cb 857 a 3 cf 29 ca"
           },
           "spokenInstructionChunks": [
             "Um fundo se liga a ativos imobiliários e outro às cadeias do agronegócio. Precisamos olhar a carteira para compreender sua proposta?"
@@ -3265,7 +3265,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-10-q1-etapa-1",
               "instruction": "Um fundo se liga a ativos imobiliários e outro às cadeias do agronegócio. Precisamos olhar a carteira para compreender sua proposta?",
-              "voiceKey": "zappy-educacao-financeira-a63e71190020e91680b5",
+              "voiceKey": "zappy-educacao-financeira-a 63 e 71190020 e 91680 b 5",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3287,8 +3287,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-33080790b0cc5762e27c"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-33080790 b 0 cc 5762 e 27 c"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -3297,7 +3297,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-10-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3323,7 +3323,7 @@
       "title": "ETF, BDR e ativo representado",
       "concept": "bolsa",
       "microtopicExtension": true,
-      "macro": "MA03/MT02–03",
+      "macro": "MA 03/MT 02–03",
       "objective": "Distinguir funções e condições: ETF, BDR e ativo representado",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a12-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3349,8 +3349,8 @@
           },
           "promptAudioText": "Um ETF acompanha índice de renda fixa, e outro acompanha ações. A palavra ETF torna as duas carteiras iguais?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9ee5a6524c86ea0eba6c",
-            "feedback": "zappy-educacao-financeira-99538c91562d8d1217d0"
+            "instruction": "zappy-educacao-financeira-9 ee 5 a 6524 c 86 ea 0 eba 6 c",
+            "feedback": "zappy-educacao-financeira-99538 c 91562 d 8 d 1217 d 0"
           },
           "spokenInstructionChunks": [
             "Um ETF acompanha índice de renda fixa, e outro acompanha ações. A palavra ETF torna as duas carteiras iguais?"
@@ -3359,7 +3359,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-11-q1-etapa-1",
               "instruction": "Um ETF acompanha índice de renda fixa, e outro acompanha ações. A palavra ETF torna as duas carteiras iguais?",
-              "voiceKey": "zappy-educacao-financeira-9ee5a6524c86ea0eba6c",
+              "voiceKey": "zappy-educacao-financeira-9 ee 5 a 6524 c 86 ea 0 eba 6 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3381,8 +3381,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-474e198a54a5a01fbcda"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-474 e 198 a 54 a 5 a 01 fbcda"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -3391,7 +3391,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-11-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3417,7 +3417,7 @@
       "title": "Preço, distribuição e resultado",
       "concept": "acoes",
       "microtopicExtension": true,
-      "macro": "MA03/MT01",
+      "macro": "MA 03/MT 01",
       "objective": "Distinguir funções e condições: Preço, distribuição e resultado",
       "prerequisiteVideoPart": "olitef-construtor-fundamentos-a12-p01",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3443,8 +3443,8 @@
           },
           "promptAudioText": "Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-e4d06379eaf81f27c6b2",
-            "feedback": "zappy-educacao-financeira-092ea355215d00818b35"
+            "instruction": "zappy-educacao-financeira-e 4 d 06379 eaf 81 f 27 c 6 b 2",
+            "feedback": "zappy-educacao-financeira-092 ea 355215 d 00818 b 35"
           },
           "spokenInstructionChunks": [
             "Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total?"
@@ -3453,7 +3453,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-12-q1-etapa-1",
               "instruction": "Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total?",
-              "voiceKey": "zappy-educacao-financeira-e4d06379eaf81f27c6b2",
+              "voiceKey": "zappy-educacao-financeira-e 4 d 06379 eaf 81 f 27 c 6 b 2",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3475,8 +3475,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Explique qual dado ou função sustenta a resposta da situação anterior.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
-            "feedback": "zappy-educacao-financeira-b1cc06fc735c0b2b5936"
+            "instruction": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
+            "feedback": "zappy-educacao-financeira-b 1 cc 06 fc 735 c 0 b 2 b 5936"
           },
           "spokenInstructionChunks": [
             "Explique qual dado ou função sustenta a resposta da situação anterior."
@@ -3485,7 +3485,7 @@
             {
               "key": "olitef-construtor-intermediario-autoral-distincao-12-q2-etapa-1",
               "instruction": "Explique qual dado ou função sustenta a resposta da situação anterior.",
-              "voiceKey": "zappy-educacao-financeira-9960df5cdbbb1270f9d1",
+              "voiceKey": "zappy-educacao-financeira-9960 df 5 cdbbb 1270 f 9 d 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3562,7 +3562,7 @@
     "control": "Ouvir",
     "autoplay": false,
     "voiceProvider": "ElevenLabs",
-    "productionState": "textos-prontos-sem-mp3",
+    "productionState": "textos-prontos-sem-mp 3",
     "nativeReference": "packages/member-shell/src/components/zappy-ouvir-button.tsx"
   },
   "didacticContract": {

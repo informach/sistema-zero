@@ -1,7 +1,7 @@
 {
   "key": "olitef-explorador-basico-autoral",
   "name": "Educação financeira • Explorador • Básico",
-  "internalAlignment": "OLITEF2027",
+  "internalAlignment": "OLITEF 2027",
   "ageBand": "explorador",
   "difficultyWithinBand": "basico",
   "state": "autoria-local-nao-publicada",
@@ -10,14 +10,14 @@
       "key": "olitef-explorador-basico-autoral-dinheiro",
       "title": "Para que existe dinheiro?",
       "concept": "dinheiro",
-      "macro": "MA01/MT01",
+      "macro": "MA 01/MT 01",
       "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a01-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??",
+          "prompt": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.",
           "options": [
             "Cria produtos quando é transferido.",
             "O dinheiro facilita trocas e comparação de preços.",
@@ -32,21 +32,21 @@
             "O dinheiro facilita trocas e comparação de preços.": "Isso. O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação.",
             "Só serve para ser guardado.": "Reveja esta relação: O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??",
+          "promptAudioText": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-c82ba0db68b9221b1c58",
-            "feedback": "zappy-educacao-financeira-b9fac791bfba3b2ac945"
+            "instruction": "zappy-educacao-financeira-c 82 ba 0 db 68 b 9221 b 1 c 58",
+            "feedback": "zappy-educacao-financeira-b 9 fac 791 bfba 3 b 2 ac 945"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??"
+            "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-dinheiro-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??",
-              "voiceKey": "zappy-educacao-financeira-c82ba0db68b9221b1c58",
+              "instruction": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-c 82 ba 0 db 68 b 9221 b 1 c 58",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -68,8 +68,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7fe6f235eb5600c87674",
-            "feedback": "zappy-educacao-financeira-3e1bc7d4dc4a390e554d"
+            "instruction": "zappy-educacao-financeira-7 fe 6 f 235 eb 5600 c 87674",
+            "feedback": "zappy-educacao-financeira-3 e 1 bc 7 d 4 dc 4 a 390 e 554 d"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -79,14 +79,14 @@
             {
               "key": "olitef-explorador-basico-autoral-dinheiro-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-dinheiro-q2-etapa-2",
               "instruction": "Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
-              "voiceKey": "zappy-educacao-financeira-e833f954cfea3d17c567",
+              "voiceKey": "zappy-educacao-financeira-e 833 f 954 cfea 3 d 17 c 567",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -111,14 +111,14 @@
       "key": "olitef-explorador-basico-autoral-pagamentos",
       "title": "Dinheiro, conta, Pix e instituições",
       "concept": "pagamentos",
-      "macro": "MA01/MT01",
+      "macro": "MA 01/MT 01",
       "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a01-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?",
+          "prompt": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.",
           "options": [
             "Um Pix movimenta valores entre contas.",
             "Um Pix cria uma nova receita para quem paga.",
@@ -133,21 +133,21 @@
             "Um Pix cria uma nova receita para quem paga.": "Reveja esta relação: Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação.",
             "Um Pix é sempre um investimento.": "Reveja esta relação: Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?",
+          "promptAudioText": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7c305c1a84e4f5c40429",
-            "feedback": "zappy-educacao-financeira-3c07d892be5766582f96"
+            "instruction": "zappy-educacao-financeira-7 c 305 c 1 a 84 e 4 f 5 c 40429",
+            "feedback": "zappy-educacao-financeira-3 c 07 d 892 be 5766582 f 96"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?"
+            "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-pagamentos-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?",
-              "voiceKey": "zappy-educacao-financeira-7c305c1a84e4f5c40429",
+              "instruction": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-7 c 305 c 1 a 84 e 4 f 5 c 40429",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -169,8 +169,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4b03441c4e5d8c100b63",
-            "feedback": "zappy-educacao-financeira-eeea4f0e3b68c8e4c89b"
+            "instruction": "zappy-educacao-financeira-4 b 03441 c 4 e 5 d 8 c 100 b 63",
+            "feedback": "zappy-educacao-financeira-eeea 4 f 0 e 3 b 68 c 8 e 4 c 89 b"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -181,21 +181,21 @@
             {
               "key": "olitef-explorador-basico-autoral-pagamentos-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-pagamentos-q2-etapa-2",
               "instruction": "Explique também este cuidado: Confundir banco comercial com Banco Central",
-              "voiceKey": "zappy-educacao-financeira-7425c919c98816998da7",
+              "voiceKey": "zappy-educacao-financeira-7425 c 919 c 98816998 da 7",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-pagamentos-q2-etapa-3",
               "instruction": "confundir crédito com renda.",
-              "voiceKey": "zappy-educacao-financeira-5a547749e84d3a6dc152",
+              "voiceKey": "zappy-educacao-financeira-5 a 547749 e 84 d 3 a 6 dc 152",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -220,14 +220,14 @@
       "key": "olitef-explorador-basico-autoral-necessidades",
       "title": "O que importa nesta escolha?",
       "concept": "necessidades",
-      "macro": "MA01/MT04",
+      "macro": "MA 01/MT 04",
       "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a02-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??",
+          "prompt": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.",
           "options": [
             "Todo objeto tem a mesma prioridade para todas as pessoas.",
             "Tudo que dá vontade de comprar é essencial.",
@@ -242,21 +242,21 @@
             "Tudo que dá vontade de comprar é essencial.": "Reveja esta relação: A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.",
             "A necessidade depende da situação e da finalidade.": "Isso. A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??",
+          "promptAudioText": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9bc51aaa61dde14bf5e8",
-            "feedback": "zappy-educacao-financeira-9cd81d8049767803baa2"
+            "instruction": "zappy-educacao-financeira-9 bc 51 aaa 61 dde 14 bf 5 e 8",
+            "feedback": "zappy-educacao-financeira-9 cd 81 d 8049767803 baa 2"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??"
+            "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-necessidades-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??",
-              "voiceKey": "zappy-educacao-financeira-9bc51aaa61dde14bf5e8",
+              "instruction": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-9 bc 51 aaa 61 dde 14 bf 5 e 8",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -278,8 +278,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7c9303c3f35df413bccf",
-            "feedback": "zappy-educacao-financeira-85196272c61c3afbab9d"
+            "instruction": "zappy-educacao-financeira-7 c 9303 c 3 f 35 df 413 bccf",
+            "feedback": "zappy-educacao-financeira-85196272 c 61 c 3 afbab 9 d"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -290,21 +290,21 @@
             {
               "key": "olitef-explorador-basico-autoral-necessidades-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-necessidades-q2-etapa-2",
               "instruction": "Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto",
-              "voiceKey": "zappy-educacao-financeira-1a1cdfb19b7e674dcc0e",
+              "voiceKey": "zappy-educacao-financeira-1 a 1 cdfb 19 b 7 e 674 dcc 0 e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-necessidades-q2-etapa-3",
               "instruction": "avaliar caráter pelo gasto.",
-              "voiceKey": "zappy-educacao-financeira-036a73ec6debe4acfd36",
+              "voiceKey": "zappy-educacao-financeira-036 a 73 ec 6 debe 4 acfd 36",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -329,14 +329,14 @@
       "key": "olitef-explorador-basico-autoral-orcamento",
       "title": "Entradas, saídas e saldo",
       "concept": "orcamento",
-      "macro": "MA01/MT04",
+      "macro": "MA 01/MT 04",
       "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a02-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?",
+          "prompt": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.",
           "options": [
             "O saldo compara entradas e saídas do mesmo período.",
             "O limite do cartão deve ser somado à receita.",
@@ -351,21 +351,21 @@
             "O limite do cartão deve ser somado à receita.": "Reveja esta relação: O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação.",
             "O saldo é sempre igual à receita.": "Reveja esta relação: O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?",
+          "promptAudioText": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-3c4d3fe2df9a4964c5fe",
-            "feedback": "zappy-educacao-financeira-8928b22a160443727f96"
+            "instruction": "zappy-educacao-financeira-3 c 4 d 3 fe 2 df 9 a 4964 c 5 fe",
+            "feedback": "zappy-educacao-financeira-8928 b 22 a 160443727 f 96"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?"
+            "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-orcamento-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?",
-              "voiceKey": "zappy-educacao-financeira-3c4d3fe2df9a4964c5fe",
+              "instruction": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-3 c 4 d 3 fe 2 df 9 a 4964 c 5 fe",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -387,8 +387,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-c7bdf8a1b61edd4d0807",
-            "feedback": "zappy-educacao-financeira-38bac968786ac9f3f2e8"
+            "instruction": "zappy-educacao-financeira-c 7 bdf 8 a 1 b 61 edd 4 d 0807",
+            "feedback": "zappy-educacao-financeira-38 bac 968786 ac 9 f 3 f 2 e 8"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -400,28 +400,28 @@
             {
               "key": "olitef-explorador-basico-autoral-orcamento-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-orcamento-q2-etapa-2",
               "instruction": "Explique também este cuidado: Somar limite do cartão às receitas",
-              "voiceKey": "zappy-educacao-financeira-11f43dbc1b551690c975",
+              "voiceKey": "zappy-educacao-financeira-11 f 43 dbc 1 b 551690 c 975",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-orcamento-q2-etapa-3",
               "instruction": "misturar mês e ano",
-              "voiceKey": "zappy-educacao-financeira-229adfead98a2575e3d7",
+              "voiceKey": "zappy-educacao-financeira-229 adfead 98 a 2575 e 3 d 7",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-orcamento-q2-etapa-4",
               "instruction": "confundir crédito em conta com renda.",
-              "voiceKey": "zappy-educacao-financeira-4299077a8e64d880f9f1",
+              "voiceKey": "zappy-educacao-financeira-4299077 a 8 e 64 d 880 f 9 f 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -446,14 +446,14 @@
       "key": "olitef-explorador-basico-autoral-precos",
       "title": "Comparar o que realmente se compra",
       "concept": "precos",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a03-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?",
+          "prompt": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.",
           "options": [
             "A menor etiqueta sempre representa o menor custo.",
             "Para comparar preço por unidade, considere quantidade e custo.",
@@ -468,21 +468,21 @@
             "Para comparar preço por unidade, considere quantidade e custo.": "Isso. Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.",
             "Embalagens diferentes contêm sempre a mesma quantidade.": "Reveja esta relação: Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?",
+          "promptAudioText": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4c0d93dbff9352486049",
-            "feedback": "zappy-educacao-financeira-13804ba239779f923e21"
+            "instruction": "zappy-educacao-financeira-4 c 0 d 93 dbff 9352486049",
+            "feedback": "zappy-educacao-financeira-13804 ba 239779 f 923 e 21"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?"
+            "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-precos-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?",
-              "voiceKey": "zappy-educacao-financeira-4c0d93dbff9352486049",
+              "instruction": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-4 c 0 d 93 dbff 9352486049",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -504,8 +504,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-a590aeb652c618a5b460",
-            "feedback": "zappy-educacao-financeira-30b322dc31c4ce656c72"
+            "instruction": "zappy-educacao-financeira-a 590 aeb 652 c 618 a 5 b 460",
+            "feedback": "zappy-educacao-financeira-30 b 322 dc 31 c 4 ce 656 c 72"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -516,21 +516,21 @@
             {
               "key": "olitef-explorador-basico-autoral-precos-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-precos-q2-etapa-2",
               "instruction": "Explique também este cuidado: Comparar embalagens sem comparar quantidade",
-              "voiceKey": "zappy-educacao-financeira-b1dd9b835d2eacafb8a1",
+              "voiceKey": "zappy-educacao-financeira-b 1 dd 9 b 835 d 2 eacafb 8 a 1",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-precos-q2-etapa-3",
               "instruction": "ignorar frete ou condição de promoção.",
-              "voiceKey": "zappy-educacao-financeira-ff4f9784510637da88a0",
+              "voiceKey": "zappy-educacao-financeira-ff 4 f 9784510637 da 88 a 0",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -555,14 +555,14 @@
       "key": "olitef-explorador-basico-autoral-metas",
       "title": "Quanto falta e em quanto tempo?",
       "concept": "metas",
-      "macro": "MA01/MT04",
+      "macro": "MA 01/MT 04",
       "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a03-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??",
+          "prompt": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.",
           "options": [
             "A meta deve ignorar o que já foi guardado.",
             "O valor já guardado reduz o que falta para uma meta.",
@@ -577,21 +577,21 @@
             "O valor já guardado reduz o que falta para uma meta.": "Isso. O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação.",
             "Uma meta é atingida só por estar planejada.": "Reveja esta relação: O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??",
+          "promptAudioText": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-07e476e03bf1626d1407",
-            "feedback": "zappy-educacao-financeira-c1104ee67bf1a2ff59a7"
+            "instruction": "zappy-educacao-financeira-07 e 476 e 03 bf 1626 d 1407",
+            "feedback": "zappy-educacao-financeira-c 1104 ee 67 bf 1 a 2 ff 59 a 7"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??"
+            "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-metas-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??",
-              "voiceKey": "zappy-educacao-financeira-07e476e03bf1626d1407",
+              "instruction": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-07 e 476 e 03 bf 1626 d 1407",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -613,8 +613,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-13480e461e2efc70576e",
-            "feedback": "zappy-educacao-financeira-582eb4de62d2317f41bc"
+            "instruction": "zappy-educacao-financeira-13480 e 461 e 2 efc 70576 e",
+            "feedback": "zappy-educacao-financeira-582 eb 4 de 62 d 2317 f 41 bc"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -624,14 +624,14 @@
             {
               "key": "olitef-explorador-basico-autoral-metas-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-metas-q2-etapa-2",
               "instruction": "Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
-              "voiceKey": "zappy-educacao-financeira-c01f8488c690651ce3c2",
+              "voiceKey": "zappy-educacao-financeira-c 01 f 8488 c 690651 ce 3 c 2",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -656,14 +656,14 @@
       "key": "olitef-explorador-basico-autoral-porcentagem",
       "title": "Uma parte de qual total?",
       "concept": "porcentagem",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a04-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??",
+          "prompt": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.",
           "options": [
             "Metade corresponde a 50% de um total.",
             "Metade corresponde sempre a 50 reais.",
@@ -678,21 +678,21 @@
             "Metade corresponde sempre a 50 reais.": "Reveja esta relação: Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.",
             "Duas partes de tamanhos diferentes são duas metades.": "Reveja esta relação: Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??",
+          "promptAudioText": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-c3908dbd8c3b16503a58",
-            "feedback": "zappy-educacao-financeira-69f4cd5941ec3651af46"
+            "instruction": "zappy-educacao-financeira-c 3908 dbd 8 c 3 b 16503 a 58",
+            "feedback": "zappy-educacao-financeira-69 f 4 cd 5941 ec 3651 af 46"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??"
+            "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-porcentagem-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Uma parte de qual total??",
-              "voiceKey": "zappy-educacao-financeira-c3908dbd8c3b16503a58",
+              "instruction": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-c 3908 dbd 8 c 3 b 16503 a 58",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -714,8 +714,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d23ba30dc5e07cad356f",
-            "feedback": "zappy-educacao-financeira-93c0795b70d2dd7e4eda"
+            "instruction": "zappy-educacao-financeira-d 23 ba 30 dc 5 e 07 cad 356 f",
+            "feedback": "zappy-educacao-financeira-93 c 0795 b 70 d 2 dd 7 e 4 eda"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -726,21 +726,21 @@
             {
               "key": "olitef-explorador-basico-autoral-porcentagem-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-porcentagem-q2-etapa-2",
               "instruction": "Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total",
-              "voiceKey": "zappy-educacao-financeira-c32a35763f1afcf74081",
+              "voiceKey": "zappy-educacao-financeira-c 32 a 35763 f 1 afcf 74081",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-porcentagem-q2-etapa-3",
               "instruction": "confundir parte com valor final.",
-              "voiceKey": "zappy-educacao-financeira-130a86f437fbe59b4482",
+              "voiceKey": "zappy-educacao-financeira-130 a 86 f 437 fbe 59 b 4482",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -765,14 +765,14 @@
       "key": "olitef-explorador-basico-autoral-descontos",
       "title": "Desconto, aumento e nova base",
       "concept": "descontos",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Distinguir desconto e preço final por duas quantidades visíveis.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a04-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?",
+          "prompt": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.",
           "options": [
             "O preço final é o preço inicial menos o desconto.",
             "O valor do desconto é sempre o preço final.",
@@ -787,21 +787,21 @@
             "O valor do desconto é sempre o preço final.": "Reveja esta relação: O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação.",
             "Todo desconto aumenta o preço da mesma etapa.": "Reveja esta relação: O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?",
+          "promptAudioText": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-b81ae8d22a62d43cd937",
-            "feedback": "zappy-educacao-financeira-baaef940e75dfe9ad278"
+            "instruction": "zappy-educacao-financeira-b 81 ae 8 d 22 a 62 d 43 cd 937",
+            "feedback": "zappy-educacao-financeira-baaef 940 e 75 dfe 9 ad 278"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?"
+            "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-descontos-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?",
-              "voiceKey": "zappy-educacao-financeira-b81ae8d22a62d43cd937",
+              "instruction": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-b 81 ae 8 d 22 a 62 d 43 cd 937",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -823,8 +823,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-5b17b6d26925f598adf9",
-            "feedback": "zappy-educacao-financeira-173d07e50fc81a6e3ed9"
+            "instruction": "zappy-educacao-financeira-5 b 17 b 6 d 26925 f 598 adf 9",
+            "feedback": "zappy-educacao-financeira-173 d 07 e 50 fc 81 a 6 e 3 ed 9"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -834,14 +834,14 @@
             {
               "key": "olitef-explorador-basico-autoral-descontos-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-descontos-q2-etapa-2",
               "instruction": "Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
-              "voiceKey": "zappy-educacao-financeira-8cff257850e888cc7655",
+              "voiceKey": "zappy-educacao-financeira-8 cff 257850 e 888 cc 7655",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -866,14 +866,14 @@
       "key": "olitef-explorador-basico-autoral-juros-simples",
       "title": "O valor inicial como referência",
       "concept": "juros-simples",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Distinguir o valor inicial e os acréscimos constantes numa sequência preparada.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a05-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?",
+          "prompt": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.",
           "options": [
             "No regime simples, a base cresce obrigatoriamente a cada período.",
             "Juros simples significam ausência de prazo.",
@@ -888,21 +888,21 @@
             "Juros simples significam ausência de prazo.": "Reveja esta relação: No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.",
             "No regime simples, a taxa incide sobre o capital inicial.": "Isso. No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?",
+          "promptAudioText": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-430009c3d21808631853",
-            "feedback": "zappy-educacao-financeira-6af1a928cc176cab558b"
+            "instruction": "zappy-educacao-financeira-430009 c 3 d 21808631853",
+            "feedback": "zappy-educacao-financeira-6 af 1 a 928 cc 176 cab 558 b"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?"
+            "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-juros-simples-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: O valor inicial como referência?",
-              "voiceKey": "zappy-educacao-financeira-430009c3d21808631853",
+              "instruction": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-430009 c 3 d 21808631853",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -924,8 +924,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-841f2fd9ed3f3ec77887",
-            "feedback": "zappy-educacao-financeira-ca1a2341da9ee196090d"
+            "instruction": "zappy-educacao-financeira-841 f 2 fd 9 ed 3 f 3 ec 77887",
+            "feedback": "zappy-educacao-financeira-ca 1 a 2341 da 9 ee 196090 d"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -936,21 +936,21 @@
             {
               "key": "olitef-explorador-basico-autoral-juros-simples-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-juros-simples-q2-etapa-2",
               "instruction": "Explique também este cuidado: Responder apenas os juros quando foi pedido o total",
-              "voiceKey": "zappy-educacao-financeira-1ef54fcf49e354ece4db",
+              "voiceKey": "zappy-educacao-financeira-1 ef 54 fcf 49 e 354 ece 4 db",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-juros-simples-q2-etapa-3",
               "instruction": "usar 10 em vez de 0,10.",
-              "voiceKey": "zappy-educacao-financeira-f87ea90cf5ae4d2c6b0e",
+              "voiceKey": "zappy-educacao-financeira-f 87 ea 90 cf 5 ae 4 d 2 c 6 b 0 e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -975,14 +975,14 @@
       "key": "olitef-explorador-basico-autoral-juros-compostos",
       "title": "Quando os juros entram na base",
       "concept": "juros-compostos",
-      "macro": "MA01/MT02",
+      "macro": "MA 01/MT 02",
       "objective": "Comparar duas tabelas prontas e reconhecer que o saldo atualizado pode virar a nova base.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a05-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?",
+          "prompt": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.",
           "options": [
             "Todo aumento de saldo é causado por juros.",
             "O saldo atualizado vira base do período seguinte.",
@@ -997,21 +997,21 @@
             "O saldo atualizado vira base do período seguinte.": "Isso. O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação.",
             "A base nunca muda nos juros compostos.": "Reveja esta relação: O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?",
+          "promptAudioText": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-ad85e6d2626494d87a24",
-            "feedback": "zappy-educacao-financeira-e7d507f51dd20c039eab"
+            "instruction": "zappy-educacao-financeira-ad 85 e 6 d 2626494 d 87 a 24",
+            "feedback": "zappy-educacao-financeira-e 7 d 507 f 51 dd 20 c 039 eab"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?"
+            "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-juros-compostos-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?",
-              "voiceKey": "zappy-educacao-financeira-ad85e6d2626494d87a24",
+              "instruction": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-ad 85 e 6 d 2626494 d 87 a 24",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1033,8 +1033,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-b0e7f57088fa986fc432",
-            "feedback": "zappy-educacao-financeira-67beb95918fdcf3d119a"
+            "instruction": "zappy-educacao-financeira-b 0 e 7 f 57088 fa 986 fc 432",
+            "feedback": "zappy-educacao-financeira-67 beb 95918 fdcf 3 d 119 a"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -1045,21 +1045,21 @@
             {
               "key": "olitef-explorador-basico-autoral-juros-compostos-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-juros-compostos-q2-etapa-2",
               "instruction": "Explique também este cuidado: Calcular juros compostos sempre sobre o capital",
-              "voiceKey": "zappy-educacao-financeira-94b3d3b8b211198cbd99",
+              "voiceKey": "zappy-educacao-financeira-94 b 3 d 3 b 8 b 211198 cbd 99",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-juros-compostos-q2-etapa-3",
               "instruction": "confundir novos depósitos com rendimento.",
-              "voiceKey": "zappy-educacao-financeira-12d8894e8941c79290ab",
+              "voiceKey": "zappy-educacao-financeira-12 d 8894 e 8941 c 79290 ab",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1084,14 +1084,14 @@
       "key": "olitef-explorador-basico-autoral-credito",
       "title": "Uma parcela faz parte de um compromisso",
       "concept": "credito",
-      "macro": "MA01/MT04",
+      "macro": "MA 01/MT 04",
       "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a06-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?",
+          "prompt": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.",
           "options": [
             "Parcelas iguais provam que não existem juros.",
             "A menor parcela sempre indica a compra mais barata.",
@@ -1106,21 +1106,21 @@
             "A menor parcela sempre indica a compra mais barata.": "Reveja esta relação: A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.",
             "A soma das parcelas ajuda a conhecer o custo nominal total.": "Isso. A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?",
+          "promptAudioText": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9b6b70fa4c9aa0e1af7f",
-            "feedback": "zappy-educacao-financeira-c789fc49ce24d16cc94b"
+            "instruction": "zappy-educacao-financeira-9 b 6 b 70 fa 4 c 9 aa 0 e 1 af 7 f",
+            "feedback": "zappy-educacao-financeira-c 789 fc 49 ce 24 d 16 cc 94 b"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?"
+            "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-credito-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?",
-              "voiceKey": "zappy-educacao-financeira-9b6b70fa4c9aa0e1af7f",
+              "instruction": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-9 b 6 b 70 fa 4 c 9 aa 0 e 1 af 7 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1142,8 +1142,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d37d26f674f26202a2ba",
-            "feedback": "zappy-educacao-financeira-6056f4fb1bf510446dc5"
+            "instruction": "zappy-educacao-financeira-d 37 d 26 f 674 f 26202 a 2 ba",
+            "feedback": "zappy-educacao-financeira-6056 f 4 fb 1 bf 510446 dc 5"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -1154,21 +1154,21 @@
             {
               "key": "olitef-explorador-basico-autoral-credito-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-credito-q2-etapa-2",
               "instruction": "Explique também este cuidado: Escolher só pela parcela",
-              "voiceKey": "zappy-educacao-financeira-c19a3a5df3e22dd6adfc",
+              "voiceKey": "zappy-educacao-financeira-c 19 a 3 a 5 df 3 e 22 dd 6 adfc",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-credito-q2-etapa-3",
               "instruction": "dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
-              "voiceKey": "zappy-educacao-financeira-3abea3c8f5661fba8bdb",
+              "voiceKey": "zappy-educacao-financeira-3 abea 3 c 8 f 5661 fba 8 bdb",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1193,14 +1193,14 @@
       "key": "olitef-explorador-basico-autoral-inflacao",
       "title": "O mesmo dinheiro compra a mesma coisa?",
       "concept": "inflacao",
-      "macro": "MA01/MT03",
+      "macro": "MA 01/MT 03",
       "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a06-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??",
+          "prompt": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.",
           "options": [
             "Inflação se refere ao nível geral de preços de um período.",
             "A alta de um item mede sozinha a inflação de todo o país.",
@@ -1215,21 +1215,21 @@
             "A alta de um item mede sozinha a inflação de todo o país.": "Reveja esta relação: Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação.",
             "Inflação é o lucro de uma empresa.": "Reveja esta relação: Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??",
+          "promptAudioText": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-920b8bd7f067f6d8fc23",
-            "feedback": "zappy-educacao-financeira-14ce322bdb8c2b5871fd"
+            "instruction": "zappy-educacao-financeira-920 b 8 bd 7 f 067 f 6 d 8 fc 23",
+            "feedback": "zappy-educacao-financeira-14 ce 322 bdb 8 c 2 b 5871 fd"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??"
+            "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-inflacao-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??",
-              "voiceKey": "zappy-educacao-financeira-920b8bd7f067f6d8fc23",
+              "instruction": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-920 b 8 bd 7 f 067 f 6 d 8 fc 23",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1251,8 +1251,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d874d5ea6c4a12279507",
-            "feedback": "zappy-educacao-financeira-e4844e5f7d2087bfa149"
+            "instruction": "zappy-educacao-financeira-d 874 d 5 ea 6 c 4 a 12279507",
+            "feedback": "zappy-educacao-financeira-e 4844 e 5 f 7 d 2087 bfa 149"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -1263,21 +1263,21 @@
             {
               "key": "olitef-explorador-basico-autoral-inflacao-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-inflacao-q2-etapa-2",
               "instruction": "Explique também este cuidado: Definir inflação apenas pela alta de um item",
-              "voiceKey": "zappy-educacao-financeira-c128a138b11309b87bb9",
+              "voiceKey": "zappy-educacao-financeira-c 128 a 138 b 11309 b 87 bb 9",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-inflacao-q2-etapa-3",
               "instruction": "comparar índices de períodos diferentes.",
-              "voiceKey": "zappy-educacao-financeira-7986e59cf79ce7d84ac8",
+              "voiceKey": "zappy-educacao-financeira-7986 e 59 cf 79 ce 7 d 84 ac 8",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1302,14 +1302,14 @@
       "key": "olitef-explorador-basico-autoral-selic",
       "title": "A taxa de referência e o Copom",
       "concept": "selic",
-      "macro": "MA01/MT03",
+      "macro": "MA 01/MT 03",
       "objective": "Reconhecer a Selic como referência de juros e distinguir de preços e produção.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a07-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?",
+          "prompt": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.",
           "options": [
             "Uma loja decide a meta da Selic nacional.",
             "A meta da Selic é uma medida de produção de mercadorias.",
@@ -1324,21 +1324,21 @@
             "A meta da Selic é uma medida de produção de mercadorias.": "Reveja esta relação: O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.",
             "O Copom define a meta da Selic no Banco Central.": "Isso. O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?",
+          "promptAudioText": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-2e44231e17c0ed08a38b",
-            "feedback": "zappy-educacao-financeira-c420875b6c89913dc66d"
+            "instruction": "zappy-educacao-financeira-2 e 44231 e 17 c 0 ed 08 a 38 b",
+            "feedback": "zappy-educacao-financeira-c 420875 b 6 c 89913 dc 66 d"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?"
+            "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-selic-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?",
-              "voiceKey": "zappy-educacao-financeira-2e44231e17c0ed08a38b",
+              "instruction": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-2 e 44231 e 17 c 0 ed 08 a 38 b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1360,8 +1360,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-1f894ce70a7c2f5a7943",
-            "feedback": "zappy-educacao-financeira-677b77f5c72f1abab00f"
+            "instruction": "zappy-educacao-financeira-1 f 894 ce 70 a 7 c 2 f 5 a 7943",
+            "feedback": "zappy-educacao-financeira-677 b 77 f 5 c 72 f 1 abab 00 f"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -1372,21 +1372,21 @@
             {
               "key": "olitef-explorador-basico-autoral-selic-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-selic-q2-etapa-2",
               "instruction": "Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos",
-              "voiceKey": "zappy-educacao-financeira-1b69a799402cc4ab56cd",
+              "voiceKey": "zappy-educacao-financeira-1 b 69 a 799402 cc 4 ab 56 cd",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-selic-q2-etapa-3",
               "instruction": "confundir porcentagem e ponto percentual.",
-              "voiceKey": "zappy-educacao-financeira-629d675da2ba205d9d31",
+              "voiceKey": "zappy-educacao-financeira-629 d 675 da 2 ba 205 d 9 d 31",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1411,14 +1411,14 @@
       "key": "olitef-explorador-basico-autoral-pib",
       "title": "Produção não conta toda a história",
       "concept": "pib",
-      "macro": "MA01/MT03",
+      "macro": "MA 01/MT 03",
       "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a07-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?",
+          "prompt": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.",
           "options": [
             "O PIB mede apenas a quantidade de notas em circulação.",
             "O PIB se refere à produção de bens e serviços finais num território e período.",
@@ -1433,21 +1433,21 @@
             "O PIB se refere à produção de bens e serviços finais num território e período.": "Isso. O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação.",
             "O PIB é o saldo bancário de cada família.": "Reveja esta relação: O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?",
+          "promptAudioText": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-761a0c83863f5a4cea69",
-            "feedback": "zappy-educacao-financeira-49a2d4ff5f8944227438"
+            "instruction": "zappy-educacao-financeira-761 a 0 c 83863 f 5 a 4 cea 69",
+            "feedback": "zappy-educacao-financeira-49 a 2 d 4 ff 5 f 8944227438"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?"
+            "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-pib-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?",
-              "voiceKey": "zappy-educacao-financeira-761a0c83863f5a4cea69",
+              "instruction": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-761 a 0 c 83863 f 5 a 4 cea 69",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1469,8 +1469,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-a33ac6eb751547a7ef77",
-            "feedback": "zappy-educacao-financeira-3e272861121cec85334e"
+            "instruction": "zappy-educacao-financeira-a 33 ac 6 eb 751547 a 7 ef 77",
+            "feedback": "zappy-educacao-financeira-3 e 272861121 cec 85334 e"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -1480,14 +1480,14 @@
             {
               "key": "olitef-explorador-basico-autoral-pib-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-pib-q2-etapa-2",
               "instruction": "Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
-              "voiceKey": "zappy-educacao-financeira-ec64464690db1d85504c",
+              "voiceKey": "zappy-educacao-financeira-ec 64464690 db 1 d 85504 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1512,14 +1512,14 @@
       "key": "olitef-explorador-basico-autoral-poupar",
       "title": "Guardar, investir e ter um objetivo",
       "concept": "poupar",
-      "macro": "MA02/MT01",
+      "macro": "MA 02/MT 01",
       "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a08-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?",
+          "prompt": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.",
           "options": [
             "Poupar significa ter obrigatoriamente uma caderneta de poupança.",
             "Poupar é separar recursos para outro momento.",
@@ -1534,21 +1534,21 @@
             "Poupar é separar recursos para outro momento.": "Isso. Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.",
             "Guardar numa caixa cria juros automaticamente.": "Reveja esta relação: Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?",
+          "promptAudioText": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-42e3a002818d5697145b",
-            "feedback": "zappy-educacao-financeira-77b75b295205a3986f38"
+            "instruction": "zappy-educacao-financeira-42 e 3 a 002818 d 5697145 b",
+            "feedback": "zappy-educacao-financeira-77 b 75 b 295205 a 3986 f 38"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?"
+            "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-poupar-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?",
-              "voiceKey": "zappy-educacao-financeira-42e3a002818d5697145b",
+              "instruction": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-42 e 3 a 002818 d 5697145 b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1570,8 +1570,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cefdf4397245e7679e05",
-            "feedback": "zappy-educacao-financeira-5e5234d007f8b1133ab6"
+            "instruction": "zappy-educacao-financeira-cefdf 4397245 e 7679 e 05",
+            "feedback": "zappy-educacao-financeira-5 e 5234 d 007 f 8 b 1133 ab 6"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -1582,21 +1582,21 @@
             {
               "key": "olitef-explorador-basico-autoral-poupar-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-poupar-q2-etapa-2",
               "instruction": "Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos",
-              "voiceKey": "zappy-educacao-financeira-6150da899b033b3650ac",
+              "voiceKey": "zappy-educacao-financeira-6150 da 899 b 033 b 3650 ac",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-poupar-q2-etapa-3",
               "instruction": "prometer ganho sem risco.",
-              "voiceKey": "zappy-educacao-financeira-19f6cb753490b903e9c8",
+              "voiceKey": "zappy-educacao-financeira-19 f 6 cb 753490 b 903 e 9 c 8",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1621,14 +1621,14 @@
       "key": "olitef-explorador-basico-autoral-risco",
       "title": "Risco, retorno, prazo e liquidez",
       "concept": "risco",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a08-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?",
+          "prompt": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.",
           "options": [
             "Liquidez é sinônimo de não existir oscilação de preço.",
             "Liquidez envolve obter dinheiro no momento e nas condições necessários.",
@@ -1643,21 +1643,21 @@
             "Liquidez envolve obter dinheiro no momento e nas condições necessários.": "Isso. Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação.",
             "Liquidez é sempre o maior lucro.": "Reveja esta relação: Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?",
+          "promptAudioText": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-0a2667007c1c439bc14c",
-            "feedback": "zappy-educacao-financeira-18ed26b007e072b5d84c"
+            "instruction": "zappy-educacao-financeira-0 a 2667007 c 1 c 439 bc 14 c",
+            "feedback": "zappy-educacao-financeira-18 ed 26 b 007 e 072 b 5 d 84 c"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?"
+            "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-risco-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?",
-              "voiceKey": "zappy-educacao-financeira-0a2667007c1c439bc14c",
+              "instruction": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-0 a 2667007 c 1 c 439 bc 14 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1679,8 +1679,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-ea458702f824c251b8a0",
-            "feedback": "zappy-educacao-financeira-823c9e5122a18ab0c27d"
+            "instruction": "zappy-educacao-financeira-ea 458702 f 824 c 251 b 8 a 0",
+            "feedback": "zappy-educacao-financeira-823 c 9 e 5122 a 18 ab 0 c 27 d"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -1691,21 +1691,21 @@
             {
               "key": "olitef-explorador-basico-autoral-risco-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-risco-q2-etapa-2",
               "instruction": "Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno",
-              "voiceKey": "zappy-educacao-financeira-bfaf266fc997151f2733",
+              "voiceKey": "zappy-educacao-financeira-bfaf 266 fc 997151 f 2733",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-risco-q2-etapa-3",
               "instruction": "usar só a rentabilidade.",
-              "voiceKey": "zappy-educacao-financeira-c6ac4b768abe7f97dfd8",
+              "voiceKey": "zappy-educacao-financeira-c 6 ac 4 b 768 abe 7 f 97 dfd 8",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1730,14 +1730,14 @@
       "key": "olitef-explorador-basico-autoral-renda-fixa",
       "title": "O que fica combinado na renda fixa?",
       "concept": "renda-fixa",
-      "macro": "MA02/MT01",
+      "macro": "MA 02/MT 01",
       "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a09-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??",
+          "prompt": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.",
           "options": [
             "Renda fixa significa ausência de qualquer risco.",
             "Na renda fixa, a regra da remuneração é conhecida na contratação.",
@@ -1752,21 +1752,21 @@
             "Na renda fixa, a regra da remuneração é conhecida na contratação.": "Isso. Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.",
             "Na renda fixa, o preço nunca pode oscilar.": "Reveja esta relação: Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??",
+          "promptAudioText": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-548c5d346bfa99de5351",
-            "feedback": "zappy-educacao-financeira-74d44bef164d0161bcb6"
+            "instruction": "zappy-educacao-financeira-548 c 5 d 346 bfa 99 de 5351",
+            "feedback": "zappy-educacao-financeira-74 d 44 bef 164 d 0161 bcb 6"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??"
+            "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-renda-fixa-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??",
-              "voiceKey": "zappy-educacao-financeira-548c5d346bfa99de5351",
+              "instruction": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-548 c 5 d 346 bfa 99 de 5351",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1788,8 +1788,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-5a7b2a0f2e3a7d1ccb47",
-            "feedback": "zappy-educacao-financeira-b8f4dc98c9e6c40aee13"
+            "instruction": "zappy-educacao-financeira-5 a 7 b 2 a 0 f 2 e 3 a 7 d 1 ccb 47",
+            "feedback": "zappy-educacao-financeira-b 8 f 4 dc 98 c 9 e 6 c 40 aee 13"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -1799,14 +1799,14 @@
             {
               "key": "olitef-explorador-basico-autoral-renda-fixa-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-renda-fixa-q2-etapa-2",
               "instruction": "Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
-              "voiceKey": "zappy-educacao-financeira-6518788857a2e47b1e91",
+              "voiceKey": "zappy-educacao-financeira-6518788857 a 2 e 47 b 1 e 91",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1831,14 +1831,14 @@
       "key": "olitef-explorador-basico-autoral-indexadores",
       "title": "CDI, IPCA e comparações de rendimento",
       "concept": "indexadores",
-      "macro": "MA02/MT01",
+      "macro": "MA 02/MT 01",
       "objective": "Relacionar CDI e Selic a juros, e IPCA e IGP-M a inflação, com quadro de consulta.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a09-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?",
+          "prompt": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.",
           "options": [
             "IGP-M é o valor da renda de toda família.",
             "IPCA e IGP-M são índices de inflação com métodos diferentes.",
@@ -1853,21 +1853,21 @@
             "IPCA e IGP-M são índices de inflação com métodos diferentes.": "Isso. IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação.",
             "IPCA é o nome da bolsa de valores.": "Reveja esta relação: IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?",
+          "promptAudioText": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-0c492cb76d17d9587adb",
-            "feedback": "zappy-educacao-financeira-310dbb168504d648a635"
+            "instruction": "zappy-educacao-financeira-0 c 492 cb 76 d 17 d 9587 adb",
+            "feedback": "zappy-educacao-financeira-310 dbb 168504 d 648 a 635"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?"
+            "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-indexadores-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?",
-              "voiceKey": "zappy-educacao-financeira-0c492cb76d17d9587adb",
+              "instruction": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-0 c 492 cb 76 d 17 d 9587 adb",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1889,8 +1889,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-51ed5b1fa2dad930494d",
-            "feedback": "zappy-educacao-financeira-8d4543ad6e7554bbbd6a"
+            "instruction": "zappy-educacao-financeira-51 ed 5 b 1 fa 2 dad 930494 d",
+            "feedback": "zappy-educacao-financeira-8 d 4543 ad 6 e 7554 bbbd 6 a"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -1901,21 +1901,21 @@
             {
               "key": "olitef-explorador-basico-autoral-indexadores-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-indexadores-q2-etapa-2",
               "instruction": "Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital",
-              "voiceKey": "zappy-educacao-financeira-6a7fbe7dd0c1d214f660",
+              "voiceKey": "zappy-educacao-financeira-6 a 7 fbe 7 dd 0 c 1 d 214 f 660",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-indexadores-q2-etapa-3",
               "instruction": "somar exatamente inflação e taxa real.",
-              "voiceKey": "zappy-educacao-financeira-684b9bb88f76ea2c991f",
+              "voiceKey": "zappy-educacao-financeira-684 b 9 bb 88 f 76 ea 2 c 991 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1940,14 +1940,14 @@
       "key": "olitef-explorador-basico-autoral-poupanca",
       "title": "Poupar é uma ação; poupança é um produto",
       "concept": "poupanca",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a10-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?",
+          "prompt": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.",
           "options": [
             "Poupança é outro nome para ação de empresa.",
             "Todo ato de guardar dinheiro usa necessariamente uma caderneta.",
@@ -1962,29 +1962,29 @@
             "Todo ato de guardar dinheiro usa necessariamente uma caderneta.": "Reveja esta relação: Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.",
             "Poupar é uma ação; caderneta de poupança é um produto.": "Isso. Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?",
+          "promptAudioText": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-a4a601e0e1d429ef97b4",
-            "feedback": "zappy-educacao-financeira-dfc46724887621fa0542"
+            "instruction": "zappy-educacao-financeira-a 4 a 601 e 0 e 1 d 429 ef 97 b 4",
+            "feedback": "zappy-educacao-financeira-dfc 46724887621 fa 0542"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Poupar é uma ação",
+            "Pense nesta pergunta: Poupar é uma ação? Escolha a explicação.",
             "poupança é um produto?"
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-poupanca-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Poupar é uma ação",
-              "voiceKey": "zappy-educacao-financeira-9ea916c095901acab638",
+              "instruction": "Pense nesta pergunta: Poupar é uma ação? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-9 ea 916 c 095901 acab 638",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-poupanca-q1-etapa-2",
               "instruction": "poupança é um produto?",
-              "voiceKey": "zappy-educacao-financeira-8b0643ec16e7f5064b6a",
+              "voiceKey": "zappy-educacao-financeira-8 b 0643 ec 16 e 7 f 5064 b 6 a",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2006,8 +2006,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-370f9acc4963769bbe05",
-            "feedback": "zappy-educacao-financeira-bd80bf12fdd34f38a956"
+            "instruction": "zappy-educacao-financeira-370 f 9 acc 4963769 bbe 05",
+            "feedback": "zappy-educacao-financeira-bd 80 bf 12 fdd 34 f 38 a 956"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -2017,14 +2017,14 @@
             {
               "key": "olitef-explorador-basico-autoral-poupanca-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-poupanca-q2-etapa-2",
               "instruction": "Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
-              "voiceKey": "zappy-educacao-financeira-8240eb76df3f20f7f51d",
+              "voiceKey": "zappy-educacao-financeira-8240 eb 76 df 3 f 20 f 7 f 51 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2049,14 +2049,14 @@
       "key": "olitef-explorador-basico-autoral-titulos-publicos",
       "title": "Os títulos do Tesouro e seus objetivos",
       "concept": "titulos-publicos",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Reconhecer o empréstimo ao governo e a existência de objetivos e prazos diferentes.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a10-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?",
+          "prompt": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.",
           "options": [
             "CDB é um título emitido pelo Tesouro Nacional.",
             "Comprar título público equivale a virar sócio do governo.",
@@ -2071,21 +2071,21 @@
             "Comprar título público equivale a virar sócio do governo.": "Reveja esta relação: Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação.",
             "Em títulos públicos federais, o devedor é o Tesouro Nacional.": "Isso. Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?",
+          "promptAudioText": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-e22a7a163614db927ce7",
-            "feedback": "zappy-educacao-financeira-83d468e89d912c3a2f25"
+            "instruction": "zappy-educacao-financeira-e 22 a 7 a 163614 db 927 ce 7",
+            "feedback": "zappy-educacao-financeira-83 d 468 e 89 d 912 c 3 a 2 f 25"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?"
+            "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-titulos-publicos-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?",
-              "voiceKey": "zappy-educacao-financeira-e22a7a163614db927ce7",
+              "instruction": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-e 22 a 7 a 163614 db 927 ce 7",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2107,8 +2107,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-439920083fe1ed3f4073",
-            "feedback": "zappy-educacao-financeira-eee5dcfab60e7c96dd65"
+            "instruction": "zappy-educacao-financeira-439920083 fe 1 ed 3 f 4073",
+            "feedback": "zappy-educacao-financeira-eee 5 dcfab 60 e 7 c 96 dd 65"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -2120,28 +2120,28 @@
             {
               "key": "olitef-explorador-basico-autoral-titulos-publicos-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-titulos-publicos-q2-etapa-2",
               "instruction": "Explique também este cuidado: Tratar Educa+ como garantia de matrícula",
-              "voiceKey": "zappy-educacao-financeira-90674e309cc66d19684b",
+              "voiceKey": "zappy-educacao-financeira-90674 e 309 cc 66 d 19684 b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-titulos-publicos-q2-etapa-3",
               "instruction": "interpretar pagamentos mensais como renda eterna",
-              "voiceKey": "zappy-educacao-financeira-bae9e94d8d15f9d5c2b7",
+              "voiceKey": "zappy-educacao-financeira-bae 9 e 94 d 8 d 15 f 9 d 5 c 2 b 7",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-titulos-publicos-q2-etapa-4",
               "instruction": "prometer preço estável.",
-              "voiceKey": "zappy-educacao-financeira-932d88dd6a05416e4169",
+              "voiceKey": "zappy-educacao-financeira-932 d 88 dd 6 a 05416 e 4169",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2166,14 +2166,14 @@
       "key": "olitef-explorador-basico-autoral-cdb",
       "title": "Quem recebe o empréstimo?",
       "concept": "cdb",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Relacionar, com consulta, um título à instituição que recebeu o empréstimo.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a11-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??",
+          "prompt": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.",
           "options": [
             "CDB representa um empréstimo ao banco emissor.",
             "CDB representa participação societária em qualquer empresa.",
@@ -2188,21 +2188,21 @@
             "CDB representa participação societária em qualquer empresa.": "Reveja esta relação: CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.",
             "CDB é um índice de inflação.": "Reveja esta relação: CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??",
+          "promptAudioText": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-c3b6133e2a065c1c3bcf",
-            "feedback": "zappy-educacao-financeira-888b288c0f99d4fea216"
+            "instruction": "zappy-educacao-financeira-c 3 b 6133 e 2 a 065 c 1 c 3 bcf",
+            "feedback": "zappy-educacao-financeira-888 b 288 c 0 f 99 d 4 fea 216"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??"
+            "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-cdb-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??",
-              "voiceKey": "zappy-educacao-financeira-c3b6133e2a065c1c3bcf",
+              "instruction": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-c 3 b 6133 e 2 a 065 c 1 c 3 bcf",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2224,8 +2224,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-e2bc49580c66e962ae34",
-            "feedback": "zappy-educacao-financeira-ab0b1d4ba8491a5d626c"
+            "instruction": "zappy-educacao-financeira-e 2 bc 49580 c 66 e 962 ae 34",
+            "feedback": "zappy-educacao-financeira-ab 0 b 1 d 4 ba 8491 a 5 d 626 c"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -2236,21 +2236,21 @@
             {
               "key": "olitef-explorador-basico-autoral-cdb-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-cdb-q2-etapa-2",
               "instruction": "Explique também este cuidado: Confundir CDB, RDC e RDB",
-              "voiceKey": "zappy-educacao-financeira-3c07ccc4bb3ef1e79209",
+              "voiceKey": "zappy-educacao-financeira-3 c 07 ccc 4 bb 3 ef 1 e 79209",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-cdb-q2-etapa-3",
               "instruction": "dizer que quem compra debênture virou sócio.",
-              "voiceKey": "zappy-educacao-financeira-3a3e338a907ecf7edba6",
+              "voiceKey": "zappy-educacao-financeira-3 a 3 e 338 a 907 ecf 7 edba 6",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2275,14 +2275,14 @@
       "key": "olitef-explorador-basico-autoral-garantias",
       "title": "Proteção tem cobertura e limite",
       "concept": "garantias",
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Reconhecer que a proteção depende de produto e condições, sem memorizar limites.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a11-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?",
+          "prompt": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.",
           "options": [
             "O FGC cobre qualquer perda de preço de ação.",
             "Tudo que é vendido num banco recebe proteção do FGC.",
@@ -2297,21 +2297,21 @@
             "Tudo que é vendido num banco recebe proteção do FGC.": "Reveja esta relação: Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação.",
             "Cobertura depende de produto, instituição e regras.": "Isso. Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?",
+          "promptAudioText": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7cd30237a1b9678aab65",
-            "feedback": "zappy-educacao-financeira-35b5a9c88b75439a8cc6"
+            "instruction": "zappy-educacao-financeira-7 cd 30237 a 1 b 9678 aab 65",
+            "feedback": "zappy-educacao-financeira-35 b 5 a 9 c 88 b 75439 a 8 cc 6"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?"
+            "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-garantias-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?",
-              "voiceKey": "zappy-educacao-financeira-7cd30237a1b9678aab65",
+              "instruction": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-7 cd 30237 a 1 b 9678 aab 65",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2333,8 +2333,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-971e1267fd1a3fec52cd",
-            "feedback": "zappy-educacao-financeira-7e8cf5cc73d2b9798664"
+            "instruction": "zappy-educacao-financeira-971 e 1267 fd 1 a 3 fec 52 cd",
+            "feedback": "zappy-educacao-financeira-7 e 8 cf 5 cc 73 d 2 b 9798664"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -2345,21 +2345,21 @@
             {
               "key": "olitef-explorador-basico-autoral-garantias-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-garantias-q2-etapa-2",
               "instruction": "Explique também este cuidado: Aplicar o limite por produto",
-              "voiceKey": "zappy-educacao-financeira-d6461b841dbdb0133cdb",
+              "voiceKey": "zappy-educacao-financeira-d 6461 b 841 dbdb 0133 cdb",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-garantias-q2-etapa-3",
               "instruction": "atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
-              "voiceKey": "zappy-educacao-financeira-3afdad8a087d26026f6f",
+              "voiceKey": "zappy-educacao-financeira-3 afdad 8 a 087 d 26026 f 6 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2384,14 +2384,14 @@
       "key": "olitef-explorador-basico-autoral-acoes",
       "title": "Emprestar e ser sócio são papéis diferentes",
       "concept": "acoes",
-      "macro": "MA03/MT01",
+      "macro": "MA 03/MT 01",
       "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a12-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?",
+          "prompt": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.",
           "options": [
             "Uma ação garante juro fixo mensal.",
             "Uma ação representa participação numa empresa.",
@@ -2406,21 +2406,21 @@
             "Uma ação representa participação numa empresa.": "Isso. Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.",
             "Uma ação é sempre uma dívida do Tesouro Nacional.": "Reveja esta relação: Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?",
+          "promptAudioText": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-74caa35c91299e7bbd42",
-            "feedback": "zappy-educacao-financeira-89dfe9c200d5f589363f"
+            "instruction": "zappy-educacao-financeira-74 caa 35 c 91299 e 7 bbd 42",
+            "feedback": "zappy-educacao-financeira-89 dfe 9 c 200 d 5 f 589363 f"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?"
+            "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-acoes-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?",
-              "voiceKey": "zappy-educacao-financeira-74caa35c91299e7bbd42",
+              "instruction": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-74 caa 35 c 91299 e 7 bbd 42",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2442,8 +2442,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-718758077f72f59ff189",
-            "feedback": "zappy-educacao-financeira-5a8b8f5b2ebe05cce22f"
+            "instruction": "zappy-educacao-financeira-718758077 f 72 f 59 ff 189",
+            "feedback": "zappy-educacao-financeira-5 a 8 b 8 f 5 b 2 ebe 05 cce 22 f"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -2455,28 +2455,28 @@
             {
               "key": "olitef-explorador-basico-autoral-acoes-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-acoes-q2-etapa-2",
               "instruction": "Explique também este cuidado: Prometer dividendos fixos",
-              "voiceKey": "zappy-educacao-financeira-aab60698e75aeaaa3a4d",
+              "voiceKey": "zappy-educacao-financeira-aab 60698 e 75 aeaaa 3 a 4 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-acoes-q2-etapa-3",
               "instruction": "confundir uma distribuição com lucro total",
-              "voiceKey": "zappy-educacao-financeira-381d1aba108a2f31ad3f",
+              "voiceKey": "zappy-educacao-financeira-381 d 1 aba 108 a 2 f 31 ad 3 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-acoes-q2-etapa-4",
               "instruction": "afirmar que passado garante futuro.",
-              "voiceKey": "zappy-educacao-financeira-e9727571bba1903365b9",
+              "voiceKey": "zappy-educacao-financeira-e 9727571 bba 1903365 b 9",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2501,14 +2501,14 @@
       "key": "olitef-explorador-basico-autoral-bolsa",
       "title": "Bolsa, índices e diferentes fundos",
       "concept": "bolsa",
-      "macro": "MA03/MT02–03",
+      "macro": "MA 03/MT 02–03",
       "objective": "Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a12-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?",
+          "prompt": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.",
           "options": [
             "B3 é a instituição; Ibovespa é um índice.",
             "B3 e inflação são a mesma informação.",
@@ -2523,21 +2523,21 @@
             "B3 e inflação são a mesma informação.": "Reveja esta relação: B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.",
             "Ibovespa é um banco que emite CDB.": "Reveja esta relação: B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?",
+          "promptAudioText": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-68294428895acaa25a16",
-            "feedback": "zappy-educacao-financeira-eb11c330e3d3429f2b3b"
+            "instruction": "zappy-educacao-financeira-68294428895 acaa 25 a 16",
+            "feedback": "zappy-educacao-financeira-eb 11 c 330 e 3 d 3429 f 2 b 3 b"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?"
+            "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-bolsa-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?",
-              "voiceKey": "zappy-educacao-financeira-68294428895acaa25a16",
+              "instruction": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-68294428895 acaa 25 a 16",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2559,8 +2559,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-45dff6a75f36ca42349e",
-            "feedback": "zappy-educacao-financeira-8df3bf9c13b70dc46a6e"
+            "instruction": "zappy-educacao-financeira-45 dff 6 a 75 f 36 ca 42349 e",
+            "feedback": "zappy-educacao-financeira-8 df 3 bf 9 c 13 b 70 dc 46 a 6 e"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -2571,21 +2571,21 @@
             {
               "key": "olitef-explorador-basico-autoral-bolsa-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-bolsa-q2-etapa-2",
               "instruction": "Explique também este cuidado: Dizer que Ibovespa é a bolsa",
-              "voiceKey": "zappy-educacao-financeira-70ebc23e0a3377ff8fad",
+              "voiceKey": "zappy-educacao-financeira-70 ebc 23 e 0 a 3377 ff 8 fad",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-bolsa-q2-etapa-3",
               "instruction": "generalizar todo ETF e todo BDR como a mesma classe de ativos.",
-              "voiceKey": "zappy-educacao-financeira-73a54c762aab1d3ae541",
+              "voiceKey": "zappy-educacao-financeira-73 a 54 c 762 aab 1 d 3 ae 541",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2610,14 +2610,14 @@
       "key": "olitef-explorador-basico-autoral-digital",
       "title": "Ofertas, pressão e proteção dos dados",
       "concept": "digital",
-      "macro": "MA01/MT04; transversal",
+      "macro": "MA 01/MT 04; transversal",
       "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a13-p01",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?",
+          "prompt": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.",
           "options": [
             "Um teste gratuito nunca pode prever cobrança futura.",
             "Custo completo inclui condições como frete e recorrência.",
@@ -2632,21 +2632,21 @@
             "Custo completo inclui condições como frete e recorrência.": "Isso. Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação.",
             "A menor etiqueta basta para decidir qualquer compra virtual.": "Reveja esta relação: Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?",
+          "promptAudioText": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-ec71a33ce859b5bd4a3c",
-            "feedback": "zappy-educacao-financeira-19f143aa16712b4130a3"
+            "instruction": "zappy-educacao-financeira-ec 71 a 33 ce 859 b 5 bd 4 a 3 c",
+            "feedback": "zappy-educacao-financeira-19 f 143 aa 16712 b 4130 a 3"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?"
+            "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-digital-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?",
-              "voiceKey": "zappy-educacao-financeira-ec71a33ce859b5bd4a3c",
+              "instruction": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-ec 71 a 33 ce 859 b 5 bd 4 a 3 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2668,8 +2668,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-3e04be298b7cdf87f821",
-            "feedback": "zappy-educacao-financeira-3608cb8b3a4fec0d80d1"
+            "instruction": "zappy-educacao-financeira-3 e 04 be 298 b 7 cdf 87 f 821",
+            "feedback": "zappy-educacao-financeira-3608 cb 8 b 3 a 4 fec 0 d 80 d 1"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -2680,21 +2680,21 @@
             {
               "key": "olitef-explorador-basico-autoral-digital-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-digital-q2-etapa-2",
               "instruction": "Explique também este cuidado: Pedir compra ou cadastro real como requisito",
-              "voiceKey": "zappy-educacao-financeira-07446b99e0ca282974c4",
+              "voiceKey": "zappy-educacao-financeira-07446 b 99 e 0 ca 282974 c 4",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-digital-q2-etapa-3",
               "instruction": "classificar pessoas pela resistência à publicidade.",
-              "voiceKey": "zappy-educacao-financeira-ce25796396ab9084cc2b",
+              "voiceKey": "zappy-educacao-financeira-ce 25796396 ab 9084 cc 2 b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2719,14 +2719,14 @@
       "key": "olitef-explorador-basico-autoral-prova",
       "title": "Como pensar e conferir suas respostas",
       "concept": "prova",
-      "macro": "Transversal: MA01–MA03",
+      "macro": "Transversal: MA 01–MA 03",
       "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a13-p02",
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
           "responseType": "choice",
-          "prompt": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?",
+          "prompt": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.",
           "options": [
             "A operação deve responder ao que a pergunta pede.",
             "Encontrar qualquer número de uma alternativa comprova a resposta.",
@@ -2741,21 +2741,21 @@
             "Encontrar qualquer número de uma alternativa comprova a resposta.": "Reveja esta relação: A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.",
             "Todo número do texto precisa entrar na conta.": "Reveja esta relação: A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação."
           },
-          "promptAudioText": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?",
+          "promptAudioText": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-119ded158a440ddad3bd",
-            "feedback": "zappy-educacao-financeira-9f26ed4ef8e36d9206f7"
+            "instruction": "zappy-educacao-financeira-119 ded 158 a 440 ddad 3 bd",
+            "feedback": "zappy-educacao-financeira-9 f 26 ed 4 ef 8 e 36 d 9206 f 7"
           },
           "spokenInstructionChunks": [
-            "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?"
+            "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-prova-q1-etapa-1",
-              "instruction": "Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?",
-              "voiceKey": "zappy-educacao-financeira-119ded158a440ddad3bd",
+              "instruction": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.",
+              "voiceKey": "zappy-educacao-financeira-119 ded 158 a 440 ddad 3 bd",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2777,8 +2777,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7bbc9ef39d13a34d0d84",
-            "feedback": "zappy-educacao-financeira-f19a31625f69eaf08584"
+            "instruction": "zappy-educacao-financeira-7 bbc 9 ef 39 d 13 a 34 d 0 d 84",
+            "feedback": "zappy-educacao-financeira-f 19 a 31625 f 69 eaf 08584"
           },
           "spokenInstructionChunks": [
             "Na situação anterior, mostre quais dados sustentam a resposta.",
@@ -2789,21 +2789,21 @@
             {
               "key": "olitef-explorador-basico-autoral-prova-q2-etapa-1",
               "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "voiceKey": "zappy-educacao-financeira-7 e 74 e 784 f 6 f 34395 b 03 c",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-prova-q2-etapa-2",
               "instruction": "Explique também este cuidado: Treinar só memorização de letras",
-              "voiceKey": "zappy-educacao-financeira-a27dd74541352077e984",
+              "voiceKey": "zappy-educacao-financeira-a 27 dd 74541352077 e 984",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-prova-q2-etapa-3",
               "instruction": "usar número de acertos como único registro de aprendizagem.",
-              "voiceKey": "zappy-educacao-financeira-b37e9d589255acbb7181",
+              "voiceKey": "zappy-educacao-financeira-b 37 e 9 d 589255 acbb 7181",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2829,7 +2829,7 @@
       "title": "Instituições e supervisão",
       "concept": "pagamentos",
       "microtopicExtension": true,
-      "macro": "MA01/MT01",
+      "macro": "MA 01/MT 01",
       "objective": "Distinguir funções e condições: Instituições e supervisão",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a01-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -2855,15 +2855,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-8bd81d9f0a803c6d2592"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-8 bd 81 d 9 f 0 a 803 c 6 d 2592"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-01-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2885,8 +2885,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-e5bd650519a53e8a25de"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-e 5 bd 650519 a 53 e 8 a 25 de"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2895,7 +2895,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-01-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2921,7 +2921,7 @@
       "title": "A referência de uma regra",
       "concept": "indexadores",
       "microtopicExtension": true,
-      "macro": "MA02/MT01",
+      "macro": "MA 02/MT 01",
       "objective": "Distinguir funções e condições: A referência de uma regra",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a09-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -2947,15 +2947,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-6dafdaa015cfd35de98b"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-6 dafdaa 015 cfd 35 de 98 b"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-02-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2977,8 +2977,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-e6c19bd9bfaee7a54b5d"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-e 6 c 19 bd 9 bfaee 7 a 54 b 5 d"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2987,7 +2987,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-02-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3013,7 +3013,7 @@
       "title": "Acesso e crédito do rendimento",
       "concept": "poupanca",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Acesso e crédito do rendimento",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a10-p01",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3039,15 +3039,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-84e660fcf23dacb2ceba"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-84 e 660 fcf 23 dacb 2 ceba"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-03-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3069,8 +3069,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-fc8ccf2bc8816f829308"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-fc 8 ccf 2 bc 8816 f 829308"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3079,7 +3079,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-03-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3105,7 +3105,7 @@
       "title": "Selic, Prefixado e IPCA+",
       "concept": "titulos-publicos",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Selic, Prefixado e IPCA+",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a10-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3131,15 +3131,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-cd36d356065ad399f7fa"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-cd 36 d 356065 ad 399 f 7 fa"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-04-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3161,8 +3161,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-e4c560dc8a97448c9e71"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-e 4 c 560 dc 8 a 97448 c 9 e 71"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3171,7 +3171,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-04-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3197,7 +3197,7 @@
       "title": "Educa+ e RendA+",
       "concept": "titulos-publicos",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Educa+ e RendA+",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a10-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3223,15 +3223,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-bbd131b73aa5b95a88c1"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-bbd 131 b 73 aa 5 b 95 a 88 c 1"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-05-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3253,8 +3253,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-4ad635b285a770b3481b"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-4 ad 635 b 285 a 770 b 3481 b"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3263,7 +3263,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-05-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3289,7 +3289,7 @@
       "title": "Tesouro Reserva e condições próprias",
       "concept": "titulos-publicos",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Tesouro Reserva e condições próprias",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a10-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3315,15 +3315,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-fda42cfc9c748229423e"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-fda 42 cfc 9 c 748229423 e"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-06-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3345,8 +3345,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-c5355cb3a720da4e3589"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-c 5355 cb 3 a 720 da 4 e 3589"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3355,7 +3355,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-06-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3381,7 +3381,7 @@
       "title": "LCI e LCA",
       "concept": "cdb",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: LCI e LCA",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a11-p01",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3407,15 +3407,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-eab23302e91c1695756b"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-eab 23302 e 91 c 1695756 b"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-07-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3437,8 +3437,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-b7edfa9c3c7af87a037e"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-b 7 edfa 9 c 3 c 7 af 87 a 037 e"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3447,7 +3447,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-07-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3473,7 +3473,7 @@
       "title": "RDC, RDB e mecanismos de proteção",
       "concept": "cdb",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: RDC, RDB e mecanismos de proteção",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a11-p01",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3499,15 +3499,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-3d0d91b53065e33be72f"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-3 d 0 d 91 b 53065 e 33 be 72 f"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-08-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3529,8 +3529,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-34d255d590a389283812"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-34 d 255 d 590 a 389283812"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3539,7 +3539,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-08-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3565,7 +3565,7 @@
       "title": "Cobertura por produto e instituição",
       "concept": "garantias",
       "microtopicExtension": true,
-      "macro": "MA02/MT02",
+      "macro": "MA 02/MT 02",
       "objective": "Distinguir funções e condições: Cobertura por produto e instituição",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a11-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3591,15 +3591,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-03890747312ebff875ee"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-03890747312 ebff 875 ee"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-09-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3621,8 +3621,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-a23930abd3e618e192eb"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-a 23930 abd 3 e 618 e 192 eb"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3631,7 +3631,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-09-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3657,7 +3657,7 @@
       "title": "FII e Fiagro",
       "concept": "bolsa",
       "microtopicExtension": true,
-      "macro": "MA03/MT02–03",
+      "macro": "MA 03/MT 02–03",
       "objective": "Distinguir funções e condições: FII e Fiagro",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a12-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3683,15 +3683,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-bcc36d2cb857a3cf29ca"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-bcc 36 d 2 cb 857 a 3 cf 29 ca"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-10-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3713,8 +3713,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-33080790b0cc5762e27c"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-33080790 b 0 cc 5762 e 27 c"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3723,7 +3723,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-10-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3749,7 +3749,7 @@
       "title": "ETF, BDR e ativo representado",
       "concept": "bolsa",
       "microtopicExtension": true,
-      "macro": "MA03/MT02–03",
+      "macro": "MA 03/MT 02–03",
       "objective": "Distinguir funções e condições: ETF, BDR e ativo representado",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a12-p02",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3775,15 +3775,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-99538c91562d8d1217d0"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-99538 c 91562 d 8 d 1217 d 0"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-11-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3805,8 +3805,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-474e198a54a5a01fbcda"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-474 e 198 a 54 a 5 a 01 fbcda"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3815,7 +3815,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-11-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3841,7 +3841,7 @@
       "title": "Preço, distribuição e resultado",
       "concept": "acoes",
       "microtopicExtension": true,
-      "macro": "MA03/MT01",
+      "macro": "MA 03/MT 01",
       "objective": "Distinguir funções e condições: Preço, distribuição e resultado",
       "prerequisiteVideoPart": "olitef-explorador-fundamentos-a12-p01",
       "supports": "Quadro de consulta, leitura apoiada e respostas orais disponíveis no estudo. Nos perfis iniciais, mostrar um cartão por vez e ligar nome, função e imagem.",
@@ -3867,15 +3867,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
-            "feedback": "zappy-educacao-financeira-092ea355215d00818b35"
+            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+            "feedback": "zappy-educacao-financeira-092 ea 355215 d 00818 b 35"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-12-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3897,8 +3897,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
-            "feedback": "zappy-educacao-financeira-b1cc06fc735c0b2b5936"
+            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+            "feedback": "zappy-educacao-financeira-b 1 cc 06 fc 735 c 0 b 2 b 5936"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3907,7 +3907,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-12-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
+              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3984,7 +3984,7 @@
     "control": "Ouvir",
     "autoplay": false,
     "voiceProvider": "ElevenLabs",
-    "productionState": "textos-prontos-sem-mp3",
+    "productionState": "textos-prontos-sem-mp 3",
     "nativeReference": "packages/member-shell/src/components/zappy-ouvir-button.tsx"
   },
   "didacticContract": {

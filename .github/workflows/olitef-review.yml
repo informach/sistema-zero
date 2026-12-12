@@ -23,6 +23,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Contratos nativos e regressões focais
         run: |
+          python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/revisar_bancos.py
           bun --no-env-file docs/aulas-interativas/educacao-financeira/_producao/preparar-laboratorios.ts
           python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/nativo.py
           bun --no-env-file docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts

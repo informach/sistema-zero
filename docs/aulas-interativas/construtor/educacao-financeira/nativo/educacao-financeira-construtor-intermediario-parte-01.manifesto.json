@@ -226,12 +226,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?\n\nDuas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?",
+                      "description": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -426,12 +426,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?\n\nDuas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?",
+                      "description": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -720,12 +720,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?\n\nUma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?",
+                      "description": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -920,12 +920,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?\n\nUma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?",
+                      "description": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -1130,57 +1130,70 @@
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
                           "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "center": [80, 160],
+                          "radius": 34,
                           "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "circle",
+                          "center": [210, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [80, 160],
+                            [130, 80],
+                            [175, 160],
+                            [80, 160],
+                            [195, 100],
+                            [210, 160]
+                          ],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [35, 245],
+                          "text": "Deslocamento",
                           "size": 22,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [385, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [515, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [385, 160],
+                            [435, 80],
+                            [480, 160],
+                            [385, 160],
+                            [500, 100],
+                            [515, 160]
+                          ],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
+                          "origin": [340, 245],
+                          "text": "Modelo extra",
                           "size": 22,
                           "color": "ink"
                         }
@@ -1232,67 +1245,80 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?\n\nA mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?",
+                      "description": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
                           "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "center": [80, 160],
+                          "radius": 34,
                           "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "circle",
+                          "center": [210, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [80, 160],
+                            [130, 80],
+                            [175, 160],
+                            [80, 160],
+                            [195, 100],
+                            [210, 160]
+                          ],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [35, 245],
+                          "text": "Deslocamento",
                           "size": 22,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [385, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [515, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [385, 160],
+                            [435, 80],
+                            [480, 160],
+                            [385, 160],
+                            [500, 100],
+                            [515, 160]
+                          ],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
+                          "origin": [340, 245],
+                          "text": "Modelo extra",
                           "size": 22,
                           "color": "ink"
                         }
@@ -1366,57 +1392,70 @@
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
                           "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "center": [80, 160],
+                          "radius": 34,
                           "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "circle",
+                          "center": [210, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [80, 160],
+                            [130, 80],
+                            [175, 160],
+                            [80, 160],
+                            [195, 100],
+                            [210, 160]
+                          ],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [35, 245],
+                          "text": "Deslocamento",
                           "size": 22,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [385, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [515, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [385, 160],
+                            [435, 80],
+                            [480, 160],
+                            [385, 160],
+                            [500, 100],
+                            [515, 160]
+                          ],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
+                          "origin": [340, 245],
+                          "text": "Modelo extra",
                           "size": 22,
                           "color": "ink"
                         }
@@ -1468,67 +1507,80 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?\n\nA mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?",
+                      "description": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
-                          "shape": "line",
-                          "points": [[70, 35], [58, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[125, 35], [113, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[180, 35], [168, 70]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [
-                            [80, 125],
-                            [120, 100],
-                            [160, 125],
-                            [180, 170],
-                            [155, 180],
-                            [160, 240],
-                            [80, 240],
-                            [85, 180],
-                            [60, 170]
-                          ],
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
                           "shape": "circle",
-                          "center": [425, 150],
-                          "radius": 65,
+                          "center": [80, 160],
+                          "radius": 34,
                           "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "circle",
+                          "center": [210, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [80, 160],
+                            [130, 80],
+                            [175, 160],
+                            [80, 160],
+                            [195, 100],
+                            [210, 160]
+                          ],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [50, 275],
-                          "text": "Proteção",
+                          "origin": [35, 245],
+                          "text": "Deslocamento",
                           "size": 22,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [385, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [515, 160],
+                          "radius": 34,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [385, 160],
+                            [435, 80],
+                            [480, 160],
+                            [385, 160],
+                            [500, 100],
+                            [515, 160]
+                          ],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [370, 250],
-                          "text": "Brinquedo",
+                          "origin": [340, 245],
+                          "text": "Modelo extra",
                           "size": 22,
                           "color": "ink"
                         }
@@ -1697,39 +1749,103 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Entraram",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "100",
+                          "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
+                          "origin": [216.66666666666666, 65],
                           "text": "Saíram",
-                          "size": 22,
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [216.66666666666666, 145],
+                          "text": "50",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Entrou depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "5",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -1774,45 +1890,144 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Entraram 100 reais e saíram 50. Depois entrou mais 5. Quanto ficou?",
+                      "description": "Entraram 120 reais e saíram 60. Depois entrou mais 10. Quanto ficou?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Entraram",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "120",
+                          "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
+                          "origin": [216.66666666666666, 65],
                           "text": "Saíram",
-                          "size": 22,
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [216.66666666666666, 145],
+                          "text": "60",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Entrou depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 187],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "10",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -1887,39 +2102,103 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Entraram",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "100",
+                          "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
+                          "origin": [216.66666666666666, 65],
                           "text": "Saíram",
-                          "size": 22,
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [216.66666666666666, 145],
+                          "text": "50",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Entrou depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "5",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -1964,45 +2243,144 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Entraram 100 reais e saíram 50. Depois entrou mais 5. Quanto ficou?",
+                      "description": "Entraram 120 reais e saíram 60. Depois entrou mais 10. Quanto ficou?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Entraram",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "120",
+                          "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
+                          "origin": [216.66666666666666, 65],
                           "text": "Saíram",
-                          "size": 22,
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [216.66666666666666, 145],
+                          "text": "60",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Entrou depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 187],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 235],
+                          "text": "10",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -2169,46 +2547,131 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "A: item",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "35",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "A: entrega",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 150],
-                          "text": "35",
-                          "size": 36,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 150],
+                          "origin": [216.66666666666666, 235],
                           "text": "9",
-                          "size": 36,
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "B: incluída",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 145],
+                          "text": "46",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -2253,52 +2716,144 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O mesmo item custa 35 reais mais 9 de entrega em A. Em B custa 46 com entrega incluída. Quantos reais A custa a menos?",
+                      "description": "O mesmo item custa 40 reais mais 10 de entrega em A. Em B custa 52 com entrega incluída. Quantos reais A custa a menos?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "A: item",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "40",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "A: entrega",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 187],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 235],
+                          "text": "10",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "B: incluída",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 150],
-                          "text": "35",
-                          "size": 36,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 150],
-                          "text": "9",
-                          "size": 36,
+                          "origin": [403.3333333333333, 145],
+                          "text": "52",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -2373,46 +2928,131 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "A: item",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "35",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "A: entrega",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 150],
-                          "text": "35",
-                          "size": 36,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 150],
+                          "origin": [216.66666666666666, 235],
                           "text": "9",
-                          "size": 36,
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "B: incluída",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 145],
+                          "text": "46",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -2457,52 +3097,144 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O mesmo item custa 35 reais mais 9 de entrega em A. Em B custa 46 com entrega incluída. Quantos reais A custa a menos?",
+                      "description": "O mesmo item custa 40 reais mais 10 de entrega em A. Em B custa 52 com entrega incluída. Quantos reais A custa a menos?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "A: item",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "40",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
+                          "origin": [216.66666666666666, 65],
+                          "text": "A: entrega",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 129],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [264.66666666666663, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.66666666666663, 158],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [234.66666666666666, 187],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 235],
+                          "text": "10",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "B: incluída",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 150],
-                          "text": "35",
-                          "size": 36,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 150],
-                          "text": "9",
-                          "size": 36,
+                          "origin": [403.3333333333333, 145],
+                          "text": "52",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -2685,6 +3417,13 @@
                           "color": "ink"
                         },
                         {
+                          "shape": "text",
+                          "origin": [55, 142],
+                          "text": "100",
+                          "size": 36,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -2701,9 +3440,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "20",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -2748,7 +3487,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A meta é de 100. Já existem 20. Em cada rodada serão guardados mais 20, sem juros. Quantas novas rodadas completas são necessárias?",
+                      "description": "A meta é de 110. Já existem 20. Em cada rodada serão guardados mais 25, sem juros. Quantas novas rodadas completas são necessárias?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2768,6 +3507,13 @@
                           "color": "ink"
                         },
                         {
+                          "shape": "text",
+                          "origin": [55, 142],
+                          "text": "110",
+                          "size": 36,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -2784,9 +3530,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "20",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -2875,6 +3621,13 @@
                           "color": "ink"
                         },
                         {
+                          "shape": "text",
+                          "origin": [55, 142],
+                          "text": "100",
+                          "size": 36,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -2891,9 +3644,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "20",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -2938,7 +3691,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A meta é de 100. Já existem 20. Em cada rodada serão guardados mais 20, sem juros. Quantas novas rodadas completas são necessárias?",
+                      "description": "A meta é de 110. Já existem 20. Em cada rodada serão guardados mais 25, sem juros. Quantas novas rodadas completas são necessárias?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -2958,6 +3711,13 @@
                           "color": "ink"
                         },
                         {
+                          "shape": "text",
+                          "origin": [55, 142],
+                          "text": "110",
+                          "size": 36,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -2974,9 +3734,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "20",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -3145,39 +3905,46 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 268.0,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Coleção inteira",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "80",
+                          "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [300.0, 25],
+                          "width": 268.0,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
-                          "size": 22,
+                          "origin": [310.0, 65],
+                          "text": "Parte pedida",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [310.0, 145],
+                          "text": "Metade",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -3222,45 +3989,52 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma coleção tem 80. A metade será separada. Quantos ficam nessa metade?",
+                      "description": "Uma coleção tem 120. A metade será separada. Quantos ficam nessa metade?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 268.0,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Coleção inteira",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "120",
+                          "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [300.0, 25],
+                          "width": 268.0,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
-                          "size": 22,
+                          "origin": [310.0, 65],
+                          "text": "Parte pedida",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [310.0, 145],
+                          "text": "Metade",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -3335,39 +4109,46 @@
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 268.0,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Coleção inteira",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "80",
+                          "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [300.0, 25],
+                          "width": 268.0,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
-                          "size": 22,
+                          "origin": [310.0, 65],
+                          "text": "Parte pedida",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [310.0, 145],
+                          "text": "Metade",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -3412,45 +4193,52 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma coleção tem 80. A metade será separada. Quantos ficam nessa metade?",
+                      "description": "Uma coleção tem 120. A metade será separada. Quantos ficam nessa metade?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 20],
-                          "width": 260,
-                          "height": 235,
+                          "origin": [20.0, 25],
+                          "width": 268.0,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 60],
-                          "text": "Antes",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Coleção inteira",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "120",
+                          "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [330, 20],
-                          "width": 250,
-                          "height": 235,
+                          "origin": [300.0, 25],
+                          "width": 268.0,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [350, 60],
-                          "text": "Movimento",
-                          "size": 22,
+                          "origin": [310.0, 65],
+                          "text": "Parte pedida",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [310.0, 145],
+                          "text": "Metade",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -3608,35 +4396,79 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                    "prompt": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                      "description": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Preço inicial",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [30.0, 145],
+                          "text": "100,00",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Aumento",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 145],
+                          "text": "10%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Desconto depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 145],
+                          "text": "10%",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -3676,35 +4508,79 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um item deR$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                    "prompt": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                      "description": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Preço inicial",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [30.0, 145],
+                          "text": "200,00",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Aumento",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 145],
+                          "text": "10%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Desconto depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 145],
+                          "text": "10%",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -3768,35 +4644,79 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                    "prompt": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                      "description": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Preço inicial",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [30.0, 145],
+                          "text": "100,00",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Aumento",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 145],
+                          "text": "10%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Desconto depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 145],
+                          "text": "10%",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -3836,35 +4756,79 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um item deR$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                    "prompt": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+                      "description": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [30.0, 65],
+                          "text": "Preço inicial",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [30.0, 145],
+                          "text": "200,00",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Aumento",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [216.66666666666666, 145],
+                          "text": "10%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Desconto depois",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 145],
+                          "text": "10%",
+                          "size": 30,
                           "color": "ink"
                         }
                       ]
@@ -5033,7 +5997,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um item custa 180 reais à vista ou 4 parcelas de 50. Qual é o custo adicional nominal do parcelamento?",
+                      "description": "Um item custa 200 reais à vista ou 4 parcelas de 60. Qual é o custo adicional nominal do parcelamento?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5237,7 +6201,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um item custa 180 reais à vista ou 4 parcelas de 50. Qual é o custo adicional nominal do parcelamento?",
+                      "description": "Um item custa 200 reais à vista ou 4 parcelas de 60. Qual é o custo adicional nominal do parcelamento?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6065,12 +7029,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?\n\nUma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?",
+                      "description": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6235,12 +7199,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?\n\nUma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?",
+                      "description": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6499,12 +7463,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?\n\nUma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?",
+                      "description": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -6669,12 +7633,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?\n\nUma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?",
+                      "description": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7046,12 +8010,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?\n\nUma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?",
+                      "description": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7442,12 +8406,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?\n\nUma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?",
+                      "description": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -7841,12 +8805,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?\n\nA reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?",
+                      "description": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8055,12 +9019,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?\n\nA reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?",
+                      "description": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8386,12 +9350,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A regra diz 100% de um indicador que muda. O que é conhecido antes?\n\nA regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A regra diz 100% de um indicador que muda. O que é conhecido antes?",
+                      "description": "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8646,12 +9610,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A regra diz 100% de um indicador que muda. O que é conhecido antes?\n\nA regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A regra diz 100% de um indicador que muda. O que é conhecido antes?",
+                      "description": "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -8955,12 +9919,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir?\n\nUm relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir?",
+                      "description": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9125,12 +10089,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir?\n\nUm relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir?",
+                      "description": "Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9389,12 +10353,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?\n\nA pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?",
+                      "description": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9559,12 +10523,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?\n\nA pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?",
+                      "description": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -9868,12 +10832,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?\n\nUma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?",
+                      "description": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10128,12 +11092,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?\n\nUma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?",
+                      "description": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10437,12 +11401,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?\n\nA empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?",
+                      "description": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10607,12 +11571,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?\n\nA empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?",
+                      "description": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -10869,12 +11833,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?\n\nUma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?",
+                      "description": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11039,12 +12003,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?\n\nUma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?",
+                      "description": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11313,9 +12277,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "46",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -11360,7 +12324,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma participação custou 50, distribuiu 6 e foi vendida por 46. Qual o resultado bruto, sem custos?",
+                      "description": "Uma participação custou 60, distribuiu 8 e foi vendida por 56. Qual o resultado bruto, sem custos?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11422,6 +12386,20 @@
                           "outline": false
                         },
                         {
+                          "shape": "circle",
+                          "center": [55, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [95, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -11444,9 +12422,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "56",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -11599,9 +12577,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "46",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -11646,7 +12624,7 @@
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma participação custou 50, distribuiu 6 e foi vendida por 46. Qual o resultado bruto, sem custos?",
+                      "description": "Uma participação custou 60, distribuiu 8 e foi vendida por 56. Qual o resultado bruto, sem custos?",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -11708,6 +12686,20 @@
                           "outline": false
                         },
                         {
+                          "shape": "circle",
+                          "center": [55, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [95, 154],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "rect",
                           "origin": [330, 20],
                           "width": 250,
@@ -11730,9 +12722,9 @@
                         },
                         {
                           "shape": "text",
-                          "origin": [355, 142],
-                          "text": "Usar, guardar ou comparar",
-                          "size": 22,
+                          "origin": [360, 142],
+                          "text": "56",
+                          "size": 36,
                           "color": "ink"
                         }
                       ]
@@ -11991,12 +12983,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?\n\nUma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?",
+                      "description": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12205,12 +13197,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?\n\nUma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?",
+                      "description": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12491,12 +13483,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?\n\nUma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?",
+                      "description": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12661,12 +13653,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?\n\nUma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?",
+                      "description": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -12925,12 +13917,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?\n\nO problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?",
+                      "description": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -13095,12 +14087,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?\n\nO problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+                    "prompt": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?",
+                      "description": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
                       "width": 600,
                       "height": 280,
                       "elements": [

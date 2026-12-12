@@ -10,7 +10,7 @@ AGES={'faisca':(5,6,0,1),'explorador':(7,8,2,3),'construtor':(9,10,4,5),'invento
 def read(path):return json.loads(path.read_text(encoding='utf-8'))
 def save(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
 
-def figure(topic,prompt,case=None):
+def figure(topic,prompt,case=None,family=''):
     """Somente dados do enunciado: nenhuma quantidade derivada nem resposta marcada."""
     elements=[]
     def label(x,y,s,size=22,color='ink'):
@@ -18,23 +18,77 @@ def figure(topic,prompt,case=None):
     def box(x,y,w,h,color='teal'):elements.append(dict(shape='rect',origin=[x,y],width=w,height=h,color=color,outline=True))
     def coins(x,y,n):
         for i in range(min(n,12)):elements.append(dict(shape='circle',center=[x+(i%6)*40,y+(i//6)*44],radius=15,color='amber',outline=False))
+    def facts(items):
+        width=560/len(items)
+        for i,(title,value) in enumerate(items):
+            x=20+i*width;box(x,25,width-12,225);label(x+10,65,title,18)
+            if isinstance(value,int) and 0<=value<=12:
+                for j in range(value):elements.append(dict(shape='circle',center=[x+28+(j%3)*30,100+(j//3)*29],radius=10,color='amber',outline=False))
+                label(x+10,235,str(value),24)
+            else:label(x+10,145,str(value),30)
     def arrow():elements.append(dict(shape='line',points=[[260,145],[325,145],[311,133],[325,145],[311,157]],color='teal',dashed=False))
     numbers=[int(n) for n in re.findall(r'(?<![\d,])\b\d{1,3}\b(?![\d,])',prompt)]
-    if case and topic=='orcamento':
+    if family.startswith('concreto-') and family.endswith('-avancado-explicar'):
+        words={'uma':'1','um':'1','duas':'2','dois':'2','três':'3','quatro':'4','cinco':'5','seis':'6','sete':'7','oito':'8'}
+        normalized=re.sub(r'\b('+'|'.join(words)+r')\b',lambda m:words[m[0].lower()],prompt,flags=re.I)
+        numbers=[int(n) for n in re.findall(r'\b\d+\b',normalized)]
+    if not case and family=='saldo-movimentos' and len(numbers)>=3:
+        facts([('Entraram',numbers[0]),('Saíram',numbers[1]),('Entrou depois',numbers[2])])
+    elif not case and family=='concreto-orcamento-avancado-explicar' and len(numbers)>=3:
+        facts([('Começo',numbers[0]),('Saem primeiro',numbers[1]),('Saem depois',numbers[2])])
+    elif not case and family=='concreto-precos-avancado-explicar' and len(numbers)>=3:
+        facts([('A: item',numbers[0]),('B: incluída',numbers[1]),('A: entrega',numbers[2])])
+    elif not case and family=='concreto-metas-avancado-explicar' and len(numbers)>=3:
+        facts([('Meta',numbers[0]),('Já tem',numbers[1]),('Por cartão',numbers[2])])
+    elif not case and family=='meta-prazo-aporte' and len(numbers)>=3:
+        facts([('Meta',numbers[0]),('Já tem',numbers[1]),('Por rodada',numbers[2])])
+    elif not case and family=='preco-custo-completo' and len(numbers)>=3:
+        facts([('A: item',numbers[0]),('A: entrega',numbers[1]),('B: incluída',numbers[2])])
+    elif not case and family=='mudancas-sucessivas':
+        capital=re.search(r'R\$\s*([\d.]+,\d{2})',prompt)
+        rate=re.search(r'aumenta\s*(\d+)%',prompt)
+        if capital and rate:facts([('Preço inicial',capital[1]),('Aumento',rate[1]+'%'),('Desconto depois',rate[1]+'%')])
+        else:facts([('Antes','Preço'),('Depois','Nova base')])
+    elif not case and family=='metade-outro-total' and numbers:
+        facts([('Coleção inteira',numbers[0]),('Parte pedida','Metade')])
+    elif not case and topic=='dinheiro' and 'escolha custa' in prompt and len(numbers)>=3:
+        facts([('Disponível',numbers[0]),('Escolha A',numbers[1]),('Escolha B',numbers[2])])
+    elif not case and topic=='pagamentos' and 'vazia' in prompt:
+        box(25,65,220,140,'blue');label(65,135,'Cartão');box(335,40,240,190);label(360,85,'Conta vazia');label(420,155,'0',36)
+    elif not case and topic=='acoes' and len(numbers)>=4:
+        facts([('Valor inicial',numbers[0]),('Pode diminuir',numbers[1]),('Pode aumentar',numbers[3])])
+    elif case and topic=='orcamento':
         box(20,20,545,235);coins(55,80,case['blocks']);label(40,182,'Usar: '+str(case['spend'])+'  •  Guardar: '+str(case['save']))
-    elif topic=='necessidades':
+    elif topic=='necessidades' and ('chuva' in prompt or 'proteção' in prompt):
         for x in [70,125,180]:elements.append(dict(shape='line',points=[[x,35],[x-12,70]],color='blue',dashed=False))
         elements.append(dict(shape='polygon',points=[[80,125],[120,100],[160,125],[180,170],[155,180],[160,240],[80,240],[85,180],[60,170]],color='blue',outline=True))
         elements.append(dict(shape='circle',center=[425,150],radius=65,color='teal',outline=True))
         label(50,275,'Proteção');label(370,250,'Brinquedo')
+    elif topic=='necessidades' and 'bicicleta' in prompt:
+        for x,title in [(35,'Deslocamento'),(340,'Modelo extra')]:
+            for cx in [x+45,x+175]:elements.append(dict(shape='circle',center=[cx,160],radius=34,color='teal',outline=True))
+            elements.append(dict(shape='line',points=[[x+45,160],[x+95,80],[x+140,160],[x+45,160],[x+160,100],[x+175,160]],color='blue',dashed=False))
+            label(x,245,title)
+    elif topic=='necessidades':
+        for x,title in [(30,'Situação'),(330,'Escolha')]:
+            box(x,35,240,190);label(x+20,80,title)
+        if 'brinde' in prompt:
+            box(365,110,140,85,'blue');label(375,150,'Brinde');label(50,170,'Total da compra',18)
+        else:
+            label(50,170,'O que precisa?',18);label(350,170,'O que permite?',18)
     elif topic in ['dinheiro','pagamentos','orcamento','poupar','metas','porcentagem','acoes']:
         first_label='Meta' if topic=='metas' else 'Antes'
         second_label='Já tem' if topic=='metas' else 'Depois' if topic=='acoes' else 'Entraram' if topic=='poupar' else 'Movimento'
         if topic in ['dinheiro','pagamentos','orcamento'] and re.search(r'usa|usad|sa[ií]|gast|pagamento',prompt,re.I):second_label='Saíram'
-        box(20,20,260,235);label(40,60,first_label);coins(55,110,numbers[0]) if numbers and numbers[0]<=12 else None
+        box(20,20,260,235);label(40,60,first_label)
+        if numbers:
+            if numbers[0]<=12:coins(55,110,numbers[0])
+            else:label(55,142,str(numbers[0]),36)
         box(330,20,250,235);label(350,60,second_label)
         if topic=='acoes':arrow()
-        if numbers and len(numbers)>1 and numbers[1]<=12:coins(360,110,numbers[1])
+        if numbers and len(numbers)>1:
+            if numbers[1]<=12:coins(360,110,numbers[1])
+            else:label(360,142,str(numbers[1]),36)
         else:label(355,142,'Usar, guardar\nou comparar')
     elif topic in ['renda-fixa','titulos-publicos']:
         box(20,50,220,170);coins(110,115,1);arrow()
@@ -53,7 +107,7 @@ def figure(topic,prompt,case=None):
     elif topic in ['precos','ofertas','inflacao','cesta','juros']:
         box(20,30,240,210);box(340,30,240,210);label(40,75,'Situação A');label(360,75,'Situação B')
         if case:
-            pairs=( [('Quantidade',case['packA']),('Quantidade',case['packB']),('Custo',case['priceA']+case['shippingA']),('Custo',case['priceB']+case['shippingB'])] if topic=='ofertas' else [('Saldo',case['cash']),('Saldo',case['newCash']),('Preço',case['price']),('Preço',case['newPrice'])] if topic=='cesta' else [('Capital',case['principal']),('Taxa por rodada',str(case['rate'])+'%'),('Rodadas',case['periods'])])
+            pairs=( [('Pacote',case['packA']),('Pacote',case['packB']),('Preço',case['priceA']),('Preço',case['priceB']),('Entrega',case['shippingA']),('Entrega',case['shippingB'])] if topic=='ofertas' else [('Saldo',case['cash']),('Saldo',case['newCash']),('Preço',case['price']),('Preço',case['newPrice'])] if topic=='cesta' else [('Capital',case['principal']),('Taxa por rodada',str(case['rate'])+'%'),('Rodadas',case['periods'])])
             for i,(k,v) in enumerate(pairs):label(40 if i%2==0 else 360,130+(i//2)*50,str(k)+': '+str(v),18)
         else:
             if numbers:label(40,150,str(numbers[0]),36)
@@ -64,10 +118,12 @@ def figure(topic,prompt,case=None):
 
 def interaction(q,topic,band,previous=None):
     prompt=q['prompt']
-    if previous and ('anterior' in prompt or q['responseType']=='justification'):
+    depends=previous and ('anterior' in prompt or prompt.startswith(('Mude uma condição pertinente da situação','Mostre, com dois cartões ou exemplos','Explique qual regra e qual período')))
+    if depends:
         prompt=previous['prompt']+'\n\n'+prompt
     result=dict(version=1,prompt=prompt,hints=[])
-    if band in ['faisca','explorador','construtor']:result['figure']=figure(topic,previous['prompt'] if previous else q['prompt'])
+    source=previous if depends else q
+    if band in ['faisca','explorador','construtor']:result['figure']=figure(topic,source['prompt'],family=source.get('family',''))
     if q['responseType']=='choice':
         options=q['options'];answer=options.index(q['correctAnswer'])
         result.update(kind='choice',config=dict(choices=[dict(id='opcao-'+str(i+1),label=o) for i,o in enumerate(options)]),solution=dict(answerId='opcao-'+str(answer+1),explanation=q['explanation'],feedbackByChoiceId={'opcao-'+str(i+1):q.get('feedbackByChoice',{}).get(o,q['explanation']) for i,o in enumerate(options)}))
