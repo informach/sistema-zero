@@ -54,3 +54,16 @@ consulta até o dia 100 e edição já encerrada no dia 50. A janela física
 continua limitando toda a operação. Os fluxos de avisos e GC ainda precisam
 receber o leitor preparado, e os casos de recibo anterior à correção continuam
 em aberto antes de qualquer promoção.
+
+O job Members `150463358302` de `6a14559b7c` passou, incluindo abertura nativa
+pela nova base familiar e os dois sentidos de correção. A rodada ainda estava
+concluindo tipos na última leitura; não é prova de deploy dessa branch.
+
+Avisos e limpeza agora preparam os fatos antes de entrar nas transações de
+owner/quota/fontes. A limpeza mantém a trava que impede alterações das fontes
+durante a decisão destrutiva e verifica o prazo após o commit. O relógio local
+duplicado da manutenção foi substituído pelo Core. A nova prova de aviso/GC
+usa a fila real de Messaging do harness e um evento de entrega declarado;
+exige preservar a demonstração com Auth indisponível e após uma correção de
+nascimento que invalida o prazo do aviso anterior. Esses fluxos adicionais
+ainda precisam da rodada SQL remota com as suítes de aviso e objetos privados.

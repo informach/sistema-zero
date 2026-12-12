@@ -85,7 +85,12 @@ export function createActivityPlayer(input: {
   }
 } {
   const repository = new DrizzleActivityAttemptRepository(input.db, input.clock)
-  const privateObjects = new DrizzleActivityDemoPrivateRepository(input.db, input.clock)
+  const demoDependency = createCurrentDemoDependency(input)
+  const privateObjects = new DrizzleActivityDemoPrivateRepository(
+    input.db,
+    input.clock,
+    demoDependency,
+  )
   const noticeHttp =
     input.env.GATEWAY_URL && input.env.MEMBERS_HMAC_SECRET && input.env.COMMUNITY_URL
       ? createActivityDemoNoticeHttpGateway({
@@ -97,7 +102,11 @@ export function createActivityPlayer(input: {
   const notices =
     noticeHttp && input.env.COMMUNITY_URL
       ? new ActivityDemoNoticeService({
-          repository: new DrizzleActivityDemoNoticeRepository(input.db, input.clock),
+          repository: new DrizzleActivityDemoNoticeRepository(
+            input.db,
+            input.clock,
+            demoDependency,
+          ),
           recipient: noticeHttp.recipient,
           messaging: noticeHttp.messaging,
           clock: input.clock,
@@ -153,7 +162,7 @@ export function createActivityPlayer(input: {
   })
   // "Experimentar como adulto": agregado próprio, sem tentativa, evidência nem conclusão.
   const demos = new ActivityDemoService({
-    dependency: createCurrentDemoDependency(input),
+    dependency: demoDependency,
     privateObjects,
     continuity: input.continuity,
     demos: new DrizzleActivityDemoRepository(),

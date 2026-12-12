@@ -191,6 +191,7 @@ import { createStudioRuntimeHosts } from './domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from './domain/studio/runtime-policy'
 import {
   createCurrentAccessRights,
+  createCurrentDemoDependency,
   createFamilyDependencyAdmission,
 } from './family-dependency.composition'
 import type { Env } from './infrastructure/config/env'
@@ -1860,7 +1861,11 @@ export async function createApplication(env: Env): Promise<Application> {
   const adminLearningHistory = createAdminLearningHistory({ db, env, clock })
   const hubAccessCheck = createHubAccessCheck({ env, clock, db })
   const canonicalCreationRetirement = createCanonicalCreationRetirement({ env, clock, db })
-  const activityDemoPrivate = new DrizzleActivityDemoPrivateRepository(db, clock)
+  const activityDemoPrivate = new DrizzleActivityDemoPrivateRepository(
+    db,
+    clock,
+    createCurrentDemoDependency({ db, env, clock }),
+  )
   const activityAttemptObjects = new DrizzleActivityAttemptObjectsRepository(db, clock)
   const hubModerationDelivery = createHubModerationDeliveryService(env, db)
   const conversationHistory = createConversationHistory({ db, env, clock })

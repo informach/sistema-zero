@@ -13,6 +13,7 @@ import {
   demoPrivateObjectKey,
   demoPrivateTombstone,
 } from '@sistemazero/core/activity-demo-private'
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, isNull, lte, or, sql } from 'drizzle-orm'
 import {
@@ -21,6 +22,7 @@ import {
 } from '../../../domain/activity-demos/private-errors'
 import { deterministicSourceId } from '../../../domain/gamification/source-id'
 import type { ActivityDemoPrivateObjects } from '../../../domain/ports/activity-demo-private.port'
+import type { CurrentDemoDependencyReader } from '../../../domain/ports/current-demo-dependency.port'
 import {
   lockDemoRetentionSourcesOn,
   readActivityDemoRetentionFactsOn,
@@ -60,44 +62,30 @@ export class DrizzleActivityDemoPrivateRepository implements ActivityDemoPrivate
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date = () => new Date(),
+    private readonly dependency?: CurrentDemoDependencyReader,
   ) {}
 
   /** Maintenance has no user SID. Its original bounded SQL window starts BEFORE pool wait. */
   private window() {
-    const startedAt = this.clock().getTime(),
-      monotonic = performance.now()
-    let closed = false,
-      last = startedAt
-    const assertCurrent = () => {
-      const at = this.clock().getTime(),
-        elapsed = performance.now() - monotonic
-      if (
-        closed ||
-        !Number.isFinite(at) ||
-        at < last ||
-        elapsed < 0 ||
-        elapsed >= 2000 ||
-        at >= startedAt + 2000
-      ) {
-        closed = true
-        throw new DemoPrivatePendingError()
-      }
-      last = at
-      return Math.max(1, Math.floor(Math.min(2000 - elapsed, startedAt + 2000 - at)))
-    }
+    const authorityWindow = createAuthorityWindow({
+      clock: this.clock,
+      unavailable: () => new DemoPrivatePendingError(),
+    })
+    const assertCurrent = () => authorityWindow.remainingMs()
     const beforeSql = async (tx: Tx, leaseEnd?: string) => {
       let remaining = assertCurrent()
       if (leaseEnd) {
         const rest = Date.parse(leaseEnd) - this.clock().getTime()
         if (!Number.isFinite(rest) || rest <= 0) throw new DemoPrivateConflictError()
-        remaining = Math.min(remaining, rest)
+        authorityWindow.narrow(leaseEnd)
+        remaining = authorityWindow.remainingMs()
       }
       await tx.execute(
         sql`select set_config('lock_timeout',${`${remaining}ms`},true),set_config('statement_timeout',${`${remaining}ms`},true)`,
       )
       assertCurrent()
     }
-    return { assertCurrent, beforeSql }
+    return { assertCurrent, beforeSql, authorityWindow }
   }
 
   async assertReady(tx: Tx, beforeSql: Budget) {
@@ -401,7 +389,8 @@ export class DrizzleActivityDemoPrivateRepository implements ActivityDemoPrivate
   /** The notice cycle may propose an ID; CURRENT native facts inside this TX decide deletion. */
   async retireEligibleDemo(demoId: string): Promise<boolean> {
     const window = this.window()
-    return withPrivateLearningStorage(() =>
+    const dependency = await this.dependency?.prepare(demoId, window.authorityWindow)
+    const result = await withPrivateLearningStorage(() =>
       this.db.transaction(async (tx) => {
         const beforeSql = () => window.beforeSql(tx)
         await beforeSql()
@@ -420,7 +409,7 @@ export class DrizzleActivityDemoPrivateRepository implements ActivityDemoPrivate
         )
         await lockDemoRetentionSourcesOn(tx, beforeSql)
         const now = this.clock(),
-          facts = await readActivityDemoRetentionFactsOn(tx, demoId, beforeSql, now)
+          facts = await readActivityDemoRetentionFactsOn(tx, demoId, beforeSql, now, dependency)
         if (
           !facts ||
           facts.accountId !== candidate.accountId ||
@@ -474,6 +463,9 @@ export class DrizzleActivityDemoPrivateRepository implements ActivityDemoPrivate
         return true
       }),
     )
+    window.assertCurrent()
+    dependency?.assertCurrent()
+    return result
   }
 
   claim(): Promise<DemoPrivateJob | null> {

@@ -7,12 +7,12 @@ import { seedActivityDemoRetention } from '../../../messaging/scripts/seed-activ
 import { EmailSender } from '../../../messaging/src/domain/sender/email-sender.aggregate'
 import { buildApp } from '../../../messaging/tests/helpers'
 import { ActivityDemoNoticeService } from '../../src/application/activity-guidance/activity-demo-notice.service'
+import { DemoNoticeWindow } from '../../src/domain/activity-demos/notice'
 import type { DemoNoticeRecipientSource } from '../../src/domain/ports/activity-demo-notice.port'
 import { createActivityDemoNoticeHttpGateway } from '../../src/infrastructure/gateways/activity-demo-notice-http.gateway'
 import {
   demoNoticeId,
   demoRetentionEnd,
-  readActivityDemoRetentionFactsOn,
 } from '../../src/infrastructure/persistence/drizzle/activity-demo-continuity'
 import { DrizzleActivityDemoNoticeRepository } from '../../src/infrastructure/persistence/drizzle/activity-demo-notice.repository'
 import { DrizzleActivityDemoPrivateRepository } from '../../src/infrastructure/persistence/drizzle/activity-demo-private.repository'
@@ -39,12 +39,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     afterAll(async () => {
       await h?.close()
     }, 30_000)
-    async function fixture() {
+    async function fixture(financial = false) {
       const published = await h.authoring.publishedLibrary(),
         kid = h.child(),
         owner = h.parentOf(kid)
       const end = h.now().getTime() + 86_400_000
-      await h.grantLibrary(published.library.id, kid.profileId, 1)
+      if (financial) await h.grantFamilyLibrary(kid, new Date(end).toISOString())
+      else await h.grantLibrary(published.library.id, kid.profileId, 1)
       const opened = await h.call(
         h.parentHeaders(owner),
         'POST',
@@ -108,8 +109,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           return proof
         },
       }
-      const repository = new DrizzleActivityDemoNoticeRepository(h.db, h.now)
-      const privateObjects = new DrizzleActivityDemoPrivateRepository(h.db, h.now)
+      const repository = new DrizzleActivityDemoNoticeRepository(h.db, h.now, h.demoDependency)
+      const privateObjects = new DrizzleActivityDemoPrivateRepository(h.db, h.now, h.demoDependency)
       const service = new ActivityDemoNoticeService({
         repository,
         recipient,
@@ -127,14 +128,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         messaging,
         state,
         service,
+        privateObjects,
         loseAck: () => {
           loseAck = true
         },
         sendCalls: () => sendCalls,
-        facts: () =>
-          h.db.transaction((tx) =>
-            readActivityDemoRetentionFactsOn(tx, demo.demoId, async () => {}, h.now()),
-          ),
+        facts: () => repository.inspect(demo.demoId, new DemoNoticeWindow(h.now)),
       }
     }
     test('ACK loss recovers one immutable message; QUEUED/SENT cannot release GC, delivery adds 30 days', async () => {
@@ -254,5 +253,38 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .where(eq(activityGuardianDemos.id, f.demo.demoId)),
       ).toHaveLength(1)
     }, 15_000)
+    test('financial demo GC defers unknown facts and rejects an obsolete notice after a birth correction', async () => {
+      const f = await fixture(true)
+      await f.service.runCycle()
+      const queued = [...f.messaging.messages.store.values()][0]
+      if (!queued) throw new Error('Missing actual financial demo notice')
+      queued.startSending()
+      queued.markSent({ providerMessageId: 'qa-financial-demo-provider-event', sentAt: h.now() })
+      queued.markDelivered(h.now())
+      await f.messaging.messages.update(queued)
+      await f.service.runCycle()
+      const facts = await f.facts()
+      if (!facts?.cleanupNotBefore) throw new Error('Missing actual financial cleanup deadline')
+      h.setNow(new Date(facts.cleanupNotBefore))
+      h.state.authDown = true
+      try {
+        expect(await f.privateObjects.retireEligibleDemo(f.demo.demoId)).toBe(false)
+      } finally {
+        h.state.authDown = false
+      }
+      const started = f.end - 86_400_000
+      h.state.familyDependency.set(f.kid.profileId, {
+        profileAgeVersion: 2,
+        dependentUntil: new Date(started + 800 * 86_400_000).toISOString(),
+      })
+      expect(await f.privateObjects.retireEligibleDemo(f.demo.demoId)).toBe(false)
+      expect(await f.facts()).toMatchObject({ state: 'ended', noticeState: 'not_notified' })
+      expect(
+        await h.db
+          .select()
+          .from(activityGuardianDemos)
+          .where(eq(activityGuardianDemos.id, f.demo.demoId)),
+      ).toHaveLength(1)
+    }, 20_000)
   },
 )

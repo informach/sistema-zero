@@ -26,6 +26,7 @@ import { ParentControlsService } from '../../src/application/parent-controls/par
 import { UsageTimeService } from '../../src/application/usage-time/usage-time.service'
 import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
+import { createCurrentDemoDependency } from '../../src/family-dependency.composition'
 import { createGuardianAuthorizationHttpGateway } from '../../src/infrastructure/gateways/guardian-authorization-http.gateway'
 import { createLearnerStorageHttpGateway } from '../../src/infrastructure/gateways/learner-storage-http.gateway'
 import { DrizzleActivityDemoPrivateRepository } from '../../src/infrastructure/persistence/drizzle/activity-demo-private.repository'
@@ -497,6 +498,11 @@ export async function openActivityPlayerHarness(
     libraryRepo,
     journeyCourses,
     continuity: accessRights.continuity,
+    demoDependency: createCurrentDemoDependency({
+      db,
+      clock,
+      env: { AUTH_BASE_URL: authUrl, AUTH_INTERNAL_TOKEN: AUTH_TOKEN },
+    }),
     setNow: (value: Date) => {
       now = value
     },

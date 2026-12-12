@@ -1,11 +1,13 @@
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, gt, sql } from 'drizzle-orm'
+import type { FamilyDependencySnapshot } from '../../../domain/access-rights/family-dependency-snapshot'
 import {
   type DemoNoticeRecord,
   DemoNoticeRecordSchema,
   type DemoNoticeWindow,
 } from '../../../domain/activity-demos/notice'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import type { CurrentDemoDependencyReader } from '../../../domain/ports/current-demo-dependency.port'
 import { demoNoticeId, readActivityDemoRetentionFactsOn } from './activity-demo-continuity'
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
@@ -17,6 +19,7 @@ export class DrizzleActivityDemoNoticeRepository {
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date,
+    private readonly dependency?: CurrentDemoDependencyReader,
   ) {}
   async candidates(after?: string, limit = 50) {
     return this.db
@@ -27,8 +30,15 @@ export class DrizzleActivityDemoNoticeRepository {
       .limit(limit)
   }
   async inspect(demoId: string, window: DemoNoticeWindow) {
+    const dependency = await this.dependency?.prepare(demoId, window.authorityWindow)
     return this.inWindow(window, false, async (tx, budget) => {
-      const facts = await readActivityDemoRetentionFactsOn(tx, demoId, budget, this.clock())
+      const facts = await readActivityDemoRetentionFactsOn(
+        tx,
+        demoId,
+        budget,
+        this.clock(),
+        dependency,
+      )
       if (facts) {
         await budget()
         await assertAdultNamespaceOpen(tx, facts.accountId)
@@ -57,9 +67,10 @@ export class DrizzleActivityDemoNoticeRepository {
   }
   async prepare(input: DemoNoticeRecord, window: DemoNoticeWindow) {
     const record = DemoNoticeRecordSchema.parse(input)
+    const dependency = await this.dependency?.prepare(record.request.demoId, window.authorityWindow)
     return this.inWindow(window, true, async (tx, budget) => {
       await this.lock(tx, record.request.accountId, budget)
-      await this.assertFacts(tx, record, budget)
+      await this.assertFacts(tx, record, budget, dependency)
       await budget()
       await tx
         .insert(activityAttemptOperations)
@@ -96,9 +107,10 @@ export class DrizzleActivityDemoNoticeRepository {
     deliveredAt: string | null,
     window: DemoNoticeWindow,
   ) {
+    const dependency = await this.dependency?.prepare(record.request.demoId, window.authorityWindow)
     return this.inWindow(window, true, async (tx, budget) => {
       await this.lock(tx, record.request.accountId, budget)
-      await this.assertFacts(tx, record, budget)
+      await this.assertFacts(tx, record, budget, dependency)
       await budget()
       const [row] = await tx
         .select()
@@ -138,12 +150,18 @@ export class DrizzleActivityDemoNoticeRepository {
       return response
     })
   }
-  private async assertFacts(tx: Tx, record: DemoNoticeRecord, budget: () => Promise<void>) {
+  private async assertFacts(
+    tx: Tx,
+    record: DemoNoticeRecord,
+    budget: () => Promise<void>,
+    dependency?: FamilyDependencySnapshot,
+  ) {
     const facts = await readActivityDemoRetentionFactsOn(
       tx,
       record.request.demoId,
       budget,
       this.clock(),
+      dependency,
     )
     if (
       facts?.state !== 'ended' ||
