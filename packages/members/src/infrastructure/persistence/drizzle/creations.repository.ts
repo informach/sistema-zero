@@ -1451,7 +1451,7 @@ class CreationSqlStore implements CreationsRepository {
             {
               resource: { kind: 'free_tool', tool: FreeToolSchema.parse(input.tool) },
               operation: 'reserve',
-              catalogAudience: this.audience,
+              catalogAudience: this.scope.qualified.presentationAudience,
             },
             budget,
           )

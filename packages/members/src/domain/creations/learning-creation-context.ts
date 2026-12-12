@@ -3,6 +3,7 @@ import { isTeamRole } from '@sistemazero/core/identity'
 import {
   AccountSessionLearningStorageContextSchema,
   LearningOwnReadReceiptSchema,
+  learningPresentationAudience,
   SchoolLearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import {
@@ -118,9 +119,14 @@ export class LearningCreationContext {
   }
   get adultSelfAccountId() {
     this.assertCurrent()
-    return this.#source instanceof SchoolLearningContext || this.#source.kind === 'learner_profile'
-      ? null
+    if (this.#source instanceof SchoolLearningContext) return null
+    return this.#source.kind === 'learner_profile'
+      ? (this.#source.adultSelf?.accountId ?? null)
       : this.#source.authorizerAccountId
+  }
+  get presentationAudience() {
+    this.assertCurrent()
+    return learningPresentationAudience(this.storage)
   }
   /** A historical profile namespace does not turn its regular owner into a child. */
   get usesParentalControls() {

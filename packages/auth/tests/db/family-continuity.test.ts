@@ -2301,7 +2301,13 @@ describe.skipIf(!url)(
         },
       }
       expect(await storage.read(actor)).toMatchObject(expected)
-      expect(await storage.read(regularActor)).toMatchObject(expected)
+      expect(await storage.read(actor)).toMatchObject({
+        adultSelf: {
+          accountId: s.owner.userId,
+          ownershipVersion: 1,
+        },
+      })
+      expect(await storage.read(regularActor)).toMatchObject({ state: 'denied' })
       expect(
         await storage.read({
           ...regularActor,
@@ -2324,14 +2330,14 @@ describe.skipIf(!url)(
         dependentUntil: milestones.dependentUntil,
       }
       expect(await storage.read(actor)).toMatchObject({ familyDependency })
-      expect(await storage.read(regularActor)).toMatchObject({ familyDependency })
+      expect(await storage.read(regularActor)).toMatchObject({ state: 'denied' })
       await fixture.connection.db
         .update(familyAccounts)
         .set({ state: 'closed', principalUserId: null })
         .where(eq(familyAccounts.id, profile.familyId))
       // A identidade continua; este recibo não concede nem renova a fonte financeira no Members.
       expect(await storage.read(actor)).toMatchObject(expected)
-      expect(await storage.read(regularActor)).toMatchObject(expected)
+      expect(await storage.read(regularActor)).toMatchObject({ state: 'denied' })
       const origins = new DrizzleLearnerLegacyAccessOriginV2Repository(
         fixture.connection.db,
         () => new Date(),
@@ -2373,7 +2379,11 @@ describe.skipIf(!url)(
       // Aos 25 o Kids fecha, mas a seleção do mesmo perfil na sessão Família preserva o histórico.
       expect(await study.recognizedProfiles(deviceHash, new Date())).toEqual([])
       expect(await storage.read(actor)).toMatchObject({ state: 'denied' })
-      const after25 = await storage.read(regularActor)
+      expect(await storage.read(regularActor)).toMatchObject({ state: 'denied' })
+      const after25 = await new DrizzleOwnedLearningProfileRepository(
+        fixture.connection.db,
+        () => new Date(),
+      ).read({ purpose: 'own_learning_profile', actor: regularActor })
       expect(after25).toMatchObject({
         ...expected,
         familyDependency: {
@@ -2381,6 +2391,21 @@ describe.skipIf(!url)(
           dependentUntil: `${today}T03:00:00.000Z`,
         },
       })
+      // Uma correção factual para menor mantém o registro histórico, mas não autoriza acesso adulto.
+      await fixture.connection.db
+        .update(profiles)
+        .set({
+          birthDate: `${Number(today.slice(0, 4)) - 10}${today.slice(4)}`,
+          ageVersion: profile.ageVersion + 1,
+        })
+        .where(eq(profiles.id, s.profile.id))
+      expect(await ownProfile.read(regularActor)).toBeNull()
+      expect(
+        await new DrizzleOwnedLearningProfileRepository(
+          fixture.connection.db,
+          () => new Date(),
+        ).read({ purpose: 'own_learning_profile', actor: regularActor }),
+      ).toMatchObject({ state: 'denied' })
       expect(
         await rejectionOf(() =>
           s.repository.createOwnStudyCode(s.owner, {

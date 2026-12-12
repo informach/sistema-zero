@@ -153,6 +153,7 @@ jobs:
           bun --no-env-file test packages/members/tests/unit/family-profile-allocations.test.ts
           packages/members/tests/unit/owned-learning-actor.test.ts
           packages/members/tests/unit/owned-profile-course-session.test.ts
+          packages/members/tests/unit/adult-self-study-controls.test.ts
           packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts
           packages/helpdesk/tests/unit/protected-hub-target-client.test.ts
           packages/members/tests/unit/family-dependency-facts-gateway.test.ts

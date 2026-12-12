@@ -29,6 +29,15 @@ export const ResolvedLearnerStorageScopeSchema = z
     actor: LearnerProfileActorSchema,
     /** Auth attests the current study actor; meaningful only within this scope's window. */
     verifiedActor: VerifiedActorSchema.readonly(),
+    /** Titular civil confirmado pelo Auth; não é guarda nem fonte de licença. */
+    adultSelf: z
+      .strictObject({
+        accountId: IdentityUuidSchema,
+        ownershipVersion: VersionSchema,
+        profileAgeVersion: VersionSchema,
+      })
+      .readonly()
+      .optional(),
     identity: LearnerStorageIdentitySchema,
     /** Fato privado do mesmo snapshot; não concede licença, guarda ou identidade. */
     familyDependency: FamilyDependencyFactSchema.readonly().optional(),
@@ -48,6 +57,12 @@ export const ResolvedLearnerStorageScopeSchema = z
       scope.verifiedActor.sessionId !== scope.actor.sessionId ||
       scope.verifiedActor.effectiveProfileId !== scope.actor.profileId ||
       scope.verifiedActor.authorizationVersion !== scope.authorizationVersion ||
+      (scope.adultSelf !== undefined &&
+        (scope.adultSelf.accountId !== scope.actor.userId ||
+          scope.adultSelf.ownershipVersion !== scope.authorizationVersion ||
+          scope.verifiedActor.supportCaseId !== null ||
+          (scope.familyDependency?.state === 'known' &&
+            scope.adultSelf.profileAgeVersion !== scope.familyDependency.profileAgeVersion))) ||
       (scope.identity.creatorAccountSnapshotId === null && !scope.authCreatedAtUTC6) ||
       (scope.authCreatedAtUTC6 !== undefined && Date.parse(scope.authCreatedAtUTC6) > start) ||
       (scope.familyDependency !== undefined &&

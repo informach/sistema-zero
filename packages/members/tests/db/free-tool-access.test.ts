@@ -242,6 +242,32 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         canReserve: null,
       })
     })
+    test('o estudo próprio entre 18 e24 não aplica limite parental, preservando a fonte financeira', async () => {
+      const source = freeToolActorFixture({ clock, adultSelf: true }),
+        payer = source.financialOrigin.accountId
+      if (source.kind !== 'learner_profile' || !payer) throw new Error('Perfil/C ausentes.')
+      await grant(payer, 'pinta')
+      await beginGeneration(source)
+      await db().insert(parentControls).values({
+        userId: source.identity.profileId,
+        dailyLimitMinutes: 15,
+        updatedBy: source.authorizerAccountId,
+        updatedAt: clock(),
+      })
+      await db()
+        .insert(usageTimeDays)
+        .values({
+          userId: source.identity.profileId,
+          accountId: IdentityUuidSchema.parse(source.identity.creatorAccountSnapshotId),
+          day: '2027-04-01',
+          seconds: 86400,
+          updatedAt: clock(),
+        })
+      expect((await service(source).inspect(request(source))).view).toMatchObject({
+        canReserve: true,
+        blockedBy: null,
+      })
+    })
     test('adulto não herda controles do perfil de UUID igual; a ferramenta vem da faixa Realizador ∪ o já ganho, sem gravar', async () => {
       const id = randomUUID(),
         source = freeToolActorFixture({ clock, kind: 'adult_account', subjectId: id })

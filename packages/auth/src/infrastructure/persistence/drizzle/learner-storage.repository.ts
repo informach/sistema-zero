@@ -34,7 +34,7 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
         window.narrow(validUntil ?? null)
         await window.budget()
       }
-      const learner = await readCurrentLearnerAuthorization(
+      const authorization = await readCurrentLearnerAuthorization(
         tx,
         actor.userId,
         actor.profileId,
@@ -42,8 +42,10 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
         at,
         beforeRead,
       )
+      // Sessão regular usa a fonte própria de titularidade, nunca uma identidade Kids fictícia.
+      const learner = authorization?.sessionKind === 'study' ? authorization : null
       // O suporte continua em fonte própria, somente leitura e com consentimento atual.
-      const support = learner
+      const support = authorization
         ? null
         : await readSupportStudyScope(tx, this.support, actor, at, beforeRead)
       const scope = learner ?? support
@@ -86,6 +88,7 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
             authorizationVersion: scope.authorizationVersion,
           },
           identity: provenance.identity,
+          ...(learner?.adultSelf ? { adultSelf: learner.adultSelf } : {}),
           familyDependency,
           ...(provenance.identity.creatorAccountSnapshotId === null
             ? { authCreatedAtUTC6: provenance.authCreatedAtUTC6 }

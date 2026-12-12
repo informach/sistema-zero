@@ -45,6 +45,7 @@ export async function readCurrentLearnerAuthorization(
   if (!own) return null
   return {
     authorityKind: 'owner' as const,
+    sessionKind: 'regular' as const,
     profile: { ...own.profile, accountUserId: requireProfileOwner(own.profile.accountUserId) },
     authorizationVersion: own.authorizationVersion,
     validUntil: regular.expiresAt,
@@ -144,6 +145,16 @@ export async function readCurrentStudyAuthorization(
   if (!delegation) return null
   return {
     authorityKind: delegation.kind === 'own' ? ('owner' as const) : ('delegated_study' as const),
+    sessionKind: 'study' as const,
+    ...(delegation.kind === 'own'
+      ? {
+          adultSelf: {
+            accountId: userId,
+            ownershipVersion: delegation.authorizationVersion,
+            profileAgeVersion: grant.profile.ageVersion,
+          },
+        }
+      : {}),
     profile: { ...grant.profile, accountUserId: requireProfileOwner(grant.profile.accountUserId) },
     authorizationVersion: delegation.authorizationVersion,
     validUntil: new Date(

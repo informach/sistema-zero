@@ -28,11 +28,10 @@ export async function assertFreeToolReservationOn(
     if (!(context instanceof LearningCreationContext)) throw new FreeToolAccessUnavailableError()
     context.assertCurrent()
     const selection = FreeToolSelectionSchema.parse(input),
-      team = context.identity.kind === 'adult_account' && isTeamRole(context.currentRole)
+      team = context.presentationAudience === 'adult' && isTeamRole(context.currentRole)
     if (
       selection.operation !== 'reserve' ||
-      (context.identity.kind === 'learner_profile' && selection.catalogAudience !== 'kids') ||
-      (context.identity.kind === 'adult_account' && !team && selection.catalogAudience !== 'adult')
+      (!team && selection.catalogAudience !== context.presentationAudience)
     )
       throw new AccessDeniedError('A seleção não autoriza reservar nesta ferramenta.')
     if (team) return

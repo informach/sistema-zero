@@ -84,6 +84,7 @@ type Projection = CommonProjection &
         kind: 'learner_profile'
         identity: Extract<LearningStorageIdentity, { kind: 'learner_profile' }>
         currentRole: 'aluno'
+        adultSelf?: NonNullable<Extract<LearnerStorageScope, { state: 'resolved' }>['adultSelf']>
         /** Current commercial waiver; never a pedagogical role or an adult namespace. */
         teamAccess?: NonNullable<
           Extract<LearnerLegacyAccessOriginV2Scope, { state: 'resolved' }>['teamAccess']
@@ -425,6 +426,7 @@ export function beginCurrentLearningActor(
               : {}),
           },
           authorizationVersion: study.authorizationVersion,
+          ...(study.adultSelf ? { adultSelf: study.adultSelf } : {}),
           currentUserVersion: null,
           custody: profile.custody,
           registrationKind: profile.registrationKind,

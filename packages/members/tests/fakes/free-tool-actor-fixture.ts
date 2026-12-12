@@ -19,6 +19,8 @@ export function freeToolActorFixture(input: {
   teamRole?: 'admin' | 'superadmin' | 'staff'
   leaseMs?: number
   allocationRequired?: boolean
+  /** Prova própria civil declarada; nunca inferida de papel, licença ou faixa. */
+  adultSelf?: true
   /** Virada, lote V5: a mesma sessão em fontes novas (cada fonte vale 2 s). */
   sessionId?: string
   familyId?: string
@@ -163,6 +165,15 @@ export function freeToolActorFixture(input: {
         authorizationVersion: 1,
         checkedAt,
         validUntil,
+        ...(input.adultSelf
+          ? {
+              adultSelf: {
+                accountId: authorizer,
+                ownershipVersion: 1,
+                profileAgeVersion: input.dependency?.profileAgeVersion ?? 1,
+              },
+            }
+          : {}),
         ...(input.dependency
           ? { familyDependency: { state: 'known', profileId: id, familyId, ...input.dependency } }
           : {}),

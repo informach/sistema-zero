@@ -2,12 +2,14 @@ import { and, eq, isNull, or, type SQLWrapper, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
+import { profileAutonomousAgePredicate } from './guardian-age-state'
 import { profileAdultOwners, profiles, userDeletionReceipts, users } from './schema'
 
 /** Vínculo próprio confirmado. Não usa coincidência com o snapshot histórico do criador. */
 export function adultLearnerOwnerPredicate(userId: string | SQLWrapper, now: Date) {
   const owner = alias(profileAdultOwners, 'current_adult_owner')
   return and(
+    profileAutonomousAgePredicate(now),
     or(isNull(profiles.custodyKind), eq(profiles.custodyKind, 'family_account')),
     sql`exists (
       select 1 from ${profileAdultOwners} as "current_adult_owner"
@@ -42,7 +44,6 @@ export async function readAdultLearnerStudyScope(
       ),
     )
     .limit(1)
-  return row
-    ? { profile: row.profile, authorizationVersion: row.authorizationVersion, validUntil: null }
-    : null
+  if (!row) return null
+  return { profile: row.profile, authorizationVersion: row.authorizationVersion, validUntil: null }
 }
