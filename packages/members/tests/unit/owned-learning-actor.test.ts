@@ -212,3 +212,15 @@ test('a frozen wall clock cannot keep the cached ownership proof after its physi
   await request.storage.resolve()
   expect(f.calls()).toBe(4)
 })
+
+test('refreshing storage cannot revive a previously captured own identity on a frozen wall clock', async () => {
+  const f = fixture(150),
+    request = await f.resolver.resolve(f.actor),
+    own = await new LearningOwnIdentityService({ regular: f.regular, clock: f.clock }).resolve(
+      request,
+    )
+  await new Promise((resolve) => setTimeout(resolve, 200))
+  await request.storage.resolve()
+  expect(f.calls()).toBe(4)
+  expect(() => own.assertCurrent()).toThrow(LearningIdentityUnavailableError)
+})

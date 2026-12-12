@@ -1,3 +1,4 @@
+import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { TEAM_ROLES } from '@sistemazero/core/identity'
 import {
@@ -12,6 +13,7 @@ import {
 } from '@sistemazero/core/learning-identity/current-actor'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
+import type { CapturedLearningStorage } from '../../domain/ports/learning-storage-provider.port'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
 import type { LearningExecutionRequest } from './learning-execution.service'
 import type { ResolveLearnerExecutionService } from './resolve-learner-execution.service'
@@ -32,6 +34,7 @@ export class ResolveLearningDeliveryActorService {
       expiry = Date.parse(actor.sessionExpiresAt)
     let cached: LearningStorageContext | null = null,
       ownedCurrent: CurrentLearningActorContext | null = null,
+      sourceWindow: AuthorityWindowClock | null = null,
       key: string | null = null,
       lastTime = -Infinity,
       privileged = false
@@ -46,15 +49,21 @@ export class ResolveLearningDeliveryActorService {
       resolve: async (): Promise<LearningStorageContext> => {
         const started = time()
         if (cached?.executionWindow && Date.parse(cached.executionWindow.validUntil) > started) {
-          if (!ownedCurrent) return cached
           try {
-            ownedCurrent.assertCurrent()
+            if (!sourceWindow) throw new LearningIdentityUnavailableError()
+            sourceWindow.current()
+            ownedCurrent?.assertCurrent()
             return cached
           } catch {
             cached = null
             ownedCurrent = null
+            sourceWindow = null
           }
         }
+        const nextWindow = createAuthorityWindow({
+          clock: this.deps.clock,
+          unavailable: () => new LearningIdentityUnavailableError(),
+        })
         let next: LearningStorageContext, fingerprint: string
         if (actor.kind === 'owned_learner_profile') {
           if (!this.deps.currentActors) throw new LearningIdentityUnavailableError()
@@ -141,9 +150,31 @@ export class ResolveLearningDeliveryActorService {
         if (key !== null && key !== fingerprint) throw new LearningIdentityUnavailableError()
         if (!next.executionWindow || Date.parse(next.executionWindow.validUntil) <= time())
           throw new LearningIdentityUnavailableError()
+        nextWindow.narrowFrame(next.executionWindow)
+        nextWindow.current()
         key = fingerprint
         cached = next
+        sourceWindow = nextWindow
         return next
+      },
+      capture: async (): Promise<CapturedLearningStorage> => {
+        const context = await storage.resolve(),
+          current = ownedCurrent,
+          window = sourceWindow
+        if (!window) throw new LearningIdentityUnavailableError()
+        const assertCurrent = () => {
+          current?.assertCurrent()
+          return window.current().getTime()
+        }
+        assertCurrent()
+        return {
+          context,
+          assertCurrent,
+          remainingMs: () => {
+            assertCurrent()
+            return Math.min(window.remainingMs(), current?.remainingMs ?? Infinity)
+          },
+        }
       },
     }
     await storage.resolve()

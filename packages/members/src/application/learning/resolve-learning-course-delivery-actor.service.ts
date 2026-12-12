@@ -1,10 +1,14 @@
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { isTeamRole } from '@sistemazero/core/identity'
 import {
   type LearningCourseDeliveryActor,
   LearningCourseDeliveryActorSchema,
   type LearningStorageContext,
 } from '@sistemazero/core/learning-identity'
-import { currentLearningStorageContext } from '@sistemazero/core/learning-identity/current-actor'
+import {
+  type CurrentLearningActorContext,
+  currentLearningStorageContext,
+} from '@sistemazero/core/learning-identity/current-actor'
 import type { CourseSession } from '../../domain/course/course-distribution'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
@@ -35,6 +39,11 @@ export class ResolveLearningCourseDeliveryActorService {
       expiry = Date.parse(actor.sessionExpiresAt),
       until = Math.min(expiry, started + 2000)
     if (!Number.isFinite(started) || started >= until) throw new LearningIdentityUnavailableError()
+    const boundary = createAuthorityWindow({
+      clock: this.deps.clock,
+      unavailable: () => new LearningIdentityUnavailableError(),
+    })
+    let ownedSource: CurrentLearningActorContext | null = null
     let context: LearningStorageContext
     const identity =
       actor.kind === 'learner_profile'
@@ -49,6 +58,7 @@ export class ResolveLearningCourseDeliveryActorService {
       if (!this.deps.currentActors) throw new LearningIdentityUnavailableError()
       const current = await this.deps.currentActors.resolve(actor)
       if (current.kind !== 'owned_learner_profile') throw new LearningIdentityUnavailableError()
+      ownedSource = current
       context = currentLearningStorageContext(current)
     } else if (actor.kind === 'learner_profile') {
       const scope = await this.deps.learner.resolve(actor.actor)
@@ -75,9 +85,19 @@ export class ResolveLearningCourseDeliveryActorService {
           validUntil: new Date(until).toISOString(),
         },
       }
+    if (context.executionWindow) boundary.narrowFrame(context.executionWindow)
+    const capture = {
+      context,
+      assertCurrent: () => {
+        ownedSource?.assertCurrent()
+        return boundary.current().getTime()
+      },
+      remainingMs: () => Math.min(boundary.remainingMs(), ownedSource?.remainingMs ?? Infinity),
+    }
+    capture.assertCurrent()
     const own = await this.deps.own.resolve({
       actor: identity,
-      storage: { resolve: async () => context },
+      storage: { resolve: async () => context, capture: async () => capture },
     })
     own.assertCurrent()
     return {
@@ -88,6 +108,7 @@ export class ResolveLearningCourseDeliveryActorService {
         ...(session ? { session } : {}),
       },
       storage: {
+        capture: async () => own.captured,
         resolve: async () => {
           own.assertCurrent()
           return own.context

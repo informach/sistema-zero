@@ -1,6 +1,6 @@
 import type { AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
 import type { CommerceAccessSource } from '@sistemazero/core/commerce'
-import { InstantSchema } from '@sistemazero/core/contracts'
+import { createAuthorityWindow, InstantSchema } from '@sistemazero/core/contracts'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -90,13 +90,19 @@ export class LearningCourseAuthorization {
         accountId: IdentityUuidSchema.parse(request.actor.accountId),
       }
     if (!Number.isFinite(started)) throw new LearningIdentityUnavailableError()
+    const boundary = createAuthorityWindow({
+      clock: this.deps.clock,
+      unavailable: () => new LearningIdentityUnavailableError(),
+    })
+    let identityCurrent: (() => number) | null = null
     let deadline = Math.min(
         started + 2000,
         actor.sessionExpiresAt ? Date.parse(InstantSchema.parse(actor.sessionExpiresAt)) : Infinity,
       ),
       last = started
     const assertCurrent = () => {
-      const at = this.deps.clock().getTime()
+      const at = boundary.current().getTime()
+      identityCurrent?.()
       if (!Number.isFinite(at) || at < last || at >= deadline)
         throw new LearningIdentityUnavailableError()
       last = at
@@ -135,6 +141,7 @@ export class LearningCourseAuthorization {
       )
         throw new LearningIdentityUnavailableError()
       deadline = Math.min(deadline, Date.parse(proof.validUntil))
+      boundary.narrowFrame({ checkedAt: proof.checkedAt, validUntil: proof.validUntil })
       assertCurrent()
       return {
         mode: 'content_preview',
@@ -173,6 +180,7 @@ export class LearningCourseAuthorization {
       context = own.context,
       window = captureLearningStorageWindow(context, this.deps.clock)
     deadline = Math.min(deadline, window.deadline)
+    identityCurrent = own.assertCurrent
     assertCurrent()
     let access: AccessView,
       period: LearningCoursePeriod | null,

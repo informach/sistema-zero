@@ -1,5 +1,5 @@
 import { OwnRegularSessionScopeSchema } from '@sistemazero/core/account-session'
-import { InstantSchema } from '@sistemazero/core/contracts'
+import { createAuthorityWindow, InstantSchema } from '@sistemazero/core/contracts'
 import { IdentityUuidSchema, type UserRole } from '@sistemazero/core/identity'
 import {
   AccountSessionLearningStorageContextSchema,
@@ -8,6 +8,7 @@ import {
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
+import type { CapturedLearningStorage } from '../../domain/ports/learning-storage-provider.port'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
 import type { LearningCourseRequest } from './learning-course-authorization'
 
@@ -27,6 +28,11 @@ export class LearningOwnIdentityService {
       },
       started = this.deps.clock().getTime()
     if (!Number.isFinite(started)) throw new LearningIdentityUnavailableError()
+    const boundary = createAuthorityWindow({
+      clock: this.deps.clock,
+      unavailable: () => new LearningIdentityUnavailableError(),
+    })
+    let captured: CapturedLearningStorage | undefined
     let deadline = Math.min(
         started + 2000,
         actor.sessionExpiresAt ? Date.parse(InstantSchema.parse(actor.sessionExpiresAt)) : Infinity,
@@ -34,7 +40,8 @@ export class LearningOwnIdentityService {
       last = started,
       closed = false
     const assertCurrent = () => {
-      const at = this.deps.clock().getTime()
+      const at = boundary.current().getTime()
+      captured?.assertCurrent()
       if (closed || !Number.isFinite(at) || at < last || at >= deadline) {
         closed = true
         throw new LearningIdentityUnavailableError()
@@ -43,7 +50,12 @@ export class LearningOwnIdentityService {
       return at
     }
     assertCurrent()
-    const original = captureLearningStorageWindow(await request.storage.resolve(), this.deps.clock),
+    captured = await request.storage.capture?.()
+    const original = captureLearningStorageWindow(
+        captured?.context ?? (await request.storage.resolve()),
+        this.deps.clock,
+        boundary,
+      ),
       context = AccountSessionLearningStorageContextSchema.parse(original.context)
     deadline = Math.min(deadline, original.deadline)
     assertCurrent()
@@ -89,11 +101,28 @@ export class LearningOwnIdentityService {
       )
         throw new LearningIdentityUnavailableError()
       deadline = Math.min(deadline, Date.parse(proof.validUntil))
+      boundary.narrowFrame({ checkedAt: proof.checkedAt, validUntil: proof.validUntil })
       sessionKind = 'regular'
       role = proof.role
     }
     assertCurrent()
+    const qualified = AccountSessionLearningStorageContextSchema.parse({
+        ...context,
+        executionWindow: {
+          checkedAt: new Date(started).toISOString(),
+          validUntil: new Date(deadline).toISOString(),
+        },
+      }),
+      capture: CapturedLearningStorage = {
+        context: qualified,
+        assertCurrent,
+        remainingMs: () => {
+          assertCurrent()
+          return Math.min(boundary.remainingMs(), captured?.remainingMs() ?? Infinity)
+        },
+      }
     return {
+      captured: capture,
       sessionKind,
       role,
       assertCurrent,
@@ -119,13 +148,7 @@ export class LearningOwnIdentityService {
             jwtExpiresAt: actor.sessionExpiresAt,
           })
         : null,
-      context: AccountSessionLearningStorageContextSchema.parse({
-        ...context,
-        executionWindow: {
-          checkedAt: new Date(started).toISOString(),
-          validUntil: new Date(deadline).toISOString(),
-        },
-      }),
+      context: qualified,
     }
   }
 }
