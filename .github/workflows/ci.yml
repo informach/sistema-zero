@@ -1975,6 +1975,19 @@ jobs:
             unset 'WANT[api-gateway]' 'DEP[api-gateway]'
           fi
 
+          # O produtor envia revisão e referência privada da missão ao Members novo.
+          # Esperar sua retirada anterior antes de ativar o consumidor impede chamadas
+          # sem o contexto privado exigido pelo contrato atual.
+          if [ -n "${WANT[arquipelago-api]:-}" ]; then
+            ARQUIPELAGO_FRESH=$(node scripts/ci/staging-arquipelago-preflight.mjs "$GITHUB_SHA")
+            if [ "$ARQUIPELAGO_FRESH" != "$ARQUIPELAGO_STATE" ]; then
+              echo '::error::Estado do Arquipélago mudou durante a onda'; exit 1
+            fi
+            disparar arquipelago-api
+            esperar arquipelago-api
+            unset 'WANT[arquipelago-api]' 'DEP[arquipelago-api]'
+          fi
+
           # O wrapper é a barreira canônica: Members novo (o preDeploy roda as migrations) e
           # antigos REMOVED -> Auth novo e antigos REMOVED. Lote FC2: sem o bootstrap da
           # Jornada Kids. /readyz sozinho não libera os apps.
@@ -1984,16 +1997,6 @@ jobs:
             unset 'WANT[members]' 'WANT[auth]'
           elif [ -n "${WANT[community-kids]:-}" ] || [ -n "${WANT[community]:-}" ] || [ -n "${WANT[admin]:-}" ]; then
             node scripts/ci/kids-journey-rollout.mjs verify "$GITHUB_SHA"
-          fi
-          # O gateway só recebe a nova URL depois de o serviço e a migração estarem saudáveis.
-          if [ -n "${WANT[arquipelago-api]:-}" ]; then
-            ARQUIPELAGO_FRESH=$(node scripts/ci/staging-arquipelago-preflight.mjs "$GITHUB_SHA")
-            if [ "$ARQUIPELAGO_FRESH" != "$ARQUIPELAGO_STATE" ]; then
-              echo '::error::Estado do Arquipélago mudou durante a onda'; exit 1
-            fi
-            disparar arquipelago-api
-            esperar arquipelago-api
-            unset 'WANT[arquipelago-api]' 'DEP[arquipelago-api]'
           fi
           # Retirar os backends comerciais antigos antes de enviar filtros por
           # comunidade a partir do Admin novo. Nenhum POST repetido pelo monitor.
