@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## O "Para fazer" de casa lê a escola (12/12/2026, Marco B, B3, sem migration)
+
+- `GET /institutions/learner/school-activities` (`activities.routes.ts`, `homeLearner` em `auth.ts`):
+  só a sessão do perfil no Kids (`x-auth-kids-context: student`) ou o suporte (`support`, leitura);
+  recusa o crachá (`x-auth-kids-institution-id`), a conta adulta e o computador do Marketing. O
+  serviço (`learnerHomeActivities`) confere no Auth que o perfil é da conta (só a dona) e lê pela
+  porta do sistema (`learnerHomeActivities` do repositório: matrículas ATIVAS do perfil, atividades
+  `ativa` que ele recebeu, também as só de sala, prazo mais perto primeiro, até 30, recados da
+  professora não lidos por ele). Ler não marca nada como lido. Testes: o caso "Marco B" de
+  `tests/application/institution-school-activities.service.test.ts` e de
+  `tests/integration/activities-routes.test.ts`, e o trecho no `tests/db/isolation.test.ts`.
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migrations 0038 e 0039)
 
 `POST /institutions/internal/profile-merge/{preview,apply,revert}` (`profile-merge.routes.ts`):

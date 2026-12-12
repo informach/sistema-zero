@@ -876,6 +876,112 @@ export function parseSchoolFamilyChild(input: unknown): SchoolFamilyChildView | 
   return { enrollments }
 }
 
+// ── Marco B (B3): o "Para fazer" em casa com as atividades da escola ──────────────────────────
+
+/** Até quantas atividades da escola a criança vê em casa (as de todas as matrículas ativas). */
+export const SCHOOL_LEARNER_HOME_ACTIVITIES_MAX = 30
+
+/**
+ * Uma atividade da escola como a criança vê em CASA (Marco B, "Para fazer"): todas as abertas que
+ * ela recebeu, também as que só podem ser feitas na sala (`mayContinueAtHome: false`, a tela mostra
+ * "Fazer na escola" e não abre). Com o prazo, o nome de quem passou e os recados da professora
+ * ainda não lidos. Nada da instrução (a instrução só abre no tablet) nem dos colegas.
+ */
+export interface SchoolLearnerHomeActivityView {
+  activityId: string
+  institutionName: string
+  className: string
+  kind: SchoolActivityContentKind
+  /** A aula (na Jornada) ou a atividade da biblioteca. */
+  contentId: string
+  contentRevisionId: string
+  title: string
+  /** O curso (Jornada) ou a biblioteca. */
+  parentId: string
+  parentTitle: string
+  number: number | null
+  dueAt: string | null
+  dueOn: string | null
+  mayContinueAtHome: boolean
+  teacherName: string | null
+  unreadMessages: number
+  receivedAt: string
+}
+
+/** `GET /institutions/learner/school-activities`: `{activities}` (vazio = sem escola). */
+export interface SchoolLearnerHomeActivitiesView {
+  activities: SchoolLearnerHomeActivityView[]
+}
+
+function homeActivity(raw: unknown): SchoolLearnerHomeActivityView | null {
+  if (typeof raw !== 'object' || raw === null) return null
+  const r = raw as Record<string, unknown>
+  if (
+    !familyText(r.activityId, 64) ||
+    !familyText(r.institutionName) ||
+    !familyText(r.className) ||
+    !familyText(r.contentId, 64) ||
+    !familyText(r.contentRevisionId, 64) ||
+    !familyText(r.title) ||
+    !familyText(r.parentId, 64) ||
+    !familyText(r.parentTitle)
+  )
+    return null
+  if (!isSchoolActivityContentKind(r.kind)) return null
+  if (r.number !== null && (typeof r.number !== 'number' || !Number.isInteger(r.number)))
+    return null
+  if (r.dueOn !== null && (typeof r.dueOn !== 'string' || !FAMILY_DAY.test(r.dueOn))) return null
+  if (!familyInstant(r.dueAt)) return null
+  if (typeof r.receivedAt !== 'string' || !Number.isFinite(Date.parse(r.receivedAt))) return null
+  if (typeof r.mayContinueAtHome !== 'boolean') return null
+  if (r.teacherName !== null && !familyText(r.teacherName, 160)) return null
+  if (
+    typeof r.unreadMessages !== 'number' ||
+    !Number.isInteger(r.unreadMessages) ||
+    r.unreadMessages < 0
+  )
+    return null
+  return {
+    activityId: r.activityId,
+    institutionName: r.institutionName,
+    className: r.className,
+    kind: r.kind,
+    contentId: r.contentId,
+    contentRevisionId: r.contentRevisionId,
+    title: r.title,
+    parentId: r.parentId,
+    parentTitle: r.parentTitle,
+    number: r.number as number | null,
+    dueAt: r.dueAt,
+    dueOn: r.dueOn as string | null,
+    mayContinueAtHome: r.mayContinueAtHome,
+    teacherName: r.teacherName as string | null,
+    unreadMessages: r.unreadMessages,
+    receivedAt: r.receivedAt,
+  }
+}
+
+/**
+ * Lê a resposta das atividades da escola em casa. Fora da forma, `null`: a tela diz que não deu
+ * para ler, nunca que a criança não tem atividade da escola.
+ */
+export function parseSchoolLearnerHomeActivities(
+  input: unknown,
+): SchoolLearnerHomeActivityView[] | null {
+  const list =
+    typeof input === 'object' && input !== null
+      ? (input as { activities?: unknown }).activities
+      : null
+  if (!Array.isArray(list) || list.length > SCHOOL_LEARNER_HOME_ACTIVITIES_MAX) return null
+  const out: SchoolLearnerHomeActivityView[] = []
+  for (const raw of list) {
+    const activity = homeActivity(raw)
+    if (!activity) return null
+    out.push(activity)
+  }
+  return out
+}
+
 // ── Lote K: a atividade da biblioteca no tablet (a tentativa sem conta) ─────────────────────
 
 /**

@@ -168,3 +168,30 @@ XX-3 Trilha com biblioteca, XX-7 Baú aberto, ADM-1 e ADM-2.
 - `/bibliotecas` (o índice) redireciona para `/trilhas`. A biblioteca, a ficha da atividade e a
   tentativa continuam abrindo pelos links da trilha e do "Para fazer".
 - Teste: `community-kids/tests/atividades-so-pela-trilha.test.ts`.
+
+### B3: o "Para fazer" com a escola em casa
+
+- **Core** (`institutions/school-activities.ts`): `SchoolLearnerHomeActivityView` (a atividade da
+  escola como a criança vê em casa: turma, conteúdo, prazo `dueOn`, `teacherName`,
+  `mayContinueAtHome` e `unreadMessages`) e `parseSchoolLearnerHomeActivities` (até 30; fora da
+  forma = `null`).
+- **Institutions**: `GET /institutions/learner/school-activities` (`activities.routes.ts`,
+  `homeLearner` em `auth.ts`): só a sessão do perfil no Kids (`student`) ou o suporte em modo
+  leitura; o perfil é o `x-auth-user-id` e a conta, o `x-auth-account-id` do token; o serviço
+  confere no Auth que o perfil é da conta (`assertFamilyChild`, só a dona). Lê as abertas de todas
+  as matrículas ativas do perfil, também as só de sala, com o prazo mais perto primeiro; ler não
+  marca recado. Sem migration.
+- **Gateway**: rota `institutions-learner-school-activities` (JWT de conta ativa, sem papel) e a
+  exceção exata na `kids-access-policy` (só `GET`; o crachá da escola segue nas rotas do tablet).
+- **Member-shell**: `lib/para-fazer.ts` (o que é pendente, as palavras dos estados, o prazo "até
+  terça, 16 de março", o destaque de até 3) e `server/para-fazer.ts` (o BFF: as três leituras em
+  paralelo; a que falha vira `null`).
+- **Kids**: `/atividades` virou a página "Para fazer" (`components/kids/para-fazer/para-fazer.tsx`):
+  Da escola (no Realizador, "Da turma"; "Fazer na escola"/"Fazer em sala" travado quando não pode
+  em casa; prazo, professora e o ponto do recado), Da família (nunca no Realizador), Continuar; só
+  o pendente (Ainda não começou, Em construção, Em pausa, Aguardando validação); vazio leva às
+  trilhas. `ParaFazerDestaque` (até 3 cartões e "Ver tudo") fica pronto para o lote do layout do
+  Aprender. Os cartões usam a família de carta e botão da faixa (a régua do `estilosDaFaixa`).
+- **Decisões para a dona:** a atividade da escola que pode ser feita em casa abre pela ficha da
+  biblioteca (atividade) ou pela aula do curso quando a criança tem o curso; sem o curso na conta,
+  o cartão diz para abrir pela escola. As sugestões vêm da primeira página (até 20).

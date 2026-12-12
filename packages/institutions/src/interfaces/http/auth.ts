@@ -280,6 +280,30 @@ export function schoolActor(
 }
 
 /**
+ * Marco B (B3): a criança em CASA, pela sessão do perfil no Kids (`x-auth-kids-context: student`) ou
+ * pelo suporte na área dela (`support`, só leitura). O perfil é o `x-auth-user-id`; a conta, o
+ * `x-auth-account-id` que a borda tirou do token assinado (`pfl`). Recusa o crachá da escola (o tablet
+ * tem as próprias rotas), a conta adulta e o computador do Marketing.
+ */
+export function homeLearner(headers: Headers): { profileId: string; accountId: string } {
+  const profileId = headers['x-auth-user-id']
+  const accountId = headers['x-auth-account-id']
+  const context = headers[KIDS_IDENTITY_HEADERS.context]
+  if (
+    (context !== 'student' && context !== 'support') ||
+    !headers[KIDS_IDENTITY_HEADERS.sessionId] ||
+    !profileId ||
+    !UUID.test(profileId) ||
+    !accountId ||
+    !UUID.test(accountId) ||
+    headers[KIDS_IDENTITY_HEADERS.institutionId] ||
+    headers['x-auth-desktop-device-id']
+  )
+    throw new UnauthorizedError('Autenticação necessária')
+  return { profileId: profileId.toLowerCase(), accountId: accountId.toLowerCase() }
+}
+
+/**
  * E5 (Sistema Zero Escola): o aluno no tablet da escola, pela sessão do crachá que a borda conferiu
  * no Auth (`x-auth-kids-context: school`). O perfil é o `x-auth-user-id`; a escola é a da claim
  * (`x-auth-kids-institution-id`), nunca a da URL. Recusa a sessão de perfil da família, o suporte, o
