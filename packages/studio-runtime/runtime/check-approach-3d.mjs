@@ -141,6 +141,9 @@ export async function approachObject3d(page, step, readMany) {
     .catch(() => null)
   const route = planApproach3d(actor, target, step.walkable, avoid),
     deadline = Date.now() + step.timeoutMs
+  const hasContact = (x, z, tx, tz) =>
+    actor.hw + target.hw - Math.abs(x - tx) >= CONTACT_DEPTH &&
+    actor.hd + target.hd - Math.abs(z - tz) >= CONTACT_DEPTH
   let held = null
   let previousPulse = null
   let observedMovement = false
@@ -189,20 +192,29 @@ export async function approachObject3d(page, step, readMany) {
     previousPulse = null
   }
   try {
-    for (const goal of route.slice(1)) {
+    const goals = route.slice(1)
+    for (const [index, goal] of goals.entries()) {
+      const finalLeg = index === goals.length - 1
       let reached = false,
         lastDistance = Infinity,
         stalled = 0
       while (Date.now() < deadline) {
-        const [x, z] = await numbers([
+        const [x, z, tx, tz] = await numbers([
           `${step.actorPath}.position.x`,
           `${step.actorPath}.position.z`,
+          ...(finalLeg ? [`${step.targetPath}.position.x`, `${step.targetPath}.position.z`] : []),
         ])
         if (x !== actor.x || z !== actor.z) observedMovement = true
         const dx = goal.x - x,
           dz = goal.z - z,
           distance = Math.abs(dx) + Math.abs(dz)
-        if (Math.abs(dx) < 0.22 && Math.abs(dz) < 0.22) {
+        // A última coordenada é só um destino do planejador: o contato físico já
+        // cumpre a aproximação. Exigir precisão extra ali provoca oscilações com
+        // leituras lentas. Nos desvios, mantenha a tolerância para respeitar a rota.
+        if (
+          (finalLeg && hasContact(x, z, tx, tz)) ||
+          (Math.abs(dx) < 0.22 && Math.abs(dz) < 0.22)
+        ) {
           reached = true
           break
         }
@@ -286,7 +298,7 @@ export async function approachObject3d(page, step, readMany) {
       ])
       const depthX = actor.hw + target.hw - Math.abs(x - tx),
         depthZ = actor.hd + target.hd - Math.abs(z - tz)
-      if (depthX >= CONTACT_DEPTH && depthZ >= CONTACT_DEPTH) return
+      if (hasContact(x, z, tx, tz)) return
       const alongX = depthX < depthZ
       const key = alongX ? (tx > x ? 'ArrowRight' : 'ArrowLeft') : tz > z ? 'ArrowDown' : 'ArrowUp'
       await release()
