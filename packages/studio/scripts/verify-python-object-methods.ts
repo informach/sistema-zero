@@ -25,10 +25,7 @@ const sdk = StudioPythonNamespaceSdkSchema.parse({
   projectRevision: revision,
   runtimeManifestSha256: pin,
   mainGlobals: [],
-  builtins: ['range', 'steps'].map((name) => ({
-    name,
-    target: { module: 'builtins', member: 'range' },
-  })),
+  builtins: [],
   modules: ['turtle', 'other'].map((name) => ({
     name,
     kind: 'module',
@@ -88,6 +85,10 @@ sdk.modules.push(
     members: [{ name: 'Turtle', module: null, origin: { module: 'turtle', member: 'Turtle' } }],
   },
 )
+sdk.builtins = ['range', 'steps'].map((name) => ({
+  name,
+  target: { module: 'builtins', member: 'range' },
+}))
 const fixtures = z
   .array(
     z.strictObject({
@@ -508,7 +509,7 @@ assert.throws(
   ProjectSymbolResolutionError,
 )
 console.log(
-  'Native concepts: 12 presence/absence/refusal cases; renamed roles, SDK aliases, wrong receiver/owner, shadow and mutation; static facts only.',
+  'Native concepts: 17 presence/absence/refusal cases; renamed roles, SDK aliases, captured builtins, wrong receiver/owner, shadow and mutation; static facts only.',
 )
 const first = fixtures[0]
 assert.ok(first)
