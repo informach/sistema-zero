@@ -13,6 +13,7 @@ import {
   profileMergeChoicesHash,
 } from '@sistemazero/core/profile-merge'
 import { eq } from 'drizzle-orm'
+import { z } from 'zod'
 import { ProfileMergeService } from '../../src/application/profile-merge/profile-merge.service'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import {
@@ -341,6 +342,25 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     })
     await nominateGuardian(student.provisionalId)
     return { student, target: await familyChild() }
+  }
+
+  function candidateService() {
+    const unexpected = async (): Promise<never> => {
+      throw new Error('Taken candidate reads must not dispatch merge peers')
+    }
+    return new ProfileMergeService({
+      repository: merges,
+      guardianAuthority: new DrizzleGuardianAuthorizationRepository(conn.db),
+      peers: PROFILE_MERGE_PEERS.map((peer) => ({
+        peer,
+        preview: unexpected,
+        apply: unexpected,
+        revert: unexpected,
+      })),
+      provisionalWork: { hasWork: unexpected },
+      allowance: { getAllowance: unexpected },
+      logger: { warn() {}, error() {} },
+    })
   }
 
   test('coorte b: o perfil assumido junta com o outro perfil da família, e a volta restaura', async () => {
@@ -719,22 +739,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       sources.push(student.provisionalId)
     }
     const target = await familyChild(),
-      unexpected = async (): Promise<never> => {
-        throw new Error('Candidate reads must not dispatch merge peers')
-      },
-      service = new ProfileMergeService({
-        repository: merges,
-        guardianAuthority: new DrizzleGuardianAuthorizationRepository(conn.db),
-        peers: PROFILE_MERGE_PEERS.map((peer) => ({
-          peer,
-          preview: unexpected,
-          apply: unexpected,
-          revert: unexpected,
-        })),
-        provisionalWork: { hasWork: unexpected },
-        allowance: { getAllowance: unexpected },
-        logger: { warn() {}, error() {} },
-      }),
+      service = candidateService(),
       options = conn.sql.options,
       previous = options.debug,
       samples: number[] = [],
@@ -837,6 +842,84 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       options.debug = previous
     }
   })
+
+  test('a busca real da última junção usa índice mesmo com vinte mil históricos alheios', async () => {
+    const { student, target } = await takenPair(),
+      noiseSource = await familyChild(),
+      noiseTarget = await familyChild(),
+      seed = await rawRun(noiseSource, noiseTarget, 'expired'),
+      service = candidateService(),
+      options = conn.sql.options,
+      previous = options.debug,
+      captured: { value?: { query: string; parameters: (string | number)[] } } = {}
+    try {
+      await conn.sql`
+        insert into auth.profile_merge_runs
+        select (jsonb_populate_record(null::auth.profile_merge_runs,
+          to_jsonb(seed) || jsonb_build_object('id', gen_random_uuid()))).*
+        from auth.profile_merge_runs seed cross join generate_series(1, 20000)
+        where seed.id = ${seed}::uuid`
+      await conn.sql`analyze auth.profile_merge_runs`
+      options.debug = (_connection, query, parameters) => {
+        if (query.includes('order by "auth"."profile_merge_runs"."created_at" desc limit'))
+          captured.value = {
+            query,
+            parameters: z.array(z.union([z.string(), z.number()])).parse(parameters),
+          }
+      }
+      const result = await service.candidates(actor(), target)
+      options.debug = previous
+      expect(result.map((candidate) => candidate.source.profileId)).toEqual([student.provisionalId])
+      const selected = captured.value
+      if (!selected) throw new Error('Actual candidate history query was not observed')
+      const explained = await conn.sql.unsafe(
+        `explain (analyze, buffers, format json) ${selected.query}`,
+        selected.parameters,
+      )
+      const [plan] = z.array(z.object({ Plan: z.unknown() })).parse(explained[0]?.['QUERY PLAN'])
+      if (!plan) throw new Error('Execution plan missing')
+      const nodes: { type: string; relation?: string; index?: string }[] = []
+      const visit = (raw: unknown) => {
+        const node = z
+          .object({
+            'Node Type': z.string(),
+            'Relation Name': z.string().optional(),
+            'Index Name': z.string().optional(),
+            Plans: z.array(z.unknown()).optional(),
+          })
+          .parse(raw)
+        nodes.push({
+          type: node['Node Type'],
+          relation: node['Relation Name'],
+          index: node['Index Name'],
+        })
+        for (const child of node.Plans ?? []) visit(child)
+      }
+      visit(plan.Plan)
+      console.info(
+        'PROFILE_MERGE_CANDIDATE_HISTORY_PLAN',
+        JSON.stringify({
+          unrelatedHistories: 20000,
+          nodes,
+        }),
+      )
+      expect(
+        nodes.some((node) => node.relation === 'profile_merge_runs' && node.type === 'Seq Scan'),
+      ).toBe(false)
+      expect(nodes.some((node) => node.index === 'profile_merge_runs_pair_history_idx')).toBe(true)
+    } finally {
+      options.debug = previous
+      await conn.db
+        .delete(profileMergeRuns)
+        .where(
+          and(
+            eq(profileMergeRuns.sourceProfileId, noiseSource),
+            eq(profileMergeRuns.targetProfileId, noiseTarget),
+          ),
+        )
+      await conn.sql`analyze auth.profile_merge_runs`
+    }
+  }, 30_000)
 
   test('H1: a coorte b só junta perfis da mesma conta, pelo dono de S', async () => {
     const { student, target } = await takenPair()

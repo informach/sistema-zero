@@ -33,6 +33,17 @@ versão e prazo; ausência permanece recusa. A projeção não troca o comprador
 - A prova PostgreSQL adicional compara lote com leituras individuais, inclui perfil ausente,
   exige uma consulta e recusa mistura de ator/permissão ou lote excessivo antes do SQL.
 
-SQL, tipos e nova medição após o ajuste ainda aguardam o CI. O N+1 de metadados,
+Resultado em fa341d7f30: QA48976288640 aprovou os19 grupos. PostgreSQL18/job150638405312
+registrou43 consultas em cada uma das10 amostras, mediana125,05ms e p95139,63ms.
+A projeção integral permaneceu igual; a prova de decisões em lote e uma consulta passou.
+Os tempos são de executores de CI distintos; a redução de consultas é determinística,
+mas essa amostra não estabelece uma garantia de latência em staging.
+
+O N+1 de metadados,
 estado da última junção, verificação adicional da origem e consulta de trabalho ao Members
 ainda precisa ser eliminado e medido; este primeiro ajuste não encerra F17.
+
+Próxima prova: capturar a consulta real da última junção e executar seu EXPLAIN sobre20mil
+históricos sintéticos alheios. O schema atual tem índices parciais para junções vivas e não
+tem índice completo do par ordenado por criação; o teste de crescimento exige que essa
+consulta não varra a tabela inteira. Uma eventual correção exige migração gerada oficialmente.
