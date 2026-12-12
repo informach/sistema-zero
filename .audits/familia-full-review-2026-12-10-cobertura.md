@@ -1,6 +1,12 @@
 # Cobertura da revisão integral
 
 ## Registro de12/12/2026 — revisão ainda em execução
+O plano do baú da unidade passou a omitir cursos cujo ledger já informa todos os módulos
+pagos. Retomar uma abertura evita repetir autorizações/transações quitadas, mas ausência de
+leitura não vira pagamento presumido. O valor histórico e os módulos pendentes continuam
+iguais. O caso novo falhou antes;14casos/58asserts de trilhas/baús passaram depois. Não é
+uma medição de latência em staging nem encerra a qualificação de unidades grandes.
+
 QA49023973922/fc29eaf156 concluiu os19grupos com sucesso, incluindo tipos de Família/Hub,
 o catálogo separado, F17 e históricos PostgreSQL16/18. FULL49023973234 segue em execução;
 não qualifica ainda a árvore completa. Corrigidos contratos de filtros/cartões para exigir

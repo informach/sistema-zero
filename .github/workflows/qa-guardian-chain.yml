@@ -222,6 +222,8 @@ jobs:
           packages/members/tests/integration/published-catalog.test.ts
           packages/members/tests/application/list-catalog.test.ts
           packages/members/tests/unit/free-tool-access.service.test.ts
+          packages/members/tests/unit/track-chests.test.ts
+          packages/members/tests/unit/learner-tracks.test.ts
           packages/members/tests/unit/owned-pensa-board.test.ts
           packages/members/tests/unit/kids-profile-admission.test.ts
           packages/members/tests/native-free-creations-routes.test.ts

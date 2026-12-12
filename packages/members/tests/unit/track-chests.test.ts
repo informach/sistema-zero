@@ -120,6 +120,40 @@ function montar(
 }
 
 describe('as unidades da trilha', () => {
+  test('retomar o baú não reautoriza cursos cujos módulos já foram pagos', () => {
+    const [group] = trackUnitGroups({
+      id: TRACK,
+      units: [],
+      items: [item('pago'), item('pendente'), item('sem-leitura')],
+    })
+    if (!group) throw Error('Sem unidade.')
+    const plan = unitChestPlan(
+      group,
+      'construtor',
+      new Map([
+        ['pago', { units: 3, opened: 3 }],
+        ['pendente', { units: 2, opened: 1 }],
+      ]),
+    )
+    expect(plan.courseSlugs).toEqual(['pendente', 'sem-leitura'])
+    expect(plan.pendingModules).toBe(1)
+    // A vista do baú já aberto conserva a soma original, sem apagar prêmios.
+    expect(plan.allModules).toBe(5)
+    expect(unitChestView(plan, true, 3, 3)).toEqual({ state: 'aberto', xp: 125, coins: 75 })
+    const paid = unitChestPlan(
+      group,
+      'construtor',
+      new Map([
+        ['pago', { units: 3, opened: 3 }],
+        ['pendente', { units: 2, opened: 2 }],
+        ['sem-leitura', { units: 1, opened: 1 }],
+      ]),
+    )
+    expect(paid.courseSlugs).toEqual([])
+    expect(paid.pendingModules).toBe(0)
+    expect(paid.allModules).toBe(6)
+  })
+
   test('o item sem unidade vai para a primeira; sem unidades, a "Unidade 1" implícita', () => {
     const groups = trackUnitGroups({
       id: TRACK,

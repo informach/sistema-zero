@@ -125,16 +125,20 @@ export function unitChestPlan(
   moduleChests: ReadonlyMap<string, { units: number; opened: number }>,
 ): UnitChestPlan {
   const courses = group.items.filter((item) => item.kind === 'course')
+  const courseSlugs: string[] = []
   let pendingModules = 0
   let allModules = 0
   for (const course of courses) {
     const modules = moduleChests.get(course.id)
+    // Retomar uma abertura não deve repetir RPCs de autorização e transações já quitadas.
+    // Ausência de leitura conserva a conferência anterior; não presume prêmio pago.
+    if (course.slug && (!modules || modules.opened < modules.units)) courseSlugs.push(course.slug)
     if (!modules) continue
     allModules += modules.units
     pendingModules += Math.max(0, modules.units - modules.opened)
   }
   return {
-    courseSlugs: courses.flatMap((course) => (course.slug ? [course.slug] : [])),
+    courseSlugs,
     pendingModules,
     allModules,
     extra: group.chest ?? (courses.length === 0 ? bandTrackChestPrize(band, null) : null),
