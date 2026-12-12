@@ -11,7 +11,7 @@ export function useLearningRouter(): ReturnType<typeof useRouter> {
     profileId = useLearningDocumentScope()?.profileId ?? null
   return useMemo<ReturnType<typeof useRouter>>(() => {
     const navigate = (
-      method: 'push' | 'replace',
+      method: 'push' | 'replace' | 'experimental_gesturePush',
       href: string,
       options?: Parameters<typeof router.push>[1],
     ) => {
@@ -20,12 +20,26 @@ export function useLearningRouter(): ReturnType<typeof useRouter> {
       if (target.documentNavigation) {
         if (method === 'replace') window.location.replace(target.href)
         else window.location.assign(target.href)
-      } else router[method](target.href, options)
+      } else {
+        const perform = router[method]
+        if (!perform) throw new TypeError('Navegação indisponível neste roteador.')
+        perform.call(router, target.href, options)
+      }
     }
+    const gesture: ReturnType<typeof useRouter>['experimental_gesturePush'] =
+      router.experimental_gesturePush
+        ? (href, options) => navigate('experimental_gesturePush', href, options)
+        : undefined
     return {
-      ...router,
+      get bfcacheId() {
+        return router.bfcacheId
+      },
+      back: () => router.back(),
+      forward: () => router.forward(),
+      refresh: () => router.refresh(),
       push: (href, options) => navigate('push', href, options),
       replace: (href, options) => navigate('replace', href, options),
+      ...(gesture ? { experimental_gesturePush: gesture } : {}),
       prefetch: (href, options) => {
         const target = learningNavigationTarget(href, profileId, pathname)
         if (!target.documentNavigation && typeof target.href === 'string')

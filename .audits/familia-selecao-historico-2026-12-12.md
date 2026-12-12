@@ -206,3 +206,12 @@ o export .tsx do pacote, sem exceção de resolução ou novo alias.
 
 QA48989722742 emd42 terminou todos19SUCCESS. FULL48989752938 dessa mesma árvore ainda em
 execução, sem falhas na última leitura. QA48990559937 emcce também concluiu19SUCCESS.
+
+Navegação: fixture isolada usa React DOM e o Link instalado do Next, com hooks de roteador
+explicitamente controlados (não é servidor Next/Flight nem Auth nem navegador real).
+5casos20asserções passaram: href/ref, alias com transição explícita para outro perfil, veto
+onClick/onNavigate, modificadores e push/replace/prefetch/gesture, sem alterar instâncias globais
+na aplicação. A fachada cobre também experimental_gesturePush; campos do Next não são copiados
+cegamente. bfcacheId é um getter atual do roteador, evitando congelar o segmento num memo.
+Back/forward/refresh delegam ao original. A fixture e o wrapper isolado entram no QA rápido.
+Ainda faltam consumidores, layout, sessão Pinta/local free-tools e verificação final na aplicação.
