@@ -269,6 +269,7 @@ jobs:
           ./tests/learning-profile-selection.test.ts ./tests/session-fetch-lesson-api.test.ts
           ./tests/learning-navigation.test.ts
           ./tests/learning-navigation-components.test.tsx
+          ./tests/native-course-client.test.ts
           ./tests/gateway-learning-profile.test.ts
           ./tests/proxy-learning-profile.test.ts
           ./tests/free-tool-access-read.test.ts ./tests/course-download-read.test.ts

@@ -121,7 +121,12 @@ import type {
   ZappyKnowledgeHitView,
   ZappyStoredResponseView,
 } from '../lib/types'
-import { clientForwardHeaders, type GatewayModule, type GatewayResponse } from './gateway'
+import {
+  type CallOpts,
+  clientForwardHeaders,
+  type GatewayModule,
+  type GatewayResponse,
+} from './gateway'
 import { pageSellableStatus } from './page-sellable'
 import { createPensaClient } from './pensa-client'
 import type { AuthTokens } from './session'
@@ -490,7 +495,10 @@ export function createMembersClient(
   const homeReadOptions = audience === 'kids' ? { timeoutMs: 1500 } : {}
   /** A vitrine do curso: a do app, ou a do curso para pais (sem `?audience=`, o Members decide). */
   const courseAudienceQuery = (options?: CourseReadOptions) =>
-    audience === 'adult' && !options?.parents ? { query: { audience } } : undefined
+    ({
+      learningScope: options?.parents ? 'account' : 'current_subject',
+      ...(audience === 'adult' && !options?.parents ? { query: { audience } } : {}),
+    }) satisfies CallOpts
   async function adultAiReply<T>(
     request: Promise<GatewayResponse<T>>,
   ): Promise<GatewayResponse<T>> {
@@ -514,6 +522,7 @@ export function createMembersClient(
     (withRanking: boolean): Promise<GatewayResponse<GamificationMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/me', {
         ...homeReadOptions,
+        learningScope: 'current_subject',
         query: { audience, ...(withRanking ? { ranking: 'true' } : {}) },
       }),
   )
@@ -525,10 +534,14 @@ export function createMembersClient(
   // Trilhas por faixa (U1): a página e o Início pedem no mesmo render. Request-scoped.
   const bandTracksReadonlyCached = cache(
     (): Promise<GatewayResponse<unknown>> =>
-      gw.gatewayFetchReadonly('/members/band-tracks', homeReadOptions),
+      gw.gatewayFetchReadonly('/members/band-tracks', {
+        ...homeReadOptions,
+        learningScope: 'current_subject',
+      }),
   )
   const ageBandsReadonlyCached = cache(
-    (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/age-bands'),
+    (): Promise<GatewayResponse<unknown>> =>
+      gw.gatewayFetchReadonly('/members/age-bands', { learningScope: 'account' }),
   )
   const missionsReadonlyCached = cache(
     (): Promise<GatewayResponse<MissionsMeView>> =>
@@ -596,11 +609,17 @@ export function createMembersClient(
   // perfil também). Sem argumento → uma chave estável.
   const avatarReadonlyCached = cache(
     (): Promise<GatewayResponse<AvatarStateView>> =>
-      gw.gatewayFetchReadonly('/members/avatar', { query: { audience } }),
+      gw.gatewayFetchReadonly('/members/avatar', {
+        learningScope: 'current_subject',
+        query: { audience },
+      }),
   )
   const roomReadonlyCached = cache(
     (): Promise<GatewayResponse<RoomEditorView>> =>
-      gw.gatewayFetchReadonly('/members/room', { query: { audience } }),
+      gw.gatewayFetchReadonly('/members/room', {
+        learningScope: 'current_subject',
+        query: { audience },
+      }),
   )
   // Recados (conversas com o professor) — caixa de entrada + contador do sino.
   const teacherThreadsReadonlyCached = cache(
@@ -615,7 +634,10 @@ export function createMembersClient(
   return {
     /** Coleção nativa: estudo do sujeito atual ou metadados explícitos de prévia da equipe. */
     listMyCourses(): Promise<GatewayResponse<NativeCourseCollectionView>> {
-      return gw.gatewayFetch('/members/courses', { query: { audience } })
+      return gw.gatewayFetch('/members/courses', {
+        learningScope: 'current_subject',
+        query: { audience },
+      })
     },
 
     /** Catálogo "Todos os cursos" (published da vitrine + flag hasAccess do aluno). */
@@ -636,7 +658,10 @@ export function createMembersClient(
 
     /** Uma trilha que aparece para quem está na sessão; `'not-found'` quando não aparece. */
     async bandTrackReadonly(id: string): Promise<LearnerTrackView | 'not-found' | null> {
-      const result = await gw.gatewayFetchReadonly(`/members/band-tracks/${encodeURIComponent(id)}`)
+      const result = await gw.gatewayFetchReadonly(
+        `/members/band-tracks/${encodeURIComponent(id)}`,
+        { learningScope: 'current_subject' },
+      )
       if (result.status === 404) return 'not-found'
       if (result.status !== 200) return null
       const parsed = LearnerTrackViewSchema.safeParse(result.body)
@@ -658,6 +683,7 @@ export function createMembersClient(
     listParentCourses(): Promise<GatewayResponse<NativeCourseCollectionView>> {
       // Curso para pais é sempre do catálogo Kids (`learner: parents`), também lido pelo Família.
       return gw.gatewayFetch('/members/courses', {
+        learningScope: 'account',
         query: { audience: 'kids', learner: 'parents' },
       })
     },
@@ -665,6 +691,7 @@ export function createMembersClient(
     /** Todos os cursos para pais publicados, com `hasAccess` da conta (os fechados também). */
     listParentCatalog(): Promise<GatewayResponse<{ courses: CatalogCourseView[] }>> {
       return gw.gatewayFetch('/members/catalog', {
+        learningScope: 'account',
         query: { audience: 'kids', learner: 'parents' },
       })
     },
@@ -857,6 +884,7 @@ export function createMembersClient(
       withRanking?: boolean
     }): Promise<GatewayResponse<GamificationMeView>> {
       return gw.gatewayFetch('/members/gamification/me', {
+        learningScope: 'current_subject',
         query: { audience, ...(opts?.withRanking ? { ranking: 'true' } : {}) },
       })
     },
@@ -1025,7 +1053,10 @@ export function createMembersClient(
 
     /** Estado do avatar do perfil (equipado + catálogo + saldo) — Route Handler. */
     getAvatar(): Promise<GatewayResponse<AvatarStateView>> {
-      return gw.gatewayFetch('/members/avatar', { query: { audience } })
+      return gw.gatewayFetch('/members/avatar', {
+        learningScope: 'current_subject',
+        query: { audience },
+      })
     },
 
     /** Avatar SEM refresh de cookie — Server Components (loadChrome/perfil). */
@@ -1118,7 +1149,10 @@ export function createMembersClient(
     // ── Quarto virtual ──────────────────────────────────────────────────────
     /** Estado do quarto (montado + catálogo + saldo) — editor/lojinha client-side. */
     getRoom(): Promise<GatewayResponse<RoomEditorView>> {
-      return gw.gatewayFetch('/members/room', { query: { audience } })
+      return gw.gatewayFetch('/members/room', {
+        learningScope: 'current_subject',
+        query: { audience },
+      })
     },
     /** Quarto SEM refresh de cookie — Server Components (página do quarto). */
     getRoomReadonly(): Promise<GatewayResponse<RoomEditorView>> {
@@ -1537,10 +1571,14 @@ export function createMembersClient(
     },
 
     getCourseProgress(slug: string): Promise<GatewayResponse<CourseProgressView>> {
-      return gw.gatewayFetch(`/members/courses/${enc(slug)}/progress`)
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/progress`, {
+        learningScope: 'current_subject',
+      })
     },
     getCourseRating(slug: string): Promise<GatewayResponse<CourseRatingStateView>> {
-      return gw.gatewayFetch(`/members/courses/${enc(slug)}/rating`)
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/rating`, {
+        learningScope: 'current_subject',
+      })
     },
 
     /**
@@ -1555,7 +1593,11 @@ export function createMembersClient(
         feedbackAnswers?: CourseFeedbackAnswers | null
       },
     ): Promise<GatewayResponse<CourseRatingView>> {
-      return gw.gatewayFetch(`/members/courses/${enc(slug)}/rating`, { method: 'PUT', body })
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/rating`, {
+        learningScope: 'current_subject',
+        method: 'PUT',
+        body,
+      })
     },
 
     /**

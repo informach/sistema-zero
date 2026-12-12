@@ -4,6 +4,45 @@ import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 mock.module('server-only', () => ({}))
 const { createMembersClient } = await import('../src/server/clients')
 
+test('a finalidade de histórico é explícita em produtores nativos, separada de conta e legado', async () => {
+  const calls: { path: string; scope: CallOpts['learningScope'] }[] = [],
+    stopped = new Error('Borda observada antes do transporte.'),
+    read = async <T>(path: string, options?: CallOpts): Promise<GatewayResponse<T>> => {
+      calls.push({ path, scope: options?.learningScope })
+      throw stopped
+    },
+    members = createMembersClient(
+      { gatewayFetch: read, gatewayFetchReadonly: read, gatewayFetchHmac: read },
+      { audience: 'adult' },
+    )
+  for (const operation of [
+    () => members.listMyCourses(),
+    () => members.getMyCourseReadonly('curso'),
+    () => members.getLesson('curso', 'aula'),
+    () => members.getCourseProgress('curso'),
+    () => members.getCourseRating('curso'),
+    () => members.getGamificationReadonly(),
+    () => members.getAvatarReadonly(),
+    () => members.getRoomReadonly(),
+    () => members.bandTracksReadonly(),
+    () => members.bandTrackReadonly('trilha'),
+    () => members.ageBandsReadonly(),
+    () => members.listParentCourses(),
+    () => members.getLesson('curso', 'aula', { parents: true }),
+    () => members.checkCreativeToolsAccessReadonly(),
+    () => members.getStudioUnlocksReadonly(),
+  ])
+    await expect(operation()).rejects.toBe(stopped)
+  expect(calls.map((call) => call.scope)).toEqual([
+    ...Array.from({ length: 10 }, () => 'current_subject'),
+    'account',
+    'account',
+    'account',
+    undefined,
+    undefined,
+  ])
+})
+
 test.each([
   'adult',
   'kids',
@@ -58,22 +97,41 @@ test('clientes de curso preservam consulta/readonly e não mandam proprietário 
       ),
     ).toBe(stopped)
   expect(calls).toEqual([
-    ['/members/courses', { query: { audience: 'adult' } }],
+    ['/members/courses', { learningScope: 'current_subject', query: { audience: 'adult' } }],
     // Curso para pais é do catálogo Kids, também quando o Família (vitrine adulta) lê.
-    ['/members/courses', { query: { audience: 'kids', learner: 'parents' } }],
-    ['/members/catalog', { query: { audience: 'kids', learner: 'parents' } }],
-    ['/members/courses/curso%20nome', { query: { audience: 'adult' } }],
-    ['/members/courses/curso%20nome', { query: { audience: 'adult' } }],
+    [
+      '/members/courses',
+      { learningScope: 'account', query: { audience: 'kids', learner: 'parents' } },
+    ],
+    [
+      '/members/catalog',
+      { learningScope: 'account', query: { audience: 'kids', learner: 'parents' } },
+    ],
+    [
+      '/members/courses/curso%20nome',
+      { learningScope: 'current_subject', query: { audience: 'adult' } },
+    ],
+    [
+      '/members/courses/curso%20nome',
+      { learningScope: 'current_subject', query: { audience: 'adult' } },
+    ],
     // O curso para pais vai sem `?audience=adult`: o Members só abre ali `learner: parents`.
-    ['/members/courses/curso%20nome', undefined],
-    ['/members/courses/curso%20nome', undefined],
-    ['/members/courses/curso%20nome/lessons/aula%201', { query: { audience: 'adult' } }],
-    ['/members/courses/curso%20nome/lessons/aula%201', undefined],
-    ['/members/courses/curso%20nome/progress', undefined],
-    ['/members/courses/curso%20nome/rating', undefined],
+    ['/members/courses/curso%20nome', { learningScope: 'account' }],
+    ['/members/courses/curso%20nome', { learningScope: 'account' }],
+    [
+      '/members/courses/curso%20nome/lessons/aula%201',
+      { learningScope: 'current_subject', query: { audience: 'adult' } },
+    ],
+    ['/members/courses/curso%20nome/lessons/aula%201', { learningScope: 'account' }],
+    ['/members/courses/curso%20nome/progress', { learningScope: 'current_subject' }],
+    ['/members/courses/curso%20nome/rating', { learningScope: 'current_subject' }],
     [
       '/members/courses/curso%20nome/rating',
-      { method: 'PUT', body: { rating: 4, comment: 'Minha opinião' } },
+      {
+        learningScope: 'current_subject',
+        method: 'PUT',
+        body: { rating: 4, comment: 'Minha opinião' },
+      },
     ],
   ])
 })

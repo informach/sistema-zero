@@ -246,3 +246,15 @@ O teste React do provider/NextLink agora verifica P→Q, novo SID deQ e retorno 
 Os produtores de acesso/unlocks legados e o contexto causal Pinta livre continuam precisando
 integração explícita. Nenhum método legado foi liberado em lote; nem a meta P nem o layout
 foram ativados. Isso não comprova abertura dos editores livres nem navegação autenticada real.
+
+## Finalidades dos primeiros consumidores nativos
+Auditados os handlers de cursos/detalhes/aula/progresso/classificação, persona própria,
+gamificação própria e trilhas: usam curso/sujeito/ator atual, não o idD como atalho paraP.
+O SDK agora declara current_subject nessas leituras e na classificação nativa do curso.
+O catálogo público de nomes de faixas e os cursos para pais usam account; o parâmetro parents
+continua sem impor audience=adult ao curso Kids para pais. Consultas readonly e memoização
+por request foram preservadas. Nenhuma finalidade foi acrescentada a homeReadOptions.
+RED comprovou as finalidades ausentes; GREEN5casos/36asserções no SDK e10casos/75asserções
+de gateway/seleção/proxy. Os acessos antigos de ferramentas e unlocks continuam sem finalidade
+e recusam uma seleção. O catálogo geral, outras escritas, ranking e Arquipélago ainda precisam
+do inventário/integração corretos antes de ligar a interface. Tipos desta alteração aguardam CI.

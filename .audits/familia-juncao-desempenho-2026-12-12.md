@@ -194,3 +194,12 @@ ainda precisa de qualificação própria; o cercamento da resposta não é cance
 Novas provas reais comparam lote/individual, isolamento do ator, ausência/revogação, exigência
 opcional de admissão, prazo da cadeia e expiração durante a leitura dos nomes. A execução local
 leve permanece23casos/78asserções verdes; tipos, SQL e medição desse agrupamento aguardam CI.
+
+Qualificação e732848594/job150701366096 (PostgreSQL18):26casos aprovados, zero falhas.
+Dez amostras preservaram o golden integral e tiveram16consultas cada, p5036,91ms/p9544,54ms.
+O prazo durante metadados e o lote nominal/admissão/revogação passaram; a cadeia do Auth
+também passou. Log qa-e732848594-chain18.log. No primeiro CI, a instrumentação contava também
+a leitura de consenso; passou a identificar especificamente o lote por perfil. Os tipos de
+duas consultas foram corrigidos capturando o accountUserId já não nulo antes dos callbacks.
+Não houve cast, supressão ou afrouxamento da prova. A execução geral dessa árvore ainda continua;
+a comparação de latência entre hosts não substitui a medição em staging. F17 segue aberto.
