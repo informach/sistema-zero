@@ -99,7 +99,11 @@ export function buildErrorResponse(input: {
     return { status: 413, body: envelope('PAYLOAD_TOO_LARGE', error.message) }
 
   if (error instanceof DomainError) {
-    return { status: DOMAIN_STATUS[error.code] ?? 400, body: envelope(error.code, error.message) }
+    const status = DOMAIN_STATUS[error.code] ?? 400
+    // Dependências e armazenamento podem falhar com um erro de domínio previsto.
+    // Registra só a classificação pública; o erro pode conter dados privados.
+    if (status >= 500) input.logger.warn('domain.unavailable', { code: error.code, status })
+    return { status, body: envelope(error.code, error.message) }
   }
 
   if (code === 'VALIDATION') {
