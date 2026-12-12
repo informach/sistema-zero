@@ -79,7 +79,7 @@ Fontes: commits `main`, candidata fixada e fontes dos deployments ativos.
 
 Arquivos: fontes identificadas no inventário, testes afetados e descrição do PR.
 
-- [ ] Montar a candidata sobre main com a lista explícita de mudanças e dependências.
+- [x] Montar a candidata sobre main com a lista explícita de mudanças e dependências.
 - [ ] Qualificar a troca executor/backend/produtor com protocolos anteriores e novos,
   incluindo tratamento de indisponibilidade, retirada e ausência de gravação indevida.
 - [ ] Executar CI completo e qualificação da imagem exata no GitHub; gerar plano
@@ -212,3 +212,16 @@ Não manter duas chaves configuradas após a manutenção, nem dois avaliadores.
   O manifesto privado é `37cfafc9dd2752b7d6344f74d7b83542dae8f29fc7c0d6f2296977965c7468da`.
   Esses arquivos estão preparados; R2, seleção de catálogo e prova hospedada ainda
   não foram executados. Não considerar o Python hospedado aceito só por esses testes.
+- Reconstrução final 49019205544: 407/407 commits, nenhum conflito pendente,
+  `APPLIED_NOT_QUALIFIED`. Patch aplicado na candidata sobre main; dez arquivos
+  exclusivos da biblioteca Família permanecem fora. Nenhuma migration adicionada
+  ou alterada. A ordem do produtor no YAML foi conciliada preservando o bootstrap
+  e os jobs atuais da main.
+- A candidata reconhece a etiqueta de Multiplayer presente nos metadados imutáveis
+  do compilador privado. Isso não publica o SDK de execução desse recurso: o perfil
+  público continua igual, e a política recusa o compilador como ambiente de projeto.
+  O carregamento do catálogo exato também será testado contra a candidata.
+- Derivados intermediários ainda precisam de regeneração remota. Dois módulos
+  gerados trazem espaços finais da geração anterior; não editar esses bytes à mão.
+  Tipos, configuração privada e geração seguem para jobs próprios no GitHub antes
+  da imagem e do CI completo. Não há aceite ou implantação de produção neste estado.

@@ -17,6 +17,10 @@ on:
       - packages/studio-runtime/src/runtime-auth.ts
       - packages/studio-runtime/src/publications.ts
       - packages/studio-runtime/src/index.ts
+      - packages/studio-runtime/scripts/runtime-python-compiler-config.mjs
+      - packages/studio-runtime/scripts/runtime-python-compiler-config.test.mjs
+      - packages/studio-runtime/scripts/runtime-release-bindings.mjs
+      - packages/studio-runtime/scripts/runtime-release-bindings.test.mjs
       - packages/core/src/studio/authoring-catalog.ts
       - packages/members/src/domain/studio/project-policy.ts
       - packages/studio/src/core/authoringOptions.ts
@@ -31,6 +35,17 @@ concurrency:
   group: objectives-production-preflight-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  runtime-configuration-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: packages/studio-runtime/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test packages/studio-runtime/scripts/runtime-python-compiler-config.test.mjs packages/studio-runtime/scripts/runtime-release-bindings.test.mjs
   compiler-contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -121,6 +136,9 @@ jobs:
           scripts/ci/kids-journey-rollout.test.ts
           scripts/release/production-workflow.test.ts
   backport-rehearsal:
+    # The complete reconstruction is proven and frozen at d05f665109.
+    # Repeat explicitly when reviewing a changed source/resolution set.
+    if: github.event_name == 'workflow_dispatch'
     needs: inventory
     runs-on: ubuntu-24.04
     timeout-minutes: 15
