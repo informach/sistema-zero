@@ -67,6 +67,60 @@ const selection = (id = accountId) => ({
   action: 'start' as const,
 })
 
+test('a comunidade exige concessão própria do espaço e não nasce do catálogo digital', () => {
+  const fact = source()
+  const resource = { kind: 'community' as const, spaceId: randomUUID(), institutionId: null }
+  const request = { accountId, resource, action: 'read' as const }
+  expect(familyAdultLicenseCoverage(request, membership(), [fact], at).state).toBe('not_covered')
+  const first = fact.grants[0]
+  if (!first) throw Error('Fonte sem concessões.')
+  const community = {
+    ...first,
+    id: randomUUID(),
+    resource,
+    actions: ['read', 'publish'],
+  }
+  const granted = FamilyAdultSourceEvidenceSchema.parse({
+    ...fact,
+    grants: [...fact.grants, community],
+  })
+  const read = familyAdultLicenseCoverage(request, membership(), [granted], at)
+  expect(read.state).toBe('covered')
+  if (read.state !== 'covered') throw Error('Concessão de comunidade não reconhecida.')
+  expect(read.sourceGrantIds).toEqual([community.id])
+  expect(
+    familyAdultLicenseCoverage({ ...request, action: 'publish' }, membership(), [granted], at)
+      .state,
+  ).toBe('covered')
+  expect(
+    familyAdultLicenseCoverage(
+      { ...request, resource: { ...resource, spaceId: randomUUID() } },
+      membership(),
+      [granted],
+      at,
+    ).state,
+  ).toBe('not_covered')
+})
+
+test('concessão financeira familiar não autoriza um mural institucional', () => {
+  const fact = source()
+  const resource = {
+    kind: 'community' as const,
+    spaceId: randomUUID(),
+    institutionId: randomUUID(),
+  }
+  const first = fact.grants[0]
+  if (!first) throw Error('Fonte sem concessões.')
+  const granted = FamilyAdultSourceEvidenceSchema.parse({
+    ...fact,
+    grants: [...fact.grants, { ...first, id: randomUUID(), resource }],
+  })
+  expect(
+    familyAdultLicenseCoverage({ accountId, resource, action: 'read' }, membership(), [granted], at)
+      .state,
+  ).toBe('not_covered')
+})
+
 test('os dois adultos usam concessões familiares reais sem fabricar perfil, vaga ou matrícula', () => {
   const fact = source()
   const toolGrant = fact.grants.find(

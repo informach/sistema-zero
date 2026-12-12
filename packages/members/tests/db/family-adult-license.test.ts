@@ -317,6 +317,100 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ),
       ).rejects.toBeInstanceOf(AccessDeniedError)
     })
+    test('a entrega real da comunidade cobre os adultos somente no espaço concedido', async () => {
+      const observedAt = Date.parse('2026-12-12T12:00:00.000Z')
+      const current = () => new Date(observedAt)
+      const communityFamily = randomUUID()
+      const adults = [randomUUID(), randomUUID()]
+      const community = { kind: 'community' as const, spaceId: randomUUID(), institutionId: null }
+      const component = purchasedComponentFixture({
+        delivery: {
+          kind: 'resource_access',
+          profileCapacity: 2,
+          actions: ['start', 'continue', 'read', 'export', 'publish'],
+          resources: [{ kind: 'digital_catalog', audience: 'family' }, community],
+        },
+      })
+      const purchase = {
+        ...command(),
+        componentId: component.id,
+        component,
+        beneficiary: { kind: 'family' as const, familyId: communityFamily },
+      }
+      await new FulfillPurchasedComponentsService({
+        purchases: new DrizzlePurchaseFulfillmentRepository(db()),
+        clock: current,
+      }).fulfill(purchase)
+      async function coverage(account: string, resource: typeof community) {
+        const scope = CurrentAccountFamilyMembershipSchema.parse({
+          facts: {
+            source: 'auth-family-adult-membership-v1',
+            accountId: account,
+            memberships: [
+              {
+                familyId: communityFamily,
+                familyVersion: 1,
+                membershipVersion: 1,
+                startsAt: '2026-12-01T00:00:00.000Z',
+                endsAt: null,
+              },
+            ],
+          },
+          window: {
+            checkedAt: current().toISOString(),
+            validUntil: new Date(observedAt + 2000).toISOString(),
+          },
+        })
+        return db().transaction(
+          async (tx) => {
+            const sources = await readFamilyAdultSourceEvidenceOn(
+              tx,
+              scope,
+              resource,
+              () => observedAt,
+              async () => {
+                await tx.execute(
+                  sql`select set_config('statement_timeout','1900ms',true),set_config('lock_timeout','1900ms',true)`,
+                )
+              },
+            )
+            return familyAdultLicenseCoverage(
+              { accountId: account, resource, action: 'read' },
+              scope,
+              sources,
+              current(),
+            )
+          },
+          { isolationLevel: 'repeatable read', accessMode: 'read only' },
+        )
+      }
+      for (const adult of adults) {
+        const result = await coverage(adult, community)
+        expect(result.state).toBe('covered')
+        if (result.state !== 'covered') throw Error('Comunidade não coberta pela entrega real.')
+        expect(result.grants.map((entry) => entry.source.id)).toEqual([
+          purchaseSourceId(purchase.orderId, purchase.componentId),
+        ])
+        expect((await coverage(adult, { ...community, spaceId: randomUUID() })).state).toBe(
+          'not_covered',
+        )
+        expect(
+          await db().select().from(entitlements).where(eq(entitlements.userId, adult)),
+        ).toEqual([])
+      }
+      expect(
+        await db()
+          .select()
+          .from(profileAllocations)
+          .where(eq(profileAllocations.beneficiaryId, communityFamily)),
+      ).toEqual([])
+      await db()
+        .update(accessGrantSources)
+        .set({ state: 'revoked', version: 2, updatedAt: current() })
+        .where(eq(accessGrantSources.id, purchaseSourceId(purchase.orderId, purchase.componentId)))
+      expect((await coverage(adults[0]!, community)).state).toBe('revoked')
+    })
+
     test('a carência mantém acesso e o período renovado prevalece sobre a carência anterior', async () => {
       const service = new FulfillPurchasedComponentsService({
           purchases: new DrizzlePurchaseFulfillmentRepository(db()),

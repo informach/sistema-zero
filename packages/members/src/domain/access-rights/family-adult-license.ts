@@ -173,12 +173,14 @@ function evaluateFamilyAdultLicense(
       'free_tool',
       'journey',
       'arquipelago',
+      'community',
     ].includes(selection.resource.kind)
   )
     return { state: 'not_covered' }
   if (
-    selection.resource.kind === 'activity_library' &&
-    selection.resource.catalogAudience !== 'family'
+    (selection.resource.kind === 'activity_library' &&
+      selection.resource.catalogAudience !== 'family') ||
+    (selection.resource.kind === 'community' && selection.resource.institutionId !== null)
   )
     return { state: 'not_covered' }
   const members = new Map(
