@@ -1,6 +1,11 @@
 import { CurrentFamilyDependencyService } from './application/access-rights/current-family-dependency.service'
+import { FamilyDependencyReconciliationService } from './application/access-rights/family-dependency-reconciliation.service'
+import type { Logger } from '@sistemazero/core/logging'
 import { FamilyDependencyAdmission } from './application/profile-admission/family-dependency-admission'
 import { createFamilyDependencyFactsHttpGateway } from './infrastructure/gateways/family-dependency-facts-http.gateway'
+import { createFamilyDependencyChangesHttpGateway } from './infrastructure/gateways/family-dependency-changes-http.gateway'
+import { DrizzleFamilyDependencyChangesInbox } from './infrastructure/persistence/drizzle/family-dependency-changes.inbox'
+import { DrizzleFamilyDependencyReconciliationRepository } from './infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
 import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyDependencySourceReader } from './infrastructure/persistence/drizzle/family-dependency-source.reader'
@@ -36,5 +41,23 @@ export function createFamilyDependencyAdmission(input: {
     sources: new DrizzleFamilyDependencySourceReader(input.db),
     facts: dependencyFacts(input),
     clock: input.clock,
+  })
+}
+
+export function createFamilyDependencyReconciliation(
+  input: DependencyInput & { db: Database; logger: Logger },
+  dependency: FamilyDependencyAdmission,
+) {
+  return new FamilyDependencyReconciliationService({
+    repository: new DrizzleFamilyDependencyReconciliationRepository(input.db),
+    dependency,
+    changes: createFamilyDependencyChangesHttpGateway({
+      baseUrl: input.env.AUTH_BASE_URL,
+      internalToken: input.env.AUTH_INTERNAL_TOKEN,
+      clock: input.clock,
+    }),
+    inbox: new DrizzleFamilyDependencyChangesInbox(input.db),
+    clock: input.clock,
+    logger: input.logger,
   })
 }

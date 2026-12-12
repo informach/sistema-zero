@@ -38,11 +38,13 @@ alterado com um grande backlog inicial. Não implantar esse agendamento como fin
    Priorizar candidatos desses perfis na pré-leitura por fonte: consulta IN usa
    índiceativo source/profile, depois completar até20 com os candidatos ordinários.
    O conjunto final de fatos continua<=100. Evitar CASE+sort de100000 linhas.
-3. Manter a dica enquanto existir alocação financeira ativa que não teve probe
-   posterior à recepção. Apagar com CAS da versão da dica processada para não
-   perder alteração concorrente. Fato unknown pode concluir o probe operacional,
-   mas conserva capacidade e metadados financeiros; nunca inventar ageVersion.
-   Uma versão Auth inferior à dica não pode ser considerada resolução dela.
+3. Manter a dica enquanto existir alocação financeira ativa sem a versão factual
+   correspondente ou sem processedHintVersion suficiente. Esse contador captura
+   somente a dica vista na pré-leitura ANTES do Auth RPC; timestamps não resolvem
+   a corrida entre réplicas com relógios divergentes. Apagar com CAS da versão da
+   dica processada. Fato unknown pode concluir o processamento capturado, mas
+   conserva capacidade e metadados financeiros; nunca inventar ageVersion. Dica
+   nova durante a consulta não pode desaparecer por causa do probe anterior.
 4. O fallback periódico dos conhecidos pode ser diário; cachedcut vencido merece
    fila curta própria, com retry limitado para unknown. Índices existentes de
    due e probe suportam as duas consultas. Revisar plano real em PostgreSQL na

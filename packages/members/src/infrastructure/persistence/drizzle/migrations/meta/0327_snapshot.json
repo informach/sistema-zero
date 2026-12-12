@@ -1,5 +1,5 @@
 {
-  "id": "9a8c22df-67d2-4a4b-8333-2178505a2cf6",
+  "id": "92d8c25e-45a1-4023-a0e6-3abe1f368244",
   "prevId": "07dee42b-1b97-42fc-8e93-f508167982ff",
   "version": "7",
   "dialect": "postgresql",
@@ -16012,6 +16012,68 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "members.family_dependency_dirty_profiles": {
+      "name": "family_dependency_dirty_profiles",
+      "schema": "members",
+      "columns": {
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_age_version": {
+          "name": "profile_age_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "received_at": {
+          "name": "received_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "family_dependency_dirty_profiles_received_idx": {
+          "name": "family_dependency_dirty_profiles_received_idx",
+          "columns": [
+            {
+              "expression": "received_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "family_dependency_dirty_profiles_version_ck": {
+          "name": "family_dependency_dirty_profiles_version_ck",
+          "value": "\"members\".\"family_dependency_dirty_profiles\".\"profile_age_version\" > 0"
+        },
+        "family_dependency_dirty_profiles_time_ck": {
+          "name": "family_dependency_dirty_profiles_time_ck",
+          "value": "isfinite(\"members\".\"family_dependency_dirty_profiles\".\"received_at\")"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.gallery_copy_attempts": {
       "name": "gallery_copy_attempts",
       "schema": "members",
@@ -30461,6 +30523,13 @@
           "primaryKey": false,
           "notNull": false
         },
+        "family_dependency_processed_hint_version": {
+          "name": "family_dependency_processed_hint_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
         "family_dependency_probed_at": {
           "name": "family_dependency_probed_at",
           "type": "timestamp with time zone",
@@ -30635,6 +30704,10 @@
         "profile_allocations_version_check": {
           "name": "profile_allocations_version_check",
           "value": "\"members\".\"profile_allocations\".\"version\" > 0"
+        },
+        "profile_allocations_dependency_hint_version_ck": {
+          "name": "profile_allocations_dependency_hint_version_ck",
+          "value": "\"members\".\"profile_allocations\".\"family_dependency_processed_hint_version\" >= 0"
         },
         "profile_allocations_interval_check": {
           "name": "profile_allocations_interval_check",

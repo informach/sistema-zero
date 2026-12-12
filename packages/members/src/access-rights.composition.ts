@@ -6,7 +6,6 @@ import { AccessOperationsService } from './application/access-rights/access-oper
 import { MembersAccessPolicyAuthority } from './application/access-rights/access-policy.authority'
 import { AccessShadowService } from './application/access-rights/access-shadow.service'
 import { AllocateAccessProfileService } from './application/access-rights/allocate-access-profile.service'
-import { FamilyDependencyReconciliationService } from './application/access-rights/family-dependency-reconciliation.service'
 import { GuardianCoverageService } from './application/access-rights/guardian-coverage.service'
 import { LearnerAccessService } from './application/access-rights/learner-access.service'
 import { WorkAccessResolver } from './application/access-rights/work-access.resolver'
@@ -19,6 +18,7 @@ import type { LearnerStorageAuthority } from './domain/ports/learner-storage-aut
 import {
   createCurrentAccessRights,
   createFamilyDependencyAdmission,
+  createFamilyDependencyReconciliation,
 } from './family-dependency.composition'
 import { createAccessIdentityHttpGateway } from './infrastructure/gateways/access-identity-http.gateway'
 import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
@@ -26,7 +26,6 @@ import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learn
 import { createScholarshipFamilyDirectoryHttpGateway } from './infrastructure/gateways/scholarship-family-directory-http.gateway'
 import { createStaffAccessRightsAuthorityHttpGateway } from './infrastructure/gateways/staff-access-rights-authority-http.gateway'
 import { DrizzleAccessRightsOperationsRepository } from './infrastructure/persistence/drizzle/access-rights-operations.repository'
-import { DrizzleFamilyDependencyReconciliationRepository } from './infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
 import { DrizzleWorkOwnership } from './infrastructure/persistence/drizzle/access-work-ownership.repository'
 import type { Database, PgClient } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLegacyEntitlementMigrationRepository } from './infrastructure/persistence/drizzle/legacy-entitlement-migration.repository'
@@ -90,12 +89,7 @@ export function createAccessRights(input: {
     rights,
     dependency: dependencyAdmission,
   })
-  const dependencyReconciliation = new FamilyDependencyReconciliationService({
-    repository: new DrizzleFamilyDependencyReconciliationRepository(db),
-    dependency: dependencyAdmission,
-    clock,
-    logger,
-  })
+  const dependencyReconciliation = createFamilyDependencyReconciliation(input, dependencyAdmission)
   const internalRights: Pick<AccessRightsRepository, 'applySource' | 'allocate' | 'release'> = {
     applySource: rights.applySource.bind(rights),
     allocate: allocations.allocate.bind(allocations),

@@ -87,10 +87,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('classificação da dependência da co
       seed({ profile: true }),
       seed({ policy: 'family-v1' }),
       seed({ resource: { kind: 'journey', audience: 'kids' } }),
-      seed({ endsAt: new Date(base).toISOString() }),
       seed({ revoked: true }),
     ])
     const reader = new DrizzleFamilyDependencySourceReader(database.connection.db)
+    const expired = await seed({ endsAt: new Date(base).toISOString() })
+    // Product nature survives the commercial end; admission still checks the real grant period.
+    expect(
+      await reader.requiresDependency(
+        expired.source,
+        createAuthorityWindow({ clock, unavailable: () => new FamilyDependencyUnavailableError() }),
+      ),
+    ).toBe(true)
     let factualReads = 0
     const admission = new FamilyDependencyAdmission({
       sources: reader,

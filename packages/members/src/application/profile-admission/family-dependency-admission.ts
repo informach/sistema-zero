@@ -34,8 +34,12 @@ export class FamilyDependencyAdmission {
   }
 
   /** Background reconciliation has no new beneficiary; only the bounded existing candidates. */
-  prepareExisting(source: FamilyDependencySource, window?: AuthorityWindowClock) {
-    return this.prepare(source, [], window)
+  prepareExisting(
+    source: FamilyDependencySource,
+    priorityProfileIds: readonly string[] = [],
+    window?: AuthorityWindowClock,
+  ) {
+    return this.prepare(source, priorityProfileIds, window)
   }
 
   /** Nova fonte do mesmo pedido: o plano comercial confiável ainda será revalidado sob trava. */
@@ -80,19 +84,24 @@ export class FamilyDependencyAdmission {
     const required = await requiredFor(source, window)
     window.current()
     if (!required) return new PreparedFamilyDependency(source, window, null)
-    const limit = Math.min(FAMILY_DEPENDENCY_RECONCILIATION_BATCH, 100 - selected.length)
-    const candidates = await this.deps.sources.allocationCandidates(source, window, limit)
+    const limit = FAMILY_DEPENDENCY_RECONCILIATION_BATCH
+    const potential = await this.deps.sources.allocationCandidates(source, window, limit, selected)
     window.current()
     if (
-      candidates.length > limit ||
-      new Set(candidates.map((candidate) => candidate.allocationId)).size !== candidates.length
+      potential.length > limit ||
+      new Set(potential.map((candidate) => candidate.allocationId)).size !== potential.length
     )
       throw new FamilyDependencyUnavailableError()
-    const ids = [...new Set([...selected, ...candidates.map((candidate) => candidate.profileId)])]
-    if (ids.length === 0) return new PreparedFamilyDependency(source, window, null)
+    const ids = new Set(selected)
+    const candidates = potential.filter((candidate) => {
+      if (!ids.has(candidate.profileId) && ids.size >= 100) return false
+      ids.add(candidate.profileId)
+      return true
+    })
+    if (ids.size === 0) return new PreparedFamilyDependency(source, window, null)
     const request = FamilyDependencyFactsRequestSchema.parse({
       purpose: 'family_dependency_facts_v1',
-      profileIds: ids,
+      profileIds: [...ids],
       window: window.snapshot(),
     })
     const facts = await readFamilyDependencyFacts(this.deps.facts, request, window)

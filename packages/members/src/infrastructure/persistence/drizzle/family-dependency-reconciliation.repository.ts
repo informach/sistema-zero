@@ -1,6 +1,6 @@
 import { GrantSourceSchema } from '@sistemazero/core/access-rights'
 import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
-import { and, asc, eq, lt } from 'drizzle-orm'
+import { and, asc, eq, lt, lte, or } from 'drizzle-orm'
 import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
 import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import type { FamilyDependencySource } from '../../../domain/ports/family-dependency-facts.port'
@@ -14,7 +14,8 @@ import { accessGrantSources, profileAllocations } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
 const SourceSchema = GrantSourceSchema.omit({ version: true })
-const RECHECK_INTERVAL_MS = 60_000
+const RECHECK_INTERVAL_MS = 86_400_000
+const UNKNOWN_DUE_RETRY_MS = 300_000
 
 export class DrizzleFamilyDependencyReconciliationRepository
   implements FamilyDependencyReconciliationRepository
@@ -44,9 +45,18 @@ export class DrizzleFamilyDependencyReconciliationRepository
                 eq(profileAllocations.sourceKind, 'purchase'),
                 eq(profileAllocations.beneficiaryKind, 'family'),
                 eq(accessGrantSources.state, 'confirmed'),
-                lt(
-                  profileAllocations.familyDependencyProbedAt,
-                  new Date(window.current().getTime() - RECHECK_INTERVAL_MS),
+                or(
+                  lt(
+                    profileAllocations.familyDependencyProbedAt,
+                    new Date(window.current().getTime() - RECHECK_INTERVAL_MS),
+                  ),
+                  and(
+                    lte(profileAllocations.familyDependentUntil, window.current()),
+                    lt(
+                      profileAllocations.familyDependencyProbedAt,
+                      new Date(window.current().getTime() - UNKNOWN_DUE_RETRY_MS),
+                    ),
+                  ),
                 ),
                 familyDependentSourcePredicate(),
               ),

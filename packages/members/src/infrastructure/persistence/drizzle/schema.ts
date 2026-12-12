@@ -6157,6 +6157,10 @@ export const profileAllocations = members.table(
     familyDependentUntil: timestamp('family_dependent_until', { withTimezone: true }),
     /** Versão do nascimento no Auth que fundamentou o marco; não é autoridade parental. */
     familyDependencyAgeVersion: integer('family_dependency_age_version'),
+    /** Monotonic scheduling receipt; only consumes the inbox revision seen BEFORE the Auth RPC. */
+    familyDependencyProcessedHintVersion: integer('family_dependency_processed_hint_version')
+      .notNull()
+      .default(0),
     /** Durable fair scheduling only; never a current Auth fact or permission to free capacity. */
     familyDependencyProbedAt: timestamp('family_dependency_probed_at', { withTimezone: true })
       .notNull()
@@ -6182,6 +6186,10 @@ export const profileAllocations = members.table(
       sql`(${t.state} = 'active' and ${t.endsAt} is null) or (${t.state} = 'ended' and ${t.endsAt} is not null)`,
     ),
     check('profile_allocations_version_check', sql`${t.version} > 0`),
+    check(
+      'profile_allocations_dependency_hint_version_ck',
+      sql`${t.familyDependencyProcessedHintVersion} >= 0`,
+    ),
     check(
       'profile_allocations_interval_check',
       sql`${t.endsAt} is null or ${t.endsAt} >= ${t.startsAt}`,
@@ -6210,6 +6218,21 @@ export const profileAllocations = members.table(
       .where(
         sql`${t.state} = 'active' and ${t.sourceKind} = 'purchase' and ${t.beneficiaryKind} = 'family'`,
       ),
+  ],
+)
+
+/** Durable scheduling inbox, acknowledged upstream only after this commit. No DOB or authority. */
+export const familyDependencyDirtyProfiles = members.table(
+  'family_dependency_dirty_profiles',
+  {
+    profileId: uuid('profile_id').primaryKey(),
+    profileAgeVersion: integer('profile_age_version').notNull(),
+    receivedAt: timestamp('received_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('family_dependency_dirty_profiles_version_ck', sql`${t.profileAgeVersion} > 0`),
+    check('family_dependency_dirty_profiles_time_ck', sql`isfinite(${t.receivedAt})`),
+    index('family_dependency_dirty_profiles_received_idx').on(t.receivedAt, t.profileId),
   ],
 )
 
@@ -7849,6 +7872,7 @@ export const schema = {
   accessGrantSources,
   accessGrants,
   profileAllocations,
+  familyDependencyDirtyProfiles,
   accessRightsOperations,
   accessDecisionAudit,
   accessSourceEndings,

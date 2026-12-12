@@ -1,7 +1,41 @@
 # F08 — sinalização durável de mudanças de nascimento (em andamento)
 
-Não implantado. Esta etapa implementa somente o produtor Auth; consumidor Members
-e agendamento prioritário permanecem no desenho fila-dob. Não fecha F08.
+Não implantado. Produtor Auth e consumidor Members candidatos; não fecha F08.
+
+## Atualização do consumidor — qualificação remota pendente
+
+f72d713d0ce3da5d04180de8e9f039a4b3309cb5/QA48899412062 passou13 jobs, incluindo
+os novos SQL do produtor Auth. A árvore posterior do consumidor ainda não passou.
+
+Members persiste uma inbox coalescente antesACK; repetição da mesma versão não
+renova receivedAt. Prioriza as fontes dos perfis afetados, com consulta IN por
+perfil e complemento ordenado até20 candidatos; o pedido Auth continua<=100.
+O ciclo preserva pelo menos uma posição de trabalho ordinário; fallback dos
+conhecidos diário e de cortes vencidos com retry5min. Inserção financeira já
+validada começa com probe atual, evitando retrabalho imediato no boot.
+
+Um timestamp de probe não prova que viu uma dica nova (relógios entre réplicas
+podem divergir). Cada candidato captura a versão da inbox ANTES do RPC. O CAS
+persiste processedHintVersion monotônico; só a versão capturada pode ser consumida.
+Uma revisão nova durante o RPC permanece pendente. Unknown pode concluir essa
+tentativa sem liberar capacidade, mudar a idade financeira ou virar licença.
+Novos SQL testam replay, diferença de relógios, revisão concorrente e unknown.
+
+Natureza da compra é distinta da vigência: um catálogo financeiro encerrado não
+vira fonte independente. A classificação SQL foi unificada no mesmo predicado;
+a admissão continua verificando o período real da concessão. Transporte privado
+compartilhado entre fatos/claim/ACK mantém limites, correlação, cancelamento e
+janela original, sem retry ou redirecionamento.26 focais74 asserções passaram.
+
+0327 não aplicada foi regenerada oficialmente para inbox e contador operacional.
+Novo SHA256:ab8e9c8ee7137dd52e9b85d58594e2275bfbb77e2f0ad078577c05d0212caaee,
+when1797033308370,prevId0326 confere, sem placeholdersDDL. Backup completo em
+ops/0327-before-inbox-f72d-20261211. Substitui hash0ae988 anterior sem implantação.
+0072 Auth permanece0ac009... . Não editar SQL/snapshot/journal manualmente.
+
+Faltam a integração efetiva AuthSQL→transporte→MembersSQL (inclusive falha após
+commit/antesACK), plano/perfil com volume representativo, continuidade ativa30/90
+com fato corrente antes do worker, demais leitores e ponte adulta histórica.
 
 O gravador real persistProfileDetails insere/coalesce a dica na mesma transação
 quando ageVersion muda em custódia family_account. O registro contém UUID/versão,
@@ -15,15 +49,17 @@ nonce e prazo. O contador2s civil/monotônico limita transporte/SQL/COMMIT; a le
 de trabalho nunca é autorização financeira. Perda de claim recupera pelo prazo;
 ACK antigo não pode apagar revisão nova. Perfis excluídos não apagam dicas por FK.
 
+## Produtor Auth qualificado
+
 Migrations: Auth0072_family_dependency_changes gerada oficialmente, não aplicada.
 SQL SHA256:0ac009dc194930c24f6fef2ada6eb415a597072e5f34b489591e33694ea7e6ef;
 when1797031931602, prevId confere0071, sem placeholdersDDL. Auth0071 continua com
-hashc9bdc2... da regeneração qualificada; Members0327 mantém hash0ae988... .
+hashc9bdc2... da regeneração qualificada; Members0327 usa o hash atualizado acima.
 
-Protocolos Core:2 testes11 asserções passaram localmente. Novos SQL usam perfil,
+Protocolos Core:2 testes11 asserções passaram localmente. Os SQL usam perfil,
 gravador DOB, transação, roteamento privado e banco Auth reais: atomicidade/rollback,
 coalescência, claims concorrentes, ACK velho, recuperação e timeout físico com
-pg_sleep. Ainda não executados na nuvem. Não apresentar esses testes como prova
+pg_sleep e passaram na nuvem emf72. Não apresentar esses testes como prova
 do consumidor Members ou do evento completo até a reconciliação.
 
 Os dois gravadores DOB institucionais identificados operam apenas perfis

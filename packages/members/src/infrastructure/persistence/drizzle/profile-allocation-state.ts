@@ -173,6 +173,9 @@ export async function allocateProfileInSource(
     state: 'active',
     startsAt: now,
     ...(familyDependency ?? {}),
+    ...(familyDependency && dependency
+      ? { familyDependencyProbedAt: new Date(dependency.checkedAt) }
+      : {}),
   })
   return { validUntil }
 }

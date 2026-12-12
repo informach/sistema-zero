@@ -1,7 +1,6 @@
 import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
-import { and, asc, eq, gt, isNull, or } from 'drizzle-orm'
+import { and, asc, eq, inArray, notInArray, type SQL, sql } from 'drizzle-orm'
 import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
-import { PURCHASE_FULFILLMENT_POLICY } from '../../../domain/commerce/purchase-delivery'
 import type {
   FamilyDependencySource,
   FamilyDependencySourceReader,
@@ -10,38 +9,23 @@ import { sourceKey } from './access-source-ledger'
 import { setAccessSqlBudget } from './access-sql-budget'
 import { familyDependentSourcePredicate } from './family-dependency-state'
 import type { Database } from './db'
-import { accessGrantSources, accessGrants, profileAllocations } from './schema'
+import { accessGrantSources, profileAllocations, familyDependencyDirtyProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
 /** Mesma classificação na pré-leitura e, sob a trava da fonte, na seleção comercial. */
 export async function requiresFamilyDependencyOn(
   tx: Pick<Database, 'select'>,
   source: FamilyDependencySource,
-  now: Date,
 ) {
   if (source.kind !== 'purchase') return false
   const rows = await tx
     .select({ id: accessGrantSources.id })
     .from(accessGrantSources)
-    .innerJoin(
-      accessGrants,
-      and(
-        eq(accessGrants.sourceKind, accessGrantSources.kind),
-        eq(accessGrants.sourceId, accessGrantSources.id),
-        eq(accessGrants.sourceVersion, accessGrantSources.version),
-        eq(accessGrants.beneficiaryKind, accessGrantSources.beneficiaryKind),
-        eq(accessGrants.beneficiaryId, accessGrantSources.beneficiaryId),
-      ),
-    )
     .where(
       and(
         sourceKey(source),
         eq(accessGrantSources.state, 'confirmed'),
-        eq(accessGrantSources.beneficiaryKind, 'family'),
-        eq(accessGrants.status, 'active'),
-        eq(accessGrants.policyVersion, PURCHASE_FULFILLMENT_POLICY),
-        eq(accessGrants.resource, { kind: 'digital_catalog', audience: 'family' }),
-        or(isNull(accessGrants.endsAt), gt(accessGrants.endsAt, now)),
+        familyDependentSourcePredicate(),
       ),
     )
     .limit(1)
@@ -56,47 +40,72 @@ export class DrizzleFamilyDependencySourceReader implements FamilyDependencySour
     source: FamilyDependencySource,
     window: AuthorityWindowClock,
     limit: number,
+    priorityProfileIds: readonly string[] = [],
   ) {
     window.current()
     if (source.kind !== 'purchase' || limit === 0) return []
     if (!Number.isInteger(limit) || limit < 1 || limit > 100)
       throw new FamilyDependencyUnavailableError()
+    if (priorityProfileIds.length > 100) throw new FamilyDependencyUnavailableError()
     try {
       const rows = await this.db.transaction(
         async (tx) => {
-          await setAccessSqlBudget(tx, window.remainingMs())
-          const rows = await tx
-            .select({
-              allocationId: profileAllocations.id,
-              allocationVersion: profileAllocations.version,
-              sourceVersion: accessGrantSources.version,
-              profileId: profileAllocations.profileId,
-              familyId: profileAllocations.beneficiaryId,
-              startsAt: profileAllocations.startsAt,
-            })
-            .from(profileAllocations)
-            .innerJoin(
-              accessGrantSources,
-              and(
-                eq(accessGrantSources.kind, profileAllocations.sourceKind),
-                eq(accessGrantSources.id, profileAllocations.sourceId),
-                eq(accessGrantSources.beneficiaryKind, profileAllocations.beneficiaryKind),
-                eq(accessGrantSources.beneficiaryId, profileAllocations.beneficiaryId),
-              ),
-            )
-            .where(
-              and(
-                sourceKey(source),
-                eq(profileAllocations.state, 'active'),
-                familyDependentSourcePredicate(),
-              ),
-            )
-            .orderBy(asc(profileAllocations.familyDependencyProbedAt), asc(profileAllocations.id))
-            .limit(limit)
+          const select = async (filter: SQL, count: number) => {
+            await setAccessSqlBudget(tx, window.remainingMs())
+            const rows = await tx
+              .select({
+                allocationId: profileAllocations.id,
+                allocationVersion: profileAllocations.version,
+                sourceVersion: accessGrantSources.version,
+                hintVersion: sql<number>`coalesce(${familyDependencyDirtyProfiles.profileAgeVersion},0)`,
+                profileId: profileAllocations.profileId,
+                familyId: profileAllocations.beneficiaryId,
+                startsAt: profileAllocations.startsAt,
+              })
+              .from(profileAllocations)
+              .innerJoin(
+                accessGrantSources,
+                and(
+                  eq(accessGrantSources.kind, profileAllocations.sourceKind),
+                  eq(accessGrantSources.id, profileAllocations.sourceId),
+                  eq(accessGrantSources.beneficiaryKind, profileAllocations.beneficiaryKind),
+                  eq(accessGrantSources.beneficiaryId, profileAllocations.beneficiaryId),
+                ),
+              )
+              .leftJoin(
+                familyDependencyDirtyProfiles,
+                eq(familyDependencyDirtyProfiles.profileId, profileAllocations.profileId),
+              )
+              .where(
+                and(
+                  sourceKey(source),
+                  eq(profileAllocations.state, 'active'),
+                  familyDependentSourcePredicate(),
+                  filter,
+                ),
+              )
+              .orderBy(asc(profileAllocations.familyDependencyProbedAt), asc(profileAllocations.id))
+              .limit(count)
+            window.current()
+            return rows
+          }
+          const priority = priorityProfileIds.length
+            ? await select(inArray(profileAllocations.profileId, [...priorityProfileIds]), limit)
+            : []
+          const rest =
+            priority.length < limit
+              ? await select(
+                  priorityProfileIds.length
+                    ? notInArray(profileAllocations.profileId, [...priorityProfileIds])
+                    : sql`true`,
+                  limit - priority.length,
+                )
+              : []
+          const rows = [...priority, ...rest]
           window.current()
           return rows.map((row) => ({ ...row, startsAt: row.startsAt.toISOString() }))
         },
-        { accessMode: 'read only' },
+        { accessMode: 'read only', isolationLevel: 'repeatable read' },
       )
       window.current()
       return rows
@@ -114,8 +123,8 @@ export class DrizzleFamilyDependencySourceReader implements FamilyDependencySour
         async (tx) => {
           const left = window.remainingMs()
           await setAccessSqlBudget(tx, left)
-          const now = window.current()
-          const required = await requiresFamilyDependencyOn(tx, source, now)
+          window.current()
+          const required = await requiresFamilyDependencyOn(tx, source)
           window.current()
           return required
         },

@@ -15,6 +15,8 @@ export type FamilyDependencyAllocationCandidate = Readonly<{
   allocationId: string
   allocationVersion: number
   sourceVersion: number
+  /** Inbox revision captured before the factual RPC; never a financial age fact. */
+  hintVersion: number
   profileId: string
   familyId: string
   startsAt: string
@@ -27,5 +29,6 @@ export interface FamilyDependencySourceReader {
     source: FamilyDependencySource,
     window: AuthorityWindowClock,
     limit: number,
+    priorityProfileIds: readonly string[],
   ): Promise<readonly FamilyDependencyAllocationCandidate[]>
 }

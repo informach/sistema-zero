@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import type { AccessAction, GrantSource } from '@sistemazero/core/access-rights'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
 import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { eq, sql } from 'drizzle-orm'
 import { AllocateAccessProfileService } from '../../src/application/access-rights/allocate-access-profile.service'
@@ -29,6 +30,7 @@ import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructur
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
 import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
 import { DrizzleFamilyDependencyReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
+import { DrizzleFamilyDependencyChangesInbox } from '../../src/infrastructure/persistence/drizzle/family-dependency-changes.inbox'
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
@@ -37,6 +39,7 @@ import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/p
 import {
   accessRightsOperations,
   profileAllocations,
+  familyDependencyDirtyProfiles,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { purchasedComponentFixture } from '../support/purchased-component.fixture'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
@@ -924,6 +927,129 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .slice(0, 10)
           .every((candidate) => !ids.has(candidate.allocationId)),
       ).toBe(true)
+    })
+
+    test('hint coalescente não muda no replay nem é consumido por probe antigo com relógio adiantado', async () => {
+      const fixture = await seed(),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      let age = 7
+      const current = admission(fixture, { ageVersion: () => age })
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      now += 10
+      const old = await current.dependency.prepareExisting(fixture.source)
+      const inbox = new DrizzleFamilyDependencyChangesInbox(db())
+      const hint = {
+        profileId,
+        profileAgeVersion: 8,
+        claimId: randomUUID(),
+        leaseUntil: new Date(now + 300000).toISOString(),
+      }
+      const receiverWindow = () =>
+        createAuthorityWindow({
+          clock: () => new Date(base - 100),
+          unavailable: () => new FamilyDependencyUnavailableError(),
+        })
+      const window = () =>
+        createAuthorityWindow({ clock, unavailable: () => new FamilyDependencyUnavailableError() })
+      await inbox.record([hint], receiverWindow())
+      const first = await db()
+        .select()
+        .from(familyDependencyDirtyProfiles)
+        .where(eq(familyDependencyDirtyProfiles.profileId, profileId))
+      now += 10
+      await inbox.record([{ ...hint, claimId: randomUUID() }], window())
+      expect(
+        await db()
+          .select()
+          .from(familyDependencyDirtyProfiles)
+          .where(eq(familyDependencyDirtyProfiles.profileId, profileId)),
+      ).toEqual(first)
+      const worker = new DrizzleFamilyDependencyReconciliationRepository(db())
+      await worker.reconcile(fixture.source, old)
+      expect(await inbox.settle(window(), 100)).toBe(0)
+      expect(
+        (await inbox.priorities(window(), 10)).some(
+          (plan) => plan.source.id === fixture.source.id && plan.profileIds.includes(profileId),
+        ),
+      ).toBe(true)
+      age = 8
+      const prepared = await current.dependency.prepareExisting(fixture.source, [profileId])
+      expect(prepared.reconciliationCandidates[0]?.hintVersion).toBe(8)
+      await inbox.record([{ ...hint, profileAgeVersion: 9 }], window())
+      await worker.reconcile(fixture.source, prepared)
+      expect(await inbox.settle(window(), 100)).toBe(0)
+      expect(
+        (
+          await db()
+            .select()
+            .from(familyDependencyDirtyProfiles)
+            .where(eq(familyDependencyDirtyProfiles.profileId, profileId))
+        )[0]?.profileAgeVersion,
+      ).toBe(9)
+      age = 9
+      await worker.reconcile(
+        fixture.source,
+        await current.dependency.prepareExisting(fixture.source, [profileId]),
+      )
+      expect(await inbox.settle(window(), 100)).toBe(1)
+      expect(await allocation(allocationId)).toMatchObject({
+        state: 'active',
+        familyDependencyAgeVersion: 9,
+        familyDependencyProcessedHintVersion: 9,
+      })
+    })
+
+    test('unknown consome só a dica capturada e conserva capacidade e indisponibilidade', async () => {
+      const fixture = await seed(),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      await admission(fixture).service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      now += 10
+      const inbox = new DrizzleFamilyDependencyChangesInbox(db())
+      const window = () =>
+        createAuthorityWindow({ clock, unavailable: () => new FamilyDependencyUnavailableError() })
+      await inbox.record(
+        [
+          {
+            profileId,
+            profileAgeVersion: 8,
+            claimId: randomUUID(),
+            leaseUntil: new Date(now + 300000).toISOString(),
+          },
+        ],
+        window(),
+      )
+      const current = admission(fixture, { unknown: true })
+      await new DrizzleFamilyDependencyReconciliationRepository(db()).reconcile(
+        fixture.source,
+        await current.dependency.prepareExisting(fixture.source, [profileId]),
+      )
+      expect(await allocation(allocationId)).toMatchObject({
+        state: 'active',
+        version: 1,
+        familyDependencyAgeVersion: 7,
+        familyDependencyProcessedHintVersion: 8,
+      })
+      expect(await inbox.settle(window(), 100)).toBe(1)
+      const selection = {
+        profileId,
+        resource: { kind: 'digital_catalog' as const, audience: 'family' as const },
+        action: 'read' as const,
+      }
+      expect(
+        licenseCoverage(selection, await current.currentRights.evidence(selection), clock()).state,
+      ).toBe('unavailable')
     })
 
     test('a escolha parental usa a mesma prova privada antes de abrir a transação', async () => {

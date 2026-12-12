@@ -905,7 +905,8 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         throw new EntitlementConflictError('A compra ainda não está entregue para esta família.')
       const at = () => dependency?.assertCurrent() ?? authorization?.currentTime() ?? now
       await budget()
-      const familyDependent = await requiresFamilyDependencyOn(tx, source, at())
+      at()
+      const familyDependent = await requiresFamilyDependencyOn(tx, source)
       if (familyDependent && !dependency) throw new FamilyDependencyUnavailableError()
       if (familyDependent && dependency) await reconcileFamilyDependencyOn(tx, current, dependency)
       const allocationIds: string[] = []

@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
 import { type AccessSourceTransaction, sourceKey } from './access-source-ledger'
@@ -19,7 +19,8 @@ export async function reconcilePreparedFamilyDependencyOn(
   await setAccessSqlBudget(tx, dependency.remainingMs())
   const [row] = await tx.select().from(accessGrantSources).where(sourceKey(source))
   await setAccessSqlBudget(tx, dependency.remainingMs())
-  if (!row || !(await requiresFamilyDependencyOn(tx, source, dependency.assertCurrent()))) return 0
+  dependency.assertCurrent()
+  if (!row || !(await requiresFamilyDependencyOn(tx, source))) return 0
   return reconcileFamilyDependencyOn(tx, row, dependency)
 }
 
@@ -66,7 +67,10 @@ export async function reconcileFamilyDependencyOn(
       row.version >= 2_147_483_647
     )
       continue
-    const fact = dependency.reconciliation(identity, candidate)
+    const observed = dependency.reconciliation(identity, candidate)
+    if (!observed) continue
+    const fact =
+      observed.state === 'known' && observed.familyId === row.beneficiaryId ? observed : undefined
     const at = dependency.assertCurrent()
     const cut = fact ? new Date(fact.dependentUntil) : null
     const due = cut !== null && cut <= at
@@ -75,13 +79,18 @@ export async function reconcileFamilyDependencyOn(
       (due ||
         row.familyDependencyAgeVersion !== fact.profileAgeVersion ||
         row.familyDependentUntil?.getTime() !== cut?.getTime())
-    if (!changed && row.familyDependencyProbedAt.getTime() >= Date.parse(dependency.checkedAt))
+    if (
+      !changed &&
+      row.familyDependencyProcessedHintVersion >= candidate.hintVersion &&
+      row.familyDependencyProbedAt.getTime() >= Date.parse(dependency.checkedAt)
+    )
       continue
     await budget()
     const updated = await tx
       .update(profileAllocations)
       .set({
-        familyDependencyProbedAt: at,
+        familyDependencyProbedAt: new Date(dependency.checkedAt),
+        familyDependencyProcessedHintVersion: sql`greatest(${profileAllocations.familyDependencyProcessedHintVersion},${candidate.hintVersion})`,
         ...(fact
           ? { familyDependentUntil: cut, familyDependencyAgeVersion: fact.profileAgeVersion }
           : {}),

@@ -61,13 +61,14 @@ export class PreparedFamilyDependency {
       !candidate ||
       candidate.allocationVersion !== row.allocationVersion ||
       candidate.sourceVersion !== row.sourceVersion ||
+      candidate.hintVersion !== row.hintVersion ||
       candidate.profileId !== row.profileId ||
       candidate.familyId !== row.familyId ||
       candidate.startsAt !== row.startsAt
     )
       return undefined
     const fact = this.facts.fact(row.profileId)
-    return fact?.state === 'known' && fact.familyId === row.familyId ? fact : undefined
+    return fact
   }
 
   /** Só chamar depois de conferir, sob a trava, a compra do catálogo digital familiar atual. */
