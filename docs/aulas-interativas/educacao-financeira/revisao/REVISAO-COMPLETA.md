@@ -17,6 +17,7 @@
 | Alternativas sem utilidade didática | Distratores passaram a representar confusões financeiras pertinentes ao conceito. As questões abertas conservam rubrica e não recebem nota automática. |
 | Duas perguntas iguais no mesmo exercício | 18 repetições substituídas por justificativa ou transferência a outro caso. A conferência exige enunciados distintos dentro de cada par. |
 | Figuras usavam valores diferentes da fala | Corrigidos pagamento, orçamento, poupança, preço, desconto e poder de compra. Sessenta verificações cruzam fala, objeto, quantidade e regra. No Explorador, o crescimento é mostrado com fichas contáveis antes de fórmulas. |
+| Experiências do Explorador ainda usavam capital e porcentagem | Três experiências usam grupos de duas ou três fichas e duas rodadas. Básico observa a base; intermediário compara regras; avançado transfere os combinados a outro começo. Protótipo e representação nativa usam as mesmas cores e quantidades. |
 | Opções e títulos do Admin excediam a largura no celular | Botões passam a quebrar linha e as aulas ficam em coluna nas telas pequenas. A confirmação visual da versão implantada fica no recibo de staging. |
 | Arquivos sem contrato de importação | Manifestos V1 de bibliotecas e V5 de aulas validados com os schemas e avaliadores reais. Importação usa prévia, fingerprint e identidades estáveis. Gabaritos não entram na projeção do aluno. |
 | Experiências locais sem equivalência nativa | 72 investigações usam os motores nativos L16/L17 e seus limites certificados; 48 propostas para os menores usam dois casos visuais. Os seis motores locais continuam disponíveis como protótipos adicionais. Isso não representa 120 motores novos. |
@@ -36,15 +37,15 @@ As ilustrações humanas usam Dedé e Debinha; nas faixas maiores, suas evoluç�
 
 ## Verificações executadas
 
-O workflow de materiais em `e80d197df9b321c6fcca1fbe266be3057dee76cb` passou: [execução e artefatos](https://github.com/informach/sistema-zero/actions/runs/49005613788).
+O workflow de materiais em `c48d6d41c6b3040c252998a4b6e4402cbb7b1d4e` passou: [execução e artefatos](https://github.com/informach/sistema-zero/actions/runs/49010050052).
 
 | Verificação | Resultado |
 | --- | --- |
 | Respostas fechadas e proteção da projeção do aluno | 3.466 verificações, zero erro |
 | Autoria, pré-requisitos, alternativas, roteiros, rubricas e densidade | 7.827 verificações, zero erro |
 | Cálculos refeitos a partir dos dados dos enunciados | 156 itens, zero divergência |
-| Correspondência entre fala e modelos visuais | 60 verificações, zero erro |
-| Experiências e portal | 538 verificações, zero falha |
+| Correspondência entre fala, modelos visuais e progressão das experiências | 79 verificações, zero erro |
+| Experiências e portal | 544 verificações, zero falha |
 | PDF, Word das apostilas e Word da equipe renderizados | 27 documentos, 776 páginas, zero conflito geométrico detectado |
 | Distribuição e referências locais | 777 arquivos e 4.571 links conferidos, zero erro |
 | HTML aberto diretamente e recarregado | Nove apostilas; imagens carregadas e rodapé preservado |
@@ -55,9 +56,13 @@ Os resultados e seus detalhes ficam em `../_producao/verificacao-final.json`, `v
 
 Os nove cursos foram cadastrados em rascunho no Admin de staging com 127 aulas. As nove capas e apostilas finais foram enviadas pelo adaptador oficial de mídia e anexadas aos cursos; as apostilas usam armazenamento privado com conferência dos bytes e SHA-256. Também foram cadastradas 34 bibliotecas, 961 atividades e nove trilhas. A geração de prévias e os testes autenticados têm resultados próprios no [recibo de staging](RECIBO-STAGING.md).
 
+As 961 prévias técnicas estão prontas. O teste autenticado confirmou os nove cursos em 1440 e 390 pixels, 34 bibliotecas listadas com suas contagens e as nove trilhas com 43 vínculos. Treze atividades foram executadas na tela de teste da equipe: alternativas corretas e incorretas, número decimal com vírgula, explicação aberta, troca de variante e reinício. Oito investigações adicionais conferem os cinco momentos, controles, desfazer, reinício, novo caso e recusa de tentativa incompleta. O teste usa rascunhos reais, sem aprovação editorial, publicação ou progresso de aluno fabricado.
+
 As nove apostilas HTML, PDF e Word da pasta Downloads originalmente consultada foram atualizadas. Abertura direta dos HTML, carregamento de imagens, recarga e área de rodapé foram conferidos novamente nos nove arquivos. As fontes mantidas ficam no repositório.
 
 Todas as aulas permanecem em vídeo planejado. A escolha entre Helena e Júlio, a gravação e a escuta dos vídeos são etapas de produção pendentes. A apostila é consulta opcional. Nos componentes nativos, o botão Ouvir usa a infraestrutura de voz do Zappy da plataforma; os lotes editoriais de ElevenLabs não equivalem a MP3 já produzidos e escutados. Nos protótipos locais, a leitura usa a voz do navegador.
+
+Uma instrução real de atividade da Faísca foi gerada pelo adaptador oficial do Zappy no ElevenLabs em staging; o MP3 de 42.256 bytes foi relido com resposta HTTP 200. A amostra está ligada no recibo. Esse teste de integração não substitui a produção e a escuta dos demais áudios.
 
 Bibliotecas exigem revisão de outra pessoa real antes da publicação. Nenhum revisor foi inventado e não houve aprovação pelo próprio autor. Contas adultas ainda não executam as bibliotecas do Kids; os percursos de responsáveis e educadores podem ser planejados e revistos em rascunho, sem habilitar essa execução.
 

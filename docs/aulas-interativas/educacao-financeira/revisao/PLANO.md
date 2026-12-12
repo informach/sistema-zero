@@ -24,7 +24,7 @@ O trabalho parte de `origin/staging` em `0c71fe7ff64049d02a7958e8dfd61db7965ac56
 
 O usuário confirmou: cadastrar e testar também os cursos, bibliotecas e trilhas no Admin de staging, além das branches local e remota. Nenhuma etapa será registrada como cadastro/publicação apenas porque existe um JSON. Mídia provisória é exclusiva de staging; o cadastro conserva o estado real de produção. Revisão editorial e publicação seguem as autoridades reais da plataforma.
 
-Cadastro real: nove cursos, 127 posições de aula, 34 bibliotecas, 961 atividades e nove trilhas em rascunho. Capas e nove PDFs privados anexados e relidos. Teste autenticado dos nove cursos, primeiras aulas, bibliotecas e trilhas registrado no recibo; a correção móvel aguarda implantação para repetição do teste. A geração de todas as prévias está em andamento. Vídeos planejados continuam sem gravação; publicar bibliotecas depende de outra pessoa real.
+Cadastro real: nove cursos, 127 posições de aula, 34 bibliotecas, 961 atividades e nove trilhas em rascunho. Capas e nove PDFs privados anexados e relidos. Todas as 961 prévias técnicas prontas, incluindo novas versões dos rascunhos corrigidos. Teste autenticado dos nove cursos, primeiras aulas, bibliotecas e trilhas registrado no recibo; correção móvel confirmada nos nove cursos. Treze atividades e oito investigações executadas na tela de teste de rascunhos. Uma fala de atividade gerada e relida pelo adaptador do Zappy no ElevenLabs. Vídeos planejados continuam sem gravação; publicar bibliotecas depende de outra pessoa real.
 
 ## Evidências e critérios
 

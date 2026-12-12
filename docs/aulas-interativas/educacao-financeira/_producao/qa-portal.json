@@ -421,6 +421,16 @@
       "detail": null
     },
     {
+      "name": "Explorador conta grupos em vez de porcentagem olitef-explorador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorador vê os seis grupos concretos olitef-explorador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
       "name": "Alternativas adequadas ao perfil olitef-explorador-basico-experiencia-juros",
       "passed": true,
       "detail": null
@@ -446,6 +456,16 @@
       "detail": null
     },
     {
+      "name": "Explorador conta grupos em vez de porcentagem olitef-explorador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorador vê os seis grupos concretos olitef-explorador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
       "name": "Alternativas adequadas ao perfil olitef-explorador-intermediario-experiencia-juros",
       "passed": true,
       "detail": null
@@ -467,6 +487,16 @@
     },
     {
       "name": "Mudança de base olitef-explorador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorador conta grupos em vez de porcentagem olitef-explorador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorador vê os seis grupos concretos olitef-explorador-avancado-experiencia-juros",
       "passed": true,
       "detail": null
     },

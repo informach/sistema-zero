@@ -1,5 +1,5 @@
 {
-  "checks": 60,
+  "checks": 79,
   "errors": [],
   "details": [
     {
@@ -240,6 +240,82 @@
     },
     {
       "name": "realizador/preco-final-oitenta",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-basico-experiencia-juros/caso-1/grupos-contaveis",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-basico-experiencia-juros/caso-1/pergunta-concreta",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-basico-experiencia-juros/caso-1/figura-nativa-cor-e-contagem",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-basico-experiencia-juros/caso-2/grupos-contaveis",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-basico-experiencia-juros/caso-2/pergunta-concreta",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-basico-experiencia-juros/caso-2/figura-nativa-cor-e-contagem",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-intermediario-experiencia-juros/caso-1/grupos-contaveis",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-intermediario-experiencia-juros/caso-1/pergunta-concreta",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-intermediario-experiencia-juros/caso-1/figura-nativa-cor-e-contagem",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-intermediario-experiencia-juros/caso-2/grupos-contaveis",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-intermediario-experiencia-juros/caso-2/pergunta-concreta",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-intermediario-experiencia-juros/caso-2/figura-nativa-cor-e-contagem",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-avancado-experiencia-juros/caso-1/grupos-contaveis",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-avancado-experiencia-juros/caso-1/pergunta-concreta",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-avancado-experiencia-juros/caso-1/figura-nativa-cor-e-contagem",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-avancado-experiencia-juros/caso-2/grupos-contaveis",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-avancado-experiencia-juros/caso-2/pergunta-concreta",
+      "passed": true
+    },
+    {
+      "name": "olitef-explorador-avancado-experiencia-juros/caso-2/figura-nativa-cor-e-contagem",
+      "passed": true
+    },
+    {
+      "name": "explorador/experiencia-crescimento/demandas-distintas-por-dificuldade",
       "passed": true
     }
   ]
