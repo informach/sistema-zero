@@ -53,6 +53,7 @@ export function createBlockSymbolFieldMatcher(
     const symbols = symbolsFor()
     const reference = symbols.reference(expected, kind)
     if (reference.source === 'literal') return undefined
+    if (reference.source === 'absent') return false
     if (String(actual) !== reference.name) return false
     localAt ??= createBlockSymbolScopes(project)
     return (

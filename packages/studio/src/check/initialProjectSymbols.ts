@@ -24,6 +24,7 @@ type Kind = ProjectSymbolKind
 type Scope = 'project'
 type Reference =
   | { source: 'literal'; name: string }
+  | { source: 'absent' }
   | { source: 'model'; name: string; scope: Scope }
 const declarationOrigin = (item: Declaration) =>
   item.id ? JSON.stringify([item.scope, item.kind, item.type, item.id]) : undefined
@@ -528,11 +529,23 @@ export function bindInitialProjectSymbolNames(
     if (available.size !== 1) throw new ProjectSymbolResolutionError()
     const source = available.values().next().value
     const matched = source && matches.get(source)
-    if (!matched) throw new ProjectSymbolResolutionError()
+    if (!matched) {
+      const candidates =
+        source &&
+        (nativeMode
+          ? current.filter((item) => projectRoleKinds(item).includes(kind))
+          : (currentByRoleType.get(JSON.stringify([source.scope, source.kind, source.type])) ?? []))
+      if (candidates && !candidates.some((item) => !claimed.has(item))) {
+        syntax.index(project).assertComplete()
+        return { source: 'absent' }
+      }
+      throw new ProjectSymbolResolutionError()
+    }
     return { source: 'model', name: matched.name, scope: matched.scope }
   }
   const resolve = (name: string, kind: Kind) => {
     const result = referenceFor(name, kind)
+    if (result.source === 'absent') throw new ProjectSymbolResolutionError()
     return result.name
   }
   let originalEmitted: Map<string, Declaration[]> | undefined

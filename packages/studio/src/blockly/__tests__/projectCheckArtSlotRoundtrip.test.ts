@@ -1,5 +1,11 @@
 import { expect, test } from 'bun:test'
-import { isSectionCompletion, type SectionJavaScriptProjectCheck } from '@sistemazero/core/learning'
+import {
+  isExecutionRule,
+  isLearningManifest,
+  isSectionCompletion,
+  readManifestStudioProjectExamples,
+  type SectionJavaScriptProjectCheck,
+} from '@sistemazero/core/learning'
 import { prepareStudioSectionObjectives } from '../projectCheckAuthoring'
 import fixture from './fixtures/art-slot-role-roundtrip.json'
 
@@ -43,4 +49,45 @@ test('a private reference never supplies the material the learner failed to use'
   expect(
     prepared.finish().results.find((result) => result.checkId === 'minha-chave-no-sprite')?.passed,
   ).toBe(false)
+})
+
+test('a not-yet-created 3D piece is missing evidence in the entry snapshot, while its real solution passes', async () => {
+  const raw: unknown = await Bun.file(
+    new URL(
+      '../../../../community-kids/e2e-art-slots/fixtures/molda-course/minha-peca-aula-2.manifesto.json',
+      import.meta.url,
+    ),
+  ).json()
+  if (!isLearningManifest(raw)) throw new Error('Invalid official Molda fixture')
+  const workspace = raw.blocks.find(
+    (block) => 'content' in block && block.content.kind === 'studio',
+  )
+  if (!workspace || !('content' in workspace) || workspace.content.kind !== 'studio')
+    throw new Error('Missing Studio')
+  const registry = readManifestStudioProjectExamples(workspace.content.projectExamples)
+  if (registry.kind !== 'valid') throw new Error('Invalid private examples')
+  const binding = registry.value.sections.colocar
+  const entry = binding?.entryExampleId && registry.value.examples[binding.entryExampleId]
+  const solution = binding?.solutionExampleId && registry.value.examples[binding.solutionExampleId]
+  if (!entry || !solution) throw new Error('Missing captured snapshots')
+  const part = raw.sections.find((section) => section.key === 'colocar')
+  const structural = (part?.completion?.projectChecks ?? []).filter(
+    (check): check is SectionJavaScriptProjectCheck =>
+      check.programmingLanguage !== 'python' && !isExecutionRule(check.rule),
+  )
+  expect(structural).toHaveLength(3)
+  expect(
+    prepareStudioSectionObjectives(structural, entry, workspace.content.initialProject, [
+      entry,
+      solution,
+    ])
+      .finish()
+      .results.every((result) => !result.passed),
+  ).toBe(true)
+  expect(
+    prepareStudioSectionObjectives(structural, solution, workspace.content.initialProject, [
+      entry,
+      solution,
+    ]).finish().passed,
+  ).toBe(true)
 })
