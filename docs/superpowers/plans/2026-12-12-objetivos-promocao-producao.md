@@ -92,8 +92,8 @@ Origens, histórico, secrets, buckets e namespaces anteriores não podem derivar
 
 ## Ordem operacional obrigatória
 
-1. Matriz gameplay 49029745854 aprovada: 20 amostras corretas e três de cada uma
-   das quatro contraprovas. Concluir CI final do PR e plano Railway. Revisar e mesclar por
+1. Matriz gameplay 49029745854 aprovada: 20 amostras corretas, três renomeadas e três de cada uma
+   das três soluções incompletas. Concluir CI final do PR e plano Railway. Revisar e mesclar por
    merge commit. Não substituir CI/plano da origem final por rodada anterior.
 2. Integrar em staging local/remoto os arquivos de política, descritores, scripts
    e correções; preservar Família, Multiplayer e as demais frentes. Esperar o CI
