@@ -307,8 +307,9 @@ def generate():
                 t=TOPICS[key];part=parts_by_topic[key];act=dict(key=f"{lib['key']}-{key}",title=part['title'],concept=key,macro=t['macro'],objective=part['objective'],prerequisiteVideoPart=route[key][1],supports=p['support'],questions=[])
                 for v in range(2):
                     q=build_question(key,p,tier,v);q['key']=act['key']+f'-q{v+1}'
-                    if v and q['prompt']==act['questions'][0]['prompt']:
-                        q=dict(key=q['key'],responseType='justification',prompt='Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: '+t['error'],correctAnswer=q['correctAnswer'],explanation=q['explanation'],family='explicar-aplicacao-'+key+'-'+tier,rubric=['Relacionar os dados à regra usada, por fala, representação ou escrita.','Explicar o erro indicado com um exemplo ou uma condição pertinente.','Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.'])
+                    if v and clean(q['prompt'])==act['questions'][0]['prompt']:
+                        first=act['questions'][0]
+                        q=dict(key=q['key'],responseType='justification',prompt='Na situação anterior, mostre quais dados sustentam a resposta. Conte como a regra se relaciona com esses dados.',correctAnswer=str(first['correctAnswer'])+' '+first['explanation'],explanation=first['explanation'],family='explicar-aplicacao-'+key+'-'+tier,rubric=['Relacionar os dados à regra usada, por fala, representação ou escrita.','Usar os dados da situação que foi respondida.','Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.'])
                     for attr in ['prompt','correctAnswer','explanation']:
                         if isinstance(q.get(attr),str):q[attr]=clean(q[attr])
                     if q['responseType']=='choice':

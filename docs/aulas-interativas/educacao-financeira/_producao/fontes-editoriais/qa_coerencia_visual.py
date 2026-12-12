@@ -36,6 +36,8 @@ root=ET.fromstring(scene('juros-compostos','explorador'))
 for row,values in enumerate([[2,4,6],[2,4,8]]):
     for col,value in enumerate(values):check(f'explorador/crescimento/{row}/{col}',count(root,f'growth-{row}-{col}')==value)
 check('explorador/crescimento-sem-porcentagem','%' not in ''.join(root.itertext()))
+spoken=parts('explorador')['juros-compostos']['script'].casefold()
+check('explorador/crescimento-fala-concreta',all(t in spoken for t in ['duas fichas','chegamos a seis','quatro dobram para oito','aporte']) and 'centavos' not in spoken)
 for band in ['inventor','arquiteto','visionario','realizador']:
     source=parts(band);root=ET.fromstring(scene('descontos',band));groups=list(root.iter(SVG+'g'))
     selected=sum(g.attrib.get('data-portion')=='selected' for g in groups);remaining=sum(g.attrib.get('data-portion')=='remaining' for g in groups)

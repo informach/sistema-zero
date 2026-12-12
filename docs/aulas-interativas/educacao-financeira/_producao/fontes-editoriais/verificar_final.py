@@ -38,6 +38,7 @@ for path in (BASE/'treinamento').glob('*/*.json'):
     ck('Três níveis e faixa '+lib['key'],lib['difficultyWithinBand'] in ['basico','intermediario','avancado'] and lib['ageBand']==path.parent.name)
     ck('Experiências vinculadas '+lib['key'],len(lib.get('experiences',[]))==(4 if lib['ageBand']=='faisca' else 6))
     for a in lib['activities']:
+        ck('Situações diferentes no par '+a['key'],len({q['prompt'] for q in a['questions']})==len(a['questions']))
         activitykeys.append(a['key']);ck('Pré-requisito ensinado '+a['key'],a['prerequisiteVideoPart'] in allparts)
         for q in a['questions']:
             written+=1;allqkeys.append(q['key']);promptset.add(q['prompt']);ck('Resposta e explicação '+q['key'],q.get('correctAnswer') is not None and bool(q.get('explanation')))

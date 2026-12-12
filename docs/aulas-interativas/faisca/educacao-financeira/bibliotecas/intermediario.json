@@ -37,8 +37,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-f7a8e674bdf79ba7807d",
-            "feedback": "zappy-educacao-financeira-532b2fae16e1d9940d3d"
+            "instruction": "zappy-educacao-financeira-f 7 a 8 e 674 bdf 79 ba 7807 d",
+            "feedback": "zappy-educacao-financeira-532 b 2 fae 16 e 1 d 9940 d 3 d"
           },
           "spokenInstructionChunks": [
             "Há 5 fichas.",
@@ -49,21 +49,21 @@
             {
               "key": "olitef-faisca-intermediario-autoral-dinheiro-q1-etapa-1",
               "instruction": "Há 5 fichas.",
-              "voiceKey": "zappy-educacao-financeira-38c280e3796e03e1ad6f",
+              "voiceKey": "zappy-educacao-financeira-38 c 280 e 3796 e 03 e 1 ad 6 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-dinheiro-q1-etapa-2",
               "instruction": "Uma escolha custa 3 e outra custa 4.",
-              "voiceKey": "zappy-educacao-financeira-23dd414b7e104151132d",
+              "voiceKey": "zappy-educacao-financeira-23 dd 414 b 7 e 104151132 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-dinheiro-q1-etapa-3",
               "instruction": "É possível fazer as duas sem receber mais?",
-              "voiceKey": "zappy-educacao-financeira-b474d75ced00a949bfb6",
+              "voiceKey": "zappy-educacao-financeira-b 474 d 75 ced 00 a 949 bfb 6",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -86,8 +86,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-532b2fae16e1d9940d3d"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-532 b 2 fae 16 e 1 d 9940 d 3 d"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -96,7 +96,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-dinheiro-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -148,8 +148,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-97a37cd630d9cf9d8b90",
-            "feedback": "zappy-educacao-financeira-e1700c777feba24ce6f6"
+            "instruction": "zappy-educacao-financeira-97 a 37 cd 630 d 9 cf 9 d 8 b 90",
+            "feedback": "zappy-educacao-financeira-e 1700 c 777 feba 24 ce 6 f 6"
           },
           "spokenInstructionChunks": [
             "O desenho mostra um cartão e uma conta vazia.",
@@ -159,14 +159,14 @@
             {
               "key": "olitef-faisca-intermediario-autoral-pagamentos-q1-etapa-1",
               "instruction": "O desenho mostra um cartão e uma conta vazia.",
-              "voiceKey": "zappy-educacao-financeira-8d98515f855cf5886ee3",
+              "voiceKey": "zappy-educacao-financeira-8 d 98515 f 855 cf 5886 ee 3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-pagamentos-q1-etapa-2",
               "instruction": "Só ter o cartão significa ter dinheiro de presente?",
-              "voiceKey": "zappy-educacao-financeira-2dd403aea92cfca8297d",
+              "voiceKey": "zappy-educacao-financeira-2 dd 403 aea 92 cfca 8297 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -189,8 +189,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-e1700c777feba24ce6f6"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-e 1700 c 777 feba 24 ce 6 f 6"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -199,7 +199,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-pagamentos-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -251,8 +251,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-9e48b3f78c9441aacef5",
-            "feedback": "zappy-educacao-financeira-b67b099bd1639feda12f"
+            "instruction": "zappy-educacao-financeira-9 e 48 b 3 f 78 c 9441 aacef 5",
+            "feedback": "zappy-educacao-financeira-b 67 b 099 bd 1639 feda 12 f"
           },
           "spokenInstructionChunks": [
             "A personagem tem proteção e guardou fichas para um brinquedo.",
@@ -262,14 +262,14 @@
             {
               "key": "olitef-faisca-intermediario-autoral-necessidades-q1-etapa-1",
               "instruction": "A personagem tem proteção e guardou fichas para um brinquedo.",
-              "voiceKey": "zappy-educacao-financeira-30d3e4f16426a9851912",
+              "voiceKey": "zappy-educacao-financeira-30 d 3 e 4 f 16426 a 9851912",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-necessidades-q1-etapa-2",
               "instruction": "Pode ser uma escolha diferente da anterior?",
-              "voiceKey": "zappy-educacao-financeira-def8b08b5164d97dc603",
+              "voiceKey": "zappy-educacao-financeira-def 8 b 08 b 5164 d 97 dc 603",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -292,8 +292,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-b67b099bd1639feda12f"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-b 67 b 099 bd 1639 feda 12 f"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -302,7 +302,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-necessidades-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -350,8 +350,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-16a5617ce9f32cdc37d7",
-            "feedback": "zappy-educacao-financeira-d4255fb9765953c378b0"
+            "instruction": "zappy-educacao-financeira-16 a 5617 ce 9 f 32 cdc 37 d 7",
+            "feedback": "zappy-educacao-financeira-d 4255 fb 9765953 c 378 b 0"
           },
           "spokenInstructionChunks": [
             "Há 5 fichas.",
@@ -362,21 +362,21 @@
             {
               "key": "olitef-faisca-intermediario-autoral-orcamento-q1-etapa-1",
               "instruction": "Há 5 fichas.",
-              "voiceKey": "zappy-educacao-financeira-38c280e3796e03e1ad6f",
+              "voiceKey": "zappy-educacao-financeira-38 c 280 e 3796 e 03 e 1 ad 6 f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-orcamento-q1-etapa-2",
               "instruction": "Duas já foram separadas para um compromisso.",
-              "voiceKey": "zappy-educacao-financeira-b0bdfc917033a9a994d4",
+              "voiceKey": "zappy-educacao-financeira-b 0 bdfc 917033 a 9 a 994 d 4",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-orcamento-q1-etapa-3",
               "instruction": "Restam quantas para uma nova escolha?",
-              "voiceKey": "zappy-educacao-financeira-5690d5c376b3d546456b",
+              "voiceKey": "zappy-educacao-financeira-5690 d 5 c 376 b 3 d 546456 b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -399,8 +399,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-d4255fb9765953c378b0"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-d 4255 fb 9765953 c 378 b 0"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -409,7 +409,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-orcamento-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -457,8 +457,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4ce5f8ea70029b2c88d7",
-            "feedback": "zappy-educacao-financeira-3e38470cc8735c52aa00"
+            "instruction": "zappy-educacao-financeira-4 ce 5 f 8 ea 70029 b 2 c 88 d 7",
+            "feedback": "zappy-educacao-financeira-3 e 38470 cc 8735 c 52 aa 00"
           },
           "spokenInstructionChunks": [
             "Em A, o item custa 3 e a entrega custa 2.",
@@ -469,21 +469,21 @@
             {
               "key": "olitef-faisca-intermediario-autoral-precos-q1-etapa-1",
               "instruction": "Em A, o item custa 3 e a entrega custa 2.",
-              "voiceKey": "zappy-educacao-financeira-8576bf4ada0fb030be8d",
+              "voiceKey": "zappy-educacao-financeira-8576 bf 4 ada 0 fb 030 be 8 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-precos-q1-etapa-2",
               "instruction": "Em B, o mesmo item custa 4 com entrega incluída.",
-              "voiceKey": "zappy-educacao-financeira-308b537e3413cfe23b00",
+              "voiceKey": "zappy-educacao-financeira-308 b 537 e 3413 cfe 23 b 00",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-precos-q1-etapa-3",
               "instruction": "Qual total é menor?",
-              "voiceKey": "zappy-educacao-financeira-988341b0b554b9524108",
+              "voiceKey": "zappy-educacao-financeira-988341 b 0 b 554 b 9524108",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -506,8 +506,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-3e38470cc8735c52aa00"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-3 e 38470 cc 8735 c 52 aa 00"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -516,7 +516,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-precos-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -568,8 +568,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-3a51b3c45bffc6354559",
-            "feedback": "zappy-educacao-financeira-221c520892f647e2e784"
+            "instruction": "zappy-educacao-financeira-3 a 51 b 3 c 45 bffc 6354559",
+            "feedback": "zappy-educacao-financeira-221 c 520892 f 647 e 2 e 784"
           },
           "spokenInstructionChunks": [
             "A meta era 6.",
@@ -580,21 +580,21 @@
             {
               "key": "olitef-faisca-intermediario-autoral-metas-q1-etapa-1",
               "instruction": "A meta era 6.",
-              "voiceKey": "zappy-educacao-financeira-aaba327d03117cdbe3ff",
+              "voiceKey": "zappy-educacao-financeira-aaba 327 d 03117 cdbe 3 ff",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-metas-q1-etapa-2",
               "instruction": "A personagem já tem 4.",
-              "voiceKey": "zappy-educacao-financeira-c894302dec0e4e874e06",
+              "voiceKey": "zappy-educacao-financeira-c 894302 dec 0 e 4 e 874 e 06",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-metas-q1-etapa-3",
               "instruction": "Se guardar mais 2, chega à meta?",
-              "voiceKey": "zappy-educacao-financeira-d29977d5254d9485c53e",
+              "voiceKey": "zappy-educacao-financeira-d 29977 d 5254 d 9485 c 53 e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -617,8 +617,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-221c520892f647e2e784"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-221 c 520892 f 647 e 2 e 784"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -627,7 +627,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-metas-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -679,8 +679,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-228318118430b3db8fae",
-            "feedback": "zappy-educacao-financeira-398827379fb7b58ec1aa"
+            "instruction": "zappy-educacao-financeira-228318118430 b 3 db 8 fae",
+            "feedback": "zappy-educacao-financeira-398827379 fb 7 b 58 ec 1 aa"
           },
           "spokenInstructionChunks": [
             "A personagem quer guardar 2 fichas para usar depois.",
@@ -690,14 +690,14 @@
             {
               "key": "olitef-faisca-intermediario-autoral-poupar-q1-etapa-1",
               "instruction": "A personagem quer guardar 2 fichas para usar depois.",
-              "voiceKey": "zappy-educacao-financeira-fed749d20fefc73316e8",
+              "voiceKey": "zappy-educacao-financeira-fed 749 d 20 fefc 73316 e 8",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-poupar-q1-etapa-2",
               "instruction": "Qual escolha faz isso?",
-              "voiceKey": "zappy-educacao-financeira-5f59cc469cf5253836c2",
+              "voiceKey": "zappy-educacao-financeira-5 f 59 cc 469 cf 5253836 c 2",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -720,8 +720,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-398827379fb7b58ec1aa"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-398827379 fb 7 b 58 ec 1 aa"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -730,7 +730,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-poupar-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -782,8 +782,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-1d1b7e4bcb2fd4df61c1",
-            "feedback": "zappy-educacao-financeira-47a5d9fa32fcc244b4fd"
+            "instruction": "zappy-educacao-financeira-1 d 1 b 7 e 4 bcb 2 fd 4 df 61 c 1",
+            "feedback": "zappy-educacao-financeira-47 a 5 d 9 fa 32 fcc 244 b 4 fd"
           },
           "spokenInstructionChunks": [
             "A caixa A abre hoje",
@@ -795,28 +795,28 @@
             {
               "key": "olitef-faisca-intermediario-autoral-risco-q1-etapa-1",
               "instruction": "A caixa A abre hoje",
-              "voiceKey": "zappy-educacao-financeira-e3a34920292cef8b2df5",
+              "voiceKey": "zappy-educacao-financeira-e 3 a 34920292 cef 8 b 2 df 5",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-risco-q1-etapa-2",
               "instruction": "B abre após 3 rodadas.",
-              "voiceKey": "zappy-educacao-financeira-1e2ce5be1c7fefe95412",
+              "voiceKey": "zappy-educacao-financeira-1 e 2 ce 5 be 1 c 7 fefe 95412",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-risco-q1-etapa-3",
               "instruction": "A personagem precisa após 4 rodadas.",
-              "voiceKey": "zappy-educacao-financeira-57fe2397eecc453ab8fa",
+              "voiceKey": "zappy-educacao-financeira-57 fe 2397 eecc 453 ab 8 fa",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-risco-q1-etapa-4",
               "instruction": "Saber apenas esses prazos basta para decidir?",
-              "voiceKey": "zappy-educacao-financeira-67fa7c4f844bc7b62373",
+              "voiceKey": "zappy-educacao-financeira-67 fa 7 c 4 f 844 bc 7 b 62373",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -839,8 +839,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-47a5d9fa32fcc244b4fd"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-47 a 5 d 9 fa 32 fcc 244 b 4 fd"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -849,7 +849,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-risco-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -901,8 +901,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-0b7affc6731d8e95283f",
-            "feedback": "zappy-educacao-financeira-657af549b96043c511bf"
+            "instruction": "zappy-educacao-financeira-0 b 7 affc 6731 d 8 e 95283 f",
+            "feedback": "zappy-educacao-financeira-657 af 549 b 96043 c 511 bf"
           },
           "spokenInstructionChunks": [
             "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver.",
@@ -912,14 +912,14 @@
             {
               "key": "olitef-faisca-intermediario-autoral-renda-fixa-q1-etapa-1",
               "instruction": "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver.",
-              "voiceKey": "zappy-educacao-financeira-8922e43d2a5988368bed",
+              "voiceKey": "zappy-educacao-financeira-8922 e 43 d 2 a 5988368 bed",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-renda-fixa-q1-etapa-2",
               "instruction": "Qual informação precisa ser comparada?",
-              "voiceKey": "zappy-educacao-financeira-44f94873748a1703fe6b",
+              "voiceKey": "zappy-educacao-financeira-44 f 94873748 a 1703 fe 6 b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -942,8 +942,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-657af549b96043c511bf"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-657 af 549 b 96043 c 511 bf"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -952,7 +952,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-renda-fixa-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1004,8 +1004,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-213e23c364ff102de557",
-            "feedback": "zappy-educacao-financeira-c1a2c73c285d478e7860"
+            "instruction": "zappy-educacao-financeira-213 e 23 c 364 ff 102 de 557",
+            "feedback": "zappy-educacao-financeira-c 1 a 2 c 73 c 285 d 478 e 7860"
           },
           "spokenInstructionChunks": [
             "A seta mostra um empréstimo ao governo.",
@@ -1015,14 +1015,14 @@
             {
               "key": "olitef-faisca-intermediario-autoral-titulos-publicos-q1-etapa-1",
               "instruction": "A seta mostra um empréstimo ao governo.",
-              "voiceKey": "zappy-educacao-financeira-4ecdab5cf174bf81b552",
+              "voiceKey": "zappy-educacao-financeira-4 ecdab 5 cf 174 bf 81 b 552",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-titulos-publicos-q1-etapa-2",
               "instruction": "Isso é o mesmo que guardar fichas numa caixa de casa?",
-              "voiceKey": "zappy-educacao-financeira-b810f4846c12be05df93",
+              "voiceKey": "zappy-educacao-financeira-b 810 f 4846 c 12 be 05 df 93",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1045,8 +1045,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-c1a2c73c285d478e7860"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-c 1 a 2 c 73 c 285 d 478 e 7860"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -1055,7 +1055,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-titulos-publicos-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1107,8 +1107,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-50a37ccb71fb3b1aaf94",
-            "feedback": "zappy-educacao-financeira-9eb5896c6b3260b309f7"
+            "instruction": "zappy-educacao-financeira-50 a 37 ccb 71 fb 3 b 1 aaf 94",
+            "feedback": "zappy-educacao-financeira-9 eb 5896 c 6 b 3260 b 309 f 7"
           },
           "spokenInstructionChunks": [
             "Um cartão pode ir de 5 para 4 ou de 5 para 6.",
@@ -1118,14 +1118,14 @@
             {
               "key": "olitef-faisca-intermediario-autoral-acoes-q1-etapa-1",
               "instruction": "Um cartão pode ir de 5 para 4 ou de 5 para 6.",
-              "voiceKey": "zappy-educacao-financeira-6d8e2a743462cbae0baf",
+              "voiceKey": "zappy-educacao-financeira-6 d 8 e 2 a 743462 cbae 0 baf",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-acoes-q1-etapa-2",
               "instruction": "Podemos prometer que sempre sobe?",
-              "voiceKey": "zappy-educacao-financeira-b45aa4aec2fa94b1bb1d",
+              "voiceKey": "zappy-educacao-financeira-b 45 aa 4 aec 2 fa 94 b 1 bb 1 d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1148,8 +1148,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-9eb5896c6b3260b309f7"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-9 eb 5896 c 6 b 3260 b 309 f 7"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -1158,7 +1158,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-acoes-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1210,8 +1210,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-020e05e423daa35968a7",
-            "feedback": "zappy-educacao-financeira-76a38c1b58a3741eeb9a"
+            "instruction": "zappy-educacao-financeira-020 e 05 e 423 daa 35968 a 7",
+            "feedback": "zappy-educacao-financeira-76 a 38 c 1 b 58 a 3741 eeb 9 a"
           },
           "spokenInstructionChunks": [
             "No lugar organizado, uma pessoa quer comprar e outra vender.",
@@ -1221,14 +1221,14 @@
             {
               "key": "olitef-faisca-intermediario-autoral-bolsa-q1-etapa-1",
               "instruction": "No lugar organizado, uma pessoa quer comprar e outra vender.",
-              "voiceKey": "zappy-educacao-financeira-ccbef8bf68c800a9130e",
+              "voiceKey": "zappy-educacao-financeira-ccbef 8 bf 68 c 800 a 9130 e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-faisca-intermediario-autoral-bolsa-q1-etapa-2",
               "instruction": "O lugar garante que ninguém terá um resultado menor?",
-              "voiceKey": "zappy-educacao-financeira-a98224887e2c6ba42f59",
+              "voiceKey": "zappy-educacao-financeira-a 98224887 e 2 c 6 ba 42 f 59",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1251,8 +1251,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-db083672a485483107af",
-            "feedback": "zappy-educacao-financeira-76a38c1b58a3741eeb9a"
+            "instruction": "zappy-educacao-financeira-db 083672 a 485483107 af",
+            "feedback": "zappy-educacao-financeira-76 a 38 c 1 b 58 a 3741 eeb 9 a"
           },
           "spokenInstructionChunks": [
             "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
@@ -1261,7 +1261,7 @@
             {
               "key": "olitef-faisca-intermediario-autoral-bolsa-q2-etapa-1",
               "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
-              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "voiceKey": "zappy-educacao-financeira-db 083672 a 485483107 af",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1322,7 +1322,7 @@
     "control": "Ouvir",
     "autoplay": false,
     "voiceProvider": "ElevenLabs",
-    "productionState": "textos-prontos-sem-mp3",
+    "productionState": "textos-prontos-sem-mp 3",
     "nativeReference": "packages/member-shell/src/components/zappy-ouvir-button.tsx"
   },
   "didacticContract": {
