@@ -132,7 +132,34 @@ export async function readGuardianAuthority(
   requireReady: boolean,
   invitationDepth?: number,
 ): Promise<{ guardian: ProfileGuardian; validUntil: Date | null } | null> {
-  const [row] = await db
+  return (
+    (
+      await readGuardianAuthorities(
+        db,
+        userId,
+        [profileId],
+        permission,
+        now,
+        requireReady,
+        invitationDepth,
+      )
+    ).get(profileId) ?? null
+  )
+}
+
+/** The same nominal proof and deadlines for a bounded set of profiles, without N SQL trips. */
+export async function readGuardianAuthorities(
+  db: ReadDb,
+  userId: string,
+  profileIds: readonly string[],
+  permission: ProfileGuardianPermission,
+  now: Date,
+  requireReady: boolean,
+  invitationDepth?: number,
+): Promise<Map<string, { guardian: ProfileGuardian; validUntil: Date | null }>> {
+  if (profileIds.length > 50) throw new Error('Lote de guardas excede o limite de50 perfis.')
+  if (!profileIds.length) return new Map()
+  const rows = await db
     .select({
       guardian: profileGuardians,
       authorityExpiresAt: guardianAuthorityDeadline(invitationDepth),
@@ -155,35 +182,42 @@ export async function readGuardianAuthority(
     )
     .where(
       and(
-        currentGuardianAuthorityPredicate(userId, profileId, now, invitationDepth),
+        currentGuardianAuthorityPredicate(userId, profileGuardians.profileId, now, invitationDepth),
+        inArray(profileGuardians.profileId, [...new Set(profileIds)]),
         eq(profiles.status, 'active'),
         requireReady ? eq(profiles.admissionState, 'ready') : undefined,
         sql`${permission} = any(${profileGuardians.permissions})`,
         guardianParentalAgePredicate(userId, now, { permission }),
       ),
     )
-    .limit(1)
-  if (!row) return null
-  const deadlines = [
-    row.guardian.endsAt,
-    row.authorityExpiresAt,
-    guardianParentalAgeDeadline(row.birthDate, now, row.delegation?.expiresAt ?? null),
-  ].filter((date): date is Date => date !== null)
-  return {
-    guardian: guardianView({
-      ...row.guardian,
-      permissions: guardianParentalPermissions(
-        row.guardian.permissions,
-        row.birthDate,
-        now,
-        row.delegation?.permissions ?? null,
-      ),
-      authorizationVersion: row.guardian.authorizationVersion + (row.delegation?.version ?? 0),
+  return new Map(
+    rows.map((row) => {
+      const deadlines = [
+        row.guardian.endsAt,
+        row.authorityExpiresAt,
+        guardianParentalAgeDeadline(row.birthDate, now, row.delegation?.expiresAt ?? null),
+      ].filter((date): date is Date => date !== null)
+      return [
+        row.guardian.profileId,
+        {
+          guardian: guardianView({
+            ...row.guardian,
+            permissions: guardianParentalPermissions(
+              row.guardian.permissions,
+              row.birthDate,
+              now,
+              row.delegation?.permissions ?? null,
+            ),
+            authorizationVersion:
+              row.guardian.authorizationVersion + (row.delegation?.version ?? 0),
+          }),
+          validUntil: deadlines.length
+            ? new Date(Math.min(...deadlines.map((date) => date.getTime())))
+            : null,
+        },
+      ]
     }),
-    validUntil: deadlines.length
-      ? new Date(Math.min(...deadlines.map((date) => date.getTime())))
-      : null,
-  }
+  )
 }
 
 /** Consultas conferem os usuários e as relações atuais, não claims antigas de uma sessão aberta. */

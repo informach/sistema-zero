@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
 import {
   guardianActionConsentComplete,
   guardianActionConsentSummary,
@@ -36,6 +37,7 @@ import {
   profileMergePreviewHash,
 } from '@sistemazero/core/profile-merge'
 import { and, asc, eq, inArray, isNull, lte, ne, or, type SQL, sql } from 'drizzle-orm'
+import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import {
   ProfileMergeBirthDateMismatchError,
@@ -47,7 +49,7 @@ import {
 import { SchoolAccessUnavailableError } from '../../../domain/school-access/errors'
 import { readAuthSnapshot } from './auth-read-snapshot'
 import type { Database } from './db'
-import { readGuardian } from './family.repository'
+import { readGuardian, readGuardianAuthorities } from './family.repository'
 import {
   guardianActionRosterForProfiles,
   readGuardianActionProfilesOn,
@@ -889,11 +891,26 @@ export class DrizzleProfileMergeRepository {
     deps: {
       organizes: (profileIds: string[]) => Promise<Set<string>>
       hasWork: (profileId: string) => Promise<boolean>
+      authorityWindow?: AuthorityWindowClock
     },
   ): Promise<ProfileMergeCandidate[]> {
-    const waiting = await this.consentCandidates(actor, profileId)
+    const window =
+      deps.authorityWindow ??
+      createAuthorityWindow({
+        clock: this.clock,
+        unavailable: () => new FamilyAuthorityUnavailableError(),
+      })
+    const read = async <T>(operation: () => PromiseLike<T>): Promise<T> => {
+      window.current()
+      const result = await operation()
+      window.current()
+      return result
+    }
+    const waiting = await read(() => this.consentCandidates(actor, profileId))
     if (waiting.length) return waiting
-    const [self] = await this.db.select().from(profiles).where(eq(profiles.id, profileId)).limit(1)
+    const [self] = await read(() =>
+      this.db.select().from(profiles).where(eq(profiles.id, profileId)).limit(1),
+    )
     if (!self) return []
     type Pair = {
       origin: ProfileMergeCandidate['origin']
@@ -903,18 +920,20 @@ export class DrizzleProfileMergeRepository {
     }
     const pairs: Pair[] = []
     // (a) Este perfil é F: os provisórios arquivados ligados a ele.
-    const linked = await this.db
-      .select({ learner: learners, source: profiles })
-      .from(learners)
-      .innerJoin(profiles, eq(profiles.id, learners.provisionalProfileId))
-      .where(
-        and(
-          eq(learners.profileId, profileId),
-          eq(learners.linkMode, 'link_existing'),
-          eq(profiles.status, 'archived'),
-        ),
-      )
-      .limit(10)
+    const linked = await read(() =>
+      this.db
+        .select({ learner: learners, source: profiles })
+        .from(learners)
+        .innerJoin(profiles, eq(profiles.id, learners.provisionalProfileId))
+        .where(
+          and(
+            eq(learners.profileId, profileId),
+            eq(learners.linkMode, 'link_existing'),
+            eq(profiles.status, 'archived'),
+          ),
+        )
+        .limit(10),
+    )
     for (const entry of linked)
       pairs.push({
         origin: 'linked_archived',
@@ -924,18 +943,20 @@ export class DrizzleProfileMergeRepository {
       })
     // (b) Os perfis assumidos da escola na mesma conta, com o mesmo nascimento (ou sem ele).
     if (self.accountUserId && self.status === 'active') {
-      const taken = await this.db
-        .select({ learner: learners, source: profiles })
-        .from(learners)
-        .innerJoin(profiles, eq(profiles.id, learners.provisionalProfileId))
-        .where(
-          and(
-            eq(learners.linkMode, 'take_provisional'),
-            eq(profiles.status, 'active'),
-            eq(profiles.accountUserId, self.accountUserId),
-          ),
-        )
-        .limit(10)
+      const taken = await read(() =>
+        this.db
+          .select({ learner: learners, source: profiles })
+          .from(learners)
+          .innerJoin(profiles, eq(profiles.id, learners.provisionalProfileId))
+          .where(
+            and(
+              eq(learners.linkMode, 'take_provisional'),
+              eq(profiles.status, 'active'),
+              eq(profiles.accountUserId, self.accountUserId),
+            ),
+          )
+          .limit(10),
+      )
       const sameChild = (a: ProfileRow, b: ProfileRow) =>
         !a.birthDate || !b.birthDate || a.birthDate === b.birthDate
       for (const entry of taken) {
@@ -950,19 +971,21 @@ export class DrizzleProfileMergeRepository {
           continue
         }
         // Este perfil é o assumido: os outros perfis ativos e prontos da conta.
-        const others = await this.db
-          .select()
-          .from(profiles)
-          .where(
-            and(
-              eq(profiles.accountUserId, self.accountUserId),
-              eq(profiles.status, 'active'),
-              eq(profiles.admissionState, 'ready'),
-              ne(profiles.id, profileId),
-            ),
-          )
-          .orderBy(asc(profiles.sortOrder))
-          .limit(10)
+        const others = await read(() =>
+          this.db
+            .select()
+            .from(profiles)
+            .where(
+              and(
+                eq(profiles.accountUserId, self.accountUserId),
+                eq(profiles.status, 'active'),
+                eq(profiles.admissionState, 'ready'),
+                ne(profiles.id, profileId),
+              ),
+            )
+            .orderBy(asc(profiles.sortOrder))
+            .limit(10),
+        )
         for (const other of others)
           if (sameChild(self, other) && sameAccount(self, other))
             pairs.push({
@@ -974,18 +997,45 @@ export class DrizzleProfileMergeRepository {
       }
     }
     if (!pairs.length) return []
-    const organized = await deps.organizes([
-      ...new Set(pairs.flatMap((pair) => [pair.source.id, pair.target.id])),
-    ])
+    const organized = await read(() =>
+      deps.organizes([...new Set(pairs.flatMap((pair) => [pair.source.id, pair.target.id]))]),
+    )
+    const sourceIds = [
+      ...new Set(
+        pairs
+          .filter(
+            (pair) =>
+              pair.origin === 'taken_provisional' &&
+              organized.has(pair.target.id) &&
+              organized.has(pair.source.id) &&
+              pair.source.custodyKind !== null,
+          )
+          .map((pair) => pair.source.id),
+      ),
+    ]
+    const sources = await read(() =>
+      readGuardianAuthorities(
+        this.db,
+        actor.actorId,
+        sourceIds,
+        'organize_activities',
+        window.current(),
+        false,
+      ),
+    )
     const eligible: Pair[] = []
     for (const pair of pairs) {
       if (!organized.has(pair.target.id)) continue
       if (
         pair.origin === 'taken_provisional' &&
         (!organized.has(pair.source.id) ||
-          !(await canManageSource(this.db, actor.actorId, pair.source, this.clock())))
+          (pair.source.custodyKind === null
+            ? pair.source.accountUserId !== actor.actorId
+            : !sources.has(pair.source.id)))
       )
         continue
+      if (pair.origin === 'taken_provisional')
+        window.narrow(sources.get(pair.source.id)?.validUntil ?? null)
       eligible.push(pair)
     }
     if (!eligible.length) return []
@@ -997,32 +1047,37 @@ export class DrizzleProfileMergeRepository {
       ),
       sql`, `,
     )
-    const histories = await this.db.execute<{
-      pairIndex: number
-      id: string | null
-      state: ProfileMergeState | null
-      startedBy: string | null
-    }>(sql`select requested.position as "pairIndex", latest.id, latest.state,
+    const histories = await read(() =>
+      this.db.execute<{
+        pairIndex: number
+        id: string | null
+        state: ProfileMergeState | null
+        startedBy: string | null
+      }>(sql`select requested.position as "pairIndex", latest.id, latest.state,
       latest.started_by as "startedBy"
       from (values ${requestedPairs}) as requested(position, source_id, target_id)
       left join lateral (
         select ${runs.id}, ${runs.state}, ${runs.startedBy} from ${runs}
         where ${runs.sourceProfileId}=requested.source_id and ${runs.targetProfileId}=requested.target_id
         order by ${runs.createdAt} desc limit 1
-      ) latest on true`)
+      ) latest on true`),
+    )
     const historyByPair = new Map(histories.map((history) => [history.pairIndex, history]))
     const visible: { pair: Pair; last: (typeof histories)[number] | undefined }[] = []
     for (const [index, pair] of eligible.entries()) {
       const last = historyByPair.get(index)
       if (last?.state === 'done') continue
-      if (pair.origin === 'linked_archived' && !(await deps.hasWork(pair.source.id))) continue
+      if (pair.origin === 'linked_archived' && !(await read(() => deps.hasWork(pair.source.id))))
+        continue
       visible.push({ pair, last })
     }
-    const names = await institutionNamesOf(
-      this.db,
-      visible.map((entry) => entry.pair.learner),
+    const names = await read(() =>
+      institutionNamesOf(
+        this.db,
+        visible.map((entry) => entry.pair.learner),
+      ),
     )
-    return visible.map(({ pair, last }) => ({
+    const result = visible.map(({ pair, last }) => ({
       origin: pair.origin,
       source: { profileId: pair.source.id, name: pair.source.name },
       target: { profileId: pair.target.id, name: pair.target.name },
@@ -1030,6 +1085,8 @@ export class DrizzleProfileMergeRepository {
       runId: last?.startedBy === actor.actorId ? last.id : null,
       state: last?.state ?? null,
     }))
+    window.current()
+    return result
   }
 
   // ── O consentimento ───────────────────────────────────────────────────────────────────────

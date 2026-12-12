@@ -262,6 +262,7 @@ export class ProfileMergeService {
       unavailable: () => new FamilyAuthorityUnavailableError(),
     })
     const result = await this.deps.repository.candidates(actor, profileId, {
+      authorityWindow: window,
       organizes: async (ids) => {
         const now = window.current(),
           requests = [...new Set(ids)].map((profileId) =>

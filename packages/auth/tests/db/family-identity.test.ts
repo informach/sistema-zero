@@ -192,6 +192,7 @@ import {
 import { DrizzleDesktopSessionRepository } from '../../src/infrastructure/persistence/drizzle/desktop-session.repository'
 import {
   DrizzleFamilyRepository,
+  readGuardianAuthorities,
   readGuardianAuthority,
 } from '../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
@@ -8861,6 +8862,16 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     )
     expect(answer?.guardian.userId).toBe(f.successorId)
     expect(answer?.validUntil).toEqual(until)
+    const batch = await readGuardianAuthorities(
+      current().db,
+      f.successorId,
+      [f.profileId, randomUUID()],
+      'read_progress',
+      now,
+      false,
+    )
+    expect(batch.size).toBe(1)
+    expect(batch.get(f.profileId)).toEqual(answer)
     const unrelated = await household()
     await current()
       .db.update(guardianAuthorities)

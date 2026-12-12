@@ -32,6 +32,10 @@ import { ParentReauthenticationRequiredError } from '../../src/domain/study-acce
 import { isRecentParentAuth } from '../../src/domain/study-access/policy'
 import type { UserAggregate } from '../../src/domain/user/user.aggregate'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import {
+  readGuardianAuthorities,
+  readGuardianAuthority,
+} from '../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
 import { readCurrentParentSession } from '../../src/infrastructure/persistence/drizzle/parent-session-state'
@@ -823,10 +827,13 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       .where(eq(profileMergeRuns.id, latestRun))
     let queries = 0,
       historyReads = 0,
-      metadataReads = 0
+      metadataReads = 0,
+      sourceGuardReads = 0
     options.debug = (_connection, query) => {
       queries++
       if (query.includes('as "institutionName"')) metadataReads++
+      if (query.includes('from "auth"."profile_guardians" inner join "auth"."users"'))
+        sourceGuardReads++
       if (query.includes('order by "auth"."profile_merge_runs"."created_at" desc limit'))
         historyReads++
       const fingerprint = createHash('sha256').update(query).digest('hex').slice(0, 12)
@@ -851,12 +858,14 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         queries = 0
         historyReads = 0
         metadataReads = 0
+        sourceGuardReads = 0
         const started = performance.now()
         const result = await service.candidates(actor(), target)
         const elapsed = performance.now() - started
         expect(result).toEqual(golden)
         expect(historyReads).toBe(1)
         expect(metadataReads).toBe(1)
+        expect(sourceGuardReads).toBe(1)
         if (index >= 3) {
           samples.push(elapsed)
           counts.push(queries)
@@ -879,6 +888,126 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       options.debug = previous
     }
   }, 30_000)
+
+  test('a guarda nominal em lote mantém prazos, escopo, admissão e recusa sem prova', async () => {
+    const first = await familyChild(),
+      second = await familyChild(),
+      missing = randomUUID(),
+      stranger = await fixture.session(),
+      at = new Date(),
+      until = new Date(at.getTime() + 60_000)
+    await conn.db
+      .update(guardianAuthorities)
+      .set({ expiresAt: until })
+      .where(
+        and(eq(guardianAuthorities.profileId, first), eq(guardianAuthorities.userId, adult.id)),
+      )
+    await conn.db.update(profiles).set({ admissionState: 'pending' }).where(eq(profiles.id, second))
+    const ids = [second, missing, first],
+      expected = await Promise.all(
+        ids.map((id) =>
+          readGuardianAuthority(conn.db, adult.id, id, 'organize_activities', at, false),
+        ),
+      ),
+      options = conn.sql.options,
+      previous = options.debug
+    let reads = 0
+    options.debug = () => {
+      reads++
+    }
+    try {
+      const batch = await readGuardianAuthorities(
+        conn.db,
+        adult.id,
+        ids,
+        'organize_activities',
+        at,
+        false,
+      )
+      expect(ids.map((id) => batch.get(id) ?? null)).toEqual(expected)
+      expect(batch.get(first)?.validUntil).toEqual(until)
+      expect(batch.has(second)).toBe(true)
+      expect(batch.has(missing)).toBe(false)
+      expect(reads).toBe(1)
+      reads = 0
+      expect(
+        await readGuardianAuthorities(conn.db, adult.id, [], 'organize_activities', at, false),
+      ).toEqual(new Map())
+      await expect(
+        readGuardianAuthorities(
+          conn.db,
+          adult.id,
+          Array.from({ length: 51 }, () => first),
+          'organize_activities',
+          at,
+          false,
+        ),
+      ).rejects.toBeInstanceOf(Error)
+      expect(reads).toBe(0)
+      expect(
+        (
+          await readGuardianAuthorities(conn.db, adult.id, ids, 'organize_activities', at, true)
+        ).has(second),
+      ).toBe(false)
+      expect(
+        (
+          await readGuardianAuthorities(
+            conn.db,
+            stranger.userId,
+            ids,
+            'organize_activities',
+            at,
+            false,
+          )
+        ).size,
+      ).toBe(0)
+    } finally {
+      options.debug = previous
+    }
+    await conn.db
+      .update(guardianAuthorities)
+      .set({ state: 'revoked' })
+      .where(
+        and(eq(guardianAuthorities.profileId, first), eq(guardianAuthorities.userId, adult.id)),
+      )
+    expect(
+      (await readGuardianAuthorities(conn.db, adult.id, ids, 'organize_activities', at, false)).has(
+        first,
+      ),
+    ).toBe(false)
+  })
+
+  test('candidatos não devolvem um lote que ultrapassou a prova nominal da origem', async () => {
+    const { student, target } = await takenPair(),
+      opened = Date.now(),
+      until = new Date(opened + 1000)
+    await conn.db
+      .update(guardianAuthorities)
+      .set({ expiresAt: until })
+      .where(
+        and(
+          eq(guardianAuthorities.profileId, student.provisionalId),
+          eq(guardianAuthorities.userId, adult.id),
+        ),
+      )
+    let wall = opened
+    const repository = new DrizzleProfileMergeRepository(conn.db, () => new Date(wall)),
+      options = conn.sql.options,
+      previous = options.debug
+    options.debug = (_connection, query) => {
+      if (query.includes('as "institutionName"')) wall = until.getTime()
+    }
+    try {
+      await expect(
+        repository.candidates(actor(), target, {
+          organizes: async (ids) => new Set(ids),
+          hasWork: async () => true,
+        }),
+      ).rejects.toBeInstanceOf(FamilyAuthorityUnavailableError)
+    } finally {
+      options.debug = previous
+    }
+  })
 
   test('a guarda em lote conserva cada decisão, nega perfil ausente e faz uma consulta SQL', async () => {
     const first = await familyChild(),

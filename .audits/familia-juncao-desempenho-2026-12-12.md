@@ -173,3 +173,24 @@ Contrato inválido da fonte vira indisponibilidade, sem transformar isso em erro
 regressões do coordenador, sem espera real. As consultas SQL/filtragem não foram alteradas;
 ainda resta levar a disciplina de budget a consultas longas e agrupar a guarda adicional.
 Os custos da listagem e a execução PostgreSQL desta árvore ainda aguardam o próximo CI.
+
+QA48993624766 de9cf concluiu19grupos com sucesso, incluindo PostgreSQL16/18 e tipos.
+
+## Agrupamento da guarda adicional da origem (em qualificação)
+A amostra de25consultas ainda repetia dez leituras nominais da origem. Impacto4 × confiança5 /
+esforço3 =6,67. readGuardianAuthorities substitui essas idas por um lote limitado a50perfis;
+readGuardianAuthority individual delega ao mesmo SQL. O lote filtra ator, prova/cadeia,
+permissão, ciclo ativo, idade/delegação e admissão conforme o parâmetro original.
+Somente origens tomadas e organizadas dos pares já autorizados são consultadas, deduplicadas.
+O fallback de origem legada continua exigindo o proprietário histórico. A ordem dos pares,
+históricos/desempate, dados de matrícula e projeção de saída não mudam; não há RNG/floats.
+A comparação integral com o golden continua em três aquecimentos/dez amostras e agora exige
+uma leitura adicional de guarda, além de uma de histórico e uma de metadados.
+
+O prazo de cada prova nominal do lote é carregado até a resposta, usando a MESMA janela física
+criada no serviço. Chamadas diretas também recebem sua janela de2s. SQL e chamadas externas
+são cercados antes/depois, sem RPC dentro de transação. Cancelamento/orçamento de SQL longo
+ainda precisa de qualificação própria; o cercamento da resposta não é cancelamento do banco.
+Novas provas reais comparam lote/individual, isolamento do ator, ausência/revogação, exigência
+opcional de admissão, prazo da cadeia e expiração durante a leitura dos nomes. A execução local
+leve permanece23casos/78asserções verdes; tipos, SQL e medição desse agrupamento aguardam CI.
