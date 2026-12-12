@@ -12,7 +12,7 @@ Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.
 - C. Só serve para ser guardado.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -26,7 +26,7 @@ Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicaç
 - C. Um Pix é sempre um investimento.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -40,7 +40,7 @@ Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.
 - C. Todo objeto tem a mesma prioridade para todas as pessoas.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -54,7 +54,7 @@ Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.
 - C. O limite do cartão deve ser somado à receita.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -68,7 +68,7 @@ Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação
 - C. Embalagens diferentes contêm sempre a mesma quantidade.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -82,7 +82,7 @@ Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.
 - C. Uma meta é atingida só por estar planejada.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -96,7 +96,7 @@ Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.
 - C. Metade corresponde sempre a 50 reais.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -110,7 +110,7 @@ Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.
 - C. O preço final é o preço inicial menos o desconto.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -124,7 +124,7 @@ Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.
 - C. No regime simples, a base cresce obrigatoriamente a cada período.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -138,7 +138,7 @@ Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.
 - C. O saldo atualizado vira base do período seguinte.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -152,7 +152,7 @@ Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explica
 - C. Parcelas iguais provam que não existem juros.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -166,7 +166,7 @@ Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicaç
 - C. Inflação se refere ao nível geral de preços de um período.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -180,7 +180,7 @@ Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.
 - C. O Copom define a meta da Selic no Banco Central.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -194,7 +194,7 @@ Pense nesta pergunta: Produção não conta toda a história? Escolha a explica�
 - C. O PIB se refere à produção de bens e serviços finais num território e período.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -208,7 +208,7 @@ Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicaçã
 - C. Guardar numa caixa cria juros automaticamente.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -222,7 +222,7 @@ Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.
 - C. Liquidez é sinônimo de não existir oscilação de preço.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -236,7 +236,7 @@ Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação
 - C. Na renda fixa, a regra da remuneração é conhecida na contratação.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -250,7 +250,7 @@ Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explica
 - C. IPCA e IGP-M são índices de inflação com métodos diferentes.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -264,7 +264,7 @@ Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a e
 - C. Poupança é outro nome para ação de empresa.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -278,7 +278,7 @@ Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explica
 - C. CDB é um título emitido pelo Tesouro Nacional.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -292,7 +292,7 @@ Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.
 - C. CDB é um índice de inflação.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -306,7 +306,7 @@ Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.
 - C. Tudo que é vendido num banco recebe proteção do FGC.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -320,7 +320,7 @@ Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a 
 - C. Uma ação representa participação numa empresa.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -334,7 +334,7 @@ Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicaçã
 - C. B3 é a instituição; Ibovespa é um índice.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -348,7 +348,7 @@ Pense nesta pergunta: Ganhar reais e ganhar poder de compra? Escolha a explicaç
 - C. Resultado real é sempre a taxa bruta anunciada.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Usar taxa bruta para afirmar ganho real líquido; subtrair taxas sem chamar de aproximação.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -362,7 +362,7 @@ Pense nesta pergunta: Comparar valores em datas diferentes? Escolha a explicaç�
 - C. Fluxos em datas diferentes precisam de uma referência temporal.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -376,7 +376,7 @@ Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explic
 - C. Um teste gratuito nunca pode prever cobrança futura.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -390,7 +390,7 @@ Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicaç
 - C. Encontrar qualquer número de uma alternativa comprova a resposta.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 Resposta por fala, desenho, demonstração ou escrita.
 

@@ -1,5 +1,5 @@
 {
-  "checks": 59,
+  "checks": 60,
   "errors": [],
   "details": [
     {
@@ -204,6 +204,10 @@
     },
     {
       "name": "explorador/crescimento-sem-porcentagem",
+      "passed": true
+    },
+    {
+      "name": "explorador/crescimento-fala-concreta",
       "passed": true
     },
     {

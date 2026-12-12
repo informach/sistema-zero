@@ -93,10 +93,10 @@ Faça o caminho inverso: divida o montante pelo fator total correspondente ao re
 **Situação 1:** A disponibilidade para a despesa e as condições completas das alternativas.
 Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
 
-**Situação 2:** A disponibilidade para a despesa e as condições completas das alternativas.
+**Situação 2:** A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
 Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O mesmo dinheiro compra a mesma coisa?
 

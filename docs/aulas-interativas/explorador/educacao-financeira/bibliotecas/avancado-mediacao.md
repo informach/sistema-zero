@@ -53,8 +53,10 @@ O pacote custa 11, que é maior que 6. A necessidade é de apenas uma unidade.
 **Situação 1:** Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar.
 A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.
 
-**Situação 2:** Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar.
+**Situação 2:** Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar. A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.
 A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Uma parte de qual total?
 
@@ -69,42 +71,50 @@ A relação metade fica igual, mas a base da segunda coleção é o dobro.
 **Situação 1:** Na primeira mudança saíram 2; na segunda entraram 2.
 Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.
 
-**Situação 2:** Na primeira mudança saíram 2; na segunda entraram 2.
+**Situação 2:** Na primeira mudança saíram 2; na segunda entraram 2. Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.
 Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O valor inicial como referência
 
-**Situação 1:** A usou 100 como base; B usou o novo saldo 110.
-Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+**Situação 1:** Entraram 2 fichas em cada rodada.
+Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.
 
-**Situação 2:** A usou 100 como base; B usou o novo saldo 110.
-Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+**Situação 2:** 4→7→10. Entram 3 em cada rodada; o total cresce, mas o acréscimo permanece igual.
+A regra fixa o tamanho do acréscimo; comparar os dois movimentos permite conferir.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Quando os juros entram na base
 
-**Situação 1:** A usou 100 como base; B usou o novo saldo 110.
-Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+**Situação 1:** Entraram 3 na primeira e 6 na segunda; o acréscimo mudou.
+A regra usa o novo grupo: dobrar 6 acrescenta 6. Não foi informado aporte de fora.
 
-**Situação 2:** A usou 100 como base; B usou o novo saldo 110.
-Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+**Situação 2:** Dobrando: 1→2→4. Colocando 1 por rodada: 1→2→3. O segundo movimento é diferente.
+Dobrar o grupo de 2 acrescenta outras 2. Acrescentar sempre 1 mantém o tamanho do acréscimo.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Uma parcela faz parte de um compromisso
 
 **Situação 1:** A disponibilidade para a despesa e as condições completas das alternativas.
 Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
 
-**Situação 2:** A disponibilidade para a despesa e as condições completas das alternativas.
+**Situação 2:** A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
 Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O mesmo dinheiro compra a mesma coisa?
 
 **Situação 1:** O poder de compra das 10 fichas diminuiu.
 As mesmas fichas compram menos itens equivalentes.
 
-**Situação 2:** O poder de compra das 10 fichas diminuiu.
+**Situação 2:** O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.
 As mesmas fichas compram menos itens equivalentes.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## A taxa de referência e o Copom
 
@@ -211,8 +221,10 @@ O canal da compra não define a cobertura.
 **Situação 1:** O valor pode diminuir ou aumentar.
 As duas trajetórias são possíveis; nenhuma promete o próximo resultado.
 
-**Situação 2:** O valor pode diminuir ou aumentar.
+**Situação 2:** O valor pode diminuir ou aumentar. As duas trajetórias são possíveis; nenhuma promete o próximo resultado.
 As duas trajetórias são possíveis; nenhuma promete o próximo resultado.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Bolsa, índices e diferentes fundos
 

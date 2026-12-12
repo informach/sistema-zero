@@ -14,6 +14,8 @@ Os manifestos nativos são produzidos por `preparar-laboratorios.ts` e `fontes-e
 
 `cadastrar-staging.ts` usa o operador real verificado no arquivo privado `.cache/olitef/operador.json`, revalida sua autoridade e só aceita o ambiente staging. As ações `probe`, `area`, `courses` e `libraries` utilizam APIs oficiais. Recibos por curso/lote permitem retomada; conflito editorial exige exame, sem substituição silenciosa. Não há ação de publicação nesse operador.
 
+Se o SSH estiver indisponível, `cadastro-autenticado.py libraries|previews|tracks|materials|audit` retoma pelos BFFs do Admin, na sessão real aberta pela equipe em Chrome com CDP local (`SZ_ADMIN_CDP`). A identidade deve coincidir com o operador verificado; os BFFs continuam validando assinatura, papel e autoridade. Nenhuma credencial vai ao repositório. O script respeita `Retry-After` nas respostas 429. `cadastrar-staging.ts upload-media` prepara os recibos privados de mídia para a ação `materials`, usando o mesmo adaptador que confere os bytes do R2.
+
 Cursos importados conservam vídeos planejados. Apostilas não se tornam aulas em texto. A publicação das bibliotecas exige a revisão de outra pessoa real, conforme o contrato do produto. Uma trilha em rascunho pode planejar bibliotecas; a publicação revalida a disponibilidade, a faixa e o suporte do aplicativo. Contas adultas ainda não executam as bibliotecas infantis: o planejamento dos percursos de responsáveis e educadores não altera essa restrição.
 
 ## Limites de evidência
