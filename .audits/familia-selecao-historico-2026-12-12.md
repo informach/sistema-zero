@@ -130,3 +130,11 @@ Novo cenário real P1-02 usa admissão/ponte histórica, convite do responsável
 consumido pelo repositório real, após25, seguido de CRUD/ausência de cloneD/revogação.
 Fixture de stack passa a compor a rota Owned real do Auth, antes ausente; não simula resposta.
 Esse cenário e a suíte SQL current-owned foram adicionados ao QA rápido; resultados pendentes.
+
+A primeira execução real3a043619fc expôs uma incompatibilidade na fixture SQL após a admissão:
+Drizzle compõe o mesmo cliente postgres-js e instala serializers JSON transparentes (driver
+local instalado, linhas21–22); chamadas posteriores sql.json(objeto) deixavam objeto cru no
+Bind. A fixture agora declara JSON codificado e cast jsonb nas duas escritas SQL, funcionando
+antes e depois da composição. A comparação dos dados usa array de linhas, sem exigir que o
+esperado seja RowList com metadados do driver. Produção e asserções factuais permanecem iguais.
+QA48986828730: tipos Auth e histórico16/18 falharam nessas fixtures; nova qualificação pendente.
