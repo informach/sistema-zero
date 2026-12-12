@@ -7,6 +7,7 @@ import {
   type LearnerTrackUnitView,
   type LearnerTrackView,
 } from '@sistemazero/core/band-tracks'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Check, LibraryBig, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
 import Link from 'next/link'
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
@@ -143,11 +144,18 @@ export function FaiscaTrilha({
             <Route className="size-4" aria-hidden />
             {rotulo}
           </span>
-          <h2
-            className={`sz-display fx-sombra ${compacta ? 'text-3xl md:text-4xl' : 'text-4xl md:text-5xl'}`}
-          >
-            {track.name}
-          </h2>
+          {/* O título da página: a página não repete o nome em cima do cartão. */}
+          <div className="flex flex-wrap items-center gap-4">
+            <h1
+              className={`sz-display fx-sombra ${compacta ? 'text-3xl md:text-4xl' : 'text-4xl md:text-5xl'}`}
+            >
+              {track.name}
+            </h1>
+            <ZappyOuvirButton
+              textos={[track.name, track.objective ?? '']}
+              className="fx-ouvir shrink-0 px-5"
+            />
+          </div>
           {track.objective ? (
             <p className="max-w-2xl font-bold text-lg opacity-95">{track.objective}</p>
           ) : null}
