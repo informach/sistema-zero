@@ -3836,3 +3836,33 @@
   width: 20px;
   height: 20px;
 }
+
+/* O quadro aberto nas 7 faixas (C4, 12/12/2026): a barra e o zoom no toque da faixa, com os
+   botões secundários PLANOS (a superfície com o contorno, sem degrau: o degrau é das galerias) e
+   só o "+ Ideia" colorido com o relevo da ação. Fora do kids, nada daqui vale. */
+[data-band] .pensa-planner .pz-board__toolbar .pz-btn,
+[data-band] .pensa-planner .pz-board__view .pz-btn {
+  height: var(--fx-toque);
+  min-width: var(--fx-toque);
+  margin: 0;
+  font-size: calc(var(--fx-letra, 15px) - 1px);
+}
+[data-band] .pensa-planner .pz-board__toolbar .pz-btn--card,
+[data-band] .pensa-planner .pz-board__view .pz-btn--card {
+  box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--pz-line);
+}
+[data-band] .pensa-planner .pz-board__toolbar .pz-btn--card:active:not(:disabled),
+[data-band] .pensa-planner .pz-board__view .pz-btn--card:active:not(:disabled) {
+  transform: none;
+  box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--pz-line);
+}
+[data-band] .pensa-planner .pz-board__toolbar .pz-btn--action {
+  box-shadow: 0 var(--fx-relevo) 0 var(--pz-step);
+}
+[data-band] .pensa-planner .pz-board__toolbar .pz-btn--card[aria-pressed="true"] {
+  background: var(--pz-action-tint);
+  box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--pz-action);
+}
+[data-band] .pensa-planner .pz-board__canvas-wrap {
+  box-shadow: 0 0 0 1px var(--pz-line);
+}

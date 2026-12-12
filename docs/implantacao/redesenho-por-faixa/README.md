@@ -296,3 +296,51 @@ levados para as receitas e os componentes.
   os botões dos filtros (`sz-tool-chip` com `aria-pressed`). Medido aqui: 378.862 crus. ⚠️ O gzip
   medido NESTA máquina (Windows) é 124.087 (teto 120.000), mas o mesmo estado de antes do Marco A
   dá 124.945 aqui e passou no CI da staging (Linux): o gzip local não é o do CI. Conferir no CI.
+## Marco C4: os editores das 4 ferramentas nas 7 faixas (12/12/2026)
+
+Desenho: as fotos `ES-*-3-editor`, `PE-*-2-quadro`, `PI-*-3-editor`, `MO-*-2-editor` e as seções 7
+(`estudio-pensa.css`) e 9 (`pinta-molda.css`) da proposta, levadas aos componentes e às folhas dos
+pacotes, sempre escopadas pelo `data-band` do <html> (fora do kids nada muda de desenho).
+
+- **Um padrão de botão** nas barras: o secundário é a superfície com o contorno da faixa
+  (`--fx-contorno`), no toque da faixa (`--fx-toque`), com o mesmo raio; UMA ação colorida com relevo
+  por tela: Estúdio = o Rodar (Jogo 2D) ou o Compartilhar (Cena Viva); Pinta = Baixar (o "Nova
+  animação" da faixa de baixo vira secundário); Molda = "Salvar e exportar"; Pensa = "+ Ideia". Nos
+  editores o secundário é plano (o degrau é das galerias). Ferramenta, aba e modo escolhidos em tom
+  suave. Folhas: `studio/src/styles/studio.css` (camada `components`), `pinta/src/styles/pinta.css`,
+  `molda/src/styles/molda.css` (camada `components`), `pensa/src/styles/pensa.css`.
+- **Cena Viva:** saiu o título "Cena Viva · palco 2D/3D" da barra do palco (`runtimeStage.ts`; o
+  `VIEW.title` saiu de `runtimeView2D.ts`/`runtimeView3D.ts`) e o canvas se chama "Palco" nos dois.
+  Nos projetos com a extensão `cena-viva` instalada, a `Topbar` não mostra o "Rodar"/"Rodar de novo"
+  nem o "Parar" (o meio da barra some) e marca o `header` com `data-sz-cena-viva` (o Compartilhar
+  ganha o relevo). Nenhum artefato gerado embute o texto do palco (o runtime da Cena Viva é montado
+  na importação, em `cena-viva/runtime.ts`): não houve o que regenerar.
+- **Nome do projeto** inteiro a partir de 1280px no Estúdio e no Pinta (a barra quebra a linha ou
+  aperta os vãos; Desfazer/Refazer já são só ícone).
+- **Um aviso de salvamento por vez** no Pinta: na faixa, a nuvem do host em repouso sai da barra do
+  editor (fica o "Salvo"); avisos de sem internet e de erro continuam.
+- **Nenhum controle nativo à vista:** Pinta "Visualizar fundo" = `Escolha` (`VectorPaperPicker`, com
+  o desenho compacto em `.pin-fundo` no `pinta.css`, que vale também fora do kids); Molda "Mover para
+  grupo" = `ListaDaEscolha` (ganhou a prop `vazio`, o convite "Mover para grupo…"; desenho em
+  `.mld-hierarchy-destino`), "Esticar em uma direção" e "Manter a base no lugar" = `Interruptor`;
+  campos de número sem setinhas (Pinta e Molda, na faixa). "Botões maiores" no Pinta usa o toque da
+  faixa (`var(--fx-toque, 56px)`) em vez dos 56px gravados no estilo.
+- **Títulos de painel** (`.pin-section-title`, `.mld-kicker`): sem caixa-alta até o Arquiteto,
+  versalete discreto no Visionário e no Realizador. Ferramentas em duas colunas na Faísca e no
+  Explorador (Pinta e Molda). Painéis flutuantes do Molda só com o fio.
+- Testes: `studio/.../Topbar.test.tsx` (Cena Viva sem Rodar/Parar),
+  `studio/.../cena-viva/__tests__/stage2d.test.ts` (sem o título, canvas "Palco"),
+  `pinta/.../vectorPaper.test.tsx` e `pedagogicalPresentationUi.test.tsx`,
+  `molda/.../SceneHierarchyOrganization.test.tsx`, `ui/tests/band-controls.test.tsx`; e2e ajustado
+  (não rodado aqui): `molda/e2e/hierarchy-groups.spec.ts`.
+
+### Ainda falta do C3/C4
+
+- Conferência no navegador, no app logado, nas 7 faixas (nada foi aberto nesta máquina): medidas a
+  1440px (o nome inteiro, a barra do Molda do Explorador ao Inventor, que a proposta mediu em 1607px
+  e pedia as abas numa segunda linha; não foi implementado sem medir), as duas colunas de
+  ferramentas e o relevo das galerias.
+- A palavra junto ao ícone em Voltar/Desfazer/Refazer/Atalhos (a proposta a desenhava por CSS
+  `::after`): fica com o apoio "Palavras junto aos ícones", que já existe nas ferramentas.
+- O "Ouvir" e o "Voltar" dos diálogos de começar no secundário da faixa (fotos `*-2-criar-novo` e
+  `*-2-novo`): não mexido.

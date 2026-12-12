@@ -10,6 +10,7 @@ import {
   Interruptor,
   jeitoDoIcone,
   LinhaInterruptor,
+  ListaDaEscolha,
   proximosDias,
   tocarDia,
 } from '../src/components/ui/band-controls'
@@ -167,5 +168,23 @@ describe('band-controls.css', () => {
       expect(css).toContain(`var(${token}`)
     expect(css).not.toContain('!important')
     expect(css).not.toContain('in oklch')
+  })
+})
+
+describe('a lista que é uma ação (C4)', () => {
+  test('sem valor, o botão mostra o convite de quem chama (o "Mover para grupo…" do Molda)', () => {
+    const html = renderToStaticMarkup(
+      <ListaDaEscolha
+        rotulo="Mover para grupo"
+        rotuloOculto
+        vazio="Mover para grupo…"
+        valor={null}
+        onMudar={nada}
+        opcoes={[{ valor: 'root', rotulo: 'Fora dos grupos' }]}
+      />,
+    )
+    expect(html).toContain('Mover para grupo…')
+    expect(html).not.toContain('Escolha uma opção')
+    expect(html).not.toContain('<select')
   })
 })

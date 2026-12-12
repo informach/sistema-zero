@@ -1,3 +1,5 @@
+import { ListaDaEscolha } from '@sistemazero/ui/band-controls'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { COPY } from '../../../core/copy'
 import { setSceneNodeFlag } from '../../../scene/commands'
 import type { ModelSceneNode } from '../../../scene/document'
@@ -19,6 +21,7 @@ export function SceneHierarchyPanel({
   joinPieces?: () => void
 }) {
   const { can } = useMoldaToolAccess()
+  const band = useCreatorPresentation()?.band
   const { document, mode, selected, run } = workshop
   const organization = useSceneHierarchyOrganization(workshop)
   const organize = mode === 'model' && can('model.pieces')
@@ -88,30 +91,29 @@ export function SceneHierarchyPanel({
             )}
           </div>
           {organize && (
-            <select
-              name="scene-hierarchy-destination"
-              aria-label="Mover para grupo"
-              className="mld-hierarchy-destination"
-              value=""
-              disabled={!organization.plan.allows(null) && !organization.destinations.length}
-              onChange={(event) => {
-                if (event.target.value)
-                  organization.move(
-                    selected,
-                    event.target.value === 'root' ? null : event.target.value.slice(6),
-                  )
-              }}
-            >
-              <option value="" disabled>
-                Mover para grupo…
-              </option>
-              {organization.plan.allows(null) && <option value="root">Fora dos grupos</option>}
-              {organization.destinations.map((node) => (
-                <option key={node.id} value={`group:${node.id}`}>
-                  {node.name}
-                </option>
-              ))}
-            </select>
+            // Nenhum controle nativo à vista (C4, 12/12/2026): a lista da faixa no lugar da
+            // lista nativa. Ela é uma AÇÃO: fica sem valor e mostra o convite "Mover para grupo…".
+            <ListaDaEscolha
+              className="mld-hierarchy-destino"
+              rotulo="Mover para grupo"
+              rotuloOculto
+              vazio="Mover para grupo…"
+              faixa={band}
+              valor={null}
+              desligado={!organization.plan.allows(null) && !organization.destinations.length}
+              opcoes={[
+                ...(organization.plan.allows(null)
+                  ? [{ valor: 'root', rotulo: 'Fora dos grupos' }]
+                  : []),
+                ...organization.destinations.map((node) => ({
+                  valor: `group:${node.id}`,
+                  rotulo: node.name,
+                })),
+              ]}
+              onMudar={(value) =>
+                organization.move(selected, value === 'root' ? null : value.slice(6))
+              }
+            />
           )}
         </fieldset>
       )}

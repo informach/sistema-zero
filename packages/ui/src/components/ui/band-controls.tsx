@@ -277,6 +277,7 @@ export function ListaDaEscolha<V extends string>({
   desligado = false,
   faixa,
   className,
+  vazio = 'Escolha uma opção',
 }: {
   rotulo: string
   rotuloOculto?: boolean
@@ -286,6 +287,11 @@ export function ListaDaEscolha<V extends string>({
   desligado?: boolean
   faixa?: FaixaDosControles
   className?: string
+  /**
+   * O texto do botão quando nada está escolhido (C4, 12/12/2026): a lista que é uma AÇÃO, como o
+   * "Mover para grupo…" do Molda, fica sempre sem valor e mostra o convite.
+   */
+  vazio?: string
 }) {
   const id = useId()
   const [aberta, setAberta] = useState(false)
@@ -367,7 +373,7 @@ export function ListaDaEscolha<V extends string>({
         onKeyDown={teclaNoBotao}
       >
         <span id={`${id}-v`} className="sz-escolha__texto">
-          <b>{atual?.rotulo ?? 'Escolha uma opção'}</b>
+          <b>{atual?.rotulo ?? vazio}</b>
         </span>
         <ChevronDown className="sz-escolha-lista__seta" aria-hidden />
       </button>

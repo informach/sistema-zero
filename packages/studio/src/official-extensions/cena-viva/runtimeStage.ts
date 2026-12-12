@@ -190,8 +190,7 @@ export const cenaStageShellSource = `
       showLoop(null);
       P.parado = true;
     }, 'Começo');
-    var title = el('span', 'color:#cbd4e8;font-weight:800;font-size:15px', bar);
-    title.textContent = VIEW.title;
+    // Sem título na barra do palco (C4, 12/12/2026): o cabeçalho do Estúdio já diz "Jogo".
     // O Explorador lê o número: "Estrelas" em cima, as estrelas e o número ao lado.
     var score = ex ? el('div', 'display:flex;flex-direction:column;align-items:flex-end;gap:4px', bar) : bar;
     if (ex) el('span', 'color:#8e9bba;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase', score).textContent = 'Estrelas';

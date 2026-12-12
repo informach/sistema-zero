@@ -2765,3 +2765,92 @@
   font-style: italic;
   opacity: 0.85;
 }
+
+/*
+ * ── A BARRA DO EDITOR NAS 7 FAIXAS (C4, 12/12/2026) ─────────────────────────────────────
+ * A proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas", escopada pelo `data-band`
+ * que a plataforma põe no <html> (fora do kids, nada daqui vale) e lendo os tokens da faixa
+ * (`--fx-toque`, `--fx-relevo`, `--fx-contorno`, `--fx-letra`).
+ * - Um só padrão de botão secundário na barra: a superfície com o contorno da faixa, no toque da
+ *   faixa, em pílula (círculo quando é só o ícone). O "Parar" é secundário, com o quadrado
+ *   vermelho; Blocos/Ponte é um segmentado branco com o marcado em tinta clara.
+ * - UMA ação colorida com relevo: o Rodar no Jogo 2D (e no Pro); na Cena Viva (sem Rodar e Parar
+ *   na barra: o jogo se controla pelo palco, `data-sz-cena-viva`) é o Compartilhar.
+ * - O nome do projeto inteiro a partir de 1280px (quem cede espaço são os vãos).
+ * - Os botões dos painéis (cabeçalho "Jogo", gaveta, "Uma mudança, um teste") no mesmo
+ *   secundário, planos; dentro do editor nada tem o degrau de cartão.
+ */
+@layer components {
+  [data-band] .sz-bar {
+    --sz-bar-hit: var(--fx-toque);
+    --sz-bar-sec: var(--sz-tool-surface, var(--color-sz-panel));
+    --sz-bar-linha: var(--sz-tool-line, var(--color-sz-border));
+    min-height: calc(var(--fx-toque) + 1.25rem);
+    gap: 0.5rem;
+  }
+  [data-band] .sz-bar :is(.sz-bar__start, .sz-bar__end) {
+    gap: 0.5rem;
+  }
+  [data-band] .sz-bar :is(.sz-bar-icon-btn, .sz-bar-pill:not(.sz-bar-pill--primary), .sz-bar-modes),
+  [data-band] .sz-bar .sz-bar-back__circle {
+    background: var(--sz-bar-sec);
+    color: var(--color-sz-fg);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-bar-linha);
+    font-size: calc(var(--fx-letra, 0.9375rem) - 0.0625rem);
+  }
+  [data-band] .sz-bar :is(.sz-bar-pill, .sz-bar-mode) {
+    min-height: var(--fx-toque);
+  }
+  [data-band] .sz-bar .sz-bar-pill--stop:not(:disabled) {
+    color: var(--color-sz-fg);
+  }
+  [data-band] .sz-bar .sz-bar-pill--stop:not(:disabled) > svg {
+    color: var(--color-sz-error);
+  }
+  [data-band] .sz-bar .sz-bar-modes {
+    padding: calc(max(var(--fx-contorno), 1.5px) + 3px);
+  }
+  [data-band] .sz-bar .sz-bar-mode[aria-pressed="true"],
+  [data-band] .sz-bar .sz-bar-mode[aria-pressed="true"]:hover {
+    background: color-mix(in oklab, var(--sz-bar-cta) 14%, var(--sz-bar-sec));
+    color: var(--color-sz-fg);
+  }
+  /* A única principal: o Rodar (Jogo 2D, Pro). */
+  [data-band] .sz-bar .sz-bar-pill--primary {
+    min-height: var(--fx-toque);
+    box-shadow: 0 var(--fx-relevo) 0
+      var(--sz-tool-cta-degrau, color-mix(in oklab, var(--sz-bar-cta) 62%, black));
+    font-size: calc(var(--fx-letra, 0.9375rem) - 0.0625rem);
+  }
+  /* Na Cena Viva a principal da barra é o Compartilhar (o amarelo, com o degrau). */
+  [data-band] .sz-bar[data-sz-cena-viva] .sz-bar-pill--joy {
+    background: var(--color-sz-joy);
+    color: var(--color-sz-on-joy);
+    box-shadow: 0 var(--fx-relevo) 0 color-mix(in oklab, var(--color-sz-joy) 60%, black);
+  }
+  @media (min-width: 80rem) {
+    [data-band] .sz-bar .sz-bar__start > .sz-bar-name:not(.sz-bar-name--icon) {
+      flex-shrink: 0;
+      max-width: none;
+    }
+    [data-band] .sz-bar .sz-bar-name__text {
+      overflow: visible;
+      text-overflow: clip;
+    }
+  }
+  /* Os botões dos painéis do editor: o mesmo secundário, plano e no toque da faixa. */
+  [data-band] :is(.sz-pro-stage, .sz-pro-dock, [data-sz-uma-mudanca]) .sz-pro-btn {
+    min-height: var(--fx-toque);
+    border: 0;
+    background: var(--sz-tool-surface, var(--color-sz-panel));
+    color: var(--color-sz-fg);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px)
+      var(--sz-tool-line, var(--color-sz-border));
+  }
+  [data-band] .sz-pro-dock .sz-pro-btn--primary {
+    color: var(--color-sz-fg);
+  }
+  [data-band] .sz-pro-hard {
+    box-shadow: none;
+  }
+}
