@@ -460,6 +460,57 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await continuity.runCycle()).toBe(0)
     })
 
+    for (const correction of ['antecipa', 'adia'] as const) {
+      test(`continuidade usa o corte Auth que ${correction} a saída antes da reconciliação`, async () => {
+        const DAY = 86_400_000,
+          fixture = await seed('purchase', PURCHASE_FULFILLMENT_POLICY, [
+            'read',
+            'start',
+            'edit',
+            'export',
+          ]),
+          originalCut = base + 40 * DAY,
+          correctedCut = base + (correction === 'antecipa' ? 10 : 80) * DAY
+        let currentCut = originalCut
+        const current = admission(fixture, { until: () => new Date(currentCut).toISOString() }),
+          profileId = randomUUID(),
+          allocationId = randomUUID()
+        await current.service.allocate({
+          operationId: randomUUID(),
+          allocationId,
+          source: fixture.source,
+          profileId,
+        })
+        const work = { kind: 'activity_attempt' as const, attemptId: randomUUID() },
+          licensedResource = { kind: 'course' as const, courseId: randomUUID() },
+          operations = new DrizzleAccessRightsOperationsRepository(db()),
+          continuity = new WorkContinuityService({
+            clock,
+            rights: current.currentRights,
+            operations,
+            ownership: new DrizzleWorkOwnership(db()),
+            logger: createLogger({ level: 'error' }),
+          })
+        await continuity.recordStart({ profileId, work, licensedResource })
+        currentCut = correctedCut
+        now = base + 50 * DAY
+        const segments = await DrizzleAccessRightsOperationsRepository.workCoverageSegments(db(), {
+          profileId,
+          work,
+          limit: 10,
+        })
+        expect(segments).toHaveLength(1)
+        expect(segments[0]?.segmentEndMs).toBe(correctedCut)
+        expect((await allocation(allocationId))?.familyDependentUntil?.getTime()).toBe(originalCut)
+        expect((await allocation(allocationId))?.state).toBe('active')
+        if (correction === 'adia') {
+          await continuity.runCycle()
+          const state = await operations.profileState(profileId)
+          expect(state.works.flatMap((entry) => entry.continuity)).toEqual([])
+        }
+      })
+    }
+
     test('leitura não libera a nova base por alocação legada sem metadados nem fatos Auth atuais', async () => {
       const fixture = await seed(),
         current = admission(fixture),
