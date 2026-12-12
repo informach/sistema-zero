@@ -301,3 +301,13 @@ GREENb16074d5dc/QA48999525615:19grupos aprovados. PostgreSQL16/18 confirmaram o 
 P/kids e a exclusão dos blocosD/adult e da faixa, mais a recusa após revogar o SID.40casos/zero
 falhas no stack; log qa-b16074d5dc-historical18.log. A regressão HTTP leve sem identidade também
 confere401 já preservado pelo gamificationActor; não foi necessário mudar o handler.
+
+## Paleta completa — separação da reconciliação em andamento
+Os planos aditivos de curso/faixa foram extraídos para studio-unlock-plan no domínio.
+GetStudioUnlocksService conserva os mesmos leitores, ordem, união, persistência somente quando
+cresce, congelamento obrigatório da faixa e tratamento existente do congelamento de curso.
+37casos/68asserções de serviço/rota passaram antes de integrar a nova porta completa.
+O plano não autoriza nem grava nada. A paleta padrão ainda não usa o contexto nativo;
+a próxima integração deve revalidar dentro da transação de escrita, sem RPC sob trava,
+preservar congelados e incluir somente o pacote pessoal publicado. Não substituir D porP
+nos headers nem usar o snapshot do criador como autoridade atual.

@@ -2,10 +2,13 @@ import { ForbiddenError } from '@sistemazero/core/http'
 import type { Logger } from '@sistemazero/core/logging'
 import { studioEssentialPackage } from '@sistemazero/studio/essential-packages'
 import type { CourseAudience } from '../../domain/course/course'
+import {
+  studioBandUnlockPlan,
+  studioCourseUnlockPlan,
+} from '../../domain/gamification/studio-unlock-plan'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import type {
   StudioBandGrantRepository,
-  StudioBlockGrant,
   StudioUnlockRepository,
 } from '../../domain/ports/studio-unlock-repository.port'
 import type { LearnerBandService } from '../learner-band/learner-band.service'
@@ -84,16 +87,12 @@ export class GetStudioUnlocksService {
     const band =
       audience === 'adult' ? 'realizador' : (readings?.get(userId.toLowerCase())?.ageBand ?? null)
     const pack = studioEssentialPackage(band)
-    const previous = pack
-      ? frozen.find((grant) => grant.band === pack.band && grant.version === pack.version)
-      : null
-    if (pack && accountId && pack.blocks.some((block) => !previous?.blocks.includes(block))) {
+    const plan = studioBandUnlockPlan(pack, frozen)
+    if (accountId && plan.grants.length) {
       // This grant must be confirmed before it can be offered as durable repertoire.
-      await this.essentials.grants.freezeBandGrants({ userId, accountId }, audience, [
-        { band: pack.band, version: pack.version, blocks: [...pack.blocks] },
-      ])
+      await this.essentials.grants.freezeBandGrants({ userId, accountId }, audience, plan.grants)
     }
-    return [...new Set([...frozen.flatMap((grant) => grant.blocks), ...(pack?.blocks ?? [])])]
+    return plan.blocks
   }
 
   /**
@@ -125,37 +124,23 @@ export class GetStudioUnlocksService {
       this.bandRepertoire(userId, audience, accountId),
     ])
 
-    const frozenByCourse = new Map(frozen.map((grant) => [grant.courseId, grant.blocks]))
-    const merged = new Map<string, string[]>(frozenByCourse)
-    const toFreeze: StudioBlockGrant[] = []
+    const plan = studioCourseUnlockPlan(live, frozen)
 
-    for (const { courseId, blocks } of live) {
-      const before = frozenByCourse.get(courseId) ?? []
-      const union = [...new Set([...before, ...blocks])]
-      merged.set(courseId, union)
-      // Só grava o que cresceu — abrir o Estúdio não pode virar um UPDATE por visita.
-      if (union.length > before.length) toFreeze.push({ courseId, blocks: union })
-    }
-
-    if (toFreeze.length > 0) {
+    if (plan.grants.length > 0) {
       try {
-        await this.unlocks.freezeGrants(owner, audience, toFreeze)
+        await this.unlocks.freezeGrants(owner, audience, plan.grants)
       } catch (error) {
         if (error instanceof ForbiddenError) throw error
         // Congelar é proteção contra uma edição FUTURA do currículo; falhar aqui não
         // pode custar a paleta de agora.
         this.logger.error('studio_unlocks.freeze_failed', {
           userId,
-          courses: toFreeze.length,
+          courses: plan.grants.length,
           error: error instanceof Error ? error.message : String(error),
         })
       }
     }
 
-    const blocks = new Set<string>(essential)
-    for (const list of merged.values()) {
-      for (const type of list) blocks.add(type)
-    }
-    return { blocks: [...blocks] }
+    return { blocks: [...new Set([...essential, ...plan.blocks])] }
   }
 }
