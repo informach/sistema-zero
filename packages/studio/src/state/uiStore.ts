@@ -90,6 +90,8 @@ interface UIStore {
    * sessão (nada vai ao projeto), escrita com `setState` pelas partes do Inventor.
    */
   trialRun: import('../preview/trialRun').TrialRun | null
+  /** As peças do teste, registradas pelo painel de blocos (que já carrega o gerador). */
+  testeDaParte: import('../preview/trialRun').TesteDaParte | null
   /**
    * Pedidos do palco da Cena Viva ao editor de blocos (a casa de um personagem, o escolhido, a cena
    * do começo; `official-extensions/cena-viva/stageRequests.ts`), já conferidos pela prévia, em
@@ -160,6 +162,7 @@ export function createUIStore(): StoreApi<UIStore> {
     measuring: false,
     investigating: false,
     trialRun: null,
+    testeDaParte: null,
     cenaStageRequests: [],
     cenaStageEditorOpen: false,
     cenaRodadas: 0,

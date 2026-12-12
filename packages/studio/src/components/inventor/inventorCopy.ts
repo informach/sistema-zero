@@ -15,6 +15,7 @@ export const INVENTOR_COPY = {
     tirar: (nome: string) => `Tirar a parte ${nome}`,
     conta: (feitas: number, total: number) => `${feitas} de ${total} feitas`,
     porPilha: (nome: string) => `Pôr a pilha escolhida na parte ${nome}`,
+    semBlocos: 'Abra os blocos do projeto para pôr pilhas e testar a parte.',
     semPilha: 'Escolha um bloco de uma pilha de Eventos ou de Laços e toque em + de novo.',
     pilhaPosta: (pilha: string, parte: string) => `“${pilha}” entrou na parte ${parte}.`,
     testar: (nome: string) => `Testar só ${nome}`,

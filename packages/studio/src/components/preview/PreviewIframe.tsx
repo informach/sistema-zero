@@ -495,27 +495,17 @@ export function PreviewIframe(): JSX.Element {
   const sourceIdentity = `${projectId}:${sourceVersion}`
   const debouncedHtml = useDebounced(html, 800, sourceIdentity)
   const debouncedCss = useDebounced(css, 800, sourceIdentity)
-  // O teste da parte é baixado só quando a criança testa (fora da abertura do modo Blocos).
-  const [trialJs, setTrialJs] = useState<string | null>(null)
+  // O teste vem do painel de blocos (`testeDaParte`), que já carrega o gerador.
+  const testeDaParte = useUIStore((s) => s.testeDaParte)
   // biome-ignore lint/correctness/useExhaustiveDependencies: `js` muda quando os blocos mudam: o teste é refeito
-  useEffect(() => {
-    if (!trialRun || trialRun.projectId !== projectId) {
-      setTrialJs(null)
-      return
-    }
-    let vivo = true
-    void import('../../preview/trialRun').then(({ scriptDoTeste }) => {
-      if (!vivo) return
-      const teste = scriptDoTeste(
-        javaScriptProject(projectStore.getState().project),
-        trialRun.rootIds,
-      )
-      setTrialJs('js' in teste ? teste.js : null)
-    })
-    return () => {
-      vivo = false
-    }
-  }, [trialRun, projectId, projectStore, js])
+  const trialJs = useMemo(() => {
+    if (!trialRun || trialRun.projectId !== projectId || !testeDaParte) return null
+    const teste = testeDaParte.script(
+      javaScriptProject(projectStore.getState().project),
+      trialRun.rootIds,
+    )
+    return 'js' in teste ? teste.js : null
+  }, [trialRun, projectId, projectStore, testeDaParte, js])
   const debouncedJs = useDebounced(trialJs ?? js, 800, sourceIdentity)
   const debouncedIds = useDebounced(installedIds, 800, sourceIdentity)
   const debouncedExtraFiles = useDebounced(extraFiles, 800, sourceIdentity)

@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createEmptyProject } from '#core'
 import { generateProjectFilesWithMap } from '#generators'
 import type { SZIRV2 } from '#ir'
+import { scriptDoTeste } from '../../preview/trialRun'
 import { blockGenerationInput } from '../../state/blockGenerationInput'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
@@ -88,6 +89,12 @@ describe('as partes do projeto do Inventor', () => {
       JSON.stringify([{ nome: 'Drones', estado: 'todo', pilhas: ['pilha-drone'] }]),
     )
     const stores = palco(true, projetoComPilhas())
+    // O painel de blocos registra as peças do teste (aqui, sem bancada: nenhum bloco escolhido).
+    act(() =>
+      stores.ui.setState({
+        testeDaParte: { script: scriptDoTeste, pilhaEscolhida: () => null, acender: () => {} },
+      }),
+    )
     fireEvent.click(screen.getByRole('button', { name: 'Testar só Drones' }))
     await waitFor(() => expect(stores.ui.getState().trialRun !== null).toBe(true))
     expect(stores.ui.getState().trialRun).toEqual({

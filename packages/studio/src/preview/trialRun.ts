@@ -59,6 +59,17 @@ export function filtrarParaTeste(ir: SZIRV2, rootIds: readonly string[]): SZIRV2
   }
 }
 
+/**
+ * As peças do teste da parte que o painel de blocos registra no `uiStore` (`testeDaParte`): ele já
+ * carrega o gerador, então a prévia e as partes usam o teste sem pôr o gerador na abertura do modo
+ * Blocos (o teto de arquivos de `initialBundleBudget.test.ts`).
+ */
+export interface TesteDaParte {
+  script: typeof scriptDoTeste
+  pilhaEscolhida: () => { id: string; titulo: string } | null
+  acender: (ids: readonly string[]) => void
+}
+
 /** Por que a parte não pode ser testada sozinha neste projeto. */
 export type MotivoSemTeste = 'sem-blocos' | 'inline' | 'multiplayer' | 'diferente' | 'sem-pilhas'
 
