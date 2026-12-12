@@ -113,10 +113,13 @@ Cada opção tem o desenho da faixa (o `Interruptor`) e uma frase curta do que f
 
 - **O Aprender mostra a lista das trilhas da faixa**, sem mapa aberto e sem o seletor "Ver como caminho / Lista". O mapa e esse seletor ficam só na página da trilha.
 - **O desafio é a última trilha da lista**, com o selo "Desafio · faixa seguinte" e "XP em dobro". O Realizador não tem desafio.
-- **Layout em duas colunas desde o topo:**
-  - à esquerda, o "Para fazer" e a lista das trilhas;
-  - à direita, a liga, "Para relembrar" e "Como aprender";
-  - o recado "Para o adulto" (a ordem é uma sugestão) fica só na página da trilha.
+- **O Aprender tem uma coluna só, em todas as faixas, nesta ordem:**
+  1. o título e, nas faixas que têm, "Como aprender" como uma faixa curta que pode ser recolhida;
+  2. "Para fazer";
+  3. as trilhas da faixa, com a em andamento primeiro e o desafio por último;
+  4. "Para relembrar" no fim, só quando houver: as trilhas das faixas anteriores em linhas compactas, clicáveis, com o andamento.
+- **A liga vai para o Início**, junto com as missões e a sequência de dias.
+- **O recado "Para o adulto"** (a ordem é uma sugestão) fica só na página da trilha.
 - **Missões do dia só no Início, nunca no Aprender.**
   - **Têm no Início:** Explorador, Construtor, Inventor e Arquiteto. O Arquiteto passa a ter, num cartão compacto.
   - **Não têm:** Faísca, porque o Início já é uma sequência guiada com o adulto. Visionário e Realizador também não, porque o Guia pede autonomia e objetivos próprios; o Início deles mostra o projeto em andamento e o próximo passo.
