@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "key": "olitef-inventor-avancado",
+  "title": "Educação financeira • Inventor • Avançado",
+  "internalAlignment": "OLITEF2027",
+  "state": "proposta-editorial-sem-publicacao",
+  "ageBand": "inventor",
+  "difficultyWithinBand": "advanced",
+  "examLevelDeterminedBy": "matricula-escolar",
+  "existingActivityReferences": [
+    {
+      "key": "porcentagem-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Mudanças percentuais",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["porcentagem"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Porcentagens e bases de comparação",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Exige justificar por que variações percentuais iguais com bases diferentes não se anulam; a explicação da estrutura vai além de executar as contas.",
+        "objective": "Distinguir aumento, desconto e mudanças sucessivas.",
+        "prerequisites": [
+          "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["porcentagem-3"],
+      "band": "inventor",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "porcentagem-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Porcentagens de trás para frente",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-01.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["porcentagem"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Porcentagens e bases de comparação",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Recupera bases desconhecidas e justifica o procedimento inverso de uma variação, distinguindo taxa, fator multiplicativo e valor inicial.",
+        "objective": "Recuperar bases desconhecidas e verificar resultados percentuais.",
+        "prerequisites": [
+          "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["porcentagem-4"],
+      "band": "inventor",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.porcentagem",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Dois descontos e uma armadilha",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-03.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["porcentagem"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Porcentagens e bases de comparação",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Compara descontos sucessivos com um desconto único, explica a mudança de base e testa o efeito de inverter a ordem; precisa justificar uma conclusão sobre a composição.",
+        "objective": "Investigue se 20% e depois 10% é igual a 30% de uma vez. Depois descubra se existe alguma ordem que muda o resultado.",
+        "prerequisites": [
+          "Relacionar fração, razão e porcentagem e identificar a quantidade usada como base."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["porcentagem-5"],
+      "band": "inventor",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.precos",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "A embalagem maior compensa sempre?",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-03.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["precos"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Comparação de preços e custo de uso",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Constrói um contraexemplo e um caso favorável para a compra de uma embalagem maior, usando custo por unidade para justificar os limites da regra intuitiva.",
+        "objective": "Encontre um caso em que a embalagem maior sai mais cara por unidade. Depois descreva o que faz isso acontecer.",
+        "prerequisites": [
+          "Operar com valores monetários e distinguir quantidade, unidade e custo total."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["precos-5"],
+      "band": "inventor",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.orcamento",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "A meta que cabe no mês",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-inventor-03.json",
+      "sourceLibrary": "missao-saber-acervo-inventor",
+      "skills": ["orcamento"],
+      "classification": {
+        "ageBand": "inventor",
+        "topic": "Orçamento, metas e restrições",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Cria planos para uma mesma meta, coordena contribuição e prazo e adapta o modelo a um imprevisto; toma decisões sob restrições explícitas.",
+        "objective": "Monte duas formas de juntar o mesmo valor em prazos diferentes e descubra o que muda para quem guarda.",
+        "prerequisites": [
+          "Distinguir entradas, despesas, reservas e períodos; registrar valores sem duplicá-los."
+        ],
+        "supports": [
+          "Ler os enunciados em voz alta ou ampliar sua apresentação, sem indicar a resposta.",
+          "Usar papel, desenhos ou materiais para registrar o raciocínio; ditar a explicação a alguém que a registre fielmente.",
+          "Salvar, fazer pausas e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["orcamento-5"],
+      "band": "inventor",
+      "from": "advanced",
+      "to": "advanced"
+    }
+  ],
+  "coverageTopics": [
+    "dinheiro",
+    "pagamentos",
+    "necessidades",
+    "orcamento",
+    "precos",
+    "metas",
+    "porcentagem",
+    "descontos",
+    "juros-simples",
+    "juros-compostos",
+    "credito",
+    "inflacao",
+    "selic",
+    "pib",
+    "poupar",
+    "risco",
+    "renda-fixa",
+    "indexadores",
+    "poupanca",
+    "titulos-publicos",
+    "cdb",
+    "garantias",
+    "acoes",
+    "bolsa",
+    "digital",
+    "prova"
+  ],
+  "gapsNeedAuthoring": [
+    "dinheiro e sistema financeiro",
+    "Selic e PIB",
+    "produtos e garantias em profundidade própria da faixa"
+  ],
+  "note": "A presença na curadoria não confirma disponibilidade publicada nem cobertura integral. Revisar os itens e sua relação com o curso antes de importar; fontes com soluções não são conteúdo público.",
+  "authoringState": "reaproveitamento-parcial-e-complementacao"
+}

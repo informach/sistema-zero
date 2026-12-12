@@ -1,0 +1,1409 @@
+[engaging, energetic, conversational voice] Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Quantidade de cédulas e valor monetário são grandezas distintas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma carteira recebeu uma nota maior e perdeu várias menores. Podemos concluir que seu valor aumentou só contando as notas? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A meta da Selic é decidida pelo Copom no Banco Central.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um banco comercial oferece um CDB. Ele pode decidir a meta nacional da Selic por oferecer esse título? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O custo de uma oferta inclui o conjunto e aquilo a que se renuncia.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um anúncio oferece um brinde de que a personagem não precisa, mas aumenta o total. Qual comparação ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem tem 100 e já comprometeu 50. Uma nova compra custa 55. Sem nova entrada, qual conclusão vale?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Depois do compromisso restam 50; a nova compra supera esse valor em 5.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem tem 120 e já comprometeu 60. Uma nova compra custa 70. Sem nova entrada, qual conclusão vale?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Depois do compromisso restam 60; a nova compra supera esse valor em 10.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O pacote de 2 itens custa 69 reais; uma unidade custa 35. A personagem precisa de um único item e não dará uso ao outro. Qual justificativa considera o objetivo?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O pacote custa 69, que é maior que 35. A necessidade é de apenas uma unidade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O pacote de 2 itens custa 79 reais; uma unidade custa 40. A personagem precisa de um único item e não dará uso ao outro. Qual justificativa considera o objetivo?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O pacote custa 79, que é maior que 40. A necessidade é de apenas uma unidade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O plano atingia uma meta de 100 com 20 iniciais e depósitos de 20. O preço aumentou 20, e os depósitos ficaram iguais. O que o plano exige?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O plano atingia uma meta de 110 com 20 iniciais e depósitos de 25. O preço aumentou 25, e os depósitos ficaram iguais. O que o plano exige?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas coleções têm 80 e 160 itens. Separamos metade de cada uma. Qual comparação está correta?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A relação metade fica igual, mas a base da segunda coleção é o dobro.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas coleções têm 120 e 240 itens. Separamos metade de cada uma. Qual comparação está correta?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um item deR$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use os fatores 1.1 e 0.9. As bases das duas mudanças são diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um item deR$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?
+
+[long pause]
+
+[engaging, energetic, conversational voice] As mesmas fichas compram menos itens equivalentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A referência de juros não é a taxa obrigatória de todo empréstimo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O valor nominal pode variar por volume, preços ou ambos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A adequação depende da situação e das condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Crédito e mercado são fontes diferentes de risco.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um título tem proteção de crédito e pode variar de preço antes do vencimento. Qual frase distingue os riscos? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A regra contratada e o preço de saída antecipada são aspectos distintos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um título prefixado foi vendido antes do vencimento. Podemos prometer sempre o valor projetado para o vencimento? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Sem período e condições equivalentes, os números não respondem à comparação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas aplicações acompanham referências diferentes. Qual dado é necessário para comparar um período passado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe?
+
+[long pause]
+
+[engaging, energetic, conversational voice] As condições e o patamar da Selic precisam ser considerados.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma frase diz que a poupança sempre remunera pela mesma parcela adicional, em qualquer cenário da Selic. Qual problema existe? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Reserva, Selic, Prefixado e outros têm características que devem ser distinguidas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Identificar o emissor e a natureza do compromisso esclarece as siglas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] RDC e CDB aparecem em dois cartões. Qual relação ajuda a distingui-los? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O canal da compra não define a cobertura.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma participação pagou 6 de distribuição. O preço de venda e o valor pago não foram informados. O que podemos concluir?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O retorno total depende também da variação de preço e dos custos aplicáveis.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma participação pagou 8 de distribuição. O preço de venda e o valor pago não foram informados. O que podemos concluir?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Os nomes se relacionam ao tipo de ativos e à estrutura dos produtos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um fundo está ligado a ativos imobiliários e outro ao agronegócio. Quais nomes ajudam a distinguir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Código e urgência não devem substituir verificação; o estudo não exige transação real.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma mensagem promete ganho certo, exige segredo e pede um código. Como continuar com segurança? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Depois de acertar um exemplo conhecido, como conferir compreensão?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Aplicar em outra situação ajuda a distinguir compreensão e memorização.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Depois de acertar um exemplo conhecido, como conferir compreensão? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma instituição é supervisora, e outra oferece um produto financeiro. Exercem necessariamente a mesma função?
+
+[long pause]
+
+[engaging, energetic, conversational voice] CVM acompanha o mercado de valores mobiliários; Banco Central e outros supervisores têm campos próprios.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma instituição é supervisora, e outra oferece um produto financeiro. Exercem necessariamente a mesma função? Não. Supervisão e oferta de serviços são funções diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?
+
+[long pause]
+
+[engaging, energetic, conversational voice] TR significa Taxa Referencial; CDI e IPCA têm outras funções.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%? Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Poder retirar não significa receber integralmente um ciclo ainda não encerrado.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença? Não. É preciso separar aporte novo e rendimento.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um título IPCA+ é vendido antes do vencimento. O nome garante um preço de venda sempre crescente?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Selic acompanha uma referência de juros; Prefixado tem taxa definida; IPCA+ combina inflação e taxa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um título IPCA+ é vendido antes do vencimento. O nome garante um preço de venda sempre crescente? Não. A venda antecipada pode ter oscilação de preço.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um pagamento mensal devolve parte do investimento e inclui rendimentos. Podemos chamar tudo de juro perpétuo?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Educa+ organiza pagamentos por cinco anos; RendA+, por vinte anos, a partir de uma data.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um pagamento mensal devolve parte do investimento e inclui rendimentos. Podemos chamar tudo de juro perpétuo? Não. O fluxo inclui devolução do capital e tem duração prevista.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler? Não. Ainda é preciso conferir regras, disponibilidade e demais condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um produto tem o nome de um setor econômico. Isso dispensa conhecer emissor, prazo e regra?
+
+[long pause]
+
+[engaging, energetic, conversational voice] LCI se liga ao setor imobiliário; LCA, ao agronegócio, como títulos de instituições financeiras.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um produto tem o nome de um setor econômico. Isso dispensa conhecer emissor, prazo e regra? Não. O setor ligado ao título não substitui as condições do produto.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um material usa FGC e FGCoop como nomes intercambiáveis. Qual revisão precisa fazer?
+
+[long pause]
+
+[engaging, energetic, conversational voice] RDC é depósito cooperativo; RDB é depósito bancário; cooperativas têm mecanismo próprio, o FGCoop.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um material usa FGC e FGCoop como nomes intercambiáveis. Qual revisão precisa fazer? Distinguir os mecanismos e consultar as regras de cada um.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O canal de venda não transforma toda aplicação em produto coberto pelo FGC.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado? Não. A cobertura ordinária soma créditos elegíveis por instituição ou conglomerado, observadas as demais regras.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um fundo recebeu rendimento no mês anterior. Isso prova que distribuirá sempre o mesmo valor?
+
+[long pause]
+
+[engaging, energetic, conversational voice] FII se liga a ativos imobiliários; Fiagro, às cadeias do agronegócio.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um fundo recebeu rendimento no mês anterior. Isso prova que distribuirá sempre o mesmo valor? Não. Uma distribuição passada não cria uma promessa de valor fixo futuro.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um certificado representa um ativo do exterior. Podemos deduzir todos os riscos apenas pela sigla BDR?
+
+[long pause]
+
+[engaging, energetic, conversational voice] ETF busca acompanhar um índice; BDR representa ativo do exterior negociado por certificado no Brasil.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um certificado representa um ativo do exterior. Podemos deduzir todos os riscos apenas pela sigla BDR? Não. As características dependem do ativo representado e das condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma empresa distribuiu resultado uma vez. Isso permite prometer um pagamento igual todo mês?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O retorno de uma participação pode envolver variação de preço e distribuições, além de custos pertinentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma empresa distribuiu resultado uma vez. Isso permite prometer um pagamento igual todo mês? Não. A distribuição observada não é promessa de pagamento fixo futuro.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??
+
+[long pause]
+
+[engaging, energetic, conversational voice] O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Saldo e meio de pagamento são informações diferentes. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Crédito usado cria compromisso de pagamento. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??
+
+[long pause]
+
+[engaging, energetic, conversational voice] A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O brinde precisa ser avaliado junto do custo completo. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma despesa recorrente pode mudar de valor. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Frete pode alterar a comparação entre duas ofertas. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??
+
+[long pause]
+
+[engaging, energetic, conversational voice] O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um plano pode ser revisto se preço ou recursos mudarem. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Uma parte de qual total??
+
+[long pause]
+
+[engaging, energetic, conversational voice] Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A quantidade correspondente a uma porcentagem depende da base. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mudanças sucessivas podem usar bases diferentes. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: O valor inicial como referência?
+
+[long pause]
+
+[engaging, energetic, conversational voice] No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Montante é capital mais juros acumulados. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um aporte é dinheiro novo colocado na aplicação. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Amortização é devolução do principal. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??
+
+[long pause]
+
+[engaging, energetic, conversational voice] Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Rendimento nominal positivo não garante maior poder de compra. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A Selic influencia juros, mas não fixa sozinha cada preço. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O PIB sozinho não mostra a distribuição da renda. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Investir envolve condições e riscos que precisam ser conhecidos. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Crédito, mercado e liquidez são fatores diferentes de risco. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No pós-fixado, a regra é conhecida e o resultado acompanha uma referência. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?
+
+[long pause]
+
+[engaging, energetic, conversational voice] IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.
+
+[long pause]
+
+[engaging, energetic, conversational voice] 100% do CDI significa acompanhar a referência contratada, não dobrar o capital. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A data de aniversário influencia o crédito de rendimento da poupança. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Os títulos podem ter regras e fluxos de pagamento diferentes. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??
+
+[long pause]
+
+[engaging, energetic, conversational voice] CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Debênture é dívida; ação é participação societária. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Créditos cobertos do mesmo conglomerado são considerados em conjunto. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Retorno considera variação de preço e distribuições, quando houver. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] É preciso conhecer os ativos de um fundo, não apenas seu nome. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pressão por segredo ou código de segurança exige interromper e verificar. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.
+
+[long pause]
+
+[engaging, energetic, conversational voice] É útil rever o conceito e tentar outra situação depois de um erro. Observe a função dos termos e as condições da situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual relação está correta?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um quadro mostra Banco Central, CVM, Susep e Previc em campos diferentes. Podemos trocar todos os nomes sem mudar a informação? Não. É preciso relacionar cada instituição ao seu campo de atuação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão usa CDI como referência de juros; outro usa IPCA ligado à inflação. Os dois respondem à mesma pergunta? Não. É preciso identificar a função da referência antes de comparar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido? Não. Acesso ao recurso e momento do rendimento são aspectos diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão tem taxa definida; outro acompanha uma referência que pode mudar. Os valores futuros são conhecidos do mesmo modo? Não. Uma regra prefixada e uma pós-fixada dependem de informações diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O quadro de consulta mostra pagamentos por 5 anos no Educa+e 20 no RendA+. São fluxos com a mesma duração? Não. Os períodos são diferentes; consulte o quadro para relacionar nome e fluxo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um material informa que o Tesouro Reserva tem condições próprias e janelas de manutenção. Podemos dizer que nunca existe uma interrupção? Não. Uma disponibilidade ampla ainda precisa respeitar as condições informadas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão representa LCI e outro representa propriedade de uma casa. Eles significam a mesma relação? Não. Um título financeiro não é a propriedade direta do imóvel.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão de cooperativa diz RDC. Outro de depósito bancário diz RDB. Podemos tratar a troca de letras como informação irrelevante? Não. Os nomes representam produtos e contextos diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária? Não. A cobertura depende do produto, da instituição e das regras.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um fundo se liga a ativos imobiliários e outro às cadeias do agronegócio. Precisamos olhar a carteira para compreender sua proposta? Sim. O nome ajuda a classificar, mas a carteira e as condições precisam ser conhecidas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um ETF acompanha índice de renda fixa, e outro acompanha ações. A palavra ETF torna as duas carteiras iguais? Não. É preciso saber qual índice e quais ativos estão sendo acompanhados.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total? Não. É necessário incluir a distribuição recebida.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A moeda facilita combinar trocas que não ocorreriam diretamente.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Os serviços e as instituições não são intercambiáveis.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O contexto altera a prioridade; o objeto não define sozinho a necessidade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Entraram 100 reais e saíram 50. Depois entrou mais 5. Quanto ficou?
+
+[long pause]
+
+[engaging, energetic, conversational voice] 100 − 50 + 5 = 55. O segundo movimento é uma entrada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Entraram 120 reais e saíram 60. Depois entrou mais 10. Quanto ficou?
+
+[long pause]
+
+[engaging, energetic, conversational voice] 120 − 60 + 10 = 70. O segundo movimento é uma entrada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O mesmo item custa 35 reais mais 9 de entrega em A. Em B custa 46 com entrega incluída. Quantos reais A custa a menos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A custa 44; B custa 46. A diferença é 2.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O mesmo item custa 40 reais mais 10 de entrega em A. Em B custa 52 com entrega incluída. Quantos reais A custa a menos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A custa 50; B custa 52. A diferença é 2.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A meta é de 100. Já existem 20. Em cada rodada serão guardados mais 20, sem juros. Quantas novas rodadas completas são necessárias?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Faltam 80; 3 rodadas não bastam e 4 atingem a meta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A meta é de 110. Já existem 20. Em cada rodada serão guardados mais 25, sem juros. Quantas novas rodadas completas são necessárias?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Faltam 90; 3 rodadas não bastam e 4 atingem a meta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma coleção tem 80. A metade será separada. Quantos ficam nessa metade?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas partes de 40 formam o total 80.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma coleção tem 120. A metade será separada. Quantos ficam nessa metade?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas partes de 60 formam o total 120.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um item custa 180 reais à vista ou 4 parcelas de 50. Qual é o custo adicional nominal do parcelamento?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Total parcelado 200; subtraia 180. A conta não determina a taxa efetiva mensal.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um item custa 200 reais à vista ou 4 parcelas de 60. Qual é o custo adicional nominal do parcelamento?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Total parcelado 240; subtraia 200. A conta não determina a taxa efetiva mensal.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Juros e preços se relacionam, mas são variáveis distintas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?
+
+[long pause]
+
+[engaging, energetic, conversational voice] É preciso outra informação para examinar a distribuição.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O crescimento veio de dinheiro colocado, não de rendimento.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A necessidade de uso exclui uma opção com prazo incompatível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A regra diz 100% de um indicador que muda. O que é conhecido antes?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Pós-fixado não significa ausência de regra.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A função de cada indicador precisa ser identificada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um relatório mistura IPCA, Selic e CDI como se fossem todos índices de inflação. Como corrigir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A regra usa o período e o menor saldo; é necessário observar as condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Educa+ tem desenho próprio; não garante vaga em faculdade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Dívida e participação societária são relações diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma participação custou 50, distribuiu 6 e foi vendida por 46. Qual o resultado bruto, sem custos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Some venda e distribuição; subtraia o valor pago. Conte cada fluxo uma vez.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma participação custou 60, distribuiu 8 e foi vendida por 56. Qual o resultado bruto, sem custos?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O ETF procura acompanhar uma referência; ainda tem custos e riscos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma cobrança recorrente pode mudar o total e a adequação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A resposta precisa ter significado e unidade coerentes com o pedido.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um quadro mostra Banco Central, CVM, Susep e Previc em campos diferentes. Podemos trocar todos os nomes sem mudar a informação?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Explique qual dado ou função sustenta a resposta da situação anterior.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão usa CDI como referência de juros; outro usa IPCA ligado à inflação. Os dois respondem à mesma pergunta?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão tem taxa definida; outro acompanha uma referência que pode mudar. Os valores futuros são conhecidos do mesmo modo?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O quadro de consulta mostra pagamentos por 5 anos no Educa+e 20 no RendA+. São fluxos com a mesma duração?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um material informa que o Tesouro Reserva tem condições próprias e janelas de manutenção. Podemos dizer que nunca existe uma interrupção?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão representa LCI e outro representa propriedade de uma casa. Eles significam a mesma relação?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão de cooperativa diz RDC. Outro de depósito bancário diz RDB. Podemos tratar a troca de letras como informação irrelevante?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um fundo se liga a ativos imobiliários e outro às cadeias do agronegócio. Precisamos olhar a carteira para compreender sua proposta?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um ETF acompanha índice de renda fixa, e outro acompanha ações. A palavra ETF torna as duas carteiras iguais?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Banco Central. Supervisiona seu campo financeiro; o Copom, no Banco Central, decide a meta da Selic.
+
+[long pause]
+
+[engaging, energetic, conversational voice] CVM. Acompanha o mercado de valores mobiliários.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Susep. Atua com seguros e previdência complementar aberta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Previc. Atua com previdência complementar fechada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Selic. Referência de juros. Sua meta é decidida pelo Copom.
+
+[long pause]
+
+[engaging, energetic, conversational voice] CDI. Referência ligada aos juros de operações entre instituições financeiras.
+
+[long pause]
+
+[engaging, energetic, conversational voice] IPCA. Índice de inflação: acompanha preços por uma metodologia.
+
+[long pause]
+
+[engaging, energetic, conversational voice] IGP-M. Outro índice de inflação, com metodologia diferente da do IPCA.
+
+[long pause]
+
+[engaging, energetic, conversational voice] TR. Significa Taxa Referencial; aparece em regras como a da poupança.
+
+[long pause]
+
+[engaging, energetic, conversational voice] PIB. Produção final de bens e serviços em um território e período.
+
+[long pause]
+
+[engaging, energetic, conversational voice] CDB. Dívida de um banco: conhecer emissor, regra, prazo e condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] RDB. Recibo de Depósito Bancário. Não é a mesma sigla que RDC.
+
+[long pause]
+
+[engaging, energetic, conversational voice] RDC. Recibo de Depósito Cooperativo, ligado à cooperativa de crédito.
+
+[long pause]
+
+[engaging, energetic, conversational voice] LCI. Letra de crédito ligada ao setor imobiliário; não é a propriedade de uma casa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] LCA. Letra de crédito ligada ao agronegócio; não é participação direta numa fazenda.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Debênture. Dívida da empresa emissora. O comprador é credor, não vira sócio por esse título.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Selic. Título público com referência ligada à Selic.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Prefixado. Título público com taxa definida na contratação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro IPCA+. Combina inflação e taxa real, conforme as regras do título.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Educa+. Organiza pagamentos mensais por cinco anos, a partir de uma data. Não garante matrícula.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro RendA+. Organiza pagamentos mensais por vinte anos, a partir de uma data. Não é renda eterna.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Tesouro Reserva. Tem condições próprias de remuneração e acesso; não confundir com todos os demais títulos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Poupança. Produto com regra de remuneração e data de crédito de rendimento; diferente do hábito de poupar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] FGC. Protege créditos e produtos elegíveis, dentro das condições e dos limites. Não cobre todo investimento.
+
+[long pause]
+
+[engaging, energetic, conversational voice] FGCoop. Mecanismo de proteção das cooperativas, com regras próprias. Não trocar pelo nome FGC.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ação. Participação numa empresa. Pode variar de preço e não promete ganho fixo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Dividendos. Distribuições de resultados quando realizadas; não são juro fixo mensal garantido.
+
+[long pause]
+
+[engaging, energetic, conversational voice] FII. Fundo ligado a ativos imobiliários. Conhecer carteira, riscos e condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Fiagro. Fundo ligado às cadeias do agronegócio. Conhecer carteira, riscos e condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] ETF. Fundo que busca acompanhar um índice; há índices de ações e de renda fixa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] BDR. Certificado negociado no Brasil que representa ativo do exterior. Ler o que ele representa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] B3. Instituição que organiza ambientes de negociação. Não é o mesmo que o Ibovespa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ibovespa. Índice de uma carteira definida por metodologia; não é a própria bolsa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma peça.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora, escolha onde a peça vai ficar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O que mudou? Mostre o antes e o depois.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre o que sustenta sua escolha. Você pode falar, apontar ou desenhar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora há outra situação. Veja o que mudou antes de escolher de novo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Olhe o começo das duas tabelas. O que você acha que vai mudar?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Compare a mesma cesta. O que o dinheiro consegue comprar?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Quando o recurso será necessário? Olhe quando cada opção permite usar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Veja o que a personagem precisa. Compare a quantidade e a entrega.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Olhe os dois cartões. Um é empréstimo. O outro é participação.

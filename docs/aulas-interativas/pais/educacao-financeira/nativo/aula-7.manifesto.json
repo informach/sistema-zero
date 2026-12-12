@@ -1,0 +1,72 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador-responsaveis",
+  "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-7",
+  "title": "Entender a economia",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A taxa de referência e o Copom",
+      "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1",
+        "ponte-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Produção não conta toda a história",
+      "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2",
+        "ponte-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    }
+  ]
+}

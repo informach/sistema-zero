@@ -1,5 +1,7 @@
 # Construtor(a)
 
+[Educação financeira](educacao-financeira/README.md): curso em vídeo para 9 a 10 anos, com relações entre imagens, tabelas e contas, três bibliotecas de prática e simulado.
+
 Gênero do posto: tiro espacial. Organização conforme a [Jornada do Criador](../../jornada-do-criador.md). A trilha começa pela Nave 2D e depois transfere as regras para a Patrulha 3D.
 
 | Papel | Curso | Autoria local |

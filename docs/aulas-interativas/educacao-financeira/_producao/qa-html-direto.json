@@ -1,0 +1,92 @@
+[
+  {
+    "profile": "faisca",
+    "path": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\apostilas\\faisca.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 18,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 194,
+    "errors": []
+  },
+  {
+    "profile": "explorador",
+    "path": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\apostilas\\explorador.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 34,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 197,
+    "errors": []
+  },
+  {
+    "profile": "construtor",
+    "path": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\apostilas\\construtor.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 32,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 191,
+    "errors": []
+  },
+  {
+    "profile": "inventor",
+    "path": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\apostilas\\inventor.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 57,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 195,
+    "errors": []
+  },
+  {
+    "profile": "arquiteto",
+    "path": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\apostilas\\arquiteto.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": []
+  },
+  {
+    "profile": "visionario",
+    "path": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\apostilas\\visionario.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": []
+  },
+  {
+    "profile": "realizador",
+    "path": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\apostilas\\realizador.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": []
+  },
+  {
+    "profile": "realizador-responsaveis",
+    "path": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\apostilas\\realizador-responsaveis.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 28,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 195,
+    "errors": []
+  },
+  {
+    "profile": "realizador-educadores",
+    "path": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\apostilas\\realizador-educadores.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 28,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 173,
+    "errors": []
+  }
+]

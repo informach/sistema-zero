@@ -1,0 +1,82 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-faisca",
+  "lessonSlug": "educacao-financeira-faisca-aula-1",
+  "title": "O dinheiro nas trocas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dinheiro nas trocas\n\nReconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a01-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Como um pagamento muda o saldo\n\nAcompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a01-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "consulta",
+      "content": {
+        "kind": "materials",
+        "title": "Apostila do curso",
+        "items": [],
+        "bookPreview": true
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Dinheiro nas trocas",
+      "objective": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1",
+        "ponte-1",
+        "consulta"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Como um pagamento muda o saldo",
+      "objective": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2",
+        "ponte-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    }
+  ]
+}

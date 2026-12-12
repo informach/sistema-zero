@@ -1,5 +1,7 @@
 # Faísca
 
+[Educação financeira](educacao-financeira/README.md): curso em vídeo para 5 a 6 anos, com apostila predominantemente visual, prática oral e concreta em três dificuldades e desafio de compreensão.
+
 Promessa do posto: **Eu faço o jogo lembrar e decidir.** Gênero: aventura de coleta e decisão, em blocos com Jogo 2D e Jogo 3D.
 
 | Papel | Curso | Estado da autoria local |

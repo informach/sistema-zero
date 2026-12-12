@@ -1,0 +1,1072 @@
+{
+  "schemaVersion": 1,
+  "key": "olitef-visionario-intermediario",
+  "title": "Educação financeira • Visionário • Intermediário",
+  "internalAlignment": "OLITEF2027",
+  "state": "proposta-editorial-sem-publicacao",
+  "ageBand": "visionario",
+  "difficultyWithinBand": "intermediate",
+  "examLevelDeterminedBy": "matricula-escolar",
+  "existingActivityReferences": [
+    {
+      "key": "modelos-financeiros-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Crescer por soma ou por fator",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["modelos-financeiros"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Modelos financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue crescimento por soma e por fator, interpreta as fórmulas e coordena taxa e tempo para comparar montantes. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Distinguir modelos lineares (juros simples, parcelas fixas) de exponenciais (juros compostos) e escrever suas fórmulas.",
+        "prerequisites": [
+          "Interpretar porcentagens, potências e expressões algébricas; distinguir valor inicial, taxa e período."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "modelos-financeiros-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Ler os parâmetros",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["modelos-financeiros"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Modelos financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona parâmetros a significados do contexto e articula custo, receita e crescimento para interpretar alterações no modelo. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Interpretar taxa, prazo, valor inicial e valor fixo numa fórmula ou num gráfico.",
+        "prerequisites": [
+          "Interpretar porcentagens, potências e expressões algébricas; distinguir valor inicial, taxa e período."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["modelos-financeiros-1"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "modelos-financeiros-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Comparar modelos",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["modelos-financeiros"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Modelos financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena datas e modelos diferentes, determina pontos de empate e relaciona desigualdades aos intervalos de decisão. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Achar o ponto em que duas opções se igualam e decidir qual é melhor em cada faixa.",
+        "prerequisites": [
+          "Interpretar porcentagens, potências e expressões algébricas; distinguir valor inicial, taxa e período."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["modelos-financeiros-2"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "modelos-financeiros-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Taxas equivalentes",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["modelos-financeiros"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Modelos financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Converte taxas por fatores compostos e reconstrói o valor efetivamente financiado para identificar uma taxa embutida. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Converter taxas entre períodos e reconhecer taxas nominais e efetivas.",
+        "prerequisites": [
+          "Interpretar porcentagens, potências e expressões algébricas; distinguir valor inicial, taxa e período."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["modelos-financeiros-3"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "equivalencia-temporal-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Valor hoje, valor depois",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["equivalencia-temporal"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Dinheiro em datas diferentes",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona valor, taxa e prazo, inverte o crescimento para obter valor presente e compara opções numa mesma data. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Levar valores para o futuro e trazer para o presente com uma taxa de juros.",
+        "prerequisites": [
+          "Calcular porcentagens e potências; localizar entradas e saídas numa linha do tempo e distinguir taxa e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "equivalencia-temporal-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Parcelas e à vista",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["equivalencia-temporal"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Dinheiro em datas diferentes",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue soma nominal de valor presente e coordena datas das parcelas, desconto e taxa para comparar compras. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Comparar compras à vista e parceladas trazendo as parcelas para a data da compra.",
+        "prerequisites": [
+          "Calcular porcentagens e potências; localizar entradas e saídas numa linha do tempo e distinguir taxa e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["equivalencia-temporal-1"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "equivalencia-temporal-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Antecipar e atrasar",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["equivalencia-temporal"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Dinheiro em datas diferentes",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Escolhe entre desconto, atualização e comparação de taxas e explica o custo de oportunidade de receber em datas diferentes. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Calcular descontos por antecipação e encargos por atraso.",
+        "prerequisites": [
+          "Calcular porcentagens e potências; localizar entradas e saídas numa linha do tempo e distinguir taxa e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["equivalencia-temporal-2"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "equivalencia-temporal-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Fluxos de pagamentos",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["equivalencia-temporal"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Dinheiro em datas diferentes",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Organiza entradas em datas distintas, desconta cada parcela e compara os fluxos sem perder a referência temporal. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Comparar sequências de pagamentos ou recebimentos em datas diferentes.",
+        "prerequisites": [
+          "Calcular porcentagens e potências; localizar entradas e saídas numa linha do tempo e distinguir taxa e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["equivalencia-temporal-3"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "equivalencia-temporal-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Decidir no tempo",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["equivalencia-temporal"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Dinheiro em datas diferentes",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Compara custos e taxas e articula a conclusão com urgência e capacidade de pagamento explicitadas nos casos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Analisar decisões de compra, crédito e poupança com equivalência de valores, declarando premissas.",
+        "prerequisites": [
+          "Calcular porcentagens e potências; localizar entradas e saídas numa linha do tempo e distinguir taxa e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["equivalencia-temporal-4"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-fixa-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Como a renda fixa remunera",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-fixa"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda fixa, custos e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue regras de remuneração e relaciona fatores, índices e prazo, sem confundir promessa de remuneração com ausência de risco. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Distinguir remuneração prefixada, pós-fixada e atrelada à inflação.",
+        "prerequisites": [
+          "Calcular porcentagens e fatores compostos; distinguir capital, rendimento, taxa, prazo e valor líquido."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-fixa-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Prazo e liquidez",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-fixa"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda fixa, custos e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona objetivo, data de disponibilidade e remuneração e usa desconto temporal para interpretar o preço de venda de um título. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Relacionar prazo, carência e liquidez com a escolha de uma aplicação para um objetivo.",
+        "prerequisites": [
+          "Calcular porcentagens e fatores compostos; distinguir capital, rendimento, taxa, prazo e valor líquido."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["renda-fixa-1"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-fixa-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Impostos e taxas",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-fixa"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda fixa, custos e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena base de incidência, imposto e taxa para comparar rendimentos líquidos, distinguindo ganho e capital. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Calcular o rendimento líquido depois de imposto e taxa de administração.",
+        "prerequisites": [
+          "Calcular porcentagens e fatores compostos; distinguir capital, rendimento, taxa, prazo e valor líquido."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["renda-fixa-2"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-fixa-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Quem deve e quem garante",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-fixa"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda fixa, custos e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Combina limites de garantia, rendimento líquido e probabilidades de pagamento para comparar alternativas sob risco. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Entender risco de crédito, garantias e a relação entre risco e taxa.",
+        "prerequisites": [
+          "Calcular porcentagens e fatores compostos; distinguir capital, rendimento, taxa, prazo e valor líquido."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["renda-fixa-3"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-fixa-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Escolher renda fixa",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-fixa"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda fixa, custos e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Articula objetivo, reserva, custos e índices de remuneração e explica por que a venda antecipada depende da taxa de mercado. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Comparar alternativas de renda fixa considerando objetivo, prazo, liquidez, custos e risco.",
+        "prerequisites": [
+          "Calcular porcentagens e fatores compostos; distinguir capital, rendimento, taxa, prazo e valor líquido."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["renda-fixa-4"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-variavel-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Ser sócio de uma empresa",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-variavel"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda variável, carteiras e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue preço, provento e base percentual e coordena variações sucessivas e inversas para interpretar o retorno. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Entender ações como participação em empresas e calcular variação de preço e retorno.",
+        "prerequisites": [
+          "Calcular variação percentual e fatores sucessivos; interpretar valores com sinal e participações de um total."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-variavel-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Oscilação e risco",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-variavel"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda variável, carteiras e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona oscilação, prazo e necessidade de uso e calcula quedas e recuperações respeitando a mudança da base percentual. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Relacionar oscilação de preços com risco, prazo e a diferença entre perda realizada e não realizada.",
+        "prerequisites": [
+          "Calcular variação percentual e fatores sucessivos; interpretar valores com sinal e participações de um total."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["renda-variavel-1"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-variavel-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Não depender de uma só empresa",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-variavel"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda variável, carteiras e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Pondera retornos pela composição da carteira e relaciona concentração, perdas conjuntas e mudança de base percentual. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Calcular o resultado de carteiras e entender como a diversificação reduz o impacto de uma perda.",
+        "prerequisites": [
+          "Calcular variação percentual e fatores sucessivos; interpretar valores com sinal e participações de um total."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["renda-variavel-2"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-variavel-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Analisar sem recomendar",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-variavel"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda variável, carteiras e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena pesos, cenários e probabilidades e determina uma composição compatível com uma restrição de perda explicitada. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Montar e comparar cenários de carteiras com renda variável, declarando premissas e sem recomendação pessoal.",
+        "prerequisites": [
+          "Calcular variação percentual e fatores sucessivos; interpretar valores com sinal e participações de um total."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["renda-variavel-4"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "cenarios-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "O que se sabe e o que se supõe",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["cenarios"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Análise de cenários financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue dados e hipóteses e calcula como uma alteração de renda muda o saldo, reconhecendo informações omitidas numa oferta. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Separar dados de premissas numa situação financeira e reconhecer informação que falta.",
+        "prerequisites": [
+          "Calcular porcentagens e operar com expressões de custo, receita e saldo; distinguir dado observado e hipótese de cálculo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "cenarios-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "E se mudar?",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["cenarios"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Análise de cenários financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Muda um parâmetro mantendo os demais e relaciona prazo, taxa e margem ao resultado de modelos lineares e exponenciais. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Medir como o resultado muda quando uma premissa muda (análise de sensibilidade).",
+        "prerequisites": [
+          "Calcular porcentagens e operar com expressões de custo, receita e saldo; distinguir dado observado e hipótese de cálculo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["cenarios-1"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "cenarios-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Três cenários",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["cenarios"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Análise de cenários financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Calcula resultados sob condições dadas, pondera cenários por probabilidades e distingue um cenário plausível de uma certeza. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Construir cenários pessimista, base e otimista e calcular o resultado em cada um.",
+        "prerequisites": [
+          "Calcular porcentagens e operar com expressões de custo, receita e saldo; distinguir dado observado e hipótese de cálculo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["cenarios-2"],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "modelos-financeiros-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Modelos financeiros: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["modelos-financeiros"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Modelos financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona tabela e expressão de um custo, recupera a taxa de variação e resolve o empate entre dois modelos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Interpretar porcentagens, potências e expressões algébricas; distinguir valor inicial, taxa e período."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "modelos-financeiros-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Modelos financeiros: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["modelos-financeiros"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Modelos financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena fator de crescimento, valor inicial e comparação de custos, invertendo a expressão quando o parâmetro é desconhecido. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Interpretar porcentagens, potências e expressões algébricas; distinguir valor inicial, taxa e período."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "equivalencia-temporal-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Dinheiro em datas diferentes: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["equivalencia-temporal"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Dinheiro em datas diferentes",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Desconta e soma fluxos de períodos diferentes e compara alternativas por uma mesma referência de valor. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular porcentagens e potências; localizar entradas e saídas numa linha do tempo e distinguir taxa e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "equivalencia-temporal-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Dinheiro em datas diferentes: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["equivalencia-temporal"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Dinheiro em datas diferentes",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Combina crescimento, desconto e soma de fluxos e interpreta a diferença entre pagamento imediato e futuro. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular porcentagens e potências; localizar entradas e saídas numa linha do tempo e distinguir taxa e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-fixa-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Renda fixa: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-fixa"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda fixa, custos e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena imposto calculado sobre o ganho e custo fixo e confere se a disponibilidade atende a uma data explícita. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular porcentagens e fatores compostos; distinguir capital, rendimento, taxa, prazo e valor líquido."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-fixa-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Renda fixa: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-fixa"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda fixa, custos e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona porcentagem de índice e incidência de imposto ao saldo final e interpreta o prazo em dias úteis. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular porcentagens e fatores compostos; distinguir capital, rendimento, taxa, prazo e valor líquido."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-variavel-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Renda variável: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-variavel"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda variável, carteiras e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona preço, proventos e capital inicial e combina retornos com pesos, preservando a base correta em cada comparação. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular variação percentual e fatores sucessivos; interpretar valores com sinal e participações de um total."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "renda-variavel-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Renda variável: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-variavel"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda variável, carteiras e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena sinal, mudança de base e valores aplicados em parcelas para calcular variação e resultado total. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular variação percentual e fatores sucessivos; interpretar valores com sinal e participações de um total."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "cenarios-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Análise de cenários: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["cenarios"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Análise de cenários financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue parte fixa e variável, calcula um cenário e identifica a hipótese de manter a demanda ao alterar o preço. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular porcentagens e operar com expressões de custo, receita e saldo; distinguir dado observado e hipótese de cálculo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "cenarios-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Análise de cenários: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["cenarios"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Análise de cenários financeiros",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona alterações de preço ao lucro, inverte a condição de saldo zero e reconhece que a taxa variável exige rever a projeção. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular porcentagens e operar com expressões de custo, receita e saldo; distinguir dado observado e hipótese de cálculo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "visionario",
+      "from": "intermediate",
+      "to": "intermediate"
+    }
+  ],
+  "coverageTopics": [
+    "dinheiro",
+    "pagamentos",
+    "necessidades",
+    "orcamento",
+    "precos",
+    "metas",
+    "porcentagem",
+    "descontos",
+    "juros-simples",
+    "juros-compostos",
+    "credito",
+    "inflacao",
+    "selic",
+    "pib",
+    "poupar",
+    "risco",
+    "renda-fixa",
+    "indexadores",
+    "poupanca",
+    "titulos-publicos",
+    "cdb",
+    "garantias",
+    "acoes",
+    "bolsa",
+    "retorno-real",
+    "valor-tempo",
+    "digital",
+    "prova"
+  ],
+  "gapsNeedAuthoring": [
+    "dinheiro e sistema financeiro",
+    "Selic e PIB",
+    "produtos e garantias em profundidade própria da faixa"
+  ],
+  "note": "A presença na curadoria não confirma disponibilidade publicada nem cobertura integral. Revisar os itens e sua relação com o curso antes de importar; fontes com soluções não são conteúdo público.",
+  "authoringState": "reaproveitamento-parcial-e-complementacao"
+}

@@ -1,0 +1,2161 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-faisca-desafio",
+  "contentVersion": 2,
+  "library": {
+    "slug": "educacao-financeira-faisca-desafio",
+    "title": "Educação financeira • Faísca • pequenas escolhas",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "educacao-financeira-faisca-desafio",
+      "contentVersion": 2,
+      "content": {
+        "title": "Desafio das pequenas escolhas",
+        "description": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2",
+              "criterio-3",
+              "criterio-4",
+              "criterio-5",
+              "criterio-6"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-3",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-4",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 4.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-5",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 5.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-6",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 6.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [],
+        "startingInstructions": "Veja a situação. Você pode ouvir e mostrar sua escolha.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "ageBand": "faisca",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+              "objective": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+              "prerequisites": [
+                "Explicação da parte de vídeo indicada na fonte."
+              ],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "educacao-financeira-faisca-desafio",
+          "sourceKind": "mission",
+          "skillKeys": [
+            "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal."
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [
+            "educacao-financeira-faisca"
+          ],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 24,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chegaram 8 fichas e 3 saíram. Quantas ficaram?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Chegaram 8 fichas e 3 saíram. Quantas ficaram?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            20
+                          ],
+                          "width": 260,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            60
+                          ],
+                          "text": "Antes",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            55,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            95,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            135,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            175,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            215,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            255,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            55,
+                            154
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            95,
+                            154
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            330,
+                            20
+                          ],
+                          "width": 250,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            350,
+                            60
+                          ],
+                          "text": "Saíram",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            360,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            400,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            440,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "5."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "8."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "3."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Separe as 3 usadas e conte as 5 que ficaram.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Separe as 3 usadas e conte as 5 que ficaram.",
+                        "opcao-2": "Separe as 3 usadas e conte as 5 que ficaram.",
+                        "opcao-3": "Separe as 3 usadas e conte as 5 que ficaram."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O mesmo item custa 3 fichas em A e 4 em B. Onde são usadas menos fichas?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O mesmo item custa 3 fichas em A e 4 em B. Onde são usadas menos fichas?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            150
+                          ],
+                          "text": "3",
+                          "size": 36,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            150
+                          ],
+                          "text": "4",
+                          "size": 36,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Em B."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "É igual."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Em A."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A quantidade e o item são iguais;3 é menor que 4.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A quantidade e o item são iguais;3 é menor que 4.",
+                        "opcao-2": "A quantidade e o item são iguais;3 é menor que 4.",
+                        "opcao-3": "A quantidade e o item são iguais;3 é menor que 4."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q2"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A meta tem 6 espaços. Já foram preenchidos 2. Quantos faltam?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A meta tem 6 espaços. Já foram preenchidos 2. Quantos faltam?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            20
+                          ],
+                          "width": 260,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            60
+                          ],
+                          "text": "Meta",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            55,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            95,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            135,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            175,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            215,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            255,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            330,
+                            20
+                          ],
+                          "width": 250,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            350,
+                            60
+                          ],
+                          "text": "Já tem",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            360,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            400,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "4."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "6."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "2."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Compare o que já está preenchido com o total de 6.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Compare o que já está preenchido com o total de 6.",
+                        "opcao-2": "Compare o que já está preenchido com o total de 6.",
+                        "opcao-3": "Compare o que já está preenchido com o total de 6."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-3"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q3",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q3"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A personagem precisa da ficha amanhã. A caixa A abre hoje; B só depois de muitas rodadas. Qual atende ao prazo?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A personagem precisa da ficha amanhã. A caixa A abre hoje; B só depois de muitas rodadas. Qual atende ao prazo?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Alternativa A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Alternativa B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            135
+                          ],
+                          "text": "Quando pode usar?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            135
+                          ],
+                          "text": "Quando pode usar?",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "B."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A quantidade desenhada na tampa dispensa conferir o prazo."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "É preciso conseguir usar a ficha no momento necessário.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "É preciso conseguir usar a ficha no momento necessário.",
+                        "opcao-2": "É preciso conseguir usar a ficha no momento necessário.",
+                        "opcao-3": "É preciso conseguir usar a ficha no momento necessário."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-4"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q4",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q4"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão da participação valia 5 e depois vale 4. O valor aumentou ou diminuiu?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O cartão da participação valia 5 e depois vale 4. O valor aumentou ou diminuiu?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            20
+                          ],
+                          "width": 260,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            60
+                          ],
+                          "text": "Antes",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            55,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            95,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            135,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            175,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            215,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            330,
+                            20
+                          ],
+                          "width": 250,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            350,
+                            60
+                          ],
+                          "text": "Depois",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [
+                              260,
+                              145
+                            ],
+                            [
+                              325,
+                              145
+                            ],
+                            [
+                              311,
+                              133
+                            ],
+                            [
+                              325,
+                              145
+                            ],
+                            [
+                              311,
+                              157
+                            ]
+                          ],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            360,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            400,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            440,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            480,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Aumentou."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Ficou sempre 5."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Diminuiu."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A nova imagem mostra uma ficha a menos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A nova imagem mostra uma ficha a menos.",
+                        "opcao-2": "A nova imagem mostra uma ficha a menos.",
+                        "opcao-3": "A nova imagem mostra uma ficha a menos."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-5"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q5",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q5"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cartão mostra a participação negociada. Outro mostra o lugar organizado de negociação. Eles têm a mesma função?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Um cartão mostra a participação negociada. Outro mostra o lugar organizado de negociação. Eles têm a mesma função?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Empréstimo",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Participação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            142
+                          ],
+                          "text": "Regra de devolução",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            142
+                          ],
+                          "text": "Valor pode mudar",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim; o lugar é sempre o objeto."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Sim; o lugar promete que todo valor subirá."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Não; um é o que se negocia, outro é onde se organiza a negociação."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Distinguir objeto e ambiente ajuda a compreender a situação.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Distinguir objeto e ambiente ajuda a compreender a situação.",
+                        "opcao-2": "Distinguir objeto e ambiente ajuda a compreender a situação.",
+                        "opcao-3": "Distinguir objeto e ambiente ajuda a compreender a situação."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-6"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q6",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q6"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 24,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chegaram 8 fichas e 3 saíram. Quantas ficaram?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Chegaram 8 fichas e 3 saíram. Quantas ficaram?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            20
+                          ],
+                          "width": 260,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            60
+                          ],
+                          "text": "Antes",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            55,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            95,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            135,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            175,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            215,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            255,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            55,
+                            154
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            95,
+                            154
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            330,
+                            20
+                          ],
+                          "width": 250,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            350,
+                            60
+                          ],
+                          "text": "Saíram",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            360,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            400,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            440,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "5."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "8."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "3."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Separe as 3 usadas e conte as 5 que ficaram.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Separe as 3 usadas e conte as 5 que ficaram.",
+                        "opcao-2": "Separe as 3 usadas e conte as 5 que ficaram.",
+                        "opcao-3": "Separe as 3 usadas e conte as 5 que ficaram."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O mesmo item custa 3 fichas em A e 4 em B. Onde são usadas menos fichas?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O mesmo item custa 3 fichas em A e 4 em B. Onde são usadas menos fichas?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            150
+                          ],
+                          "text": "3",
+                          "size": 36,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            150
+                          ],
+                          "text": "4",
+                          "size": 36,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Em B."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "É igual."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Em A."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A quantidade e o item são iguais;3 é menor que 4.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A quantidade e o item são iguais;3 é menor que 4.",
+                        "opcao-2": "A quantidade e o item são iguais;3 é menor que 4.",
+                        "opcao-3": "A quantidade e o item são iguais;3 é menor que 4."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q2"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A meta tem 6 espaços. Já foram preenchidos 2. Quantos faltam?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A meta tem 6 espaços. Já foram preenchidos 2. Quantos faltam?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            20
+                          ],
+                          "width": 260,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            60
+                          ],
+                          "text": "Meta",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            55,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            95,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            135,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            175,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            215,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            255,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            330,
+                            20
+                          ],
+                          "width": 250,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            350,
+                            60
+                          ],
+                          "text": "Já tem",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            360,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            400,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "4."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "6."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "2."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Compare o que já está preenchido com o total de 6.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Compare o que já está preenchido com o total de 6.",
+                        "opcao-2": "Compare o que já está preenchido com o total de 6.",
+                        "opcao-3": "Compare o que já está preenchido com o total de 6."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-3"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q3",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q3"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A personagem precisa da ficha amanhã. A caixa A abre hoje; B só depois de muitas rodadas. Qual atende ao prazo?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A personagem precisa da ficha amanhã. A caixa A abre hoje; B só depois de muitas rodadas. Qual atende ao prazo?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Alternativa A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Alternativa B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            135
+                          ],
+                          "text": "Quando pode usar?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            135
+                          ],
+                          "text": "Quando pode usar?",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "B."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A quantidade desenhada na tampa dispensa conferir o prazo."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "É preciso conseguir usar a ficha no momento necessário.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "É preciso conseguir usar a ficha no momento necessário.",
+                        "opcao-2": "É preciso conseguir usar a ficha no momento necessário.",
+                        "opcao-3": "É preciso conseguir usar a ficha no momento necessário."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-4"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q4",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q4"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão da participação valia 5 e depois vale 4. O valor aumentou ou diminuiu?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O cartão da participação valia 5 e depois vale 4. O valor aumentou ou diminuiu?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            20
+                          ],
+                          "width": 260,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            60
+                          ],
+                          "text": "Antes",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            55,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            95,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            135,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            175,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            215,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            330,
+                            20
+                          ],
+                          "width": 250,
+                          "height": 235,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            350,
+                            60
+                          ],
+                          "text": "Depois",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [
+                            [
+                              260,
+                              145
+                            ],
+                            [
+                              325,
+                              145
+                            ],
+                            [
+                              311,
+                              133
+                            ],
+                            [
+                              325,
+                              145
+                            ],
+                            [
+                              311,
+                              157
+                            ]
+                          ],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            360,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            400,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            440,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [
+                            480,
+                            110
+                          ],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Aumentou."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Ficou sempre 5."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Diminuiu."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A nova imagem mostra uma ficha a menos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A nova imagem mostra uma ficha a menos.",
+                        "opcao-2": "A nova imagem mostra uma ficha a menos.",
+                        "opcao-3": "A nova imagem mostra uma ficha a menos."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-5"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q5",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q5"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cartão mostra a participação negociada. Outro mostra o lugar organizado de negociação. Eles têm a mesma função?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Um cartão mostra a participação negociada. Outro mostra o lugar organizado de negociação. Eles têm a mesma função?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Empréstimo",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Participação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            142
+                          ],
+                          "text": "Regra de devolução",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            142
+                          ],
+                          "text": "Valor pode mudar",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim; o lugar é sempre o objeto."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Sim; o lugar promete que todo valor subirá."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Não; um é o que se negocia, outro é onde se organiza a negociação."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Distinguir objeto e ambiente ajuda a compreender a situação.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Distinguir objeto e ambiente ajuda a compreender a situação.",
+                        "opcao-2": "Distinguir objeto e ambiente ajuda a compreender a situação.",
+                        "opcao-3": "Distinguir objeto e ambiente ajuda a compreender a situação."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-6"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Mostrar o que mudou e escolher com apoio de imagens, fichas ou fala, sem prova formal.",
+                  "problemFamilyKey": "faisca-desafio-q6",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "faisca-desafio-q6"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

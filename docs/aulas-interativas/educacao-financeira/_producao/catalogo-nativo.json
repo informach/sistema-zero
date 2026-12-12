@@ -1,0 +1,2880 @@
+{
+  "schemaVersion": 1,
+  "namespace": "informach.educacao-financeira",
+  "state": "native-files-not-imported",
+  "courses": [
+    {
+      "profile": "faisca",
+      "slug": "educacao-financeira-faisca",
+      "title": "Educação financeira • Faísca — Dinheiro nas pequenas escolhas",
+      "folder": "docs/aulas-interativas/faisca/educacao-financeira/nativo",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "faisca",
+      "lessons": [
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/aula-6.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-1",
+          "videoKey": "video-1",
+          "partKey": "olitef-faisca-fundamentos-a01-p01",
+          "title": "Dinheiro nas trocas",
+          "topic": "dinheiro",
+          "poster": "capas-das-aulas/aula-01-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-1",
+          "videoKey": "video-2",
+          "partKey": "olitef-faisca-fundamentos-a01-p02",
+          "title": "Como um pagamento muda o saldo",
+          "topic": "pagamentos",
+          "poster": "capas-das-aulas/aula-01-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-2",
+          "videoKey": "video-1",
+          "partKey": "olitef-faisca-fundamentos-a02-p01",
+          "title": "O que a personagem precisa?",
+          "topic": "necessidades",
+          "poster": "capas-das-aulas/aula-02-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-2",
+          "videoKey": "video-2",
+          "partKey": "olitef-faisca-fundamentos-a02-p02",
+          "title": "O que saiu e o que ficou",
+          "topic": "orcamento",
+          "poster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-3",
+          "videoKey": "video-1",
+          "partKey": "olitef-faisca-fundamentos-a03-p01",
+          "title": "O mesmo item com dois preços",
+          "topic": "precos",
+          "poster": "capas-das-aulas/aula-03-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-3",
+          "videoKey": "video-2",
+          "partKey": "olitef-faisca-fundamentos-a03-p02",
+          "title": "Um pouco de cada vez",
+          "topic": "metas",
+          "poster": "capas-das-aulas/aula-03-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-4",
+          "videoKey": "video-1",
+          "partKey": "olitef-faisca-fundamentos-a04-p01",
+          "title": "Guardar para depois",
+          "topic": "poupar",
+          "poster": "capas-das-aulas/aula-04-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-4",
+          "videoKey": "video-2",
+          "partKey": "olitef-faisca-fundamentos-a04-p02",
+          "title": "Quando vou precisar?",
+          "topic": "risco",
+          "poster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-5",
+          "videoKey": "video-1",
+          "partKey": "olitef-faisca-fundamentos-a05-p01",
+          "title": "Conhecer o combinado",
+          "topic": "renda-fixa",
+          "poster": "capas-das-aulas/aula-05-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-5",
+          "videoKey": "video-2",
+          "partKey": "olitef-faisca-fundamentos-a05-p02",
+          "title": "Quem recebeu o empréstimo?",
+          "topic": "titulos-publicos",
+          "poster": "capas-das-aulas/aula-05-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-6",
+          "videoKey": "video-1",
+          "partKey": "olitef-faisca-fundamentos-a06-p01",
+          "title": "Um valor que pode mudar",
+          "topic": "acoes",
+          "poster": "capas-das-aulas/aula-06-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-faisca-aula-6",
+          "videoKey": "video-2",
+          "partKey": "olitef-faisca-fundamentos-a06-p02",
+          "title": "O lugar da negociação",
+          "topic": "bolsa",
+          "poster": "capas-das-aulas/aula-06-parte-02.png"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    },
+    {
+      "profile": "explorador",
+      "slug": "educacao-financeira-explorador",
+      "title": "Educação financeira • Explorador — Descobrindo o dinheiro",
+      "folder": "docs/aulas-interativas/explorador/educacao-financeira/nativo",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "explorador",
+      "lessons": [
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-13.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-1",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a01-p01",
+          "title": "Para que existe dinheiro?",
+          "topic": "dinheiro",
+          "poster": "capas-das-aulas/aula-01-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-1",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a01-p02",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "topic": "pagamentos",
+          "poster": "capas-das-aulas/aula-01-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-2",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a02-p01",
+          "title": "O que importa nesta escolha?",
+          "topic": "necessidades",
+          "poster": "capas-das-aulas/aula-02-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-2",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a02-p02",
+          "title": "Entradas, saídas e saldo",
+          "topic": "orcamento",
+          "poster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-3",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a03-p01",
+          "title": "Comparar o que realmente se compra",
+          "topic": "precos",
+          "poster": "capas-das-aulas/aula-03-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-3",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a03-p02",
+          "title": "Quanto falta e em quanto tempo?",
+          "topic": "metas",
+          "poster": "capas-das-aulas/aula-03-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-4",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a04-p01",
+          "title": "Uma parte de qual total?",
+          "topic": "porcentagem",
+          "poster": "capas-das-aulas/aula-04-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-4",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a04-p02",
+          "title": "Desconto, aumento e nova base",
+          "topic": "descontos",
+          "poster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-5",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a05-p01",
+          "title": "O valor inicial como referência",
+          "topic": "juros-simples",
+          "poster": "capas-das-aulas/aula-05-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-5",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a05-p02",
+          "title": "Quando os juros entram na base",
+          "topic": "juros-compostos",
+          "poster": "capas-das-aulas/aula-05-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-6",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a06-p01",
+          "title": "Uma parcela faz parte de um compromisso",
+          "topic": "credito",
+          "poster": "capas-das-aulas/aula-06-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-6",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a06-p02",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "topic": "inflacao",
+          "poster": "capas-das-aulas/aula-06-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-7",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a07-p01",
+          "title": "A taxa de referência e o Copom",
+          "topic": "selic",
+          "poster": "capas-das-aulas/aula-07-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-7",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a07-p02",
+          "title": "Produção não conta toda a história",
+          "topic": "pib",
+          "poster": "capas-das-aulas/aula-07-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-8",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a08-p01",
+          "title": "Guardar, investir e ter um objetivo",
+          "topic": "poupar",
+          "poster": "capas-das-aulas/aula-08-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-8",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a08-p02",
+          "title": "Risco, retorno, prazo e liquidez",
+          "topic": "risco",
+          "poster": "capas-das-aulas/aula-08-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-9",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a09-p01",
+          "title": "O que fica combinado na renda fixa?",
+          "topic": "renda-fixa",
+          "poster": "capas-das-aulas/aula-09-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-9",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a09-p02",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "topic": "indexadores",
+          "poster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-10",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a10-p01",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "topic": "poupanca",
+          "poster": "capas-das-aulas/aula-10-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-10",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a10-p02",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "topic": "titulos-publicos",
+          "poster": "capas-das-aulas/aula-10-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-11",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a11-p01",
+          "title": "Quem recebe o empréstimo?",
+          "topic": "cdb",
+          "poster": "capas-das-aulas/aula-11-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-11",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a11-p02",
+          "title": "Proteção tem cobertura e limite",
+          "topic": "garantias",
+          "poster": "capas-das-aulas/aula-11-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-12",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a12-p01",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "topic": "acoes",
+          "poster": "capas-das-aulas/aula-12-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-12",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a12-p02",
+          "title": "Bolsa, índices e diferentes fundos",
+          "topic": "bolsa",
+          "poster": "capas-das-aulas/aula-12-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-13",
+          "videoKey": "video-1",
+          "partKey": "olitef-explorador-fundamentos-a13-p01",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "topic": "digital",
+          "poster": "capas-das-aulas/aula-13-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-explorador-aula-13",
+          "videoKey": "video-2",
+          "partKey": "olitef-explorador-fundamentos-a13-p02",
+          "title": "Como pensar e conferir suas respostas",
+          "topic": "prova",
+          "poster": "capas-das-aulas/aula-13-parte-02.png"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    },
+    {
+      "profile": "construtor",
+      "slug": "educacao-financeira-construtor",
+      "title": "Educação financeira • Construtor — Planejar, comparar e cuidar",
+      "folder": "docs/aulas-interativas/construtor/educacao-financeira/nativo",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "construtor",
+      "lessons": [
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/aula-13.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-1",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a01-p01",
+          "title": "Para que existe dinheiro?",
+          "topic": "dinheiro",
+          "poster": "capas-das-aulas/aula-01-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-1",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a01-p02",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "topic": "pagamentos",
+          "poster": "capas-das-aulas/aula-01-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-2",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a02-p01",
+          "title": "O que importa nesta escolha?",
+          "topic": "necessidades",
+          "poster": "capas-das-aulas/aula-02-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-2",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a02-p02",
+          "title": "Entradas, saídas e saldo",
+          "topic": "orcamento",
+          "poster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-3",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a03-p01",
+          "title": "Comparar o que realmente se compra",
+          "topic": "precos",
+          "poster": "capas-das-aulas/aula-03-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-3",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a03-p02",
+          "title": "Quanto falta e em quanto tempo?",
+          "topic": "metas",
+          "poster": "capas-das-aulas/aula-03-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-4",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a04-p01",
+          "title": "Uma parte de qual total?",
+          "topic": "porcentagem",
+          "poster": "capas-das-aulas/aula-04-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-4",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a04-p02",
+          "title": "Desconto, aumento e nova base",
+          "topic": "descontos",
+          "poster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-5",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a05-p01",
+          "title": "O valor inicial como referência",
+          "topic": "juros-simples",
+          "poster": "capas-das-aulas/aula-05-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-5",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a05-p02",
+          "title": "Quando os juros entram na base",
+          "topic": "juros-compostos",
+          "poster": "capas-das-aulas/aula-05-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-6",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a06-p01",
+          "title": "Uma parcela faz parte de um compromisso",
+          "topic": "credito",
+          "poster": "capas-das-aulas/aula-06-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-6",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a06-p02",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "topic": "inflacao",
+          "poster": "capas-das-aulas/aula-06-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-7",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a07-p01",
+          "title": "A taxa de referência e o Copom",
+          "topic": "selic",
+          "poster": "capas-das-aulas/aula-07-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-7",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a07-p02",
+          "title": "Produção não conta toda a história",
+          "topic": "pib",
+          "poster": "capas-das-aulas/aula-07-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-8",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a08-p01",
+          "title": "Guardar, investir e ter um objetivo",
+          "topic": "poupar",
+          "poster": "capas-das-aulas/aula-08-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-8",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a08-p02",
+          "title": "Risco, retorno, prazo e liquidez",
+          "topic": "risco",
+          "poster": "capas-das-aulas/aula-08-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-9",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a09-p01",
+          "title": "O que fica combinado na renda fixa?",
+          "topic": "renda-fixa",
+          "poster": "capas-das-aulas/aula-09-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-9",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a09-p02",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "topic": "indexadores",
+          "poster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-10",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a10-p01",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "topic": "poupanca",
+          "poster": "capas-das-aulas/aula-10-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-10",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a10-p02",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "topic": "titulos-publicos",
+          "poster": "capas-das-aulas/aula-10-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-11",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a11-p01",
+          "title": "Quem recebe o empréstimo?",
+          "topic": "cdb",
+          "poster": "capas-das-aulas/aula-11-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-11",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a11-p02",
+          "title": "Proteção tem cobertura e limite",
+          "topic": "garantias",
+          "poster": "capas-das-aulas/aula-11-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-12",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a12-p01",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "topic": "acoes",
+          "poster": "capas-das-aulas/aula-12-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-12",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a12-p02",
+          "title": "Bolsa, índices e diferentes fundos",
+          "topic": "bolsa",
+          "poster": "capas-das-aulas/aula-12-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-13",
+          "videoKey": "video-1",
+          "partKey": "olitef-construtor-fundamentos-a13-p01",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "topic": "digital",
+          "poster": "capas-das-aulas/aula-13-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-construtor-aula-13",
+          "videoKey": "video-2",
+          "partKey": "olitef-construtor-fundamentos-a13-p02",
+          "title": "Como pensar e conferir suas respostas",
+          "topic": "prova",
+          "poster": "capas-das-aulas/aula-13-parte-02.png"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    },
+    {
+      "profile": "inventor",
+      "slug": "educacao-financeira-inventor",
+      "title": "Educação financeira • Inventor — Entendendo as escolhas financeiras",
+      "folder": "docs/aulas-interativas/inventor/educacao-financeira/nativo",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "inventor",
+      "lessons": [
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/aula-13.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-1",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a01-p01",
+          "title": "Para que existe dinheiro?",
+          "topic": "dinheiro",
+          "poster": "capas-das-aulas/aula-01-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-1",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a01-p02",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "topic": "pagamentos",
+          "poster": "capas-das-aulas/aula-01-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-2",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a02-p01",
+          "title": "O que importa nesta escolha?",
+          "topic": "necessidades",
+          "poster": "capas-das-aulas/aula-02-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-2",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a02-p02",
+          "title": "Entradas, saídas e saldo",
+          "topic": "orcamento",
+          "poster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-3",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a03-p01",
+          "title": "Comparar o que realmente se compra",
+          "topic": "precos",
+          "poster": "capas-das-aulas/aula-03-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-3",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a03-p02",
+          "title": "Quanto falta e em quanto tempo?",
+          "topic": "metas",
+          "poster": "capas-das-aulas/aula-03-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-4",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a04-p01",
+          "title": "Uma parte de qual total?",
+          "topic": "porcentagem",
+          "poster": "capas-das-aulas/aula-04-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-4",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a04-p02",
+          "title": "Desconto, aumento e nova base",
+          "topic": "descontos",
+          "poster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-5",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a05-p01",
+          "title": "O valor inicial como referência",
+          "topic": "juros-simples",
+          "poster": "capas-das-aulas/aula-05-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-5",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a05-p02",
+          "title": "Quando os juros entram na base",
+          "topic": "juros-compostos",
+          "poster": "capas-das-aulas/aula-05-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-6",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a06-p01",
+          "title": "Uma parcela faz parte de um compromisso",
+          "topic": "credito",
+          "poster": "capas-das-aulas/aula-06-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-6",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a06-p02",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "topic": "inflacao",
+          "poster": "capas-das-aulas/aula-06-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-7",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a07-p01",
+          "title": "A taxa de referência e o Copom",
+          "topic": "selic",
+          "poster": "capas-das-aulas/aula-07-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-7",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a07-p02",
+          "title": "Produção não conta toda a história",
+          "topic": "pib",
+          "poster": "capas-das-aulas/aula-07-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-8",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a08-p01",
+          "title": "Guardar, investir e ter um objetivo",
+          "topic": "poupar",
+          "poster": "capas-das-aulas/aula-08-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-8",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a08-p02",
+          "title": "Risco, retorno, prazo e liquidez",
+          "topic": "risco",
+          "poster": "capas-das-aulas/aula-08-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-9",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a09-p01",
+          "title": "O que fica combinado na renda fixa?",
+          "topic": "renda-fixa",
+          "poster": "capas-das-aulas/aula-09-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-9",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a09-p02",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "topic": "indexadores",
+          "poster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-10",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a10-p01",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "topic": "poupanca",
+          "poster": "capas-das-aulas/aula-10-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-10",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a10-p02",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "topic": "titulos-publicos",
+          "poster": "capas-das-aulas/aula-10-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-11",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a11-p01",
+          "title": "Quem recebe o empréstimo?",
+          "topic": "cdb",
+          "poster": "capas-das-aulas/aula-11-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-11",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a11-p02",
+          "title": "Proteção tem cobertura e limite",
+          "topic": "garantias",
+          "poster": "capas-das-aulas/aula-11-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-12",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a12-p01",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "topic": "acoes",
+          "poster": "capas-das-aulas/aula-12-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-12",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a12-p02",
+          "title": "Bolsa, índices e diferentes fundos",
+          "topic": "bolsa",
+          "poster": "capas-das-aulas/aula-12-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-13",
+          "videoKey": "video-1",
+          "partKey": "olitef-inventor-fundamentos-a13-p01",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "topic": "digital",
+          "poster": "capas-das-aulas/aula-13-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-inventor-aula-13",
+          "videoKey": "video-2",
+          "partKey": "olitef-inventor-fundamentos-a13-p02",
+          "title": "Como pensar e conferir suas respostas",
+          "topic": "prova",
+          "poster": "capas-das-aulas/aula-13-parte-02.png"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    },
+    {
+      "profile": "arquiteto",
+      "slug": "educacao-financeira-arquiteto",
+      "title": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
+      "folder": "docs/aulas-interativas/arquiteto/educacao-financeira/nativo",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "arquiteto",
+      "lessons": [
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-13.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/aula-14.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-1",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a01-p01",
+          "title": "Para que existe dinheiro?",
+          "topic": "dinheiro",
+          "poster": "capas-das-aulas/aula-01-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-1",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a01-p02",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "topic": "pagamentos",
+          "poster": "capas-das-aulas/aula-01-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-2",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a02-p01",
+          "title": "O que importa nesta escolha?",
+          "topic": "necessidades",
+          "poster": "capas-das-aulas/aula-02-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-2",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a02-p02",
+          "title": "Entradas, saídas e saldo",
+          "topic": "orcamento",
+          "poster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-3",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a03-p01",
+          "title": "Comparar o que realmente se compra",
+          "topic": "precos",
+          "poster": "capas-das-aulas/aula-03-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-3",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a03-p02",
+          "title": "Quanto falta e em quanto tempo?",
+          "topic": "metas",
+          "poster": "capas-das-aulas/aula-03-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-4",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a04-p01",
+          "title": "Uma parte de qual total?",
+          "topic": "porcentagem",
+          "poster": "capas-das-aulas/aula-04-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-4",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a04-p02",
+          "title": "Desconto, aumento e nova base",
+          "topic": "descontos",
+          "poster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-5",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a05-p01",
+          "title": "O valor inicial como referência",
+          "topic": "juros-simples",
+          "poster": "capas-das-aulas/aula-05-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-5",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a05-p02",
+          "title": "Quando os juros entram na base",
+          "topic": "juros-compostos",
+          "poster": "capas-das-aulas/aula-05-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-6",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a06-p01",
+          "title": "Uma parcela faz parte de um compromisso",
+          "topic": "credito",
+          "poster": "capas-das-aulas/aula-06-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-6",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a06-p02",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "topic": "inflacao",
+          "poster": "capas-das-aulas/aula-06-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-7",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a07-p01",
+          "title": "A taxa de referência e o Copom",
+          "topic": "selic",
+          "poster": "capas-das-aulas/aula-07-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-7",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a07-p02",
+          "title": "Produção não conta toda a história",
+          "topic": "pib",
+          "poster": "capas-das-aulas/aula-07-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-8",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a08-p01",
+          "title": "Guardar, investir e ter um objetivo",
+          "topic": "poupar",
+          "poster": "capas-das-aulas/aula-08-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-8",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a08-p02",
+          "title": "Risco, retorno, prazo e liquidez",
+          "topic": "risco",
+          "poster": "capas-das-aulas/aula-08-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-9",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a09-p01",
+          "title": "O que fica combinado na renda fixa?",
+          "topic": "renda-fixa",
+          "poster": "capas-das-aulas/aula-09-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-9",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a09-p02",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "topic": "indexadores",
+          "poster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-10",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a10-p01",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "topic": "poupanca",
+          "poster": "capas-das-aulas/aula-10-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-10",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a10-p02",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "topic": "titulos-publicos",
+          "poster": "capas-das-aulas/aula-10-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-11",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a11-p01",
+          "title": "Quem recebe o empréstimo?",
+          "topic": "cdb",
+          "poster": "capas-das-aulas/aula-11-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-11",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a11-p02",
+          "title": "Proteção tem cobertura e limite",
+          "topic": "garantias",
+          "poster": "capas-das-aulas/aula-11-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-12",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a12-p01",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "topic": "acoes",
+          "poster": "capas-das-aulas/aula-12-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-12",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a12-p02",
+          "title": "Bolsa, índices e diferentes fundos",
+          "topic": "bolsa",
+          "poster": "capas-das-aulas/aula-12-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-13",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a13-p01",
+          "title": "Ganhar reais e ganhar poder de compra",
+          "topic": "retorno-real",
+          "poster": "capas-das-aulas/aula-13-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-13",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a13-p02",
+          "title": "Comparar valores em datas diferentes",
+          "topic": "valor-tempo",
+          "poster": "capas-das-aulas/aula-13-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-14",
+          "videoKey": "video-1",
+          "partKey": "olitef-arquiteto-fundamentos-a14-p01",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "topic": "digital",
+          "poster": "capas-das-aulas/aula-14-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-arquiteto-aula-14",
+          "videoKey": "video-2",
+          "partKey": "olitef-arquiteto-fundamentos-a14-p02",
+          "title": "Como pensar e conferir suas respostas",
+          "topic": "prova",
+          "poster": "capas-das-aulas/aula-14-parte-02.png"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    },
+    {
+      "profile": "visionario",
+      "slug": "educacao-financeira-visionario",
+      "title": "Educação financeira • Visionário — Decidir com números e contexto",
+      "folder": "docs/aulas-interativas/visionario/educacao-financeira/nativo",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "visionario",
+      "lessons": [
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-13.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/aula-14.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-1",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a01-p01",
+          "title": "Para que existe dinheiro?",
+          "topic": "dinheiro",
+          "poster": "capas-das-aulas/aula-01-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-1",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a01-p02",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "topic": "pagamentos",
+          "poster": "capas-das-aulas/aula-01-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-2",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a02-p01",
+          "title": "O que importa nesta escolha?",
+          "topic": "necessidades",
+          "poster": "capas-das-aulas/aula-02-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-2",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a02-p02",
+          "title": "Entradas, saídas e saldo",
+          "topic": "orcamento",
+          "poster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-3",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a03-p01",
+          "title": "Comparar o que realmente se compra",
+          "topic": "precos",
+          "poster": "capas-das-aulas/aula-03-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-3",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a03-p02",
+          "title": "Quanto falta e em quanto tempo?",
+          "topic": "metas",
+          "poster": "capas-das-aulas/aula-03-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-4",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a04-p01",
+          "title": "Uma parte de qual total?",
+          "topic": "porcentagem",
+          "poster": "capas-das-aulas/aula-04-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-4",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a04-p02",
+          "title": "Desconto, aumento e nova base",
+          "topic": "descontos",
+          "poster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-5",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a05-p01",
+          "title": "O valor inicial como referência",
+          "topic": "juros-simples",
+          "poster": "capas-das-aulas/aula-05-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-5",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a05-p02",
+          "title": "Quando os juros entram na base",
+          "topic": "juros-compostos",
+          "poster": "capas-das-aulas/aula-05-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-6",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a06-p01",
+          "title": "Uma parcela faz parte de um compromisso",
+          "topic": "credito",
+          "poster": "capas-das-aulas/aula-06-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-6",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a06-p02",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "topic": "inflacao",
+          "poster": "capas-das-aulas/aula-06-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-7",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a07-p01",
+          "title": "A taxa de referência e o Copom",
+          "topic": "selic",
+          "poster": "capas-das-aulas/aula-07-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-7",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a07-p02",
+          "title": "Produção não conta toda a história",
+          "topic": "pib",
+          "poster": "capas-das-aulas/aula-07-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-8",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a08-p01",
+          "title": "Guardar, investir e ter um objetivo",
+          "topic": "poupar",
+          "poster": "capas-das-aulas/aula-08-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-8",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a08-p02",
+          "title": "Risco, retorno, prazo e liquidez",
+          "topic": "risco",
+          "poster": "capas-das-aulas/aula-08-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-9",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a09-p01",
+          "title": "O que fica combinado na renda fixa?",
+          "topic": "renda-fixa",
+          "poster": "capas-das-aulas/aula-09-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-9",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a09-p02",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "topic": "indexadores",
+          "poster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-10",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a10-p01",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "topic": "poupanca",
+          "poster": "capas-das-aulas/aula-10-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-10",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a10-p02",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "topic": "titulos-publicos",
+          "poster": "capas-das-aulas/aula-10-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-11",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a11-p01",
+          "title": "Quem recebe o empréstimo?",
+          "topic": "cdb",
+          "poster": "capas-das-aulas/aula-11-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-11",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a11-p02",
+          "title": "Proteção tem cobertura e limite",
+          "topic": "garantias",
+          "poster": "capas-das-aulas/aula-11-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-12",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a12-p01",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "topic": "acoes",
+          "poster": "capas-das-aulas/aula-12-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-12",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a12-p02",
+          "title": "Bolsa, índices e diferentes fundos",
+          "topic": "bolsa",
+          "poster": "capas-das-aulas/aula-12-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-13",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a13-p01",
+          "title": "Ganhar reais e ganhar poder de compra",
+          "topic": "retorno-real",
+          "poster": "capas-das-aulas/aula-13-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-13",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a13-p02",
+          "title": "Comparar valores em datas diferentes",
+          "topic": "valor-tempo",
+          "poster": "capas-das-aulas/aula-13-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-14",
+          "videoKey": "video-1",
+          "partKey": "olitef-visionario-fundamentos-a14-p01",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "topic": "digital",
+          "poster": "capas-das-aulas/aula-14-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-visionario-aula-14",
+          "videoKey": "video-2",
+          "partKey": "olitef-visionario-fundamentos-a14-p02",
+          "title": "Como pensar e conferir suas respostas",
+          "topic": "prova",
+          "poster": "capas-das-aulas/aula-14-parte-02.png"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    },
+    {
+      "profile": "realizador",
+      "slug": "educacao-financeira-realizador",
+      "title": "Educação financeira • Realizador — Estudar e resolver problemas financeiros",
+      "folder": "docs/aulas-interativas/realizador/educacao-financeira/nativo",
+      "audience": "kids",
+      "learner": "child",
+      "ageBand": "realizador",
+      "lessons": [
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-13.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/aula-14.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-1",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a01-p01",
+          "title": "Para que existe dinheiro?",
+          "topic": "dinheiro",
+          "poster": "capas-das-aulas/aula-01-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-1",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a01-p02",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "topic": "pagamentos",
+          "poster": "capas-das-aulas/aula-01-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-2",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a02-p01",
+          "title": "O que importa nesta escolha?",
+          "topic": "necessidades",
+          "poster": "capas-das-aulas/aula-02-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-2",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a02-p02",
+          "title": "Entradas, saídas e saldo",
+          "topic": "orcamento",
+          "poster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-3",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a03-p01",
+          "title": "Comparar o que realmente se compra",
+          "topic": "precos",
+          "poster": "capas-das-aulas/aula-03-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-3",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a03-p02",
+          "title": "Quanto falta e em quanto tempo?",
+          "topic": "metas",
+          "poster": "capas-das-aulas/aula-03-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-4",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a04-p01",
+          "title": "Uma parte de qual total?",
+          "topic": "porcentagem",
+          "poster": "capas-das-aulas/aula-04-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-4",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a04-p02",
+          "title": "Desconto, aumento e nova base",
+          "topic": "descontos",
+          "poster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-5",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a05-p01",
+          "title": "O valor inicial como referência",
+          "topic": "juros-simples",
+          "poster": "capas-das-aulas/aula-05-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-5",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a05-p02",
+          "title": "Quando os juros entram na base",
+          "topic": "juros-compostos",
+          "poster": "capas-das-aulas/aula-05-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-6",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a06-p01",
+          "title": "Uma parcela faz parte de um compromisso",
+          "topic": "credito",
+          "poster": "capas-das-aulas/aula-06-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-6",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a06-p02",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "topic": "inflacao",
+          "poster": "capas-das-aulas/aula-06-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-7",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a07-p01",
+          "title": "A taxa de referência e o Copom",
+          "topic": "selic",
+          "poster": "capas-das-aulas/aula-07-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-7",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a07-p02",
+          "title": "Produção não conta toda a história",
+          "topic": "pib",
+          "poster": "capas-das-aulas/aula-07-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-8",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a08-p01",
+          "title": "Guardar, investir e ter um objetivo",
+          "topic": "poupar",
+          "poster": "capas-das-aulas/aula-08-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-8",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a08-p02",
+          "title": "Risco, retorno, prazo e liquidez",
+          "topic": "risco",
+          "poster": "capas-das-aulas/aula-08-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-9",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a09-p01",
+          "title": "O que fica combinado na renda fixa?",
+          "topic": "renda-fixa",
+          "poster": "capas-das-aulas/aula-09-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-9",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a09-p02",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "topic": "indexadores",
+          "poster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-10",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a10-p01",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "topic": "poupanca",
+          "poster": "capas-das-aulas/aula-10-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-10",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a10-p02",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "topic": "titulos-publicos",
+          "poster": "capas-das-aulas/aula-10-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-11",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a11-p01",
+          "title": "Quem recebe o empréstimo?",
+          "topic": "cdb",
+          "poster": "capas-das-aulas/aula-11-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-11",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a11-p02",
+          "title": "Proteção tem cobertura e limite",
+          "topic": "garantias",
+          "poster": "capas-das-aulas/aula-11-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-12",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a12-p01",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "topic": "acoes",
+          "poster": "capas-das-aulas/aula-12-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-12",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a12-p02",
+          "title": "Bolsa, índices e diferentes fundos",
+          "topic": "bolsa",
+          "poster": "capas-das-aulas/aula-12-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-13",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a13-p01",
+          "title": "Ganhar reais e ganhar poder de compra",
+          "topic": "retorno-real",
+          "poster": "capas-das-aulas/aula-13-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-13",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a13-p02",
+          "title": "Comparar valores em datas diferentes",
+          "topic": "valor-tempo",
+          "poster": "capas-das-aulas/aula-13-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-14",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a14-p01",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "topic": "digital",
+          "poster": "capas-das-aulas/aula-14-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-aula-14",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a14-p02",
+          "title": "Como pensar e conferir suas respostas",
+          "topic": "prova",
+          "poster": "capas-das-aulas/aula-14-parte-02.png"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "slug": "educacao-financeira-realizador-responsaveis",
+      "title": "Educação financeira • Acompanhar a aprendizagem financeira",
+      "folder": "docs/aulas-interativas/pais/educacao-financeira/nativo",
+      "audience": "kids",
+      "learner": "parents",
+      "ageBand": null,
+      "lessons": [
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-13.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-14.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-15.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-16.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-17.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-18.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-19.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-20.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-1",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a01-p01",
+          "title": "Para que existe dinheiro?",
+          "topic": "dinheiro",
+          "poster": "capas-das-aulas/aula-01-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-1",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a01-p02",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "topic": "pagamentos",
+          "poster": "capas-das-aulas/aula-01-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-2",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a02-p01",
+          "title": "O que importa nesta escolha?",
+          "topic": "necessidades",
+          "poster": "capas-das-aulas/aula-02-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-2",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a02-p02",
+          "title": "Entradas, saídas e saldo",
+          "topic": "orcamento",
+          "poster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-3",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a03-p01",
+          "title": "Comparar o que realmente se compra",
+          "topic": "precos",
+          "poster": "capas-das-aulas/aula-03-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-3",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a03-p02",
+          "title": "Quanto falta e em quanto tempo?",
+          "topic": "metas",
+          "poster": "capas-das-aulas/aula-03-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-4",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a04-p01",
+          "title": "Uma parte de qual total?",
+          "topic": "porcentagem",
+          "poster": "capas-das-aulas/aula-04-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-4",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a04-p02",
+          "title": "Desconto, aumento e nova base",
+          "topic": "descontos",
+          "poster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-5",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a05-p01",
+          "title": "O valor inicial como referência",
+          "topic": "juros-simples",
+          "poster": "capas-das-aulas/aula-05-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-5",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a05-p02",
+          "title": "Quando os juros entram na base",
+          "topic": "juros-compostos",
+          "poster": "capas-das-aulas/aula-05-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-6",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a06-p01",
+          "title": "Uma parcela faz parte de um compromisso",
+          "topic": "credito",
+          "poster": "capas-das-aulas/aula-06-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-6",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a06-p02",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "topic": "inflacao",
+          "poster": "capas-das-aulas/aula-06-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-7",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a07-p01",
+          "title": "A taxa de referência e o Copom",
+          "topic": "selic",
+          "poster": "capas-das-aulas/aula-07-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-7",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a07-p02",
+          "title": "Produção não conta toda a história",
+          "topic": "pib",
+          "poster": "capas-das-aulas/aula-07-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-8",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a08-p01",
+          "title": "Guardar, investir e ter um objetivo",
+          "topic": "poupar",
+          "poster": "capas-das-aulas/aula-08-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-8",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a08-p02",
+          "title": "Risco, retorno, prazo e liquidez",
+          "topic": "risco",
+          "poster": "capas-das-aulas/aula-08-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-9",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a09-p01",
+          "title": "O que fica combinado na renda fixa?",
+          "topic": "renda-fixa",
+          "poster": "capas-das-aulas/aula-09-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-9",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a09-p02",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "topic": "indexadores",
+          "poster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-10",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a10-p01",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "topic": "poupanca",
+          "poster": "capas-das-aulas/aula-10-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-10",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a10-p02",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "topic": "titulos-publicos",
+          "poster": "capas-das-aulas/aula-10-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-11",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a11-p01",
+          "title": "Quem recebe o empréstimo?",
+          "topic": "cdb",
+          "poster": "capas-das-aulas/aula-11-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-11",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a11-p02",
+          "title": "Proteção tem cobertura e limite",
+          "topic": "garantias",
+          "poster": "capas-das-aulas/aula-11-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-12",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a12-p01",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "topic": "acoes",
+          "poster": "capas-das-aulas/aula-12-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-12",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a12-p02",
+          "title": "Bolsa, índices e diferentes fundos",
+          "topic": "bolsa",
+          "poster": "capas-das-aulas/aula-12-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-13",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a13-p01",
+          "title": "Ganhar reais e ganhar poder de compra",
+          "topic": "retorno-real",
+          "poster": "capas-das-aulas/aula-13-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-13",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a13-p02",
+          "title": "Comparar valores em datas diferentes",
+          "topic": "valor-tempo",
+          "poster": "capas-das-aulas/aula-13-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-14",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a14-p01",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "topic": "digital",
+          "poster": "capas-das-aulas/aula-14-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-14",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a14-p02",
+          "title": "Como pensar e conferir suas respostas",
+          "topic": "prova",
+          "poster": "capas-das-aulas/aula-14-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-15",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-responsaveis-a01-p01",
+          "title": "Acompanhar sem tomar a decisão",
+          "topic": "realizador-responsaveis-1",
+          "poster": "capas-das-aulas/aula-15-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-15",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-responsaveis-a01-p02",
+          "title": "Conhecer a faixa e observar a pessoa",
+          "topic": "realizador-responsaveis-2",
+          "poster": "capas-das-aulas/aula-15-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-16",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-responsaveis-a02-p01",
+          "title": "Dinheiro sem vergonha ou obrigação",
+          "topic": "realizador-responsaveis-3",
+          "poster": "capas-das-aulas/aula-16-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-16",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-responsaveis-a02-p02",
+          "title": "Explicar uma conta sem pular a ideia",
+          "topic": "realizador-responsaveis-4",
+          "poster": "capas-das-aulas/aula-16-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-17",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-responsaveis-a03-p01",
+          "title": "Conversar sobre economia e investimentos",
+          "topic": "realizador-responsaveis-5",
+          "poster": "capas-das-aulas/aula-17-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-17",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-responsaveis-a03-p02",
+          "title": "Telas, anúncios e pedidos de ajuda",
+          "topic": "realizador-responsaveis-6",
+          "poster": "capas-das-aulas/aula-17-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-18",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-responsaveis-a04-p01",
+          "title": "Usar as três bibliotecas",
+          "topic": "realizador-responsaveis-7",
+          "poster": "capas-das-aulas/aula-18-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-18",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-responsaveis-a04-p02",
+          "title": "Dar devolutiva e retomar",
+          "topic": "realizador-responsaveis-8",
+          "poster": "capas-das-aulas/aula-18-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-19",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-responsaveis-a05-p01",
+          "title": "Organizar uma rotina possível",
+          "topic": "realizador-responsaveis-9",
+          "poster": "capas-das-aulas/aula-19-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-19",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-responsaveis-a05-p02",
+          "title": "Preparar a experiência de prova",
+          "topic": "realizador-responsaveis-10",
+          "poster": "capas-das-aulas/aula-19-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-20",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-responsaveis-a06-p01",
+          "title": "Lidar com expectativas de resultado",
+          "topic": "realizador-responsaveis-11",
+          "poster": "capas-das-aulas/aula-20-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-20",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-responsaveis-a06-p02",
+          "title": "Montar o plano de acompanhamento",
+          "topic": "realizador-responsaveis-12",
+          "poster": "capas-das-aulas/aula-20-parte-02.png"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    },
+    {
+      "profile": "realizador-educadores",
+      "slug": "educacao-financeira-realizador-educadores",
+      "title": "Educação financeira • Ensinar educação financeira",
+      "folder": "docs/aulas-interativas/educadores/educacao-financeira/nativo",
+      "audience": "adult",
+      "learner": "child",
+      "ageBand": null,
+      "lessons": [
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-13.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-14.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-15.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-16.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-17.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-18.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-19.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-20.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-1",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a01-p01",
+          "title": "Para que existe dinheiro?",
+          "topic": "dinheiro",
+          "poster": "capas-das-aulas/aula-01-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-1",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a01-p02",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "topic": "pagamentos",
+          "poster": "capas-das-aulas/aula-01-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-2",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a02-p01",
+          "title": "O que importa nesta escolha?",
+          "topic": "necessidades",
+          "poster": "capas-das-aulas/aula-02-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-2",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a02-p02",
+          "title": "Entradas, saídas e saldo",
+          "topic": "orcamento",
+          "poster": "capas-das-aulas/aula-02-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-3",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a03-p01",
+          "title": "Comparar o que realmente se compra",
+          "topic": "precos",
+          "poster": "capas-das-aulas/aula-03-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-3",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a03-p02",
+          "title": "Quanto falta e em quanto tempo?",
+          "topic": "metas",
+          "poster": "capas-das-aulas/aula-03-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-4",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a04-p01",
+          "title": "Uma parte de qual total?",
+          "topic": "porcentagem",
+          "poster": "capas-das-aulas/aula-04-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-4",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a04-p02",
+          "title": "Desconto, aumento e nova base",
+          "topic": "descontos",
+          "poster": "capas-das-aulas/aula-04-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-5",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a05-p01",
+          "title": "O valor inicial como referência",
+          "topic": "juros-simples",
+          "poster": "capas-das-aulas/aula-05-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-5",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a05-p02",
+          "title": "Quando os juros entram na base",
+          "topic": "juros-compostos",
+          "poster": "capas-das-aulas/aula-05-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-6",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a06-p01",
+          "title": "Uma parcela faz parte de um compromisso",
+          "topic": "credito",
+          "poster": "capas-das-aulas/aula-06-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-6",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a06-p02",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "topic": "inflacao",
+          "poster": "capas-das-aulas/aula-06-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-7",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a07-p01",
+          "title": "A taxa de referência e o Copom",
+          "topic": "selic",
+          "poster": "capas-das-aulas/aula-07-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-7",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a07-p02",
+          "title": "Produção não conta toda a história",
+          "topic": "pib",
+          "poster": "capas-das-aulas/aula-07-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-8",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a08-p01",
+          "title": "Guardar, investir e ter um objetivo",
+          "topic": "poupar",
+          "poster": "capas-das-aulas/aula-08-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-8",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a08-p02",
+          "title": "Risco, retorno, prazo e liquidez",
+          "topic": "risco",
+          "poster": "capas-das-aulas/aula-08-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-9",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a09-p01",
+          "title": "O que fica combinado na renda fixa?",
+          "topic": "renda-fixa",
+          "poster": "capas-das-aulas/aula-09-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-9",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a09-p02",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "topic": "indexadores",
+          "poster": "capas-das-aulas/aula-09-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-10",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a10-p01",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "topic": "poupanca",
+          "poster": "capas-das-aulas/aula-10-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-10",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a10-p02",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "topic": "titulos-publicos",
+          "poster": "capas-das-aulas/aula-10-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-11",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a11-p01",
+          "title": "Quem recebe o empréstimo?",
+          "topic": "cdb",
+          "poster": "capas-das-aulas/aula-11-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-11",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a11-p02",
+          "title": "Proteção tem cobertura e limite",
+          "topic": "garantias",
+          "poster": "capas-das-aulas/aula-11-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-12",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a12-p01",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "topic": "acoes",
+          "poster": "capas-das-aulas/aula-12-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-12",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a12-p02",
+          "title": "Bolsa, índices e diferentes fundos",
+          "topic": "bolsa",
+          "poster": "capas-das-aulas/aula-12-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-13",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a13-p01",
+          "title": "Ganhar reais e ganhar poder de compra",
+          "topic": "retorno-real",
+          "poster": "capas-das-aulas/aula-13-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-13",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a13-p02",
+          "title": "Comparar valores em datas diferentes",
+          "topic": "valor-tempo",
+          "poster": "capas-das-aulas/aula-13-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-14",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-fundamentos-a14-p01",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "topic": "digital",
+          "poster": "capas-das-aulas/aula-14-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-14",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-fundamentos-a14-p02",
+          "title": "Como pensar e conferir suas respostas",
+          "topic": "prova",
+          "poster": "capas-das-aulas/aula-14-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-15",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-educadores-a01-p01",
+          "title": "Planejar pela matriz e pela evidência",
+          "topic": "realizador-educadores-1",
+          "poster": "capas-das-aulas/aula-15-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-15",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-educadores-a01-p02",
+          "title": "Diagnosticar sem confundir barreiras",
+          "topic": "realizador-educadores-2",
+          "poster": "capas-das-aulas/aula-15-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-16",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-educadores-a02-p01",
+          "title": "Do concreto à representação",
+          "topic": "realizador-educadores-3",
+          "poster": "capas-das-aulas/aula-16-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-16",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-educadores-a02-p02",
+          "title": "Adaptar a faixa sem reduzir o conceito",
+          "topic": "realizador-educadores-4",
+          "poster": "capas-das-aulas/aula-16-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-17",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-educadores-a03-p01",
+          "title": "Ensinar as contas financeiras",
+          "topic": "realizador-educadores-5",
+          "poster": "capas-das-aulas/aula-17-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-17",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-educadores-a03-p02",
+          "title": "Ensinar economia e instrumentos",
+          "topic": "realizador-educadores-6",
+          "poster": "capas-das-aulas/aula-17-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-18",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-educadores-a04-p01",
+          "title": "Construir problemas por dificuldade",
+          "topic": "realizador-educadores-7",
+          "poster": "capas-das-aulas/aula-18-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-18",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-educadores-a04-p02",
+          "title": "Mediar sem entregar a resposta",
+          "topic": "realizador-educadores-8",
+          "poster": "capas-das-aulas/aula-18-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-19",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-educadores-a05-p01",
+          "title": "Corrigir por relações e não só por letras",
+          "topic": "realizador-educadores-9",
+          "poster": "capas-das-aulas/aula-19-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-19",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-educadores-a05-p02",
+          "title": "Aplicar simulados e analisar o conjunto",
+          "topic": "realizador-educadores-10",
+          "poster": "capas-das-aulas/aula-19-parte-02.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-20",
+          "videoKey": "video-1",
+          "partKey": "olitef-realizador-educadores-a06-p01",
+          "title": "Trabalhar com famílias e com EJA",
+          "topic": "realizador-educadores-11",
+          "poster": "capas-das-aulas/aula-20-parte-01.png"
+        },
+        {
+          "lessonSlug": "educacao-financeira-realizador-educadores-aula-20",
+          "videoKey": "video-2",
+          "partKey": "olitef-realizador-educadores-a06-p02",
+          "title": "Revisar o curso e produzir um plano de ensino",
+          "topic": "realizador-educadores-12",
+          "poster": "capas-das-aulas/aula-20-parte-02.png"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    }
+  ],
+  "libraries": [
+    {
+      "profile": "faisca",
+      "tier": "basico",
+      "slug": "educacao-financeira-faisca-basico",
+      "activities": 16,
+      "files": [
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-basico-parte-01.manifesto.json"
+      ]
+    },
+    {
+      "profile": "faisca",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-faisca-intermediario",
+      "activities": 16,
+      "files": [
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-intermediario-parte-01.manifesto.json"
+      ]
+    },
+    {
+      "profile": "faisca",
+      "tier": "avancado",
+      "slug": "educacao-financeira-faisca-avancado",
+      "activities": 16,
+      "files": [
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-avancado-parte-01.manifesto.json"
+      ]
+    },
+    {
+      "profile": "faisca",
+      "tier": "desafio",
+      "slug": "educacao-financeira-faisca-desafio",
+      "activities": 1,
+      "files": [
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-desafio-parte-01.manifesto.json"
+      ],
+      "officialTimedExam": false
+    },
+    {
+      "profile": "explorador",
+      "tier": "basico",
+      "slug": "educacao-financeira-explorador-basico",
+      "activities": 44,
+      "files": [
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-basico-parte-01.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-basico-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "explorador",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-explorador-intermediario",
+      "activities": 44,
+      "files": [
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-intermediario-parte-01.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-intermediario-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "explorador",
+      "tier": "avancado",
+      "slug": "educacao-financeira-explorador-avancado",
+      "activities": 44,
+      "files": [
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-avancado-parte-01.manifesto.json",
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-avancado-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "explorador",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-explorador-avaliacao",
+      "activities": 1,
+      "files": [
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-avaliacao-parte-01.manifesto.json"
+      ],
+      "officialTimedExam": false
+    },
+    {
+      "profile": "construtor",
+      "tier": "basico",
+      "slug": "educacao-financeira-construtor-basico",
+      "activities": 44,
+      "files": [
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-basico-parte-01.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-basico-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "construtor",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-construtor-intermediario",
+      "activities": 44,
+      "files": [
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-intermediario-parte-01.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-intermediario-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "construtor",
+      "tier": "avancado",
+      "slug": "educacao-financeira-construtor-avancado",
+      "activities": 44,
+      "files": [
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avancado-parte-01.manifesto.json",
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avancado-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "construtor",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-construtor-avaliacao",
+      "activities": 1,
+      "files": [
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avaliacao-parte-01.manifesto.json"
+      ],
+      "officialTimedExam": false
+    },
+    {
+      "profile": "inventor",
+      "tier": "basico",
+      "slug": "educacao-financeira-inventor-basico",
+      "activities": 46,
+      "files": [
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-basico-parte-01.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-basico-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "inventor",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-inventor-intermediario",
+      "activities": 46,
+      "files": [
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-intermediario-parte-01.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-intermediario-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "inventor",
+      "tier": "avancado",
+      "slug": "educacao-financeira-inventor-avancado",
+      "activities": 46,
+      "files": [
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-avancado-parte-01.manifesto.json",
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-avancado-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "inventor",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-inventor-avaliacao",
+      "activities": 1,
+      "files": [
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-avaliacao-parte-01.manifesto.json"
+      ],
+      "officialTimedExam": false
+    },
+    {
+      "profile": "arquiteto",
+      "tier": "basico",
+      "slug": "educacao-financeira-arquiteto-basico",
+      "activities": 48,
+      "files": [
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-basico-parte-01.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-basico-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "arquiteto",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-arquiteto-intermediario",
+      "activities": 48,
+      "files": [
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-intermediario-parte-01.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-intermediario-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "arquiteto",
+      "tier": "avancado",
+      "slug": "educacao-financeira-arquiteto-avancado",
+      "activities": 48,
+      "files": [
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-avancado-parte-01.manifesto.json",
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-avancado-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "arquiteto",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-arquiteto-avaliacao",
+      "activities": 1,
+      "files": [
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-avaliacao-parte-01.manifesto.json"
+      ],
+      "officialTimedExam": false
+    },
+    {
+      "profile": "visionario",
+      "tier": "basico",
+      "slug": "educacao-financeira-visionario-basico",
+      "activities": 48,
+      "files": [
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-basico-parte-01.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-basico-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "visionario",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-visionario-intermediario",
+      "activities": 48,
+      "files": [
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-intermediario-parte-01.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-intermediario-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "visionario",
+      "tier": "avancado",
+      "slug": "educacao-financeira-visionario-avancado",
+      "activities": 48,
+      "files": [
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-avancado-parte-01.manifesto.json",
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-avancado-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "visionario",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-visionario-avaliacao",
+      "activities": 1,
+      "files": [
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-avaliacao-parte-01.manifesto.json"
+      ],
+      "officialTimedExam": false
+    },
+    {
+      "profile": "realizador",
+      "tier": "basico",
+      "slug": "educacao-financeira-realizador-basico",
+      "activities": 48,
+      "files": [
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-basico-parte-01.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-basico-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "realizador",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-realizador-intermediario",
+      "activities": 48,
+      "files": [
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-intermediario-parte-01.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-intermediario-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "realizador",
+      "tier": "avancado",
+      "slug": "educacao-financeira-realizador-avancado",
+      "activities": 48,
+      "files": [
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avancado-parte-01.manifesto.json",
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avancado-parte-02.manifesto.json"
+      ]
+    },
+    {
+      "profile": "realizador",
+      "tier": "avaliacao",
+      "slug": "educacao-financeira-realizador-avaliacao",
+      "activities": 1,
+      "files": [
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avaliacao-parte-01.manifesto.json"
+      ],
+      "officialTimedExam": false
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "tier": "basico",
+      "slug": "educacao-financeira-realizador-responsaveis-basico",
+      "activities": 12,
+      "files": [
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/educacao-financeira-realizador-responsaveis-basico-parte-01.manifesto.json"
+      ]
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-realizador-responsaveis-intermediario",
+      "activities": 12,
+      "files": [
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/educacao-financeira-realizador-responsaveis-intermediario-parte-01.manifesto.json"
+      ]
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "tier": "avancado",
+      "slug": "educacao-financeira-realizador-responsaveis-avancado",
+      "activities": 12,
+      "files": [
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/educacao-financeira-realizador-responsaveis-avancado-parte-01.manifesto.json"
+      ]
+    },
+    {
+      "profile": "realizador-educadores",
+      "tier": "basico",
+      "slug": "educacao-financeira-realizador-educadores-basico",
+      "activities": 12,
+      "files": [
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/educacao-financeira-realizador-educadores-basico-parte-01.manifesto.json"
+      ]
+    },
+    {
+      "profile": "realizador-educadores",
+      "tier": "intermediario",
+      "slug": "educacao-financeira-realizador-educadores-intermediario",
+      "activities": 12,
+      "files": [
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/educacao-financeira-realizador-educadores-intermediario-parte-01.manifesto.json"
+      ]
+    },
+    {
+      "profile": "realizador-educadores",
+      "tier": "avancado",
+      "slug": "educacao-financeira-realizador-educadores-avancado",
+      "activities": 12,
+      "files": [
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/educacao-financeira-realizador-educadores-avancado-parte-01.manifesto.json"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "key": "educacao-financeira-faisca",
+      "profile": "faisca",
+      "title": "Educação financeira • Faísca — Dinheiro nas pequenas escolhas",
+      "audience": "kids",
+      "ageBand": "faisca",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "educacao-financeira-faisca"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-faisca-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-faisca-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-faisca-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-faisca-desafio"
+        }
+      ]
+    },
+    {
+      "key": "educacao-financeira-explorador",
+      "profile": "explorador",
+      "title": "Educação financeira • Explorador — Descobrindo o dinheiro",
+      "audience": "kids",
+      "ageBand": "explorador",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "educacao-financeira-explorador"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-explorador-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-explorador-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-explorador-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-explorador-avaliacao"
+        }
+      ]
+    },
+    {
+      "key": "educacao-financeira-construtor",
+      "profile": "construtor",
+      "title": "Educação financeira • Construtor — Planejar, comparar e cuidar",
+      "audience": "kids",
+      "ageBand": "construtor",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "educacao-financeira-construtor"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-construtor-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-construtor-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-construtor-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-construtor-avaliacao"
+        }
+      ]
+    },
+    {
+      "key": "educacao-financeira-inventor",
+      "profile": "inventor",
+      "title": "Educação financeira • Inventor — Entendendo as escolhas financeiras",
+      "audience": "kids",
+      "ageBand": "inventor",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "educacao-financeira-inventor"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-inventor-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-inventor-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-inventor-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-inventor-avaliacao"
+        }
+      ]
+    },
+    {
+      "key": "educacao-financeira-arquiteto",
+      "profile": "arquiteto",
+      "title": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
+      "audience": "kids",
+      "ageBand": "arquiteto",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "educacao-financeira-arquiteto"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-arquiteto-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-arquiteto-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-arquiteto-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-arquiteto-avaliacao"
+        }
+      ]
+    },
+    {
+      "key": "educacao-financeira-visionario",
+      "profile": "visionario",
+      "title": "Educação financeira • Visionário — Decidir com números e contexto",
+      "audience": "kids",
+      "ageBand": "visionario",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "educacao-financeira-visionario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-visionario-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-visionario-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-visionario-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-visionario-avaliacao"
+        }
+      ]
+    },
+    {
+      "key": "educacao-financeira-realizador",
+      "profile": "realizador",
+      "title": "Educação financeira • Realizador — Estudar e resolver problemas financeiros",
+      "audience": "kids",
+      "ageBand": "realizador",
+      "items": [
+        {
+          "kind": "course",
+          "slug": "educacao-financeira-realizador"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-avaliacao"
+        }
+      ]
+    },
+    {
+      "key": "educacao-financeira-realizador-responsaveis",
+      "profile": "realizador-responsaveis",
+      "title": "Educação financeira • Acompanhar a aprendizagem financeira",
+      "audience": "kids",
+      "ageBand": null,
+      "items": [
+        {
+          "kind": "course",
+          "slug": "educacao-financeira-realizador-responsaveis"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-responsaveis-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-responsaveis-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-responsaveis-avancado"
+        }
+      ]
+    },
+    {
+      "key": "educacao-financeira-realizador-educadores",
+      "profile": "realizador-educadores",
+      "title": "Educação financeira • Ensinar educação financeira",
+      "audience": "adult",
+      "ageBand": null,
+      "items": [
+        {
+          "kind": "course",
+          "slug": "educacao-financeira-realizador-educadores"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-educadores-basico"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-educadores-intermediario"
+        },
+        {
+          "kind": "library",
+          "slug": "educacao-financeira-realizador-educadores-avancado"
+        }
+      ]
+    }
+  ]
+}

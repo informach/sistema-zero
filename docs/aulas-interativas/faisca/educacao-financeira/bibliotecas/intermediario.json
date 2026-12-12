@@ -1,0 +1,1326 @@
+{
+  "key": "olitef-faisca-intermediario-autoral",
+  "name": "Educação financeira • Faísca • Intermediário",
+  "internalAlignment": "OLITEF2027",
+  "ageBand": "faisca",
+  "difficultyWithinBand": "intermediario",
+  "state": "autoria-local-nao-publicada",
+  "activities": [
+    {
+      "key": "olitef-faisca-intermediario-autoral-dinheiro",
+      "title": "Dinheiro nas trocas",
+      "concept": "dinheiro",
+      "macro": "MA01/MT01",
+      "objective": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a01-p01",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "Há 5 fichas. Uma escolha custa 3 e outra custa 4. É possível fazer as duas sem receber mais?",
+          "options": [
+            "Sim; cada escolha custa menos que 5.",
+            "Sim; as fichas usadas continuam disponíveis.",
+            "Não; juntas custam 7."
+          ],
+          "correctAnswer": "Não; juntas custam 7.",
+          "explanation": "As escolhas usam o mesmo grupo de 5. Somar os custos mostra que faltam 2.",
+          "family": "concreto-dinheiro-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-dinheiro-q1",
+          "feedbackByChoice": {
+            "Sim; cada escolha custa menos que 5.": "Reveja esta relação: As escolhas usam o mesmo grupo de 5. Somar os custos mostra que faltam 2.",
+            "Sim; as fichas usadas continuam disponíveis.": "Reveja esta relação: As escolhas usam o mesmo grupo de 5. Somar os custos mostra que faltam 2.",
+            "Não; juntas custam 7.": "Isso. As escolhas usam o mesmo grupo de 5. Somar os custos mostra que faltam 2."
+          },
+          "promptAudioText": "Há 5 fichas. Uma escolha custa 3 e outra custa 4. É possível fazer as duas sem receber mais?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-f7a8e674bdf79ba7807d",
+            "feedback": "zappy-educacao-financeira-532b2fae16e1d9940d3d"
+          },
+          "spokenInstructionChunks": [
+            "Há 5 fichas.",
+            "Uma escolha custa 3 e outra custa 4.",
+            "É possível fazer as duas sem receber mais?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-dinheiro-q1-etapa-1",
+              "instruction": "Há 5 fichas.",
+              "voiceKey": "zappy-educacao-financeira-38c280e3796e03e1ad6f",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-dinheiro-q1-etapa-2",
+              "instruction": "Uma escolha custa 3 e outra custa 4.",
+              "voiceKey": "zappy-educacao-financeira-23dd414b7e104151132d",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-dinheiro-q1-etapa-3",
+              "instruction": "É possível fazer as duas sem receber mais?",
+              "voiceKey": "zappy-educacao-financeira-b474d75ced00a949bfb6",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "Não; juntas custam 7.",
+          "explanation": "As escolhas usam o mesmo grupo de 5. Somar os custos mostra que faltam 2.",
+          "family": "concreto-dinheiro-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-dinheiro-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-532b2fae16e1d9940d3d"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-dinheiro-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-pagamentos",
+      "title": "Como um pagamento muda o saldo",
+      "concept": "pagamentos",
+      "macro": "MA01/MT01",
+      "objective": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a01-p02",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "O desenho mostra um cartão e uma conta vazia. Só ter o cartão significa ter dinheiro de presente?",
+          "options": [
+            "Sim; todo cartão cria dinheiro.",
+            "Sim; nunca é necessário pagar depois.",
+            "Não; é preciso conhecer o saldo e o combinado."
+          ],
+          "correctAnswer": "Não; é preciso conhecer o saldo e o combinado.",
+          "explanation": "O cartão não é uma fonte ilimitada de recursos.",
+          "family": "concreto-pagamentos-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-pagamentos-q1",
+          "feedbackByChoice": {
+            "Sim; todo cartão cria dinheiro.": "Reveja esta relação: O cartão não é uma fonte ilimitada de recursos.",
+            "Sim; nunca é necessário pagar depois.": "Reveja esta relação: O cartão não é uma fonte ilimitada de recursos.",
+            "Não; é preciso conhecer o saldo e o combinado.": "Isso. O cartão não é uma fonte ilimitada de recursos."
+          },
+          "promptAudioText": "O desenho mostra um cartão e uma conta vazia. Só ter o cartão significa ter dinheiro de presente?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-97a37cd630d9cf9d8b90",
+            "feedback": "zappy-educacao-financeira-e1700c777feba24ce6f6"
+          },
+          "spokenInstructionChunks": [
+            "O desenho mostra um cartão e uma conta vazia.",
+            "Só ter o cartão significa ter dinheiro de presente?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-pagamentos-q1-etapa-1",
+              "instruction": "O desenho mostra um cartão e uma conta vazia.",
+              "voiceKey": "zappy-educacao-financeira-8d98515f855cf5886ee3",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-pagamentos-q1-etapa-2",
+              "instruction": "Só ter o cartão significa ter dinheiro de presente?",
+              "voiceKey": "zappy-educacao-financeira-2dd403aea92cfca8297d",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "Não; é preciso conhecer o saldo e o combinado.",
+          "explanation": "O cartão não é uma fonte ilimitada de recursos.",
+          "family": "concreto-pagamentos-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-pagamentos-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-e1700c777feba24ce6f6"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-pagamentos-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-necessidades",
+      "title": "O que a personagem precisa?",
+      "concept": "necessidades",
+      "macro": "MA01/MT04",
+      "objective": "Escolher entre duas opções por uma necessidade visível na história.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a02-p01",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "A personagem tem proteção e guardou fichas para um brinquedo. Pode ser uma escolha diferente da anterior?",
+          "options": [
+            "Não; todas as pessoas precisam escolher igual.",
+            "Sim; a situação e a finalidade mudaram.",
+            "Não; todo brinquedo é sempre proibido."
+          ],
+          "correctAnswer": "Sim; a situação e a finalidade mudaram.",
+          "explanation": "Desejos podem ser planejados; o contexto muda a prioridade.",
+          "family": "concreto-necessidades-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-necessidades-q1",
+          "feedbackByChoice": {
+            "Não; todas as pessoas precisam escolher igual.": "Reveja esta relação: Desejos podem ser planejados; o contexto muda a prioridade.",
+            "Sim; a situação e a finalidade mudaram.": "Isso. Desejos podem ser planejados; o contexto muda a prioridade.",
+            "Não; todo brinquedo é sempre proibido.": "Reveja esta relação: Desejos podem ser planejados; o contexto muda a prioridade."
+          },
+          "promptAudioText": "A personagem tem proteção e guardou fichas para um brinquedo. Pode ser uma escolha diferente da anterior?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-9e48b3f78c9441aacef5",
+            "feedback": "zappy-educacao-financeira-b67b099bd1639feda12f"
+          },
+          "spokenInstructionChunks": [
+            "A personagem tem proteção e guardou fichas para um brinquedo.",
+            "Pode ser uma escolha diferente da anterior?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-necessidades-q1-etapa-1",
+              "instruction": "A personagem tem proteção e guardou fichas para um brinquedo.",
+              "voiceKey": "zappy-educacao-financeira-30d3e4f16426a9851912",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-necessidades-q1-etapa-2",
+              "instruction": "Pode ser uma escolha diferente da anterior?",
+              "voiceKey": "zappy-educacao-financeira-def8b08b5164d97dc603",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "Sim; a situação e a finalidade mudaram.",
+          "explanation": "Desejos podem ser planejados; o contexto muda a prioridade.",
+          "family": "concreto-necessidades-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-necessidades-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-b67b099bd1639feda12f"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-necessidades-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-orcamento",
+      "title": "O que saiu e o que ficou",
+      "concept": "orcamento",
+      "macro": "MA01/MT04",
+      "objective": "Indicar o que saiu e o que ficou numa pequena coleção.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a02-p02",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "Há 5 fichas. Duas já foram separadas para um compromisso. Restam quantas para uma nova escolha?",
+          "options": ["5.", "7.", "3."],
+          "correctAnswer": "3.",
+          "explanation": "As mesmas 2 fichas não podem cumprir o compromisso e uma nova compra ao mesmo tempo.",
+          "family": "concreto-orcamento-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-orcamento-q1",
+          "feedbackByChoice": {
+            "5.": "Reveja esta relação: As mesmas 2 fichas não podem cumprir o compromisso e uma nova compra ao mesmo tempo.",
+            "7.": "Reveja esta relação: As mesmas 2 fichas não podem cumprir o compromisso e uma nova compra ao mesmo tempo.",
+            "3.": "Isso. As mesmas 2 fichas não podem cumprir o compromisso e uma nova compra ao mesmo tempo."
+          },
+          "promptAudioText": "Há 5 fichas. Duas já foram separadas para um compromisso. Restam quantas para uma nova escolha?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-16a5617ce9f32cdc37d7",
+            "feedback": "zappy-educacao-financeira-d4255fb9765953c378b0"
+          },
+          "spokenInstructionChunks": [
+            "Há 5 fichas.",
+            "Duas já foram separadas para um compromisso.",
+            "Restam quantas para uma nova escolha?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-orcamento-q1-etapa-1",
+              "instruction": "Há 5 fichas.",
+              "voiceKey": "zappy-educacao-financeira-38c280e3796e03e1ad6f",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-orcamento-q1-etapa-2",
+              "instruction": "Duas já foram separadas para um compromisso.",
+              "voiceKey": "zappy-educacao-financeira-b0bdfc917033a9a994d4",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-orcamento-q1-etapa-3",
+              "instruction": "Restam quantas para uma nova escolha?",
+              "voiceKey": "zappy-educacao-financeira-5690d5c376b3d546456b",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "3.",
+          "explanation": "As mesmas 2 fichas não podem cumprir o compromisso e uma nova compra ao mesmo tempo.",
+          "family": "concreto-orcamento-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-orcamento-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-d4255fb9765953c378b0"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-orcamento-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-precos",
+      "title": "O mesmo item com dois preços",
+      "concept": "precos",
+      "macro": "MA01/MT02",
+      "objective": "Comparar dois preços representados por fichas para a mesma quantidade.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a03-p01",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "Em A, o item custa 3 e a entrega custa 2. Em B, o mesmo item custa 4 com entrega incluída. Qual total é menor?",
+          "options": ["B, com 4.", "Os dois custam 3.", "A, com 3."],
+          "correctAnswer": "B, com 4.",
+          "explanation": "A custa 5 no total e B custa 4.",
+          "family": "concreto-precos-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-precos-q1",
+          "feedbackByChoice": {
+            "B, com 4.": "Isso. A custa 5 no total e B custa 4.",
+            "Os dois custam 3.": "Reveja esta relação: A custa 5 no total e B custa 4.",
+            "A, com 3.": "Reveja esta relação: A custa 5 no total e B custa 4."
+          },
+          "promptAudioText": "Em A, o item custa 3 e a entrega custa 2. Em B, o mesmo item custa 4 com entrega incluída. Qual total é menor?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-4ce5f8ea70029b2c88d7",
+            "feedback": "zappy-educacao-financeira-3e38470cc8735c52aa00"
+          },
+          "spokenInstructionChunks": [
+            "Em A, o item custa 3 e a entrega custa 2.",
+            "Em B, o mesmo item custa 4 com entrega incluída.",
+            "Qual total é menor?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-precos-q1-etapa-1",
+              "instruction": "Em A, o item custa 3 e a entrega custa 2.",
+              "voiceKey": "zappy-educacao-financeira-8576bf4ada0fb030be8d",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-precos-q1-etapa-2",
+              "instruction": "Em B, o mesmo item custa 4 com entrega incluída.",
+              "voiceKey": "zappy-educacao-financeira-308b537e3413cfe23b00",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-precos-q1-etapa-3",
+              "instruction": "Qual total é menor?",
+              "voiceKey": "zappy-educacao-financeira-988341b0b554b9524108",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "B, com 4.",
+          "explanation": "A custa 5 no total e B custa 4.",
+          "family": "concreto-precos-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-precos-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-3e38470cc8735c52aa00"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-precos-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-metas",
+      "title": "Um pouco de cada vez",
+      "concept": "metas",
+      "macro": "MA01/MT04",
+      "objective": "Relacionar o que já foi guardado ao que falta numa meta visual.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a03-p02",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "A meta era 6. A personagem já tem 4. Se guardar mais 2, chega à meta?",
+          "options": [
+            "Sim;4+2=6.",
+            "Não; sempre precisa de mais 6.",
+            "Sim, porque a caixa cria o que falta."
+          ],
+          "correctAnswer": "Sim;4+2=6.",
+          "explanation": "A chegada vem do novo aporte de 2, não de fichas criadas pela caixa.",
+          "family": "concreto-metas-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-metas-q1",
+          "feedbackByChoice": {
+            "Sim;4+2=6.": "Isso. A chegada vem do novo aporte de 2, não de fichas criadas pela caixa.",
+            "Não; sempre precisa de mais 6.": "Reveja esta relação: A chegada vem do novo aporte de 2, não de fichas criadas pela caixa.",
+            "Sim, porque a caixa cria o que falta.": "Reveja esta relação: A chegada vem do novo aporte de 2, não de fichas criadas pela caixa."
+          },
+          "promptAudioText": "A meta era 6. A personagem já tem 4. Se guardar mais 2, chega à meta?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-3a51b3c45bffc6354559",
+            "feedback": "zappy-educacao-financeira-221c520892f647e2e784"
+          },
+          "spokenInstructionChunks": [
+            "A meta era 6.",
+            "A personagem já tem 4.",
+            "Se guardar mais 2, chega à meta?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-metas-q1-etapa-1",
+              "instruction": "A meta era 6.",
+              "voiceKey": "zappy-educacao-financeira-aaba327d03117cdbe3ff",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-metas-q1-etapa-2",
+              "instruction": "A personagem já tem 4.",
+              "voiceKey": "zappy-educacao-financeira-c894302dec0e4e874e06",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-metas-q1-etapa-3",
+              "instruction": "Se guardar mais 2, chega à meta?",
+              "voiceKey": "zappy-educacao-financeira-d29977d5254d9485c53e",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "Sim;4+2=6.",
+          "explanation": "A chegada vem do novo aporte de 2, não de fichas criadas pela caixa.",
+          "family": "concreto-metas-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-metas-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-221c520892f647e2e784"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-metas-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-poupar",
+      "title": "Guardar para depois",
+      "concept": "poupar",
+      "macro": "MA02/MT01",
+      "objective": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a04-p01",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?",
+          "options": [
+            "Duas fichas separadas para depois.",
+            "As duas fichas gastas e ainda contadas como guardadas.",
+            "Nenhuma ficha, com promessa de que já guardou duas."
+          ],
+          "correctAnswer": "Duas fichas separadas para depois.",
+          "explanation": "Guardar mantém um recurso disponível para outro momento.",
+          "family": "concreto-poupar-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-poupar-q1",
+          "feedbackByChoice": {
+            "Duas fichas separadas para depois.": "Isso. Guardar mantém um recurso disponível para outro momento.",
+            "As duas fichas gastas e ainda contadas como guardadas.": "Reveja esta relação: Guardar mantém um recurso disponível para outro momento.",
+            "Nenhuma ficha, com promessa de que já guardou duas.": "Reveja esta relação: Guardar mantém um recurso disponível para outro momento."
+          },
+          "promptAudioText": "A personagem quer guardar 2 fichas. Qual imagem deve escolher?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-4cbc8ef431d7b3141735",
+            "feedback": "zappy-educacao-financeira-398827379fb7b58ec1aa"
+          },
+          "spokenInstructionChunks": [
+            "A personagem quer guardar 2 fichas.",
+            "Qual imagem deve escolher?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-poupar-q1-etapa-1",
+              "instruction": "A personagem quer guardar 2 fichas.",
+              "voiceKey": "zappy-educacao-financeira-474b60cc16d3366773d7",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-poupar-q1-etapa-2",
+              "instruction": "Qual imagem deve escolher?",
+              "voiceKey": "zappy-educacao-financeira-0e8e68b55b783ba3b1ec",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "Duas fichas separadas para depois.",
+          "explanation": "Guardar mantém um recurso disponível para outro momento.",
+          "family": "concreto-poupar-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-poupar-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-398827379fb7b58ec1aa"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-poupar-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-risco",
+      "title": "Quando vou precisar?",
+      "concept": "risco",
+      "macro": "MA02/MT02",
+      "objective": "Relacionar o momento da necessidade à possibilidade de acesso.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a04-p02",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?",
+          "options": [
+            "Sim; a caixa B passa a ser sempre a melhor.",
+            "Sim; a maior promessa elimina qualquer cuidado.",
+            "Não; é preciso conhecer os outros combinados."
+          ],
+          "correctAnswer": "Não; é preciso conhecer os outros combinados.",
+          "explanation": "A mudança do prazo permite outra comparação, mas não resolve todos os critérios.",
+          "family": "concreto-risco-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-risco-q1",
+          "feedbackByChoice": {
+            "Sim; a caixa B passa a ser sempre a melhor.": "Reveja esta relação: A mudança do prazo permite outra comparação, mas não resolve todos os critérios.",
+            "Sim; a maior promessa elimina qualquer cuidado.": "Reveja esta relação: A mudança do prazo permite outra comparação, mas não resolve todos os critérios.",
+            "Não; é preciso conhecer os outros combinados.": "Isso. A mudança do prazo permite outra comparação, mas não resolve todos os critérios."
+          },
+          "promptAudioText": "Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-2bcc3135f120d9098b1f",
+            "feedback": "zappy-educacao-financeira-47a5d9fa32fcc244b4fd"
+          },
+          "spokenInstructionChunks": [
+            "Agora a personagem só precisa depois de todas essas rodadas.",
+            "Ainda é possível escolher apenas pelo prazo?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-risco-q1-etapa-1",
+              "instruction": "Agora a personagem só precisa depois de todas essas rodadas.",
+              "voiceKey": "zappy-educacao-financeira-e8e85454c343f7a38499",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-risco-q1-etapa-2",
+              "instruction": "Ainda é possível escolher apenas pelo prazo?",
+              "voiceKey": "zappy-educacao-financeira-aedc8baf8334d043cfe2",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "Não; é preciso conhecer os outros combinados.",
+          "explanation": "A mudança do prazo permite outra comparação, mas não resolve todos os critérios.",
+          "family": "concreto-risco-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-risco-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-47a5d9fa32fcc244b4fd"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-risco-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-renda-fixa",
+      "title": "Conhecer o combinado",
+      "concept": "renda-fixa",
+      "macro": "MA02/MT01",
+      "objective": "Reconhecer que um empréstimo tem um combinado a conhecer.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a05-p01",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver. Qual informação precisa ser comparada?",
+          "options": [
+            "Só o desenho da capa.",
+            "Só o tamanho do papel.",
+            "A data e o combinado de cada um."
+          ],
+          "correctAnswer": "A data e o combinado de cada um.",
+          "explanation": "Condições diferentes podem atender a necessidades diferentes.",
+          "family": "concreto-renda-fixa-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-renda-fixa-q1",
+          "feedbackByChoice": {
+            "Só o desenho da capa.": "Reveja esta relação: Condições diferentes podem atender a necessidades diferentes.",
+            "Só o tamanho do papel.": "Reveja esta relação: Condições diferentes podem atender a necessidades diferentes.",
+            "A data e o combinado de cada um.": "Isso. Condições diferentes podem atender a necessidades diferentes."
+          },
+          "promptAudioText": "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver. Qual informação precisa ser comparada?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0b7affc6731d8e95283f",
+            "feedback": "zappy-educacao-financeira-657af549b96043c511bf"
+          },
+          "spokenInstructionChunks": [
+            "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver.",
+            "Qual informação precisa ser comparada?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-renda-fixa-q1-etapa-1",
+              "instruction": "Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver.",
+              "voiceKey": "zappy-educacao-financeira-8922e43d2a5988368bed",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-renda-fixa-q1-etapa-2",
+              "instruction": "Qual informação precisa ser comparada?",
+              "voiceKey": "zappy-educacao-financeira-44f94873748a1703fe6b",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "A data e o combinado de cada um.",
+          "explanation": "Condições diferentes podem atender a necessidades diferentes.",
+          "family": "concreto-renda-fixa-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-renda-fixa-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-657af549b96043c511bf"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-renda-fixa-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-titulos-publicos",
+      "title": "Quem recebeu o empréstimo?",
+      "concept": "titulos-publicos",
+      "macro": "MA02/MT02",
+      "objective": "Identificar quem recebeu um empréstimo no desenho de um título público.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a05-p02",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "A seta mostra um empréstimo ao governo. Isso é o mesmo que guardar fichas numa caixa de casa?",
+          "options": [
+            "Não; há um compromisso de pagamento do governo.",
+            "Sim; toda ficha guardada é título público.",
+            "Sim; uma caixa de casa assume o compromisso do governo."
+          ],
+          "correctAnswer": "Não; há um compromisso de pagamento do governo.",
+          "explanation": "Guardar fisicamente e ter um compromisso de um devedor são situações diferentes.",
+          "family": "concreto-titulos-publicos-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-titulos-publicos-q1",
+          "feedbackByChoice": {
+            "Não; há um compromisso de pagamento do governo.": "Isso. Guardar fisicamente e ter um compromisso de um devedor são situações diferentes.",
+            "Sim; toda ficha guardada é título público.": "Reveja esta relação: Guardar fisicamente e ter um compromisso de um devedor são situações diferentes.",
+            "Sim; uma caixa de casa assume o compromisso do governo.": "Reveja esta relação: Guardar fisicamente e ter um compromisso de um devedor são situações diferentes."
+          },
+          "promptAudioText": "A seta mostra um empréstimo ao governo. Isso é o mesmo que guardar fichas numa caixa de casa?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-213e23c364ff102de557",
+            "feedback": "zappy-educacao-financeira-c1a2c73c285d478e7860"
+          },
+          "spokenInstructionChunks": [
+            "A seta mostra um empréstimo ao governo.",
+            "Isso é o mesmo que guardar fichas numa caixa de casa?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-titulos-publicos-q1-etapa-1",
+              "instruction": "A seta mostra um empréstimo ao governo.",
+              "voiceKey": "zappy-educacao-financeira-4ecdab5cf174bf81b552",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-titulos-publicos-q1-etapa-2",
+              "instruction": "Isso é o mesmo que guardar fichas numa caixa de casa?",
+              "voiceKey": "zappy-educacao-financeira-b810f4846c12be05df93",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "Não; há um compromisso de pagamento do governo.",
+          "explanation": "Guardar fisicamente e ter um compromisso de um devedor são situações diferentes.",
+          "family": "concreto-titulos-publicos-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-titulos-publicos-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-c1a2c73c285d478e7860"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-titulos-publicos-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-acoes",
+      "title": "Um valor que pode mudar",
+      "concept": "acoes",
+      "macro": "MA03/MT01",
+      "objective": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a06-p01",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "Um cartão pode ir de 5 para 4 ou de 5 para 6. Podemos prometer que sempre sobe?",
+          "options": [
+            "Não; as duas trajetórias mostram possibilidades diferentes.",
+            "Sim; basta gostar da empresa.",
+            "Sim; toda participação só aumenta."
+          ],
+          "correctAnswer": "Não; as duas trajetórias mostram possibilidades diferentes.",
+          "explanation": "A participação pode mudar de valor; gostar não garante resultado.",
+          "family": "concreto-acoes-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-acoes-q1",
+          "feedbackByChoice": {
+            "Não; as duas trajetórias mostram possibilidades diferentes.": "Isso. A participação pode mudar de valor; gostar não garante resultado.",
+            "Sim; basta gostar da empresa.": "Reveja esta relação: A participação pode mudar de valor; gostar não garante resultado.",
+            "Sim; toda participação só aumenta.": "Reveja esta relação: A participação pode mudar de valor; gostar não garante resultado."
+          },
+          "promptAudioText": "Um cartão pode ir de 5 para 4 ou de 5 para 6. Podemos prometer que sempre sobe?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-50a37ccb71fb3b1aaf94",
+            "feedback": "zappy-educacao-financeira-9eb5896c6b3260b309f7"
+          },
+          "spokenInstructionChunks": [
+            "Um cartão pode ir de 5 para 4 ou de 5 para 6.",
+            "Podemos prometer que sempre sobe?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-acoes-q1-etapa-1",
+              "instruction": "Um cartão pode ir de 5 para 4 ou de 5 para 6.",
+              "voiceKey": "zappy-educacao-financeira-6d8e2a743462cbae0baf",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-acoes-q1-etapa-2",
+              "instruction": "Podemos prometer que sempre sobe?",
+              "voiceKey": "zappy-educacao-financeira-b45aa4aec2fa94b1bb1d",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "Não; as duas trajetórias mostram possibilidades diferentes.",
+          "explanation": "A participação pode mudar de valor; gostar não garante resultado.",
+          "family": "concreto-acoes-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-acoes-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-9eb5896c6b3260b309f7"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-acoes-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    },
+    {
+      "key": "olitef-faisca-intermediario-autoral-bolsa",
+      "title": "O lugar da negociação",
+      "concept": "bolsa",
+      "macro": "MA03/MT02–03",
+      "objective": "Distinguir o que é negociado do ambiente organizado de negociação.",
+      "prerequisiteVideoPart": "olitef-faisca-fundamentos-a06-p02",
+      "supports": "Um adulto próximo ajuda a acessar o vídeo e os objetos e espera a decisão da criança. Pode operar o aparelho seguindo a escolha dela. Uma instrução de cada vez, com poucos elementos visíveis.",
+      "questions": [
+        {
+          "responseType": "choice",
+          "prompt": "No lugar organizado, uma pessoa quer comprar e outra vender. O lugar garante que ninguém terá um resultado menor?",
+          "options": [
+            "Não; organizar a negociação não é prometer ganho.",
+            "Sim; todo lugar organizado cria lucro certo.",
+            "Sim; não é preciso olhar o que está sendo negociado."
+          ],
+          "correctAnswer": "Não; organizar a negociação não é prometer ganho.",
+          "explanation": "Organização não transforma resultado variável em promessa.",
+          "family": "concreto-bolsa-intermediario",
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-bolsa-q1",
+          "feedbackByChoice": {
+            "Não; organizar a negociação não é prometer ganho.": "Isso. Organização não transforma resultado variável em promessa.",
+            "Sim; todo lugar organizado cria lucro certo.": "Reveja esta relação: Organização não transforma resultado variável em promessa.",
+            "Sim; não é preciso olhar o que está sendo negociado.": "Reveja esta relação: Organização não transforma resultado variável em promessa."
+          },
+          "promptAudioText": "No lugar organizado, uma pessoa quer comprar e outra vender. O lugar garante que ninguém terá um resultado menor?",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-020e05e423daa35968a7",
+            "feedback": "zappy-educacao-financeira-76a38c1b58a3741eeb9a"
+          },
+          "spokenInstructionChunks": [
+            "No lugar organizado, uma pessoa quer comprar e outra vender.",
+            "O lugar garante que ninguém terá um resultado menor?"
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-bolsa-q1-etapa-1",
+              "instruction": "No lugar organizado, uma pessoa quer comprar e outra vender.",
+              "voiceKey": "zappy-educacao-financeira-ccbef8bf68c800a9130e",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-faisca-intermediario-autoral-bolsa-q1-etapa-2",
+              "instruction": "O lugar garante que ninguém terá um resultado menor?",
+              "voiceKey": "zappy-educacao-financeira-a98224887e2c6ba42f59",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        },
+        {
+          "responseType": "justification",
+          "prompt": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "correctAnswer": "Não; organizar a negociação não é prometer ganho.",
+          "explanation": "Organização não transforma resultado variável em promessa.",
+          "family": "concreto-bolsa-intermediario-explicar",
+          "rubric": [
+            "Relaciona a escolha a uma quantidade, necessidade ou condição visível.",
+            "Aceita mediação de leitura e operação, com a decisão da criança.",
+            "No avançado, compara a pequena variação apresentada sem cobrar resposta rápida."
+          ],
+          "access": "Adulto lê as alternativas; imagens/fichas ou comunicação assistida podem representar a resposta. A operação do aparelho não é o critério.",
+          "key": "olitef-faisca-intermediario-autoral-bolsa-q2",
+          "promptAudioText": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+          "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
+          "reservedForAssessment": false,
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-db083672a485483107af",
+            "feedback": "zappy-educacao-financeira-76a38c1b58a3741eeb9a"
+          },
+          "spokenInstructionChunks": [
+            "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-faisca-intermediario-autoral-bolsa-q2-etapa-1",
+              "instruction": "Mostre com fichas, imagens, gesto ou fala por que a escolha da situação anterior funciona.",
+              "voiceKey": "zappy-educacao-financeira-db083672a485483107af",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "accept": [
+          "fala",
+          "gesto",
+          "apontar",
+          "desenho",
+          "comunicação assistida",
+          "escrita quando escolhida"
+        ],
+        "recordSupport": true,
+        "transferToNewCase": true,
+        "speedIsNotCriterion": true
+      }
+    }
+  ],
+  "experiences": [
+    {
+      "key": "olitef-faisca-intermediario-experiencia-orcamento",
+      "title": "O dinheiro tem um lugar",
+      "specification": "../../../educacao-financeira/experiencias/atividades-experimentais.json",
+      "prototype": "../../../educacao-financeira/experiencias/laboratorio.html#perfil=faisca&nivel=intermediario&lab=orcamento",
+      "state": "especificacao-editorial-com-prototipo-local",
+      "nativePlatformImported": false
+    },
+    {
+      "key": "olitef-faisca-intermediario-experiencia-liquidez",
+      "title": "O recurso chega a tempo?",
+      "specification": "../../../educacao-financeira/experiencias/atividades-experimentais.json",
+      "prototype": "../../../educacao-financeira/experiencias/laboratorio.html#perfil=faisca&nivel=intermediario&lab=liquidez",
+      "state": "especificacao-editorial-com-prototipo-local",
+      "nativePlatformImported": false
+    },
+    {
+      "key": "olitef-faisca-intermediario-experiencia-ofertas",
+      "title": "O preço que aparece e o total",
+      "specification": "../../../educacao-financeira/experiencias/atividades-experimentais.json",
+      "prototype": "../../../educacao-financeira/experiencias/laboratorio.html#perfil=faisca&nivel=intermediario&lab=ofertas",
+      "state": "especificacao-editorial-com-prototipo-local",
+      "nativePlatformImported": false
+    },
+    {
+      "key": "olitef-faisca-intermediario-experiencia-contratos",
+      "title": "Emprestar ou participar?",
+      "specification": "../../../educacao-financeira/experiencias/atividades-experimentais.json",
+      "prototype": "../../../educacao-financeira/experiencias/laboratorio.html#perfil=faisca&nivel=intermediario&lab=contratos",
+      "state": "especificacao-editorial-com-prototipo-local",
+      "nativePlatformImported": false
+    }
+  ],
+  "activityGuide": {
+    "character": "Zappy",
+    "control": "Ouvir",
+    "autoplay": false,
+    "voiceProvider": "ElevenLabs",
+    "productionState": "textos-prontos-sem-mp3",
+    "nativeReference": "packages/member-shell/src/components/zappy-ouvir-button.tsx"
+  },
+  "didacticContract": {
+    "start": "Observar escolha, contagem e acesso; não exigir leitura.",
+    "teach": "Uma ação concreta e um efeito, por história oral e imagem; manter objetos e estados visíveis.",
+    "evidence": "Apontar, mover com apoio, falar ou representar o que mudou; pequena variação concreta.",
+    "avoid": [
+      "memorização de siglas",
+      "fórmulas",
+      "explicação abstrata de condições",
+      "escrita obrigatória",
+      "câmera 3D livre",
+      "rapidez como critério"
+    ]
+  },
+  "masteryIsNotVideoCompletion": true
+}

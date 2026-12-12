@@ -1,0 +1,2738 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-realizador-avaliacao",
+  "contentVersion": 2,
+  "library": {
+    "slug": "educacao-financeira-realizador-avaliacao",
+    "title": "Educação financeira • realizador • revisão final",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "educacao-financeira-realizador-avaliacao",
+      "contentVersion": 2,
+      "content": {
+        "title": "Revisão final de educação financeira",
+        "description": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2",
+              "criterio-3",
+              "criterio-4",
+              "criterio-5",
+              "criterio-6",
+              "criterio-7",
+              "criterio-8",
+              "criterio-9",
+              "criterio-10",
+              "criterio-11",
+              "criterio-12",
+              "criterio-13",
+              "criterio-14",
+              "criterio-15",
+              "criterio-16",
+              "criterio-17",
+              "criterio-18",
+              "criterio-19",
+              "criterio-20"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-3",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-4",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 4.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-5",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 5.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-6",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 6.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-7",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 7.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-8",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 8.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-9",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 9.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-10",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 10.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-11",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 11.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-12",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 12.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-13",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 13.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-14",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 14.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-15",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 15.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-16",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 16.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-17",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 17.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-18",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 18.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-19",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 19.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-20",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 20.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "ageBand": "realizador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+              "objective": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+              "prerequisites": [
+                "Explicação da parte de vídeo indicada na fonte."
+              ],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "educacao-financeira-realizador-avaliacao",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos."
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [
+            "educacao-financeira-realizador"
+          ],
+          "stage": "assessment"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 80,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um município quer comparar trocas e registrar preços na mesma unidade. Que função do dinheiro está em uso?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Garantia de que todo preço será fixo."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Garantia de que qualquer pessoa tem a mesma renda."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Criação automática de recursos por cartão."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Substituição de todo planejamento."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Unidade de conta, além de facilitar pagamentos."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Uma unidade comum permite expressar e comparar valores.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma unidade comum permite expressar e comparar valores.",
+                        "opcao-2": "Uma unidade comum permite expressar e comparar valores.",
+                        "opcao-3": "Uma unidade comum permite expressar e comparar valores.",
+                        "opcao-4": "Uma unidade comum permite expressar e comparar valores.",
+                        "opcao-5": "Uma unidade comum permite expressar e comparar valores."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q01",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pessoa quer contratar seguro e outra quer intermediar compra de investimentos. Qual correspondência é adequada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As instituições têm todas exatamente a mesma função."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Seguradora e corretora de valores, respectivamente."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Índice de inflação e salário."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Somente uma loja de bens de consumo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Cartão de crédito e moeda."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                        "opcao-2": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                        "opcao-3": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                        "opcao-4": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                        "opcao-5": "Os serviços são diferentes; é necessário reconhecer a função institucional."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q02",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No período entram 750 reais. Saem 280,170 e 140. Quanto permanece?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 160,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 170,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 140,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 750,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 590,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Saídas de 590; saldo de 750−590=160.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Saídas de 590; saldo de 750−590=160.",
+                        "opcao-2": "Saídas de 590; saldo de 750−590=160.",
+                        "opcao-3": "Saídas de 590; saldo de 750−590=160.",
+                        "opcao-4": "Saídas de 590; saldo de 750−590=160.",
+                        "opcao-5": "Saídas de 590; saldo de 750−590=160."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-3"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q03",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um anúncio usa urgência e um brinde para antecipar uma compra fora do plano. Qual verificação é pertinente?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Somente o tamanho do brinde."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Comprar antes de conhecer o total."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Utilidade, custo completo e efeito sobre os outros compromissos."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Somar limite do cartão à renda."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Ignorar as demais despesas."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                        "opcao-2": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                        "opcao-3": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                        "opcao-4": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                        "opcao-5": "O anúncio não demonstra adequação ao orçamento ou ao objetivo."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-4"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q04",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A meta da Selic é diferente do IPCA porque:",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "IPCA é o órgão que decide a Selic."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As duas expressões são sinônimos de PIB."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "As duas medem exclusivamente o lucro das empresas."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Selic é uma taxa máxima que toda loja cobra."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Identifique as variáveis antes de relacionar efeitos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Identifique as variáveis antes de relacionar efeitos.",
+                        "opcao-2": "Identifique as variáveis antes de relacionar efeitos.",
+                        "opcao-3": "Identifique as variáveis antes de relacionar efeitos.",
+                        "opcao-4": "Identifique as variáveis antes de relacionar efeitos.",
+                        "opcao-5": "Identifique as variáveis antes de relacionar efeitos."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-5"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q05",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um preço de 200 reais aumenta 20% e depois recebe 25% de desconto sobre o novo preço. Quanto fica?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 200,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 180,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 190,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 240,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 150,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                        "opcao-2": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                        "opcao-3": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                        "opcao-4": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                        "opcao-5": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-6"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q06",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Situação 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma dívida chegou a 363 reais após 2 períodos de 10% compostos, sem pagamentos intermediários. Qual era o capital?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 360,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 290,40"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 300,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 330,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 326,70"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                        "opcao-2": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                        "opcao-3": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                        "opcao-4": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                        "opcao-5": "O fator é 1,10²=1,21.363 ÷ 1,21=300."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-7"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q07",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Situação 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O PIB cresceu. Podemos afirmar, só com isso, que a renda de todas as famílias cresceu na mesma proporção?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim; PIB é o extrato individual de cada pessoa."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Sim; crescimento elimina qualquer desigualdade."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sim; toda família recebe a mesma fração do PIB."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Não; o indicador não mostra sozinho a distribuição."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A produção de serviços nunca entra no PIB."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Produção agregada e distribuição são informações diferentes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Produção agregada e distribuição são informações diferentes.",
+                        "opcao-2": "Produção agregada e distribuição são informações diferentes.",
+                        "opcao-3": "Produção agregada e distribuição são informações diferentes.",
+                        "opcao-4": "Produção agregada e distribuição são informações diferentes.",
+                        "opcao-5": "Produção agregada e distribuição são informações diferentes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-8"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q08",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Situação 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Aportes no fim de 3 períodos serão 100,120 e 140 reais, sem rendimento. Já existem 50, e o objetivo passou de 400 para 450. Quanto ainda falta após os 3 aportes?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 50,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 40,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 90,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 0,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 20,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                        "opcao-2": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                        "opcao-3": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                        "opcao-4": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                        "opcao-5": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-9"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Situação 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pessoa dispõe de 1000 reais hoje. Duas obrigações de 330 e 440 vencem após 1 e 2 períodos. Sob taxa hipotética de 10% por período e sem custos, qual é a soma dos valores presentes dessas obrigações?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 770,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 700,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 630,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 663,64"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                        "opcao-2": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                        "opcao-3": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                        "opcao-4": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                        "opcao-5": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-10"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q10",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Situação 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um título paga 100% do CDI, cujo valor futuro não foi informado. O que já é conhecido?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O preço futuro de todas as ações."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A regra de remuneração, mas não necessariamente o valor nominal futuro."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A ausência de qualquer regra."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Um ganho certo de 100% sobre o capital."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Uma taxa de inflação obrigatoriamente igual ao CDI."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                        "opcao-2": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                        "opcao-3": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                        "opcao-4": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                        "opcao-5": "Conhecer a regra não é conhecer o valor que a referência ainda terá."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-11"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q11",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Situação 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O recurso precisa estar disponível em 10 dias. Uma aplicação só libera em 180 dias. Qual condição impede sua adequação?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Uma mudança da meta Selic, que não foi informada."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Uma rentabilidade abaixo da inflação, que não foi informada."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A existência de taxa anual."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A preferência pessoal pelo número 180."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A restrição de liquidez diante do prazo necessário."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "O prazo de acesso não atende à necessidade.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O prazo de acesso não atende à necessidade.",
+                        "opcao-2": "O prazo de acesso não atende à necessidade.",
+                        "opcao-3": "O prazo de acesso não atende à necessidade.",
+                        "opcao-4": "O prazo de acesso não atende à necessidade.",
+                        "opcao-5": "O prazo de acesso não atende à necessidade."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-12"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q12",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Situação 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual desenho de compromisso corresponde ao Tesouro Educa+?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Retorno definido pela nota do aluno."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Dividendo fixo perpétuo de uma empresa."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Garantia de vaga universitária."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Um CDB de cooperativa, obrigatoriamente."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                        "opcao-2": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                        "opcao-3": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                        "opcao-4": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                        "opcao-5": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-13"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q13",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Situação 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma debênture foi comprada num aplicativo de banco. Isso a torna coberta pela garantia ordinária do FGC?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim; toda dívida de empresa é depósito bancário."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A garantia ordinária cobre qualquer perda de preço."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sim; a taxa define o direito à cobertura."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Sim; qualquer ativo no aplicativo recebe a garantia."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Não; o produto não recebe essa cobertura por causa do canal de venda."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                        "opcao-2": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                        "opcao-3": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                        "opcao-4": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                        "opcao-5": "A elegibilidade depende de produto, emissor e regras, não do aplicativo."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-14"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q14",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Situação 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma empresa quer recursos por dívida e outra por participação societária. Qual par corresponde?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "IPCA e TR."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Saldo e limite de cartão."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Ações e CDB emitido pela empresa não financeira."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Pix e orçamento."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Debêntures e ações, respectivamente."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                        "opcao-2": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                        "opcao-3": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                        "opcao-4": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                        "opcao-5": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-15"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q15",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q15"
+                }
+              },
+              {
+                "key": "etapa-16",
+                "title": "Situação 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um material afirma que poder sacar a poupança em qualquer dia significa receber o rendimento completo de um ciclo ainda não encerrado. Qual é o erro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não é erro: sacar sempre garante o ciclo integral."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Confundir PIB com produção industrial apenas."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Confundir liquidez com o momento e a regra de crédito de rendimento."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Tratar o limite de crédito como prazo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Não chamar toda aplicação de ação."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                        "opcao-2": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                        "opcao-3": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                        "opcao-4": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                        "opcao-5": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-16"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q16",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q16"
+                }
+              },
+              {
+                "key": "etapa-17",
+                "title": "Situação 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num modelo anual sem custos, a inflação é 4% e a taxa real é 5%. Qual é o rendimento nominal exato?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "5 porcentagem"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "20 porcentagem"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "4 porcentagem"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "9 porcentagem"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "9.2 porcentagem"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                        "opcao-2": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                        "opcao-3": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                        "opcao-4": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                        "opcao-5": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-17"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q17",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q17"
+                }
+              },
+              {
+                "key": "etapa-18",
+                "title": "Situação 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma garantia cobre crédito elegível, mas o título pode oscilar antes do vencimento. Qual conclusão está correta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não é preciso conhecer o devedor."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Oscilação é sempre a mesma coisa que inadimplência."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Toda garantia fixa o preço de qualquer venda."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Cobertura significa resgate instantâneo de qualquer produto."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                        "opcao-2": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                        "opcao-3": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                        "opcao-4": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                        "opcao-5": "As fontes de risco e as proteções devem ser analisadas separadamente."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-18"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q18",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q18"
+                }
+              },
+              {
+                "key": "etapa-19",
+                "title": "Situação 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual correspondência de produto e característica é adequada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "FII é uma taxa de inflação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Fiagro investe exclusivamente em ações de bancos."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todo ETF investe somente em uma ação."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "BDR é o nome de uma conta corrente nacional."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "ETF busca acompanhar um índice; FII se liga a ativos imobiliários."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                        "opcao-2": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                        "opcao-3": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                        "opcao-4": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                        "opcao-5": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-19"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q19",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q19"
+                }
+              },
+              {
+                "key": "etapa-20",
+                "title": "Situação 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma participação custou 80 reais, distribuiu 7 e foi vendida por 76. Sem custos, qual foi o resultado bruto?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 7,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ -4,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 3,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 11,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 4,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                        "opcao-2": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                        "opcao-3": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                        "opcao-4": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                        "opcao-5": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-20"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q20",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q20"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 80,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um município quer comparar trocas e registrar preços na mesma unidade. Que função do dinheiro está em uso?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Garantia de que todo preço será fixo."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Garantia de que qualquer pessoa tem a mesma renda."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Criação automática de recursos por cartão."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Substituição de todo planejamento."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Unidade de conta, além de facilitar pagamentos."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Uma unidade comum permite expressar e comparar valores.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma unidade comum permite expressar e comparar valores.",
+                        "opcao-2": "Uma unidade comum permite expressar e comparar valores.",
+                        "opcao-3": "Uma unidade comum permite expressar e comparar valores.",
+                        "opcao-4": "Uma unidade comum permite expressar e comparar valores.",
+                        "opcao-5": "Uma unidade comum permite expressar e comparar valores."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q01",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pessoa quer contratar seguro e outra quer intermediar compra de investimentos. Qual correspondência é adequada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As instituições têm todas exatamente a mesma função."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Seguradora e corretora de valores, respectivamente."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Índice de inflação e salário."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Somente uma loja de bens de consumo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Cartão de crédito e moeda."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                        "opcao-2": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                        "opcao-3": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                        "opcao-4": "Os serviços são diferentes; é necessário reconhecer a função institucional.",
+                        "opcao-5": "Os serviços são diferentes; é necessário reconhecer a função institucional."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q02",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No período entram 750 reais. Saem 280,170 e 140. Quanto permanece?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 160,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 170,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 140,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 750,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 590,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Saídas de 590; saldo de 750−590=160.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Saídas de 590; saldo de 750−590=160.",
+                        "opcao-2": "Saídas de 590; saldo de 750−590=160.",
+                        "opcao-3": "Saídas de 590; saldo de 750−590=160.",
+                        "opcao-4": "Saídas de 590; saldo de 750−590=160.",
+                        "opcao-5": "Saídas de 590; saldo de 750−590=160."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-3"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q03",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um anúncio usa urgência e um brinde para antecipar uma compra fora do plano. Qual verificação é pertinente?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Somente o tamanho do brinde."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Comprar antes de conhecer o total."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Utilidade, custo completo e efeito sobre os outros compromissos."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Somar limite do cartão à renda."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Ignorar as demais despesas."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                        "opcao-2": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                        "opcao-3": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                        "opcao-4": "O anúncio não demonstra adequação ao orçamento ou ao objetivo.",
+                        "opcao-5": "O anúncio não demonstra adequação ao orçamento ou ao objetivo."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-4"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q04",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A meta da Selic é diferente do IPCA porque:",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "IPCA é o órgão que decide a Selic."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As duas expressões são sinônimos de PIB."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "As duas medem exclusivamente o lucro das empresas."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Selic é uma taxa máxima que toda loja cobra."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Identifique as variáveis antes de relacionar efeitos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Identifique as variáveis antes de relacionar efeitos.",
+                        "opcao-2": "Identifique as variáveis antes de relacionar efeitos.",
+                        "opcao-3": "Identifique as variáveis antes de relacionar efeitos.",
+                        "opcao-4": "Identifique as variáveis antes de relacionar efeitos.",
+                        "opcao-5": "Identifique as variáveis antes de relacionar efeitos."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-5"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q05",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um preço de 200 reais aumenta 20% e depois recebe 25% de desconto sobre o novo preço. Quanto fica?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 200,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 180,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 190,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 240,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 150,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                        "opcao-2": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                        "opcao-3": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                        "opcao-4": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240.",
+                        "opcao-5": "200 × 1,20=240;240 × 0,75=180. A segunda base é 240."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-6"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q06",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Situação 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma dívida chegou a 363 reais após 2 períodos de 10% compostos, sem pagamentos intermediários. Qual era o capital?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 360,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 290,40"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 300,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 330,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 326,70"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                        "opcao-2": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                        "opcao-3": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                        "opcao-4": "O fator é 1,10²=1,21.363 ÷ 1,21=300.",
+                        "opcao-5": "O fator é 1,10²=1,21.363 ÷ 1,21=300."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-7"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q07",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Situação 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O PIB cresceu. Podemos afirmar, só com isso, que a renda de todas as famílias cresceu na mesma proporção?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim; PIB é o extrato individual de cada pessoa."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Sim; crescimento elimina qualquer desigualdade."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sim; toda família recebe a mesma fração do PIB."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Não; o indicador não mostra sozinho a distribuição."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A produção de serviços nunca entra no PIB."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Produção agregada e distribuição são informações diferentes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Produção agregada e distribuição são informações diferentes.",
+                        "opcao-2": "Produção agregada e distribuição são informações diferentes.",
+                        "opcao-3": "Produção agregada e distribuição são informações diferentes.",
+                        "opcao-4": "Produção agregada e distribuição são informações diferentes.",
+                        "opcao-5": "Produção agregada e distribuição são informações diferentes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-8"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q08",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Situação 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Aportes no fim de 3 períodos serão 100,120 e 140 reais, sem rendimento. Já existem 50, e o objetivo passou de 400 para 450. Quanto ainda falta após os 3 aportes?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 50,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 40,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 90,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 0,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 20,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                        "opcao-2": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                        "opcao-3": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                        "opcao-4": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar.",
+                        "opcao-5": "Os aportes somam 360; com 50 iniciais,410. A nova meta 450 deixa 40 a completar."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-9"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Situação 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pessoa dispõe de 1000 reais hoje. Duas obrigações de 330 e 440 vencem após 1 e 2 períodos. Sob taxa hipotética de 10% por período e sem custos, qual é a soma dos valores presentes dessas obrigações?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 600,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 770,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 700,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 630,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 663,64"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                        "opcao-2": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                        "opcao-3": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                        "opcao-4": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão.",
+                        "opcao-5": "Cada fluxo volta à data de hoje:330 ÷ 1,10+440 ÷ 1,10²≈663,64. As hipóteses são de modelo, não previsão."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-10"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q10",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Situação 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um título paga 100% do CDI, cujo valor futuro não foi informado. O que já é conhecido?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O preço futuro de todas as ações."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A regra de remuneração, mas não necessariamente o valor nominal futuro."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A ausência de qualquer regra."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Um ganho certo de 100% sobre o capital."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Uma taxa de inflação obrigatoriamente igual ao CDI."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                        "opcao-2": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                        "opcao-3": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                        "opcao-4": "Conhecer a regra não é conhecer o valor que a referência ainda terá.",
+                        "opcao-5": "Conhecer a regra não é conhecer o valor que a referência ainda terá."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-11"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q11",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Situação 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O recurso precisa estar disponível em 10 dias. Uma aplicação só libera em 180 dias. Qual condição impede sua adequação?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Uma mudança da meta Selic, que não foi informada."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Uma rentabilidade abaixo da inflação, que não foi informada."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A existência de taxa anual."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A preferência pessoal pelo número 180."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A restrição de liquidez diante do prazo necessário."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "O prazo de acesso não atende à necessidade.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O prazo de acesso não atende à necessidade.",
+                        "opcao-2": "O prazo de acesso não atende à necessidade.",
+                        "opcao-3": "O prazo de acesso não atende à necessidade.",
+                        "opcao-4": "O prazo de acesso não atende à necessidade.",
+                        "opcao-5": "O prazo de acesso não atende à necessidade."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-12"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q12",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Situação 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual desenho de compromisso corresponde ao Tesouro Educa+?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Retorno definido pela nota do aluno."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Dividendo fixo perpétuo de uma empresa."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Garantia de vaga universitária."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Um CDB de cooperativa, obrigatoriamente."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                        "opcao-2": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                        "opcao-3": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                        "opcao-4": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.",
+                        "opcao-5": "É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-13"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q13",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Situação 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma debênture foi comprada num aplicativo de banco. Isso a torna coberta pela garantia ordinária do FGC?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim; toda dívida de empresa é depósito bancário."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A garantia ordinária cobre qualquer perda de preço."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sim; a taxa define o direito à cobertura."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Sim; qualquer ativo no aplicativo recebe a garantia."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Não; o produto não recebe essa cobertura por causa do canal de venda."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                        "opcao-2": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                        "opcao-3": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                        "opcao-4": "A elegibilidade depende de produto, emissor e regras, não do aplicativo.",
+                        "opcao-5": "A elegibilidade depende de produto, emissor e regras, não do aplicativo."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-14"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q14",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Situação 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma empresa quer recursos por dívida e outra por participação societária. Qual par corresponde?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "IPCA e TR."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Saldo e limite de cartão."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Ações e CDB emitido pela empresa não financeira."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Pix e orçamento."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Debêntures e ações, respectivamente."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                        "opcao-2": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                        "opcao-3": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                        "opcao-4": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.",
+                        "opcao-5": "Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-15"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q15",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q15"
+                }
+              },
+              {
+                "key": "etapa-16",
+                "title": "Situação 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um material afirma que poder sacar a poupança em qualquer dia significa receber o rendimento completo de um ciclo ainda não encerrado. Qual é o erro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não é erro: sacar sempre garante o ciclo integral."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Confundir PIB com produção industrial apenas."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Confundir liquidez com o momento e a regra de crédito de rendimento."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Tratar o limite de crédito como prazo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Não chamar toda aplicação de ação."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                        "opcao-2": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                        "opcao-3": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                        "opcao-4": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.",
+                        "opcao-5": "A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-16"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q16",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q16"
+                }
+              },
+              {
+                "key": "etapa-17",
+                "title": "Situação 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num modelo anual sem custos, a inflação é 4% e a taxa real é 5%. Qual é o rendimento nominal exato?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "5 porcentagem"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "20 porcentagem"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "4 porcentagem"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "9 porcentagem"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "9.2 porcentagem"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                        "opcao-2": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                        "opcao-3": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                        "opcao-4": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.",
+                        "opcao-5": "1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-17"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q17",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q17"
+                }
+              },
+              {
+                "key": "etapa-18",
+                "title": "Situação 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma garantia cobre crédito elegível, mas o título pode oscilar antes do vencimento. Qual conclusão está correta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não é preciso conhecer o devedor."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Oscilação é sempre a mesma coisa que inadimplência."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Toda garantia fixa o preço de qualquer venda."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Cobertura significa resgate instantâneo de qualquer produto."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                        "opcao-2": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                        "opcao-3": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                        "opcao-4": "As fontes de risco e as proteções devem ser analisadas separadamente.",
+                        "opcao-5": "As fontes de risco e as proteções devem ser analisadas separadamente."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-18"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q18",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q18"
+                }
+              },
+              {
+                "key": "etapa-19",
+                "title": "Situação 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual correspondência de produto e característica é adequada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "FII é uma taxa de inflação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Fiagro investe exclusivamente em ações de bancos."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todo ETF investe somente em uma ação."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "BDR é o nome de uma conta corrente nacional."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "ETF busca acompanhar um índice; FII se liga a ativos imobiliários."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                        "opcao-2": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                        "opcao-3": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                        "opcao-4": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo.",
+                        "opcao-5": "A classificação depende da estrutura e dos ativos; não garante rendimento fixo."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-19"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q19",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q19"
+                }
+              },
+              {
+                "key": "etapa-20",
+                "title": "Situação 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma participação custou 80 reais, distribuiu 7 e foi vendida por 76. Sem custos, qual foi o resultado bruto?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 7,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ -4,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 3,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 11,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 4,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                        "opcao-2": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                        "opcao-3": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                        "opcao-4": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora.",
+                        "opcao-5": "76+7−80=3. Considerar só a venda deixaria a distribuição de fora."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-20"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-visionario-simulado-autoral-q20",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-visionario-simulado-autoral-q20"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

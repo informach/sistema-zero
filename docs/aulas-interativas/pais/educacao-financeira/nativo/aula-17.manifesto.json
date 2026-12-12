@@ -1,0 +1,72 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador-responsaveis",
+  "lessonSlug": "educacao-financeira-realizador-responsaveis-aula-17",
+  "title": "Conversar sobre economia e investimentos / Telas, anúncios e pedidos de ajuda",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Conversar sobre economia e investimentos\n\nAjudar a distinguir função, regra e risco sem recomendar aplicações.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a03-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Telas, anúncios e pedidos de ajuda\n\nEnsinar verificação de ofertas e proteção de informações.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-responsaveis-a03-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Conversar sobre economia e investimentos",
+      "objective": "Ajudar a distinguir função, regra e risco sem recomendar aplicações.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1",
+        "ponte-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Telas, anúncios e pedidos de ajuda",
+      "objective": "Ensinar verificação de ofertas e proteção de informações.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2",
+        "ponte-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    }
+  ]
+}

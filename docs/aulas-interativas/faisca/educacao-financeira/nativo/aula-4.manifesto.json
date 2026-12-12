@@ -1,0 +1,72 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-faisca",
+  "lessonSlug": "educacao-financeira-faisca-aula-4",
+  "title": "Guardar e poder usar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Guardar para depois\n\nReconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a04-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando vou precisar?\n\nRelacionar o momento da necessidade à possibilidade de acesso.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a04-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Guardar para depois",
+      "objective": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1",
+        "ponte-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando vou precisar?",
+      "objective": "Relacionar o momento da necessidade à possibilidade de acesso.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2",
+        "ponte-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    }
+  ]
+}

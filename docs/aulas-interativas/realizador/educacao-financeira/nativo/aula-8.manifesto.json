@@ -1,0 +1,72 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador",
+  "lessonSlug": "educacao-financeira-realizador-aula-8",
+  "title": "Poupar com uma finalidade",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Guardar, investir e ter um objetivo\n\nDistinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a08-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Risco, retorno, prazo e liquidez\n\nDistinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a08-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Guardar, investir e ter um objetivo",
+      "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1",
+        "ponte-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Risco, retorno, prazo e liquidez",
+      "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2",
+        "ponte-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    }
+  ]
+}

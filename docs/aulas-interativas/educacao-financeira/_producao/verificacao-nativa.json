@@ -1,0 +1,15 @@
+{
+  "courses": 9,
+  "lessonPlacements": 127,
+  "libraries": 34,
+  "manifests": 52,
+  "activities": 961,
+  "steps": 1880,
+  "closedChecks": 3519,
+  "errors": [],
+  "limits": [
+    "Não valida compreensão com estudantes.",
+    "Não comprova importação ou publicação remota.",
+    "Bibliotecas exigem revisão de outra pessoa antes da publicação."
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "key": "olitef-construtor-fundamentos",
+  "profile": "construtor",
+  "name": "Educação financeira • Construtor — Planejar, comparar e cuidar",
+  "internalAlignment": "OLITEF2027",
+  "ages": "9–10 anos",
+  "examRouting": "Anos Iniciais quando a matrícula for do 3º ao 5º ano",
+  "format": "video-gravado-teorico",
+  "learnerTextLessons": false,
+  "scriptAudience": "equipe-de-producao",
+  "presenterAvatar": "a-definir-Helena-ou-Julio",
+  "activityGuide": "Zappy, com Ouvir sob demanda e voz ElevenLabs; sem áudio gerado nesta autoria",
+  "lessons": [
+    {
+      "key": "olitef-construtor-fundamentos-a01",
+      "title": "O dinheiro e as instituições",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a01-p01",
+          "topic": "dinheiro",
+          "title": "Para que existe dinheiro?",
+          "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+          "macro": "MA01/MT01",
+          "script": "Veja duas pessoas querendo trocar objetos. Uma tem uma bola e quer um livro. A outra tem um livro e quer um jogo. Elas ainda não combinaram uma troca. O dinheiro ajuda porque pode ser usado para pagar coisas diferentes.\n\nNesta história, as fichas representam reais de brincadeira. Se eu tenho cinco fichas, posso gastar até cinco. Depois de entregar três, fico com duas. As fichas não aparecem de novo só porque eu quero outra coisa. Posso escolher agora ou guardar para depois. Nenhuma compra de verdade será necessária para aprender.\n\nO dinheiro também ajuda a registrar e comparar preços numa mesma unidade. Uma nota maior vale mais reais, mesmo que haja menos notas na mão. Contar notas e somar seus valores são tarefas diferentes.\n\nVeja essa troca. Pense em uma compra planejada de materiais. O valor disponível é de 80 reais. Um pagamento de 40 reais deixa 40. O desenho mostra uma transferência de valor: quem pagou ficou com menos; quem recebeu ficou com mais. A tela do pagamento não criou o recurso.",
+          "audioScript": "[curious] Veja duas pessoas querendo trocar objetos. Uma tem uma bola e quer um livro. A outra tem um livro e quer um jogo. Elas ainda não combinaram uma troca. O dinheiro ajuda porque pode ser usado para pagar coisas diferentes.\n\n[engaging, conversational voice] Nesta história, as fichas representam reais de brincadeira. Se eu tenho cinco fichas, posso gastar até cinco. Depois de entregar três, fico com duas. As fichas não aparecem de novo só porque eu quero outra coisa. Posso escolher agora ou guardar para depois. Nenhuma compra de verdade será necessária para aprender.\n\n[engaging, conversational voice] O dinheiro também ajuda a registrar e comparar preços numa mesma unidade. Uma nota maior vale mais reais, mesmo que haja menos notas na mão. Contar notas e somar seus valores são tarefas diferentes.\n\n[engaging, conversational voice] Veja essa troca. Pense em uma compra planejada de materiais. O valor disponível é de 80 reais. Um pagamento de 40 reais deixa 40. O desenho mostra uma transferência de valor: quem pagou ficou com menos; quem recebeu ficou com mais. A tela do pagamento não criou o recurso.",
+          "screenDirection": "No \"Veja duas pessoas querendo trocar objetos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Nesta história, as fichas representam reais de brincadeira\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O dinheiro também ajuda a registrar e comparar preços numa mesma unidade\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Veja essa troca\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Veja duas pessoas querendo trocar objetos",
+              "Nesta história, as fichas representam reais de brincadeira",
+              "O dinheiro também ajuda a registrar e comparar preços numa mesma unidade",
+              "Veja essa troca"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a01-p02",
+          "topic": "pagamentos",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+          "macro": "MA01/MT01",
+          "script": "Imagine uma conta de brincadeira com dez reais. Ao pagar quatro por Pix, o número mostrado passa para seis. O celular ajudou a transferir o pagamento. Ele não fabricou mais dinheiro.\n\nUma conta pode receber, guardar e enviar valores. O banco oferece esses serviços. O cartão de débito usa o dinheiro da conta. O cartão de crédito deixa uma conta para pagar depois; não é dinheiro de presente. Quando aparece uma operação desconhecida ou alguém pede senha, a criança pode parar e pedir ajuda a uma pessoa responsável. Não precisamos abrir uma conta real para entender a história.\n\nBanco, corretora, seguradora e bolsa oferecem funções diferentes. No quadro de consulta, o Banco Central supervisiona seu campo financeiro, a CVM acompanha valores mobiliários, a Susep atua com seguros e a Previc com previdência complementar fechada. Primeiro relacione cada instituição ao serviço; depois retome as siglas.\n\nAcompanhe este movimento. Numa conta fictícia, entram 80 reais e saem 40 por Pix. O saldo final é 40. Se houver um limite de crédito de cinquenta reais, ele não transforma esse saldo em 90. O limite é possibilidade de dívida, não receita.",
+          "audioScript": "[curious] Imagine uma conta de brincadeira com dez reais. Ao pagar quatro por Pix, o número mostrado passa para seis. O celular ajudou a transferir o pagamento. Ele não fabricou mais dinheiro.\n\n[engaging, conversational voice] Uma conta pode receber, guardar e enviar valores. O banco oferece esses serviços. O cartão de débito usa o dinheiro da conta. O cartão de crédito deixa uma conta para pagar depois; não é dinheiro de presente. Quando aparece uma operação desconhecida ou alguém pede senha, a criança pode parar e pedir ajuda a uma pessoa responsável. Não precisamos abrir uma conta real para entender a história.\n\n[engaging, conversational voice] Banco, corretora, seguradora e bolsa oferecem funções diferentes. No quadro de consulta, o Banco Central supervisiona seu campo financeiro, a CVM acompanha valores mobiliários, a Susep atua com seguros e a Previc com previdência complementar fechada. Primeiro relacione cada instituição ao serviço; depois retome as siglas.\n\n[engaging, conversational voice] Acompanhe este movimento. Numa conta fictícia, entram 80 reais e saem 40 por Pix. O saldo final é 40. Se houver um limite de crédito de cinquenta reais, ele não transforma esse saldo em 90. O limite é possibilidade de dívida, não receita.",
+          "screenDirection": "No \"Imagine uma conta de brincadeira com dez reais\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Uma conta pode receber, guardar e enviar valores\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Banco, corretora, seguradora e bolsa oferecem funções diferentes\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Acompanhe este movimento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Imagine uma conta de brincadeira com dez reais",
+              "Uma conta pode receber, guardar e enviar valores",
+              "Banco, corretora, seguradora e bolsa oferecem funções diferentes",
+              "Acompanhe este movimento"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a02",
+      "title": "Escolhas e organização",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a02-p01",
+          "topic": "necessidades",
+          "title": "O que importa nesta escolha?",
+          "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+          "macro": "MA01/MT04",
+          "script": "Uma personagem vai sair na chuva e precisa de proteção. Ela pode escolher uma capa que serve ou um brinquedo que acabou de ver. O brinquedo pode ser divertido, mas não resolve ficar molhada. A pergunta é: do que ela precisa nessa situação?\n\nEm outro dia, ela já está protegida e guardou fichas para brincar. Agora pode fazer uma escolha diferente. Ter vontade de algo não é errado. A gente aprende a olhar o que precisa primeiro, o que pode esperar e o que cabe nas fichas disponíveis. Também pode pedir ajuda ou dizer que ainda não decidiu.\n\nO mesmo objeto pode ser necessário numa situação e adiável em outra. Uma escolha que não cabe agora pode ganhar outro prazo. A justificativa depende do contexto, não de uma lista de compras permitidas.\n\nAgora olhe a situação. Uma personagem precisa de um material que falta e vê uma promoção de outro que já possui. Para comparar, nomeamos a finalidade de cada compra. O brinde não resolve a falta do primeiro material. Uma justificativa pode ser adiar a promoção e atender à necessidade; outra depende de novos dados sobre uso e orçamento.",
+          "audioScript": "[curious] Uma personagem vai sair na chuva e precisa de proteção. Ela pode escolher uma capa que serve ou um brinquedo que acabou de ver. O brinquedo pode ser divertido, mas não resolve ficar molhada. A pergunta é: do que ela precisa nessa situação?\n\n[engaging, conversational voice] Em outro dia, ela já está protegida e guardou fichas para brincar. Agora pode fazer uma escolha diferente. Ter vontade de algo não é errado. A gente aprende a olhar o que precisa primeiro, o que pode esperar e o que cabe nas fichas disponíveis. Também pode pedir ajuda ou dizer que ainda não decidiu.\n\n[engaging, conversational voice] O mesmo objeto pode ser necessário numa situação e adiável em outra. Uma escolha que não cabe agora pode ganhar outro prazo. A justificativa depende do contexto, não de uma lista de compras permitidas.\n\n[engaging, conversational voice] Agora olhe a situação. Uma personagem precisa de um material que falta e vê uma promoção de outro que já possui. Para comparar, nomeamos a finalidade de cada compra. O brinde não resolve a falta do primeiro material. Uma justificativa pode ser adiar a promoção e atender à necessidade; outra depende de novos dados sobre uso e orçamento.",
+          "screenDirection": "No \"Uma personagem vai sair na chuva e precisa de proteção\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Em outro dia, ela já está protegida e guardou fichas para brincar\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O mesmo objeto pode ser necessário numa situação e adiável em outra\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Agora olhe a situação\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Uma personagem vai sair na chuva e precisa de proteção",
+              "Em outro dia, ela já está protegida e guardou fichas para brincar",
+              "O mesmo objeto pode ser necessário numa situação e adiável em outra",
+              "Agora olhe a situação"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a02-p02",
+          "topic": "orcamento",
+          "title": "Entradas, saídas e saldo",
+          "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+          "macro": "MA01/MT04",
+          "script": "Aqui estão as fichas que chegaram: oito. Aqui está o que a personagem usou: três para um item e duas para outro. Vamos separar o que saiu do que continua com ela. Três mais duas são cinco. Das oito fichas, sobraram três.\n\nChamar uma coluna de entrou e outra de saiu ajuda a enxergar. O que sobra é o saldo. Se não der para comprar tudo, a personagem pode mudar a escolha ou esperar. Se precisar, a gente conta as fichas uma a uma e deixa os grupos visíveis. Não precisa fazer a conta só de cabeça.\n\nReceitas e despesas precisam ser do mesmo período. Uma conta que aparece todo mês pode mudar de valor. Separe o que você recebeu, o que pagou e o que apenas prometeu pagar depois.\n\nVamos separar os movimentos. No caso fictício, entram 80 reais. Saem 32 e 24. Somamos as duas saídas e encontramos 56. O saldo é 24. Trocar o nome das despesas não muda a relação: entrada menos saída, no mesmo período.",
+          "audioScript": "[curious] Aqui estão as fichas que chegaram: oito. Aqui está o que a personagem usou: três para um item e duas para outro. Vamos separar o que saiu do que continua com ela. Três mais duas são cinco. Das oito fichas, sobraram três.\n\n[engaging, conversational voice] Chamar uma coluna de entrou e outra de saiu ajuda a enxergar. O que sobra é o saldo. Se não der para comprar tudo, a personagem pode mudar a escolha ou esperar. Se precisar, a gente conta as fichas uma a uma e deixa os grupos visíveis. Não precisa fazer a conta só de cabeça.\n\n[engaging, conversational voice] Receitas e despesas precisam ser do mesmo período. Uma conta que aparece todo mês pode mudar de valor. Separe o que você recebeu, o que pagou e o que apenas prometeu pagar depois.\n\n[engaging, conversational voice] Vamos separar os movimentos. No caso fictício, entram 80 reais. Saem 32 e 24. Somamos as duas saídas e encontramos 56. O saldo é 24. Trocar o nome das despesas não muda a relação: entrada menos saída, no mesmo período.",
+          "screenDirection": "No \"Aqui estão as fichas que chegaram: oito\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Chamar uma coluna de entrou e outra de saiu ajuda a enxergar\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Receitas e despesas precisam ser do mesmo período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos separar os movimentos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Aqui estão as fichas que chegaram: oito",
+              "Chamar uma coluna de entrou e outra de saiu ajuda a enxergar",
+              "Receitas e despesas precisam ser do mesmo período",
+              "Vamos separar os movimentos"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a03",
+      "title": "Comparar e planejar",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a03-p01",
+          "topic": "precos",
+          "title": "Comparar o que realmente se compra",
+          "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+          "macro": "MA01/MT02",
+          "script": "Na primeira barraca, o mesmo suco custa quatro fichas. Na segunda, custa três. Como a quantidade é igual, posso comparar os preços diretamente. Se eu escolher o de três, gasto uma ficha a menos.\n\nAgora aparece uma caixa maior. Antes de dizer que ela é melhor, vamos olhar quanto vem dentro. Uma caixa pode custar mais porque tem mais unidades. Também precisamos saber quantas queremos. Comprar mais do que precisamos só para receber um brinde pode gastar as fichas que seriam usadas em outra escolha.\n\nSe uma oferta tem duas unidades e a outra tem três, forme grupos iguais para comparar. No preço por unidade, dividimos o total pela quantidade. Antes de comprar mais, confira de quantas unidades o personagem precisa.\n\nCompare as ofertas. Um item equivalente custa 40 reais na loja A, com entrega de seis reais. Na loja B custa 44, com entrega incluída. A custa 46; B custa 44. Nesta comparação B custa dois reais menos. O menor preço da etiqueta não produziu o menor total.",
+          "audioScript": "[curious] Na primeira barraca, o mesmo suco custa quatro fichas. Na segunda, custa três. Como a quantidade é igual, posso comparar os preços diretamente. Se eu escolher o de três, gasto uma ficha a menos.\n\n[engaging, conversational voice] Agora aparece uma caixa maior. Antes de dizer que ela é melhor, vamos olhar quanto vem dentro. Uma caixa pode custar mais porque tem mais unidades. Também precisamos saber quantas queremos. Comprar mais do que precisamos só para receber um brinde pode gastar as fichas que seriam usadas em outra escolha.\n\n[engaging, conversational voice] Se uma oferta tem duas unidades e a outra tem três, forme grupos iguais para comparar. No preço por unidade, dividimos o total pela quantidade. Antes de comprar mais, confira de quantas unidades o personagem precisa.\n\n[engaging, conversational voice] Compare as ofertas. Um item equivalente custa 40 reais na loja A, com entrega de seis reais. Na loja B custa 44, com entrega incluída. A custa 46; B custa 44. Nesta comparação B custa dois reais menos. O menor preço da etiqueta não produziu o menor total.",
+          "screenDirection": "No \"Na primeira barraca, o mesmo suco custa quatro fichas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Agora aparece uma caixa maior\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Se uma oferta tem duas unidades e a outra tem três, forme grupos iguais para comparar\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Compare as ofertas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Na primeira barraca, o mesmo suco custa quatro fichas",
+              "Agora aparece uma caixa maior",
+              "Se uma oferta tem duas unidades e a outra tem três, forme grupos iguais para comparar",
+              "Compare as ofertas"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a03-p02",
+          "topic": "metas",
+          "title": "Quanto falta e em quanto tempo?",
+          "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+          "macro": "MA01/MT04",
+          "script": "A personagem quer um livro de seis fichas e já guardou duas. Vamos mostrar duas fichas no caminho até o seis. Faltam quatro. Se ela conseguir guardar mais duas em cada rodada da história, chega ao objetivo depois de duas rodadas.\n\nSe as fichas não chegarem, podemos esperar ou escolher outra coisa. O plano pode mudar. Quem não recebe mesada também pode aprender usando os cartões da história. Para marcar o progresso, a gente pinta os espaços que já foram preenchidos. O desenho mostra o que tem e o que ainda falta.\n\nO valor que já existe entra no plano. Primeiro encontre quanto falta; depois compare com os aportes. Se o prazo previsto não for suficiente, reveja o objetivo ou o valor guardado, sem arredondar o que falta para baixo.\n\nVamos conferir o plano. A meta do exemplo é de 95 reais. Já existem 20; faltam 75. Cada novo aporte é de 15. Sem rendimento ou mudança de preço, depois de 5 aportes completos a meta será atingida. Conferimos o aporte anterior para verificar por que ainda não seria suficiente.",
+          "audioScript": "[curious] A personagem quer um livro de seis fichas e já guardou duas. Vamos mostrar duas fichas no caminho até o seis. Faltam quatro. Se ela conseguir guardar mais duas em cada rodada da história, chega ao objetivo depois de duas rodadas.\n\n[engaging, conversational voice] Se as fichas não chegarem, podemos esperar ou escolher outra coisa. O plano pode mudar. Quem não recebe mesada também pode aprender usando os cartões da história. Para marcar o progresso, a gente pinta os espaços que já foram preenchidos. O desenho mostra o que tem e o que ainda falta.\n\n[engaging, conversational voice] O valor que já existe entra no plano. Primeiro encontre quanto falta; depois compare com os aportes. Se o prazo previsto não for suficiente, reveja o objetivo ou o valor guardado, sem arredondar o que falta para baixo.\n\n[engaging, conversational voice] Vamos conferir o plano. A meta do exemplo é de 95 reais. Já existem 20; faltam 75. Cada novo aporte é de 15. Sem rendimento ou mudança de preço, depois de 5 aportes completos a meta será atingida. Conferimos o aporte anterior para verificar por que ainda não seria suficiente.",
+          "screenDirection": "No \"A personagem quer um livro de seis fichas e já guardou duas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Se as fichas não chegarem, podemos esperar ou escolher outra coisa\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O valor que já existe entra no plano\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos conferir o plano\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "A personagem quer um livro de seis fichas e já guardou duas",
+              "Se as fichas não chegarem, podemos esperar ou escolher outra coisa",
+              "O valor que já existe entra no plano",
+              "Vamos conferir o plano"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a04",
+      "title": "Partes e mudanças de preço",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a04-p01",
+          "topic": "porcentagem",
+          "title": "Uma parte de qual total?",
+          "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+          "macro": "MA01/MT02",
+          "script": "Vamos dividir uma coleção em duas partes iguais. Uma parte é a metade. Se o total tem dez fichas, a metade tem cinco. Se o total tem vinte, a metade tem dez. O tamanho da metade depende do total que escolhemos.\n\nEm uma etiqueta, cinquenta por cento também quer dizer metade. Para descobrir metade de oito reais, podemos formar dois grupos iguais: quatro em cada grupo. Antes de usar o símbolo de porcentagem, vamos conferir o que ele representa. As partes precisam ser iguais; só separar em dois montes diferentes não forma duas metades.\n\nVamos ligar os símbolos às partes do desenho: dez por cento é um décimo; vinte e cinco por cento, um quarto; cinquenta por cento, metade; setenta e cinco por cento, três quartos; cem por cento, o inteiro. Podemos comparar uma parte de cada vez, mantendo o mesmo todo à vista.\n\nOlhe a parte e o todo. Use o total de 40 reais. A metade é 20; um quarto é 10. Podemos dividir o desenho em duas e depois em quatro partes iguais. Se dobrarmos o preço, essas partes também dobram. A fração fica igual; o valor que ela representa muda.",
+          "audioScript": "[curious] Vamos dividir uma coleção em duas partes iguais. Uma parte é a metade. Se o total tem dez fichas, a metade tem cinco. Se o total tem vinte, a metade tem dez. O tamanho da metade depende do total que escolhemos.\n\n[engaging, conversational voice] Em uma etiqueta, cinquenta por cento também quer dizer metade. Para descobrir metade de oito reais, podemos formar dois grupos iguais: quatro em cada grupo. Antes de usar o símbolo de porcentagem, vamos conferir o que ele representa. As partes precisam ser iguais; só separar em dois montes diferentes não forma duas metades.\n\n[engaging, conversational voice] Vamos ligar os símbolos às partes do desenho: dez por cento é um décimo; vinte e cinco por cento, um quarto; cinquenta por cento, metade; setenta e cinco por cento, três quartos; cem por cento, o inteiro. Podemos comparar uma parte de cada vez, mantendo o mesmo todo à vista.\n\n[engaging, conversational voice] Olhe a parte e o todo. Use o total de 40 reais. A metade é 20; um quarto é 10. Podemos dividir o desenho em duas e depois em quatro partes iguais. Se dobrarmos o preço, essas partes também dobram. A fração fica igual; o valor que ela representa muda.",
+          "screenDirection": "No \"Vamos dividir uma coleção em duas partes iguais\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Em uma etiqueta, cinquenta por cento também quer dizer metade\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos ligar os símbolos às partes do desenho: dez por cento é um décimo; vinte e cinco por cento, um quarto; cinquenta por cento, metade; setenta e cinco por cento, três quartos; cem por cento, o inteiro\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Olhe a parte e o todo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Vamos dividir uma coleção em duas partes iguais",
+              "Em uma etiqueta, cinquenta por cento também quer dizer metade",
+              "Vamos ligar os símbolos às partes do desenho: dez por cento é um décimo; vinte e cinco por cento, um quarto; cinquenta por cento, metade; setenta e cinco por cento, três quartos; cem por cento, o inteiro",
+              "Olhe a parte e o todo"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a04-p02",
+          "topic": "descontos",
+          "title": "Desconto, aumento e nova base",
+          "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
+          "macro": "MA01/MT02",
+          "script": "Um brinquedo de dez fichas aparece pela metade do preço. Metade de dez é cinco. Então a gente paga cinco e deixa de pagar cinco. Um número mostra o desconto; o outro mostra o que será pago. Neste exemplo eles são iguais porque dividimos o preço ao meio.\n\nEm outro cartaz, o preço caiu de dez para oito. O desconto foi de duas fichas, mas a compra custa oito. Olhar o antes e o depois ajuda a perceber qual número responde à pergunta. Vamos deixar as duas etiquetas visíveis para comparar.\n\nO desconto é uma parte que sai do preço. O preço final é o que permanece para pagar. Ao mudar o preço de novo, a base da nova mudança pode ser diferente. Use duas etiquetas antes de generalizar a regra.\n\nCompare as duas etiquetas. O preço de 40 reais cai pela metade. O desconto é 20 e o preço final também é 20. Agora compare com retirar apenas dez por cento: o desconto seria 4, outra parte. Sempre indicamos se o número corresponde ao desconto ou ao que será pago.",
+          "audioScript": "[curious] Um brinquedo de dez fichas aparece pela metade do preço. Metade de dez é cinco. Então a gente paga cinco e deixa de pagar cinco. Um número mostra o desconto; o outro mostra o que será pago. Neste exemplo eles são iguais porque dividimos o preço ao meio.\n\n[engaging, conversational voice] Em outro cartaz, o preço caiu de dez para oito. O desconto foi de duas fichas, mas a compra custa oito. Olhar o antes e o depois ajuda a perceber qual número responde à pergunta. Vamos deixar as duas etiquetas visíveis para comparar.\n\n[engaging, conversational voice] O desconto é uma parte que sai do preço. O preço final é o que permanece para pagar. Ao mudar o preço de novo, a base da nova mudança pode ser diferente. Use duas etiquetas antes de generalizar a regra.\n\n[engaging, conversational voice] Compare as duas etiquetas. O preço de 40 reais cai pela metade. O desconto é 20 e o preço final também é 20. Agora compare com retirar apenas dez por cento: o desconto seria 4, outra parte. Sempre indicamos se o número corresponde ao desconto ou ao que será pago.",
+          "screenDirection": "No \"Um brinquedo de dez fichas aparece pela metade do preço\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Em outro cartaz, o preço caiu de dez para oito\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O desconto é uma parte que sai do preço\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Compare as duas etiquetas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Um brinquedo de dez fichas aparece pela metade do preço",
+              "Em outro cartaz, o preço caiu de dez para oito",
+              "O desconto é uma parte que sai do preço",
+              "Compare as duas etiquetas"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a05",
+      "title": "O tempo e os juros",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a05-p01",
+          "topic": "juros-simples",
+          "title": "O valor inicial como referência",
+          "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
+          "macro": "MA01/MT02",
+          "script": "Na história, uma pessoa usa dez fichas emprestadas e combina devolver as dez mais uma ficha depois de uma rodada. Essa ficha a mais é chamada de juro. No final ela devolve onze, não apenas uma.\n\nAgora o combinado é acrescentar uma ficha por rodada, sempre por causa das dez iniciais. Duas rodadas acrescentam duas. Três acrescentam três. Podemos colocar as fichas numa linha para enxergar o que foi emprestado e o que foi acrescentado. Esse é um combinado de brincadeira para conhecer a ideia; ninguém precisa emprestar dinheiro de verdade.\n\nCapital é o valor inicial. Juros são o acréscimo pelo uso do dinheiro no tempo. Montante é o total. No regime simples, o acréscimo de cada período é calculado sobre o mesmo capital.\n\nVamos acompanhar os períodos. Uma aplicação hipotética de 80 reais rende dez por cento por período em regime simples. Cada período acrescenta 8. Em dois períodos, o total é 96. O segundo acréscimo não usa um capital novo: a referência continua sendo 80.",
+          "audioScript": "[curious] Na história, uma pessoa usa dez fichas emprestadas e combina devolver as dez mais uma ficha depois de uma rodada. Essa ficha a mais é chamada de juro. No final ela devolve onze, não apenas uma.\n\n[engaging, conversational voice] Agora o combinado é acrescentar uma ficha por rodada, sempre por causa das dez iniciais. Duas rodadas acrescentam duas. Três acrescentam três. Podemos colocar as fichas numa linha para enxergar o que foi emprestado e o que foi acrescentado. Esse é um combinado de brincadeira para conhecer a ideia; ninguém precisa emprestar dinheiro de verdade.\n\n[engaging, conversational voice] Capital é o valor inicial. Juros são o acréscimo pelo uso do dinheiro no tempo. Montante é o total. No regime simples, o acréscimo de cada período é calculado sobre o mesmo capital.\n\n[engaging, conversational voice] Vamos acompanhar os períodos. Uma aplicação hipotética de 80 reais rende dez por cento por período em regime simples. Cada período acrescenta 8. Em dois períodos, o total é 96. O segundo acréscimo não usa um capital novo: a referência continua sendo 80.",
+          "screenDirection": "No \"Na história, uma pessoa usa dez fichas emprestadas e combina devolver as dez mais uma ficha depois de uma rodada\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Agora o combinado é acrescentar uma ficha por rodada, sempre por causa das dez iniciais\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Capital é o valor inicial\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos acompanhar os períodos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Na história, uma pessoa usa dez fichas emprestadas e combina devolver as dez mais uma ficha depois de uma rodada",
+              "Agora o combinado é acrescentar uma ficha por rodada, sempre por causa das dez iniciais",
+              "Capital é o valor inicial",
+              "Vamos acompanhar os períodos"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a05-p02",
+          "topic": "juros-compostos",
+          "title": "Quando os juros entram na base",
+          "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
+          "macro": "MA01/MT02",
+          "script": "Vamos comparar dois combinados de brincadeira. No primeiro, acrescentamos sempre uma ficha por rodada. No segundo, o acréscimo depende do grupo que já existe: quando o grupo cresce, a base para o próximo acréscimo também cresce.\n\nObserve o exemplo desenhado: dez viram onze. Depois, com uma taxa de dez por cento, onze viram doze reais e dez centavos. O segundo acréscimo foi maior porque usamos o novo valor. Para quem ainda não trabalha com centavos, vamos apenas comparar as barras prontas e mostrar que o segundo acréscimo não ficou igual ao primeiro.\n\nNos saldos preparados de cem, cento e dez e cento e vinte e um, o segundo acréscimo é onze. Ele foi calculado sobre cento e dez, não sobre cem. Uma tabela permite enxergar isso antes de usar potências.\n\nConfira o que muda em cada período. Veja duas tabelas já preenchidas. Uma mostra cem, cento e dez e cento e vinte. A outra mostra cem, cento e dez e cento e vinte e um. O primeiro acréscimo é igual; o segundo é diferente. Na segunda tabela, a regra usou o saldo novo. Podemos reconhecer essa mudança sem calcular a porcentagem sozinhos.",
+          "audioScript": "[curious] Vamos comparar dois combinados de brincadeira. No primeiro, acrescentamos sempre uma ficha por rodada. No segundo, o acréscimo depende do grupo que já existe: quando o grupo cresce, a base para o próximo acréscimo também cresce.\n\n[engaging, conversational voice] Observe o exemplo desenhado: dez viram onze. Depois, com uma taxa de dez por cento, onze viram doze reais e dez centavos. O segundo acréscimo foi maior porque usamos o novo valor. Para quem ainda não trabalha com centavos, vamos apenas comparar as barras prontas e mostrar que o segundo acréscimo não ficou igual ao primeiro.\n\n[engaging, conversational voice] Nos saldos preparados de cem, cento e dez e cento e vinte e um, o segundo acréscimo é onze. Ele foi calculado sobre cento e dez, não sobre cem. Uma tabela permite enxergar isso antes de usar potências.\n\n[engaging, conversational voice] Confira o que muda em cada período. Veja duas tabelas já preenchidas. Uma mostra cem, cento e dez e cento e vinte. A outra mostra cem, cento e dez e cento e vinte e um. O primeiro acréscimo é igual; o segundo é diferente. Na segunda tabela, a regra usou o saldo novo. Podemos reconhecer essa mudança sem calcular a porcentagem sozinhos.",
+          "screenDirection": "No \"Vamos comparar dois combinados de brincadeira\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Observe o exemplo desenhado: dez viram onze\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Nos saldos preparados de cem, cento e dez e cento e vinte e um, o segundo acréscimo é onze\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Confira o que muda em cada período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": {
+            "title": "Qual saldo serviu de base?",
+            "format": "comparação de tabelas, com controle de um período por vez",
+            "reason": "Distingue regra de soma constante e atualização da base; evita decorar uma fórmula sem compreender.",
+            "instructions": "Disponibilize tabelas preparadas: simples 100→110→120; composto 100→110→121. Mostre uma transição por vez. Convide a indicar a base do segundo período e o tamanho do segundo acréscimo. Não exigir digitação nem cálculo percentual nesta experiência.",
+            "feedback": "No composto a base passa a 110 e o segundo acréscimo é 11. No simples a referência continua em 100 e o acréscimo é 10.",
+            "evidence": "Aponta a mudança de base e compara um terceiro estado mostrado; se apenas copiou, retomar a transição."
+          },
+          "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Vamos comparar dois combinados de brincadeira",
+              "Observe o exemplo desenhado: dez viram onze",
+              "Nos saldos preparados de cem, cento e dez e cento e vinte e um, o segundo acréscimo é onze",
+              "Confira o que muda em cada período"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a06",
+      "title": "Compromissos e preços",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a06-p01",
+          "topic": "credito",
+          "title": "Uma parcela faz parte de um compromisso",
+          "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
+          "macro": "MA01/MT04",
+          "script": "A personagem pode pagar seis fichas hoje ou combinar três pagamentos de três. Vamos colocar três grupos de três na mesa: são nove fichas ao todo. Cada pagamento é menor que seis, mas o conjunto custa mais.\n\nO combinado para depois continua existindo mesmo quando a pessoa já levou o objeto. Por isso a gente pergunta quanto vai pagar no total e o que ficará comprometido. Nas nossas histórias, os compromissos são de faz de conta. Crianças podem conhecer o assunto sem assumir dívidas ou responsabilidades dos adultos.\n\nTer parcelas iguais não demonstra ausência de juros. Compare o total com o preço à vista. Parte de um pagamento pode devolver o principal e outra parte pagar encargos. O nome da devolução do principal é amortização.\n\nVamos somar o compromisso. Um preço à vista é 80 reais. Outra proposta tem quatro parcelas de 25. O total parcelado é 100; a diferença nominal é vinte reais. Isso não significa taxa mensal de cinco reais nem de cinco por cento: a taxa depende do fluxo e dos valores financiados.",
+          "audioScript": "[curious] A personagem pode pagar seis fichas hoje ou combinar três pagamentos de três. Vamos colocar três grupos de três na mesa: são nove fichas ao todo. Cada pagamento é menor que seis, mas o conjunto custa mais.\n\n[engaging, conversational voice] O combinado para depois continua existindo mesmo quando a pessoa já levou o objeto. Por isso a gente pergunta quanto vai pagar no total e o que ficará comprometido. Nas nossas histórias, os compromissos são de faz de conta. Crianças podem conhecer o assunto sem assumir dívidas ou responsabilidades dos adultos.\n\n[engaging, conversational voice] Ter parcelas iguais não demonstra ausência de juros. Compare o total com o preço à vista. Parte de um pagamento pode devolver o principal e outra parte pagar encargos. O nome da devolução do principal é amortização.\n\n[engaging, conversational voice] Vamos somar o compromisso. Um preço à vista é 80 reais. Outra proposta tem quatro parcelas de 25. O total parcelado é 100; a diferença nominal é vinte reais. Isso não significa taxa mensal de cinco reais nem de cinco por cento: a taxa depende do fluxo e dos valores financiados.",
+          "screenDirection": "No \"A personagem pode pagar seis fichas hoje ou combinar três pagamentos de três\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O combinado para depois continua existindo mesmo quando a pessoa já levou o objeto\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Ter parcelas iguais não demonstra ausência de juros\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos somar o compromisso\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "A personagem pode pagar seis fichas hoje ou combinar três pagamentos de três",
+              "O combinado para depois continua existindo mesmo quando a pessoa já levou o objeto",
+              "Ter parcelas iguais não demonstra ausência de juros",
+              "Vamos somar o compromisso"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a06-p02",
+          "topic": "inflacao",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
+          "macro": "MA01/MT03",
+          "script": "Ontem, dez fichas compravam cinco itens de duas fichas. Na nova etiqueta, cada item custa cinco fichas. As mesmas dez agora compram dois. O número de fichas não mudou, mas a quantidade que conseguimos comprar mudou.\n\nQuando muitos preços aumentam numa economia, usamos a palavra inflação. Nem tudo aumenta igual. Para aprender, vamos olhar as etiquetas da mesma cesta em dois momentos. Podemos comparar usando objetos e apontar em qual situação o mesmo dinheiro compra mais. Não precisamos começar calculando porcentagens.\n\nSubir o preço de um único produto não demonstra a inflação de uma economia. Os índices usam uma cesta de itens. Nesta aula, compare primeiro a mesma cesta em dois momentos e reconheça o papel de um índice.\n\nOlhe o dinheiro e os preços. Compare duas imagens da mesma cesta: antes ela custava cem reais, depois cento e dez. Um saldo de cem compra uma cesta antes e menos de uma depois. Um saldo de cento e dez compra uma cesta depois. O exemplo compara poder de compra, não só o número de reais.",
+          "audioScript": "[curious] Ontem, dez fichas compravam cinco itens de duas fichas. Na nova etiqueta, cada item custa cinco fichas. As mesmas dez agora compram dois. O número de fichas não mudou, mas a quantidade que conseguimos comprar mudou.\n\n[engaging, conversational voice] Quando muitos preços aumentam numa economia, usamos a palavra inflação. Nem tudo aumenta igual. Para aprender, vamos olhar as etiquetas da mesma cesta em dois momentos. Podemos comparar usando objetos e apontar em qual situação o mesmo dinheiro compra mais. Não precisamos começar calculando porcentagens.\n\n[engaging, conversational voice] Subir o preço de um único produto não demonstra a inflação de uma economia. Os índices usam uma cesta de itens. Nesta aula, compare primeiro a mesma cesta em dois momentos e reconheça o papel de um índice.\n\n[engaging, conversational voice] Olhe o dinheiro e os preços. Compare duas imagens da mesma cesta: antes ela custava cem reais, depois cento e dez. Um saldo de cem compra uma cesta antes e menos de uma depois. Um saldo de cento e dez compra uma cesta depois. O exemplo compara poder de compra, não só o número de reais.",
+          "screenDirection": "No \"Ontem, dez fichas compravam cinco itens de duas fichas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Quando muitos preços aumentam numa economia, usamos a palavra inflação\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Subir o preço de um único produto não demonstra a inflação de uma economia\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Olhe o dinheiro e os preços\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Ontem, dez fichas compravam cinco itens de duas fichas",
+              "Quando muitos preços aumentam numa economia, usamos a palavra inflação",
+              "Subir o preço de um único produto não demonstra a inflação de uma economia",
+              "Olhe o dinheiro e os preços"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a07",
+      "title": "Entender a economia",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a07-p01",
+          "topic": "selic",
+          "title": "A taxa de referência e o Copom",
+          "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
+          "macro": "MA01/MT03",
+          "script": "Algumas decisões sobre dinheiro usam uma taxa de referência chamada Selic. Ela ajuda a orientar os juros da economia. Quem decide sua meta é um grupo do Banco Central chamado Copom.\n\nIsso é diferente do preço que aparece na loja. Se um cartaz diz Selic de dez por cento ao ano, ele está falando de uma referência de juros, não de um desconto de dez reais. Nas nossas imagens, vamos separar três cartões: juros, preços e produção. Cada um conta uma parte diferente da história da economia.\n\nCopom é o comitê do Banco Central que decide a meta da Selic. A decisão influencia juros, mas não fixa todos os preços das lojas. Selic, inflação e produção respondem a perguntas diferentes.\n\nVeja uma notícia fictícia. Numa notícia fictícia, a meta anual vai de dez para doze por cento. Marcamos dois pontos percentuais de diferença. Uma loja não é obrigada por isso a elevar seus preços na mesma proporção. Identificamos primeiro qual variável a notícia informa e só depois discutimos possíveis efeitos.",
+          "audioScript": "[curious] Algumas decisões sobre dinheiro usam uma taxa de referência chamada Selic. Ela ajuda a orientar os juros da economia. Quem decide sua meta é um grupo do Banco Central chamado Copom.\n\n[engaging, conversational voice] Isso é diferente do preço que aparece na loja. Se um cartaz diz Selic de dez por cento ao ano, ele está falando de uma referência de juros, não de um desconto de dez reais. Nas nossas imagens, vamos separar três cartões: juros, preços e produção. Cada um conta uma parte diferente da história da economia.\n\n[engaging, conversational voice] Copom é o comitê do Banco Central que decide a meta da Selic. A decisão influencia juros, mas não fixa todos os preços das lojas. Selic, inflação e produção respondem a perguntas diferentes.\n\n[engaging, conversational voice] Veja uma notícia fictícia. Numa notícia fictícia, a meta anual vai de dez para doze por cento. Marcamos dois pontos percentuais de diferença. Uma loja não é obrigada por isso a elevar seus preços na mesma proporção. Identificamos primeiro qual variável a notícia informa e só depois discutimos possíveis efeitos.",
+          "screenDirection": "No \"Algumas decisões sobre dinheiro usam uma taxa de referência chamada Selic\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Isso é diferente do preço que aparece na loja\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Copom é o comitê do Banco Central que decide a meta da Selic\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Veja uma notícia fictícia\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Algumas decisões sobre dinheiro usam uma taxa de referência chamada Selic",
+              "Isso é diferente do preço que aparece na loja",
+              "Copom é o comitê do Banco Central que decide a meta da Selic",
+              "Veja uma notícia fictícia"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a07-p02",
+          "topic": "pib",
+          "title": "Produção não conta toda a história",
+          "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+          "macro": "MA01/MT03",
+          "script": "Numa cidade, pessoas fazem produtos e prestam serviços. Uma pessoa produz pão. Outra conserta bicicletas. Outra oferece um serviço de transporte. A economia reúne muitos tipos de produção.\n\nExiste uma medida chamada PIB que ajuda a acompanhar o valor dessa produção num período. Ela não mostra sozinha se todas as pessoas vivem bem. Na nossa cidade desenhada, pode haver mais produção e ainda existirem pessoas precisando de apoio. Vamos separar duas perguntas: quanto foi produzido e como as pessoas estão vivendo.\n\nProdutos e serviços entram na compreensão do PIB. Ele considera produção final num período, não toda a riqueza que já existe. Para saber sobre distribuição da renda e bem-estar, precisamos de outras informações.\n\nVamos observar a cidade. Uma cidade fictícia tem mais produção de produtos e serviços, mas parte das famílias continua com baixa renda. As duas informações podem coexistir. Para dizer algo sobre distribuição, precisaríamos observar como a renda foi repartida. Produção agregada e situação de cada pessoa não são a mesma medida.",
+          "audioScript": "[curious] Numa cidade, pessoas fazem produtos e prestam serviços. Uma pessoa produz pão. Outra conserta bicicletas. Outra oferece um serviço de transporte. A economia reúne muitos tipos de produção.\n\n[engaging, conversational voice] Existe uma medida chamada PIB que ajuda a acompanhar o valor dessa produção num período. Ela não mostra sozinha se todas as pessoas vivem bem. Na nossa cidade desenhada, pode haver mais produção e ainda existirem pessoas precisando de apoio. Vamos separar duas perguntas: quanto foi produzido e como as pessoas estão vivendo.\n\n[engaging, conversational voice] Produtos e serviços entram na compreensão do PIB. Ele considera produção final num período, não toda a riqueza que já existe. Para saber sobre distribuição da renda e bem-estar, precisamos de outras informações.\n\n[engaging, conversational voice] Vamos observar a cidade. Uma cidade fictícia tem mais produção de produtos e serviços, mas parte das famílias continua com baixa renda. As duas informações podem coexistir. Para dizer algo sobre distribuição, precisaríamos observar como a renda foi repartida. Produção agregada e situação de cada pessoa não são a mesma medida.",
+          "screenDirection": "No \"Numa cidade, pessoas fazem produtos e prestam serviços\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Existe uma medida chamada PIB que ajuda a acompanhar o valor dessa produção num período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Produtos e serviços entram na compreensão do PIB\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos observar a cidade\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Numa cidade, pessoas fazem produtos e prestam serviços",
+              "Existe uma medida chamada PIB que ajuda a acompanhar o valor dessa produção num período",
+              "Produtos e serviços entram na compreensão do PIB",
+              "Vamos observar a cidade"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a08",
+      "title": "Poupar com uma finalidade",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a08-p01",
+          "topic": "poupar",
+          "title": "Guardar, investir e ter um objetivo",
+          "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+          "macro": "MA02/MT01",
+          "script": "Uma personagem guarda três fichas numa caixa e acrescenta duas na rodada seguinte. Agora tem cinco porque colocou mais duas. A caixa não criou fichas. Isso é guardar para usar depois.\n\nEm algumas aplicações, existe uma regra de rendimento, mas também há condições e riscos. Vamos conhecer essas ideias em histórias. Para começar, basta distinguir o que a pessoa colocou do que seria um ganho. Não é preciso receber mesada, ter uma conta ou fazer uma compra para acompanhar.\n\nSeparar dinheiro é poupar; aplicar com uma regra de remuneração é investir. Uma nova quantia que colocamos é um aporte. Se o total aumentou, confira de onde veio o aumento antes de chamá-lo de rendimento.\n\nConfira de onde veio o aumento. Começamos com 20 reais e acrescentamos 15, sem rendimento. O saldo é 35. Todo o crescimento veio de um aporte. Se o extrato mostrasse um rendimento separado de dois reais, então o saldo passaria a 37. A origem da mudança fica identificada.",
+          "audioScript": "[curious] Uma personagem guarda três fichas numa caixa e acrescenta duas na rodada seguinte. Agora tem cinco porque colocou mais duas. A caixa não criou fichas. Isso é guardar para usar depois.\n\n[engaging, conversational voice] Em algumas aplicações, existe uma regra de rendimento, mas também há condições e riscos. Vamos conhecer essas ideias em histórias. Para começar, basta distinguir o que a pessoa colocou do que seria um ganho. Não é preciso receber mesada, ter uma conta ou fazer uma compra para acompanhar.\n\n[engaging, conversational voice] Separar dinheiro é poupar; aplicar com uma regra de remuneração é investir. Uma nova quantia que colocamos é um aporte. Se o total aumentou, confira de onde veio o aumento antes de chamá-lo de rendimento.\n\n[engaging, conversational voice] Confira de onde veio o aumento. Começamos com 20 reais e acrescentamos 15, sem rendimento. O saldo é 35. Todo o crescimento veio de um aporte. Se o extrato mostrasse um rendimento separado de dois reais, então o saldo passaria a 37. A origem da mudança fica identificada.",
+          "screenDirection": "No \"Uma personagem guarda três fichas numa caixa e acrescenta duas na rodada seguinte\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Em algumas aplicações, existe uma regra de rendimento, mas também há condições e riscos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Separar dinheiro é poupar; aplicar com uma regra de remuneração é investir\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Confira de onde veio o aumento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.21–22,39; PDF complementar p.21–25",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Uma personagem guarda três fichas numa caixa e acrescenta duas na rodada seguinte",
+              "Em algumas aplicações, existe uma regra de rendimento, mas também há condições e riscos",
+              "Separar dinheiro é poupar; aplicar com uma regra de remuneração é investir",
+              "Confira de onde veio o aumento"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a08-p02",
+          "topic": "risco",
+          "title": "Risco, retorno, prazo e liquidez",
+          "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+          "macro": "MA02/MT02",
+          "script": "Um personagem precisa das fichas amanhã. Uma caixa permite retirar hoje. A outra só abre depois de muitas rodadas. Mesmo que a segunda prometa mais fichas, ela não atende ao prazo de amanhã.\n\nPoder recuperar o dinheiro quando precisamos tem um nome: liquidez. Também precisamos saber se quem deve pagar vai conseguir e se o valor pode mudar. Vamos comparar uma coisa de cada vez: quando posso pegar, quem precisa devolver e quanto pode valer. Os desenhos ajudam a manter essas perguntas visíveis.\n\nCrédito: quem deve pode não pagar. Mercado: o preço pode variar. Liquidez: pode ser difícil obter o dinheiro no momento necessário. Compare um desses critérios por vez antes de combiná-los.\n\nCompare a necessidade e os prazos. O personagem precisa usar um recurso amanhã. A alternativa A permite acesso nas condições necessárias; B só permite resgate em noventa dias. B pode anunciar mais retorno e ainda não atender ao objetivo. Trocando a data de uso para um ano, a análise pode mudar; ainda será preciso verificar os outros riscos.",
+          "audioScript": "[curious] Um personagem precisa das fichas amanhã. Uma caixa permite retirar hoje. A outra só abre depois de muitas rodadas. Mesmo que a segunda prometa mais fichas, ela não atende ao prazo de amanhã.\n\n[engaging, conversational voice] Poder recuperar o dinheiro quando precisamos tem um nome: liquidez. Também precisamos saber se quem deve pagar vai conseguir e se o valor pode mudar. Vamos comparar uma coisa de cada vez: quando posso pegar, quem precisa devolver e quanto pode valer. Os desenhos ajudam a manter essas perguntas visíveis.\n\n[engaging, conversational voice] Crédito: quem deve pode não pagar. Mercado: o preço pode variar. Liquidez: pode ser difícil obter o dinheiro no momento necessário. Compare um desses critérios por vez antes de combiná-los.\n\n[engaging, conversational voice] Compare a necessidade e os prazos. O personagem precisa usar um recurso amanhã. A alternativa A permite acesso nas condições necessárias; B só permite resgate em noventa dias. B pode anunciar mais retorno e ainda não atender ao objetivo. Trocando a data de uso para um ano, a análise pode mudar; ainda será preciso verificar os outros riscos.",
+          "screenDirection": "No \"Um personagem precisa das fichas amanhã\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Poder recuperar o dinheiro quando precisamos tem um nome: liquidez\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Crédito: quem deve pode não pagar\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Compare a necessidade e os prazos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": {
+            "title": "Precisa amanhã ou depois?",
+            "format": "comparação de dois cartões de prazo",
+            "reason": "Acesso ao dinheiro é uma relação temporal; uma comparação concreta esclarece liquidez.",
+            "instructions": "Mostre necessidade de usar o recurso amanhã. Cartão A permite retirada nas condições necessárias; B só depois de 90 dias. Pergunte qual atende ao prazo. Depois troque a necessidade para 120 dias e discuta o que ainda precisa ser verificado.",
+            "feedback": "A atende ao primeiro prazo. No segundo, o prazo sozinho já não exclui B; outras condições precisam ser analisadas.",
+            "evidence": "Usa o prazo para justificar e percebe que mudar a necessidade pode mudar a comparação."
+          },
+          "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Um personagem precisa das fichas amanhã",
+              "Poder recuperar o dinheiro quando precisamos tem um nome: liquidez",
+              "Crédito: quem deve pode não pagar",
+              "Compare a necessidade e os prazos"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a09",
+      "title": "Conhecer a renda fixa",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a09-p01",
+          "topic": "renda-fixa",
+          "title": "O que fica combinado na renda fixa?",
+          "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
+          "macro": "MA02/MT01",
+          "script": "Imagine um combinado que diz quanto será acrescentado depois de uma rodada. Outro combinado diz que o acréscimo seguirá um número que ainda pode mudar. No primeiro conhecemos a taxa. No segundo conhecemos a regra, mas precisamos esperar a referência.\n\nEm investimentos chamados de renda fixa, a regra é combinada no início. Não quer dizer que tudo é igual ou que nada pode dar errado. Vamos comparar os cartões pelo que dizem, sem escolher uma aplicação de verdade: taxa já definida, taxa que acompanha uma referência ou combinação das duas.\n\nTrês cartões ajudam: taxa já definida, regra que acompanha uma referência e regra que combina referência e taxa. Chamamos de prefixada, pós-fixada e híbrida. A regra conhecida não elimina risco.\n\nOlhe o que cada regra informa. Compare os cartões hipotéticos: nove por cento ao ano; cem por cento do CDI; inflação mais quatro por cento ao ano. Eles mostram três regras. Nenhum cartão informa sozinho todas as condições para uma decisão. Não escolhemos apenas o número mais alto.",
+          "audioScript": "[curious] Imagine um combinado que diz quanto será acrescentado depois de uma rodada. Outro combinado diz que o acréscimo seguirá um número que ainda pode mudar. No primeiro conhecemos a taxa. No segundo conhecemos a regra, mas precisamos esperar a referência.\n\n[engaging, conversational voice] Em investimentos chamados de renda fixa, a regra é combinada no início. Não quer dizer que tudo é igual ou que nada pode dar errado. Vamos comparar os cartões pelo que dizem, sem escolher uma aplicação de verdade: taxa já definida, taxa que acompanha uma referência ou combinação das duas.\n\n[engaging, conversational voice] Três cartões ajudam: taxa já definida, regra que acompanha uma referência e regra que combina referência e taxa. Chamamos de prefixada, pós-fixada e híbrida. A regra conhecida não elimina risco.\n\n[engaging, conversational voice] Olhe o que cada regra informa. Compare os cartões hipotéticos: nove por cento ao ano; cem por cento do CDI; inflação mais quatro por cento ao ano. Eles mostram três regras. Nenhum cartão informa sozinho todas as condições para uma decisão. Não escolhemos apenas o número mais alto.",
+          "screenDirection": "No \"Imagine um combinado que diz quanto será acrescentado depois de uma rodada\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Em investimentos chamados de renda fixa, a regra é combinada no início\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Três cartões ajudam: taxa já definida, regra que acompanha uma referência e regra que combina referência e taxa\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Olhe o que cada regra informa\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Imagine um combinado que diz quanto será acrescentado depois de uma rodada",
+              "Em investimentos chamados de renda fixa, a regra é combinada no início",
+              "Três cartões ajudam: taxa já definida, regra que acompanha uma referência e regra que combina referência e taxa",
+              "Olhe o que cada regra informa"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a09-p02",
+          "topic": "indexadores",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
+          "macro": "MA02/MT01",
+          "script": "Um cartão pode dizer: o acréscimo vai acompanhar uma referência. Essa referência funciona como uma medida que precisa ser consultada. CDI é um nome que aparece quando falamos de juros. IPCA aparece quando falamos de inflação.\n\nPara começar, vamos ligar cada cartão à pergunta que ele ajuda a responder: preços ou juros? Não é preciso calcular taxas diferentes ao mesmo tempo. Quando a regra acompanha uma referência, sabemos como será calculada, mas a referência ainda pode mudar. Essa é a ideia principal desta comparação.\n\nCDI e Selic aparecem como referências de juros. IPCA e IGP-M aparecem como índices de inflação. TR significa Taxa Referencial. Vamos ligar cada nome à sua função. O quadro fica disponível para consultar; primeiro queremos compreender a diferença.\n\nVamos organizar as referências. Monte dois grupos: referências de juros e índices de inflação. Selic e CDI entram no primeiro; IPCA e IGP-M, no segundo. Depois relacione TR à expressão Taxa Referencial. A tarefa inicial é identificar função; cálculos combinados só entram depois dessa compreensão.",
+          "audioScript": "[curious] Um cartão pode dizer: o acréscimo vai acompanhar uma referência. Essa referência funciona como uma medida que precisa ser consultada. CDI é um nome que aparece quando falamos de juros. IPCA aparece quando falamos de inflação.\n\n[engaging, conversational voice] Para começar, vamos ligar cada cartão à pergunta que ele ajuda a responder: preços ou juros? Não é preciso calcular taxas diferentes ao mesmo tempo. Quando a regra acompanha uma referência, sabemos como será calculada, mas a referência ainda pode mudar. Essa é a ideia principal desta comparação.\n\n[engaging, conversational voice] CDI e Selic aparecem como referências de juros. IPCA e IGP-M aparecem como índices de inflação. TR significa Taxa Referencial. Vamos ligar cada nome à sua função. O quadro fica disponível para consultar; primeiro queremos compreender a diferença.\n\n[engaging, conversational voice] Vamos organizar as referências. Monte dois grupos: referências de juros e índices de inflação. Selic e CDI entram no primeiro; IPCA e IGP-M, no segundo. Depois relacione TR à expressão Taxa Referencial. A tarefa inicial é identificar função; cálculos combinados só entram depois dessa compreensão.",
+          "screenDirection": "No \"Um cartão pode dizer: o acréscimo vai acompanhar uma referência\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Para começar, vamos ligar cada cartão à pergunta que ele ajuda a responder: preços ou juros? Não é preciso calcular taxas diferentes ao mesmo tempo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"CDI e Selic aparecem como referências de juros\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos organizar as referências\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Um cartão pode dizer: o acréscimo vai acompanhar uma referência",
+              "Para começar, vamos ligar cada cartão à pergunta que ele ajuda a responder: preços ou juros? Não é preciso calcular taxas diferentes ao mesmo tempo",
+              "CDI e Selic aparecem como referências de juros",
+              "Vamos organizar as referências"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a10",
+      "title": "Poupança e títulos públicos",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a10-p01",
+          "topic": "poupanca",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+          "macro": "MA02/MT02",
+          "script": "Guardar para depois é poupar. A caderneta de poupança é um dos lugares que aparecem quando os adultos falam de aplicações. Ela tem uma regra para calcular e creditar rendimentos.\n\nTer dinheiro numa caixa de casa e ter uma aplicação não são a mesma coisa. A caixa guarda as fichas; ela não aumenta o valor sozinha. Na poupança, precisamos observar a regra e a data em que o rendimento é creditado. Para esta primeira conversa, basta separar o hábito de guardar do nome de um produto.\n\nA poupança tem regra ligada à Selic e à TR e um momento de crédito de rendimento. Ela não rende do mesmo jeito em todo cenário. Retirar o dinheiro e receber o rendimento são aspectos diferentes.\n\nVeja o que muda com a data. Um depósito é retirado antes do aniversário de rendimento. Perguntamos duas coisas: foi possível retirar? Houve rendimento desse ciclo sobre o valor retirado? Uma resposta positiva à primeira não determina a segunda. A linha do tempo deixa o intervalo visível.",
+          "audioScript": "[curious] Guardar para depois é poupar. A caderneta de poupança é um dos lugares que aparecem quando os adultos falam de aplicações. Ela tem uma regra para calcular e creditar rendimentos.\n\n[engaging, conversational voice] Ter dinheiro numa caixa de casa e ter uma aplicação não são a mesma coisa. A caixa guarda as fichas; ela não aumenta o valor sozinha. Na poupança, precisamos observar a regra e a data em que o rendimento é creditado. Para esta primeira conversa, basta separar o hábito de guardar do nome de um produto.\n\n[engaging, conversational voice] A poupança tem regra ligada à Selic e à TR e um momento de crédito de rendimento. Ela não rende do mesmo jeito em todo cenário. Retirar o dinheiro e receber o rendimento são aspectos diferentes.\n\n[engaging, conversational voice] Veja o que muda com a data. Um depósito é retirado antes do aniversário de rendimento. Perguntamos duas coisas: foi possível retirar? Houve rendimento desse ciclo sobre o valor retirado? Uma resposta positiva à primeira não determina a segunda. A linha do tempo deixa o intervalo visível.",
+          "screenDirection": "No \"Guardar para depois é poupar\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Ter dinheiro numa caixa de casa e ter uma aplicação não são a mesma coisa\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"A poupança tem regra ligada à Selic e à TR e um momento de crédito de rendimento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Veja o que muda com a data\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Guardar para depois é poupar",
+              "Ter dinheiro numa caixa de casa e ter uma aplicação não são a mesma coisa",
+              "A poupança tem regra ligada à Selic e à TR e um momento de crédito de rendimento",
+              "Veja o que muda com a data"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a10-p02",
+          "topic": "titulos-publicos",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
+          "macro": "MA02/MT02",
+          "script": "Quando alguém compra um título público, está emprestando dinheiro ao governo federal. Isso é diferente de comprar uma parte de uma loja. Existe um combinado de pagamento e uma regra de rendimento.\n\nOs nomes dos títulos ajudam a reconhecer propostas diferentes. Selic lembra uma referência de juros. IPCA mais lembra inflação e uma taxa. Educa mais foi pensado para uma renda por um período ligado aos estudos; Renda mais, para renda complementar por um período maior. Não vamos decorar todos os detalhes de uma vez. Primeiro, vamos distinguir emprestar de virar sócio e olhar quando o dinheiro será necessário.\n\nSelic acompanha juros; Prefixado usa taxa definida; IPCA+ combina inflação e taxa. Educa+ organiza pagamentos por cinco anos e RendA+ por vinte anos, a partir de uma data. Tesouro Reserva tem condições próprias de acesso. O quadro de consulta permite reconhecer sem decorar tudo de uma vez.\n\nCompare os objetivos. Uma personagem quer renda futura por um período ligado aos estudos; outra procura renda complementar por vinte anos. Educa+ e RendA+ aparecem como desenhos diferentes de fluxo. Os títulos não garantem ingresso na faculdade nem renda eterna. O objetivo e as datas precisam ser conhecidos.",
+          "audioScript": "[curious] Quando alguém compra um título público, está emprestando dinheiro ao governo federal. Isso é diferente de comprar uma parte de uma loja. Existe um combinado de pagamento e uma regra de rendimento.\n\n[engaging, conversational voice] Os nomes dos títulos ajudam a reconhecer propostas diferentes. Selic lembra uma referência de juros. IPCA mais lembra inflação e uma taxa. Educa mais foi pensado para uma renda por um período ligado aos estudos; Renda mais, para renda complementar por um período maior. Não vamos decorar todos os detalhes de uma vez. Primeiro, vamos distinguir emprestar de virar sócio e olhar quando o dinheiro será necessário.\n\n[engaging, conversational voice] Selic acompanha juros; Prefixado usa taxa definida; IPCA+ combina inflação e taxa. Educa+ organiza pagamentos por cinco anos e RendA+ por vinte anos, a partir de uma data. Tesouro Reserva tem condições próprias de acesso. O quadro de consulta permite reconhecer sem decorar tudo de uma vez.\n\n[engaging, conversational voice] Compare os objetivos. Uma personagem quer renda futura por um período ligado aos estudos; outra procura renda complementar por vinte anos. Educa+ e RendA+ aparecem como desenhos diferentes de fluxo. Os títulos não garantem ingresso na faculdade nem renda eterna. O objetivo e as datas precisam ser conhecidos.",
+          "screenDirection": "No \"Quando alguém compra um título público, está emprestando dinheiro ao governo federal\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Os nomes dos títulos ajudam a reconhecer propostas diferentes\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Selic acompanha juros; Prefixado usa taxa definida; IPCA+ combina inflação e taxa\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Compare os objetivos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Quando alguém compra um título público, está emprestando dinheiro ao governo federal",
+              "Os nomes dos títulos ajudam a reconhecer propostas diferentes",
+              "Selic acompanha juros; Prefixado usa taxa definida; IPCA+ combina inflação e taxa",
+              "Compare os objetivos"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a11",
+      "title": "Emissores e proteções",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a11-p01",
+          "topic": "cdb",
+          "title": "Quem recebe o empréstimo?",
+          "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
+          "macro": "MA02/MT02",
+          "script": "Uma pessoa empresta fichas a um banco numa história e recebe um combinado de devolução. Esse papel é diferente de possuir um pedaço de uma empresa. No empréstimo, queremos saber quem deve pagar e qual é o combinado.\n\nCDB é um nome de título em que o banco é o devedor. Debênture é um título de dívida de empresa. Por enquanto, vamos ligar os dois cartões ao desenho de quem recebeu o empréstimo. Podemos falar e apontar; decorar todas as letras não será a primeira exigência.\n\nCDB: banco. RDC: cooperativa de crédito. Debênture: empresa emissora. Ação: participação societária. LCI e LCA são títulos de instituições financeiras ligados, respectivamente, ao setor imobiliário e ao agronegócio. O nome do setor não transforma esses títulos em uma casa ou uma fazenda. RDB e RDC são siglas de produtos diferentes.\n\nVamos identificar os papéis. No primeiro cartão, o devedor é um banco: CDB. No segundo, a empresa capta um empréstimo por debênture. No terceiro, alguém compra participação em ações. Relacione compromisso de devolução aos dois primeiros e participação societária ao terceiro.",
+          "audioScript": "[curious] Uma pessoa empresta fichas a um banco numa história e recebe um combinado de devolução. Esse papel é diferente de possuir um pedaço de uma empresa. No empréstimo, queremos saber quem deve pagar e qual é o combinado.\n\n[engaging, conversational voice] CDB é um nome de título em que o banco é o devedor. Debênture é um título de dívida de empresa. Por enquanto, vamos ligar os dois cartões ao desenho de quem recebeu o empréstimo. Podemos falar e apontar; decorar todas as letras não será a primeira exigência.\n\n[engaging, conversational voice] CDB: banco. RDC: cooperativa de crédito. Debênture: empresa emissora. Ação: participação societária. LCI e LCA são títulos de instituições financeiras ligados, respectivamente, ao setor imobiliário e ao agronegócio. O nome do setor não transforma esses títulos em uma casa ou uma fazenda. RDB e RDC são siglas de produtos diferentes.\n\n[engaging, conversational voice] Vamos identificar os papéis. No primeiro cartão, o devedor é um banco: CDB. No segundo, a empresa capta um empréstimo por debênture. No terceiro, alguém compra participação em ações. Relacione compromisso de devolução aos dois primeiros e participação societária ao terceiro.",
+          "screenDirection": "No \"Uma pessoa empresta fichas a um banco numa história e recebe um combinado de devolução\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"CDB é um nome de título em que o banco é o devedor\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"CDB: banco\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos identificar os papéis\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Uma pessoa empresta fichas a um banco numa história e recebe um combinado de devolução",
+              "CDB é um nome de título em que o banco é o devedor",
+              "CDB: banco",
+              "Vamos identificar os papéis"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a11-p02",
+          "topic": "garantias",
+          "title": "Proteção tem cobertura e limite",
+          "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
+          "macro": "MA02/MT02",
+          "script": "Alguns depósitos e títulos têm uma proteção específica se a instituição enfrentar uma situação prevista nas regras. Essa proteção tem nome e condições. Ela não cobre tudo que existe num aplicativo de banco.\n\nVamos usar cartões: o produto, quem deve pagar e a proteção que pode existir. Mesmo com proteção, pode haver regras sobre quando o dinheiro ficará disponível. Por isso a gente não diz que nunca pode acontecer problema. A primeira descoberta é que uma palavra no anúncio não substitui a leitura do combinado.\n\nFGC protege produtos elegíveis de instituições associadas, dentro de limites. FGCoop tem regras próprias para cooperativas. Isso não transforma ações, fundos ou debêntures em investimentos cobertos pelo FGC.\n\nOlhe as condições da proteção. Uma pessoa tem dois depósitos cobertos no mesmo conglomerado. Para verificar o limite ordinário do FGC, os saldos precisam ser considerados juntos. Trocar o nome do produto não cria uma cobertura independente. Uma debênture no mesmo aplicativo exige outra análise, porque não recebe essa garantia ordinária.",
+          "audioScript": "[curious] Alguns depósitos e títulos têm uma proteção específica se a instituição enfrentar uma situação prevista nas regras. Essa proteção tem nome e condições. Ela não cobre tudo que existe num aplicativo de banco.\n\n[engaging, conversational voice] Vamos usar cartões: o produto, quem deve pagar e a proteção que pode existir. Mesmo com proteção, pode haver regras sobre quando o dinheiro ficará disponível. Por isso a gente não diz que nunca pode acontecer problema. A primeira descoberta é que uma palavra no anúncio não substitui a leitura do combinado.\n\n[engaging, conversational voice] FGC protege produtos elegíveis de instituições associadas, dentro de limites. FGCoop tem regras próprias para cooperativas. Isso não transforma ações, fundos ou debêntures em investimentos cobertos pelo FGC.\n\n[engaging, conversational voice] Olhe as condições da proteção. Uma pessoa tem dois depósitos cobertos no mesmo conglomerado. Para verificar o limite ordinário do FGC, os saldos precisam ser considerados juntos. Trocar o nome do produto não cria uma cobertura independente. Uma debênture no mesmo aplicativo exige outra análise, porque não recebe essa garantia ordinária.",
+          "screenDirection": "No \"Alguns depósitos e títulos têm uma proteção específica se a instituição enfrentar uma situação prevista nas regras\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos usar cartões: o produto, quem deve pagar e a proteção que pode existir\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"FGC protege produtos elegíveis de instituições associadas, dentro de limites\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Olhe as condições da proteção\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Alguns depósitos e títulos têm uma proteção específica se a instituição enfrentar uma situação prevista nas regras",
+              "Vamos usar cartões: o produto, quem deve pagar e a proteção que pode existir",
+              "FGC protege produtos elegíveis de instituições associadas, dentro de limites",
+              "Olhe as condições da proteção"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a12",
+      "title": "Participação e mercado",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a12-p01",
+          "topic": "acoes",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+          "macro": "MA03/MT01",
+          "script": "Imagine uma empresa desenhada em partes. Uma ação representa uma participação nessa empresa. Isso é diferente de emprestar fichas com um pagamento combinado. O valor dessa participação pode aumentar ou diminuir.\n\nNa história, o cartão que valia dez passa a valer oito e depois onze. A mudança é chamada oscilação. Não podemos afirmar que a próxima rodada vai subir só porque a última subiu. Vamos observar dois caminhos possíveis e conservar a ideia de que o resultado não é um número certo combinado de antemão.\n\nUma participação pode variar de preço. Se houver uma distribuição de resultado, ela também entra na conta do retorno. Não existe promessa de que toda empresa distribuirá o mesmo valor todo mês.\n\nVamos contar os movimentos. Uma participação custa cinquenta reais, distribui quatro e é vendida por quarenta e oito. O resultado bruto é dois reais positivos: quarenta e oito mais quatro menos cinquenta. Sem a distribuição, a venda produziria perda de dois. Todos os fluxos precisam ser contados uma vez.",
+          "audioScript": "[curious] Imagine uma empresa desenhada em partes. Uma ação representa uma participação nessa empresa. Isso é diferente de emprestar fichas com um pagamento combinado. O valor dessa participação pode aumentar ou diminuir.\n\n[engaging, conversational voice] Na história, o cartão que valia dez passa a valer oito e depois onze. A mudança é chamada oscilação. Não podemos afirmar que a próxima rodada vai subir só porque a última subiu. Vamos observar dois caminhos possíveis e conservar a ideia de que o resultado não é um número certo combinado de antemão.\n\n[engaging, conversational voice] Uma participação pode variar de preço. Se houver uma distribuição de resultado, ela também entra na conta do retorno. Não existe promessa de que toda empresa distribuirá o mesmo valor todo mês.\n\n[engaging, conversational voice] Vamos contar os movimentos. Uma participação custa cinquenta reais, distribui quatro e é vendida por quarenta e oito. O resultado bruto é dois reais positivos: quarenta e oito mais quatro menos cinquenta. Sem a distribuição, a venda produziria perda de dois. Todos os fluxos precisam ser contados uma vez.",
+          "screenDirection": "No \"Imagine uma empresa desenhada em partes\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Na história, o cartão que valia dez passa a valer oito e depois onze\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Uma participação pode variar de preço\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos contar os movimentos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Imagine uma empresa desenhada em partes",
+              "Na história, o cartão que valia dez passa a valer oito e depois onze",
+              "Uma participação pode variar de preço",
+              "Vamos contar os movimentos"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a12-p02",
+          "topic": "bolsa",
+          "title": "Bolsa, índices e diferentes fundos",
+          "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+          "macro": "MA03/MT02–03",
+          "script": "A bolsa é um lugar organizado para negociar investimentos. Hoje essas negociações acontecem por sistemas eletrônicos. B3 é o nome da bolsa brasileira. Ibovespa é o nome de uma medida que acompanha uma carteira de ações. O lugar e a medida não são a mesma coisa.\n\nTambém existem fundos que reúnem investimentos. Um pode estar ligado a imóveis; outro ao agronegócio; outro pode seguir um índice. Vamos ligar cada cartão ao assunto que ele representa. Não precisamos comprar um imóvel nem uma ação para comparar esses desenhos e compreender as diferenças.\n\nB3 é uma instituição; Ibovespa é um índice. FII se liga a ativos imobiliários; Fiagro, ao agronegócio; ETF busca seguir um índice; BDR representa um ativo do exterior. Use o quadro para consultar as diferenças.\n\nOrganize os cartões. Separe quatro cartões: imóvel, agronegócio, carteira que segue índice e ativo do exterior representado no Brasil. Relacione FII, Fiagro, ETF e BDR. Depois acrescente B3 como ambiente institucional e Ibovespa como índice. Não confunda o lugar da negociação com o investimento.",
+          "audioScript": "[curious] A bolsa é um lugar organizado para negociar investimentos. Hoje essas negociações acontecem por sistemas eletrônicos. B3 é o nome da bolsa brasileira. Ibovespa é o nome de uma medida que acompanha uma carteira de ações. O lugar e a medida não são a mesma coisa.\n\n[engaging, conversational voice] Também existem fundos que reúnem investimentos. Um pode estar ligado a imóveis; outro ao agronegócio; outro pode seguir um índice. Vamos ligar cada cartão ao assunto que ele representa. Não precisamos comprar um imóvel nem uma ação para comparar esses desenhos e compreender as diferenças.\n\n[engaging, conversational voice] B3 é uma instituição; Ibovespa é um índice. FII se liga a ativos imobiliários; Fiagro, ao agronegócio; ETF busca seguir um índice; BDR representa um ativo do exterior. Use o quadro para consultar as diferenças.\n\n[engaging, conversational voice] Organize os cartões. Separe quatro cartões: imóvel, agronegócio, carteira que segue índice e ativo do exterior representado no Brasil. Relacione FII, Fiagro, ETF e BDR. Depois acrescente B3 como ambiente institucional e Ibovespa como índice. Não confunda o lugar da negociação com o investimento.",
+          "screenDirection": "No \"A bolsa é um lugar organizado para negociar investimentos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Também existem fundos que reúnem investimentos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"B3 é uma instituição; Ibovespa é um índice\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Organize os cartões\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "A bolsa é um lugar organizado para negociar investimentos",
+              "Também existem fundos que reúnem investimentos",
+              "B3 é uma instituição; Ibovespa é um índice",
+              "Organize os cartões"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-construtor-fundamentos-a13",
+      "title": "Ler situações e continuar a preparação",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-construtor-fundamentos-a13-p01",
+          "topic": "digital",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+          "macro": "MA01/MT04; transversal",
+          "script": "Aparece uma mensagem: compre agora, sem contar para ninguém. Podemos parar. Não precisamos apertar o anúncio nem usar fichas para descobrir o que acontece. Uma pessoa responsável pode ajudar a conferir.\n\nNa nossa loja desenhada, vamos olhar a etiqueta, o que será recebido e se existe outro custo. Para aprender não vamos usar senha, cartão, nome completo ou uma compra verdadeira. A escolha pode ser pedir ajuda. Isso também mostra que entendemos a situação.\n\nO estudo usa telas e ofertas fictícias. Compare preço e frete e reconheça pedidos de segredo, senha ou código. A criança pode interromper e pedir apoio sem realizar uma transação.\n\nConfira o custo completo. A loja A anuncia quarenta reais mais quinze de entrega. B anuncia cinquenta com entrega incluída. O segundo total é menor. Se A oferecer um cupom de cinco reais, os totais ficam iguais. Antes de cadastrar qualquer dado, a simulação já permite comparar a condição.",
+          "audioScript": "[curious] Aparece uma mensagem: compre agora, sem contar para ninguém. Podemos parar. Não precisamos apertar o anúncio nem usar fichas para descobrir o que acontece. Uma pessoa responsável pode ajudar a conferir.\n\n[engaging, conversational voice] Na nossa loja desenhada, vamos olhar a etiqueta, o que será recebido e se existe outro custo. Para aprender não vamos usar senha, cartão, nome completo ou uma compra verdadeira. A escolha pode ser pedir ajuda. Isso também mostra que entendemos a situação.\n\n[engaging, conversational voice] O estudo usa telas e ofertas fictícias. Compare preço e frete e reconheça pedidos de segredo, senha ou código. A criança pode interromper e pedir apoio sem realizar uma transação.\n\n[engaging, conversational voice] Confira o custo completo. A loja A anuncia quarenta reais mais quinze de entrega. B anuncia cinquenta com entrega incluída. O segundo total é menor. Se A oferecer um cupom de cinco reais, os totais ficam iguais. Antes de cadastrar qualquer dado, a simulação já permite comparar a condição.",
+          "screenDirection": "No \"Aparece uma mensagem: compre agora, sem contar para ninguém\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Na nossa loja desenhada, vamos olhar a etiqueta, o que será recebido e se existe outro custo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O estudo usa telas e ofertas fictícias\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Confira o custo completo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Aparece uma mensagem: compre agora, sem contar para ninguém",
+              "Na nossa loja desenhada, vamos olhar a etiqueta, o que será recebido e se existe outro custo",
+              "O estudo usa telas e ofertas fictícias",
+              "Confira o custo completo"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-construtor-fundamentos-a13-p02",
+          "topic": "prova",
+          "title": "Como pensar e conferir suas respostas",
+          "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+          "macro": "Transversal: MA01–MA03",
+          "script": "Vamos olhar uma pergunta de cada vez. Primeiro: o que ela quer descobrir? Depois: quais números ou imagens ajudam? Podemos apontar a resposta, explicar com objetos ou pedir que a frase seja lida novamente durante o estudo.\n\nQuando terminamos, vale conferir se respondemos ao que foi perguntado. Uma pergunta pode querer o que sobra; outra, o que foi gasto. No treino, a explicação ajuda a revisar. A gente pode voltar ao exemplo, pedir uma leitura ou mostrar a ideia com objetos. Em uma avaliação, os recursos de acesso são combinados antes.\n\nNo treino pode haver explicação e novas tentativas. No simulado, a resposta vem antes da solução. A leitura em voz alta na prova segue o regulamento; ela não inclui explicar qual alternativa escolher.\n\nVolte ao que a pergunta pede. O enunciado informa 80 reais iniciais e vinte de juros e pergunta só os juros. A resposta é vinte. Se pedisse o montante, seria 100. O método começa pela pergunta; não selecionamos uma alternativa apenas porque contém um número que apareceu na conta.",
+          "audioScript": "[curious] Vamos olhar uma pergunta de cada vez. Primeiro: o que ela quer descobrir? Depois: quais números ou imagens ajudam? Podemos apontar a resposta, explicar com objetos ou pedir que a frase seja lida novamente durante o estudo.\n\n[engaging, conversational voice] Quando terminamos, vale conferir se respondemos ao que foi perguntado. Uma pergunta pode querer o que sobra; outra, o que foi gasto. No treino, a explicação ajuda a revisar. A gente pode voltar ao exemplo, pedir uma leitura ou mostrar a ideia com objetos. Em uma avaliação, os recursos de acesso são combinados antes.\n\n[engaging, conversational voice] No treino pode haver explicação e novas tentativas. No simulado, a resposta vem antes da solução. A leitura em voz alta na prova segue o regulamento; ela não inclui explicar qual alternativa escolher.\n\n[engaging, conversational voice] Volte ao que a pergunta pede. O enunciado informa 80 reais iniciais e vinte de juros e pergunta só os juros. A resposta é vinte. Se pedisse o montante, seria 100. O método começa pela pergunta; não selecionamos uma alternativa apenas porque contém um número que apareceu na conta.",
+          "screenDirection": "No \"Vamos olhar uma pergunta de cada vez\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Quando terminamos, vale conferir se respondemos ao que foi perguntado\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"No treino pode haver explicação e novas tentativas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Volte ao que a pergunta pede\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Vamos olhar uma pergunta de cada vez",
+              "Quando terminamos, vale conferir se respondemos ao que foi perguntado",
+              "No treino pode haver explicação e novas tentativas",
+              "Volte ao que a pergunta pede"
+            ],
+            "primaryRepresentation": "imagem ligada a tabela e conta",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    }
+  ],
+  "publicationState": "editorial-local",
+  "didacticContract": {
+    "start": "Observar operações, dinheiro, frações e porcentagens usuais.",
+    "teach": "Ligar desenho, tabela e conta; separar instrução, tentativa e conferência; formalizar depois do significado.",
+    "evidence": "Selecionar dados, comparar uma previsão e explicar uma revisão com representação.",
+    "avoid": [
+      "álgebra formal antecipada",
+      "inversão de juros por fórmula",
+      "retorno real exato antes dos fatores",
+      "muitos produtos para decorar"
+    ]
+  },
+  "illustrationCharacters": {
+    "names": ["Dedé", "Debinha"],
+    "stage": "infantil"
+  }
+}

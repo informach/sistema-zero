@@ -1,0 +1,419 @@
+[
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a01-p01",
+      "topic": "dinheiro",
+      "title": "Dinheiro nas trocas",
+      "objective": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+      "macro": "MA01/MT01",
+      "script": "Debinha está na nossa loja de brincadeira. Ela tem cinco fichas. Aqui, cada ficha representa um real de faz de conta. O lápis custa três. Debinha entrega três fichas e recebe o lápis. Essa é uma troca usando dinheiro.\n\nOlhe as fichas que saíram da mão dela. Agora olhe as que ficaram. Ficaram duas. As três que ela entregou não estão mais disponíveis para outra compra. Mudaram de mãos.\n\nVocê pode mostrar as duas que ficaram? Vamos acompanhar uma de cada vez. A imagem ajuda a lembrar: tinha cinco, usou três, ficou com duas.",
+      "audioScript": "[engaging, energetic, conversational voice] Debinha está na nossa loja de brincadeira. Ela tem cinco fichas. Aqui, cada ficha representa um real de faz de conta. O lápis custa três. Debinha entrega três fichas e recebe o lápis. Essa é uma troca usando dinheiro.\n\n[curious] Olhe as fichas que saíram da mão dela. Agora olhe as que ficaram. Ficaram duas. As três que ela entregou não estão mais disponíveis para outra compra. Mudaram de mãos.\n\n[confident, clear, unhurried voice] Você pode mostrar as duas que ficaram? Vamos acompanhar uma de cada vez. A imagem ajuda a lembrar: tinha cinco, usou três, ficou com duas.",
+      "screenDirection": "No \"Debinha está na nossa loja de brincadeira\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Olhe as fichas que saíram da mão dela\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Você pode mostrar as duas que ficaram? Vamos acompanhar uma de cada vez\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": null,
+      "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Debinha está na nossa loja de brincadeira",
+          "Olhe as fichas que saíram da mão dela",
+          "Você pode mostrar as duas que ficaram? Vamos acompanhar uma de cada vez"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 1,
+    "position": 1,
+    "summary": "Na troca, o dinheiro muda de mãos.",
+    "example": "",
+    "takeaway": "O que ficou com Debinha?",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a01-p02",
+      "topic": "pagamentos",
+      "title": "Como um pagamento muda o saldo",
+      "objective": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+      "macro": "MA01/MT01",
+      "script": "Veja esta conta desenhada. As cinco marcas mostram o dinheiro que está disponível. Debinha vai pagar duas usando o celular de brincadeira.\n\nO pagamento saiu da conta dela. Duas marcas vão para quem recebeu. Na conta de Debinha, ficaram três. A tela ajudou a fazer o pagamento; ela não criou outras fichas.\n\nMostre onde estão as três marcas agora. Um pagamento muda o que continua disponível, mesmo quando não entregamos moedas com a mão. Esta é uma história desenhada; não precisamos abrir conta nem fazer um pagamento de verdade.",
+      "audioScript": "[engaging, energetic, conversational voice] Veja esta conta desenhada. As cinco marcas mostram o dinheiro que está disponível. Debinha vai pagar duas usando o celular de brincadeira.\n\n[curious] O pagamento saiu da conta dela. Duas marcas vão para quem recebeu. Na conta de Debinha, ficaram três. A tela ajudou a fazer o pagamento; ela não criou outras fichas.\n\n[confident, clear, unhurried voice] Mostre onde estão as três marcas agora. Um pagamento muda o que continua disponível, mesmo quando não entregamos moedas com a mão. Esta é uma história desenhada; não precisamos abrir conta nem fazer um pagamento de verdade.",
+      "screenDirection": "No \"Veja esta conta desenhada\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"O pagamento saiu da conta dela\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Mostre onde estão as três marcas agora\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": null,
+      "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Veja esta conta desenhada",
+          "O pagamento saiu da conta dela",
+          "Mostre onde estão as três marcas agora"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 1,
+    "position": 2,
+    "summary": "O pagamento também muda o saldo.",
+    "example": "",
+    "takeaway": "Onde estão as fichas agora?",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a02-p01",
+      "topic": "necessidades",
+      "title": "O que a personagem precisa?",
+      "objective": "Escolher entre duas opções por uma necessidade visível na história.",
+      "macro": "MA01/MT04",
+      "script": "Debinha quer fazer um desenho. O lápis que ela usava quebrou. Na loja de brincadeira, aparecem um lápis e uma bola. Ela não tem fichas para escolher os dois agora.\n\nQual deles ajuda a fazer o desenho? O lápis. A bola pode servir para outra brincadeira, mas não faz a mesma coisa. Para escolher, Debinha olha o que precisa fazer nesta história.\n\nAgora imagine que o desenho já ficou pronto e ela quer brincar de bola. A situação mudou. Uma escolha pode mudar quando o objetivo muda. Não basta olhar qual objeto parece mais bonito.",
+      "audioScript": "[engaging, energetic, conversational voice] Debinha quer fazer um desenho. O lápis que ela usava quebrou. Na loja de brincadeira, aparecem um lápis e uma bola. Ela não tem fichas para escolher os dois agora.\n\n[curious] Qual deles ajuda a fazer o desenho? O lápis. A bola pode servir para outra brincadeira, mas não faz a mesma coisa. Para escolher, Debinha olha o que precisa fazer nesta história.\n\n[confident, clear, unhurried voice] Agora imagine que o desenho já ficou pronto e ela quer brincar de bola. A situação mudou. Uma escolha pode mudar quando o objetivo muda. Não basta olhar qual objeto parece mais bonito.",
+      "screenDirection": "No \"Debinha quer fazer um desenho\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Qual deles ajuda a fazer o desenho? O lápis\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Agora imagine que o desenho já ficou pronto e ela quer brincar de bola\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": null,
+      "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Debinha quer fazer um desenho",
+          "Qual deles ajuda a fazer o desenho? O lápis",
+          "Agora imagine que o desenho já ficou pronto e ela quer brincar de bola"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 2,
+    "position": 1,
+    "summary": "Debinha quer desenhar. O lápis quebrou.",
+    "example": "",
+    "takeaway": "O que ajuda a desenhar?",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a02-p02",
+      "topic": "orcamento",
+      "title": "O que saiu e o que ficou",
+      "objective": "Indicar o que saiu e o que ficou numa pequena coleção.",
+      "macro": "MA01/MT04",
+      "script": "Aqui estão cinco fichas. Vamos acompanhar o que acontece com elas. Três vão para o espaço do que foi usado. As outras ficam no espaço do que ainda está disponível.\n\nVocê consegue mostrar o grupo que ficou? São duas. A mesma ficha não pode estar no usado e no disponível ao mesmo tempo. Quando a gente separa os grupos, fica mais fácil enxergar isso.\n\nAgora pense numa nova rodada com cinco fichas, mas só duas usadas. Ficará mais ou menos do que antes? Podemos mover as fichas para conferir. As imagens ajudam a acompanhar o que saiu e o que ficou.",
+      "audioScript": "[engaging, energetic, conversational voice] Aqui estão cinco fichas. Vamos acompanhar o que acontece com elas. Três vão para o espaço do que foi usado. As outras ficam no espaço do que ainda está disponível.\n\n[curious] Você consegue mostrar o grupo que ficou? São duas. A mesma ficha não pode estar no usado e no disponível ao mesmo tempo. Quando a gente separa os grupos, fica mais fácil enxergar isso.\n\n[confident, clear, unhurried voice] Agora pense numa nova rodada com cinco fichas, mas só duas usadas. Ficará mais ou menos do que antes? Podemos mover as fichas para conferir. As imagens ajudam a acompanhar o que saiu e o que ficou.",
+      "screenDirection": "No \"Aqui estão cinco fichas\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Você consegue mostrar o grupo que ficou? São duas\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Agora pense numa nova rodada com cinco fichas, mas só duas usadas\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": {
+        "title": "O que saiu e o que ficou",
+        "format": "escolha visual ou objetos",
+        "reason": "Separar fisicamente grupos permite observar saldo sem depender de leitura ou cálculo mental.",
+        "instructions": "Apresente oito fichas grandes desenhadas e duas áreas marcadas por texto e imagem: saiu e ficou. Na história, três fichas são usadas. Convide a indicar quais saíram e quais ficaram; o adulto pode mover segundo a indicação. Ofereça outra rodada com duas fichas usadas.",
+        "feedback": "Ficaram cinco na primeira rodada. Na segunda, com oito iniciais e duas usadas, ficaram seis. Se houver dúvida, pareie as fichas; não retire a decisão de quem aprende.",
+        "evidence": "Mostra que uma ficha usada não permanece disponível e repete a ideia em outra rodada."
+      },
+      "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Aqui estão cinco fichas",
+          "Você consegue mostrar o grupo que ficou? São duas",
+          "Agora pense numa nova rodada com cinco fichas, mas só duas usadas"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 2,
+    "position": 2,
+    "summary": "Algumas fichas saíram. Outras ficaram.",
+    "example": "",
+    "takeaway": "Mostre o que ainda pode usar.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a03-p01",
+      "topic": "precos",
+      "title": "O mesmo item com dois preços",
+      "objective": "Comparar dois preços representados por fichas para a mesma quantidade.",
+      "macro": "MA01/MT02",
+      "script": "Veja estes dois lápis. São iguais e servem para o mesmo desenho. Num lugar, o lápis pede duas fichas. No outro, pede três. Não há outro custo nesta primeira comparação.\n\nVamos aproximar os grupos. Duas fichas são menos que três. Para levar um desses lápis iguais, a primeira escolha usa uma ficha a menos.\n\nIsso não quer dizer que o menor número resolve toda compra. Se aparecer outra quantidade ou um custo de entrega, precisamos olhar de novo. Aqui, com os mesmos lápis e sem outro custo, conseguimos comparar pelas fichas desenhadas.",
+      "audioScript": "[engaging, energetic, conversational voice] Veja estes dois lápis. São iguais e servem para o mesmo desenho. Num lugar, o lápis pede duas fichas. No outro, pede três. Não há outro custo nesta primeira comparação.\n\n[curious] Vamos aproximar os grupos. Duas fichas são menos que três. Para levar um desses lápis iguais, a primeira escolha usa uma ficha a menos.\n\n[confident, clear, unhurried voice] Isso não quer dizer que o menor número resolve toda compra. Se aparecer outra quantidade ou um custo de entrega, precisamos olhar de novo. Aqui, com os mesmos lápis e sem outro custo, conseguimos comparar pelas fichas desenhadas.",
+      "screenDirection": "No \"Veja estes dois lápis\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Vamos aproximar os grupos\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Isso não quer dizer que o menor número resolve toda compra\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": null,
+      "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Veja estes dois lápis",
+          "Vamos aproximar os grupos",
+          "Isso não quer dizer que o menor número resolve toda compra"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 3,
+    "position": 1,
+    "summary": "É o mesmo lápis. Os preços mudam.",
+    "example": "",
+    "takeaway": "Qual pede menos fichas?",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a03-p02",
+      "topic": "metas",
+      "title": "Um pouco de cada vez",
+      "objective": "Relacionar o que já foi guardado ao que falta numa meta visual.",
+      "macro": "MA01/MT04",
+      "script": "Debinha quer completar este caminho com seis marcas. Duas já estão preenchidas. Elas fazem parte do que ela já guardou.\n\nNa próxima rodada, entram mais duas. Agora são quatro. Ainda há espaços vazios. Na rodada seguinte, entram outras duas. Chegamos a seis.\n\nMostre onde o caminho ficou completo. As novas fichas vieram de cada rodada, não apareceram porque a caixa queria crescer. Para saber o que falta, olhamos o que já existe e o alvo. Podemos acompanhar com marcas, sem precisar fazer uma conta de cabeça.",
+      "audioScript": "[engaging, energetic, conversational voice] Debinha quer completar este caminho com seis marcas. Duas já estão preenchidas. Elas fazem parte do que ela já guardou.\n\n[curious] Na próxima rodada, entram mais duas. Agora são quatro. Ainda há espaços vazios. Na rodada seguinte, entram outras duas. Chegamos a seis.\n\n[confident, clear, unhurried voice] Mostre onde o caminho ficou completo. As novas fichas vieram de cada rodada, não apareceram porque a caixa queria crescer. Para saber o que falta, olhamos o que já existe e o alvo. Podemos acompanhar com marcas, sem precisar fazer uma conta de cabeça.",
+      "screenDirection": "No \"Debinha quer completar este caminho com seis marcas\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Na próxima rodada, entram mais duas\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Mostre onde o caminho ficou completo\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": {
+        "title": "O caminho até seis",
+        "format": "sequência visual manipulável",
+        "reason": "Torna prazo e aporte visíveis, sem exigir um plano abstrato ou teste de espera.",
+        "instructions": "Mostre um alvo de seis marcas, duas preenchidas e cartões de mais duas. Convide a escolher quantos cartões completam o alvo. Permita indicar, falar, desenhar ou pedir que um adulto mova os cartões.",
+        "feedback": "Dois cartões completam quatro marcas que faltam. O adulto nomeia os passos e mantém visível o antes e o depois.",
+        "evidence": "Relaciona o que já existe ao que falta; não avaliar tolerância à espera ou capacidade de ficar sentado."
+      },
+      "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Debinha quer completar este caminho com seis marcas",
+          "Na próxima rodada, entram mais duas",
+          "Mostre onde o caminho ficou completo"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 3,
+    "position": 2,
+    "summary": "Já tem duas. Pode guardar mais duas.",
+    "example": "",
+    "takeaway": "Mostre quando chega a seis.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a04-p01",
+      "topic": "poupar",
+      "title": "Guardar para depois",
+      "objective": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+      "macro": "MA02/MT01",
+      "script": "A caixa tem duas fichas guardadas. Debinha coloca mais uma. Agora podemos ver três. De onde veio a ficha nova? Da mão de Debinha, que a colocou na caixa.\n\nGuardar permite deixar um recurso para depois. A caixa não fabrica fichas sozinha. Se ninguém colocar nem retirar nada nesta história, a quantidade continua igual.\n\nVocê pode mostrar as duas que já estavam e a que chegou depois? Esse desenho ajuda a separar guardar de ganhar uma ficha nova. Podemos aprender com fichas de brincadeira; não é preciso ter dinheiro próprio.",
+      "audioScript": "[engaging, energetic, conversational voice] A caixa tem duas fichas guardadas. Debinha coloca mais uma. Agora podemos ver três. De onde veio a ficha nova? Da mão de Debinha, que a colocou na caixa.\n\n[curious] Guardar permite deixar um recurso para depois. A caixa não fabrica fichas sozinha. Se ninguém colocar nem retirar nada nesta história, a quantidade continua igual.\n\n[confident, clear, unhurried voice] Você pode mostrar as duas que já estavam e a que chegou depois? Esse desenho ajuda a separar guardar de ganhar uma ficha nova. Podemos aprender com fichas de brincadeira; não é preciso ter dinheiro próprio.",
+      "screenDirection": "No \"A caixa tem duas fichas guardadas\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Guardar permite deixar um recurso para depois\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Você pode mostrar as duas que já estavam e a que chegou depois? Esse desenho ajuda a separar guardar de ganhar uma ficha nova\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": null,
+      "source": "S13 p.21–22,39; PDF complementar p.21–25",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "A caixa tem duas fichas guardadas",
+          "Guardar permite deixar um recurso para depois",
+          "Você pode mostrar as duas que já estavam e a que chegou depois? Esse desenho ajuda a separar guardar de ganhar uma ficha nova"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 4,
+    "position": 1,
+    "summary": "A ficha nova veio de quem a colocou.",
+    "example": "",
+    "takeaway": "A caixa faz fichas sozinha?",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a04-p02",
+      "topic": "risco",
+      "title": "Quando vou precisar?",
+      "objective": "Relacionar o momento da necessidade à possibilidade de acesso.",
+      "macro": "MA02/MT02",
+      "script": "Debinha vai precisar de uma ficha amanhã. Aqui há duas caixas com combinados diferentes. Uma abre hoje. A outra só abre depois de muitas rodadas.\n\nQual deixa Debinha usar a ficha a tempo? A que abre hoje. Um desenho bonito na tampa não faz a outra abrir antes. Precisamos comparar quando ela pode abrir e quando a ficha será necessária.\n\nAgora mude a história: Debinha só precisa depois de todas essas rodadas. A segunda caixa já pode entrar na comparação. Ainda precisamos conhecer os outros combinados. Mudar a necessidade pode mudar o que vamos analisar.",
+      "audioScript": "[engaging, energetic, conversational voice] Debinha vai precisar de uma ficha amanhã. Aqui há duas caixas com combinados diferentes. Uma abre hoje. A outra só abre depois de muitas rodadas.\n\n[curious] Qual deixa Debinha usar a ficha a tempo? A que abre hoje. Um desenho bonito na tampa não faz a outra abrir antes. Precisamos comparar quando ela pode abrir e quando a ficha será necessária.\n\n[confident, clear, unhurried voice] Agora mude a história: Debinha só precisa depois de todas essas rodadas. A segunda caixa já pode entrar na comparação. Ainda precisamos conhecer os outros combinados. Mudar a necessidade pode mudar o que vamos analisar.",
+      "screenDirection": "No \"Debinha vai precisar de uma ficha amanhã\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Qual deixa Debinha usar a ficha a tempo? A que abre hoje\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Agora mude a história: Debinha só precisa depois de todas essas rodadas\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": {
+        "title": "Precisa amanhã ou depois?",
+        "format": "comparação de dois cartões de prazo",
+        "reason": "Acesso ao dinheiro é uma relação temporal; uma comparação concreta esclarece liquidez.",
+        "instructions": "Mostre necessidade de usar o recurso amanhã. Cartão A permite retirada nas condições necessárias; B só depois de 90 dias. Pergunte qual atende ao prazo. Depois troque a necessidade para 120 dias e discuta o que ainda precisa ser verificado.",
+        "feedback": "A atende ao primeiro prazo. No segundo, o prazo sozinho já não exclui B; outras condições precisam ser analisadas.",
+        "evidence": "Usa o prazo para justificar e percebe que mudar a necessidade pode mudar a comparação."
+      },
+      "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Debinha vai precisar de uma ficha amanhã",
+          "Qual deixa Debinha usar a ficha a tempo? A que abre hoje",
+          "Agora mude a história: Debinha só precisa depois de todas essas rodadas"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 4,
+    "position": 2,
+    "summary": "Precisa amanhã. Uma caixa só abre depois.",
+    "example": "",
+    "takeaway": "Qual abre a tempo?",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a05-p01",
+      "topic": "renda-fixa",
+      "title": "Conhecer o combinado",
+      "objective": "Reconhecer que um empréstimo tem um combinado a conhecer.",
+      "macro": "MA02/MT01",
+      "script": "Dedé pediu fichas emprestadas. Ele não recebeu um presente. Num empréstimo existe um combinado de devolver. Antes de entregar, Debinha quer saber o que foi combinado e quando a devolução vai acontecer.\n\nVeja os dois acontecimentos no desenho. Primeiro, Debinha entrega. Depois, Dedé precisa cumprir o combinado. Uma data perto e uma data muito longe podem servir a necessidades diferentes.\n\nConhecer um combinado ajuda a entender o empréstimo. Isso não faz todos os problemas desaparecerem. Por isso, nas escolhas de verdade, um adulto precisa conferir as condições. Aqui vamos observar a história com cartões e fichas.",
+      "audioScript": "[engaging, energetic, conversational voice] Dedé pediu fichas emprestadas. Ele não recebeu um presente. Num empréstimo existe um combinado de devolver. Antes de entregar, Debinha quer saber o que foi combinado e quando a devolução vai acontecer.\n\n[curious] Veja os dois acontecimentos no desenho. Primeiro, Debinha entrega. Depois, Dedé precisa cumprir o combinado. Uma data perto e uma data muito longe podem servir a necessidades diferentes.\n\n[confident, clear, unhurried voice] Conhecer um combinado ajuda a entender o empréstimo. Isso não faz todos os problemas desaparecerem. Por isso, nas escolhas de verdade, um adulto precisa conferir as condições. Aqui vamos observar a história com cartões e fichas.",
+      "screenDirection": "No \"Dedé pediu fichas emprestadas\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Veja os dois acontecimentos no desenho\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Conhecer um combinado ajuda a entender o empréstimo\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": null,
+      "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Dedé pediu fichas emprestadas",
+          "Veja os dois acontecimentos no desenho",
+          "Conhecer um combinado ajuda a entender o empréstimo"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 5,
+    "position": 1,
+    "summary": "Antes de emprestar, conheça o combinado.",
+    "example": "",
+    "takeaway": "Quando vai devolver?",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a05-p02",
+      "topic": "titulos-publicos",
+      "title": "Quem recebeu o empréstimo?",
+      "objective": "Identificar quem recebeu um empréstimo no desenho de um título público.",
+      "macro": "MA02/MT02",
+      "script": "Olhe a pessoa que entrega as fichas e a seta que mostra para onde elas vão. Nesta história, quem recebe o empréstimo é o governo, que cuida de serviços públicos. O desenho do prédio ajuda a localizar quem recebeu.\n\nO governo assume um compromisso de pagamento. Isso é diferente de deixar fichas numa caixa de casa. Uma caixa não recebeu um empréstimo nem prometeu devolver.\n\nVocê pode seguir a seta e apontar quem recebeu? Hoje vamos reconhecer essa parte da história. Os nomes dos produtos e seus detalhes podem ser conhecidos depois, com o apoio de um adulto.",
+      "audioScript": "[engaging, energetic, conversational voice] Olhe a pessoa que entrega as fichas e a seta que mostra para onde elas vão. Nesta história, quem recebe o empréstimo é o governo, que cuida de serviços públicos. O desenho do prédio ajuda a localizar quem recebeu.\n\n[curious] O governo assume um compromisso de pagamento. Isso é diferente de deixar fichas numa caixa de casa. Uma caixa não recebeu um empréstimo nem prometeu devolver.\n\n[confident, clear, unhurried voice] Você pode seguir a seta e apontar quem recebeu? Hoje vamos reconhecer essa parte da história. Os nomes dos produtos e seus detalhes podem ser conhecidos depois, com o apoio de um adulto.",
+      "screenDirection": "No \"Olhe a pessoa que entrega as fichas e a seta que mostra para onde elas vão\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"O governo assume um compromisso de pagamento\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Você pode seguir a seta e apontar quem recebeu? Hoje vamos reconhecer essa parte da história\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": null,
+      "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Olhe a pessoa que entrega as fichas e a seta que mostra para onde elas vão",
+          "O governo assume um compromisso de pagamento",
+          "Você pode seguir a seta e apontar quem recebeu? Hoje vamos reconhecer essa parte da história"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 5,
+    "position": 2,
+    "summary": "Nesta história, o governo recebeu o empréstimo.",
+    "example": "",
+    "takeaway": "Para quem a seta aponta?",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a06-p01",
+      "topic": "acoes",
+      "title": "Um valor que pode mudar",
+      "objective": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+      "macro": "MA03/MT01",
+      "script": "Este cartão representa participar de um negócio de brincadeira. Antes, ele valia cinco fichas. Num caminho da história, passa a valer quatro. No outro, passa a valer seis.\n\nMostre o caminho em que o valor ficou menor. Agora mostre o caminho em que ficou maior. Uma participação pode mudar de valor. Não é o mesmo combinado de devolver um empréstimo.\n\nSe o cartão aumentou uma vez, podemos prometer que vai aumentar de novo? Não. Os dois caminhos mostram possibilidades diferentes. Vamos observar o que aconteceu, sem transformar uma mudança numa promessa.",
+      "audioScript": "[engaging, energetic, conversational voice] Este cartão representa participar de um negócio de brincadeira. Antes, ele valia cinco fichas. Num caminho da história, passa a valer quatro. No outro, passa a valer seis.\n\n[curious] Mostre o caminho em que o valor ficou menor. Agora mostre o caminho em que ficou maior. Uma participação pode mudar de valor. Não é o mesmo combinado de devolver um empréstimo.\n\n[confident, clear, unhurried voice] Se o cartão aumentou uma vez, podemos prometer que vai aumentar de novo? Não. Os dois caminhos mostram possibilidades diferentes. Vamos observar o que aconteceu, sem transformar uma mudança numa promessa.",
+      "screenDirection": "No \"Este cartão representa participar de um negócio de brincadeira\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Mostre o caminho em que o valor ficou menor\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Se o cartão aumentou uma vez, podemos prometer que vai aumentar de novo? Não\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": null,
+      "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Este cartão representa participar de um negócio de brincadeira",
+          "Mostre o caminho em que o valor ficou menor",
+          "Se o cartão aumentou uma vez, podemos prometer que vai aumentar de novo? Não"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 6,
+    "position": 1,
+    "summary": "O cartão valia cinco. Pode mudar.",
+    "example": "",
+    "takeaway": "Pode ficar menor ou maior?",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  },
+  {
+    "part": {
+      "key": "olitef-faisca-fundamentos-a06-p02",
+      "topic": "bolsa",
+      "title": "O lugar da negociação",
+      "objective": "Distinguir o que é negociado do ambiente organizado de negociação.",
+      "macro": "MA03/MT02–03",
+      "script": "Neste desenho há um lugar organizado para pessoas negociarem. Uma quer comprar o cartão de participação. Outra quer vender. O cartão é o que está sendo negociado. O lugar ajuda a organizar esse encontro.\n\nMostre o cartão. Agora mostre o lugar. Eles têm funções diferentes. É como distinguir uma feira do objeto que alguém oferece nela.\n\nOrganizar a negociação não promete que o cartão sempre ficará mais valioso. Ele pode mudar de preço. Por enquanto, vamos reconhecer o que é negociado e o ambiente onde as pessoas combinam a negociação.",
+      "audioScript": "[engaging, energetic, conversational voice] Neste desenho há um lugar organizado para pessoas negociarem. Uma quer comprar o cartão de participação. Outra quer vender. O cartão é o que está sendo negociado. O lugar ajuda a organizar esse encontro.\n\n[curious] Mostre o cartão. Agora mostre o lugar. Eles têm funções diferentes. É como distinguir uma feira do objeto que alguém oferece nela.\n\n[confident, clear, unhurried voice] Organizar a negociação não promete que o cartão sempre ficará mais valioso. Ele pode mudar de preço. Por enquanto, vamos reconhecer o que é negociado e o ambiente onde as pessoas combinam a negociação.",
+      "screenDirection": "No \"Neste desenho há um lugar organizado para pessoas negociarem\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Mostre o cartão\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala]. No \"Organizar a negociação não promete que o cartão sempre ficará mais valioso\", mostrar só os objetos e a ação desta frase, com quantidade visível [na edição: uma mudança por vez; ilustração conceitual, sem parágrafo escrito sobre a fala].",
+      "optionalActivity": null,
+      "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+      "presentationPlan": {
+        "learnerIndependentReadingRequired": false,
+        "teacherGuidanceInAudio": false,
+        "visualBeats": [
+          "Neste desenho há um lugar organizado para pessoas negociarem",
+          "Mostre o cartão",
+          "Organizar a negociação não promete que o cartão sempre ficará mais valioso"
+        ],
+        "primaryRepresentation": "cena ilustrada, objetos e uma mudança por vez",
+        "writtenAnswerRequired": false
+      }
+    },
+    "lesson": 6,
+    "position": 2,
+    "summary": "Uma coisa é o cartão. Outra é o lugar.",
+    "example": "",
+    "takeaway": "Mostre o que é negociado.",
+    "presentation": "imagem-conduz-a-compreensao",
+    "independentReadingRequired": false,
+    "wordBudget": 35
+  }
+]

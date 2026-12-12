@@ -1,0 +1,65 @@
+[
+  {
+    "pages": 18,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 194,
+    "errors": [],
+    "profile": "faisca"
+  },
+  {
+    "pages": 57,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 195,
+    "errors": [],
+    "profile": "inventor"
+  },
+  {
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": [],
+    "profile": "arquiteto"
+  },
+  {
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": [],
+    "profile": "visionario"
+  },
+  {
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": [],
+    "profile": "realizador"
+  },
+  {
+    "pages": 28,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 195,
+    "errors": [],
+    "profile": "realizador-responsaveis"
+  },
+  {
+    "pages": 28,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 173,
+    "errors": [],
+    "profile": "realizador-educadores"
+  },
+  {
+    "pages": 34,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 197,
+    "errors": [],
+    "profile": "explorador"
+  },
+  {
+    "pages": 32,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 191,
+    "errors": [],
+    "profile": "construtor"
+  }
+]

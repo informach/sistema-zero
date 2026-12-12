@@ -1,0 +1,150 @@
+{
+  "documents": [
+    {
+      "profile": "faisca",
+      "kind": "pdf",
+      "pages": 18,
+      "minimumFooterGapPt": 186.3,
+      "renderedPages": 18,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Faísca.pdf"
+    },
+    {
+      "profile": "faisca",
+      "kind": "word",
+      "pages": 13,
+      "minimumFooterGapPt": 204.9,
+      "renderedPages": 13,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Faísca.pdf"
+    },
+    {
+      "profile": "explorador",
+      "kind": "pdf",
+      "pages": 34,
+      "minimumFooterGapPt": 190.2,
+      "renderedPages": 34,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Explorador.pdf"
+    },
+    {
+      "profile": "explorador",
+      "kind": "word",
+      "pages": 27,
+      "minimumFooterGapPt": 187.5,
+      "renderedPages": 27,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Explorador.pdf"
+    },
+    {
+      "profile": "construtor",
+      "kind": "pdf",
+      "pages": 32,
+      "minimumFooterGapPt": 183.1,
+      "renderedPages": 32,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Construtor.pdf"
+    },
+    {
+      "profile": "construtor",
+      "kind": "word",
+      "pages": 27,
+      "minimumFooterGapPt": 200.0,
+      "renderedPages": 27,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Construtor.pdf"
+    },
+    {
+      "profile": "inventor",
+      "kind": "pdf",
+      "pages": 57,
+      "minimumFooterGapPt": 185.3,
+      "renderedPages": 57,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Inventor.pdf"
+    },
+    {
+      "profile": "inventor",
+      "kind": "word",
+      "pages": 53,
+      "minimumFooterGapPt": 148.2,
+      "renderedPages": 53,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Inventor.pdf"
+    },
+    {
+      "profile": "arquiteto",
+      "kind": "pdf",
+      "pages": 60,
+      "minimumFooterGapPt": 117.8,
+      "renderedPages": 60,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Arquiteto.pdf"
+    },
+    {
+      "profile": "arquiteto",
+      "kind": "word",
+      "pages": 57,
+      "minimumFooterGapPt": 109.2,
+      "renderedPages": 57,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Arquiteto.pdf"
+    },
+    {
+      "profile": "visionario",
+      "kind": "pdf",
+      "pages": 60,
+      "minimumFooterGapPt": 117.8,
+      "renderedPages": 60,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Visionário.pdf"
+    },
+    {
+      "profile": "visionario",
+      "kind": "word",
+      "pages": 57,
+      "minimumFooterGapPt": 109.2,
+      "renderedPages": 57,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Visionário.pdf"
+    },
+    {
+      "profile": "realizador",
+      "kind": "pdf",
+      "pages": 60,
+      "minimumFooterGapPt": 117.8,
+      "renderedPages": 60,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Realizador.pdf"
+    },
+    {
+      "profile": "realizador",
+      "kind": "word",
+      "pages": 57,
+      "minimumFooterGapPt": 109.2,
+      "renderedPages": 57,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Realizador.pdf"
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "kind": "pdf",
+      "pages": 28,
+      "minimumFooterGapPt": 185.2,
+      "renderedPages": 28,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Pais e responsáveis.pdf"
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "kind": "word",
+      "pages": 25,
+      "minimumFooterGapPt": 164.6,
+      "renderedPages": 25,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Pais e responsáveis.pdf"
+    },
+    {
+      "profile": "realizador-educadores",
+      "kind": "pdf",
+      "pages": 28,
+      "minimumFooterGapPt": 169.5,
+      "renderedPages": 28,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Professores e educadores.pdf"
+    },
+    {
+      "profile": "realizador-educadores",
+      "kind": "word",
+      "pages": 25,
+      "minimumFooterGapPt": 137.1,
+      "renderedPages": 25,
+      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Professores e educadores.pdf"
+    }
+  ],
+  "errors": [],
+  "totalPages": 718
+}

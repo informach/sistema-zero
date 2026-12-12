@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": 1,
+  "key": "olitef-arquiteto-intermediario",
+  "title": "Educação financeira • Arquiteto • Intermediário",
+  "internalAlignment": "OLITEF2027",
+  "state": "proposta-editorial-sem-publicacao",
+  "ageBand": "arquiteto",
+  "difficultyWithinBand": "intermediate",
+  "examLevelDeterminedBy": "matricula-escolar",
+  "existingActivityReferences": [
+    {
+      "key": "porcentagem-n2-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Sobre qual valor?",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["porcentagem-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Porcentagem e base de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena bases distintas, percentuais acima de cem, percentuais de subgrupos e a diferença entre pontos percentuais e crescimento relativo. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Identificar a base de uma porcentagem e calcular percentuais acima de 100%.",
+        "prerequisites": [
+          "Relacionar fração, porcentagem e valor de referência; interpretar aumentos e reduções."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-n2-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Aumentos e descontos em sequência",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["porcentagem-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Porcentagem e base de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Atualiza a base depois de cada alteração e transforma percentuais em fatores, comparando o efeito composto com o valor inicial. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Calcular o efeito de variações percentuais sucessivas.",
+        "prerequisites": [
+          "Relacionar fração, porcentagem e valor de referência; interpretar aumentos e reduções."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["porcentagem-n2-1"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-n2-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "De trás para frente",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["porcentagem-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Porcentagem e base de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Inverte fatores percentuais, distingue taxa de ida e de volta e explica por que alterações iguais não se anulam quando as bases mudam. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Recuperar o valor original a partir do valor alterado e da taxa.",
+        "prerequisites": [
+          "Relacionar fração, porcentagem e valor de referência; interpretar aumentos e reduções."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["porcentagem-n2-2"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-n2-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Comparar percentuais com bases diferentes",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["porcentagem-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Porcentagem e base de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Compara valores absolutos e relativos em bases diferentes, normaliza unidades e interpreta o efeito de uma base pequena sobre a leitura de uma manchete. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Decidir entre ofertas e ler dados percentuais em tabelas e gráficos.",
+        "prerequisites": [
+          "Relacionar fração, porcentagem e valor de referência; interpretar aumentos e reduções."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["porcentagem-n2-3"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-n2-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Porcentagem para decidir",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["porcentagem-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Porcentagem e base de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Analisa ofertas e dados incompletos, compõe descontos e reconstrói bases, justificando a operação adequada para comparar os valores. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Analisar promoções, impostos e afirmações com porcentagem em situações reais.",
+        "prerequisites": [
+          "Relacionar fração, porcentagem e valor de referência; interpretar aumentos e reduções."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["porcentagem-n2-4"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "juros-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Juros sobre juros",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["juros"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Juros e condições de pagamento",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Atualiza o capital a cada período, compara crescimento por soma e por fator e interpreta o momento em que um saldo ultrapassa um limite. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Calcular juros compostos por poucos períodos e comparar com juros simples.",
+        "prerequisites": [
+          "Distinguir capital, taxa, período e valor total; calcular percentuais e comparar quantias na mesma unidade."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["juros-1"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "juros-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Parcelar tem preço",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["juros"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Juros e condições de pagamento",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena entrada, parcelas, desconto e rendimento alternativo para comparar custos totais, e explica a diferença entre crescimento simples e composto. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Calcular o custo total de uma compra parcelada e a diferença para o preço à vista.",
+        "prerequisites": [
+          "Distinguir capital, taxa, período e valor total; calcular percentuais e comparar quantias na mesma unidade."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["juros-2"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "juros-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Dívida que cresce, poupança que espera",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["juros"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Juros e condições de pagamento",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Combina poupança por soma, crescimento de saldo por fator e total parcelado, avaliando as condições em que duas formas de pagar são equivalentes. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Comparar o custo de uma dívida com o ganho de poupar antes de comprar.",
+        "prerequisites": [
+          "Distinguir capital, taxa, período e valor total; calcular percentuais e comparar quantias na mesma unidade."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["juros-3"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "juros-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Juros para decidir",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["juros"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Juros e condições de pagamento",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Compara propostas usando a mesma base, considera custo da dívida e rendimento e explica o significado de uma taxa implícita, sem criar um modelo novo. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Comparar alternativas de crédito e de poupança e justificar a escolha.",
+        "prerequisites": [
+          "Distinguir capital, taxa, período e valor total; calcular percentuais e comparar quantias na mesma unidade."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["juros-4"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-n2-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "O mesmo dinheiro, dois caminhos",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["orcamento-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Orçamento e escolhas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Reconstrói custos totais em períodos comparáveis e identifica componentes omitidos, relacionando a economia ao que se deixa de realizar. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Comparar alternativas e reconhecer o que se deixa de lado em cada escolha.",
+        "prerequisites": [
+          "Distinguir entrada, saída e saldo; somar quantias e relacionar um gasto mensal a um prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["orcamento-n2-1"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-n2-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Restrições e prioridades",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["orcamento-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Orçamento e escolhas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Combina limites de verba com prioridades, quantidades inteiras e exigência de comprar categorias diferentes, justificando uma escolha contextual. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Resolver problemas de orçamento com limite e ordem de prioridade.",
+        "prerequisites": [
+          "Distinguir entrada, saída e saldo; somar quantias e relacionar um gasto mensal a um prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["orcamento-n2-2"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-n2-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Metas com prazo",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["orcamento-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Orçamento e escolhas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Atualiza o valor restante e o prazo após uma mudança, distinguindo planejamento inicial de novo ritmo necessário para a mesma meta. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Planejar quanto guardar por mês para uma meta e ajustar quando algo muda.",
+        "prerequisites": [
+          "Distinguir entrada, saída e saldo; somar quantias e relacionar um gasto mensal a um prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["orcamento-n2-3"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "orcamento-n2-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Orçamento para decidir",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["orcamento-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Orçamento e escolhas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona orçamento completo, percentuais, divisão proporcional e reajuste de meta para justificar alterações que respeitam condições dadas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Analisar um orçamento completo e propor ajustes com justificativa.",
+        "prerequisites": [
+          "Distinguir entrada, saída e saldo; somar quantias e relacionar um gasto mensal a um prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["orcamento-n2-4"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "inflacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Quando o dinheiro compra menos",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["inflacao"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Inflação e poder de compra",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue aumento nominal de poder de compra, inverte o fator de preços e combina componentes de uma cesta, evitando subtrair taxas diretamente. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Entender inflação como aumento geral de preços e seu efeito no poder de compra.",
+        "prerequisites": [
+          "Interpretar percentuais, fatores de variação e comparação entre quantias na mesma data."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "inflacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Reajuste é para repor",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["inflacao"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Inflação e poder de compra",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena reajuste nominal e variação dos preços, compõe períodos e compara fatores para determinar ganho ou perda real. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Calcular reajustes que repõem a inflação e reconhecer ganho ou perda real.",
+        "prerequisites": [
+          "Interpretar percentuais, fatores de variação e comparação entre quantias na mesma data."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["inflacao-1"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "inflacao-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Índices e cestas",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["inflacao"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Inflação e poder de compra",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue composição no tempo de ponderação entre componentes, interpreta índices com bases diferentes e explica por que inflação menor ainda pode elevar preços. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Ler índices de preços, pesos de uma cesta e variação acumulada.",
+        "prerequisites": [
+          "Interpretar percentuais, fatores de variação e comparação entre quantias na mesma data."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["inflacao-2"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "inflacao-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Preços no tempo",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-02.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["inflacao"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Inflação e poder de compra",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Traz valores de datas distintas à mesma referência e diferencia nível de preço de taxa de inflação para interpretar comparações temporais. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Comparar valores de épocas diferentes e ler gráficos de inflação.",
+        "prerequisites": [
+          "Interpretar percentuais, fatores de variação e comparação entre quantias na mesma data."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["inflacao-3"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "investimentos-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Tempo e rendimento",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["investimentos"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Rendimento, prazo e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue momento dos aportes de períodos de rendimento e compara fatores mensais e anuais, incluindo a ultrapassagem de uma meta. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Calcular o crescimento de um investimento ao longo de alguns períodos e o efeito de aportes.",
+        "prerequisites": [
+          "Calcular percentuais sobre uma base e distinguir valor inicial, rendimento, custo e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["investimentos-1"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "investimentos-3",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Risco, retorno e liquidez",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["investimentos"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Rendimento, prazo e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Combina base mutável, prazo de retirada e liquidez para comparar situações; explica por que uma alta e queda iguais não se compensam. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Relacionar risco e retorno esperado e entender liquidez e prazo.",
+        "prerequisites": [
+          "Calcular percentuais sobre uma base e distinguir valor inicial, rendimento, custo e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["investimentos-2"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "investimentos-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Não colocar tudo na mesma cesta",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["investimentos"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Rendimento, prazo e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena pesos, rendimentos positivos e negativos e concentração para calcular uma carteira e explicar o efeito de uma perda localizada. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Entender diversificação e comparar carteiras simples.",
+        "prerequisites": [
+          "Calcular percentuais sobre uma base e distinguir valor inicial, rendimento, custo e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["investimentos-3"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "investimentos-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Investir para decidir",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["investimentos"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Rendimento, prazo e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona rendimento bruto, imposto, taxas e alocação ao prazo e ao risco, justificando a diferença entre retorno passado e promessa. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Comparar alternativas de investimento considerando objetivo, prazo, risco e custos.",
+        "prerequisites": [
+          "Calcular percentuais sobre uma base e distinguir valor inicial, rendimento, custo e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["investimentos-4"],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-n2-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Porcentagem com base certa: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["porcentagem-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Porcentagem e base de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Escolhe operações distintas para variação sucessiva, reconstrução do valor inicial e comparação de taxas, evitando tratar percentuais como valores absolutos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Relacionar fração, porcentagem e valor de referência; interpretar aumentos e reduções."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "porcentagem-n2-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Porcentagem com base certa: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["porcentagem-n2"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Porcentagem e base de comparação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Escolhe operações distintas para variação sucessiva, reconstrução do valor inicial e comparação de taxas, evitando tratar percentuais como valores absolutos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Relacionar fração, porcentagem e valor de referência; interpretar aumentos e reduções."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "juros-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Juros e parcelamento: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["juros"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Juros e condições de pagamento",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue juros simples, crescimento composto e soma nominal de prestações, escolhendo a base e o modelo apropriados em cada situação. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Distinguir capital, taxa, período e valor total; calcular percentuais e comparar quantias na mesma unidade."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "juros-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Juros e parcelamento: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["juros"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Juros e condições de pagamento",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Distingue juros simples, crescimento composto e soma nominal de prestações, escolhendo a base e o modelo apropriados em cada situação. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Distinguir capital, taxa, período e valor total; calcular percentuais e comparar quantias na mesma unidade."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "inflacao-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Inflação e poder de compra: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["inflacao"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Inflação e poder de compra",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Alterna ponderação de uma cesta, comparação de ganho real e atualização de quantias, exigindo identificar a base antes de calcular. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Interpretar percentuais, fatores de variação e comparação entre quantias na mesma data."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "inflacao-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Inflação e poder de compra: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["inflacao"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Inflação e poder de compra",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Alterna ponderação de uma cesta, comparação de ganho real e atualização de quantias, exigindo identificar a base antes de calcular. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Interpretar percentuais, fatores de variação e comparação entre quantias na mesma data."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "investimentos-recuperacao-1",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Investimentos e risco: novo encontro 1",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["investimentos"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Rendimento, prazo e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena base do retorno, instante do novo aporte e peso da parcela que sofre perda, distinguindo saldo de rendimento. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular percentuais sobre uma base e distinguir valor inicial, rendimento, custo e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    },
+    {
+      "key": "investimentos-recuperacao-2",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Investimentos e risco: novo encontro 2",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-arquiteto-03.json",
+      "sourceLibrary": "missao-saber-acervo-arquiteto",
+      "skills": ["investimentos"],
+      "classification": {
+        "ageBand": "arquiteto",
+        "topic": "Rendimento, prazo e risco",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Alterna rendimento direto, soma de aportes e média ponderada de taxas, interpretando a participação de cada ativo. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+        "prerequisites": [
+          "Calcular percentuais sobre uma base e distinguir valor inicial, rendimento, custo e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "recovery",
+      "prerequisites": [],
+      "band": "arquiteto",
+      "from": "intermediate",
+      "to": "intermediate"
+    }
+  ],
+  "coverageTopics": [
+    "dinheiro",
+    "pagamentos",
+    "necessidades",
+    "orcamento",
+    "precos",
+    "metas",
+    "porcentagem",
+    "descontos",
+    "juros-simples",
+    "juros-compostos",
+    "credito",
+    "inflacao",
+    "selic",
+    "pib",
+    "poupar",
+    "risco",
+    "renda-fixa",
+    "indexadores",
+    "poupanca",
+    "titulos-publicos",
+    "cdb",
+    "garantias",
+    "acoes",
+    "bolsa",
+    "retorno-real",
+    "valor-tempo",
+    "digital",
+    "prova"
+  ],
+  "gapsNeedAuthoring": [
+    "dinheiro e sistema financeiro",
+    "Selic e PIB",
+    "produtos e garantias em profundidade própria da faixa"
+  ],
+  "note": "A presença na curadoria não confirma disponibilidade publicada nem cobertura integral. Revisar os itens e sua relação com o curso antes de importar; fontes com soluções não são conteúdo público.",
+  "authoringState": "reaproveitamento-parcial-e-complementacao"
+}

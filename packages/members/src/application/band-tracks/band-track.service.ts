@@ -243,12 +243,12 @@ export class BandTrackService {
           throw bandTrackInvalid('Esta área não tem trilha nesta faixa.')
       }
     }
-    if (changed.items || changed.band) {
+    if (changed.items || changed.band || changed.publish) {
       const challengeIssue = bandTrackChallengeIssue(band, record.items)
       if (challengeIssue) throw bandTrackInvalid(challengeIssue)
       const unitIssue = bandTrackUnitIssue(record.units ?? [], record.items)
       if (unitIssue) throw bandTrackInvalid(unitIssue)
-      await this.assertItems(audience, band, record.items)
+      await this.assertItems(audience, band, record.items, record.status === 'published')
     }
     if (
       (changed.publish || changed.items) &&
@@ -263,6 +263,7 @@ export class BandTrackService {
     audience: BandTrackAudience,
     band: AgeBand | null,
     items: readonly BandTrackItemInput[],
+    publishing: boolean,
   ): Promise<void> {
     if (items.length === 0) return
     const refs = await this.deps.tracks.itemRefs(items)
@@ -279,14 +280,16 @@ export class BandTrackService {
           throw bandTrackInvalid('Um dos cursos não é do aplicativo desta trilha.')
         if (checkBand && ref.ageBand !== band && !ref.allAges)
           throw bandTrackInvalid('Um dos cursos é de outra faixa (ou ainda não tem faixa).')
-      } else if (audience === 'adult')
+      } else if (audience === 'adult' && publishing)
         throw bandTrackInvalid(
           'As atividades da biblioteca são jogadas no Kids: não entram na trilha dos adultos.',
         )
       else if (ref.kind === 'library') {
         // A etapa biblioteca inteira (Marco B): na trilha com faixa, a criança vê só as atividades
         // da faixa da trilha; sem nenhuma no ar, a etapa ficaria vazia.
-        if (checkBand && !ref.liveBands.includes(band))
+        if (publishing && !ref.published)
+          throw bandTrackInvalid('Publique a biblioteca antes de publicar esta trilha.')
+        if (checkBand && (publishing || ref.liveBands.length > 0) && !ref.liveBands.includes(band))
           throw bandTrackInvalid(
             'A biblioteca não tem atividade no ar nesta faixa: publique uma antes de pôr a biblioteca inteira.',
           )

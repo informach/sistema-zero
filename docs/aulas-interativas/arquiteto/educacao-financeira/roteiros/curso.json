@@ -1,0 +1,844 @@
+{
+  "key": "olitef-arquiteto-fundamentos",
+  "profile": "arquiteto",
+  "name": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
+  "internalAlignment": "OLITEF2027",
+  "ages": "13–14 anos",
+  "examRouting": "Nível 2 quando a matrícula for no 8º ou 9º ano",
+  "format": "video-gravado-teorico",
+  "learnerTextLessons": false,
+  "scriptAudience": "equipe-de-producao",
+  "presenterAvatar": "a-definir-Helena-ou-Julio",
+  "activityGuide": "Zappy, com Ouvir sob demanda e voz ElevenLabs; sem áudio gerado nesta autoria",
+  "lessons": [
+    {
+      "key": "olitef-arquiteto-fundamentos-a01",
+      "title": "O dinheiro e as instituições",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a01-p01",
+          "topic": "dinheiro",
+          "title": "Para que existe dinheiro?",
+          "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+          "macro": "MA01/MT01",
+          "script": "Imagine que você tem um livro para trocar por uma bola. Encontrar uma pessoa que tenha a bola e queira exatamente o seu livro pode ser difícil. Na troca direta, chamada escambo, os interesses precisam combinar. O dinheiro facilita a troca: você pode vender o livro e usar o valor recebido para comprar outra coisa.\n\nEle também permite comparar preços usando uma mesma unidade e guardar valor para usar depois. Guardar o mesmo número de reais, porém, não garante comprar a mesma quantidade no futuro. Os preços podem mudar. Vamos estudar essa diferença ao falar de inflação.\n\nAo longo da história, diferentes sociedades usaram objetos, metais, moedas e notas nas trocas. Essa história não aconteceu numa sequência idêntica em todos os lugares. Hoje, parte do dinheiro aparece como saldo em contas. O saldo representa um valor disponível; o cartão e o celular são meios para movimentá-lo.\n\nO dinheiro das famílias pode vir de salários, trabalho por conta própria, benefícios, aposentadorias e outras fontes. As condições são diferentes entre as famílias. Estudar finanças ajuda a compreender escolhas e limites; o valor de uma pessoa não é medido pelo que ela tem.\n\nVeja essa troca. Pense em uma escolha de compra e de reserva. O valor disponível é de 500 reais. Um pagamento de 120 reais deixa 380. O desenho mostra uma transferência de valor: quem pagou ficou com menos; quem recebeu ficou com mais. A tela do pagamento não criou o recurso.",
+          "audioScript": "[curious] Imagine que você tem um livro para trocar por uma bola. Encontrar uma pessoa que tenha a bola e queira exatamente o seu livro pode ser difícil. Na troca direta, chamada escambo, os interesses precisam combinar. O dinheiro facilita a troca: você pode vender o livro e usar o valor recebido para comprar outra coisa.\n\n[engaging, conversational voice] Ele também permite comparar preços usando uma mesma unidade e guardar valor para usar depois. Guardar o mesmo número de reais, porém, não garante comprar a mesma quantidade no futuro. Os preços podem mudar. Vamos estudar essa diferença ao falar de inflação.\n\n[engaging, conversational voice] Ao longo da história, diferentes sociedades usaram objetos, metais, moedas e notas nas trocas. Essa história não aconteceu numa sequência idêntica em todos os lugares. Hoje, parte do dinheiro aparece como saldo em contas. O saldo representa um valor disponível; o cartão e o celular são meios para movimentá-lo.\n\n[engaging, conversational voice] O dinheiro das famílias pode vir de salários, trabalho por conta própria, benefícios, aposentadorias e outras fontes. As condições são diferentes entre as famílias. Estudar finanças ajuda a compreender escolhas e limites; o valor de uma pessoa não é medido pelo que ela tem.\n\n[engaging, conversational voice] Veja essa troca. Pense em uma escolha de compra e de reserva. O valor disponível é de 500 reais. Um pagamento de 120 reais deixa 380. O desenho mostra uma transferência de valor: quem pagou ficou com menos; quem recebeu ficou com mais. A tela do pagamento não criou o recurso.",
+          "screenDirection": "No \"Imagine que você tem um livro para trocar por uma bola\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Ele também permite comparar preços usando uma mesma unidade e guardar valor para usar depois\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Ao longo da história, diferentes sociedades usaram objetos, metais, moedas e notas nas trocas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O dinheiro das famílias pode vir de salários, trabalho por conta própria, benefícios, aposentadorias e outras fontes\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Veja essa troca\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Imagine que você tem um livro para trocar por uma bola",
+              "Ele também permite comparar preços usando uma mesma unidade e guardar valor para usar depois",
+              "Ao longo da história, diferentes sociedades usaram objetos, metais, moedas e notas nas trocas",
+              "O dinheiro das famílias pode vir de salários, trabalho por conta própria, benefícios, aposentadorias e outras fontes",
+              "Veja essa troca"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a01-p02",
+          "topic": "pagamentos",
+          "title": "Dinheiro, conta, Pix e instituições",
+          "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+          "macro": "MA01/MT01",
+          "script": "Você vê um saldo de cinquenta reais numa conta e faz um Pix de quinze. O saldo passa a trinta e cinco reais, se não houver outros movimentos. O Pix é um sistema de pagamentos instantâneos. Ele transfere valores entre contas; não é um investimento e não aumenta o saldo por si só.\n\nNo débito, o pagamento usa o saldo da conta. No crédito, surge um compromisso a pagar na fatura. O limite do cartão não deve ser somado à renda: ele é uma possibilidade de crédito. Conta, saldo e limite têm funções diferentes.\n\nOs bancos oferecem serviços como pagamentos, depósitos, empréstimos e investimentos. Corretoras intermedeiam operações com investimentos. Seguradoras oferecem seguros. Cooperativas de crédito prestam serviços financeiros aos seus associados. A bolsa organiza ambientes de negociação; não se confunde com a corretora usada pelo cliente.\n\nEssas instituições fazem parte do Sistema Financeiro Nacional. Há quem estabeleça regras, quem supervisione e quem ofereça serviços. Banco Central, CVM, Susep e Previc têm áreas diferentes de supervisão. O Copom, no Banco Central, decide a meta da Selic. O Tesouro Nacional é o emissor dos títulos públicos federais. Saber quem faz o quê ajuda a interpretar situações de prova sem escolher uma sigla apenas por parecer conhecida.\n\nNo mapa do sistema, relacione o Banco Central à supervisão do seu campo de atuação, CVM ao mercado de valores mobiliários, Susep a seguros e previdência aberta e Previc à previdência complementar fechada. São supervisores com escopos diferentes.\n\nAcompanhe este movimento. Numa conta fictícia, entram 500 reais e saem 120 por Pix. O saldo final é 380. Se houver um limite de crédito de cinquenta reais, ele não transforma esse saldo em 430. O limite é possibilidade de dívida, não receita.",
+          "audioScript": "[curious] Você vê um saldo de cinquenta reais numa conta e faz um Pix de quinze. O saldo passa a trinta e cinco reais, se não houver outros movimentos. O Pix é um sistema de pagamentos instantâneos. Ele transfere valores entre contas; não é um investimento e não aumenta o saldo por si só.\n\n[engaging, conversational voice] No débito, o pagamento usa o saldo da conta. No crédito, surge um compromisso a pagar na fatura. O limite do cartão não deve ser somado à renda: ele é uma possibilidade de crédito. Conta, saldo e limite têm funções diferentes.\n\n[engaging, conversational voice] Os bancos oferecem serviços como pagamentos, depósitos, empréstimos e investimentos. Corretoras intermedeiam operações com investimentos. Seguradoras oferecem seguros. Cooperativas de crédito prestam serviços financeiros aos seus associados. A bolsa organiza ambientes de negociação; não se confunde com a corretora usada pelo cliente.\n\n[engaging, conversational voice] Essas instituições fazem parte do Sistema Financeiro Nacional. Há quem estabeleça regras, quem supervisione e quem ofereça serviços. Banco Central, CVM, Susep e Previc têm áreas diferentes de supervisão. O Copom, no Banco Central, decide a meta da Selic. O Tesouro Nacional é o emissor dos títulos públicos federais. Saber quem faz o quê ajuda a interpretar situações de prova sem escolher uma sigla apenas por parecer conhecida.\n\n[engaging, conversational voice] No mapa do sistema, relacione o Banco Central à supervisão do seu campo de atuação, CVM ao mercado de valores mobiliários, Susep a seguros e previdência aberta e Previc à previdência complementar fechada. São supervisores com escopos diferentes.\n\n[engaging, conversational voice] Acompanhe este movimento. Numa conta fictícia, entram 500 reais e saem 120 por Pix. O saldo final é 380. Se houver um limite de crédito de cinquenta reais, ele não transforma esse saldo em 430. O limite é possibilidade de dívida, não receita.",
+          "screenDirection": "No \"Você vê um saldo de cinquenta reais numa conta e faz um Pix de quinze\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"No débito, o pagamento usa o saldo da conta\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Os bancos oferecem serviços como pagamentos, depósitos, empréstimos e investimentos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Essas instituições fazem parte do Sistema Financeiro Nacional\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"No mapa do sistema, relacione o Banco Central à supervisão do seu campo de atuação, CVM ao mercado de valores mobiliários, Susep a seguros e previdência aberta e Previc à previdência complementar fechada\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Acompanhe este movimento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Você vê um saldo de cinquenta reais numa conta e faz um Pix de quinze",
+              "No débito, o pagamento usa o saldo da conta",
+              "Os bancos oferecem serviços como pagamentos, depósitos, empréstimos e investimentos",
+              "Essas instituições fazem parte do Sistema Financeiro Nacional",
+              "No mapa do sistema, relacione o Banco Central à supervisão do seu campo de atuação, CVM ao mercado de valores mobiliários, Susep a seguros e previdência aberta e Previc à previdência complementar fechada",
+              "Acompanhe este movimento"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a02",
+      "title": "Escolhas e organização",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a02-p01",
+          "topic": "necessidades",
+          "title": "O que importa nesta escolha?",
+          "objective": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+          "macro": "MA01/MT04",
+          "script": "Duas pessoas querem comprar o mesmo tênis. Uma precisa substituir o único par que ficou pequeno. A outra tem pares em bom estado e gostou de uma novidade. O objeto é igual, mas a necessidade não é. Para decidir, precisamos saber a situação, a finalidade e os recursos disponíveis.\n\nDesejos também fazem parte da vida. Lazer, beleza, presentes e convivência podem ter importância. Planejar não significa proibir tudo de que a gente gosta. Significa perceber o que acontece quando usamos o dinheiro numa escolha e deixamos outras para depois. Essa alternativa que fica de fora é o custo de oportunidade.\n\nAnúncios usam urgência, brindes, comparação com outras pessoas e parcelas pequenas para chamar atenção. Essas mensagens não respondem se a compra cabe no orçamento. Uma pausa pode ajudar a perguntar: preciso disso agora? Qual é o custo completo? O que deixarei de fazer?\n\nAs respostas podem mudar quando recebemos informação nova. E nem todo problema financeiro se resolve cortando desejos: renda insuficiente e despesas essenciais também limitam as escolhas. Vamos analisar personagens e dados fictícios, sem pedir que você exponha a situação da sua família.\n\nAgora olhe a situação. Uma personagem precisa de um material que falta e vê uma promoção de outro que já possui. Para comparar, nomeamos a finalidade de cada compra. O brinde não resolve a falta do primeiro material. Uma justificativa pode ser adiar a promoção e atender à necessidade; outra depende de novos dados sobre uso e orçamento.",
+          "audioScript": "[curious] Duas pessoas querem comprar o mesmo tênis. Uma precisa substituir o único par que ficou pequeno. A outra tem pares em bom estado e gostou de uma novidade. O objeto é igual, mas a necessidade não é. Para decidir, precisamos saber a situação, a finalidade e os recursos disponíveis.\n\n[engaging, conversational voice] Desejos também fazem parte da vida. Lazer, beleza, presentes e convivência podem ter importância. Planejar não significa proibir tudo de que a gente gosta. Significa perceber o que acontece quando usamos o dinheiro numa escolha e deixamos outras para depois. Essa alternativa que fica de fora é o custo de oportunidade.\n\n[engaging, conversational voice] Anúncios usam urgência, brindes, comparação com outras pessoas e parcelas pequenas para chamar atenção. Essas mensagens não respondem se a compra cabe no orçamento. Uma pausa pode ajudar a perguntar: preciso disso agora? Qual é o custo completo? O que deixarei de fazer?\n\n[engaging, conversational voice] As respostas podem mudar quando recebemos informação nova. E nem todo problema financeiro se resolve cortando desejos: renda insuficiente e despesas essenciais também limitam as escolhas. Vamos analisar personagens e dados fictícios, sem pedir que você exponha a situação da sua família.\n\n[engaging, conversational voice] Agora olhe a situação. Uma personagem precisa de um material que falta e vê uma promoção de outro que já possui. Para comparar, nomeamos a finalidade de cada compra. O brinde não resolve a falta do primeiro material. Uma justificativa pode ser adiar a promoção e atender à necessidade; outra depende de novos dados sobre uso e orçamento.",
+          "screenDirection": "No \"Duas pessoas querem comprar o mesmo tênis\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Desejos também fazem parte da vida\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Anúncios usam urgência, brindes, comparação com outras pessoas e parcelas pequenas para chamar atenção\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"As respostas podem mudar quando recebemos informação nova\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Agora olhe a situação\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Duas pessoas querem comprar o mesmo tênis",
+              "Desejos também fazem parte da vida",
+              "Anúncios usam urgência, brindes, comparação com outras pessoas e parcelas pequenas para chamar atenção",
+              "As respostas podem mudar quando recebemos informação nova",
+              "Agora olhe a situação"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a02-p02",
+          "topic": "orcamento",
+          "title": "Entradas, saídas e saldo",
+          "objective": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+          "macro": "MA01/MT04",
+          "script": "Um orçamento reúne o que se espera receber e gastar num período. Receita é uma entrada; despesa é uma saída. Para comparar, precisamos usar o mesmo período. Não faz sentido subtrair uma conta anual inteira de uma renda semanal sem ajustar as datas.\n\nO saldo é a diferença entre entradas e saídas. Se entram trezentos reais e saem duzentos e quarenta, sobram sessenta. Se as saídas forem trezentos e vinte, faltam vinte. Um saldo positivo é uma informação do período, não uma promessa de que todos os meses serão iguais.\n\nAlgumas despesas se repetem, mas nem sempre mantêm o mesmo valor. A conta de energia pode variar todos os meses. Uma despesa fixa também pode ser essencial ou dispensável, e uma variável pode ser essencial. São classificações diferentes.\n\nRegistrar ajuda a localizar o que aconteceu e planejar o próximo período. Crédito recebido precisa ser identificado como empréstimo: aumenta o caixa hoje, mas cria uma obrigação futura. E, quando registramos uma compra no cartão e seu pagamento, precisamos escolher uma forma de controle que não conte a mesma despesa duas vezes. O orçamento é uma ferramenta de decisão, não um julgamento da família.\n\nVamos separar os movimentos. No caso fictício, entram 500 reais. Saem 200 e 150. Somamos as duas saídas e encontramos 350. O saldo é 150. Trocar o nome das despesas não muda a relação: entrada menos saída, no mesmo período.",
+          "audioScript": "[curious] Um orçamento reúne o que se espera receber e gastar num período. Receita é uma entrada; despesa é uma saída. Para comparar, precisamos usar o mesmo período. Não faz sentido subtrair uma conta anual inteira de uma renda semanal sem ajustar as datas.\n\n[engaging, conversational voice] O saldo é a diferença entre entradas e saídas. Se entram trezentos reais e saem duzentos e quarenta, sobram sessenta. Se as saídas forem trezentos e vinte, faltam vinte. Um saldo positivo é uma informação do período, não uma promessa de que todos os meses serão iguais.\n\n[engaging, conversational voice] Algumas despesas se repetem, mas nem sempre mantêm o mesmo valor. A conta de energia pode variar todos os meses. Uma despesa fixa também pode ser essencial ou dispensável, e uma variável pode ser essencial. São classificações diferentes.\n\n[engaging, conversational voice] Registrar ajuda a localizar o que aconteceu e planejar o próximo período. Crédito recebido precisa ser identificado como empréstimo: aumenta o caixa hoje, mas cria uma obrigação futura. E, quando registramos uma compra no cartão e seu pagamento, precisamos escolher uma forma de controle que não conte a mesma despesa duas vezes. O orçamento é uma ferramenta de decisão, não um julgamento da família.\n\n[engaging, conversational voice] Vamos separar os movimentos. No caso fictício, entram 500 reais. Saem 200 e 150. Somamos as duas saídas e encontramos 350. O saldo é 150. Trocar o nome das despesas não muda a relação: entrada menos saída, no mesmo período.",
+          "screenDirection": "No \"Um orçamento reúne o que se espera receber e gastar num período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O saldo é a diferença entre entradas e saídas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Algumas despesas se repetem, mas nem sempre mantêm o mesmo valor\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Registrar ajuda a localizar o que aconteceu e planejar o próximo período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos separar os movimentos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Um orçamento reúne o que se espera receber e gastar num período",
+              "O saldo é a diferença entre entradas e saídas",
+              "Algumas despesas se repetem, mas nem sempre mantêm o mesmo valor",
+              "Registrar ajuda a localizar o que aconteceu e planejar o próximo período",
+              "Vamos separar os movimentos"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a03",
+      "title": "Comparar e planejar",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a03-p01",
+          "topic": "precos",
+          "title": "Comparar o que realmente se compra",
+          "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+          "macro": "MA01/MT02",
+          "script": "Uma embalagem custa menos, mas vem com menos produto. Só olhar o número maior da etiqueta pode enganar. Para comparar ofertas, precisamos perguntar se o produto, a quantidade e as condições são equivalentes.\n\nPodemos calcular preço por unidade: dividir o custo pela quantidade. Se dois cadernos custam doze reais, cada um custa seis. Três por quinze custam cinco por caderno. A segunda oferta tem preço unitário menor. Mas, se você só precisa de um e pode comprá-lo por seis, gastar quinze ainda exige mais dinheiro.\n\nO custo completo pode incluir entrega, deslocamento e acessórios necessários. Uma loja virtual com etiqueta menor pode ficar mais cara após o frete. Qualidade, tamanho e prazo de entrega também precisam atender ao objetivo.\n\nPromoções com pares, pacotes ou brindes exigem ler a condição. Se o desconto vale só para um par, não devemos aplicar a regra automaticamente ao terceiro item. Primeiro representamos as combinações permitidas, depois comparamos os totais. Nas questões, marque a unidade: reais por item, por quilo ou por litro. Uma divisão correta com unidade errada responde a outra pergunta.\n\nCompare as ofertas. Um item equivalente custa 120 reais na loja A, com entrega de seis reais. Na loja B custa 124, com entrega incluída. A custa 126; B custa 124. Nesta comparação B custa dois reais menos. O menor preço da etiqueta não produziu o menor total.",
+          "audioScript": "[curious] Uma embalagem custa menos, mas vem com menos produto. Só olhar o número maior da etiqueta pode enganar. Para comparar ofertas, precisamos perguntar se o produto, a quantidade e as condições são equivalentes.\n\n[engaging, conversational voice] Podemos calcular preço por unidade: dividir o custo pela quantidade. Se dois cadernos custam doze reais, cada um custa seis. Três por quinze custam cinco por caderno. A segunda oferta tem preço unitário menor. Mas, se você só precisa de um e pode comprá-lo por seis, gastar quinze ainda exige mais dinheiro.\n\n[engaging, conversational voice] O custo completo pode incluir entrega, deslocamento e acessórios necessários. Uma loja virtual com etiqueta menor pode ficar mais cara após o frete. Qualidade, tamanho e prazo de entrega também precisam atender ao objetivo.\n\n[engaging, conversational voice] Promoções com pares, pacotes ou brindes exigem ler a condição. Se o desconto vale só para um par, não devemos aplicar a regra automaticamente ao terceiro item. Primeiro representamos as combinações permitidas, depois comparamos os totais. Nas questões, marque a unidade: reais por item, por quilo ou por litro. Uma divisão correta com unidade errada responde a outra pergunta.\n\n[engaging, conversational voice] Compare as ofertas. Um item equivalente custa 120 reais na loja A, com entrega de seis reais. Na loja B custa 124, com entrega incluída. A custa 126; B custa 124. Nesta comparação B custa dois reais menos. O menor preço da etiqueta não produziu o menor total.",
+          "screenDirection": "No \"Uma embalagem custa menos, mas vem com menos produto\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Podemos calcular preço por unidade: dividir o custo pela quantidade\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O custo completo pode incluir entrega, deslocamento e acessórios necessários\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Promoções com pares, pacotes ou brindes exigem ler a condição\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Compare as ofertas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Uma embalagem custa menos, mas vem com menos produto",
+              "Podemos calcular preço por unidade: dividir o custo pela quantidade",
+              "O custo completo pode incluir entrega, deslocamento e acessórios necessários",
+              "Promoções com pares, pacotes ou brindes exigem ler a condição",
+              "Compare as ofertas"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a03-p02",
+          "topic": "metas",
+          "title": "Quanto falta e em quanto tempo?",
+          "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+          "macro": "MA01/MT04",
+          "script": "Uma meta financeira fica mais clara quando a gente sabe o que quer, quanto custa, quanto já tem e quando pretende usar o dinheiro. Esses dados ajudam a descobrir quanto falta e a comparar planos possíveis.\n\nSem rendimento e sem mudança de preço, o valor futuro é o que já temos mais a soma do que vamos guardar. Se faltam cento e vinte reais e guardamos trinta por mês, precisamos de quatro aportes. É importante dizer quando o primeiro depósito acontece. Guardar hoje e guardar no fim do mês podem produzir calendários diferentes.\n\nSe a divisão não der um número inteiro, precisamos considerar o próximo depósito completo. Faltar cento e trinta e guardar trinta por mês exige cinco aportes, não quatro. Depois de quatro, ainda faltariam dez.\n\nO plano pode mudar: preço, renda ou necessidade podem ser diferentes do previsto. Rever a meta é parte do planejamento. Podemos mudar prazo, valor ou alternativa. Guardar dinheiro não cria rendimento automaticamente; se houver investimento, sua regra precisa ser informada. E nenhuma criança precisa ganhar dinheiro ou resolver o orçamento da família para participar destas aulas.\n\nQuando os aportes mudam a cada período, use uma soma acumulada. Aportes de vinte, trinta e quarenta formam noventa ao final de três períodos, sem rendimento. Não use uma média sem conferir se ela conserva o calendário pedido.\n\nVamos conferir o plano. A meta do exemplo é de 650 reais. Já existem 150; faltam 500. Cada novo aporte é de 70. Sem rendimento ou mudança de preço, depois de 8 aportes completos a meta será atingida. Conferimos o aporte anterior para verificar por que ainda não seria suficiente.",
+          "audioScript": "[curious] Uma meta financeira fica mais clara quando a gente sabe o que quer, quanto custa, quanto já tem e quando pretende usar o dinheiro. Esses dados ajudam a descobrir quanto falta e a comparar planos possíveis.\n\n[engaging, conversational voice] Sem rendimento e sem mudança de preço, o valor futuro é o que já temos mais a soma do que vamos guardar. Se faltam cento e vinte reais e guardamos trinta por mês, precisamos de quatro aportes. É importante dizer quando o primeiro depósito acontece. Guardar hoje e guardar no fim do mês podem produzir calendários diferentes.\n\n[engaging, conversational voice] Se a divisão não der um número inteiro, precisamos considerar o próximo depósito completo. Faltar cento e trinta e guardar trinta por mês exige cinco aportes, não quatro. Depois de quatro, ainda faltariam dez.\n\n[engaging, conversational voice] O plano pode mudar: preço, renda ou necessidade podem ser diferentes do previsto. Rever a meta é parte do planejamento. Podemos mudar prazo, valor ou alternativa. Guardar dinheiro não cria rendimento automaticamente; se houver investimento, sua regra precisa ser informada. E nenhuma criança precisa ganhar dinheiro ou resolver o orçamento da família para participar destas aulas.\n\n[engaging, conversational voice] Quando os aportes mudam a cada período, use uma soma acumulada. Aportes de vinte, trinta e quarenta formam noventa ao final de três períodos, sem rendimento. Não use uma média sem conferir se ela conserva o calendário pedido.\n\n[engaging, conversational voice] Vamos conferir o plano. A meta do exemplo é de 650 reais. Já existem 150; faltam 500. Cada novo aporte é de 70. Sem rendimento ou mudança de preço, depois de 8 aportes completos a meta será atingida. Conferimos o aporte anterior para verificar por que ainda não seria suficiente.",
+          "screenDirection": "No \"Uma meta financeira fica mais clara quando a gente sabe o que quer, quanto custa, quanto já tem e quando pretende usar o dinheiro\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Sem rendimento e sem mudança de preço, o valor futuro é o que já temos mais a soma do que vamos guardar\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Se a divisão não der um número inteiro, precisamos considerar o próximo depósito completo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O plano pode mudar: preço, renda ou necessidade podem ser diferentes do previsto\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Quando os aportes mudam a cada período, use uma soma acumulada\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos conferir o plano\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Uma meta financeira fica mais clara quando a gente sabe o que quer, quanto custa, quanto já tem e quando pretende usar o dinheiro",
+              "Sem rendimento e sem mudança de preço, o valor futuro é o que já temos mais a soma do que vamos guardar",
+              "Se a divisão não der um número inteiro, precisamos considerar o próximo depósito completo",
+              "O plano pode mudar: preço, renda ou necessidade podem ser diferentes do previsto",
+              "Quando os aportes mudam a cada período, use uma soma acumulada",
+              "Vamos conferir o plano"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a04",
+      "title": "Partes e mudanças de preço",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a04-p01",
+          "topic": "porcentagem",
+          "title": "Uma parte de qual total?",
+          "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+          "macro": "MA01/MT02",
+          "script": "Cinquenta por cento significa cinquenta de cada cem partes iguais. É a metade do total. Esse total não precisa ser cem reais. A metade de vinte reais é dez; a metade de duzentos é cem. A porcentagem é igual e a quantidade muda porque a base mudou.\n\nUma mesma parte pode ser escrita de formas diferentes: metade, um dividido por dois, zero vírgula cinco ou cinquenta por cento. Para calcular uma porcentagem, podemos usar relações conhecidas ou multiplicar a base pela taxa decimal. Dez por cento é um décimo; vinte e cinco por cento é um quarto.\n\nComece sempre perguntando: porcentagem de quê? Um desconto de vinte por cento sobre cinquenta reais é diferente de vinte por cento sobre oitenta. E, se dez reais representam vinte por cento de um preço, a pergunta está no sentido inverso: precisamos descobrir o total.\n\nNão é necessário decorar uma coleção de regras sem sentido. Podemos desenhar o todo, marcar as partes e depois registrar a conta. Na prova, a operação precisa corresponder ao que se pede: valor da parte, taxa percentual ou valor total. Escrever a unidade da resposta ajuda a perceber a diferença.\n\nOlhe a parte e o todo. Use o total de 120 reais. A metade é 60; um quarto é 30. Podemos dividir o desenho em duas e depois em quatro partes iguais. Se dobrarmos o preço, essas partes também dobram. A fração fica igual; o valor que ela representa muda.",
+          "audioScript": "[curious] Cinquenta por cento significa cinquenta de cada cem partes iguais. É a metade do total. Esse total não precisa ser cem reais. A metade de vinte reais é dez; a metade de duzentos é cem. A porcentagem é igual e a quantidade muda porque a base mudou.\n\n[engaging, conversational voice] Uma mesma parte pode ser escrita de formas diferentes: metade, um dividido por dois, zero vírgula cinco ou cinquenta por cento. Para calcular uma porcentagem, podemos usar relações conhecidas ou multiplicar a base pela taxa decimal. Dez por cento é um décimo; vinte e cinco por cento é um quarto.\n\n[engaging, conversational voice] Comece sempre perguntando: porcentagem de quê? Um desconto de vinte por cento sobre cinquenta reais é diferente de vinte por cento sobre oitenta. E, se dez reais representam vinte por cento de um preço, a pergunta está no sentido inverso: precisamos descobrir o total.\n\n[engaging, conversational voice] Não é necessário decorar uma coleção de regras sem sentido. Podemos desenhar o todo, marcar as partes e depois registrar a conta. Na prova, a operação precisa corresponder ao que se pede: valor da parte, taxa percentual ou valor total. Escrever a unidade da resposta ajuda a perceber a diferença.\n\n[engaging, conversational voice] Olhe a parte e o todo. Use o total de 120 reais. A metade é 60; um quarto é 30. Podemos dividir o desenho em duas e depois em quatro partes iguais. Se dobrarmos o preço, essas partes também dobram. A fração fica igual; o valor que ela representa muda.",
+          "screenDirection": "No \"Cinquenta por cento significa cinquenta de cada cem partes iguais\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Uma mesma parte pode ser escrita de formas diferentes: metade, um dividido por dois, zero vírgula cinco ou cinquenta por cento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Comece sempre perguntando: porcentagem de quê? Um desconto de vinte por cento sobre cinquenta reais é diferente de vinte por cento sobre oitenta\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Não é necessário decorar uma coleção de regras sem sentido\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Olhe a parte e o todo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Cinquenta por cento significa cinquenta de cada cem partes iguais",
+              "Uma mesma parte pode ser escrita de formas diferentes: metade, um dividido por dois, zero vírgula cinco ou cinquenta por cento",
+              "Comece sempre perguntando: porcentagem de quê? Um desconto de vinte por cento sobre cinquenta reais é diferente de vinte por cento sobre oitenta",
+              "Não é necessário decorar uma coleção de regras sem sentido",
+              "Olhe a parte e o todo"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a04-p02",
+          "topic": "descontos",
+          "title": "Desconto, aumento e nova base",
+          "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
+          "macro": "MA01/MT02",
+          "script": "Um desconto de vinte por cento significa retirar vinte por cento do preço de referência. Se o preço é cem reais, o desconto é vinte e o novo preço é oitenta. Calcular o desconto e calcular o preço final são perguntas diferentes.\n\nPodemos representar o preço final multiplicando por um fator. Com desconto de vinte por cento, fica oitenta por cento: fator zero vírgula oito. Com aumento de vinte por cento, fica cento e vinte por cento: fator um vírgula dois.\n\nQuando há uma segunda mudança, a base pode ser o preço novo. Um item de cem reais aumenta vinte por cento e passa a cento e vinte. Se depois recebe desconto de vinte por cento, o desconto é vinte e quatro, e o preço passa a noventa e seis. Não volta a cem, porque as bases são diferentes.\n\nPara conferir, escreva um valor em cada etapa: antes, depois do aumento e depois do desconto. Se a pergunta pedir o preço original, podemos desfazer a multiplicação dividindo pelo fator. Não basta somar o mesmo percentual ao preço com desconto. Primeiro leia qual preço serve de referência e só então escolha a conta.\n\nTambém podemos fazer o caminho inverso. Se o preço final é oitenta depois de vinte por cento de desconto, o original é oitenta dividido por zero vírgula oito: cem. Acrescentar vinte por cento a oitenta daria noventa e seis e não desfaz o desconto.\n\nCompare as duas etiquetas. O preço de 120 reais cai pela metade. O desconto é 60 e o preço final também é 60. Agora compare com retirar apenas dez por cento: o desconto seria 12, outra parte. Sempre indicamos se o número corresponde ao desconto ou ao que será pago.",
+          "audioScript": "[curious] Um desconto de vinte por cento significa retirar vinte por cento do preço de referência. Se o preço é cem reais, o desconto é vinte e o novo preço é oitenta. Calcular o desconto e calcular o preço final são perguntas diferentes.\n\n[engaging, conversational voice] Podemos representar o preço final multiplicando por um fator. Com desconto de vinte por cento, fica oitenta por cento: fator zero vírgula oito. Com aumento de vinte por cento, fica cento e vinte por cento: fator um vírgula dois.\n\n[engaging, conversational voice] Quando há uma segunda mudança, a base pode ser o preço novo. Um item de cem reais aumenta vinte por cento e passa a cento e vinte. Se depois recebe desconto de vinte por cento, o desconto é vinte e quatro, e o preço passa a noventa e seis. Não volta a cem, porque as bases são diferentes.\n\n[engaging, conversational voice] Para conferir, escreva um valor em cada etapa: antes, depois do aumento e depois do desconto. Se a pergunta pedir o preço original, podemos desfazer a multiplicação dividindo pelo fator. Não basta somar o mesmo percentual ao preço com desconto. Primeiro leia qual preço serve de referência e só então escolha a conta.\n\n[engaging, conversational voice] Também podemos fazer o caminho inverso. Se o preço final é oitenta depois de vinte por cento de desconto, o original é oitenta dividido por zero vírgula oito: cem. Acrescentar vinte por cento a oitenta daria noventa e seis e não desfaz o desconto.\n\n[engaging, conversational voice] Compare as duas etiquetas. O preço de 120 reais cai pela metade. O desconto é 60 e o preço final também é 60. Agora compare com retirar apenas dez por cento: o desconto seria 12, outra parte. Sempre indicamos se o número corresponde ao desconto ou ao que será pago.",
+          "screenDirection": "No \"Um desconto de vinte por cento significa retirar vinte por cento do preço de referência\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Podemos representar o preço final multiplicando por um fator\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Quando há uma segunda mudança, a base pode ser o preço novo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Para conferir, escreva um valor em cada etapa: antes, depois do aumento e depois do desconto\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Também podemos fazer o caminho inverso\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Compare as duas etiquetas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Um desconto de vinte por cento significa retirar vinte por cento do preço de referência",
+              "Podemos representar o preço final multiplicando por um fator",
+              "Quando há uma segunda mudança, a base pode ser o preço novo",
+              "Para conferir, escreva um valor em cada etapa: antes, depois do aumento e depois do desconto",
+              "Também podemos fazer o caminho inverso",
+              "Compare as duas etiquetas"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a05",
+      "title": "O tempo e os juros",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a05-p01",
+          "topic": "juros-simples",
+          "title": "O valor inicial como referência",
+          "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
+          "macro": "MA01/MT02",
+          "script": "Juros são uma remuneração pelo uso do dinheiro ao longo do tempo. Quem toma um empréstimo pode pagá-los; quem empresta ou investe pode recebê-los. O valor inicial recebe o nome de capital. O montante é o capital somado aos juros acumulados.\n\nNo regime simples, a base de cálculo é sempre o capital inicial. Vamos usar uma simulação com cem reais a dez por cento por mês. Os juros são dez reais em cada mês. Ao fim do primeiro mês, cento e dez. Ao fim do segundo, cento e vinte. Ao fim do terceiro, cento e trinta. O acréscimo é constante.\n\nA expressão é juros iguais a capital vezes taxa vezes número de períodos. Para obter o montante, somamos o capital. Uma taxa de dez por cento entra na multiplicação como zero vírgula dez. Taxa mensal pede prazo em meses; taxa anual pede prazo em anos, salvo conversão ensinada.\n\nNesta simulação não há depósitos adicionais, pagamentos intermediários, impostos ou tarifas. Se qualquer um deles aparecer, precisamos acompanhar os movimentos. Não basta aplicar uma fórmula e ignorar o que entrou ou saiu. O exemplo serve para entender a regra, não para indicar uma taxa oferecida no mercado.\n\nVamos acompanhar os períodos. Uma aplicação hipotética de 500 reais rende dez por cento por período em regime simples. Cada período acrescenta 50. Em dois períodos, o total é 600. O segundo acréscimo não usa um capital novo: a referência continua sendo 500.",
+          "audioScript": "[curious] Juros são uma remuneração pelo uso do dinheiro ao longo do tempo. Quem toma um empréstimo pode pagá-los; quem empresta ou investe pode recebê-los. O valor inicial recebe o nome de capital. O montante é o capital somado aos juros acumulados.\n\n[engaging, conversational voice] No regime simples, a base de cálculo é sempre o capital inicial. Vamos usar uma simulação com cem reais a dez por cento por mês. Os juros são dez reais em cada mês. Ao fim do primeiro mês, cento e dez. Ao fim do segundo, cento e vinte. Ao fim do terceiro, cento e trinta. O acréscimo é constante.\n\n[engaging, conversational voice] A expressão é juros iguais a capital vezes taxa vezes número de períodos. Para obter o montante, somamos o capital. Uma taxa de dez por cento entra na multiplicação como zero vírgula dez. Taxa mensal pede prazo em meses; taxa anual pede prazo em anos, salvo conversão ensinada.\n\n[engaging, conversational voice] Nesta simulação não há depósitos adicionais, pagamentos intermediários, impostos ou tarifas. Se qualquer um deles aparecer, precisamos acompanhar os movimentos. Não basta aplicar uma fórmula e ignorar o que entrou ou saiu. O exemplo serve para entender a regra, não para indicar uma taxa oferecida no mercado.\n\n[engaging, conversational voice] Vamos acompanhar os períodos. Uma aplicação hipotética de 500 reais rende dez por cento por período em regime simples. Cada período acrescenta 50. Em dois períodos, o total é 600. O segundo acréscimo não usa um capital novo: a referência continua sendo 500.",
+          "screenDirection": "No \"Juros são uma remuneração pelo uso do dinheiro ao longo do tempo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"No regime simples, a base de cálculo é sempre o capital inicial\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"A expressão é juros iguais a capital vezes taxa vezes número de períodos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Nesta simulação não há depósitos adicionais, pagamentos intermediários, impostos ou tarifas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos acompanhar os períodos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Juros são uma remuneração pelo uso do dinheiro ao longo do tempo",
+              "No regime simples, a base de cálculo é sempre o capital inicial",
+              "A expressão é juros iguais a capital vezes taxa vezes número de períodos",
+              "Nesta simulação não há depósitos adicionais, pagamentos intermediários, impostos ou tarifas",
+              "Vamos acompanhar os períodos"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a05-p02",
+          "topic": "juros-compostos",
+          "title": "Quando os juros entram na base",
+          "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
+          "macro": "MA01/MT02",
+          "script": "Nos juros compostos, o saldo de um período passa a ser a base do período seguinte. Numa simulação de cem reais a dez por cento ao mês, sem retiradas, o primeiro mês termina com cento e dez. No segundo, dez por cento são calculados sobre cento e dez: onze reais. O saldo passa a cento e vinte e um.\n\nCompare com os juros simples: usando o mesmo capital, taxa e dois períodos, o montante simples seria cento e vinte. A diferença de um real aparece porque, no composto, o juro do primeiro período também recebeu juro.\n\nPodemos registrar mês a mês ou escrever montante igual a capital multiplicado pelo fator um mais a taxa, elevado ao número de períodos. A potência representa a repetição da multiplicação. Antes da fórmula, confira se entende qual número é atualizado.\n\nO efeito também pode aumentar dívidas. Não é uma promessa de enriquecimento: depende da taxa, do tempo, das condições e dos riscos. E guardar dez reais novos a cada mês é um aporte, não um juro. Quando há aportes, cada depósito começa a render em sua própria data. Uma tabela de movimentos evita atribuir o mesmo tempo de rendimento a todos.\n\nSe o saldo final é duzentos e quarenta e dois após dois períodos de dez por cento, o capital é duzentos e quarenta e dois dividido por um vírgula vinte e um: duzentos. O caminho inverso usa a mesma regra, não uma subtração arbitrária.\n\nConfira o que muda em cada período. Com os mesmos 500 reais e dez por cento por período, o primeiro saldo é 550. O segundo é 605. O acréscimo do segundo período é 55. Para explicar a diferença, apontamos o saldo que serviu de base em cada linha, em vez de apenas repetir o nome do regime.",
+          "audioScript": "[curious] Nos juros compostos, o saldo de um período passa a ser a base do período seguinte. Numa simulação de cem reais a dez por cento ao mês, sem retiradas, o primeiro mês termina com cento e dez. No segundo, dez por cento são calculados sobre cento e dez: onze reais. O saldo passa a cento e vinte e um.\n\n[engaging, conversational voice] Compare com os juros simples: usando o mesmo capital, taxa e dois períodos, o montante simples seria cento e vinte. A diferença de um real aparece porque, no composto, o juro do primeiro período também recebeu juro.\n\n[engaging, conversational voice] Podemos registrar mês a mês ou escrever montante igual a capital multiplicado pelo fator um mais a taxa, elevado ao número de períodos. A potência representa a repetição da multiplicação. Antes da fórmula, confira se entende qual número é atualizado.\n\n[engaging, conversational voice] O efeito também pode aumentar dívidas. Não é uma promessa de enriquecimento: depende da taxa, do tempo, das condições e dos riscos. E guardar dez reais novos a cada mês é um aporte, não um juro. Quando há aportes, cada depósito começa a render em sua própria data. Uma tabela de movimentos evita atribuir o mesmo tempo de rendimento a todos.\n\n[engaging, conversational voice] Se o saldo final é duzentos e quarenta e dois após dois períodos de dez por cento, o capital é duzentos e quarenta e dois dividido por um vírgula vinte e um: duzentos. O caminho inverso usa a mesma regra, não uma subtração arbitrária.\n\n[engaging, conversational voice] Confira o que muda em cada período. Com os mesmos 500 reais e dez por cento por período, o primeiro saldo é 550. O segundo é 605. O acréscimo do segundo período é 55. Para explicar a diferença, apontamos o saldo que serviu de base em cada linha, em vez de apenas repetir o nome do regime.",
+          "screenDirection": "No \"Nos juros compostos, o saldo de um período passa a ser a base do período seguinte\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Compare com os juros simples: usando o mesmo capital, taxa e dois períodos, o montante simples seria cento e vinte\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Podemos registrar mês a mês ou escrever montante igual a capital multiplicado pelo fator um mais a taxa, elevado ao número de períodos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O efeito também pode aumentar dívidas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Se o saldo final é duzentos e quarenta e dois após dois períodos de dez por cento, o capital é duzentos e quarenta e dois dividido por um vírgula vinte e um: duzentos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Confira o que muda em cada período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Nos juros compostos, o saldo de um período passa a ser a base do período seguinte",
+              "Compare com os juros simples: usando o mesmo capital, taxa e dois períodos, o montante simples seria cento e vinte",
+              "Podemos registrar mês a mês ou escrever montante igual a capital multiplicado pelo fator um mais a taxa, elevado ao número de períodos",
+              "O efeito também pode aumentar dívidas",
+              "Se o saldo final é duzentos e quarenta e dois após dois períodos de dez por cento, o capital é duzentos e quarenta e dois dividido por um vírgula vinte e um: duzentos",
+              "Confira o que muda em cada período"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a06",
+      "title": "Compromissos e preços",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a06-p01",
+          "topic": "credito",
+          "title": "Uma parcela faz parte de um compromisso",
+          "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
+          "macro": "MA01/MT04",
+          "script": "Uma parcela pequena pode caber no mês e ainda formar uma compra cara. Se o preço à vista é trezentos reais e a proposta são seis parcelas de sessenta, o total é trezentos e sessenta. A diferença é sessenta reais. Esse cálculo mostra o custo adicional total, mas não informa sozinho a taxa mensal do financiamento.\n\nCrédito antecipa um recurso que precisa ser devolvido. A devolução do principal é chamada amortização. Juros remuneram o uso do dinheiro. Tarifas, seguros e outros encargos podem aumentar o custo. Em contratos reais, o custo efetivo total, ou CET, ajuda a comparar o conjunto dos encargos.\n\nA comparação precisa usar alternativas possíveis: preço, entrada, datas, número de parcelas e custo completo. Também precisamos saber se o compromisso cabe no orçamento sem comprometer despesas essenciais. O menor custo total e a menor parcela são critérios diferentes.\n\nNão existe uma resposta universal de que qualquer dívida seja boa ou ruim. Finalidade, condições e capacidade de pagamento importam. Uma questão pode simplificar esses dados; vamos respeitar suas hipóteses. E promessa de ganho rápido, aposta ou compra por pressão não deve ser tratada como plano seguro para pagar uma obrigação.\n\nVamos somar o compromisso. Um preço à vista é 500 reais. Outra proposta tem quatro parcelas de 130. O total parcelado é 520; a diferença nominal é vinte reais. Isso não significa taxa mensal de cinco reais nem de cinco por cento: a taxa depende do fluxo e dos valores financiados.",
+          "audioScript": "[curious] Uma parcela pequena pode caber no mês e ainda formar uma compra cara. Se o preço à vista é trezentos reais e a proposta são seis parcelas de sessenta, o total é trezentos e sessenta. A diferença é sessenta reais. Esse cálculo mostra o custo adicional total, mas não informa sozinho a taxa mensal do financiamento.\n\n[engaging, conversational voice] Crédito antecipa um recurso que precisa ser devolvido. A devolução do principal é chamada amortização. Juros remuneram o uso do dinheiro. Tarifas, seguros e outros encargos podem aumentar o custo. Em contratos reais, o custo efetivo total, ou CET, ajuda a comparar o conjunto dos encargos.\n\n[engaging, conversational voice] A comparação precisa usar alternativas possíveis: preço, entrada, datas, número de parcelas e custo completo. Também precisamos saber se o compromisso cabe no orçamento sem comprometer despesas essenciais. O menor custo total e a menor parcela são critérios diferentes.\n\n[engaging, conversational voice] Não existe uma resposta universal de que qualquer dívida seja boa ou ruim. Finalidade, condições e capacidade de pagamento importam. Uma questão pode simplificar esses dados; vamos respeitar suas hipóteses. E promessa de ganho rápido, aposta ou compra por pressão não deve ser tratada como plano seguro para pagar uma obrigação.\n\n[engaging, conversational voice] Vamos somar o compromisso. Um preço à vista é 500 reais. Outra proposta tem quatro parcelas de 130. O total parcelado é 520; a diferença nominal é vinte reais. Isso não significa taxa mensal de cinco reais nem de cinco por cento: a taxa depende do fluxo e dos valores financiados.",
+          "screenDirection": "No \"Uma parcela pequena pode caber no mês e ainda formar uma compra cara\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Crédito antecipa um recurso que precisa ser devolvido\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"A comparação precisa usar alternativas possíveis: preço, entrada, datas, número de parcelas e custo completo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Não existe uma resposta universal de que qualquer dívida seja boa ou ruim\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos somar o compromisso\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Uma parcela pequena pode caber no mês e ainda formar uma compra cara",
+              "Crédito antecipa um recurso que precisa ser devolvido",
+              "A comparação precisa usar alternativas possíveis: preço, entrada, datas, número de parcelas e custo completo",
+              "Não existe uma resposta universal de que qualquer dívida seja boa ou ruim",
+              "Vamos somar o compromisso"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a06-p02",
+          "topic": "inflacao",
+          "title": "O mesmo dinheiro compra a mesma coisa?",
+          "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
+          "macro": "MA01/MT03",
+          "script": "Ter mais reais e comprar mais coisas não são sempre a mesma situação. Se uma cesta custava cem reais e passa a cento e dez, agora precisamos de dez reais a mais para comprar essa mesma cesta. O poder de compra de cem reais em relação à cesta diminuiu.\n\nInflação é o aumento do nível geral de preços num período. Um único produto subir não basta para medir a inflação de toda a economia. Índices acompanham conjuntos de produtos e serviços, com pesos e métodos definidos. O IPCA é calculado pelo IBGE; o IGP-M, pela Fundação Getulio Vargas. Eles não medem exatamente a mesma cesta.\n\nUma família pode perceber aumentos diferentes dos do índice porque seu consumo tem outra composição. Na prova, use o índice e o período informados. Não troque uma taxa mensal por uma anual nem suponha que o preço de todos os itens muda igualmente.\n\nPara comparar rendimento e inflação, precisamos do mesmo período. Se um investimento cresce dez por cento e os preços sobem dez por cento, o poder de compra bruto fica aproximadamente preservado nesse modelo, antes de custos. Ter rendimento nominal positivo, sozinho, não demonstra ganho real.\n\nOlhe o dinheiro e os preços. Compare duas imagens da mesma cesta: antes ela custava cem reais, depois cento e dez. Um saldo de cem compra uma cesta antes e menos de uma depois. Um saldo de cento e dez compra uma cesta depois. O exemplo compara poder de compra, não só o número de reais.",
+          "audioScript": "[curious] Ter mais reais e comprar mais coisas não são sempre a mesma situação. Se uma cesta custava cem reais e passa a cento e dez, agora precisamos de dez reais a mais para comprar essa mesma cesta. O poder de compra de cem reais em relação à cesta diminuiu.\n\n[engaging, conversational voice] Inflação é o aumento do nível geral de preços num período. Um único produto subir não basta para medir a inflação de toda a economia. Índices acompanham conjuntos de produtos e serviços, com pesos e métodos definidos. O IPCA é calculado pelo IBGE; o IGP-M, pela Fundação Getulio Vargas. Eles não medem exatamente a mesma cesta.\n\n[engaging, conversational voice] Uma família pode perceber aumentos diferentes dos do índice porque seu consumo tem outra composição. Na prova, use o índice e o período informados. Não troque uma taxa mensal por uma anual nem suponha que o preço de todos os itens muda igualmente.\n\n[engaging, conversational voice] Para comparar rendimento e inflação, precisamos do mesmo período. Se um investimento cresce dez por cento e os preços sobem dez por cento, o poder de compra bruto fica aproximadamente preservado nesse modelo, antes de custos. Ter rendimento nominal positivo, sozinho, não demonstra ganho real.\n\n[engaging, conversational voice] Olhe o dinheiro e os preços. Compare duas imagens da mesma cesta: antes ela custava cem reais, depois cento e dez. Um saldo de cem compra uma cesta antes e menos de uma depois. Um saldo de cento e dez compra uma cesta depois. O exemplo compara poder de compra, não só o número de reais.",
+          "screenDirection": "No \"Ter mais reais e comprar mais coisas não são sempre a mesma situação\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Inflação é o aumento do nível geral de preços num período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Uma família pode perceber aumentos diferentes dos do índice porque seu consumo tem outra composição\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Para comparar rendimento e inflação, precisamos do mesmo período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Olhe o dinheiro e os preços\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Ter mais reais e comprar mais coisas não são sempre a mesma situação",
+              "Inflação é o aumento do nível geral de preços num período",
+              "Uma família pode perceber aumentos diferentes dos do índice porque seu consumo tem outra composição",
+              "Para comparar rendimento e inflação, precisamos do mesmo período",
+              "Olhe o dinheiro e os preços"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a07",
+      "title": "Entender a economia",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a07-p01",
+          "topic": "selic",
+          "title": "A taxa de referência e o Copom",
+          "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
+          "macro": "MA01/MT03",
+          "script": "Selic é a taxa básica de juros da economia brasileira. A meta da Selic é definida pelo Copom, o Comitê de Política Monetária do Banco Central. Essa decisão influencia o custo do crédito, decisões de consumo e investimento e os rendimentos de certas aplicações.\n\nQuando a inflação e suas expectativas pressionam, juros maiores podem ajudar a conter a demanda e a pressão sobre preços. Esse efeito não é imediato nem garantido pela alta isolada de uma taxa. O Copom considera o cenário e busca cumprir o objetivo de inflação. Não existe uma regra de que todo preço cairá na próxima compra.\n\nA taxa de um empréstimo individual não precisa ser igual à Selic. Ela pode incluir risco de crédito, custos e outras condições. Selic também não é sinônimo de inflação, crescimento do PIB ou lucro da bolsa.\n\nAo ler uma notícia, confira a data e se ela descreve uma taxa anual, uma variação ou uma expectativa. Se uma taxa passa de dez para onze por cento ao ano, a diferença é um ponto percentual; o aumento relativo é de dez por cento. Distinguir essas duas medidas evita interpretações erradas. Não usaremos uma taxa histórica como se fosse a taxa atual.\n\nVeja uma notícia fictícia. Numa notícia fictícia, a meta anual vai de dez para doze por cento. Marcamos dois pontos percentuais de diferença. Uma loja não é obrigada por isso a elevar seus preços na mesma proporção. Identificamos primeiro qual variável a notícia informa e só depois discutimos possíveis efeitos.",
+          "audioScript": "[curious] Selic é a taxa básica de juros da economia brasileira. A meta da Selic é definida pelo Copom, o Comitê de Política Monetária do Banco Central. Essa decisão influencia o custo do crédito, decisões de consumo e investimento e os rendimentos de certas aplicações.\n\n[engaging, conversational voice] Quando a inflação e suas expectativas pressionam, juros maiores podem ajudar a conter a demanda e a pressão sobre preços. Esse efeito não é imediato nem garantido pela alta isolada de uma taxa. O Copom considera o cenário e busca cumprir o objetivo de inflação. Não existe uma regra de que todo preço cairá na próxima compra.\n\n[engaging, conversational voice] A taxa de um empréstimo individual não precisa ser igual à Selic. Ela pode incluir risco de crédito, custos e outras condições. Selic também não é sinônimo de inflação, crescimento do PIB ou lucro da bolsa.\n\n[engaging, conversational voice] Ao ler uma notícia, confira a data e se ela descreve uma taxa anual, uma variação ou uma expectativa. Se uma taxa passa de dez para onze por cento ao ano, a diferença é um ponto percentual; o aumento relativo é de dez por cento. Distinguir essas duas medidas evita interpretações erradas. Não usaremos uma taxa histórica como se fosse a taxa atual.\n\n[engaging, conversational voice] Veja uma notícia fictícia. Numa notícia fictícia, a meta anual vai de dez para doze por cento. Marcamos dois pontos percentuais de diferença. Uma loja não é obrigada por isso a elevar seus preços na mesma proporção. Identificamos primeiro qual variável a notícia informa e só depois discutimos possíveis efeitos.",
+          "screenDirection": "No \"Selic é a taxa básica de juros da economia brasileira\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Quando a inflação e suas expectativas pressionam, juros maiores podem ajudar a conter a demanda e a pressão sobre preços\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"A taxa de um empréstimo individual não precisa ser igual à Selic\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Ao ler uma notícia, confira a data e se ela descreve uma taxa anual, uma variação ou uma expectativa\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Veja uma notícia fictícia\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Selic é a taxa básica de juros da economia brasileira",
+              "Quando a inflação e suas expectativas pressionam, juros maiores podem ajudar a conter a demanda e a pressão sobre preços",
+              "A taxa de um empréstimo individual não precisa ser igual à Selic",
+              "Ao ler uma notícia, confira a data e se ela descreve uma taxa anual, uma variação ou uma expectativa",
+              "Veja uma notícia fictícia"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a07-p02",
+          "topic": "pib",
+          "title": "Produção não conta toda a história",
+          "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+          "macro": "MA01/MT03",
+          "script": "O PIB, Produto Interno Bruto, mede o valor dos bens e serviços finais produzidos dentro de um território num período. A palavra finais importa: evita contar várias vezes o mesmo valor nas etapas de produção. Uma padaria compra farinha e vende pão; não devemos simplesmente somar tudo como se fossem produções finais independentes.\n\nO PIB ajuda a acompanhar a atividade econômica. Para comparar a quantidade produzida ao longo do tempo, é preciso separar a variação dos preços. Um valor em reais maior pode refletir aumento de preços, de produção ou dos dois.\n\nMais atividade pode estar associada a investimentos, empregos e renda, mas essas relações não são garantias para cada pessoa. O PIB sozinho não mostra como a renda é distribuída, a qualidade de todos os serviços, o trabalho não remunerado ou a preservação ambiental.\n\nEm questões, desconfie de afirmações absolutas como crescimento do PIB sempre elimina a pobreza. Podemos reconhecer uma relação geral sem transformá-la numa certeza. Entender o indicador inclui dizer que pergunta ele ajuda a responder e que pergunta precisa de outras informações.\n\nVamos observar a cidade. Uma cidade fictícia tem mais produção de produtos e serviços, mas parte das famílias continua com baixa renda. As duas informações podem coexistir. Para dizer algo sobre distribuição, precisaríamos observar como a renda foi repartida. Produção agregada e situação de cada pessoa não são a mesma medida.",
+          "audioScript": "[curious] O PIB, Produto Interno Bruto, mede o valor dos bens e serviços finais produzidos dentro de um território num período. A palavra finais importa: evita contar várias vezes o mesmo valor nas etapas de produção. Uma padaria compra farinha e vende pão; não devemos simplesmente somar tudo como se fossem produções finais independentes.\n\n[engaging, conversational voice] O PIB ajuda a acompanhar a atividade econômica. Para comparar a quantidade produzida ao longo do tempo, é preciso separar a variação dos preços. Um valor em reais maior pode refletir aumento de preços, de produção ou dos dois.\n\n[engaging, conversational voice] Mais atividade pode estar associada a investimentos, empregos e renda, mas essas relações não são garantias para cada pessoa. O PIB sozinho não mostra como a renda é distribuída, a qualidade de todos os serviços, o trabalho não remunerado ou a preservação ambiental.\n\n[engaging, conversational voice] Em questões, desconfie de afirmações absolutas como crescimento do PIB sempre elimina a pobreza. Podemos reconhecer uma relação geral sem transformá-la numa certeza. Entender o indicador inclui dizer que pergunta ele ajuda a responder e que pergunta precisa de outras informações.\n\n[engaging, conversational voice] Vamos observar a cidade. Uma cidade fictícia tem mais produção de produtos e serviços, mas parte das famílias continua com baixa renda. As duas informações podem coexistir. Para dizer algo sobre distribuição, precisaríamos observar como a renda foi repartida. Produção agregada e situação de cada pessoa não são a mesma medida.",
+          "screenDirection": "No \"O PIB, Produto Interno Bruto, mede o valor dos bens e serviços finais produzidos dentro de um território num período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O PIB ajuda a acompanhar a atividade econômica\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Mais atividade pode estar associada a investimentos, empregos e renda, mas essas relações não são garantias para cada pessoa\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Em questões, desconfie de afirmações absolutas como crescimento do PIB sempre elimina a pobreza\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos observar a cidade\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "O PIB, Produto Interno Bruto, mede o valor dos bens e serviços finais produzidos dentro de um território num período",
+              "O PIB ajuda a acompanhar a atividade econômica",
+              "Mais atividade pode estar associada a investimentos, empregos e renda, mas essas relações não são garantias para cada pessoa",
+              "Em questões, desconfie de afirmações absolutas como crescimento do PIB sempre elimina a pobreza",
+              "Vamos observar a cidade"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a08",
+      "title": "Poupar com uma finalidade",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a08-p01",
+          "topic": "poupar",
+          "title": "Guardar, investir e ter um objetivo",
+          "objective": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+          "macro": "MA02/MT01",
+          "script": "Poupar é separar uma parte dos recursos para outro momento. Investir é aplicar recursos em algo com expectativa de benefício, respeitando suas condições e riscos. O cofrinho pode ajudar a poupar, mas não paga juros apenas porque o dinheiro ficou ali.\n\nHá três perguntas úteis antes de comparar aplicações: para que será usado o dinheiro, quando pode ser necessário e que perdas ou indisponibilidade a pessoa pode suportar. Uma reserva para imprevistos tem exigências diferentes de um objetivo distante.\n\nO resultado de uma aplicação precisa separar o que foi depositado do que rendeu. Se entraram cem reais iniciais e mais vinte por depósito, chegar a cento e vinte não demonstra juro. O acréscimo pode ter vindo apenas do novo aporte.\n\nConhecer investimentos não obriga você a abrir conta, comprar produtos ou ter renda. Vamos trabalhar com exemplos hipotéticos. Não há uma aplicação que seja a melhor para todo mundo. A finalidade e as condições vêm antes da maior taxa anunciada. Para crianças, o cuidado com despesas essenciais continua sendo responsabilidade dos adultos.\n\nConfira de onde veio o aumento. Começamos com 150 reais e acrescentamos 70, sem rendimento. O saldo é 220. Todo o crescimento veio de um aporte. Se o extrato mostrasse um rendimento separado de dois reais, então o saldo passaria a 222. A origem da mudança fica identificada.",
+          "audioScript": "[curious] Poupar é separar uma parte dos recursos para outro momento. Investir é aplicar recursos em algo com expectativa de benefício, respeitando suas condições e riscos. O cofrinho pode ajudar a poupar, mas não paga juros apenas porque o dinheiro ficou ali.\n\n[engaging, conversational voice] Há três perguntas úteis antes de comparar aplicações: para que será usado o dinheiro, quando pode ser necessário e que perdas ou indisponibilidade a pessoa pode suportar. Uma reserva para imprevistos tem exigências diferentes de um objetivo distante.\n\n[engaging, conversational voice] O resultado de uma aplicação precisa separar o que foi depositado do que rendeu. Se entraram cem reais iniciais e mais vinte por depósito, chegar a cento e vinte não demonstra juro. O acréscimo pode ter vindo apenas do novo aporte.\n\n[engaging, conversational voice] Conhecer investimentos não obriga você a abrir conta, comprar produtos ou ter renda. Vamos trabalhar com exemplos hipotéticos. Não há uma aplicação que seja a melhor para todo mundo. A finalidade e as condições vêm antes da maior taxa anunciada. Para crianças, o cuidado com despesas essenciais continua sendo responsabilidade dos adultos.\n\n[engaging, conversational voice] Confira de onde veio o aumento. Começamos com 150 reais e acrescentamos 70, sem rendimento. O saldo é 220. Todo o crescimento veio de um aporte. Se o extrato mostrasse um rendimento separado de dois reais, então o saldo passaria a 222. A origem da mudança fica identificada.",
+          "screenDirection": "No \"Poupar é separar uma parte dos recursos para outro momento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Há três perguntas úteis antes de comparar aplicações: para que será usado o dinheiro, quando pode ser necessário e que perdas ou indisponibilidade a pessoa pode suportar\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O resultado de uma aplicação precisa separar o que foi depositado do que rendeu\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Conhecer investimentos não obriga você a abrir conta, comprar produtos ou ter renda\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Confira de onde veio o aumento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.21–22,39; PDF complementar p.21–25",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Poupar é separar uma parte dos recursos para outro momento",
+              "Há três perguntas úteis antes de comparar aplicações: para que será usado o dinheiro, quando pode ser necessário e que perdas ou indisponibilidade a pessoa pode suportar",
+              "O resultado de uma aplicação precisa separar o que foi depositado do que rendeu",
+              "Conhecer investimentos não obriga você a abrir conta, comprar produtos ou ter renda",
+              "Confira de onde veio o aumento"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a08-p02",
+          "topic": "risco",
+          "title": "Risco, retorno, prazo e liquidez",
+          "objective": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+          "macro": "MA02/MT02",
+          "script": "Rentabilidade é a relação entre resultado e valor investido. Liquidez é a facilidade de transformar um recurso em dinheiro disponível, nas condições e no prazo necessários. Vencimento é a data prevista para o compromisso terminar. Uma aplicação pode ter vencimento distante e permitir venda antes, mas por um preço diferente.\n\nRisco de crédito é a possibilidade de o devedor não pagar. Risco de mercado envolve oscilações de preço ou taxa que afetam o valor. Risco de liquidez envolve dificuldade de obter o dinheiro quando precisamos, inclusive sem aceitar uma perda relevante.\n\nUma taxa anunciada maior não elimina esses riscos. Pode ser oferecida como compensação por condições menos favoráveis. Diversificar pode reduzir a concentração, mas não retira todos os riscos. Vários produtos do mesmo emissor ainda podem compartilhar uma mesma fonte de risco.\n\nPara comparar, coloque as condições lado a lado. Uma reserva para um gasto inesperado precisa estar acessível; uma aplicação travada pode não servir mesmo oferecendo mais retorno. Na questão, a melhor alternativa é a que atende aos critérios informados, não a que tem sempre o maior número. Pedir a regra de resgate e identificar o devedor é parte da análise.\n\nMais retorno potencial não basta para ordenar todas as opções. Uma restrição de liquidez pode excluir uma alternativa antes da comparação de taxas. Uma garantia de crédito também não cobre automaticamente perdas de mercado.\n\nCompare a necessidade e os prazos. O personagem precisa usar um recurso amanhã. A alternativa A permite acesso nas condições necessárias; B só permite resgate em noventa dias. B pode anunciar mais retorno e ainda não atender ao objetivo. Trocando a data de uso para um ano, a análise pode mudar; ainda será preciso verificar os outros riscos.",
+          "audioScript": "[curious] Rentabilidade é a relação entre resultado e valor investido. Liquidez é a facilidade de transformar um recurso em dinheiro disponível, nas condições e no prazo necessários. Vencimento é a data prevista para o compromisso terminar. Uma aplicação pode ter vencimento distante e permitir venda antes, mas por um preço diferente.\n\n[engaging, conversational voice] Risco de crédito é a possibilidade de o devedor não pagar. Risco de mercado envolve oscilações de preço ou taxa que afetam o valor. Risco de liquidez envolve dificuldade de obter o dinheiro quando precisamos, inclusive sem aceitar uma perda relevante.\n\n[engaging, conversational voice] Uma taxa anunciada maior não elimina esses riscos. Pode ser oferecida como compensação por condições menos favoráveis. Diversificar pode reduzir a concentração, mas não retira todos os riscos. Vários produtos do mesmo emissor ainda podem compartilhar uma mesma fonte de risco.\n\n[engaging, conversational voice] Para comparar, coloque as condições lado a lado. Uma reserva para um gasto inesperado precisa estar acessível; uma aplicação travada pode não servir mesmo oferecendo mais retorno. Na questão, a melhor alternativa é a que atende aos critérios informados, não a que tem sempre o maior número. Pedir a regra de resgate e identificar o devedor é parte da análise.\n\n[engaging, conversational voice] Mais retorno potencial não basta para ordenar todas as opções. Uma restrição de liquidez pode excluir uma alternativa antes da comparação de taxas. Uma garantia de crédito também não cobre automaticamente perdas de mercado.\n\n[engaging, conversational voice] Compare a necessidade e os prazos. O personagem precisa usar um recurso amanhã. A alternativa A permite acesso nas condições necessárias; B só permite resgate em noventa dias. B pode anunciar mais retorno e ainda não atender ao objetivo. Trocando a data de uso para um ano, a análise pode mudar; ainda será preciso verificar os outros riscos.",
+          "screenDirection": "No \"Rentabilidade é a relação entre resultado e valor investido\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Risco de crédito é a possibilidade de o devedor não pagar\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Uma taxa anunciada maior não elimina esses riscos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Para comparar, coloque as condições lado a lado\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Mais retorno potencial não basta para ordenar todas as opções\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Compare a necessidade e os prazos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Rentabilidade é a relação entre resultado e valor investido",
+              "Risco de crédito é a possibilidade de o devedor não pagar",
+              "Uma taxa anunciada maior não elimina esses riscos",
+              "Para comparar, coloque as condições lado a lado",
+              "Mais retorno potencial não basta para ordenar todas as opções",
+              "Compare a necessidade e os prazos"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a09",
+      "title": "Conhecer a renda fixa",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a09-p01",
+          "topic": "renda-fixa",
+          "title": "O que fica combinado na renda fixa?",
+          "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
+          "macro": "MA02/MT01",
+          "script": "Ao comprar um título de renda fixa, em geral o investidor se torna credor: empresta recursos a um emissor e recebe um compromisso de pagamento. A regra de remuneração é conhecida na contratação. Isso não significa que o valor nunca oscila ou que não há risco de não pagamento.\n\nNa remuneração prefixada, a taxa é definida de início. Na pós-fixada, o resultado acompanha um indicador, conforme uma regra contratada. Sabemos a regra, mas o valor futuro pode depender de taxas que ainda mudarão. Na híbrida, combinam-se uma parcela ligada a um indicador e uma taxa previamente definida.\n\nImagine três cartões: dez por cento ao ano; cem por cento do CDI; IPCA mais cinco por cento ao ano. O primeiro é prefixado, o segundo pós-fixado, o terceiro híbrido. Os números são hipóteses para identificar regras, não ofertas atuais.\n\nPara comparar resultados, ainda precisamos de prazo, risco, impostos, custos e condições de resgate. Mesmo uma taxa prefixada não garante receber o montante contratado se houver inadimplência. E vender um título antes do vencimento pode produzir preço diferente do esperado. O nome renda fixa descreve a regra contratada; a análise continua necessária.\n\nOlhe o que cada regra informa. Compare os cartões hipotéticos: nove por cento ao ano; cem por cento do CDI; inflação mais quatro por cento ao ano. Eles mostram três regras. Nenhum cartão informa sozinho todas as condições para uma decisão. Não escolhemos apenas o número mais alto.",
+          "audioScript": "[curious] Ao comprar um título de renda fixa, em geral o investidor se torna credor: empresta recursos a um emissor e recebe um compromisso de pagamento. A regra de remuneração é conhecida na contratação. Isso não significa que o valor nunca oscila ou que não há risco de não pagamento.\n\n[engaging, conversational voice] Na remuneração prefixada, a taxa é definida de início. Na pós-fixada, o resultado acompanha um indicador, conforme uma regra contratada. Sabemos a regra, mas o valor futuro pode depender de taxas que ainda mudarão. Na híbrida, combinam-se uma parcela ligada a um indicador e uma taxa previamente definida.\n\n[engaging, conversational voice] Imagine três cartões: dez por cento ao ano; cem por cento do CDI; IPCA mais cinco por cento ao ano. O primeiro é prefixado, o segundo pós-fixado, o terceiro híbrido. Os números são hipóteses para identificar regras, não ofertas atuais.\n\n[engaging, conversational voice] Para comparar resultados, ainda precisamos de prazo, risco, impostos, custos e condições de resgate. Mesmo uma taxa prefixada não garante receber o montante contratado se houver inadimplência. E vender um título antes do vencimento pode produzir preço diferente do esperado. O nome renda fixa descreve a regra contratada; a análise continua necessária.\n\n[engaging, conversational voice] Olhe o que cada regra informa. Compare os cartões hipotéticos: nove por cento ao ano; cem por cento do CDI; inflação mais quatro por cento ao ano. Eles mostram três regras. Nenhum cartão informa sozinho todas as condições para uma decisão. Não escolhemos apenas o número mais alto.",
+          "screenDirection": "No \"Ao comprar um título de renda fixa, em geral o investidor se torna credor: empresta recursos a um emissor e recebe um compromisso de pagamento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Na remuneração prefixada, a taxa é definida de início\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Imagine três cartões: dez por cento ao ano; cem por cento do CDI; IPCA mais cinco por cento ao ano\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Para comparar resultados, ainda precisamos de prazo, risco, impostos, custos e condições de resgate\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Olhe o que cada regra informa\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Ao comprar um título de renda fixa, em geral o investidor se torna credor: empresta recursos a um emissor e recebe um compromisso de pagamento",
+              "Na remuneração prefixada, a taxa é definida de início",
+              "Imagine três cartões: dez por cento ao ano; cem por cento do CDI; IPCA mais cinco por cento ao ano",
+              "Para comparar resultados, ainda precisamos de prazo, risco, impostos, custos e condições de resgate",
+              "Olhe o que cada regra informa"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a09-p02",
+          "topic": "indexadores",
+          "title": "CDI, IPCA e comparações de rendimento",
+          "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
+          "macro": "MA02/MT01",
+          "script": "Quando alguém diz cem por cento do CDI, está dizendo que o rendimento segue a referência contratada, não que o dinheiro dobra. O nome CDI aparece nas provas como referência de juros ligada às operações entre instituições financeiras. A taxa DI é a referência normalmente chamada de CDI no cotidiano e costuma acompanhar de perto a Selic, sem ser a mesma coisa.\n\nNum modelo simplificado de um período, se a referência é dez por cento, cento e dez por cento dessa taxa correspondem a onze por cento. A conta é um vírgula dez vezes dez. Na operação real, a aplicação do percentual segue regras de acumulação diária; não devemos apresentar essa aproximação como fórmula universal para qualquer prazo.\n\nIPCA e IGP-M medem inflação por metodologias diferentes. Selic é referência de juros. TR significa Taxa Referencial. Saber a função evita trocar índices só porque todos aparecem como percentuais.\n\nNo título IPCA mais cinco por cento, há correção ligada à inflação e uma taxa real contratada. Em um modelo anual com inflação de quatro por cento e taxa real de cinco, o fator é um vírgula zero quatro vezes um vírgula zero cinco: resultado de nove vírgula dois por cento. Somar quatro e cinco dá uma aproximação, não o resultado exato.\n\nPara uma comparação simplificada de um único período, cem e cinco por cento de nove vírgula setenta e cinco por cento são dez vírgula dois três sete cinco por cento. Essa conta permite comparar o modelo de dez por cento prefixado, sem afirmar que uma classe sempre supera a outra.\n\nVamos organizar as referências. Monte dois grupos: referências de juros e índices de inflação. Selic e CDI entram no primeiro; IPCA e IGP-M, no segundo. Depois relacione TR à expressão Taxa Referencial. A tarefa inicial é identificar função; cálculos combinados só entram depois dessa compreensão.",
+          "audioScript": "[curious] Quando alguém diz cem por cento do CDI, está dizendo que o rendimento segue a referência contratada, não que o dinheiro dobra. O nome CDI aparece nas provas como referência de juros ligada às operações entre instituições financeiras. A taxa DI é a referência normalmente chamada de CDI no cotidiano e costuma acompanhar de perto a Selic, sem ser a mesma coisa.\n\n[engaging, conversational voice] Num modelo simplificado de um período, se a referência é dez por cento, cento e dez por cento dessa taxa correspondem a onze por cento. A conta é um vírgula dez vezes dez. Na operação real, a aplicação do percentual segue regras de acumulação diária; não devemos apresentar essa aproximação como fórmula universal para qualquer prazo.\n\n[engaging, conversational voice] IPCA e IGP-M medem inflação por metodologias diferentes. Selic é referência de juros. TR significa Taxa Referencial. Saber a função evita trocar índices só porque todos aparecem como percentuais.\n\n[engaging, conversational voice] No título IPCA mais cinco por cento, há correção ligada à inflação e uma taxa real contratada. Em um modelo anual com inflação de quatro por cento e taxa real de cinco, o fator é um vírgula zero quatro vezes um vírgula zero cinco: resultado de nove vírgula dois por cento. Somar quatro e cinco dá uma aproximação, não o resultado exato.\n\n[engaging, conversational voice] Para uma comparação simplificada de um único período, cem e cinco por cento de nove vírgula setenta e cinco por cento são dez vírgula dois três sete cinco por cento. Essa conta permite comparar o modelo de dez por cento prefixado, sem afirmar que uma classe sempre supera a outra.\n\n[engaging, conversational voice] Vamos organizar as referências. Monte dois grupos: referências de juros e índices de inflação. Selic e CDI entram no primeiro; IPCA e IGP-M, no segundo. Depois relacione TR à expressão Taxa Referencial. A tarefa inicial é identificar função; cálculos combinados só entram depois dessa compreensão.",
+          "screenDirection": "No \"Quando alguém diz cem por cento do CDI, está dizendo que o rendimento segue a referência contratada, não que o dinheiro dobra\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Num modelo simplificado de um período, se a referência é dez por cento, cento e dez por cento dessa taxa correspondem a onze por cento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"IPCA e IGP-M medem inflação por metodologias diferentes\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"No título IPCA mais cinco por cento, há correção ligada à inflação e uma taxa real contratada\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Para uma comparação simplificada de um único período, cem e cinco por cento de nove vírgula setenta e cinco por cento são dez vírgula dois três sete cinco por cento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos organizar as referências\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Quando alguém diz cem por cento do CDI, está dizendo que o rendimento segue a referência contratada, não que o dinheiro dobra",
+              "Num modelo simplificado de um período, se a referência é dez por cento, cento e dez por cento dessa taxa correspondem a onze por cento",
+              "IPCA e IGP-M medem inflação por metodologias diferentes",
+              "No título IPCA mais cinco por cento, há correção ligada à inflação e uma taxa real contratada",
+              "Para uma comparação simplificada de um único período, cem e cinco por cento de nove vírgula setenta e cinco por cento são dez vírgula dois três sete cinco por cento",
+              "Vamos organizar as referências"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a10",
+      "title": "Poupança e títulos públicos",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a10-p01",
+          "topic": "poupanca",
+          "title": "Poupar é uma ação; poupança é um produto",
+          "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+          "macro": "MA02/MT02",
+          "script": "A palavra poupança pode aparecer em dois sentidos. Poupar é guardar parte dos recursos para depois. Caderneta de poupança é um produto financeiro com regras específicas. É possível poupar usando outros produtos e é possível ter uma conta sem manter um plano de poupança.\n\nPara depósitos sujeitos à regra nova, a remuneração combina TR e uma parcela adicional. Se a meta Selic supera oito vírgula cinco por cento ao ano, a parcela adicional é meio por cento ao mês. Se a meta é igual ou inferior ao limite, a parcela adicional corresponde a setenta por cento da meta anual, mensalizada.\n\nPara pessoas físicas, o crédito do rendimento ocorre na data de aniversário, sobre o menor saldo do período. Retirar antes pode impedir o rendimento daquele ciclo sobre o valor retirado. Liquidez e momento do rendimento são coisas diferentes. Depósitos antigos podem seguir regra anterior.\n\nNão vamos comparar produtos apenas pela fama ou por uma taxa solta. Precisamos do mesmo prazo, das condições de acesso e dos custos. Uma alternativa render diariamente não basta para demonstrar que sempre terá o maior resultado líquido em qualquer situação. Nas questões, identifique qual regra e qual cenário foram informados.\n\nVeja o que muda com a data. Um depósito é retirado antes do aniversário de rendimento. Perguntamos duas coisas: foi possível retirar? Houve rendimento desse ciclo sobre o valor retirado? Uma resposta positiva à primeira não determina a segunda. A linha do tempo deixa o intervalo visível.",
+          "audioScript": "[curious] A palavra poupança pode aparecer em dois sentidos. Poupar é guardar parte dos recursos para depois. Caderneta de poupança é um produto financeiro com regras específicas. É possível poupar usando outros produtos e é possível ter uma conta sem manter um plano de poupança.\n\n[engaging, conversational voice] Para depósitos sujeitos à regra nova, a remuneração combina TR e uma parcela adicional. Se a meta Selic supera oito vírgula cinco por cento ao ano, a parcela adicional é meio por cento ao mês. Se a meta é igual ou inferior ao limite, a parcela adicional corresponde a setenta por cento da meta anual, mensalizada.\n\n[engaging, conversational voice] Para pessoas físicas, o crédito do rendimento ocorre na data de aniversário, sobre o menor saldo do período. Retirar antes pode impedir o rendimento daquele ciclo sobre o valor retirado. Liquidez e momento do rendimento são coisas diferentes. Depósitos antigos podem seguir regra anterior.\n\n[engaging, conversational voice] Não vamos comparar produtos apenas pela fama ou por uma taxa solta. Precisamos do mesmo prazo, das condições de acesso e dos custos. Uma alternativa render diariamente não basta para demonstrar que sempre terá o maior resultado líquido em qualquer situação. Nas questões, identifique qual regra e qual cenário foram informados.\n\n[engaging, conversational voice] Veja o que muda com a data. Um depósito é retirado antes do aniversário de rendimento. Perguntamos duas coisas: foi possível retirar? Houve rendimento desse ciclo sobre o valor retirado? Uma resposta positiva à primeira não determina a segunda. A linha do tempo deixa o intervalo visível.",
+          "screenDirection": "No \"A palavra poupança pode aparecer em dois sentidos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Para depósitos sujeitos à regra nova, a remuneração combina TR e uma parcela adicional\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Para pessoas físicas, o crédito do rendimento ocorre na data de aniversário, sobre o menor saldo do período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Não vamos comparar produtos apenas pela fama ou por uma taxa solta\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Veja o que muda com a data\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "A palavra poupança pode aparecer em dois sentidos",
+              "Para depósitos sujeitos à regra nova, a remuneração combina TR e uma parcela adicional",
+              "Para pessoas físicas, o crédito do rendimento ocorre na data de aniversário, sobre o menor saldo do período",
+              "Não vamos comparar produtos apenas pela fama ou por uma taxa solta",
+              "Veja o que muda com a data"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a10-p02",
+          "topic": "titulos-publicos",
+          "title": "Os títulos do Tesouro e seus objetivos",
+          "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
+          "macro": "MA02/MT02",
+          "script": "No título público federal, o credor empresta ao Tesouro Nacional. Tesouro Direto é o programa de acesso de pessoas físicas a esses títulos. Não é uma empresa que vende participação societária ao investidor.\n\nTesouro Selic acompanha uma referência ligada à Selic. Tesouro Prefixado tem taxa definida na contratação. Tesouro IPCA mais combina inflação e taxa real. Em títulos vendidos antes do vencimento, o preço pode variar, inclusive em renda fixa. A maior previsibilidade da regra não elimina essa possibilidade.\n\nTesouro Educa mais e Tesouro Renda mais organizam uma fase de acumulação e outra de pagamentos mensais. No desenho desses produtos, Educa mais paga durante cinco anos; Renda mais, durante vinte. Esses pagamentos envolvem devolução do investimento e rendimentos; não são juros perpétuos. O nome educação não garante vaga numa faculdade nem obriga o uso do dinheiro numa instituição específica.\n\nO caderno de dois mil e vinte e seis também inclui Tesouro Reserva. A fonte oficial consultada o apresenta com remuneração de cem por cento da Selic e operações praticamente contínuas, sujeitas a condições e janelas de manutenção. Não devemos atribuir suas condições automaticamente ao Tesouro Selic ou aos demais títulos. Para cada objetivo, leia regra, prazo, fluxo e disponibilidade.\n\nCompare os objetivos. Uma personagem quer renda futura por um período ligado aos estudos; outra procura renda complementar por vinte anos. Educa+ e RendA+ aparecem como desenhos diferentes de fluxo. Os títulos não garantem ingresso na faculdade nem renda eterna. O objetivo e as datas precisam ser conhecidos.",
+          "audioScript": "[curious] No título público federal, o credor empresta ao Tesouro Nacional. Tesouro Direto é o programa de acesso de pessoas físicas a esses títulos. Não é uma empresa que vende participação societária ao investidor.\n\n[engaging, conversational voice] Tesouro Selic acompanha uma referência ligada à Selic. Tesouro Prefixado tem taxa definida na contratação. Tesouro IPCA mais combina inflação e taxa real. Em títulos vendidos antes do vencimento, o preço pode variar, inclusive em renda fixa. A maior previsibilidade da regra não elimina essa possibilidade.\n\n[engaging, conversational voice] Tesouro Educa mais e Tesouro Renda mais organizam uma fase de acumulação e outra de pagamentos mensais. No desenho desses produtos, Educa mais paga durante cinco anos; Renda mais, durante vinte. Esses pagamentos envolvem devolução do investimento e rendimentos; não são juros perpétuos. O nome educação não garante vaga numa faculdade nem obriga o uso do dinheiro numa instituição específica.\n\n[engaging, conversational voice] O caderno de dois mil e vinte e seis também inclui Tesouro Reserva. A fonte oficial consultada o apresenta com remuneração de cem por cento da Selic e operações praticamente contínuas, sujeitas a condições e janelas de manutenção. Não devemos atribuir suas condições automaticamente ao Tesouro Selic ou aos demais títulos. Para cada objetivo, leia regra, prazo, fluxo e disponibilidade.\n\n[engaging, conversational voice] Compare os objetivos. Uma personagem quer renda futura por um período ligado aos estudos; outra procura renda complementar por vinte anos. Educa+ e RendA+ aparecem como desenhos diferentes de fluxo. Os títulos não garantem ingresso na faculdade nem renda eterna. O objetivo e as datas precisam ser conhecidos.",
+          "screenDirection": "No \"No título público federal, o credor empresta ao Tesouro Nacional\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Tesouro Selic acompanha uma referência ligada à Selic\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Tesouro Educa mais e Tesouro Renda mais organizam uma fase de acumulação e outra de pagamentos mensais\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O caderno de dois mil e vinte e seis também inclui Tesouro Reserva\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Compare os objetivos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "No título público federal, o credor empresta ao Tesouro Nacional",
+              "Tesouro Selic acompanha uma referência ligada à Selic",
+              "Tesouro Educa mais e Tesouro Renda mais organizam uma fase de acumulação e outra de pagamentos mensais",
+              "O caderno de dois mil e vinte e seis também inclui Tesouro Reserva",
+              "Compare os objetivos"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a11",
+      "title": "Emissores e proteções",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a11-p01",
+          "topic": "cdb",
+          "title": "Quem recebe o empréstimo?",
+          "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
+          "macro": "MA02/MT02",
+          "script": "Os nomes dos investimentos ficam mais claros quando identificamos o emissor, ou seja, quem assume o compromisso. No CDB, Certificado de Depósito Bancário, emprestamos a um banco. Na debênture, emprestamos à empresa emissora. Comprar uma ação, por sua vez, é adquirir participação societária; o investidor não recebe o mesmo compromisso de juros de um empréstimo.\n\nLCI e LCA são letras de crédito emitidas por instituições financeiras e relacionadas, respectivamente, aos setores imobiliário e do agronegócio. O nome do setor não transforma o título em imóvel ou em ação de uma fazenda. RDC é Recibo de Depósito Cooperativo, associado a cooperativas de crédito. RDB é Recibo de Depósito Bancário; as siglas não são intercambiáveis.\n\nEsses produtos podem ter regras e prazos diferentes. A taxa pode ser prefixada ou ligada a uma referência. A possibilidade de resgate e a proteção aplicável precisam ser verificadas, não presumidas pelo nome.\n\nUma empresa pode captar com dívida ou com participação societária. Ao ler a história, pergunte: ela se comprometeu a devolver um empréstimo ou ofereceu participação nos resultados e riscos? Essa distinção resolve muitas classificações. Não é necessário escolher um produto real para compreender o papel do credor e do sócio.\n\nVamos identificar os papéis. No primeiro cartão, o devedor é um banco: CDB. No segundo, a empresa capta um empréstimo por debênture. No terceiro, alguém compra participação em ações. Relacione compromisso de devolução aos dois primeiros e participação societária ao terceiro.",
+          "audioScript": "[curious] Os nomes dos investimentos ficam mais claros quando identificamos o emissor, ou seja, quem assume o compromisso. No CDB, Certificado de Depósito Bancário, emprestamos a um banco. Na debênture, emprestamos à empresa emissora. Comprar uma ação, por sua vez, é adquirir participação societária; o investidor não recebe o mesmo compromisso de juros de um empréstimo.\n\n[engaging, conversational voice] LCI e LCA são letras de crédito emitidas por instituições financeiras e relacionadas, respectivamente, aos setores imobiliário e do agronegócio. O nome do setor não transforma o título em imóvel ou em ação de uma fazenda. RDC é Recibo de Depósito Cooperativo, associado a cooperativas de crédito. RDB é Recibo de Depósito Bancário; as siglas não são intercambiáveis.\n\n[engaging, conversational voice] Esses produtos podem ter regras e prazos diferentes. A taxa pode ser prefixada ou ligada a uma referência. A possibilidade de resgate e a proteção aplicável precisam ser verificadas, não presumidas pelo nome.\n\n[engaging, conversational voice] Uma empresa pode captar com dívida ou com participação societária. Ao ler a história, pergunte: ela se comprometeu a devolver um empréstimo ou ofereceu participação nos resultados e riscos? Essa distinção resolve muitas classificações. Não é necessário escolher um produto real para compreender o papel do credor e do sócio.\n\n[engaging, conversational voice] Vamos identificar os papéis. No primeiro cartão, o devedor é um banco: CDB. No segundo, a empresa capta um empréstimo por debênture. No terceiro, alguém compra participação em ações. Relacione compromisso de devolução aos dois primeiros e participação societária ao terceiro.",
+          "screenDirection": "No \"Os nomes dos investimentos ficam mais claros quando identificamos o emissor, ou seja, quem assume o compromisso\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"LCI e LCA são letras de crédito emitidas por instituições financeiras e relacionadas, respectivamente, aos setores imobiliário e do agronegócio\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Esses produtos podem ter regras e prazos diferentes\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Uma empresa pode captar com dívida ou com participação societária\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos identificar os papéis\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Os nomes dos investimentos ficam mais claros quando identificamos o emissor, ou seja, quem assume o compromisso",
+              "LCI e LCA são letras de crédito emitidas por instituições financeiras e relacionadas, respectivamente, aos setores imobiliário e do agronegócio",
+              "Esses produtos podem ter regras e prazos diferentes",
+              "Uma empresa pode captar com dívida ou com participação societária",
+              "Vamos identificar os papéis"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a11-p02",
+          "topic": "garantias",
+          "title": "Proteção tem cobertura e limite",
+          "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
+          "macro": "MA02/MT02",
+          "script": "Garantia de depósitos é uma proteção para créditos e produtos elegíveis quando ocorre uma situação prevista nas regras. Não significa que qualquer investimento seja protegido ou que todo dinheiro seja devolvido de imediato.\n\nO FGC, Fundo Garantidor de Créditos, protege determinados depósitos e títulos de instituições associadas. Na regra ordinária consultada, o limite é de duzentos e cinquenta mil reais por CPF ou CNPJ, por instituição ou conglomerado financeiro, somando os produtos cobertos. Há também teto global de um milhão de reais em quatro anos. Não é um limite novo para cada produto no mesmo banco.\n\nCooperativas têm mecanismo próprio, o FGCoop, com regras de cobertura a consultar. Não devemos trocar os nomes dos fundos. Títulos do Tesouro são compromissos do Tesouro Nacional e não contam com cobertura do FGC. Ações, cotas de fundos e debêntures também não recebem a garantia ordinária só por serem compradas num banco ou numa corretora.\n\nA proteção de crédito não elimina oscilação de preço, restrição de resgate nem prazo de processamento. Ao analisar, separe quatro perguntas: qual produto, qual emissor, qual proteção e quais limites? A palavra garantido sem essas condições é uma explicação incompleta.\n\nOlhe as condições da proteção. Uma pessoa tem dois depósitos cobertos no mesmo conglomerado. Para verificar o limite ordinário do FGC, os saldos precisam ser considerados juntos. Trocar o nome do produto não cria uma cobertura independente. Uma debênture no mesmo aplicativo exige outra análise, porque não recebe essa garantia ordinária.",
+          "audioScript": "[curious] Garantia de depósitos é uma proteção para créditos e produtos elegíveis quando ocorre uma situação prevista nas regras. Não significa que qualquer investimento seja protegido ou que todo dinheiro seja devolvido de imediato.\n\n[engaging, conversational voice] O FGC, Fundo Garantidor de Créditos, protege determinados depósitos e títulos de instituições associadas. Na regra ordinária consultada, o limite é de duzentos e cinquenta mil reais por CPF ou CNPJ, por instituição ou conglomerado financeiro, somando os produtos cobertos. Há também teto global de um milhão de reais em quatro anos. Não é um limite novo para cada produto no mesmo banco.\n\n[engaging, conversational voice] Cooperativas têm mecanismo próprio, o FGCoop, com regras de cobertura a consultar. Não devemos trocar os nomes dos fundos. Títulos do Tesouro são compromissos do Tesouro Nacional e não contam com cobertura do FGC. Ações, cotas de fundos e debêntures também não recebem a garantia ordinária só por serem compradas num banco ou numa corretora.\n\n[engaging, conversational voice] A proteção de crédito não elimina oscilação de preço, restrição de resgate nem prazo de processamento. Ao analisar, separe quatro perguntas: qual produto, qual emissor, qual proteção e quais limites? A palavra garantido sem essas condições é uma explicação incompleta.\n\n[engaging, conversational voice] Olhe as condições da proteção. Uma pessoa tem dois depósitos cobertos no mesmo conglomerado. Para verificar o limite ordinário do FGC, os saldos precisam ser considerados juntos. Trocar o nome do produto não cria uma cobertura independente. Uma debênture no mesmo aplicativo exige outra análise, porque não recebe essa garantia ordinária.",
+          "screenDirection": "No \"Garantia de depósitos é uma proteção para créditos e produtos elegíveis quando ocorre uma situação prevista nas regras\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O FGC, Fundo Garantidor de Créditos, protege determinados depósitos e títulos de instituições associadas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Cooperativas têm mecanismo próprio, o FGCoop, com regras de cobertura a consultar\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"A proteção de crédito não elimina oscilação de preço, restrição de resgate nem prazo de processamento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Olhe as condições da proteção\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Garantia de depósitos é uma proteção para créditos e produtos elegíveis quando ocorre uma situação prevista nas regras",
+              "O FGC, Fundo Garantidor de Créditos, protege determinados depósitos e títulos de instituições associadas",
+              "Cooperativas têm mecanismo próprio, o FGCoop, com regras de cobertura a consultar",
+              "A proteção de crédito não elimina oscilação de preço, restrição de resgate nem prazo de processamento",
+              "Olhe as condições da proteção"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a12",
+      "title": "Participação e mercado",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a12-p01",
+          "topic": "acoes",
+          "title": "Emprestar e ser sócio são papéis diferentes",
+          "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+          "macro": "MA03/MT01",
+          "script": "Uma ação representa participação numa empresa. O acionista participa dos riscos e dos resultados conforme as características de sua posição. Não tem um acordo de que receberá sempre um juro fixo, como numa regra de dívida.\n\nO preço de uma ação pode subir ou cair. Dividendos são distribuições de resultados quando realizadas; não são pagamentos fixos garantidos em todo mês. Para analisar o retorno de uma situação simplificada, precisamos considerar tanto a variação do preço quanto as distribuições recebidas.\n\nImagine que uma ação custou cem reais, pagou seis de distribuição e foi vendida por noventa e oito. O resultado bruto foi quatro reais positivos: noventa e oito mais seis menos cem. Olhar só a venda mostraria uma perda de dois e deixaria de fora o que foi recebido. Em outros casos pode haver perda mesmo após dividendos.\n\nOscilação não permite prever sozinho o próximo movimento. Um investimento ter subido no passado não garante repetição. Diversificação pode reduzir a dependência de uma única empresa, mas não assegura lucro. Aqui vamos compreender os mecanismos e as informações do enunciado; não vamos escolher ações nem criar uma competição para ganhar dinheiro real.\n\nVamos contar os movimentos. Uma participação custa cinquenta reais, distribui quatro e é vendida por quarenta e oito. O resultado bruto é dois reais positivos: quarenta e oito mais quatro menos cinquenta. Sem a distribuição, a venda produziria perda de dois. Todos os fluxos precisam ser contados uma vez.",
+          "audioScript": "[curious] Uma ação representa participação numa empresa. O acionista participa dos riscos e dos resultados conforme as características de sua posição. Não tem um acordo de que receberá sempre um juro fixo, como numa regra de dívida.\n\n[engaging, conversational voice] O preço de uma ação pode subir ou cair. Dividendos são distribuições de resultados quando realizadas; não são pagamentos fixos garantidos em todo mês. Para analisar o retorno de uma situação simplificada, precisamos considerar tanto a variação do preço quanto as distribuições recebidas.\n\n[engaging, conversational voice] Imagine que uma ação custou cem reais, pagou seis de distribuição e foi vendida por noventa e oito. O resultado bruto foi quatro reais positivos: noventa e oito mais seis menos cem. Olhar só a venda mostraria uma perda de dois e deixaria de fora o que foi recebido. Em outros casos pode haver perda mesmo após dividendos.\n\n[engaging, conversational voice] Oscilação não permite prever sozinho o próximo movimento. Um investimento ter subido no passado não garante repetição. Diversificação pode reduzir a dependência de uma única empresa, mas não assegura lucro. Aqui vamos compreender os mecanismos e as informações do enunciado; não vamos escolher ações nem criar uma competição para ganhar dinheiro real.\n\n[engaging, conversational voice] Vamos contar os movimentos. Uma participação custa cinquenta reais, distribui quatro e é vendida por quarenta e oito. O resultado bruto é dois reais positivos: quarenta e oito mais quatro menos cinquenta. Sem a distribuição, a venda produziria perda de dois. Todos os fluxos precisam ser contados uma vez.",
+          "screenDirection": "No \"Uma ação representa participação numa empresa\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"O preço de uma ação pode subir ou cair\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Imagine que uma ação custou cem reais, pagou seis de distribuição e foi vendida por noventa e oito\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Oscilação não permite prever sozinho o próximo movimento\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos contar os movimentos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Uma ação representa participação numa empresa",
+              "O preço de uma ação pode subir ou cair",
+              "Imagine que uma ação custou cem reais, pagou seis de distribuição e foi vendida por noventa e oito",
+              "Oscilação não permite prever sozinho o próximo movimento",
+              "Vamos contar os movimentos"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a12-p02",
+          "topic": "bolsa",
+          "title": "Bolsa, índices e diferentes fundos",
+          "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+          "macro": "MA03/MT02–03",
+          "script": "A bolsa organiza a negociação de ativos. No Brasil, a B3 reúne estruturas que se formaram por integrações institucionais. Bovespa e BM&F se uniram em dois mil e oito; a integração com a Cetip originou a B3 em dois mil e dezessete. O Ibovespa é um índice de referência do mercado de ações, não uma instituição nem uma garantia de desempenho de cada empresa.\n\nUm índice acompanha uma carteira definida por metodologia. Ele não é uma média simples de todas as empresas do país. Um ETF é um fundo de índice: busca acompanhar uma referência. Existem ETFs ligados a ações e também a índices de renda fixa. É preciso ler o que está dentro, não concluir a categoria apenas pela forma de negociação.\n\nFundos imobiliários investem em ativos ligados ao setor imobiliário. Fiagros se ligam às cadeias do agronegócio. BDRs são certificados negociados no Brasil que representam ativos do exterior. As características e riscos dependem do produto representado.\n\nNenhum desses nomes assegura renda mensal fixa ou lucro. Quando uma questão simplifica a categoria, identifique qual exemplo ela descreve. Para entender, faça duas perguntas: o que estou adquirindo e de que ativos depende o resultado? Nome, emissor, referência e ambiente de negociação são informações diferentes.\n\nOrganize os cartões. Separe quatro cartões: imóvel, agronegócio, carteira que segue índice e ativo do exterior representado no Brasil. Relacione FII, Fiagro, ETF e BDR. Depois acrescente B3 como ambiente institucional e Ibovespa como índice. Não confunda o lugar da negociação com o investimento.",
+          "audioScript": "[curious] A bolsa organiza a negociação de ativos. No Brasil, a B3 reúne estruturas que se formaram por integrações institucionais. Bovespa e BM&F se uniram em dois mil e oito; a integração com a Cetip originou a B3 em dois mil e dezessete. O Ibovespa é um índice de referência do mercado de ações, não uma instituição nem uma garantia de desempenho de cada empresa.\n\n[engaging, conversational voice] Um índice acompanha uma carteira definida por metodologia. Ele não é uma média simples de todas as empresas do país. Um ETF é um fundo de índice: busca acompanhar uma referência. Existem ETFs ligados a ações e também a índices de renda fixa. É preciso ler o que está dentro, não concluir a categoria apenas pela forma de negociação.\n\n[engaging, conversational voice] Fundos imobiliários investem em ativos ligados ao setor imobiliário. Fiagros se ligam às cadeias do agronegócio. BDRs são certificados negociados no Brasil que representam ativos do exterior. As características e riscos dependem do produto representado.\n\n[engaging, conversational voice] Nenhum desses nomes assegura renda mensal fixa ou lucro. Quando uma questão simplifica a categoria, identifique qual exemplo ela descreve. Para entender, faça duas perguntas: o que estou adquirindo e de que ativos depende o resultado? Nome, emissor, referência e ambiente de negociação são informações diferentes.\n\n[engaging, conversational voice] Organize os cartões. Separe quatro cartões: imóvel, agronegócio, carteira que segue índice e ativo do exterior representado no Brasil. Relacione FII, Fiagro, ETF e BDR. Depois acrescente B3 como ambiente institucional e Ibovespa como índice. Não confunda o lugar da negociação com o investimento.",
+          "screenDirection": "No \"A bolsa organiza a negociação de ativos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Um índice acompanha uma carteira definida por metodologia\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Fundos imobiliários investem em ativos ligados ao setor imobiliário\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Nenhum desses nomes assegura renda mensal fixa ou lucro\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Organize os cartões\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "A bolsa organiza a negociação de ativos",
+              "Um índice acompanha uma carteira definida por metodologia",
+              "Fundos imobiliários investem em ativos ligados ao setor imobiliário",
+              "Nenhum desses nomes assegura renda mensal fixa ou lucro",
+              "Organize os cartões"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a13",
+      "title": "Resultados e datas",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a13-p01",
+          "topic": "retorno-real",
+          "title": "Ganhar reais e ganhar poder de compra",
+          "objective": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+          "macro": "MA01/MT02–03; MA02",
+          "script": "Vamos separar três resultados. O bruto é o rendimento antes dos custos indicados. O líquido considera impostos e taxas aplicáveis no exemplo. O real compara o crescimento do dinheiro com a mudança dos preços. São três perguntas; não devemos usar os nomes como se significassem a mesma coisa.\n\nImagine cem reais que terminam em cento e dez. Se há dois reais de custos, o valor líquido é cento e oito. Se a cesta de cem passou a cento e quatro, o poder de compra líquido equivale a cento e oito dividido por um vírgula zero quatro. O ganho real líquido é aproximadamente três vírgula oitenta e cinco por cento.\n\nA fórmula do retorno real relaciona fatores: um mais o retorno nominal, dividido por um mais a inflação, menos um. Subtrair as taxas pode ser uma aproximação útil quando explicitada; não produz o resultado exato em geral.\n\nAntes de calcular, confira se os períodos coincidem e se os impostos já foram considerados. Uma comparação pode mudar se houver custos diferentes, prazo diferente ou risco que o modelo não representou. Resolver a conta não transforma a simulação numa previsão do que uma aplicação real entregará.\n\nVamos comparar os resultados. Um investimento hipotético rende dez por cento, há dois reais de custo a cada cem iniciais e a cesta sobe quatro por cento. O líquido nominal é oito por cento. O real líquido vem de um vírgula zero oito dividido por um vírgula zero quatro, menos um: cerca de três vírgula oitenta e cinco por cento.",
+          "audioScript": "[curious] Vamos separar três resultados. O bruto é o rendimento antes dos custos indicados. O líquido considera impostos e taxas aplicáveis no exemplo. O real compara o crescimento do dinheiro com a mudança dos preços. São três perguntas; não devemos usar os nomes como se significassem a mesma coisa.\n\n[engaging, conversational voice] Imagine cem reais que terminam em cento e dez. Se há dois reais de custos, o valor líquido é cento e oito. Se a cesta de cem passou a cento e quatro, o poder de compra líquido equivale a cento e oito dividido por um vírgula zero quatro. O ganho real líquido é aproximadamente três vírgula oitenta e cinco por cento.\n\n[engaging, conversational voice] A fórmula do retorno real relaciona fatores: um mais o retorno nominal, dividido por um mais a inflação, menos um. Subtrair as taxas pode ser uma aproximação útil quando explicitada; não produz o resultado exato em geral.\n\n[engaging, conversational voice] Antes de calcular, confira se os períodos coincidem e se os impostos já foram considerados. Uma comparação pode mudar se houver custos diferentes, prazo diferente ou risco que o modelo não representou. Resolver a conta não transforma a simulação numa previsão do que uma aplicação real entregará.\n\n[engaging, conversational voice] Vamos comparar os resultados. Um investimento hipotético rende dez por cento, há dois reais de custo a cada cem iniciais e a cesta sobe quatro por cento. O líquido nominal é oito por cento. O real líquido vem de um vírgula zero oito dividido por um vírgula zero quatro, menos um: cerca de três vírgula oitenta e cinco por cento.",
+          "screenDirection": "No \"Vamos separar três resultados\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Imagine cem reais que terminam em cento e dez\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"A fórmula do retorno real relaciona fatores: um mais o retorno nominal, dividido por um mais a inflação, menos um\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Antes de calcular, confira se os períodos coincidem e se os impostos já foram considerados\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Vamos comparar os resultados\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "prova2025 N1 Q17 e N3 Q12,17; elaboração matemática autoral",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Vamos separar três resultados",
+              "Imagine cem reais que terminam em cento e dez",
+              "A fórmula do retorno real relaciona fatores: um mais o retorno nominal, dividido por um mais a inflação, menos um",
+              "Antes de calcular, confira se os períodos coincidem e se os impostos já foram considerados",
+              "Vamos comparar os resultados"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a13-p02",
+          "topic": "valor-tempo",
+          "title": "Comparar valores em datas diferentes",
+          "objective": "Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.",
+          "macro": "MA01/MT02–04; MA02",
+          "script": "Cem reais hoje e cem reais daqui a um ano não ocupam a mesma posição numa decisão. Para comparar fluxos em datas diferentes, precisamos de uma data de referência e de uma taxa compatível. Também precisamos saber se a alternativa de investir existe nas condições do problema.\n\nNuma simulação sem custos, cem reais hoje a dez por cento por período equivalem a cento e dez no fim de um período. Para trazer cento e dez do futuro ao presente, dividimos pelo fator um vírgula dez. Não retiramos simplesmente dez por cento do valor futuro: isso daria noventa e nove.\n\nSe houver várias parcelas, cada uma tem sua data. Não podemos tratar o total parcelado como se tudo fosse pago no último dia. Uma linha do tempo mostra entrada, parcelas, aportes e saldo. Ela também ajuda a distinguir aportes no início e no fim do período.\n\nTaxas equivalentes compostas também exigem fatores: uma taxa de um por cento ao mês corresponde a um vírgula zero um elevado a doze, menos um, em um ano. Multiplicar por doze dá doze por cento como aproximação linear; o composto fica perto de doze vírgula sessenta e oito. Na prova, identifique o modelo pedido antes de selecionar a conta.\n\nColoque os valores na linha do tempo. Compare cem reais hoje com cento e vinte e um daqui a dois períodos sob taxa hipotética de dez por cento. Ao multiplicar cem por um vírgula dez duas vezes, chegamos a cento e vinte e um. A equivalência vale nesse modelo, que desconsidera custos e risco e supõe a alternativa disponível.",
+          "audioScript": "[curious] Cem reais hoje e cem reais daqui a um ano não ocupam a mesma posição numa decisão. Para comparar fluxos em datas diferentes, precisamos de uma data de referência e de uma taxa compatível. Também precisamos saber se a alternativa de investir existe nas condições do problema.\n\n[engaging, conversational voice] Numa simulação sem custos, cem reais hoje a dez por cento por período equivalem a cento e dez no fim de um período. Para trazer cento e dez do futuro ao presente, dividimos pelo fator um vírgula dez. Não retiramos simplesmente dez por cento do valor futuro: isso daria noventa e nove.\n\n[engaging, conversational voice] Se houver várias parcelas, cada uma tem sua data. Não podemos tratar o total parcelado como se tudo fosse pago no último dia. Uma linha do tempo mostra entrada, parcelas, aportes e saldo. Ela também ajuda a distinguir aportes no início e no fim do período.\n\n[engaging, conversational voice] Taxas equivalentes compostas também exigem fatores: uma taxa de um por cento ao mês corresponde a um vírgula zero um elevado a doze, menos um, em um ano. Multiplicar por doze dá doze por cento como aproximação linear; o composto fica perto de doze vírgula sessenta e oito. Na prova, identifique o modelo pedido antes de selecionar a conta.\n\n[engaging, conversational voice] Coloque os valores na linha do tempo. Compare cem reais hoje com cento e vinte e um daqui a dois períodos sob taxa hipotética de dez por cento. Ao multiplicar cem por um vírgula dez duas vezes, chegamos a cento e vinte e um. A equivalência vale nesse modelo, que desconsidera custos e risco e supõe a alternativa disponível.",
+          "screenDirection": "No \"Cem reais hoje e cem reais daqui a um ano não ocupam a mesma posição numa decisão\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Numa simulação sem custos, cem reais hoje a dez por cento por período equivalem a cento e dez no fim de um período\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Se houver várias parcelas, cada uma tem sua data\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Taxas equivalentes compostas também exigem fatores: uma taxa de um por cento ao mês corresponde a um vírgula zero um elevado a doze, menos um, em um ano\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Coloque os valores na linha do tempo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S15 matemática financeira; guia Visionário Matemática; aprofundamento autoral",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Cem reais hoje e cem reais daqui a um ano não ocupam a mesma posição numa decisão",
+              "Numa simulação sem custos, cem reais hoje a dez por cento por período equivalem a cento e dez no fim de um período",
+              "Se houver várias parcelas, cada uma tem sua data",
+              "Taxas equivalentes compostas também exigem fatores: uma taxa de um por cento ao mês corresponde a um vírgula zero um elevado a doze, menos um, em um ano",
+              "Coloque os valores na linha do tempo"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "olitef-arquiteto-fundamentos-a14",
+      "title": "Ler situações e continuar a preparação",
+      "delivery": "video-gravado",
+      "videoState": "a-gravar",
+      "parts": [
+        {
+          "key": "olitef-arquiteto-fundamentos-a14-p01",
+          "topic": "digital",
+          "title": "Ofertas, pressão e proteção dos dados",
+          "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+          "macro": "MA01/MT04; transversal",
+          "script": "Uma mensagem diz que uma oportunidade termina em poucos minutos. Outra promete um retorno alto, certo e sem risco. A urgência pode impedir que a gente confira informações. Aprender a parar e verificar é parte da decisão financeira, não sinal de que estamos atrasados.\n\nNuma compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor. Uma assinatura pode parecer um pagamento único. Um teste gratuito pode prever cobrança posterior. Um cupom só ajuda se o total e as condições forem melhores.\n\nNão precisamos fazer cadastro ou compra real para aprender. Vamos usar páginas fictícias e dados inventados. Senhas, códigos de confirmação e dados financeiros não devem aparecer na atividade. Se houver uma situação desconhecida, o estudante pode interromper e procurar um responsável ou canal oficial.\n\nPressão de amigos também pode influenciar escolhas. Uma resposta possível é dizer que precisa comparar ou que aquela compra não está no plano. Pedir ajuda não reduz a autoria da decisão. Nas faixas mais novas, proteção e transações continuam mediadas pelo adulto. Nos estudos para a prova, o importante é reconhecer o sinal de alerta e explicar qual verificação está faltando.\n\nConfira o custo completo. A loja A anuncia quarenta reais mais quinze de entrega. B anuncia cinquenta com entrega incluída. O segundo total é menor. Se A oferecer um cupom de cinco reais, os totais ficam iguais. Antes de cadastrar qualquer dado, a simulação já permite comparar a condição.",
+          "audioScript": "[curious] Uma mensagem diz que uma oportunidade termina em poucos minutos. Outra promete um retorno alto, certo e sem risco. A urgência pode impedir que a gente confira informações. Aprender a parar e verificar é parte da decisão financeira, não sinal de que estamos atrasados.\n\n[engaging, conversational voice] Numa compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor. Uma assinatura pode parecer um pagamento único. Um teste gratuito pode prever cobrança posterior. Um cupom só ajuda se o total e as condições forem melhores.\n\n[engaging, conversational voice] Não precisamos fazer cadastro ou compra real para aprender. Vamos usar páginas fictícias e dados inventados. Senhas, códigos de confirmação e dados financeiros não devem aparecer na atividade. Se houver uma situação desconhecida, o estudante pode interromper e procurar um responsável ou canal oficial.\n\n[engaging, conversational voice] Pressão de amigos também pode influenciar escolhas. Uma resposta possível é dizer que precisa comparar ou que aquela compra não está no plano. Pedir ajuda não reduz a autoria da decisão. Nas faixas mais novas, proteção e transações continuam mediadas pelo adulto. Nos estudos para a prova, o importante é reconhecer o sinal de alerta e explicar qual verificação está faltando.\n\n[engaging, conversational voice] Confira o custo completo. A loja A anuncia quarenta reais mais quinze de entrega. B anuncia cinquenta com entrega incluída. O segundo total é menor. Se A oferecer um cupom de cinco reais, os totais ficam iguais. Antes de cadastrar qualquer dado, a simulação já permite comparar a condição.",
+          "screenDirection": "No \"Uma mensagem diz que uma oportunidade termina em poucos minutos\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Numa compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Não precisamos fazer cadastro ou compra real para aprender\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Pressão de amigos também pode influenciar escolhas\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Confira o custo completo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Uma mensagem diz que uma oportunidade termina em poucos minutos",
+              "Numa compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor",
+              "Não precisamos fazer cadastro ou compra real para aprender",
+              "Pressão de amigos também pode influenciar escolhas",
+              "Confira o custo completo"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        },
+        {
+          "key": "olitef-arquiteto-fundamentos-a14-p02",
+          "topic": "prova",
+          "title": "Como pensar e conferir suas respostas",
+          "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+          "macro": "Transversal: MA01–MA03",
+          "script": "Antes de calcular, diga com suas palavras qual resposta está sendo pedida. Pode ser o saldo, o juro, o montante, uma instituição ou uma afirmação incorreta. As palavras não, exceto, total e no mesmo período mudam a tarefa.\n\nSepare os dados necessários e suas unidades. Escolha uma representação: grupos de objetos, tabela, linha do tempo ou expressão. Resolva e confira se o resultado responde à pergunta. Quando houver várias afirmativas, analise uma de cada vez antes de procurar a combinação nas alternativas.\n\nFaça uma estimativa para perceber erros. Um desconto não pode aumentar o preço nessa mesma etapa. Um prazo de quatro aportes não atende se ainda falta dinheiro. Num problema de rendimento, confira se novos depósitos foram contados como juros.\n\nNa prática das bibliotecas, você pode consultar explicações e tentar de novo. Num simulado, primeiro responde sem ver a solução e depois revisa os erros por assunto. São momentos diferentes. Antes de uma avaliação, confira quais recursos podem ser usados e quais apoios de acesso estão combinados. Depois da tentativa, escolha um assunto para retomar e uma situação nova para aplicar. Registrar o que ajudou a compreender é mais útil do que apenas repetir uma pontuação.\n\nVolte ao que a pergunta pede. O enunciado informa 500 reais iniciais e vinte de juros e pergunta só os juros. A resposta é vinte. Se pedisse o montante, seria 520. O método começa pela pergunta; não selecionamos uma alternativa apenas porque contém um número que apareceu na conta.",
+          "audioScript": "[curious] Antes de calcular, diga com suas palavras qual resposta está sendo pedida. Pode ser o saldo, o juro, o montante, uma instituição ou uma afirmação incorreta. As palavras não, exceto, total e no mesmo período mudam a tarefa.\n\n[engaging, conversational voice] Separe os dados necessários e suas unidades. Escolha uma representação: grupos de objetos, tabela, linha do tempo ou expressão. Resolva e confira se o resultado responde à pergunta. Quando houver várias afirmativas, analise uma de cada vez antes de procurar a combinação nas alternativas.\n\n[engaging, conversational voice] Faça uma estimativa para perceber erros. Um desconto não pode aumentar o preço nessa mesma etapa. Um prazo de quatro aportes não atende se ainda falta dinheiro. Num problema de rendimento, confira se novos depósitos foram contados como juros.\n\n[engaging, conversational voice] Na prática das bibliotecas, você pode consultar explicações e tentar de novo. Num simulado, primeiro responde sem ver a solução e depois revisa os erros por assunto. São momentos diferentes. Antes de uma avaliação, confira quais recursos podem ser usados e quais apoios de acesso estão combinados. Depois da tentativa, escolha um assunto para retomar e uma situação nova para aplicar. Registrar o que ajudou a compreender é mais útil do que apenas repetir uma pontuação.\n\n[engaging, conversational voice] Volte ao que a pergunta pede. O enunciado informa 500 reais iniciais e vinte de juros e pergunta só os juros. A resposta é vinte. Se pedisse o montante, seria 520. O método começa pela pergunta; não selecionamos uma alternativa apenas porque contém um número que apareceu na conta.",
+          "screenDirection": "No \"Antes de calcular, diga com suas palavras qual resposta está sendo pedida\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Separe os dados necessários e suas unidades\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Faça uma estimativa para perceber erros\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Na prática das bibliotecas, você pode consultar explicações e tentar de novo\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No \"Volte ao que a pergunta pede\", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].",
+          "optionalActivity": null,
+          "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+          "presentationPlan": {
+            "learnerIndependentReadingRequired": false,
+            "teacherGuidanceInAudio": false,
+            "visualBeats": [
+              "Antes de calcular, diga com suas palavras qual resposta está sendo pedida",
+              "Separe os dados necessários e suas unidades",
+              "Faça uma estimativa para perceber erros",
+              "Na prática das bibliotecas, você pode consultar explicações e tentar de novo",
+              "Volte ao que a pergunta pede"
+            ],
+            "primaryRepresentation": "diagrama, exemplo resolvido e comparação de condições",
+            "writtenAnswerRequired": false
+          }
+        }
+      ]
+    }
+  ],
+  "publicationState": "editorial-local",
+  "didacticContract": {
+    "start": "Observar base, período e variáveis antes de generalizar.",
+    "teach": "Comparar cenários, critérios e uma condição alterada; construir contraexemplos com dados.",
+    "evidence": "Justificar escolha, reconhecer informação ausente e rever a conclusão.",
+    "avoid": ["segurança verbal como prova de domínio", "retirar representação visual por idade"]
+  },
+  "illustrationCharacters": {
+    "names": ["Dedé", "Debinha"],
+    "stage": "adolescente"
+  }
+}

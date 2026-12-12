@@ -1,0 +1,2991 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-explorador-avancado",
+  "contentVersion": 2,
+  "library": {
+    "slug": "educacao-financeira-explorador-avancado",
+    "title": "Educação financeira • Explorador • Avançado",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-explorador-avancado-experiencia-cesta",
+      "contentVersion": 2,
+      "content": {
+        "title": "Dinheiro e preços em movimento",
+        "description": "Crescimento nominal precisa ser comparado à mudança de preços.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Crescimento nominal precisa ser comparado à mudança de preços.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "ageBand": "explorador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Crescimento nominal precisa ser comparado à mudança de preços.",
+              "objective": "Crescimento nominal precisa ser comparado à mudança de preços.",
+              "prerequisites": [
+                "Explicação da parte de vídeo indicada na fonte."
+              ],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-explorador-avancado-experiencia-cesta",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Crescimento nominal precisa ser comparado à mudança de preços."
+          ],
+          "prerequisiteKeys": [
+            "olitef-explorador-fundamentos-a06-p02"
+          ],
+          "trackKeys": [
+            "educacao-financeira-explorador"
+          ],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "olitef-explorador-fundamentos-a06-p02"
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes havia 20 e cada item custava 2. Depois há 22 e o mesmo item custa 3. Comparando a mesma unidade antes e depois, qual conclusão corresponde ao caso?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Antes havia 20 e cada item custava 2. Depois há 22 e o mesmo item custa 3. Comparando a mesma unidade antes e depois, qual conclusão corresponde ao caso?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            130
+                          ],
+                          "text": "Saldo: 20",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            130
+                          ],
+                          "text": "Saldo: 22",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            180
+                          ],
+                          "text": "Preço: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            180
+                          ],
+                          "text": "Preço: 3",
+                          "size": 18,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O preço não participa da comparação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O aumento do saldo sempre implica aumento do poder de compra."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Precisamos comparar produtos diferentes para descobrir."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O número de unidades nunca pode mudar."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O poder de compra diminuiu."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-2": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-3": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-4": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-5": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-cesta-caso-1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-cesta-caso-1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes havia 20 e cada item custava 2. Depois há 24 e o mesmo item custa 2. Comparando a mesma unidade antes e depois, qual conclusão corresponde ao caso?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Antes havia 20 e cada item custava 2. Depois há 24 e o mesmo item custa 2. Comparando a mesma unidade antes e depois, qual conclusão corresponde ao caso?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            130
+                          ],
+                          "text": "Saldo: 20",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            130
+                          ],
+                          "text": "Saldo: 24",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            180
+                          ],
+                          "text": "Preço: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            180
+                          ],
+                          "text": "Preço: 2",
+                          "size": 18,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O preço não participa da comparação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O aumento do saldo sempre implica aumento do poder de compra."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O número de unidades nunca pode mudar."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O poder de compra aumentou."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Precisamos comparar produtos diferentes para descobrir."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-2": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-3": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-4": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-5": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-cesta-caso-2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-cesta-caso-2"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "olitef-explorador-fundamentos-a06-p02"
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes havia 20 e cada item custava 2. Depois há 22 e o mesmo item custa 3. Comparando a mesma unidade antes e depois, qual conclusão corresponde ao caso?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Antes havia 20 e cada item custava 2. Depois há 22 e o mesmo item custa 3. Comparando a mesma unidade antes e depois, qual conclusão corresponde ao caso?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            130
+                          ],
+                          "text": "Saldo: 20",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            130
+                          ],
+                          "text": "Saldo: 22",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            180
+                          ],
+                          "text": "Preço: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            180
+                          ],
+                          "text": "Preço: 3",
+                          "size": 18,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O preço não participa da comparação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O aumento do saldo sempre implica aumento do poder de compra."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Precisamos comparar produtos diferentes para descobrir."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O número de unidades nunca pode mudar."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O poder de compra diminuiu."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-5",
+                      "explanation": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-2": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-3": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-4": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-5": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-cesta-caso-1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-cesta-caso-1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes havia 20 e cada item custava 2. Depois há 24 e o mesmo item custa 2. Comparando a mesma unidade antes e depois, qual conclusão corresponde ao caso?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Antes havia 20 e cada item custava 2. Depois há 24 e o mesmo item custa 2. Comparando a mesma unidade antes e depois, qual conclusão corresponde ao caso?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            130
+                          ],
+                          "text": "Saldo: 20",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            130
+                          ],
+                          "text": "Saldo: 24",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            180
+                          ],
+                          "text": "Preço: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            180
+                          ],
+                          "text": "Preço: 2",
+                          "size": 18,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O preço não participa da comparação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O aumento do saldo sempre implica aumento do poder de compra."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O número de unidades nunca pode mudar."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O poder de compra aumentou."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Precisamos comparar produtos diferentes para descobrir."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-2": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-3": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-4": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes.",
+                        "opcao-5": "Divida o saldo pelo preço da mesma unidade nos dois momentos e compare as quantidades equivalentes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-cesta-caso-2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-cesta-caso-2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-explorador-avancado-experiencia-liquidez",
+      "contentVersion": 2,
+      "content": {
+        "title": "O recurso chega a tempo?",
+        "description": "Uma taxa maior não resolve uma data de acesso incompatível.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Uma taxa maior não resolve uma data de acesso incompatível.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "ageBand": "explorador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Uma taxa maior não resolve uma data de acesso incompatível.",
+              "objective": "Uma taxa maior não resolve uma data de acesso incompatível.",
+              "prerequisites": [
+                "Explicação da parte de vídeo indicada na fonte."
+              ],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-explorador-avancado-experiencia-liquidez",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Uma taxa maior não resolve uma data de acesso incompatível."
+          ],
+          "prerequisiteKeys": [
+            "olitef-explorador-fundamentos-a08-p02"
+          ],
+          "trackKeys": [
+            "educacao-financeira-explorador"
+          ],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "olitef-explorador-fundamentos-a08-p02"
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O recurso é necessário após 2 rodadas. A abre após 1; B abre após 4. Uma aplicação rende mais, mas só libera o recurso depois da necessidade. Qual condição impede sua adequação?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O recurso é necessário após 2 rodadas. A abre após 1; B abre após 4. Uma aplicação rende mais, mas só libera o recurso depois da necessidade. Qual condição impede sua adequação?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Alternativa A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Alternativa B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            135
+                          ],
+                          "text": "Abre após 1 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            135
+                          ],
+                          "text": "Abre após 4 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            35,
+                            267
+                          ],
+                          "text": "Precisa após 2 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A cor da oferta decide."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O dinheiro ainda bloqueado pode ser usado para pagar."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O prazo de acesso não atende à necessidade."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A taxa maior elimina a restrição de prazo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O nome do produto elimina todos os riscos."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-2": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-3": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-4": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-5": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-liquidez-caso-1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-liquidez-caso-1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O recurso é necessário após 5 rodadas. A abre após 1; B abre após 4. Uma aplicação rende mais, mas só libera o recurso depois da necessidade. Qual condição impede sua adequação?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O recurso é necessário após 5 rodadas. A abre após 1; B abre após 4. Uma aplicação rende mais, mas só libera o recurso depois da necessidade. Qual condição impede sua adequação?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Alternativa A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Alternativa B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            135
+                          ],
+                          "text": "Abre após 1 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            135
+                          ],
+                          "text": "Abre após 4 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            35,
+                            267
+                          ],
+                          "text": "Precisa após 5 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O nome do produto elimina todos os riscos."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A taxa maior elimina a restrição de prazo."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O dinheiro ainda bloqueado pode ser usado para pagar."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O prazo de acesso não atende à necessidade."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A cor da oferta decide."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-2": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-3": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-4": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-5": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-liquidez-caso-2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-liquidez-caso-2"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "olitef-explorador-fundamentos-a08-p02"
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O recurso é necessário após 2 rodadas. A abre após 1; B abre após 4. Uma aplicação rende mais, mas só libera o recurso depois da necessidade. Qual condição impede sua adequação?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O recurso é necessário após 2 rodadas. A abre após 1; B abre após 4. Uma aplicação rende mais, mas só libera o recurso depois da necessidade. Qual condição impede sua adequação?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Alternativa A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Alternativa B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            135
+                          ],
+                          "text": "Abre após 1 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            135
+                          ],
+                          "text": "Abre após 4 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            35,
+                            267
+                          ],
+                          "text": "Precisa após 2 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A cor da oferta decide."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O dinheiro ainda bloqueado pode ser usado para pagar."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O prazo de acesso não atende à necessidade."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A taxa maior elimina a restrição de prazo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O nome do produto elimina todos os riscos."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-2": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-3": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-4": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-5": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-liquidez-caso-1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-liquidez-caso-1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O recurso é necessário após 5 rodadas. A abre após 1; B abre após 4. Uma aplicação rende mais, mas só libera o recurso depois da necessidade. Qual condição impede sua adequação?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O recurso é necessário após 5 rodadas. A abre após 1; B abre após 4. Uma aplicação rende mais, mas só libera o recurso depois da necessidade. Qual condição impede sua adequação?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Alternativa A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Alternativa B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            135
+                          ],
+                          "text": "Abre após 1 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            135
+                          ],
+                          "text": "Abre após 4 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            35,
+                            267
+                          ],
+                          "text": "Precisa após 5 rodadas",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O nome do produto elimina todos os riscos."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A taxa maior elimina a restrição de prazo."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O dinheiro ainda bloqueado pode ser usado para pagar."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O prazo de acesso não atende à necessidade."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A cor da oferta decide."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-2": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-3": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-4": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso.",
+                        "opcao-5": "Liquidez e prazo precisam atender à data de uso; retorno anunciado não antecipa o acesso."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-liquidez-caso-2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-liquidez-caso-2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-explorador-avancado-experiencia-ofertas",
+      "contentVersion": 2,
+      "content": {
+        "title": "O preço que aparece e o total",
+        "description": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "ageBand": "explorador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+              "objective": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+              "prerequisites": [
+                "Explicação da parte de vídeo indicada na fonte."
+              ],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-explorador-avancado-experiencia-ofertas",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir."
+          ],
+          "prerequisiteKeys": [
+            "olitef-explorador-fundamentos-a03-p01"
+          ],
+          "trackKeys": [
+            "educacao-financeira-explorador"
+          ],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "olitef-explorador-fundamentos-a03-p01"
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "São necessários 1 itens. A oferece 2 por 6, mais 2 de entrega. B oferece 1 por 4, mais 0 de entrega. Qual oferta tem o menor gasto para atender à necessidade deste caso, incluindo a entrega?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "São necessários 1 itens. A oferece 2 por 6, mais 2 de entrega. B oferece 1 por 4, mais 0 de entrega. Qual oferta tem o menor gasto para atender à necessidade deste caso, incluindo a entrega?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            130
+                          ],
+                          "text": "Quantidade: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            130
+                          ],
+                          "text": "Quantidade: 1",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            180
+                          ],
+                          "text": "Custo: 8",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            180
+                          ],
+                          "text": "Custo: 4",
+                          "size": 18,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "B"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Nenhuma quantidade foi informada."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A entrega não precisa entrar na conta."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A menor etiqueta sempre decide."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O menor preço unitário sempre decide."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-2": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-3": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-4": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-5": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-ofertas-caso-1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-ofertas-caso-1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "São necessários 3 itens. A oferece 2 por 6, mais 2 de entrega. B oferece 1 por 4, mais 0 de entrega. Qual oferta tem o menor gasto para atender à necessidade deste caso, incluindo a entrega?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "São necessários 3 itens. A oferece 2 por 6, mais 2 de entrega. B oferece 1 por 4, mais 0 de entrega. Qual oferta tem o menor gasto para atender à necessidade deste caso, incluindo a entrega?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            130
+                          ],
+                          "text": "Quantidade: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            130
+                          ],
+                          "text": "Quantidade: 1",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            180
+                          ],
+                          "text": "Custo: 8",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            180
+                          ],
+                          "text": "Custo: 4",
+                          "size": 18,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O menor preço unitário sempre decide."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A entrega não precisa entrar na conta."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A menor etiqueta sempre decide."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "B"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Nenhuma quantidade foi informada."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-2": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-3": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-4": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-5": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-ofertas-caso-2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-ofertas-caso-2"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "olitef-explorador-fundamentos-a03-p01"
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "São necessários 1 itens. A oferece 2 por 6, mais 2 de entrega. B oferece 1 por 4, mais 0 de entrega. Qual oferta tem o menor gasto para atender à necessidade deste caso, incluindo a entrega?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "São necessários 1 itens. A oferece 2 por 6, mais 2 de entrega. B oferece 1 por 4, mais 0 de entrega. Qual oferta tem o menor gasto para atender à necessidade deste caso, incluindo a entrega?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            130
+                          ],
+                          "text": "Quantidade: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            130
+                          ],
+                          "text": "Quantidade: 1",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            180
+                          ],
+                          "text": "Custo: 8",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            180
+                          ],
+                          "text": "Custo: 4",
+                          "size": 18,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "B"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Nenhuma quantidade foi informada."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A entrega não precisa entrar na conta."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A menor etiqueta sempre decide."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O menor preço unitário sempre decide."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-2": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-3": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-4": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-5": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-ofertas-caso-1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-ofertas-caso-1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "São necessários 3 itens. A oferece 2 por 6, mais 2 de entrega. B oferece 1 por 4, mais 0 de entrega. Qual oferta tem o menor gasto para atender à necessidade deste caso, incluindo a entrega?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "São necessários 3 itens. A oferece 2 por 6, mais 2 de entrega. B oferece 1 por 4, mais 0 de entrega. Qual oferta tem o menor gasto para atender à necessidade deste caso, incluindo a entrega?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Situação A",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Situação B",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            130
+                          ],
+                          "text": "Quantidade: 2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            130
+                          ],
+                          "text": "Quantidade: 1",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            180
+                          ],
+                          "text": "Custo: 8",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            180
+                          ],
+                          "text": "Custo: 4",
+                          "size": 18,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O menor preço unitário sempre decide."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A entrega não precisa entrar na conta."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A menor etiqueta sempre decide."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "B"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Nenhuma quantidade foi informada."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-2": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-3": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-4": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso.",
+                        "opcao-5": "Compare pacotes inteiros necessários e frete por pedido; comprar sobra não reduz automaticamente o desembolso."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-ofertas-caso-2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-ofertas-caso-2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-explorador-avancado-experiencia-contratos",
+      "contentVersion": 2,
+      "content": {
+        "title": "Emprestar ou participar?",
+        "description": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "ageBand": "explorador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+              "objective": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+              "prerequisites": [
+                "Explicação da parte de vídeo indicada na fonte."
+              ],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-explorador-avancado-experiencia-contratos",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Uma dívida e uma participação criam relações diferentes; resultado não é promessa."
+          ],
+          "prerequisiteKeys": [
+            "olitef-explorador-fundamentos-a12-p01"
+          ],
+          "trackKeys": [
+            "educacao-financeira-explorador"
+          ],
+          "stage": "practice"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "olitef-explorador-fundamentos-a12-p01"
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão de participação vale 5. Em trajetórias diferentes, pode valer 4 ou 6. Se o preço de uma participação subir em uma trajetória, o que é possível concluir?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O cartão de participação vale 5. Em trajetórias diferentes, pode valer 4 ou 6. Se o preço de uma participação subir em uma trajetória, o que é possível concluir?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Empréstimo",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Participação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            142
+                          ],
+                          "text": "Regra de devolução",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            142
+                          ],
+                          "text": "Valor pode mudar",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "É impossível haver uma queda."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O próximo preço será obrigatoriamente maior."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Toda participação paga igual todo mês."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A alta ocorreu nesse caso; ela não garante outra alta."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Virou uma dívida de retorno fixo."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-2": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-3": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-4": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-5": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-contratos-caso-1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-contratos-caso-1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão de participação vale 6. Em trajetórias diferentes, pode valer 3 ou 7. Se o preço de uma participação subir em uma trajetória, o que é possível concluir?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O cartão de participação vale 6. Em trajetórias diferentes, pode valer 3 ou 7. Se o preço de uma participação subir em uma trajetória, o que é possível concluir?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Empréstimo",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Participação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            142
+                          ],
+                          "text": "Regra de devolução",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            142
+                          ],
+                          "text": "Valor pode mudar",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A alta ocorreu nesse caso; ela não garante outra alta."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Toda participação paga igual todo mês."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O próximo preço será obrigatoriamente maior."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Virou uma dívida de retorno fixo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "É impossível haver uma queda."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-2": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-3": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-4": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-5": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-contratos-caso-2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-contratos-caso-2"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "professional",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [
+              "olitef-explorador-fundamentos-a12-p01"
+            ],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."
+            ],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão de participação vale 5. Em trajetórias diferentes, pode valer 4 ou 6. Se o preço de uma participação subir em uma trajetória, o que é possível concluir?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O cartão de participação vale 5. Em trajetórias diferentes, pode valer 4 ou 6. Se o preço de uma participação subir em uma trajetória, o que é possível concluir?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Empréstimo",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Participação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            142
+                          ],
+                          "text": "Regra de devolução",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            142
+                          ],
+                          "text": "Valor pode mudar",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "É impossível haver uma queda."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O próximo preço será obrigatoriamente maior."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Toda participação paga igual todo mês."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A alta ocorreu nesse caso; ela não garante outra alta."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Virou uma dívida de retorno fixo."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-2": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-3": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-4": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-5": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-1"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-contratos-caso-1",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-contratos-caso-1"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão de participação vale 6. Em trajetórias diferentes, pode valer 3 ou 7. Se o preço de uma participação subir em uma trajetória, o que é possível concluir?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O cartão de participação vale 6. Em trajetórias diferentes, pode valer 3 ou 7. Se o preço de uma participação subir em uma trajetória, o que é possível concluir?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            20,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [
+                            340,
+                            30
+                          ],
+                          "width": 240,
+                          "height": 210,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            75
+                          ],
+                          "text": "Empréstimo",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            75
+                          ],
+                          "text": "Participação",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            40,
+                            142
+                          ],
+                          "text": "Regra de devolução",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [
+                            360,
+                            142
+                          ],
+                          "text": "Valor pode mudar",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A alta ocorreu nesse caso; ela não garante outra alta."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Toda participação paga igual todo mês."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O próximo preço será obrigatoriamente maior."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Virou uma dívida de retorno fixo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "É impossível haver uma queda."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-2": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-3": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-4": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas.",
+                        "opcao-5": "Uma observação não cria uma promessa de retorno futuro; dívida e participação têm relações distintas."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "criterio-2"
+                ],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "problemFamilyKey": "olitef-explorador-avancado-experiencia-contratos-caso-2",
+                  "purpose": "guided-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-avancado-experiencia-contratos-caso-2"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

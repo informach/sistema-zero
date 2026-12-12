@@ -23,9 +23,70 @@ const common = {
   description: z.string().trim().min(1).max(4_000),
 }
 
+const illustrationPoint = z
+  .tuple([z.number().finite().min(0).max(1000), z.number().finite().min(0).max(1000)])
+  .readonly()
+const illustrationColor = z.enum([
+  'ink',
+  'primary',
+  'teal',
+  'amber',
+  'blue',
+  'violet',
+  'green',
+  'red',
+  'paper',
+])
+const illustrationStyle = { color: illustrationColor, outline: z.boolean() }
+/** Primitivas públicas: sem HTML, caminhos SVG arbitrários, URLs, eventos ou gabarito. */
+export const ActivityIllustrationElementSchema = z
+  .discriminatedUnion('shape', [
+    z.strictObject({
+      shape: z.literal('circle'),
+      center: illustrationPoint,
+      radius: z.number().finite().positive().max(500),
+      ...illustrationStyle,
+    }),
+    z.strictObject({
+      shape: z.literal('rect'),
+      origin: illustrationPoint,
+      width: z.number().finite().positive().max(1000),
+      height: z.number().finite().positive().max(1000),
+      ...illustrationStyle,
+    }),
+    z.strictObject({
+      shape: z.literal('polygon'),
+      points: z.array(illustrationPoint).min(3).max(24).readonly(),
+      ...illustrationStyle,
+    }),
+    z.strictObject({
+      shape: z.literal('line'),
+      points: z.array(illustrationPoint).min(2).max(40).readonly(),
+      color: illustrationColor,
+      dashed: z.boolean(),
+    }),
+    z.strictObject({
+      shape: z.literal('text'),
+      origin: illustrationPoint,
+      text: z.string().trim().min(1).max(100),
+      size: z.number().int().min(12).max(60),
+      color: illustrationColor,
+    }),
+  ])
+  .readonly()
+
 /** Dados de desenho públicos, sem HTML, scripts, URLs ou marcação de resposta. */
 export const ActivityInteractionFigureSchema = z
   .discriminatedUnion('kind', [
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('illustration'),
+        width: z.number().int().min(200).max(1000),
+        height: z.number().int().min(150).max(1000),
+        elements: z.array(ActivityIllustrationElementSchema).min(1).max(256).readonly(),
+      })
+      .readonly(),
     z
       .strictObject({
         ...common,
@@ -89,6 +150,32 @@ export const ActivityInteractionFigureSchema = z
       .readonly(),
   ])
   .superRefine((figure, ctx) => {
+    if (figure.kind === 'illustration') {
+      for (const [index, element] of figure.elements.entries()) {
+        const points =
+          'points' in element
+            ? element.points
+            : 'center' in element
+              ? [element.center]
+              : [element.origin]
+        const outside =
+          points.some(([x, y]) => x > figure.width || y > figure.height) ||
+          (element.shape === 'rect' &&
+            (element.origin[0] + element.width > figure.width ||
+              element.origin[1] + element.height > figure.height)) ||
+          (element.shape === 'circle' &&
+            (element.center[0] - element.radius < 0 ||
+              element.center[1] - element.radius < 0 ||
+              element.center[0] + element.radius > figure.width ||
+              element.center[1] + element.radius > figure.height))
+        if (outside)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['elements', index],
+            message: 'O desenho precisa caber na área da ilustração.',
+          })
+      }
+    }
     if (
       figure.kind === 'graph' &&
       figure.series.some((series) =>

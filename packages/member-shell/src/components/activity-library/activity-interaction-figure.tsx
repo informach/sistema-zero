@@ -15,7 +15,9 @@ export function ActivityInteractionFigureView({
   return (
     <figure className="space-y-4 rounded-3xl border-2 border-border bg-card p-4 sm:p-5">
       <figcaption className="sz-display text-xl font-semibold">{figure.title}</figcaption>
-      {figure.kind === 'graph' ? (
+      {figure.kind === 'illustration' ? (
+        <Illustration figure={figure} id={id} />
+      ) : figure.kind === 'graph' ? (
         <Graph figure={figure} id={id} />
       ) : (
         <>
@@ -63,6 +65,104 @@ export function ActivityInteractionFigureView({
         </>
       )}
     </figure>
+  )
+}
+
+const illustrationColors = {
+  ink: '#20334b',
+  primary: 'var(--primary)',
+  teal: '#0b6b74',
+  amber: '#a34a00',
+  blue: '#1b5cf3',
+  violet: '#7036a7',
+  green: '#0b7a3e',
+  red: '#a3271f',
+  paper: '#fafbf7',
+} as const
+
+function Illustration({
+  figure,
+  id,
+}: Readonly<{ figure: Extract<ActivityInteractionFigure, { kind: 'illustration' }>; id: string }>) {
+  return (
+    <>
+      <svg
+        viewBox={`0 0 ${figure.width} ${figure.height}`}
+        role="img"
+        aria-labelledby={`${id}-title ${id}-description`}
+        className="mx-auto block w-full max-w-3xl overflow-hidden rounded-2xl bg-[#fafbf7]"
+      >
+        <title id={`${id}-title`}>{figure.title}</title>
+        <desc id={`${id}-description`}>{figure.description}</desc>
+        {figure.elements.map((element, index) => {
+          const color = illustrationColors[element.color]
+          const key = `element-${index}`
+          if (element.shape === 'text')
+            return (
+              <text
+                key={key}
+                x={element.origin[0]}
+                y={element.origin[1]}
+                fill={color}
+                fontSize={element.size}
+                fontWeight="700"
+                fontFamily="inherit"
+              >
+                {element.text}
+              </text>
+            )
+          if (element.shape === 'line')
+            return (
+              <polyline
+                key={key}
+                points={element.points.map(([x, y]) => `${x},${y}`).join(' ')}
+                fill="none"
+                stroke={color}
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray={element.dashed ? '8 6' : undefined}
+              />
+            )
+          const style = { fill: element.outline ? 'none' : color, stroke: color, strokeWidth: 3 }
+          if (element.shape === 'circle')
+            return (
+              <circle
+                key={key}
+                cx={element.center[0]}
+                cy={element.center[1]}
+                r={element.radius}
+                {...style}
+              />
+            )
+          if (element.shape === 'rect')
+            return (
+              <rect
+                key={key}
+                x={element.origin[0]}
+                y={element.origin[1]}
+                width={element.width}
+                height={element.height}
+                {...style}
+              />
+            )
+          return (
+            <polygon
+              key={key}
+              points={element.points.map(([x, y]) => `${x},${y}`).join(' ')}
+              strokeLinejoin="round"
+              {...style}
+            />
+          )
+        })}
+      </svg>
+      <details className="rounded-2xl border border-border p-3 text-sm">
+        <summary className="min-h-11 cursor-pointer content-center font-semibold focus-visible:outline-2 focus-visible:outline-ring">
+          Ou ler a descrição do desenho
+        </summary>
+        <p className="mt-2 whitespace-pre-line leading-relaxed">{figure.description}</p>
+      </details>
+    </>
   )
 }
 

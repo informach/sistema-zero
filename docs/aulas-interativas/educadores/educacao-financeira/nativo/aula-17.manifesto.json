@@ -1,0 +1,72 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador-educadores",
+  "lessonSlug": "educacao-financeira-realizador-educadores-aula-17",
+  "title": "Ensinar as contas financeiras / Ensinar economia e instrumentos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Ensinar as contas financeiras\n\nExpor dados, unidade, base, período e conferência.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a03-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Ensinar economia e instrumentos\n\nDistinguir instituição, indicador, contrato e ativo.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-educadores-a03-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Ensinar as contas financeiras",
+      "objective": "Expor dados, unidade, base, período e conferência.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1",
+        "ponte-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Ensinar economia e instrumentos",
+      "objective": "Distinguir instituição, indicador, contrato e ativo.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2",
+        "ponte-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    }
+  ]
+}

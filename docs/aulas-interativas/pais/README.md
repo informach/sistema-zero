@@ -1,5 +1,7 @@
 # Para pais
 
+[Educação financeira para pais e responsáveis](educacao-financeira/README.md): 14 aulas financeiras compartilhadas e seis aulas próprias de acompanhamento, com consulta ilustrada e 36 casos de mediação em três dificuldades.
+
 Cursos feitos para os responsáveis, na área dos pais do Kids (**Cursos para pais**). No Admin, o curso tem audiência Kids e **Para quem: Pais**: fica fora da Jornada e do catálogo da criança, não dá XP nem moedas, é só gravado e não usa Estúdio nem Pinta (vídeo, texto, quiz, materiais e certificado funcionam).
 
 | Curso | Aulas | Materiais e roteiros | Apostila |

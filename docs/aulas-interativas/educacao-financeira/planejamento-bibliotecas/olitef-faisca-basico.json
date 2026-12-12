@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "olitef-faisca-basico",
+  "title": "Educação financeira • Faísca • Básico",
+  "internalAlignment": "OLITEF2027",
+  "state": "proposta-editorial-sem-publicacao",
+  "ageBand": "faisca",
+  "difficultyWithinBand": "basic",
+  "examLevelDeterminedBy": "matricula-escolar",
+  "existingActivityReferences": [],
+  "coverageTopics": [
+    "dinheiro",
+    "pagamentos",
+    "necessidades",
+    "orcamento",
+    "precos",
+    "metas",
+    "poupar",
+    "risco",
+    "renda-fixa",
+    "titulos-publicos",
+    "acoes",
+    "bolsa"
+  ],
+  "gapsNeedAuthoring": [
+    "dinheiro e sistema financeiro",
+    "Selic e PIB",
+    "produtos e garantias em profundidade própria da faixa"
+  ],
+  "note": "A presença na curadoria não confirma disponibilidade publicada nem cobertura integral. Revisar os itens e sua relação com o curso antes de importar; fontes com soluções não são conteúdo público.",
+  "authoringState": "sem-atividade-financeira-ja-curada-para-este-recorte"
+}

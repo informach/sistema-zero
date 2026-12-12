@@ -1,0 +1,72 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-faisca",
+  "lessonSlug": "educacao-financeira-faisca-aula-6",
+  "title": "Conhecer uma participação",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um valor que pode mudar\n\nPerceber que o valor de uma participação pode aumentar ou diminuir.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a06-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O lugar da negociação\n\nDistinguir o que é negociado do ambiente organizado de negociação.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a06-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um valor que pode mudar",
+      "objective": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-1",
+        "ponte-1"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-1"
+        ]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O lugar da negociação",
+      "objective": "Distinguir o que é negociado do ambiente organizado de negociação.",
+      "intent": "explanation",
+      "blockKeys": [
+        "video-2",
+        "ponte-2"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "video-2"
+        ]
+      }
+    }
+  ]
+}
