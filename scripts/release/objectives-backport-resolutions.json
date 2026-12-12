@@ -225,5 +225,22 @@
       }
     ],
     "commit": "502a359a9810284ef710e43dd93d1f5ebf528761"
+  },
+  {
+    "commit": "eacea458c4610a12646da8efb3dcb84124b9fd8e",
+    "reason": "Conserva a abertura de aulas e as permissões atuais de produção. Acrescenta apenas os dois serviços privados de namespace e análise Python aos imports, mantendo a injeção do próprio commit.",
+    "files": [
+      {
+        "path": "packages/members/src/composition-root.ts",
+        "sourceKind": "conflict",
+        "sourceBlob": "933bcffacee7a537172ef8efccd3565616176340",
+        "substitutions": [
+          {
+            "before": "<<<<<<< HEAD\nimport { OpenLessonStudioService } from './application/studio/open-lesson-studio.service'\n=======\nimport { PythonObjectiveNamespaceService } from './application/studio/python-objective-namespace.service'\nimport { PythonObjectiveSourceAnalysisService } from './application/studio/python-objective-source-analysis.service'\n>>>>>>> eacea458c (feat(objectives): bind Python lesson grading to protected section references)",
+            "after": "import { OpenLessonStudioService } from './application/studio/open-lesson-studio.service'\nimport { PythonObjectiveNamespaceService } from './application/studio/python-objective-namespace.service'\nimport { PythonObjectiveSourceAnalysisService } from './application/studio/python-objective-source-analysis.service'"
+          }
+        ]
+      }
+    ]
   }
 ]
