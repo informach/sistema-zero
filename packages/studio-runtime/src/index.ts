@@ -103,6 +103,7 @@ import {
   isPythonSourcePath,
   type PythonSourceJobNamespace,
 } from './python-source-requests'
+import { fetchWithRuntimeTokens, isRuntimeAuthorized, runtimeTokens } from './runtime-auth'
 
 export class ProBuildSandbox extends Sandbox {
   enableInternet = false
@@ -137,6 +138,8 @@ export interface Env {
   ThreeDCheckSandbox?: DurableObjectNamespace<ThreeDCheckSandbox>
   BUILD_RATE_LIMITER: RateLimitBinding
   INTERNAL_TOKEN: string
+  /** Temporary second key; remove after all callers retire their previous deployment. */
+  INTERNAL_TOKEN_NEXT?: string
   PRO_ARTIFACTS: PublicationBucket
   PUBLICATION_AUTHORIZATION_URL?: string
   PUBLICATION_AUTHORIZATION_ADULT_URL?: string
@@ -167,7 +170,12 @@ export function createStudioRuntimeHandler(
 ): ExportedHandler<Env> {
   const pythonRegistry = createPythonRuntimeConfigurationLoader()
   let authorization:
-    | { endpointsKey: string; token: string; check: (playId: string) => Promise<boolean> }
+    | {
+        endpointsKey: string
+        token: string
+        nextToken?: string
+        check: (playId: string) => Promise<boolean>
+      }
     | undefined
   return {
     async scheduled(_event, env, ctx) {
@@ -186,13 +194,17 @@ export function createStudioRuntimeHandler(
       for (const cleanupURL of [env.PUBLICATION_CLEANUP_URL, env.PUBLICATION_CLEANUP_ADULT_URL]) {
         if (!cleanupURL || !env.INTERNAL_TOKEN) continue
         ctx.waitUntil(
-          fetch(cleanupURL, {
-            method: 'POST',
-            // Never follow a redirect carrying the service credential; Workers supports manual.
-            redirect: 'manual',
-            headers: { Authorization: `Bearer ${env.INTERNAL_TOKEN}` },
-            signal: AbortSignal.timeout(60_000),
-          }).then(async (response) => {
+          fetchWithRuntimeTokens(
+            cleanupURL,
+            {
+              method: 'POST',
+              // Never follow a redirect carrying the service credential; Workers supports manual.
+              redirect: 'manual',
+              headers: { Authorization: `Bearer ${env.INTERNAL_TOKEN}` },
+              signal: AbortSignal.timeout(60_000),
+            },
+            runtimeTokens(env.INTERNAL_TOKEN, env.INTERNAL_TOKEN_NEXT),
+          ).then(async (response) => {
             await response.body?.cancel()
             if (!response.ok)
               throw new Error(`Publication cleanup pending (${response.status}): ${cleanupURL}`)
@@ -294,7 +306,7 @@ export function createStudioRuntimeHandler(
       }
       if (isPythonInternalPath(url.pathname)) {
         // Authentication precedes reading either JSON metadata or learner binary streams.
-        if (!isAuthorized(request, env.INTERNAL_TOKEN))
+        if (!isRuntimeAuthorized(request, env.INTERNAL_TOKEN, env.INTERNAL_TOKEN_NEXT))
           return json({ ok: false, code: 'INVALID_REQUEST', message: 'Não autorizado.' }, 401)
         if (isPythonSdkPath(url.pathname)) {
           const jobs = env.PythonSdkCurationJobs,
@@ -536,12 +548,19 @@ export function createStudioRuntimeHandler(
         if (
           !authorization ||
           authorization.endpointsKey !== endpointsKey ||
-          authorization.token !== env.INTERNAL_TOKEN
+          authorization.token !== env.INTERNAL_TOKEN ||
+          authorization.nextToken !== env.INTERNAL_TOKEN_NEXT
         ) {
           authorization = {
             endpointsKey,
             token: env.INTERNAL_TOKEN,
-            check: createPublicationAuthorizer(authorizationEndpoints, env.INTERNAL_TOKEN),
+            nextToken: env.INTERNAL_TOKEN_NEXT,
+            check: createPublicationAuthorizer(
+              authorizationEndpoints,
+              env.INTERNAL_TOKEN,
+              fetch,
+              env.INTERNAL_TOKEN_NEXT,
+            ),
           }
         }
         try {
@@ -568,7 +587,7 @@ export function createStudioRuntimeHandler(
       ) {
         return json({ ok: false, code: 'INVALID_REQUEST', message: 'Rota não encontrada.' }, 404)
       }
-      if (!isAuthorized(request, env.INTERNAL_TOKEN)) {
+      if (!isRuntimeAuthorized(request, env.INTERNAL_TOKEN, env.INTERNAL_TOKEN_NEXT)) {
         return json({ ok: false, code: 'INVALID_REQUEST', message: 'Não autorizado.' }, 401)
       }
 
@@ -1281,18 +1300,6 @@ function checkJson(body: ProjectCheckResponse, status = 200): Response {
 function capOutput(output: string): string {
   const limit = 20_000
   return output.length <= limit ? output : `${output.slice(0, limit)}\n… saída reduzida`
-}
-
-function isAuthorized(request: Request, expected: string): boolean {
-  if (!expected) return false
-  const header = request.headers.get('authorization') ?? ''
-  const provided = header.startsWith('Bearer ') ? header.slice(7) : ''
-  if (provided.length !== expected.length) return false
-  let different = 0
-  for (let index = 0; index < expected.length; index += 1) {
-    different |= provided.charCodeAt(index) ^ expected.charCodeAt(index)
-  }
-  return different === 0
 }
 
 function json(
