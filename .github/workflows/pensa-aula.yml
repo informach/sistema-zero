@@ -2,7 +2,7 @@ name: Pensa — bloco de aula
 on:
   workflow_dispatch:
   push:
-    branches: [staging]
+    branches: [staging, qa/pensa-aula-20261211]
     paths:
       - 'packages/pensa/**'
       - 'packages/member-shell/**'
