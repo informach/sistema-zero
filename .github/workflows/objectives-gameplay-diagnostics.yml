@@ -14,17 +14,33 @@ on:
       image_sha:
         description: SHA da imagem preservada
         required: true
+      native_image:
+        description: Usar a imagem qualificada também nos SDKs nativos
+        type: boolean
+        default: false
+      qualification:
+        description: Matriz completa da candidata (20 amostras corretas e 3 por controle)
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
 jobs:
   diagnostics:
+    name: gameplay (${{ matrix.scenario }}, ${{ inputs.qualification && matrix.samples || 1 }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        scenario: [correto, renomeada, sem-memoria, sem-decisao, sem-movimento]
+        include:
+          - { scenario: correto, samples: 20 }
+          - { scenario: renomeada, samples: 3 }
+          - { scenario: sem-memoria, samples: 3 }
+          - { scenario: sem-decisao, samples: 3 }
+          - { scenario: sem-movimento, samples: 3 }
+    env:
+      IMAGE_DIRECTORY: ${{ inputs.native_image && '.cache/studio-runtime-image' || '.cache/runtime-image' }}
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -33,28 +49,38 @@ jobs:
       - run: bun install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
-          name: runtime-performance-image-${{ inputs.image_sha || 'be7ad3dde5f43765872c8f7f471306738123b82b' }}
+          name: ${{ inputs.native_image && 'studio-runtime-image' || 'runtime-performance-image' }}-${{ inputs.image_sha || 'be7ad3dde5f43765872c8f7f471306738123b82b' }}
           run-id: ${{ inputs.image_run || '48962936385' }}
           github-token: ${{ github.token }}
-          path: .cache/runtime-image
+          path: ${{ env.IMAGE_DIRECTORY }}
       - name: Conferir imagem e origem; execução somente no GitHub
         env:
           IMAGE_SHA: ${{ inputs.image_sha || 'be7ad3dde5f43765872c8f7f471306738123b82b' }}
+          NATIVE_IMAGE: ${{ inputs.native_image }}
         run: |
           set -euo pipefail
-          test "$(cat .cache/runtime-image/source-sha.txt)" = "$IMAGE_SHA"
+          test "$(cat "$IMAGE_DIRECTORY/source-sha.txt")" = "$IMAGE_SHA"
           git fetch --no-tags --depth=1 origin "$IMAGE_SHA"
           git diff --exit-code "$IMAGE_SHA" HEAD -- packages/studio-runtime/runtime packages/studio-runtime/Dockerfile
-          sha256sum --check .cache/runtime-image/SHA256SUMS
-          gzip -dc .cache/runtime-image/image.tar.gz | docker image load
-          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat .cache/runtime-image/image-id.txt)"
+          sha256sum --check "$IMAGE_DIRECTORY/SHA256SUMS"
+          if [ "$NATIVE_IMAGE" = true ]; then
+            gzip -dc "$IMAGE_DIRECTORY/runtime-image.tar.gz" | docker image load
+          else
+            gzip -dc "$IMAGE_DIRECTORY/image.tar.gz" | docker image load
+          fi
+          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat "$IMAGE_DIRECTORY/image-id.txt")"
       - name: Preservar diagnóstico antes de exigir o resultado
         env:
           SCENARIO: ${{ matrix.scenario }}
+          NATIVE_IMAGE: ${{ inputs.native_image }}
         run: |
-          export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/runtime-image/image-id.txt)"
-          export STUDIO_BASELINE_IMAGE="$(cat .cache/runtime-image/baseline-image-id.txt)"
-          bun packages/studio-runtime/tests/jardim-performance-image.ts "$SCENARIO" 1
+          export STUDIO_PERFORMANCE_IMAGE="$(cat "$IMAGE_DIRECTORY/image-id.txt")"
+          if [ "$NATIVE_IMAGE" = true ]; then
+            export STUDIO_COMPARE_BASELINE=off
+          else
+            export STUDIO_BASELINE_IMAGE="$(cat "$IMAGE_DIRECTORY/baseline-image-id.txt")"
+          fi
+          bun packages/studio-runtime/tests/jardim-performance-image.ts "$SCENARIO" '${{ inputs.qualification && matrix.samples || 1 }}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

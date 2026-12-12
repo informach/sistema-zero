@@ -13,7 +13,9 @@ assert(Number.isSafeInteger(count) && count >= 1 && count <= 20)
 const image = process.env.STUDIO_PERFORMANCE_IMAGE
 assert(image && /^sha256:[a-f0-9]{64}$/.test(image), 'Pin the exact qualified image')
 const baselineImage = process.env.STUDIO_BASELINE_IMAGE
-assert(baselineImage && /^sha256:[a-f0-9]{64}$/.test(baselineImage), 'Pin the rebuilt baseline')
+const compareBaseline = process.env.STUDIO_COMPARE_BASELINE !== 'off'
+if (compareBaseline)
+  assert(baselineImage && /^sha256:[a-f0-9]{64}$/.test(baselineImage), 'Pin the rebuilt baseline')
 const directory = resolve(root, `.cache/jardim-check-3d-${scenario}`)
 const prepare = Bun.spawn(
   ['bun', 'docs/aulas-interativas-tecnico/qa/jardim-browser.ts', '3d', scenario, '--prepare-only'],
@@ -37,9 +39,9 @@ assert(typeof uid === 'number' && typeof gid === 'number', 'Linux qualification 
 const samples = []
 await mkdir(resolve(root, '.cache/runtime-performance'), { recursive: true })
 for (let sample = 0; sample < count; sample++) {
-  const paired = sample < 4
+  const paired = compareBaseline && sample < 4
   const pair = [
-    ['baseline', baselineImage],
+    ['baseline', baselineImage ?? image],
     ['candidate', image],
   ] as const
   const ordered = sample % 2 === 0 ? pair : [pair[1], pair[0]]
