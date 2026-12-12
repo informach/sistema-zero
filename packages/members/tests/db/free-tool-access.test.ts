@@ -247,17 +247,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         updatedBy: source.authorizerAccountId,
         updatedAt: clock(),
       })
-      const reader = new DrizzleFreeToolAccessReader(db(), clock),
-        facts = await reader.read(
-          source,
-          {
-            resource: { kind: 'free_tool', tool: 'pinta' },
-            operation: 'inspect',
-            catalogAudience: 'kids',
-          },
-          { validUntil: source.validUntil, assertCurrent: source.assertCurrent },
-        )
-      expect(facts.familyTier).toMatchObject({ fullPlan: false, familyTier: 'plano-pelo-codigo' })
       expect((await service(source).inspect(request(source))).view.canReserve).toBe(true)
     })
     test('limite diário do perfil bloqueia nova reserva, mas não consulta licença na recuperação', async () => {

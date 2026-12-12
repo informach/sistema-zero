@@ -15,7 +15,6 @@ const facts: FreeToolAccessFacts = {
   journeyAllowed: true,
   dailyLimitReached: false,
   nextChangeAt: null,
-  familyTier: null,
   observationHash: 'a'.repeat(64),
 }
 function setup(

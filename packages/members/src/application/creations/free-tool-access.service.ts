@@ -90,7 +90,6 @@ export class FreeToolAccessService {
         journeyAllowed: false,
         dailyLimitReached: false,
         nextChangeAt: null,
-        familyTier: null,
         observationHash: sha256Hex(
           canonicalJson({
             source: 'free-tool-own-library-v1',

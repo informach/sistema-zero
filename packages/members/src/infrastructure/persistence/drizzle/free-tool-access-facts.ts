@@ -168,13 +168,6 @@ export async function readFreeToolAccessFactsOn(
     journeyAllowed,
     dailyLimitReached,
     nextChangeAt,
-    familyTier:
-      access?.access.familyTier === undefined
-        ? null
-        : {
-            familyTier: access.access.familyTier,
-            fullPlan: access.access.fullPlan ?? false,
-          },
     observationHash: sha256Hex(
       canonicalJson({
         source: byProfile ? 'free-tool-profile-allocation-v1' : 'free-tool-v1-observation',

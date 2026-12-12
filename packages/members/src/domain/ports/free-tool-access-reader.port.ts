@@ -1,5 +1,4 @@
 import type { FreeToolSelection } from '@sistemazero/core/creations/free-tool-access'
-import type { FamilyTierView } from '@sistemazero/core/family-tier'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 
 /** Fatos V1 mínimos, sem transportar agregado de matrícula ou corpo privado para o browser. */
@@ -13,7 +12,6 @@ export interface FreeToolAccessFacts {
   journeyAllowed: boolean
   dailyLimitReached: boolean
   nextChangeAt: string | null
-  familyTier: FamilyTierView | null
   observationHash: string
 }
 export interface FreeToolAccessReadWindow {
