@@ -1,0 +1,56 @@
+name: QA temporário — identidade SSH de staging
+on:
+  push:
+    branches: [qa/staging-ssh-preflight-20261212]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readonly-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      RAILWAY_API: https://backboard.railway.com/graphql/v2
+      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
+      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
+      RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+      RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir formato e registro da identidade sem expor chaves
+        run: |
+          node --input-type=module <<'NODE'
+          import { spawnSync } from 'node:child_process'
+          import { createHash } from 'node:crypto'
+          import { prepareSsh } from './scripts/ci/kids-journey-rollout.mjs'
+          const handle = prepareSsh(process.env)
+          try {
+            const publicResult = spawnSync('ssh-keygen', ['-y', '-f', handle.identity], { encoding: 'utf8', timeout: 5000 })
+            const publicKey = publicResult.status === 0 ? publicResult.stdout.trim().split(/\s+/)[1] : null
+            const fingerprint = publicKey ? 'SHA256:' + createHash('sha256').update(Buffer.from(publicKey, 'base64')).digest('base64').replace(/=+$/, '') : null
+            const env = { ...process.env, RAILWAY_API_TOKEN: process.env.RAILWAY_TOKEN }
+            delete env.RAILWAY_TOKEN
+            delete env.RAILWAY_SSH_PRIVATE_KEY
+            delete env.RAILWAY_SSH_KNOWN_HOSTS
+            const registered = spawnSync('railway', ['ssh', 'keys', 'list'], { env, encoding: 'utf8', timeout: 15000 })
+            console.log(JSON.stringify({
+              kind: 'ssh-identity-readonly',
+              privateKeyReadable: publicResult.status === 0,
+              privateKeyHasCarriageReturns: process.env.RAILWAY_SSH_PRIVATE_KEY.includes('\r'),
+              registryReadable: registered.status === 0,
+              registryContainsFingerprints: /SHA256:/.test(registered.stdout ?? ''),
+              matchingFingerprintVisible: fingerprint !== null && (registered.stdout ?? '').includes(fingerprint),
+              matchingPublicKeyVisible: publicKey !== null && (registered.stdout ?? '').includes(publicKey),
+              keyFormatError: /libcrypto|invalid format/.test(publicResult.stderr ?? ''),
+              registryAuthRefused: /unauthorized|not authorized|invalid token/i.test(registered.stderr ?? ''),
+            }))
+            if (publicResult.status !== 0) process.exitCode = 1
+          } finally { handle.dispose() }
+          NODE
+      - name: Executar somente o preflight readonly canônico
+        run: node scripts/ci/kids-journey-rollout.mjs preflight "$GITHUB_SHA"
