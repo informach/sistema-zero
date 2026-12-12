@@ -1,14 +1,40 @@
+import { OWNED_LEARNING_PROFILE_HEADER } from '@sistemazero/core/learning-identity'
+import { LEARNING_PROFILE_QUERY } from './learning-profile-selection'
+
 /** Fetch do navegador vinculado à sessão que ABRIU este documento.
  * Um cookie pode mudar em outra aba; esta prova continua sendo a original.
  * Não é credencial: o servidor compara com a sessão autenticada antes de salvar. */
 let documentSessionId: string | null | undefined
+let documentLearningProfileId: string | null | undefined
 export function pageSessionId(): string | null {
   if (typeof document === 'undefined') return null
-  if (!documentSessionId) {
+  if (documentSessionId === undefined) {
     documentSessionId =
       document.querySelector<HTMLMetaElement>('meta[name="sz-session"]')?.content ?? null
   }
   return documentSessionId
+}
+
+/** Selection is fixed for this document. Switching the selected subject opens another document. */
+export function pageLearningProfileId(): string | null {
+  if (typeof document === 'undefined') return null
+  if (documentLearningProfileId === undefined)
+    documentLearningProfileId =
+      document.querySelector<HTMLMetaElement>('meta[name="sz-learning-profile"]')?.content ?? null
+  return documentLearningProfileId
+}
+
+function changedDocument(): Response {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('sz:session-changed'))
+  return Response.json(
+    {
+      error: {
+        code: 'VIEWER_CHANGED',
+        message: 'O perfil ou a sessão mudou. Abra esta página novamente.',
+      },
+    },
+    { status: 409 },
+  )
 }
 
 /**
@@ -19,6 +45,7 @@ export function pageSessionId(): string | null {
  */
 export function resetPageSessionIdForTests(): void {
   documentSessionId = undefined
+  documentLearningProfileId = undefined
 }
 
 /** C2: o BFF do player comum no tablet da escola (a sessão do crachá). */
@@ -64,13 +91,37 @@ export async function sessionFetch(
   init?: RequestInit,
 ): Promise<Response> {
   const sessionId = pageSessionId()
-  if (!sessionId || typeof location === 'undefined') return fetch(input, init)
+  const profileId = pageLearningProfileId()
+  if (typeof location === 'undefined') return fetch(input, init)
   const url = new URL(input instanceof Request ? input.url : input.toString(), location.href)
   if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return fetch(input, init)
+  if (!sessionId) return profileId === null ? fetch(input, init) : changedDocument()
   const headers = new Headers(
     init?.headers ?? (input instanceof Request ? input.headers : undefined),
   )
+  const explicitSession = headers.get('x-sz-session'),
+    currentSession =
+      typeof document === 'undefined'
+        ? null
+        : (document.querySelector<HTMLMetaElement>('meta[name="sz-session"]')?.content ?? null),
+    explicitProfile = headers.get(OWNED_LEARNING_PROFILE_HEADER),
+    queryProfiles = url.searchParams.getAll(LEARNING_PROFILE_QUERY),
+    currentProfile =
+      typeof document === 'undefined'
+        ? null
+        : (document.querySelector<HTMLMetaElement>('meta[name="sz-learning-profile"]')?.content ??
+          null)
+  if (
+    currentSession !== sessionId ||
+    (explicitSession !== null && explicitSession !== sessionId) ||
+    currentProfile !== profileId ||
+    (explicitProfile !== null && explicitProfile !== profileId) ||
+    queryProfiles.length > 1 ||
+    (queryProfiles.length === 1 && queryProfiles[0] !== profileId)
+  )
+    return changedDocument()
   headers.set('x-sz-session', sessionId)
+  if (profileId !== null) headers.set(OWNED_LEARNING_PROFILE_HEADER, profileId)
   // Só o endereço em texto é desviado (o player não passa `Request` pronto, com corpo próprio).
   const target = input instanceof Request ? null : lessonApiTarget(url)
   const response = await fetch(target ?? input, { ...init, headers })
@@ -79,7 +130,11 @@ export async function sessionFetch(
       .clone()
       .json()
       .catch(() => null)
-    if (response.status === 401 || body?.error?.code === 'SESSION_CHANGED') {
+    if (
+      response.status === 401 ||
+      body?.error?.code === 'SESSION_CHANGED' ||
+      body?.error?.code === 'VIEWER_CHANGED'
+    ) {
       window.dispatchEvent(new Event('sz:session-changed'))
     }
   }

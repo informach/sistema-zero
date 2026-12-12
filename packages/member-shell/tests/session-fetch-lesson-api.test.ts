@@ -21,12 +21,13 @@ Object.assign(globalThis, {
   },
   location: { href: 'http://kids.test/escola/aula/x', origin: 'http://kids.test' },
 })
-const sent: { url: string; method: string; session: string | null }[] = []
+const sent: { url: string; method: string; session: string | null; profile: string | null }[] = []
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   sent.push({
     url: String(input),
     method: init?.method ?? 'GET',
     session: new Headers(init?.headers).get('x-sz-session'),
+    profile: new Headers(init?.headers).get('x-learning-profile-id'),
   })
   return Response.json({ ok: true })
 }) as typeof fetch
@@ -45,10 +46,53 @@ afterAll(() => {
 beforeEach(() => {
   sent.length = 0
   metas.delete('sz-lesson-api')
+  metas.delete('sz-learning-profile')
+  metas.set('sz-session', SESSION)
   resetPageSessionIdForTests()
 })
 
 describe('C2: o player do tablet fala com o BFF do crachá', () => {
+  test('uma sessão explícita ou documental divergente não é substituída pela sessão atual', async () => {
+    expect(
+      (
+        await sessionFetch('/api/test', {
+          method: 'POST',
+          headers: { 'x-sz-session': '22222222-2222-4222-8222-222222222222' },
+        })
+      ).status,
+    ).toBe(409)
+    metas.set('sz-session', '22222222-2222-4222-8222-222222222222')
+    expect((await sessionFetch('/api/test', { method: 'POST' })).status).toBe(409)
+    expect(sent).toHaveLength(0)
+  })
+  test('perfil selecionado fica preso ao documento; troca e cabeçalho divergente não enviam dados', async () => {
+    const profile = '11111111-1111-4111-8111-111111111111'
+    metas.set('sz-learning-profile', profile)
+    await sessionFetch('/api/criacoes/livres/studio', { method: 'POST' })
+    expect(sent[0]).toMatchObject({ session: SESSION, profile })
+    const denied = await sessionFetch('/api/criacoes/livres/studio', {
+      method: 'POST',
+      headers: { 'x-learning-profile-id': '22222222-2222-4222-8222-222222222222' },
+    })
+    expect(denied.status).toBe(409)
+    metas.set('sz-learning-profile', '22222222-2222-4222-8222-222222222222')
+    expect((await sessionFetch('/api/criacoes/livres/studio', { method: 'POST' })).status).toBe(409)
+    expect(sent).toHaveLength(1)
+  })
+
+  test('destino externo não recebe perfil e URL divergente não troca o sujeito documental', async () => {
+    metas.set('sz-learning-profile', '11111111-1111-4111-8111-111111111111')
+    await sessionFetch('https://externo.test/api/test', { method: 'POST' })
+    expect(sent[0]?.profile).toBeNull()
+    expect(
+      (
+        await sessionFetch('/api/test?perfilDeEstudo=22222222-2222-4222-8222-222222222222', {
+          method: 'POST',
+        })
+      ).status,
+    ).toBe(409)
+    expect(sent).toHaveLength(1)
+  })
   test('com a meta do tablet, só as rotas da aula vão para /api/escola/membros', async () => {
     metas.set('sz-lesson-api', '/api/escola/membros')
     expect(pageLessonApiBase()).toBe('/api/escola/membros')
