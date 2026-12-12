@@ -308,13 +308,10 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  // C3 (12/12/2026): na Faísca o único começo é o "Desenhar" (um desenho em branco na hora, sem o
-  // diálogo); os modelos prontos chegam pelo diálogo de criar, o "Novo desenho" do Explorador.
-  await page.goto(
-    `/?faixa=explorador&namespace=prepared-terrain-${info.project.name}-${Date.now()}`,
-  )
-  await page.getByRole('button', { name: 'Novo desenho', exact: true }).click()
-  await page.getByRole('button', { name: /Modelos prontos/ }).click()
+  // Na Faísca os modelos prontos chegam pelo bloco "Começar de um modelo" (decisão da dona,
+  // 12/12/2026): a janela abre direto nos modelos, sem o passo de pixel/vetor.
+  await page.goto(`/?faixa=faisca&namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
+  await page.getByRole('button', { name: 'Começar de um modelo', exact: true }).click()
   await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
   await page.getByRole('textbox', { name: 'Qual o nome?', exact: true }).fill('bosque-iniciante')
   await page.getByRole('button', { name: 'Começar a desenhar', exact: true }).click()

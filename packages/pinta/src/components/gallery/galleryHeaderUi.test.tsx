@@ -232,6 +232,24 @@ describe('galeria: a tela inicial por faixa', () => {
     await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
   })
 
+  it('Faísca: o bloco "Começar de um modelo" abre SÓ os modelos prontos (sem pixel/vetor)', async () => {
+    await galeriaNaFaixa('faisca', 'nave')
+    const modelo = screen.getByRole('button', { name: COPY.gallery.startFromTemplate })
+    // O mesmo desenho do "Desenhar", na abertura da faixa.
+    expect(modelo.className).toContain('sz-tool-band-start--faisca')
+    expect(modelo.closest('.sz-tool-band-intro') !== null).toBe(true)
+    fireEvent.click(modelo)
+    const janela = await screen.findByRole('dialog')
+    expect(within(janela).getByText(COPY.templates.stepTitle)).toBeTruthy()
+    expect(within(janela).queryByRole('button', { name: /^Pixel art/ })).toBeNull()
+    expect(within(janela).queryByRole('button', { name: /^Vetor/ })).toBeNull()
+  })
+
+  it('só a Faísca tem o bloco "Começar de um modelo"', async () => {
+    await galeriaNaFaixa('explorador', 'nave')
+    expect(screen.queryByRole('button', { name: COPY.gallery.startFromTemplate })).toBeNull()
+  })
+
   it('Explorador: a frase do que fazer e o "Novo desenho" grande, com os cartões de sempre', async () => {
     await galeriaNaFaixa('explorador', 'nave')
     expect(screen.getByText('Desenhe, copie e mude partes.')).toBeTruthy()

@@ -331,6 +331,8 @@ export const COPY = {
     title: 'Meus desenhos',
     subtitle: 'Crie os personagens, cenários e peças dos seus jogos.',
     create: 'Criar novo',
+    /** Faísca: o segundo bloco da abertura, que abre só os modelos prontos. */
+    startFromTemplate: 'Começar de um modelo',
     /**
      * O cartão "Criar novo" que abre a grade (11/09/2026, a imagem-modelo): o título é o mesmo do
      * botão do cabeçalho e a dica é o que dá a ele um NOME próprio (os testes acham o botão do

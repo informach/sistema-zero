@@ -290,6 +290,7 @@ export function NewAssetDialog({
   onCreateFromTemplate,
   onCreateRegionMap,
   nativeWriterVersion = 0,
+  onlyTemplates = false,
 }: {
   open: boolean
   /** Tilesets existentes de QUALQUER estilo (habilitam o Mapa + seletor). */
@@ -318,8 +319,13 @@ export function NewAssetDialog({
     projection?: 'isometric' | 'hexagonal'
   }) => void
   nativeWriterVersion?: number
+  /**
+   * Só os modelos prontos (o bloco "Começar de um modelo" da Faísca, 12/12/2026): a janela abre
+   * direto na escolha do modelo, sem o passo técnico de pixel/vetor; voltar dali fecha.
+   */
+  onlyTemplates?: boolean
 }): JSX.Element | null {
-  const [step, setStep] = useState<Step>('style')
+  const [step, setStep] = useState<Step>(onlyTemplates ? 'template' : 'style')
   const [style, setStyle] = useState<PintaAssetStyle>(initialStyle)
   const [kind, setKind] = useState<PintaAssetKind | null>(null)
   const [sizeKey, setSizeKey] = useState<string>('')
@@ -345,7 +351,7 @@ export function NewAssetDialog({
         : null
 
   function reset(): void {
-    setStep('style')
+    setStep(onlyTemplates ? 'template' : 'style')
     setStyle(initialStyle)
     setKind(null)
     setSizeKey('')
@@ -479,7 +485,7 @@ export function NewAssetDialog({
             setName(firstFreeName(template.suggestedName, takenNames))
             setStep('name')
           }}
-          onBack={() => setStep('style')}
+          onBack={() => (onlyTemplates ? close() : setStep('style'))}
         />
       ) : null}
 

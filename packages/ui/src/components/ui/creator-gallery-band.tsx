@@ -183,6 +183,7 @@ export function CreatorGalleryBandIntro({
   disabled = false,
   zappySrc = '/zappy/happy.webp',
   zappy = true,
+  extra = null,
 }: {
   tool: CreatorGalleryTool
   visual: CreatorBandVisual
@@ -195,6 +196,11 @@ export function CreatorGalleryBandIntro({
    * vazio (`CreatorGalleryEmpty`), para não aparecer duas vezes.
    */
   zappy?: boolean
+  /**
+   * Um segundo bloco ao lado do começar, no mesmo desenho (o "Começar de um modelo" do Pinta na
+   * Faísca, decisão da dona de 12/12/2026). É quem chama que decide; o comum é nada.
+   */
+  extra?: ReactNode
 }) {
   const copy = CREATOR_GALLERY_BAND_COPY[tool][visual]
   const [zappyMissing, setZappyMissing] = useState(false)
@@ -237,6 +243,7 @@ export function CreatorGalleryBandIntro({
         </div>
       )}
       {start}
+      {extra}
     </div>
   )
 }
