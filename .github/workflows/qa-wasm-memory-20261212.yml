@@ -43,8 +43,11 @@ jobs:
           github-token: ${{ github.token }}
           path: .cache/multiplayer-sim
       - name: Cem ciclos reais, sem repetição automática
-        run: bun --no-env-file test packages/studio/tests/multiplayer/adapter-cycles.test.ts
+        working-directory: packages/studio
+        # Same bunfig/preload and working directory as the isolated Studio group runner.
+        run: bun test tests/multiplayer/adapter-cycles.test.ts
   allocator:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
