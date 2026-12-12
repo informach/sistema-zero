@@ -31,6 +31,15 @@ export interface TrackChestTarget {
 
 type ChestClaim = { xpAwarded?: number; coinsAwarded?: number }
 
+/** O baú como nó do caminho da trilha: o diâmetro do nó e de que lado fica o nome. */
+export interface BauNoCaminho {
+  readonly tamanho: number
+  /** O nó está à direita do caminho: o nome fica à esquerda dele. */
+  readonly nomeAEsquerda: boolean
+  /** A largura que cabe para o nome até a borda do caminho (medida no navegador). */
+  readonly larguraDoNome?: number
+}
+
 /** "+80 XP e 15 moedas". */
 export function chestPrizeLine(chest: Pick<LearnerTrackChestView, 'xp' | 'coins'>): string {
   const moedas = chest.coins === 1 ? '1 moeda' : `${chest.coins} moedas`
@@ -73,6 +82,7 @@ export function TrackChest({
   sober = false,
   big = false,
   readOnly = false,
+  no,
 }: {
   target: TrackChestTarget
   chest: LearnerTrackChestView
@@ -81,6 +91,11 @@ export function TrackChest({
   /** O baú do fim da trilha, maior. */
   big?: boolean
   readOnly?: boolean
+  /**
+   * No caminho da trilha, o baú é o último nó da unidade, desenhado como o baú do módulo na página
+   * do curso (`kids-node--chest`), com o nome e a linha ao lado como os nomes das etapas.
+   */
+  no?: BauNoCaminho
 }) {
   const router = useRouter()
   const [abrindo, setAbrindo] = useState(false)
@@ -114,6 +129,101 @@ export function TrackChest({
   const fechar = () => {
     setPremio(null)
     raiz.current?.focus()
+  }
+
+  const festa =
+    premio && sober ? (
+      <SoberReward target={target} xp={premio.xp} coins={premio.coins} onClose={fechar} />
+    ) : premio ? (
+      <ChestReward
+        unitNumber={0}
+        xp={premio.xp}
+        coins={premio.coins}
+        onClose={fechar}
+        label="Baú da unidade aberto"
+        message={
+          target.last
+            ? `Você terminou ${target.unitTitle} e a trilha ${target.trackName}. Olha o que estava lá dentro:`
+            : `Você terminou ${target.unitTitle}. Olha o que estava lá dentro:`
+        }
+      />
+    ) : null
+
+  if (no) {
+    const podeAbrir = estado === 'pronto' && !readOnly
+    const disco = (
+      <span
+        aria-hidden
+        className={cn(
+          'kids-node kids-node--chest relative',
+          estado === 'fechado'
+            ? 'kids-node--chest-closed'
+            : estado === 'aberto'
+              ? 'kids-node--chest-open'
+              : 'kids-node--chest-ready',
+        )}
+        style={{ ['--trail-node' as string]: `${no.tamanho}px` }}
+      >
+        <span className={cn('kids-chest-artwork', !abrindo && 'kid-float')}>
+          {sober ? (
+            <Archive className="size-3/5 text-[#0e7c86]" />
+          ) : estado === 'aberto' ? (
+            <ChestIcon open className="size-full" />
+          ) : (
+            <ChestClosedFallback className="size-full" />
+          )}
+        </span>
+      </span>
+    )
+    const nome = (
+      <span
+        data-trail-obstacle
+        className={cn(
+          'absolute top-1/2 flex w-max max-w-52 -translate-y-1/2 flex-col gap-0.5 leading-tight',
+          no.nomeAEsquerda
+            ? 'right-[calc(100%+1rem)] items-end text-right'
+            : 'left-[calc(100%+1rem)] items-start text-left',
+        )}
+        style={no.larguraDoNome ? { maxWidth: no.larguraDoNome } : undefined}
+      >
+        <span className="font-black text-[#5f6d89] text-base sm:text-lg">{title}</span>
+        <span className="font-bold text-(--sz-ink-muted) text-sm">{line}</span>
+        {podeAbrir ? (
+          <span className="mt-1.5 inline-flex min-h-10 items-center rounded-2xl bg-(--sz-yellow) px-4 font-black text-(--sz-ink) shadow-[0_5px_0_#b98100]">
+            {abrindo ? 'Abrindo…' : 'Abrir'}
+          </span>
+        ) : null}
+      </span>
+    )
+    return (
+      <>
+        <div
+          ref={raiz}
+          tabIndex={-1}
+          data-chest-state={estado}
+          className="relative flex items-center rounded-full outline-none"
+        >
+          {podeAbrir ? (
+            <button
+              type="button"
+              onClick={() => void abrir()}
+              disabled={abrindo}
+              aria-label={`Abrir: ${title}, ${line}`}
+              className="kids-node-link relative flex items-center rounded-full border-0 bg-transparent p-0 text-left focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4 disabled:cursor-wait"
+            >
+              {disco}
+              {nome}
+            </button>
+          ) : (
+            <>
+              {disco}
+              {nome}
+            </>
+          )}
+        </div>
+        {festa}
+      </>
+    )
   }
 
   return (
@@ -159,22 +269,7 @@ export function TrackChest({
           </button>
         ) : null}
       </div>
-      {premio && sober ? (
-        <SoberReward target={target} xp={premio.xp} coins={premio.coins} onClose={fechar} />
-      ) : premio ? (
-        <ChestReward
-          unitNumber={0}
-          xp={premio.xp}
-          coins={premio.coins}
-          onClose={fechar}
-          label="Baú da unidade aberto"
-          message={
-            target.last
-              ? `Você terminou ${target.unitTitle} e a trilha ${target.trackName}. Olha o que estava lá dentro:`
-              : `Você terminou ${target.unitTitle}. Olha o que estava lá dentro:`
-          }
-        />
-      ) : null}
+      {festa}
     </>
   )
 }

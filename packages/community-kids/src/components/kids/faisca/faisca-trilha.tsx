@@ -9,7 +9,7 @@ import {
 } from '@sistemazero/core/band-tracks'
 import { Check, LibraryBig, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
 import Link from 'next/link'
-import { type CSSProperties, type ReactNode, useState } from 'react'
+import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
@@ -20,17 +20,56 @@ import type { TrailArtSide } from '../trail-layout'
 import { TrailUnitBody } from '../trail-unit-body'
 import { corDa, FaiscaEstrelas } from './faisca-parts'
 
-/** Medidas do caminho: cada etapa numa linha, deslocada para os lados como numa trilha. */
+/**
+ * Medidas do caminho (referência aprovada em 12/12/2026): um "S" largo, cada etapa numa linha e o
+ * nome ao lado do nó. O caminho é desenhado em pixels de verdade (a largura medida no navegador),
+ * sem esticar o SVG: a faixa tem largura constante e os pontinhos ficam redondos.
+ */
 const LARGURA = 640
-const LINHA = 270
-/** No Explorador as etapas são um passo menores e o nome fica ao lado do nó. */
-const LINHA_EX = 190
-const PASSO = 110
-const DESVIO = [0, -1, -1.6, -1, 0, 1, 1.6, 1] as const
+const LINHA = 260
+/** No Explorador, no Construtor e no Inventor as etapas são um passo menores. */
+const LINHA_EX = 228
+/** Espaço a mais em cima quando a primeira parada é a etapa de agora (o balão "Começar"). */
+const BALAO = 48
+/** Direita, esquerda, esquerda, direita… (entre dois nós do mesmo lado, uma barriga para fora). */
+const LADOS = [1, -1, -1, 1] as const
+/** O afastamento dos nós do centro: proporcional à largura, sem passar da borda no celular. */
+const AMPLITUDE = { fracao: 0.22, minimo: 64, maximo: 150 } as const
+const AMPLITUDE_CSS = `clamp(${AMPLITUDE.minimo}px, ${AMPLITUDE.fracao * 100}%, ${AMPLITUDE.maximo}px)`
 
-/** O centro horizontal de cada etapa (o caminho em curva, que se repete a cada 8 etapas). */
-export function desvioDaEtapa(index: number): number {
-  return DESVIO[index % DESVIO.length] ?? 0
+/** O lado de cada parada no caminho: 1 à direita do centro, -1 à esquerda. */
+export function ladoDaEtapa(index: number): 1 | -1 {
+  return LADOS[index % LADOS.length] ?? 1
+}
+
+/** Quanto o nó se afasta do centro, em pixels, numa largura (a mesma conta do `AMPLITUDE_CSS`). */
+export function amplitudeDoCaminho(largura: number): number {
+  return Math.min(AMPLITUDE.maximo, Math.max(AMPLITUDE.minimo, largura * AMPLITUDE.fracao))
+}
+
+/**
+ * O traçado do caminho entre os nós: de um lado para o outro, um "S" suave; entre dois nós do mesmo
+ * lado, uma barriga para fora (como na referência).
+ */
+export function curvaDoCaminho(
+  pontos: readonly { x: number; y: number }[],
+  centro: number,
+  amplitude: number,
+): string {
+  return pontos
+    .map((p, index) => {
+      if (index === 0) return `M${p.x} ${p.y}`
+      const antes = pontos[index - 1] ?? p
+      const altura = p.y - antes.y
+      if (Math.abs(antes.x - p.x) < 1) {
+        // Os dois pontos de controle a 4/3 da barriga: o meio da curva sai a 0,55 da amplitude.
+        const fora = Math.sign(p.x - centro) || 1
+        const cx = p.x + fora * amplitude * 0.55 * (4 / 3)
+        return `C${cx} ${antes.y + altura * 0.3}, ${cx} ${p.y - altura * 0.3}, ${p.x} ${p.y}`
+      }
+      return `C${antes.x} ${antes.y + altura * 0.45}, ${p.x} ${p.y - altura * 0.45}, ${p.x} ${p.y}`
+    })
+    .join(' ')
 }
 
 /**
@@ -366,7 +405,11 @@ function Caminho({
   )
 }
 
-/** Um trecho do caminho: as etapas e o baú da unidade, em curva. */
+/**
+ * Um trecho do caminho: as etapas e o baú da unidade (o último nó dela), em curva. Os nós ficam no
+ * lugar pelo CSS (o mesmo `AMPLITUDE_CSS` da conta em pixels), então já vêm certos do servidor; o
+ * caminho e a largura dos nomes esperam a largura medida no navegador.
+ */
 function Trecho({
   track,
   paradas,
@@ -382,51 +425,66 @@ function Trecho({
   inventor?: boolean
   readOnly?: boolean
 }) {
+  const caixa = useRef<HTMLDivElement>(null)
+  const [largura, setLargura] = useState(0)
+  useLayoutEffect(() => {
+    const elemento = caixa.current
+    if (!elemento) return
+    const medir = () => setLargura(Math.round(elemento.getBoundingClientRect().width))
+    medir()
+    if (typeof ResizeObserver === 'undefined') return
+    const observador = new ResizeObserver(medir)
+    observador.observe(elemento)
+    return () => observador.disconnect()
+  }, [])
   const linha = compacta ? LINHA_EX : LINHA
-  // O baú da unidade ocupa menos que uma etapa.
-  const alturas = paradas.map((parada) => (parada.tipo === 'bau-unidade' ? linha * 0.6 : linha))
   const unidades = track.units ?? []
-  const pontos = paradas.map((_, index) => {
-    const antes = alturas.slice(0, index).reduce((soma, altura) => soma + altura, 0)
-    return {
-      x: LARGURA / 2 + desvioDaEtapa(index) * PASSO,
-      y: antes + (alturas[index] ?? linha) / 2,
-    }
-  })
-  const altura = alturas.reduce((soma, valor) => soma + valor, 0)
-  const curva = pontos
-    .map((p, index) => {
-      if (index === 0) return `M${p.x} ${p.y}`
-      const antes = pontos[index - 1] ?? p
-      const meio = (antes.y + p.y) / 2
-      return `C${antes.x} ${meio}, ${p.x} ${meio}, ${p.x} ${p.y}`
-    })
-    .join(' ')
   const indiceAtual = atual ? track.items.indexOf(atual) : -1
+  const primeira = paradas[0]
+  const topo =
+    linha / 2 + (primeira?.tipo === 'etapa' && primeira.indice === indiceAtual ? BALAO : 0)
+  const altura = topo + Math.max(0, paradas.length - 1) * linha + linha / 2
+  const amplitude = amplitudeDoCaminho(largura)
+  const pontos = largura
+    ? paradas.map((_, index) => ({
+        x: largura / 2 + ladoDaEtapa(index) * amplitude,
+        y: topo + index * linha,
+      }))
+    : []
+  const curva = curvaDoCaminho(pontos, largura / 2, amplitude)
+  // Do centro do nó até a borda do lado do nome (o nome fica do lado do centro do caminho).
+  const espaco = largura ? largura / 2 + amplitude : undefined
   return (
-    <div className="relative mx-auto" style={{ width: '100%', maxWidth: LARGURA, height: altura }}>
-      <svg
-        aria-hidden
-        className="pointer-events-none absolute inset-0 size-full"
-        viewBox={`0 0 ${LARGURA} ${altura}`}
-        preserveAspectRatio="none"
-      >
-        <path d={curva} stroke="#c9d5e6" strokeWidth={22} fill="none" strokeLinecap="round" />
-        <path
-          d={curva}
-          stroke="#fff"
-          strokeWidth={6}
-          strokeDasharray="2 20"
-          fill="none"
-          strokeLinecap="round"
-        />
-      </svg>
+    <div
+      ref={caixa}
+      className="relative mx-auto"
+      style={{ width: '100%', maxWidth: LARGURA, height: altura }}
+    >
+      {largura ? (
+        <svg
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          width={largura}
+          height={altura}
+          viewBox={`0 0 ${largura} ${altura}`}
+        >
+          <path d={curva} stroke="#c9d5e6" strokeWidth={22} fill="none" strokeLinecap="round" />
+          <path
+            d={curva}
+            stroke="#fff"
+            strokeWidth={5}
+            strokeDasharray="0 15"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </svg>
+      ) : null}
       <ol aria-label="Etapas da trilha" className="absolute inset-0 m-0 list-none p-0">
         {paradas.map((parada, index) => {
-          const ponto = pontos[index] ?? { x: LARGURA / 2, y: 0 }
+          const lado = ladoDaEtapa(index)
           const lugar = {
-            left: `${(ponto.x / LARGURA) * 100}%`,
-            top: ponto.y,
+            left: `calc(50% + ${lado} * ${AMPLITUDE_CSS})`,
+            top: topo + index * linha,
             transform: 'translate(-50%, -50%)',
           }
           if (parada.tipo === 'etapa')
@@ -444,17 +502,19 @@ function Trecho({
                   numero={parada.indice + 1}
                   compacta={compacta}
                   inventor={inventor}
-                  nomeAEsquerda={desvioDaEtapa(index) > 0}
+                  nomeAEsquerda={lado > 0}
+                  espaco={espaco}
                 />
               </li>
             )
           if (parada.tipo === 'bau-unidade') {
             const ultima = parada.ordem === unidades.length - 1
+            const tamanho = compacta ? 96 : 112
             return (
               <li
                 key={`bau:${parada.unidade.id}`}
                 data-trail-obstacle
-                className="absolute w-max"
+                className="absolute"
                 style={lugar}
               >
                 <TrackChest
@@ -467,6 +527,11 @@ function Trecho({
                   }}
                   chest={parada.unidade.chest}
                   readOnly={readOnly}
+                  no={{
+                    tamanho,
+                    nomeAEsquerda: lado > 0,
+                    larguraDoNome: larguraDoNome(espaco, tamanho / 2 + 16, 208),
+                  }}
                 />
               </li>
             )
@@ -478,6 +543,52 @@ function Trecho({
   )
 }
 
+/**
+ * Quanto cabe para o nome ao lado do nó: do centro do nó até a borda do caminho, menos o raio do nó
+ * (com o anel) e o vão até o nome, com uma folguinha da borda; nunca mais que o teto.
+ */
+function larguraDoNome(espaco: number | undefined, distancia: number, teto: number) {
+  if (!espaco) return undefined
+  return Math.max(96, Math.min(teto, Math.floor(espaco - distancia - 8)))
+}
+
+/** O nome ao lado do nó: centrado na altura dele, do lado do centro do caminho. */
+function NomeDaEtapa({
+  item,
+  agora,
+  nomeAEsquerda,
+  perto,
+  teto,
+  espaco,
+  distancia,
+  children,
+}: {
+  item: LearnerTrackItemView
+  agora: boolean
+  nomeAEsquerda: boolean
+  /** As classes do vão até o nó (`right-[calc(100%+…)]` e `left-[calc(100%+…)]`). */
+  perto: readonly [string, string]
+  teto: number
+  espaco: number | undefined
+  /** Do centro do nó até o nome, em pixels (o raio, o anel e o vão). */
+  distancia: number
+  children: ReactNode
+}) {
+  const maximo = larguraDoNome(espaco, distancia, teto)
+  return (
+    <span
+      data-trail-obstacle
+      className={`absolute top-1/2 w-max -translate-y-1/2 font-black text-base leading-tight sm:text-lg ${
+        nomeAEsquerda ? `${perto[0]} text-right` : perto[1]
+      } ${agora ? 'rounded-2xl bg-white px-5 py-2.5 text-(--sz-ink) shadow-[0_3px_0_rgb(15_23_42/0.06)]' : 'text-[#5f6d89]'}`}
+      style={{ maxWidth: maximo ?? teto }}
+    >
+      {children}
+      <LinhaDaBiblioteca item={item} aDireita={nomeAEsquerda} />
+    </span>
+  )
+}
+
 function Etapa({
   item,
   href,
@@ -486,6 +597,7 @@ function Etapa({
   compacta = false,
   inventor = false,
   nomeAEsquerda = false,
+  espaco,
 }: {
   item: LearnerTrackItemView
   href: string | null
@@ -494,10 +606,13 @@ function Etapa({
   compacta?: boolean
   inventor?: boolean
   nomeAEsquerda?: boolean
+  espaco?: number
 }) {
   const status = itemStatus(item)
   if (compacta)
-    return <EtapaCompacta {...{ item, href, agora, numero, nomeAEsquerda, status, inventor }} />
+    return (
+      <EtapaCompacta {...{ item, href, agora, numero, nomeAEsquerda, status, inventor, espaco }} />
+    )
   const no = item.done ? (
     <span className="grid size-28 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_9px_0_#b98100]">
       <Check className="size-14" strokeWidth={3.5} aria-hidden />
@@ -517,17 +632,34 @@ function Etapa({
       {numero}
     </span>
   )
-  const nome = (
-    <span
-      // Abaixo do anel da etapa atual, o nome não encosta nele (o anel desce 21px abaixo do círculo).
-      className={`${agora ? 'mt-10' : 'mt-4'} block max-w-56 rounded-full px-4 py-1.5 text-center font-black text-lg leading-tight ${item.done || agora ? 'bg-white text-(--sz-ink)' : 'text-[#5f6d89]'}`}
+  // Ao lado do nó, sem encostar: o anel da etapa atual passa 16,5px do círculo de cada lado.
+  const nome = agora ? (
+    <NomeDaEtapa
+      item={item}
+      agora
+      nomeAEsquerda={nomeAEsquerda}
+      perto={['right-[calc(100%+2.25rem)]', 'left-[calc(100%+2.25rem)]']}
+      teto={224}
+      espaco={espaco}
+      distancia={72 + 36}
     >
       {item.title}
-      <LinhaDaBiblioteca item={item} />
-    </span>
+    </NomeDaEtapa>
+  ) : (
+    <NomeDaEtapa
+      item={item}
+      agora={false}
+      nomeAEsquerda={nomeAEsquerda}
+      perto={['right-[calc(100%+1.25rem)]', 'left-[calc(100%+1.25rem)]']}
+      teto={224}
+      espaco={espaco}
+      distancia={56 + 20}
+    >
+      {item.title}
+    </NomeDaEtapa>
   )
   const conteudo = (
-    <span className="flex flex-col items-center">
+    <span className="relative flex items-center">
       {no}
       {nome}
     </span>
@@ -538,12 +670,12 @@ function Etapa({
       prefetch={false}
       aria-label={`${status.action}: ${item.title}`}
       aria-current={agora ? 'step' : undefined}
-      className="block rounded-[2rem] focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4"
+      className="block rounded-full focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4"
     >
       {conteudo}
     </Link>
   ) : (
-    <span className="flex flex-col items-center">
+    <span className="block">
       {conteudo}
       <span className="sr-only">Em preparação</span>
     </span>
@@ -584,7 +716,7 @@ function AnelDoAtual({
   )
 }
 
-/** A etapa do Explorador: o nó menor e o nome ao lado (do lado de fora da curva). */
+/** A etapa do Explorador: o nó menor e o nome ao lado (do lado do centro do caminho). */
 function EtapaCompacta({
   item,
   href,
@@ -593,6 +725,7 @@ function EtapaCompacta({
   nomeAEsquerda,
   status,
   inventor = false,
+  espaco,
 }: {
   item: LearnerTrackItemView
   href: string | null
@@ -601,9 +734,10 @@ function EtapaCompacta({
   nomeAEsquerda: boolean
   status: ReturnType<typeof itemStatus>
   inventor?: boolean
+  espaco?: number
 }) {
   if (inventor && agora)
-    return <EtapaAgoraDoInventor {...{ item, href, numero, nomeAEsquerda, status }} />
+    return <EtapaAgoraDoInventor {...{ item, href, numero, nomeAEsquerda, status, espaco }} />
   const no = item.done ? (
     <span className="grid size-24 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_8px_0_#b98100]">
       <Check className="size-11" strokeWidth={3.5} aria-hidden />
@@ -623,21 +757,31 @@ function EtapaCompacta({
       {numero}
     </span>
   )
-  const nome = (
-    <span
-      className={`absolute top-1/2 w-max max-w-52 -translate-y-1/2 font-black text-lg leading-tight ${
-        agora
-          ? nomeAEsquerda
-            ? 'right-[calc(100%+2rem)] text-right'
-            : 'left-[calc(100%+2rem)]'
-          : nomeAEsquerda
-            ? 'right-[calc(100%+1rem)] text-right'
-            : 'left-[calc(100%+1rem)]'
-      } ${item.done || agora ? 'text-(--sz-ink)' : 'text-[#5f6d89]'}`}
+  // O anel da etapa atual passa 14px do círculo de cada lado.
+  const nome = agora ? (
+    <NomeDaEtapa
+      item={item}
+      agora
+      nomeAEsquerda={nomeAEsquerda}
+      perto={['right-[calc(100%+2rem)]', 'left-[calc(100%+2rem)]']}
+      teto={208}
+      espaco={espaco}
+      distancia={56 + 32}
     >
       {numero}. {item.title}
-      <LinhaDaBiblioteca item={item} />
-    </span>
+    </NomeDaEtapa>
+  ) : (
+    <NomeDaEtapa
+      item={item}
+      agora={false}
+      nomeAEsquerda={nomeAEsquerda}
+      perto={['right-[calc(100%+1.25rem)]', 'left-[calc(100%+1.25rem)]']}
+      teto={208}
+      espaco={espaco}
+      distancia={48 + 20}
+    >
+      {numero}. {item.title}
+    </NomeDaEtapa>
   )
   const conteudo = (
     <span className="relative flex items-center">
@@ -673,12 +817,14 @@ function EtapaAgoraDoInventor({
   numero,
   nomeAEsquerda,
   status,
+  espaco,
 }: {
   item: LearnerTrackItemView
   href: string | null
   numero: number
   nomeAEsquerda: boolean
   status: ReturnType<typeof itemStatus>
+  espaco?: number
 }) {
   const conteudo = (
     <span className="relative flex items-center">
@@ -689,7 +835,9 @@ function EtapaAgoraDoInventor({
         </span>
       </span>
       <span
-        className={`absolute top-1/2 flex w-max max-w-72 -translate-y-1/2 items-center gap-4 rounded-3xl bg-white px-5 py-3.5 shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] ${nomeAEsquerda ? 'right-[calc(100%+2rem)]' : 'left-[calc(100%+2rem)]'}`}
+        data-trail-obstacle
+        className={`absolute top-1/2 flex w-max max-w-72 -translate-y-1/2 flex-wrap items-center gap-x-4 gap-y-2 rounded-3xl bg-white px-5 py-3.5 shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] ${nomeAEsquerda ? 'right-[calc(100%+2rem)]' : 'left-[calc(100%+2rem)]'}`}
+        style={{ maxWidth: larguraDoNome(espaco, 48 + 32, 288) ?? 288 }}
       >
         <span className="flex min-w-0 flex-col">
           <span className="font-black text-[#4b2a9a] text-xs uppercase tracking-[0.06em]">
@@ -730,10 +878,19 @@ function EtapaAgoraDoInventor({
  * A etapa biblioteca inteira (Marco B): o selo roxo "12 atividades · 3 feitas" embaixo do nome. Ao
  * abrir, a etapa mostra as atividades dela em ordem (`/trilhas/:id/biblioteca/:libraryId`).
  */
-function LinhaDaBiblioteca({ item }: { item: LearnerTrackItemView }) {
+function LinhaDaBiblioteca({
+  item,
+  aDireita = false,
+}: {
+  item: LearnerTrackItemView
+  /** O nome está alinhado à direita (à esquerda do nó): o selo também. */
+  aDireita?: boolean
+}) {
   if (item.kind !== 'library' || !item.library) return null
   return (
-    <span className="mt-1 flex w-fit items-center gap-1.5 rounded-full bg-[#6b3fd1] px-3 py-0.5 font-extrabold text-sm text-white">
+    <span
+      className={`mt-1 flex w-fit items-center gap-1.5 rounded-full bg-[#6b3fd1] px-3 py-0.5 font-extrabold text-sm text-white ${aDireita ? 'ml-auto' : ''}`}
+    >
       <LibraryBig className="size-4" aria-hidden />
       {bandTrackLibraryProgress(item.library.done, item.library.total)}
     </span>

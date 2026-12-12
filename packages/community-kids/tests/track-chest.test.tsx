@@ -19,7 +19,9 @@ mock.module('next/navigation', () => ({
 const { TrackChest, TrackChestList, chestLabels, chestPrizeLine } = await import(
   '../src/components/kids/band-tracks/track-chest'
 )
-const { paradasDoCaminho } = await import('../src/components/kids/faisca/faisca-trilha')
+const { FaiscaTrilha, ladoDaEtapa, paradasDoCaminho } = await import(
+  '../src/components/kids/faisca/faisca-trilha'
+)
 const { unitStartingAt } = await import('../src/lib/band-tracks')
 
 const TRACK = '2f0edb77-053e-4ec2-9f9e-eb9d74a286a3'
@@ -106,7 +108,7 @@ describe('os baús das unidades da trilha', () => {
     expect(screen.queryByRole('dialog') === null).toBe(true)
   })
 
-  test('o caminho por unidade: o título, as etapas e o baú no fim de cada uma', () => {
+  test('o caminho por unidade: o título, as etapas e o baú no fim de cada uma', async () => {
     const item = (id: string) => ({
       kind: 'course' as const,
       id,
@@ -170,5 +172,24 @@ describe('os baús das unidades da trilha', () => {
     expect(lista.getByText('Unidade 2 de 2 · 0 de 1 feitos')).toBeTruthy()
     expect(lista.getAllByText('Abre quando a unidade terminar')).toHaveLength(2)
     expect(lista.queryByText(/da trilha/) === null).toBe(true)
+    lista.unmount()
+
+    // No caminho, o baú é o último nó da unidade (como o baú do módulo no curso), no ritmo das
+    // etapas (direita, esquerda, esquerda, direita…), com o nome ao lado; "Abrir" segue abrindo.
+    expect([0, 1, 2, 3, 4, 5].map(ladoDaEtapa)).toEqual([1, -1, -1, 1, 1, -1])
+    const pronto = {
+      ...track,
+      units: track.units?.map((u, i) =>
+        i === 0 ? { ...u, done: 2, chest: { state: 'pronto' as const, xp: 50, coins: 30 } } : u,
+      ),
+    }
+    const caminho = render(<FaiscaTrilha track={pronto} viewerId="v" compacta />)
+    const nos = caminho.container.querySelectorAll('.kids-node--chest')
+    expect(nos).toHaveLength(2)
+    expect(nos[0]?.className.includes('kids-node--chest-ready')).toBe(true)
+    expect(nos[1]?.className.includes('kids-node--chest-closed')).toBe(true)
+    fireEvent.click(caminho.getByRole('button', { name: /Abrir: Baú da unidade/ }))
+    await waitFor(() => expect(screen.getByRole('dialog')).toBeTruthy())
+    expect(pedidos).toEqual([`/api/members/band-tracks/${TRACK}/units/${U1}/chest/claim`])
   })
 })

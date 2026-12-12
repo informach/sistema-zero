@@ -64,6 +64,9 @@ describe('o anel da etapa atual', () => {
       const nome = [...(atual?.querySelectorAll('span') ?? [])]
         .filter((s) => s.textContent?.includes('Curso dois'))
         .at(-1)
-      expect(nome?.className.includes(compacta ? '100%+2rem' : 'mt-10')).toBe(true)
+      // O nome fica ao lado do nó, centrado na altura dele, e passa do anel com folga (o anel sai
+      // 16,5px do círculo na Faísca e 14px no compacto).
+      expect(nome?.className.includes('absolute top-1/2')).toBe(true)
+      expect(nome?.className.includes(compacta ? '100%+2rem' : '100%+2.25rem')).toBe(true)
     })
 })
