@@ -321,6 +321,7 @@ export async function preparePythonPromotion(raw: unknown, baseDirectory = proce
   const policy = {
     runtime,
     status,
+    ...(privateCompiler ? { purpose: 'source-analysis' as const } : {}),
     proTemplateIds: privateCompiler ? [] : ['python-blank'],
     blockIds: catalog.map(({ id }) => id).sort(),
     categoryIds: [...new Set(catalog.flatMap(({ path }) => path.slice(1)))].sort(),

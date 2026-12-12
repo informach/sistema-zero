@@ -351,5 +351,22 @@
       }
     ],
     "reason": "Concilia apenas os imports do teste nativo de missões: mantém o repositório de preferências da main e acrescenta a autoridade privada. Os cenários novos do próprio commit são preservados."
+  },
+  {
+    "reason": "Acrescenta somente a guarda de revisão privada necessária ao commit. A variável observados é contexto de outra frente ausente na main; não é usada por esta guarda nem é requisito para preservar o projeto do aluno.",
+    "files": [
+      {
+        "sourceBlob": "85ba53566fe664efe8fbeb53600e4fac6cafe906",
+        "path": "packages/members/src/application/learning/section-progression.service.ts",
+        "sourceKind": "conflict",
+        "substitutions": [
+          {
+            "before": "<<<<<<< HEAD\n=======\n    // O que o jogo mostrou em cada objetivo de execução (JavaScript e Python).\n    const observados = new Map<string, string>()\n    let assertReferencesCurrent: (() => Promise<void>) | undefined\n>>>>>>> f3d86a7b4 (fix(objectives): fence private reference changes without resetting learner projects)",
+            "after": "    let assertReferencesCurrent: (() => Promise<void>) | undefined"
+          }
+        ]
+      }
+    ],
+    "commit": "f3d86a7b45ef1cda9d4a7faa3b93a8c7a01d3131"
   }
 ]

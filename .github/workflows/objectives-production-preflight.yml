@@ -17,6 +17,9 @@ on:
       - packages/studio-runtime/src/runtime-auth.ts
       - packages/studio-runtime/src/publications.ts
       - packages/studio-runtime/src/index.ts
+      - packages/core/src/studio/authoring-catalog.ts
+      - packages/members/src/domain/studio/project-policy.ts
+      - packages/studio/src/core/authoringOptions.ts
       - scripts/release/prepare-objectives-python-compilers.ts
       - scripts/release/objectives-python-compiler-baselines/**
       - .github/workflows/objectives-production-preflight.yml
