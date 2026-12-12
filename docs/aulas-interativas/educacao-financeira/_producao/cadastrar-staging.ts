@@ -122,7 +122,7 @@ if (action === 'audit') {
     save(receipt, await call({ action, tracks: [track] }))
     console.log('Trilha cadastrada: ' + t.key)
   }
-} else if (action === 'materials' || action === 'upload-media') {
+} else if (['materials', 'upload-media', 'refresh-materials'].includes(action)) {
   const env = variaveis('staging', 'admin')
   for (const c of catalog.courses) {
     const request = resolve(cache, 'media-request.json')

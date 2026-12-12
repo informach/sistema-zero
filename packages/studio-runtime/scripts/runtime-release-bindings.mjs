@@ -16,7 +16,7 @@ const privateBindings = Object.freeze([
 /** Only the two reviewed private SQLite namespaces may be added. Existing
  * namespaces, secrets, buckets and rate limiters must retain their exact metadata.
  */
-export function runtimeBindingPlan(before, config, migrations) {
+export function runtimeBindingPlan(before, config, migrations, plainTextChanges = {}) {
   assert(Array.isArray(before) && Array.isArray(config?.durable_objects?.bindings))
   const names = new Map(before.map((binding) => [binding.name, binding]))
   assert.equal(names.size, before.length, 'Duplicate existing runtime binding')
@@ -58,7 +58,16 @@ export function runtimeBindingPlan(before, config, migrations) {
     }
   }
   const additions = privateBindings.filter((binding) => !names.has(binding.name))
-  return { before: structuredClone(before), additions }
+  const expected = structuredClone(before)
+  for (const [name, change] of Object.entries(plainTextChanges)) {
+    assert.equal(name, 'STUDIO_PYTHON_DISTRIBUTIONS_SHA256', 'Unreviewed setting transition')
+    assert(/^[a-f0-9]{64}$/.test(change.before) && /^[a-f0-9]{64}$/.test(change.after))
+    const existing = names.get(name)
+    assert.equal(existing?.type, 'plain_text')
+    assert.equal(existing.text, change.before, 'Active selector changed')
+    expected.find((binding) => binding.name === name).text = change.after
+  }
+  return { before: expected, additions }
 }
 
 export function verifyRuntimeBindings(plan, after) {

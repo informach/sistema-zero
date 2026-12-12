@@ -1,4 +1,21 @@
 """Adaptação editorial explícita: texto oral não é o texto da apostila infantil."""
+COURSE_INTROS = {
+ 'faisca': 'Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias.',
+ 'explorador': 'Aprenda a desenhar o problema, perceber padrões e explicar suas descobertas.',
+ 'construtor': 'Use desenhos e números para comparar soluções e enfrentar novos desafios.',
+ 'inventor': 'Aprenda a escolher estratégias, organizar informações e conferir seus argumentos.',
+ 'arquiteto': 'Conecte álgebra, geometria e contagem para resolver problemas com autonomia.',
+ 'visionario': 'Aprofunde suas estratégias e aprenda a construir soluções e demonstrações.',
+ 'realizador': 'Retome os fundamentos e avance conforme sua escolaridade e seus objetivos.',
+ 'pais': 'Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia.',
+ 'professores': 'Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa.',
+}
+FAISCA_MODULES = [
+ 'Vamos fazer pares, juntar peças e descobrir a parte que se repete. Você pode mostrar o que pensou apontando ou brincando com as peças.',
+ 'Vamos girar formas, montar figuras e encontrar caminhos. Experimente com as peças e observe o que muda.',
+ 'O que vem depois? Qual pista ajuda a descobrir? Vamos observar, escolher e mostrar como chegamos à resposta.',
+]
+
 EXPLORADOR={
  'codigos':'Estrela mais estrela vale catorze. Cada estrela vale sete. Como conferir? Junte dois grupos com sete peças: eles formam catorze. Agora estrela mais lua vale onze. Se a estrela vale sete, precisamos de mais quatro para chegar a onze. A lua vale quatro. Confira as duas pistas com as peças. Um símbolo precisa manter o mesmo valor em todas as pistas. Você pode desenhar e fazer trocas antes de usar números. Se a pergunta não trouxer pistas suficientes, mostre o que ainda falta descobrir.',
  'contar-e-comparar':'As peças ficaram espalhadas. Qual grupo tem mais? Eu vou fazer um par de cada vez, pegando uma peça de cada grupo. O que sobrou mostra a diferença. Para contar, separo as peças que já contei. Se eu mudar tudo de lugar, sem colocar nem tirar nada, a quantidade continua igual. Dez peças juntas formam uma dezena. Três grupos de dez e duas soltas são trinta e duas. Antes da conta, mostre o que aconteceu: chegaram peças, saíram peças ou queremos comparar os grupos?',

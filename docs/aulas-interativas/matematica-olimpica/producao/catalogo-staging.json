@@ -14,7 +14,7 @@
       "modules": [
         {
           "title": "Contar e perceber padrões",
-          "summary": "Mostrar a relação por uma escolha, construção ou previsão. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "summary": "Vamos fazer pares, juntar peças e descobrir a parte que se repete. Você pode mostrar o que pensou apontando ou brincando com as peças.",
           "lessons": [
             "docs/aulas-interativas/faisca/matematica-olimpica/aulas/01-um-a-um.manifesto.json",
             "docs/aulas-interativas/faisca/matematica-olimpica/aulas/02-juntar-retirar.manifesto.json",
@@ -24,7 +24,7 @@
         },
         {
           "title": "Formas, caminhos e medidas",
-          "summary": "Mostrar a relação por uma escolha, construção ou previsão. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "summary": "Vamos girar formas, montar figuras e encontrar caminhos. Experimente com as peças e observe o que muda.",
           "lessons": [
             "docs/aulas-interativas/faisca/matematica-olimpica/aulas/05-formas.manifesto.json",
             "docs/aulas-interativas/faisca/matematica-olimpica/aulas/06-caminho.manifesto.json",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Tempo, pistas e descobertas",
-          "summary": "Mostrar a relação por uma escolha, construção ou previsão. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
+          "summary": "O que vem depois? Qual pista ajuda a descobrir? Vamos observar, escolher e mostrar como chegamos à resposta.",
           "lessons": [
             "docs/aulas-interativas/faisca/matematica-olimpica/aulas/09-tempo.manifesto.json",
             "docs/aulas-interativas/faisca/matematica-olimpica/aulas/10-pistas.manifesto.json",
@@ -43,8 +43,8 @@
           ]
         }
       ],
-      "subtitle": "Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.",
-      "description": "Formação de base; sem prova oficial correspondente por escolaridade usual. Mostrar, construir, comparar ou prever, sem exigir escrita convencional nem rapidez. Curso em produção: vídeos planejados; cadastro para revisão em staging."
+      "subtitle": "Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias.",
+      "description": "Formação de base; sem prova oficial correspondente por escolaridade usual. Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados."
     },
     {
       "profile": "explorador",
@@ -104,8 +104,8 @@
           ]
         }
       ],
-      "subtitle": "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.",
-      "description": "Mirim 1; Canguru P somente para matrícula no 3º ano. Escolher uma estratégia, mostrar a contagem e explicar com fala, desenho ou apontamento. Curso em produção: vídeos planejados; cadastro para revisão em staging."
+      "subtitle": "Aprenda a desenhar o problema, perceber padrões e explicar suas descobertas.",
+      "description": "Mirim 1; Canguru P somente para matrícula no 3º ano. Aprenda a desenhar o problema, perceber padrões e explicar suas descobertas. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados."
     },
     {
       "profile": "construtor",
@@ -184,8 +184,8 @@
           ]
         }
       ],
-      "subtitle": "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação.",
-      "description": "Mirim 2; Canguru P no 4º ano e E no 5º ano. Relacionar duas condições, conferir o resultado e aplicar a ideia em outro problema. Curso em produção: vídeos planejados; cadastro para revisão em staging."
+      "subtitle": "Use desenhos e números para comparar soluções e enfrentar novos desafios.",
+      "description": "Mirim 2; Canguru P no 4º ano e E no 5º ano. Use desenhos e números para comparar soluções e enfrentar novos desafios. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados."
     },
     {
       "profile": "inventor",
@@ -277,8 +277,8 @@
           ]
         }
       ],
-      "subtitle": "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas.",
-      "description": "OBMEP 1; Canguru E no 6º ano e B no 7º ano. Escolher representações, testar mais de um caso e escrever justificativas curtas com condições claras. Curso em produção: vídeos planejados; cadastro para revisão em staging."
+      "subtitle": "Aprenda a escolher estratégias, organizar informações e conferir seus argumentos.",
+      "description": "OBMEP 1; Canguru E no 6º ano e B no 7º ano. Aprenda a escolher estratégias, organizar informações e conferir seus argumentos. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados."
     },
     {
       "profile": "arquiteto",
@@ -388,8 +388,8 @@
           ]
         }
       ],
-      "subtitle": "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.",
-      "description": "OBMEP 2; Canguru B no 8º ano e C no 9º ano. Combinar relações, justificar exclusões, procurar contraexemplos e revisar soluções. Curso em produção: vídeos planejados; cadastro para revisão em staging."
+      "subtitle": "Conecte álgebra, geometria e contagem para resolver problemas com autonomia.",
+      "description": "OBMEP 2; Canguru B no 8º ano e C no 9º ano. Conecte álgebra, geometria e contagem para resolver problemas com autonomia. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados."
     },
     {
       "profile": "visionario",
@@ -509,8 +509,8 @@
           ]
         }
       ],
-      "subtitle": "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas.",
-      "description": "OBMEP 3; Canguru J no 1º–2º anos e S no 3º ano. Generalizar, demonstrar, escolher um método econômico e transferir para situações inéditas. Curso em produção: vídeos planejados; cadastro para revisão em staging."
+      "subtitle": "Aprofunde suas estratégias e aprenda a construir soluções e demonstrações.",
+      "description": "OBMEP 3; Canguru J no 1º–2º anos e S no 3º ano. Aprofunde suas estratégias e aprenda a construir soluções e demonstrações. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados."
     },
     {
       "profile": "realizador",
@@ -692,8 +692,8 @@
           ]
         }
       ],
-      "subtitle": "Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.",
-      "description": "Nível definido pela equivalência escolar e pelas condições do regulamento vigente. Interpretar, selecionar um método, justificar e reconhecer limites da resposta, sem usar rapidez como medida de capacidade. Curso em produção: vídeos planejados; cadastro para revisão em staging."
+      "subtitle": "Retome os fundamentos e avance conforme sua escolaridade e seus objetivos.",
+      "description": "Nível definido pela equivalência escolar e pelas condições do regulamento vigente. Retome os fundamentos e avance conforme sua escolaridade e seus objetivos. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados."
     },
     {
       "profile": "pais",
@@ -725,8 +725,8 @@
           ]
         }
       ],
-      "subtitle": "Casos comentados, perguntas de reflexão e planos de ação.",
-      "description": "Acompanhamento da preparação; não é curso de aluno. Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante. Curso em produção: vídeos planejados; cadastro para revisão em staging."
+      "subtitle": "Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia.",
+      "description": "Acompanhamento da preparação; não é curso de aluno. Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados."
     },
     {
       "profile": "professores",
@@ -766,8 +766,8 @@
           ]
         }
       ],
-      "subtitle": "Casos comentados, perguntas de reflexão e planos de ação.",
-      "description": "Acompanhamento da preparação; não é curso de aluno. Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante. Curso em produção: vídeos planejados; cadastro para revisão em staging."
+      "subtitle": "Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa.",
+      "description": "Acompanhamento da preparação; não é curso de aluno. Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa. Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados."
     }
   ],
   "libraries": [
@@ -837,6 +837,16 @@
       "items": 98
     },
     {
+      "slug": "avaliacao-canguru-p-explorador",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos · Explorador",
+      "profile": "explorador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.json"
+      ],
+      "items": 1
+    },
+    {
       "slug": "avaliacao-mirim-1-fase-1",
       "title": "Avaliação reservada · Mirim 1 · 1ª fase",
       "profile": "explorador",
@@ -894,6 +904,16 @@
         "docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas/importacao/matematica-construtor-intermediario-05.json"
       ],
       "items": 162
+    },
+    {
+      "slug": "avaliacao-canguru-e-construtor",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos · Construtor",
+      "profile": "construtor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.json"
+      ],
+      "items": 1
     },
     {
       "slug": "avaliacao-canguru-p",
@@ -967,6 +987,16 @@
         "docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas/importacao/matematica-inventor-intermediario-07.json"
       ],
       "items": 216
+    },
+    {
+      "slug": "avaliacao-canguru-b-inventor",
+      "title": "Avaliação reservada · Canguru B · 7º–8º anos · Inventor",
+      "profile": "inventor",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/adaptado-canguru-b.json"
+      ],
+      "items": 1
     },
     {
       "slug": "avaliacao-canguru-e",
@@ -1210,6 +1240,166 @@
         "docs/aulas-interativas/realizador/matematica-olimpica/bibliotecas/importacao/matematica-realizador-intermediario-06.json"
       ],
       "items": 192
+    },
+    {
+      "slug": "avaliacao-canguru-b-realizador",
+      "title": "Avaliação reservada · Canguru B · 7º–8º anos · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-b.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-c-realizador",
+      "title": "Avaliação reservada · Canguru C · 9º ano · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-c.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-e-realizador",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-e.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-j-realizador",
+      "title": "Avaliação reservada · Canguru J · 1º–2º EM · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-j.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-p-realizador",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-s-realizador",
+      "title": "Avaliação reservada · Canguru S · 3º EM · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-s.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-1-fase-1-realizador",
+      "title": "Avaliação reservada · Mirim 1 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-mirim-1-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-1-fase-2-realizador",
+      "title": "Avaliação reservada · Mirim 1 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-mirim-1-fase-2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-2-fase-1-realizador",
+      "title": "Avaliação reservada · Mirim 2 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-mirim-2-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-mirim-2-fase-2-realizador",
+      "title": "Avaliação reservada · Mirim 2 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-mirim-2-fase-2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-1-fase-1-realizador",
+      "title": "Avaliação reservada · OBMEP 1 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-1-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-1-fase-2-realizador",
+      "title": "Avaliação reservada · OBMEP 1 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-1-fase-2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-2-fase-1-realizador",
+      "title": "Avaliação reservada · OBMEP 2 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-2-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-2-fase-2-realizador",
+      "title": "Avaliação reservada · OBMEP 2 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-2-fase-2.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-3-fase-1-realizador",
+      "title": "Avaliação reservada · OBMEP 3 · 1ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-3-fase-1.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-obmep-3-fase-2-realizador",
+      "title": "Avaliação reservada · OBMEP 3 · 2ª fase · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-3-fase-2.json"
+      ],
+      "items": 1
     }
   ],
   "tracks": [
@@ -1271,7 +1461,7 @@
         },
         {
           "kind": "library",
-          "slug": "avaliacao-canguru-p"
+          "slug": "avaliacao-canguru-p-explorador"
         }
       ]
     },
@@ -1312,7 +1502,7 @@
         },
         {
           "kind": "library",
-          "slug": "avaliacao-canguru-e"
+          "slug": "avaliacao-canguru-e-construtor"
         }
       ]
     },
@@ -1345,7 +1535,7 @@
         },
         {
           "kind": "library",
-          "slug": "avaliacao-canguru-b"
+          "slug": "avaliacao-canguru-b-inventor"
         },
         {
           "kind": "library",
@@ -1464,67 +1654,67 @@
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-1-fase-1"
+          "slug": "avaliacao-mirim-1-fase-1-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-1-fase-2"
+          "slug": "avaliacao-mirim-1-fase-2-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-2-fase-1"
+          "slug": "avaliacao-mirim-2-fase-1-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-2-fase-2"
+          "slug": "avaliacao-mirim-2-fase-2-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-canguru-p"
+          "slug": "avaliacao-canguru-p-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-canguru-e"
+          "slug": "avaliacao-canguru-e-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-canguru-b"
+          "slug": "avaliacao-canguru-b-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-canguru-c"
+          "slug": "avaliacao-canguru-c-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-canguru-j"
+          "slug": "avaliacao-canguru-j-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-canguru-s"
+          "slug": "avaliacao-canguru-s-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-obmep-1-fase-1"
+          "slug": "avaliacao-obmep-1-fase-1-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-obmep-2-fase-1"
+          "slug": "avaliacao-obmep-2-fase-1-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-obmep-3-fase-1"
+          "slug": "avaliacao-obmep-3-fase-1-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-obmep-1-fase-2"
+          "slug": "avaliacao-obmep-1-fase-2-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-obmep-2-fase-2"
+          "slug": "avaliacao-obmep-2-fase-2-realizador"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-obmep-3-fase-2"
+          "slug": "avaliacao-obmep-3-fase-2-realizador"
         }
       ]
     },

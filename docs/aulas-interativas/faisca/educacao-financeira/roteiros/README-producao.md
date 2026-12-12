@@ -46,7 +46,7 @@ Conhecer o combinado (MA02/MT01); Quem recebeu o empréstimo? (MA02/MT02).
 
 **Roteiro:** [olitef-faisca-fundamentos-a06.roteiro.md](olitef-faisca-fundamentos-a06.roteiro.md).
 
-Um valor que pode mudar (MA03/MT01); O lugar da negociação (MA03/MT02–03).
+Um valor que pode mudar (MA03/MT01); O lugar da negociação (MA03/MT02 a 03).
 
 ## Produção e conferência
 

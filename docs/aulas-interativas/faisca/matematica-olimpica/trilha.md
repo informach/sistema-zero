@@ -1,4 +1,4 @@
-# Trilha de matemática — Faísca
+# Trilha de matemática: Faísca
 
 Formação de base; sem prova oficial correspondente por escolaridade usual.
 

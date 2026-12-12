@@ -1,4 +1,4 @@
-# Trilha de matemática — Inventor
+# Trilha de matemática: Inventor
 
 OBMEP 1; Canguru E no 6º ano e B no 7º ano.
 

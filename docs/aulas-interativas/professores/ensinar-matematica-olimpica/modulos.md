@@ -2,7 +2,7 @@
 
 **Título do curso:** Como ensinar matemática para olimpíadas
 
-**Descrição curta:** Casos comentados, perguntas de reflexão e planos de ação.
+**Descrição curta:** Planeje a preparação, observe as dificuldades e ofereça a ajuda de que cada aluno precisa.
 
 **Descrição longa:** Acompanhamento da preparação; não é curso de aluno. Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 

@@ -1,6 +1,6 @@
-# Educação financeira • Realizador — Estudar e resolver problemas financeiros
+# Educação financeira • Realizador: Estudar e resolver problemas financeiros
 
-**Título do curso:** Educação financeira • Realizador — Estudar e resolver problemas financeiros
+**Título do curso:** Educação financeira • Realizador: Estudar e resolver problemas financeiros
 
 **Descrição curta:** Aprender educação financeira com explicações em vídeo e prática progressiva.
 

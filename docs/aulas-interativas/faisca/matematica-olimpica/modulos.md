@@ -2,7 +2,7 @@
 
 **Título do curso:** Um mundo de descobertas matemáticas
 
-**Descrição curta:** Fala, gesto, objetos grandes e apontamento. Uma relação por vez; leitura pelo adulto. A manipulação faz parte da explicação.
+**Descrição curta:** Descubra quantidades, formas e caminhos com peças, desenhos e pequenas histórias.
 
 **Descrição longa:** Formação de base; sem prova oficial correspondente por escolaridade usual. Mostrar, construir, comparar ou prever, sem exigir escrita convencional nem rapidez. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 
@@ -10,7 +10,7 @@
 
 ## Módulo 1 · Contar e perceber padrões
 
-**Resumo:** Mostrar a relação por uma escolha, construção ou previsão. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.
+**Resumo:** Vamos fazer pares, juntar peças e descobrir a parte que se repete. Você pode mostrar o que pensou apontando ou brincando com as peças.
 
 - [Um lugar para cada peça](aulas/01-um-a-um.roteiro.md)
 - [O que chegou e o que saiu](aulas/02-juntar-retirar.roteiro.md)
@@ -19,7 +19,7 @@
 
 ## Módulo 2 · Formas, caminhos e medidas
 
-**Resumo:** Mostrar a relação por uma escolha, construção ou previsão. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.
+**Resumo:** Vamos girar formas, montar figuras e encontrar caminhos. Experimente com as peças e observe o que muda.
 
 - [A forma continua quando gira](aulas/05-formas.roteiro.md)
 - [Do começo até o destino](aulas/06-caminho.roteiro.md)
@@ -28,7 +28,7 @@
 
 ## Módulo 3 · Tempo, pistas e descobertas
 
-**Resumo:** Mostrar a relação por uma escolha, construção ou previsão. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.
+**Resumo:** O que vem depois? Qual pista ajuda a descobrir? Vamos observar, escolher e mostrar como chegamos à resposta.
 
 - [Antes, depois e o que se repete no dia](aulas/09-tempo.roteiro.md)
 - [O que as pistas deixam escolher](aulas/10-pistas.roteiro.md)

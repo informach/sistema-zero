@@ -29,7 +29,7 @@ for c in courses:
 ck('198 partes únicas',len(keys)==198 and len(set(keys))==198)
 ck('99 aulas originais',sum(len(c['lessons']) for c in courses)==99)
 for c in courses[-2:]:ck('Módulo financeiro comum obrigatório '+c['profile'],c['foundationModule']['required'] and len(c['foundationModule']['lessonKeys'])==14)
-coreAdult=courses[6];ck('Realizador de 18 a 24',coreAdult['ages'].startswith('18–24'))
+coreAdult=courses[6];ck('Realizador de 18 a 24',coreAdult['ages'].startswith('18 a 24'))
 route=json.loads((BASE/'avaliacoes/encaminhamento-realizador.json').read_text(encoding='utf-8'));ck('Adulto sem seleção de série',route['requiresSchoolYearSelection'] is False)
 written=0;numeric=0;activitykeys=[];allqkeys=[];promptset=set();libs=[]
 for path in (BASE/'treinamento').glob('*/*.json'):

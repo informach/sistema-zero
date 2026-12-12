@@ -65,7 +65,8 @@ def _json_value(value):
 
 class _StudioMissionObserver:
     def __init__(self, namespace, load_module=None, await_result=None,
-                 requested=None, publish=None, sprite_identity=None, resolve_module=None):
+                 requested=None, publish=None, sprite_identity=None, resolve_module=None,
+                 pending_module_error=()):
         self._namespace = namespace
         # The adapter resolves only a file in the immutable project snapshot.
         self._load_module = load_module
@@ -73,6 +74,7 @@ class _StudioMissionObserver:
         self._requested = requested
         self._publish = publish
         self._resolve_module = resolve_module
+        self._pending_module_error = pending_module_error
         self._sprite_identity = sprite_identity
         self._sprite_handles = {}
         self._observing = False
@@ -124,7 +126,7 @@ class _StudioMissionObserver:
             raise RuntimeError('Esta distribuição não confirma instâncias de módulos.')
         # Identity errors deliberately propagate as technical failures. They must
         # never become missing=False / wrong-answer observations for the learner.
-        found, value, instances = self._resolve_module(probe['address'])
+        found, value, instances = self._resolve_module(probe['address'], require_callable=function_probe)
         envelope = {'type': probe['type'], 'address': probe['address'], 'instances': instances}
         if probe['type'] == 'projectSprite':
             envelope['observed'] = self._sprite_value(found, value, retain=True)
@@ -152,6 +154,10 @@ class _StudioMissionObserver:
         self._observing = True
         try:
             self._publish(json.dumps(self.observe(json.loads(raw)), ensure_ascii=False, allow_nan=False))
+        except self._pending_module_error:
+            # The trusted registry witnessed initialization, not absence. The
+            # host retains this same request until a later checkpoint publishes.
+            return
         finally:
             self._observing = False
 

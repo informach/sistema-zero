@@ -1,4 +1,4 @@
-# Educação financeira • Visionário — Decidir com números e contexto
+# Educação financeira • Visionário: Decidir com números e contexto
 
 Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.
 

@@ -18,7 +18,7 @@ Nesta história, as fichas representam reais de brincadeira. Se eu tenho cinco f
 'Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.',
 'Uma pessoa tem R$ 12 e compra um item de R$ 5. Quanto permanece disponível?',
 'R$ 7. O pagamento movimenta parte do valor; não cria outro dinheiro.',
-['orcamento-1'],'S13 p.28–30; S14 p.25–27; S15 p.33–35')
+['orcamento-1'],'S13 p.28 a 30; S14 p.25 a 27; S15 p.33 a 35')
 
 add('pagamentos','Dinheiro, conta, Pix e instituições','MA01/MT01',
 'Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.',
@@ -35,7 +35,7 @@ Uma conta pode receber, guardar e enviar valores. O banco oferece esses serviço
 'Confundir banco comercial com Banco Central; confundir crédito com renda.',
 'Uma conta tem R$ 30 e recebe R$ 8 antes de enviar um Pix de R$ 12. Qual é o saldo final?',
 'R$ 26: 30 + 8 − 12. O limite de crédito, se existir, não entra nessa conta.',
-[],'S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10')
+[],'S13 p.29 a 30; S21 p.18 a 20; prova 2025 N2 Q10')
 
 add('necessidades','O que importa nesta escolha?','MA01/MT04',
 'Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.',
@@ -52,7 +52,7 @@ Em outro dia, ela já está protegida e guardou fichas para brincar. Agora pode 
 'Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.',
 'Uma oferta tem brinde, mas custa R$ 15 a mais que comprar só o item necessário. Qual informação deve orientar a decisão?',
 'A utilidade do conjunto, o custo total e o orçamento. O brinde não torna a oferta automaticamente vantajosa.',
-['orcamento-1','orcamento-n2-3'],'S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41')
+['orcamento-1','orcamento-n2-3'],'S13 parte1; S14 parte1; PDF complementar p.11 a 16,32 a 34,40 a 41')
 
 add('orcamento','Entradas, saídas e saldo','MA01/MT04',
 'Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.',
@@ -69,7 +69,7 @@ Chamar uma coluna de entrou e outra de saiu ajuda a enxergar. O que sobra é o s
 'Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.',
 'No mês entram R$ 600. Saem R$ 240, R$ 170 e R$ 90. Qual é o saldo?',
 'Saídas de R$ 500; saldo de R$ 100. Ainda é preciso considerar despesas que não foram informadas antes de decidir gastar.',
-['orcamento-1','orcamento-3','orcamento-n2-1'],'S13 p.37–38; S14 p.34–35; PDF complementar p.26–31')
+['orcamento-1','orcamento-3','orcamento-n2-1'],'S13 p.37 a 38; S14 p.34 a 35; PDF complementar p.26 a 31')
 
 add('precos','Comparar o que realmente se compra','MA01/MT02',
 'Comparar quantidades equivalentes, preço por unidade e custo completo.',
@@ -86,7 +86,7 @@ Agora aparece uma caixa maior. Antes de dizer que ela é melhor, vamos olhar qua
 'Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.',
 'A mesma camiseta custa R$ 40 mais R$ 12 de entrega em A e R$ 48 com entrega incluída em B. Qual tem menor custo?',
 'B custa R$ 48; A custa R$ 52. A diferença é R$ 4, com produto e condições equivalentes.',
-['precos-1','precos-2','precos-3','precos-4'],'S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02')
+['precos-1','precos-2','precos-3','precos-4'],'S13 p.30 a 32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02')
 
 add('metas','Quanto falta e em quanto tempo?','MA01/MT04',
 'Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.',
@@ -103,7 +103,7 @@ Se as fichas não chegarem, podemos esperar ou escolher outra coisa. O plano pod
 'Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.',
 'Uma meta custa R$ 230, já há R$ 50 e serão guardados R$ 40 ao fim de cada mês. Quantos aportes são necessários, sem rendimentos?',
 'Faltam R$ 180. Quatro aportes somam R$ 160; são necessários cinco. Ao final haverá R$ 250.',
-['orcamento-4','orcamento-n2-4','investimentos-1'],'S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08')
+['orcamento-4','orcamento-n2-4','investimentos-1'],'S13 p.37 a 38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08')
 
 add('porcentagem','Uma parte de qual total?','MA01/MT02',
 'Relacionar fração, decimal e porcentagem e identificar a base de cálculo.',
@@ -120,7 +120,7 @@ Em uma etiqueta, cinquenta por cento também quer dizer metade. Para descobrir m
 'Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.',
 'Quanto são 25% de R$ 80? Que fração do total isso representa?',
 'R$ 20. Representam um quarto: 80 ÷ 4 = 20.',
-['porcentagem-1','porcentagem-2','porcentagem-3','porcentagem-n2-1'],'S13 p.31–32; guia Construtor/Inventor Matemática')
+['porcentagem-1','porcentagem-2','porcentagem-3','porcentagem-n2-1'],'S13 p.31 a 32; guia Construtor/Inventor Matemática')
 
 add('descontos','Desconto, aumento e nova base','MA01/MT02',
 'Calcular variações percentuais e verificar a base em mudanças sucessivas.',
@@ -154,7 +154,7 @@ Agora o combinado é acrescentar uma ficha por rodada, sempre por causa das dez 
 'Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.',
 'R$ 200 rendem juros simples de 5% ao mês durante três meses. Quais são os juros e o montante?',
 'R$ 10 por mês; R$ 30 de juros; montante de R$ 230. Hipótese sem outros movimentos.',
-['juros-1','modelos-financeiros-1'],'S13 p.33–35; S14 p.30–32; S15 p.38–40')
+['juros-1','modelos-financeiros-1'],'S13 p.33 a 35; S14 p.30 a 32; S15 p.38 a 40')
 
 add('juros-compostos','Quando os juros entram na base','MA01/MT02',
 'Acompanhar crescimento composto por períodos e explicar a mudança da base.',
@@ -171,7 +171,7 @@ Observe o exemplo desenhado: dez viram onze. Depois, com uma taxa de dez por cen
 'Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.',
 'R$ 100 crescem 10% em cada um de dois períodos, sem outros movimentos. Qual é o montante?',
 'R$ 121: 100 × 1,10 × 1,10. Os juros são R$ 21.',
-['juros-2','investimentos-2','modelos-financeiros-1'],'S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07')
+['juros-2','investimentos-2','modelos-financeiros-1'],'S13 p.34 a 35; prova2024 N1 Q01; prova2025 N2 Q07')
 
 add('credito','Uma parcela faz parte de um compromisso','MA01/MT04',
 'Comparar total, prazo e condições de crédito e distinguir juros de amortização.',
@@ -179,16 +179,16 @@ add('credito','Uma parcela faz parte de um compromisso','MA01/MT04',
 
 Crédito antecipa um recurso que precisa ser devolvido. A devolução do principal é chamada amortização. Juros remuneram o uso do dinheiro. Tarifas, seguros e outros encargos podem aumentar o custo. Em contratos reais, o custo efetivo total, ou CET, ajuda a comparar o conjunto dos encargos.
 
-A comparação precisa usar alternativas possíveis: preço, entrada, datas, número de parcelas e custo completo. Também precisamos saber se o compromisso cabe no orçamento sem comprometer despesas essenciais. O menor custo total e a menor parcela são critérios diferentes.
+Para comparar as propostas, vamos conferir o preço, a entrada, as datas, o número de parcelas e o custo completo. Também precisamos saber se o compromisso cabe no orçamento sem comprometer despesas essenciais. O menor custo total e a menor parcela são critérios diferentes.
 
-Não existe uma resposta universal de que qualquer dívida seja boa ou ruim. Finalidade, condições e capacidade de pagamento importam. Uma questão pode simplificar esses dados; vamos respeitar suas hipóteses. E promessa de ganho rápido, aposta ou compra por pressão não deve ser tratada como plano seguro para pagar uma obrigação.''',
+Para entender uma dívida, vamos olhar o motivo, o custo e o prazo. Finalidade, condições e capacidade de pagamento importam. Na prova, vamos fazer a conta com as condições que o enunciado informa. E promessa de ganho rápido, aposta ou compra por pressão não deve ser tratada como plano seguro para pagar uma obrigação.''',
 '''A personagem pode pagar seis fichas hoje ou combinar três pagamentos de três. Vamos colocar três grupos de três na mesa: são nove fichas ao todo. Cada pagamento é menor que seis, mas o conjunto custa mais.
 
 O combinado para depois continua existindo mesmo quando a pessoa já levou o objeto. Por isso a gente pergunta quanto vai pagar no total e o que ficará comprometido. Nas nossas histórias, os compromissos são de faz de conta. Crianças podem conhecer o assunto sem assumir dívidas ou responsabilidades dos adultos.''',
 'Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.',
 'Uma compra custa R$ 180 à vista ou quatro parcelas de R$ 50. Qual é o custo adicional nominal do parcelamento?',
 'Total de R$ 200; acréscimo de R$ 20. Isso não é uma taxa mensal efetiva calculada.',
-['juros-3','equivalencia-temporal-2'],'S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06')
+['juros-3','equivalencia-temporal-2'],'S13 p.18 a 20,38; PDF complementar p.32 a 34; simulado2025 N1 Q06')
 
 add('inflacao','O mesmo dinheiro compra a mesma coisa?','MA01/MT03',
 'Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.',
@@ -198,7 +198,7 @@ Inflação é o aumento do nível geral de preços num período. Um único produ
 
 Uma família pode perceber aumentos diferentes dos do índice porque seu consumo tem outra composição. Na prova, use o índice e o período informados. Não troque uma taxa mensal por uma anual nem suponha que o preço de todos os itens muda igualmente.
 
-Para comparar rendimento e inflação, precisamos do mesmo período. Se um investimento cresce dez por cento e os preços sobem dez por cento, o poder de compra bruto fica aproximadamente preservado nesse modelo, antes de custos. Ter rendimento nominal positivo, sozinho, não demonstra ganho real.''',
+Para comparar rendimento e inflação, precisamos do mesmo período. Se um investimento cresce dez por cento e os preços sobem dez por cento, o poder de compra bruto fica aproximadamente preservado nesse modelo, antes de custos. O saldo pode crescer e ainda comprar menos. Por isso, precisamos comparar o rendimento com a inflação.''',
 '''Ontem, dez fichas compravam cinco itens de duas fichas. Na nova etiqueta, cada item custa cinco fichas. As mesmas dez agora compram dois. O número de fichas não mudou, mas a quantidade que conseguimos comprar mudou.
 
 Quando muitos preços aumentam numa economia, usamos a palavra inflação. Nem tudo aumenta igual. Para aprender, vamos olhar as etiquetas da mesma cesta em dois momentos. Podemos comparar usando objetos e apontar em qual situação o mesmo dinheiro compra mais. Não precisamos começar calculando porcentagens.''',
@@ -239,7 +239,7 @@ Existe uma medida chamada PIB que ajuda a acompanhar o valor dessa produção nu
 'Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.',
 'Se o PIB cresceu, podemos concluir que a renda de todas as famílias aumentou igualmente?',
 'Não. O PIB não informa sozinho a distribuição da renda nem o resultado para cada família.',
-['cenarios-1'],'S13 p.36–37; S14 p.33–34; prova2025 N3 Q07')
+['cenarios-1'],'S13 p.36 a 37; S14 p.33 a 34; prova2025 N3 Q07')
 
 add('poupar','Guardar, investir e ter um objetivo','MA02/MT01',
 'Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.',
@@ -256,7 +256,7 @@ Em algumas aplicações, existe uma regra de rendimento, mas também há condiç
 'Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.',
 'O saldo passou de R$ 100 para R$ 150 após um depósito de R$ 50, sem rendimento. Quanto foi ganho em juros?',
 'Zero. O aumento foi integralmente causado pelo aporte.',
-['investimentos-1','investimentos-2'],'S13 p.21–22,39; PDF complementar p.21–25')
+['investimentos-1','investimentos-2'],'S13 p.21 a 22,39; PDF complementar p.21 a 25')
 
 add('risco','Risco, retorno, prazo e liquidez','MA02/MT02',
 'Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.',
@@ -273,7 +273,7 @@ Poder recuperar o dinheiro quando precisamos tem um nome: liquidez. Também prec
 'Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.',
 'O dinheiro será necessário amanhã. Uma opção só pode ser resgatada em 90 dias. Ela atende ao prazo?',
 'Não. A restrição de liquidez impede atender à necessidade, independentemente da taxa anunciada.',
-['investimentos-3','renda-fixa-2','renda-variavel-2'],'S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15')
+['investimentos-3','renda-fixa-2','renda-variavel-2'],'S13 p.41 a 43; prova2025 N1 Q18; simulado2025 N2 Q15')
 
 add('renda-fixa','O que fica combinado na renda fixa?','MA02/MT01',
 'Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.',
@@ -290,7 +290,7 @@ Em investimentos chamados de renda fixa, a regra é combinada no início. Não q
 'Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.',
 'Classifique: 9% ao ano; 100% do CDI; IPCA mais 4% ao ano.',
 'Prefixado, pós-fixado e híbrido, respectivamente. A classificação não basta para escolher o investimento.',
-['renda-fixa-1','investimentos-1'],'S13 p.39–40; S14 p.36–37; prova2025 N1 Q15')
+['renda-fixa-1','investimentos-1'],'S13 p.39 a 40; S14 p.36 a 37; prova2025 N1 Q15')
 
 add('indexadores','CDI, IPCA e comparações de rendimento','MA02/MT01',
 'Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.',
@@ -307,7 +307,7 @@ Para começar, vamos ligar cada cartão à pergunta que ele ajuda a responder: p
 'Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.',
 'Em um modelo anual, inflação de 4% e taxa real de 5% compõem qual rendimento nominal exato?',
 '(1,04 × 1,05) − 1 = 0,092: 9,2%, antes de custos. A soma de 9% é aproximação.',
-['renda-fixa-1','inflacao-4'],'S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira')
+['renda-fixa-1','inflacao-4'],'S13 p.40 a 41; prova2025 N3 Q12,15,17; CVM/educação financeira')
 
 add('poupanca','Poupar é uma ação; poupança é um produto','MA02/MT02',
 'Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.',
@@ -324,7 +324,7 @@ Ter dinheiro numa caixa de casa e ter uma aplicação não são a mesma coisa. A
 'Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.',
 'Sacar antes da data de aniversário pode afetar qual aspecto da poupança?',
 'O rendimento do ciclo sobre o valor retirado. Conseguir sacar e receber rendimento são aspectos distintos.',
-['renda-fixa-3','investimentos-3'],'S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026')
+['renda-fixa-3','investimentos-3'],'S13 p.42 a 43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026')
 
 add('titulos-publicos','Os títulos do Tesouro e seus objetivos','MA02/MT02',
 'Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.',
@@ -341,7 +341,7 @@ Os nomes dos títulos ajudam a reconhecer propostas diferentes. Selic lembra uma
 'Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.',
 'Um título organiza pagamentos mensais por cinco anos a partir de uma data. Qual nome aparece associado a esse desenho no Tesouro Direto?',
 'Tesouro Educa+. Isso não representa promessa de vaga nem rendimento perpétuo.',
-['renda-fixa-1','renda-fixa-2'],'S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026')
+['renda-fixa-1','renda-fixa-2'],'S13 p.43 a 44; S14 p.40 a 41; Tesouro Direto/Reserva, consulta12/12/2026')
 
 add('cdb','Quem recebe o empréstimo?','MA02/MT02',
 'Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.',
@@ -358,7 +358,7 @@ CDB é um nome de título em que o banco é o devedor. Debênture é um título 
 'Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.',
 'Uma empresa vende um título com compromisso de devolver o valor acrescido de juros. Isso descreve dívida ou participação societária?',
 'Dívida. Uma debênture é um exemplo; ações representam participação societária.',
-['renda-fixa-4'],'S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18')
+['renda-fixa-4'],'S13 p.44 a 45; provas2024 N1 Q10,2025 N3 Q18')
 
 add('garantias','Proteção tem cobertura e limite','MA02/MT02',
 'Reconhecer o papel e os limites de garantias sem concluir risco zero.',
@@ -375,7 +375,7 @@ Vamos usar cartões: o produto, quem deve pagar e a proteção que pode existir.
 'Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.',
 'Dois CDBs cobertos de R$ 150 mil estão no mesmo conglomerado. O limite ordinário de R$ 250 mil se aplica uma vez ou uma vez a cada CDB?',
 'Uma vez ao conjunto de créditos cobertos naquele conglomerado, observadas as demais regras. Não são R$ 250 mil por CDB.',
-['renda-fixa-4','investimentos-3'],'S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026')
+['renda-fixa-4','investimentos-3'],'S13 p.41 a 42; FGC Sobre Garantia, consulta12/12/2026')
 
 add('acoes','Emprestar e ser sócio são papéis diferentes','MA03/MT01',
 'Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.',
@@ -392,9 +392,9 @@ Na história, o cartão que valia dez passa a valer oito e depois onze. A mudan�
 'Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.',
 'Uma participação foi comprada por R$ 50, distribuiu R$ 4 e foi vendida por R$ 48. Qual foi o resultado bruto, sem custos?',
 'R$ 2 positivos: 48 + 4 − 50. A queda de preço não é o único fluxo.',
-['renda-variavel-1','renda-variavel-2','renda-variavel-4'],'S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20')
+['renda-variavel-1','renda-variavel-2','renda-variavel-4'],'S13 p.46 a 49; S14 p.43 a 46; simulado2025 N1 Q20')
 
-add('bolsa','Bolsa, índices e diferentes fundos','MA03/MT02–03',
+add('bolsa','Bolsa, índices e diferentes fundos','MA03/MT02 a 03',
 'Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.',
 '''A bolsa organiza a negociação de ativos. No Brasil, a B3 reúne estruturas que se formaram por integrações institucionais. Bovespa e BM&F se uniram em dois mil e oito; a integração com a Cetip originou a B3 em dois mil e dezessete. O Ibovespa é um índice de referência do mercado de ações, não uma instituição nem uma garantia de desempenho de cada empresa.
 
@@ -409,9 +409,9 @@ Também existem fundos que reúnem investimentos. Um pode estar ligado a imóvei
 'Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.',
 'Um fundo procura acompanhar um índice. Outro se dedica a ativos imobiliários. Quais nomes ajudam a identificá-los?',
 'ETF e FII, respectivamente. É necessário ler o índice e a carteira para conhecer os riscos.',
-['renda-variavel-3','renda-variavel-5'],'S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice')
+['renda-variavel-3','renda-variavel-5'],'S13 p.47 a 49; provas2025 N2 Q19 a 20; CVM Fundos de Índice')
 
-add('retorno-real','Ganhar reais e ganhar poder de compra','MA01/MT02–03; MA02',
+add('retorno-real','Ganhar reais e ganhar poder de compra','MA01/MT02 a 03; MA02',
 'Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.',
 '''Vamos separar três resultados. O bruto é o rendimento antes dos custos indicados. O líquido considera impostos e taxas aplicáveis no exemplo. O real compara o crescimento do dinheiro com a mudança dos preços. São três perguntas; não devemos usar os nomes como se significassem a mesma coisa.
 
@@ -428,7 +428,7 @@ Vamos usar duas imagens da mesma cesta e dois saldos. A pergunta é quantas cest
 'Zero: 1,10 ÷ 1,10 − 1 = 0. A quantidade de reais cresceu, mas acompanhou os preços.',
 ['inflacao-4','renda-fixa-3','modelos-financeiros-3'],'prova2025 N1 Q17 e N3 Q12,17; elaboração matemática autoral')
 
-add('valor-tempo','Comparar valores em datas diferentes','MA01/MT02–04; MA02',
+add('valor-tempo','Comparar valores em datas diferentes','MA01/MT02 a 04; MA02',
 'Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.',
 '''Cem reais hoje e cem reais daqui a um ano não ocupam a mesma posição numa decisão. Para comparar fluxos em datas diferentes, precisamos de uma data de referência e de uma taxa compatível. Também precisamos saber se a alternativa de investir existe nas condições do problema.
 
@@ -460,9 +460,9 @@ Na nossa loja desenhada, vamos olhar a etiqueta, o que será recebido e se exist
 'Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.',
 'Uma oferta promete retorno garantido muito alto e pede segredo e um código recebido no celular. Qual é a primeira decisão prudente?',
 'Interromper a interação, não fornecer o código e verificar por um canal oficial ou com apoio responsável.',
-['precos-4','investimentos-5','renda-variavel-4'],'PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro')
+['precos-4','investimentos-5','renda-variavel-4'],'PDF complementar p.40 a 49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro')
 
-add('prova','Como pensar e conferir suas respostas','Transversal: MA01–MA03',
+add('prova','Como pensar e conferir suas respostas','Transversal: MA01 a MA03',
 'Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.',
 '''Antes de calcular, diga com suas palavras qual resposta está sendo pedida. Pode ser o saldo, o juro, o montante, uma instituição ou uma afirmação incorreta. As palavras não, exceto, total e no mesmo período mudam a tarefa.
 
@@ -477,4 +477,4 @@ Quando terminamos, vale conferir se respondemos ao que foi perguntado. Uma pergu
 'Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.',
 'Se a questão pede os juros e o cálculo encontrou capital mais juros, o que precisa ser ajustado?',
 'Subtrair o capital do montante para obter os juros; depois conferir período e unidade.',
-[],'S01 seções6–7; análise das provas2024–2025 e simulados2025')
+[],'S01 seções6 a 7; análise das provas2024 a 2025 e simulados2025')

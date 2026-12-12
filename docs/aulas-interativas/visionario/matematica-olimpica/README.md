@@ -1,7 +1,7 @@
 # Matemática para pensar longe
 
 <!-- matematica-staging:start -->
-**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/95eb0daf-c981-4721-8325-88e42fdce552) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/8e945645-046c-4a8e-957a-cf3567edcd22) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/95eb0daf-c981-4721-8325-88e42fdce552) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/8e945645-046c-4a8e-957a-cf3567edcd22) · [Recibo da publicação](publicacao-staging.json). Catálogo, trilha e bibliotecas publicados para homologação; vídeos finais em produção.
 <!-- matematica-staging:end -->
 
 Visionário · 15–17 anos
@@ -65,6 +65,6 @@ Generalizar, demonstrar, escolher um método econômico e transferir para situa�
 
 ## Estado de produção
 
-Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
+Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
 
 O certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.

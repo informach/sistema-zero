@@ -1,7 +1,8 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T18:44:18.562763+00:00",
-  "state": "registered-draft-for-team-testing",
+  "checkedAt": "2026-12-12T21:02:35.710148+00:00",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
   "courseId": "343c1b56-8923-4138-9353-c31387294f9f",
   "courseSlug": "apoiar-a-preparacao-matematica",
   "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/343c1b56-8923-4138-9353-c31387294f9f",
@@ -9,6 +10,7 @@
   "learner": "parents",
   "profile": "pais",
   "trackId": "b6c9a951-c863-4fcc-8dc1-d40beecaad61",
+  "trackStatus": "published",
   "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/b6c9a951-c863-4fcc-8dc1-d40beecaad61",
   "modules": [
     {
@@ -138,6 +140,6 @@
     "Escolher o avatar docente.",
     "Produzir os vídeos finais e associar às partes planejadas.",
     "Produzir e revisar a voz definitiva do Zappy.",
-    "Revisão editorial por outra pessoa antes de publicar para alunos."
+    "Revisão independente e ensaio com alunos antes de avaliar promoção para produção."
   ]
 }

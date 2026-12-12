@@ -26,8 +26,7 @@ test('matemática: todos os rascunhos portáteis também passam pelo contrato re
       'experiencias/nativas',
       'simulados/importacao',
     ]) {
-      if (folder === 'simulados/importacao' && ['faisca', 'realizador'].includes(course.band))
-        continue
+      if (folder === 'simulados/importacao' && course.band === 'faisca') continue
       const dir = resolve(root, course.pasta, folder)
       for (const file of new Bun.Glob('*.json').scanSync({ cwd: dir })) {
         const manifest = parseActivityManifestJson(readFileSync(resolve(dir, file), 'utf8'))
@@ -107,4 +106,35 @@ test('matemática: os nove cursos têm todas as aulas em manifestos nativos', ()
     for (const file of manifests)
       expect(isLearningManifest(read(resolve(dir, file))), `${course.band}/${file}`).toBe(true)
   }
+})
+
+test('matemática: toda etapa publicada encontra atividades de sua própria faixa', () => {
+  const staging = read(resolve(common, 'producao/catalogo-staging.json'))
+  const libraries = new Map<string, any>(staging.libraries.map((l: any) => [l.slug, l]))
+  let adapted = 0
+  for (const track of staging.tracks) {
+    for (const item of track.items.filter((i: any) => i.kind === 'library')) {
+      const library = libraries.get(item.slug)!
+      expect(library.profile).toBe(track.ageBand)
+      for (const file of library.files) {
+        const manifest = parseActivityManifestJson(readFileSync(resolve(root, file), 'utf8'))
+        if (manifest.kind !== 'library') throw Error('Etapa sem biblioteca')
+        expect(manifest.activities.some((a) => a.content.record.ageBand === track.ageBand)).toBe(
+          true,
+        )
+        if (!file.includes('/adaptado-')) continue
+        adapted++
+        const examId = file.split('/adaptado-')[1].replace('.json', '')
+        const originalLibrary = libraries.get('avaliacao-' + examId)!
+        const original = read(resolve(root, originalLibrary.files[0]))
+        const activity = manifest.activities[0]!
+        expect(activity.content.variants).toEqual(original.activities[0].content.variants)
+        expect(activity.content.criteria).toEqual(original.activities[0].content.criteria)
+        expect(activity.key).not.toBe(original.activities[0].key)
+        expect(activity.content.learning?.sourceKey).toBe(activity.key)
+        if (track.ageBand === 'realizador') expect(activity.content.record.suggestedAges).toBeNull()
+      }
+    }
+  }
+  expect(adapted).toBe(19)
 })

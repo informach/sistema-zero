@@ -1,7 +1,7 @@
 # Como acompanhar a preparação matemática
 
 <!-- matematica-staging:start -->
-**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/b6c9a951-c863-4fcc-8dc1-d40beecaad61) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/343c1b56-8923-4138-9353-c31387294f9f) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/b6c9a951-c863-4fcc-8dc1-d40beecaad61) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/343c1b56-8923-4138-9353-c31387294f9f) · [Recibo da publicação](publicacao-staging.json). Catálogo, trilha e bibliotecas publicados para homologação; vídeos finais em produção.
 <!-- matematica-staging:end -->
 
 Pais e responsáveis · Formação adulta
@@ -31,6 +31,6 @@ Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência 
 
 ## Estado de produção
 
-Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
+Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
 
 O certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.

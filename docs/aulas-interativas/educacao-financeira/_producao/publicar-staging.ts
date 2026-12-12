@@ -21,7 +21,24 @@ const call = (data: Record<string, unknown>) =>
     ...data,
   })
 const action = process.argv[2]
-if (action === 'activities') {
+if (action === 'language') {
+  const tracks = catalog.tracks.map((track: any) => {
+    const current = read(resolve(cache, 'tracks', track.key + '.json'))[0]
+    return { id: current.id, expectedTitle: current.name, title: track.title }
+  })
+  const courses = catalog.courses.map((course: any) => {
+    const current = read(resolve(cache, 'courses', course.slug + '.json'))[0]
+    const original = read(
+      resolve(cache, 'tracks', 'educacao-financeira-' + course.profile + '.json'),
+    )[0]
+    return { id: current.id, slug: course.slug, expectedTitle: original.name, title: course.title }
+  })
+  save(
+    resolve(cache, 'publication/language.json'),
+    await call({ action: 'update-language', courses, tracks }),
+  )
+  console.log('Nomes dos nove cursos e nove trilhas conferidos, com os estados preservados.')
+} else if (action === 'activities') {
   const imports = readdirSync(resolve(cache, 'imports'))
     .sort()
     .flatMap((file) => read(resolve(cache, 'imports', file)).items)
@@ -75,4 +92,4 @@ if (action === 'activities') {
   )
   save(resolve(cache, 'publication/tracks.json'), await call({ action: 'publish-tracks', tracks }))
   console.log('Publicação das trilhas conferida; impedimentos reais constam no recibo.')
-} else throw Error('Use activities, libraries, courses ou tracks')
+} else throw Error('Use activities, libraries, courses, tracks ou language')

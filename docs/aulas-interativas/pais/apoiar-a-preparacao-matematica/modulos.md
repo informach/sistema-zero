@@ -2,7 +2,7 @@
 
 **Título do curso:** Como acompanhar a preparação matemática
 
-**Descrição curta:** Casos comentados, perguntas de reflexão e planos de ação.
+**Descrição curta:** Acompanhe a preparação com uma rotina acolhedora e ajudas que preservam a autonomia.
 
 **Descrição longa:** Acompanhamento da preparação; não é curso de aluno. Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 

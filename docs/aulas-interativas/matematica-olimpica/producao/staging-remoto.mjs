@@ -75,7 +75,7 @@ async function perform(p, call) {
   }
   const ownCourse = async (id) => {
     const c = await call('/courses/' + id)
-    if (!p.ownedCourseSlugs.includes(c.slug) || c.status !== 'draft')
+    if (!p.ownedCourseSlugs.includes(c.slug) || (p.action !== 'audit' && c.status !== 'draft'))
       throw Error('Curso fora do escopo ou publicado')
     return c
   }
@@ -348,10 +348,24 @@ async function perform(p, call) {
         lessons,
       })
     }
+    const libraries = []
+    for (const id of p.libraryIds ?? []) {
+      const library = await call('/activity-libraries/' + id)
+      if (!p.ownedLibrarySlugs.includes(library.slug)) throw Error('Biblioteca fora do catálogo')
+      libraries.push({
+        id: library.id,
+        slug: library.slug,
+        version: library.version,
+        state: library.state,
+        activityCount: library.activityCount,
+        publishedActivityCount: library.publishedActivityCount,
+      })
+    }
     return {
       checkedAt: new Date().toISOString(),
       serviceSha: process.env.RAILWAY_GIT_COMMIT_SHA,
       courses,
+      libraries,
       matrix: await call('/band-tracks'),
     }
   }
