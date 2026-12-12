@@ -77,3 +77,9 @@ dublês explícitos da fronteira do navegador, não ensaio de dispositivo real.
 GREEN:7casos/23asserções de estado+wrapper (dois casos React internos) e3casos/14asserções
 do contrato de ilustração. O QA editorial volumoso e a composição geral dependem de cloud CI.
 FULL48994576279 em39c763630f terminou SUCCESS; antecede este lote e não o qualifica.
+
+QA3ebb2dcc97 revelou um tipo alargado na fixture pública de ilustração (kind:string e ponto
+number[]), sem erro de contrato em execução. O objeto agora satisfaz ActivityInteractionFigure,
+preservando os literais/tupla e todas as recusas; sem cast nem mudança no schema.
+Os três casos/14asserções continuam verdes. O FULL dessa árvore ainda estava queued;
+será substituído pela árvore com esta correção, sem gastar uma rodada com falha conhecida.

@@ -271,3 +271,10 @@ A primeira execução dessa prova HTTP recusou a coleção porque a fixture envi
 x-auth-account-id em sessão regular, header reservado a pfl no Gateway real. O login passou
 a solicitar app=familia explicitamente e os headers regulares agora espelham esse resolvedor,
 sem fabricar contexto infantil. A expectativa200 não foi alterada. Nova execução pendente.
+
+GREEN3ebb2dcc97/QA48998246467/job150708488102 PostgreSQL18:40casos/zero falhas no stack
+Auth/Members/Hub, incluindo a prova ampliada das rotas gerais. Detalhe/aula/progresso200;
+posição12 persistiu somente learner_profile/P; perfil alheio403; após revogação, leitura e
+posição24 recusadas e posição12 preservada. Login app=familia, SID e convite/aceite reais.
+Log qa-3ebb2dcc97-historical18.log. Isso prova um curso adulto adquirido pelo titular nessa
+rota; não comprova ainda catálogo completo de cursos históricos arquivados nem a interface.

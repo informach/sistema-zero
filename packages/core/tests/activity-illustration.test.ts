@@ -3,7 +3,10 @@ import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
-import { ActivityInteractionFigureSchema } from '../src/activity-interactions/figures'
+import {
+  type ActivityInteractionFigure,
+  ActivityInteractionFigureSchema,
+} from '../src/activity-interactions/figures'
 import { questionNumeric } from './support/activity-question-fixtures'
 
 const figure = {
@@ -13,7 +16,7 @@ const figure = {
   width: 600,
   height: 300,
   elements: [{ shape: 'circle', center: [50, 70], radius: 20, color: 'teal', outline: false }],
-}
+} satisfies ActivityInteractionFigure
 describe('ilustração matemática pública', () => {
   test('o player recebe o desenho sem a solução privada da pergunta', () => {
     const definition = ActivityInteractionDefinitionSchema.parse({ ...questionNumeric, figure })
