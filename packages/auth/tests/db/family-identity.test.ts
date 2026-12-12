@@ -5555,7 +5555,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toMatchObject({ state: 'resolved', familyMembership: { memberships: [] } })
   })
 
-  test('o prazo do vínculo limita a fonte; três adultos não viram duas vagas escolhidas arbitrariamente', async () => {
+  test('fim financeiro é factual sem encurtar identidade; três adultos não viram duas vagas arbitrárias', async () => {
     const f = await staffConversationFixture(),
       db = current().db,
       familyId = randomUUID(),
@@ -5585,7 +5585,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
     const proof = await repository.read(request)
     if (proof.state !== 'resolved') throw new Error('Sessão factual ausente.')
-    expect(Date.parse(proof.validUntil)).toBeLessThanOrEqual(endsAt.getTime())
+    expect(Date.parse(proof.validUntil)).toBeGreaterThan(endsAt.getTime())
+    expect(proof.familyMembership?.memberships[0]?.endsAt).toBe(endsAt.toISOString())
     await db.insert(familyMembers).values(
       [other, third].map((userId): typeof familyMembers.$inferInsert => ({
         familyId,

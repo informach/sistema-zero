@@ -17,6 +17,8 @@ fechada não contam. A capacidade de dois adultos continua na regra própria de
 participação da família; não é derivada do número de responsáveis de um perfil.
 Operações de recuperação do próprio acervo não solicitam fatos comerciais;
 preservar a identidade não pode depender da disponibilidade da assinatura.
+Um fim de vínculo conhecido encerra somente a licença ligada àquela família;
+não encurta a prova de identidade ou corta outra fonte financeira independente.
 
 A sessão regular e a seleção do perfil histórico reutilizam a mesma função de
 fatos e a mesma estrutura da sessão. O protocolo é opt-in para preservar

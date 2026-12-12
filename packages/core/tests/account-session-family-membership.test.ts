@@ -57,9 +57,20 @@ test('ausência conhecida é vazia; conta divergente, duplicidade, vínculo futu
     { ...familyMembership, memberships: [membership, membership] },
     { ...familyMembership, memberships: [{ ...membership, startsAt: '2026-12-12T12:00:01.000Z' }] },
     { ...familyMembership, memberships: [{ ...membership, endsAt: '2026-12-12T11:59:59.000Z' }] },
-    { ...familyMembership, memberships: [{ ...membership, endsAt: '2026-12-12T12:00:01.000Z' }] },
   ])
     expect(
       OwnRegularSessionScopeSchema.safeParse({ ...opted, familyMembership: changed }).success,
     ).toBe(false)
+})
+
+test('um fim financeiro conhecido não encurta a prova da identidade própria', () => {
+  expect(
+    OwnRegularSessionScopeSchema.safeParse({
+      ...opted,
+      familyMembership: {
+        ...familyMembership,
+        memberships: [{ ...membership, endsAt: '2026-12-12T12:00:01.000Z' }],
+      },
+    }).success,
+  ).toBe(true)
 })

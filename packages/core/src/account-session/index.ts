@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema, USER_ROLES } from '../identity'
-import { AccountFamilyMembershipSchema } from './family-membership'
+import { AccountFamilyMembershipSchema, familyMembershipsKnownAt } from './family-membership'
 
 export * from './family-membership'
 
@@ -63,11 +63,7 @@ export const ResolvedOwnRegularSessionSchema = z
       (proof.request.includeFamilyMembership === true) !== (proof.familyMembership !== undefined) ||
       (proof.familyMembership !== undefined &&
         (proof.familyMembership.accountId !== proof.accountId ||
-          proof.familyMembership.memberships.some(
-            (member) =>
-              Date.parse(member.startsAt) > start ||
-              (member.endsAt !== null && until > Date.parse(member.endsAt)),
-          )))
+          !familyMembershipsKnownAt(proof.familyMembership, start)))
     )
       ctx.addIssue({
         code: 'custom',

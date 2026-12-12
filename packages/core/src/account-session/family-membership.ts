@@ -35,3 +35,12 @@ export const AccountFamilyMembershipSchema = z
   })
   .readonly()
 export type AccountFamilyMembership = z.infer<typeof AccountFamilyMembershipSchema>
+
+/** O fim conhecido restringe o vínculo financeiro, não a identidade nem outras fontes válidas. */
+export function familyMembershipsKnownAt(facts: AccountFamilyMembership, checkedAt: number) {
+  return facts.memberships.every(
+    (member) =>
+      Date.parse(member.startsAt) <= checkedAt &&
+      (member.endsAt === null || Date.parse(member.endsAt) > checkedAt),
+  )
+}

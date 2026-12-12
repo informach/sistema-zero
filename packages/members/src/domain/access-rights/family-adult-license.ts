@@ -3,7 +3,10 @@ import {
   AccessGrantSchema,
   ResourceRefSchema,
 } from '@sistemazero/core/access-rights'
-import { AccountFamilyMembershipSchema } from '@sistemazero/core/account-session'
+import {
+  AccountFamilyMembershipSchema,
+  familyMembershipsKnownAt,
+} from '@sistemazero/core/account-session'
 import { AuthorityWindowSchema, InstantSchema } from '@sistemazero/core/contracts'
 import { familyGraceAccessEnd, isFamilyBaseResources } from '@sistemazero/core/family-commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -75,7 +78,8 @@ export function familyAdultLicenseCoverage(
     !parsed.success ||
     snapshot.data.facts.accountId !== selection.accountId ||
     now < Date.parse(snapshot.data.window.checkedAt) ||
-    now >= Date.parse(snapshot.data.window.validUntil)
+    now >= Date.parse(snapshot.data.window.validUntil) ||
+    !familyMembershipsKnownAt(snapshot.data.facts, Date.parse(snapshot.data.window.checkedAt))
   )
     return { state: 'unavailable' }
   if (
@@ -95,20 +99,14 @@ export function familyAdultLicenseCoverage(
   )
     return { state: 'not_covered' }
   const members = new Map(
-      snapshot.data.facts.memberships.map((member) => [member.familyId, member]),
+      snapshot.data.facts.memberships
+        .filter((member) => member.endsAt === null || Date.parse(member.endsAt) > now)
+        .map((member) => [member.familyId, member]),
     ),
     ids = new Set<string>(),
     grantIds = new Set<string>(),
     deadlines = new Map<string, number>(),
     evidence: GrantEvidence[] = []
-  for (const member of members.values()) {
-    if (
-      Date.parse(member.startsAt) > now ||
-      (member.endsAt !== null &&
-        Date.parse(member.endsAt) < Date.parse(snapshot.data.window.validUntil))
-    )
-      return { state: 'unavailable' }
-  }
   for (const fact of parsed.data) {
     const id = key(fact.source)
     if (ids.has(id)) return { state: 'unavailable' }

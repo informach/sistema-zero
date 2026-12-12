@@ -64,7 +64,6 @@ export async function readAccountFamilyMembership(
     rows.some((row) => row.adultCount < 1 || row.adultCount > FAMILY_ADULT_CAPACITY)
   )
     throw new FamilyAuthorityUnavailableError()
-  for (const row of rows) window.narrow(row.endsAt)
   return AccountFamilyMembershipSchema.parse({
     source: 'auth-family-adult-membership-v1',
     accountId,

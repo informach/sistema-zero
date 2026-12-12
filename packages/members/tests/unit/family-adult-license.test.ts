@@ -94,6 +94,38 @@ test('os dois adultos usam concessões familiares reais sem fabricar perfil, vag
   ).toBe('covered')
 })
 
+test('o fim de um vínculo encerra só sua fonte, preservando outra família vigente na janela original', () => {
+  const member = membership(),
+    familyB = randomUUID(),
+    second = source(randomUUID()),
+    facts = {
+      ...member,
+      facts: {
+        ...member.facts,
+        memberships: [
+          ...member.facts.memberships.map((entry) => ({
+            ...entry,
+            endsAt: '2026-12-12T12:00:00.500Z',
+          })),
+          ...member.facts.memberships.map((entry) => ({ ...entry, familyId: familyB })),
+        ],
+      },
+    },
+    other = {
+      ...second,
+      familyId: familyB,
+      grants: second.grants.map((grant) => ({
+        ...grant,
+        beneficiary: { kind: 'family' as const, familyId: familyB },
+      })),
+    },
+    time = new Date('2026-12-12T12:00:01.000Z')
+  expect(familyAdultLicenseCoverage(selection(), facts, [source()], time).state).toBe('not_covered')
+  expect(familyAdultLicenseCoverage(selection(), facts, [source(), other], time).state).toBe(
+    'covered',
+  )
+})
+
 test('vínculo não pedido, conta trocada, ausência conhecida e fonte sem comprovação não concedem licença', () => {
   const fact = source(),
     member = membership()

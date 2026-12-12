@@ -1,4 +1,5 @@
 import { type ResourceRef, resourcesCovering } from '@sistemazero/core/access-rights'
+import { familyMembershipsKnownAt } from '@sistemazero/core/account-session'
 import { FAMILY_SUBSCRIPTION_RULES } from '@sistemazero/core/family-commerce'
 import { and, asc, eq, gt, inArray, lte, or, type SQLWrapper, sql } from 'drizzle-orm'
 import { AccessEvidenceUnavailableError } from '../../../domain/access-rights/access-evidence.errors'
@@ -26,8 +27,9 @@ export async function readFamilyAdultSourceEvidenceOn(
 ): Promise<readonly FamilyAdultSourceEvidence[]> {
   const parsed = CurrentAccountFamilyMembershipSchema.safeParse(membership)
   if (!parsed.success) throw new AccessEvidenceUnavailableError()
-  const scope = parsed.data,
-    familyIds = scope.facts.memberships.map((member) => member.familyId)
+  const scope = parsed.data
+  if (!familyMembershipsKnownAt(scope.facts, Date.parse(scope.window.checkedAt)))
+    throw new AccessEvidenceUnavailableError()
   const assertCurrent = () => {
     const now = at()
     if (
@@ -39,6 +41,9 @@ export async function readFamilyAdultSourceEvidenceOn(
     return new Date(now)
   }
   const now = assertCurrent()
+  const familyIds = scope.facts.memberships
+    .filter((member) => member.endsAt === null || Date.parse(member.endsAt) > now.getTime())
+    .map((member) => member.familyId)
   if (!familyIds.length) return []
   const budget = async () => {
     assertCurrent()
