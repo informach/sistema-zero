@@ -114,14 +114,16 @@ def run(context,action):
         for l in catalog['libraries']:
             identity=read(CACHE/'imports'/(Path(l['files'][0]).name+'.json'))['libraryId']
             current=call('/api/activity-library/libraries/'+identity)
-            assert current['state']=='draft' and current['publishedActivityCount']==0 and current['activityCount']==l['activities']
+            assert current['state'] in ['draft','published'] and current['activityCount']==l['activities']
+            assert 0 <= current['publishedActivityCount'] <= current['activityCount']
+            if current['state']=='published':assert current['publishedActivityCount']==current['activityCount']
             libraries.append({k:current[k] for k in ['id','title','state','activityCount','publishedActivityCount','version']})
         for path in sorted((CACHE/'tracks').glob('*.json')):
             expected=read(path)[0];current=call('/api/members/faixas/trilhas/'+expected['id'])
-            assert current['status']=='draft' and [(i['kind'],i['id']) for i in current['items']]==[(i['kind'],i['id']) for i in expected['items']]
+            assert current['status'] in ['draft','published'] and [(i['kind'],i['id']) for i in current['items']]==[(i['kind'],i['id']) for i in expected['items']]
             tracks.append(dict(id=current['id'],status=current['status'],items=len(current['items']),version=current['version']))
         save(CACHE/'catalogue-audit.json',dict(checkedAt=datetime.now(timezone.utc).isoformat(),libraries=libraries,tracks=tracks))
-        print('Leitura real: 34 bibliotecas, 961 atividades não publicadas e nove trilhas.',flush=True)
+        print(f"Leitura real: {len(libraries)} bibliotecas ({sum(l['state']=='published' for l in libraries)} publicadas), {sum(l['publishedActivityCount'] for l in libraries)} atividades publicadas e {sum(t['status']=='published' for t in tracks)}/{len(tracks)} trilhas publicadas.",flush=True)
     elif action=='audit':
         courses=[]
         for c in catalog['courses']:

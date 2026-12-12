@@ -1,6 +1,6 @@
 # Recibo de staging
 
-Leitura real das APIs em 2026-12-12T18:38:48.345489+00:00. A leitura usa o BFF autenticado; ele não expõe o SHA do serviço members. Este recibo registra o estado observado; não representa aprovação editorial ou vídeos gravados.
+Leitura real das APIs em 2026-12-12T20:12:11.803Z. Serviço members: `17e6d5b7a152ae913a567af7b364030bc886be86`. Este recibo registra o estado observado; a aprovação de homologação pela autora não representa revisão independente ou vídeos gravados.
 
 | Perfil | Curso no Admin | Aulas | Partes de vídeo planejadas | Apostila privada |
 | --- | --- | ---: | ---: | ---: |
@@ -14,13 +14,15 @@ Leitura real das APIs em 2026-12-12T18:38:48.345489+00:00. A leitura usa o BFF a
 | realizador-responsaveis | [Educação financeira • Acompanhar a aprendizagem financeira](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/ca65b558-d700-4b92-a256-c8fd04b83d32) | 20 | 40 | 1 |
 | realizador-educadores | [Educação financeira • Ensinar educação financeira](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/20a2f5ac-1890-4318-84c6-be995c866e3a) | 20 | 40 | 1 |
 
-Bibliotecas cadastradas: 34 de 34. Atividades importadas: 961. Trilhas cadastradas: 9 de nove. Prévias técnicas prontas: 961 de 961.
+Catálogos de cursos publicados: 9 de nove. Bibliotecas publicadas: 34 de 34. Atividades publicadas: 961 de 961. Trilhas publicadas: 7 de nove. Prévias técnicas prontas: 961 de 961.
 
 Teste visual autenticado: aprovado nos nove cursos, em 1440 e 390 pixels.
 
-Os PDFs anexados correspondem ao SHA-256 dos nove arquivos atuais. O adaptador de mídia confere os bytes armazenados. As trilhas e os cursos ficam em rascunho para revisão. Publicação de biblioteca exige outra pessoa real. As contas adultas não passam a executar bibliotecas infantis por causa deste cadastro.
+Os PDFs anexados correspondem ao SHA-256 dos nove arquivos atuais. O adaptador de mídia confere os bytes armazenados. A titular autorizou publicar em staging com a identidade real da própria autora registrada na aprovação; isso não representa revisão independente. Em produção continua exigida outra pessoa. Os vídeos aguardam gravação e suas aulas permanecem em rascunho. As duas trilhas adultas aguardam suporte real de execução das bibliotecas no aplicativo adulto.
 
 Teste funcional autenticado: 13 atividades com respostas, feedback, reinício e troca de variante. As explicações abertas exigem análise humana. Oito investigações adicionais conferem controles, desfazer, reinício e novo caso; os detalhes e os limites estão no JSON. Nenhum teste grava progresso de aluno.
+
+Conferência posterior à publicação: os nove catálogos aparecem publicados no Admin em desktop e celular; as 34 bibliotecas exibem todas as 961 atividades publicadas; sete trilhas mostram “No ar” e duas adultas continuam em rascunho. Sem erro de JavaScript ou rolagem horizontal nos cursos.
 
 [Ouvir a fala de teste do Zappy em MP3](https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/aulas/voz/f6bb9961c1f683879773146d9bf503f9.mp3). Geração pelo adaptador oficial do ElevenLabs e arquivo relido em staging. Uma fala de teste não representa todos os áudios de produção.
 

@@ -1,13 +1,13 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T18:38:48.345489+00:00",
-  "membersServiceSha": null,
+  "checkedAt": "2026-12-12T20:12:11.803Z",
+  "membersServiceSha": "17e6d5b7a152ae913a567af7b364030bc886be86",
   "courses": [
     {
       "profile": "faisca",
       "id": "576c67a0-e92c-492d-acb3-8b9ead08a91c",
       "title": "Educação financeira • Faísca — Dinheiro nas pequenas escolhas",
-      "status": "draft",
+      "status": "published",
       "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/576c67a0-e92c-492d-acb3-8b9ead08a91c",
       "lessons": 6,
       "plannedVideos": 12,
@@ -20,7 +20,7 @@
       "profile": "explorador",
       "id": "ea44aac1-ed30-4e4c-93fb-a9beb9d53201",
       "title": "Educação financeira • Explorador — Descobrindo o dinheiro",
-      "status": "draft",
+      "status": "published",
       "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/ea44aac1-ed30-4e4c-93fb-a9beb9d53201",
       "lessons": 13,
       "plannedVideos": 26,
@@ -33,7 +33,7 @@
       "profile": "construtor",
       "id": "a7720008-6d24-40f4-a35d-2428355590a0",
       "title": "Educação financeira • Construtor — Planejar, comparar e cuidar",
-      "status": "draft",
+      "status": "published",
       "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/a7720008-6d24-40f4-a35d-2428355590a0",
       "lessons": 13,
       "plannedVideos": 26,
@@ -46,7 +46,7 @@
       "profile": "inventor",
       "id": "6a6be9b9-a445-4341-8e92-1e4826824812",
       "title": "Educação financeira • Inventor — Entendendo as escolhas financeiras",
-      "status": "draft",
+      "status": "published",
       "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/6a6be9b9-a445-4341-8e92-1e4826824812",
       "lessons": 13,
       "plannedVideos": 26,
@@ -59,7 +59,7 @@
       "profile": "arquiteto",
       "id": "a5b2b98b-447e-4d40-867d-f106009c8791",
       "title": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
-      "status": "draft",
+      "status": "published",
       "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/a5b2b98b-447e-4d40-867d-f106009c8791",
       "lessons": 14,
       "plannedVideos": 28,
@@ -72,7 +72,7 @@
       "profile": "visionario",
       "id": "87bb5df8-9234-4b78-9789-e9ae0609f240",
       "title": "Educação financeira • Visionário — Decidir com números e contexto",
-      "status": "draft",
+      "status": "published",
       "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/87bb5df8-9234-4b78-9789-e9ae0609f240",
       "lessons": 14,
       "plannedVideos": 28,
@@ -85,7 +85,7 @@
       "profile": "realizador",
       "id": "f7ce1dc5-2739-47e2-9a6d-693458eaf84e",
       "title": "Educação financeira • Realizador — Estudar e resolver problemas financeiros",
-      "status": "draft",
+      "status": "published",
       "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/f7ce1dc5-2739-47e2-9a6d-693458eaf84e",
       "lessons": 14,
       "plannedVideos": 28,
@@ -98,7 +98,7 @@
       "profile": "realizador-responsaveis",
       "id": "ca65b558-d700-4b92-a256-c8fd04b83d32",
       "title": "Educação financeira • Acompanhar a aprendizagem financeira",
-      "status": "draft",
+      "status": "published",
       "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/ca65b558-d700-4b92-a256-c8fd04b83d32",
       "lessons": 20,
       "plannedVideos": 40,
@@ -111,7 +111,7 @@
       "profile": "realizador-educadores",
       "id": "20a2f5ac-1890-4318-84c6-be995c866e3a",
       "title": "Educação financeira • Ensinar educação financeira",
-      "status": "draft",
+      "status": "published",
       "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/20a2f5ac-1890-4318-84c6-be995c866e3a",
       "lessons": 20,
       "plannedVideos": 40,
@@ -130,7 +130,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 16,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 16,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/f7e581d9-7ee0-5531-b5a5-c6eb699735d2/testar"
     },
     {
@@ -141,7 +142,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 16,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 16,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/3867f7ae-bc2e-53b8-aee8-b84aece89c9a/testar"
     },
     {
@@ -152,7 +154,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 16,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 16,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ff2e3a6f-b8ee-56d6-bc51-28c8dd4c2737/testar"
     },
     {
@@ -163,7 +166,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 1,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 1,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/1aa4acc2-a6c8-59ec-a4a0-14264c2f43a4/testar"
     },
     {
@@ -174,7 +178,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 44,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 44,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/0e6f88bc-910e-58ab-912a-1c4ddb6ba9c4/testar"
     },
     {
@@ -185,7 +190,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 44,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 44,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/22632f20-8a1e-5f85-808e-c0fafca7b9a1/testar"
     },
     {
@@ -196,7 +202,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 44,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 44,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/a6ec9fe8-3fe2-56e2-9331-97dd1ae0da3e/testar"
     },
     {
@@ -207,7 +214,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 1,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 1,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/2bfe10ef-ab1c-5d5f-862f-9794d7b22f9c/testar"
     },
     {
@@ -218,7 +226,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 44,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 44,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/70750c2a-0396-5900-bab5-aac2b4c52d92/testar"
     },
     {
@@ -229,7 +238,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 44,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 44,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/0ce82831-2ea2-517b-8bfd-30d420d38c6b/testar"
     },
     {
@@ -240,7 +250,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 44,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 44,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/467d1af5-7556-5f11-82c4-fd8d93d04d96/testar"
     },
     {
@@ -251,7 +262,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 1,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 1,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/056e1aae-00e1-5388-a0d3-945febb2ef7d/testar"
     },
     {
@@ -262,7 +274,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 46,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 46,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/29107e2b-58db-50eb-8e05-ff0e06168641/testar"
     },
     {
@@ -273,7 +286,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 46,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 46,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/e0cc8fcc-2ccf-535b-9786-12ea0e0ffb0d/testar"
     },
     {
@@ -284,7 +298,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 46,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 46,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/02ac1e06-11b1-58cf-89a6-307b97f9542a/testar"
     },
     {
@@ -295,7 +310,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 1,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 1,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/4840e2d8-462e-596f-97eb-4f22216579d2/testar"
     },
     {
@@ -306,7 +322,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 48,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 48,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/fcec3fe3-b27c-57b2-98ba-636b25a94e6c/testar"
     },
     {
@@ -317,7 +334,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 48,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 48,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/6fcc8cbc-89d1-5f5a-9c78-a840824cd8d1/testar"
     },
     {
@@ -328,7 +346,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 48,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 48,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/4635788e-e50f-532f-8402-90b903db7df0/testar"
     },
     {
@@ -339,7 +358,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 1,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 1,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/f838e9b6-8c5e-5cb3-9a1a-8d4e413784e3/testar"
     },
     {
@@ -350,7 +370,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 48,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 48,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/f8be9d54-f7d8-5035-936c-40294664ec5f/testar"
     },
     {
@@ -361,7 +382,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 48,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 48,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/3b0b0a88-14ec-5d7d-8226-39cdc0218a58/testar"
     },
     {
@@ -372,7 +394,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 48,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 48,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ac84130f-e49a-5c90-b67f-24542b5e1f14/testar"
     },
     {
@@ -383,7 +406,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 1,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 1,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/d3d0eb50-b026-5e81-999b-92425a1e5e88/testar"
     },
     {
@@ -394,7 +418,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 48,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 48,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/da212cf6-5f52-5dd0-8ad9-195c0b39e569/testar"
     },
     {
@@ -405,7 +430,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 48,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 48,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/72ab90b9-c4c2-5f3b-ac18-782daae7b496/testar"
     },
     {
@@ -416,7 +442,8 @@
       "importedBatches": 2,
       "expectedBatches": 2,
       "activities": 48,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 48,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/9d41b811-22e7-583e-96c3-fe31a00fadd2/testar"
     },
     {
@@ -427,7 +454,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 1,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 1,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/8fca57cd-ad20-5f16-95f8-a8784be6b38e/testar"
     },
     {
@@ -438,7 +466,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 12,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 12,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/b3ca937a-12af-5c9b-ab16-70d3efa7aab2/testar"
     },
     {
@@ -449,7 +478,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 12,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 12,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/6da2d4f4-7f83-54b3-93fa-9fc4fe3ede19/testar"
     },
     {
@@ -460,7 +490,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 12,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 12,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ae3bcd75-6179-56fc-8b45-4b24bf8ad6be/testar"
     },
     {
@@ -471,7 +502,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 12,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 12,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/430a1bab-8e53-535b-95b1-c74919e7e39b/testar"
     },
     {
@@ -482,7 +514,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 12,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 12,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ac8e2009-4b55-528a-8dfb-67ed42dc0a7e/testar"
     },
     {
@@ -493,7 +526,8 @@
       "importedBatches": 1,
       "expectedBatches": 1,
       "activities": 12,
-      "state": "drafts-await-editorial-review",
+      "state": "published",
+      "publishedActivities": 12,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/ad7d2552-1774-58a0-b662-5bcde164cfb2/testar"
     }
   ],
@@ -503,7 +537,7 @@
       "title": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
       "audience": "kids",
       "ageBand": "arquiteto",
-      "status": "draft",
+      "status": "published",
       "items": 5
     },
     {
@@ -511,7 +545,7 @@
       "title": "Educação financeira • Construtor — Planejar, comparar e cuidar",
       "audience": "kids",
       "ageBand": "construtor",
-      "status": "draft",
+      "status": "published",
       "items": 5
     },
     {
@@ -519,7 +553,7 @@
       "title": "Educação financeira • Explorador — Descobrindo o dinheiro",
       "audience": "kids",
       "ageBand": "explorador",
-      "status": "draft",
+      "status": "published",
       "items": 5
     },
     {
@@ -527,7 +561,7 @@
       "title": "Educação financeira • Faísca — Dinheiro nas pequenas escolhas",
       "audience": "kids",
       "ageBand": "faisca",
-      "status": "draft",
+      "status": "published",
       "items": 5
     },
     {
@@ -535,7 +569,7 @@
       "title": "Educação financeira • Inventor — Entendendo as escolhas financeiras",
       "audience": "kids",
       "ageBand": "inventor",
-      "status": "draft",
+      "status": "published",
       "items": 5
     },
     {
@@ -559,7 +593,7 @@
       "title": "Educação financeira • Realizador — Estudar e resolver problemas financeiros",
       "audience": "kids",
       "ageBand": "realizador",
-      "status": "draft",
+      "status": "published",
       "items": 5
     },
     {
@@ -567,7 +601,7 @@
       "title": "Educação financeira • Visionário — Decidir com números e contexto",
       "audience": "kids",
       "ageBand": "visionario",
-      "status": "draft",
+      "status": "published",
       "items": 5
     }
   ],
@@ -1363,6 +1397,11 @@
       }
     ]
   },
+  "stagingPublication": {
+    "authorizedByOwner": true,
+    "editorialReviewByDifferentPersonRequired": false,
+    "realAuthorIdentityRecorded": true
+  },
   "production": {
     "presenterUndecided": true,
     "recordedVideos": 0,
@@ -1370,311 +1409,311 @@
     "adultLibraryExecutionSupported": false
   },
   "catalogueReadback": {
-    "checkedAt": "2026-12-12T18:30:39.697597+00:00",
+    "checkedAt": "2026-12-12T20:12:28.739664+00:00",
     "libraries": [
       {
         "id": "f7e581d9-7ee0-5531-b5a5-c6eb699735d2",
         "title": "Educação financeira • Faísca • Básico",
-        "state": "draft",
+        "state": "published",
         "activityCount": 16,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 16,
+        "version": 2
       },
       {
         "id": "3867f7ae-bc2e-53b8-aee8-b84aece89c9a",
         "title": "Educação financeira • Faísca • Intermediário",
-        "state": "draft",
+        "state": "published",
         "activityCount": 16,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 16,
+        "version": 2
       },
       {
         "id": "ff2e3a6f-b8ee-56d6-bc51-28c8dd4c2737",
         "title": "Educação financeira • Faísca • Avançado",
-        "state": "draft",
+        "state": "published",
         "activityCount": 16,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 16,
+        "version": 2
       },
       {
         "id": "1aa4acc2-a6c8-59ec-a4a0-14264c2f43a4",
         "title": "Educação financeira • Faísca • pequenas escolhas",
-        "state": "draft",
+        "state": "published",
         "activityCount": 1,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 1,
+        "version": 2
       },
       {
         "id": "0e6f88bc-910e-58ab-912a-1c4ddb6ba9c4",
         "title": "Educação financeira • Explorador • Básico",
-        "state": "draft",
+        "state": "published",
         "activityCount": 44,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 44,
+        "version": 2
       },
       {
         "id": "22632f20-8a1e-5f85-808e-c0fafca7b9a1",
         "title": "Educação financeira • Explorador • Intermediário",
-        "state": "draft",
+        "state": "published",
         "activityCount": 44,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 44,
+        "version": 2
       },
       {
         "id": "a6ec9fe8-3fe2-56e2-9331-97dd1ae0da3e",
         "title": "Educação financeira • Explorador • Avançado",
-        "state": "draft",
+        "state": "published",
         "activityCount": 44,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 44,
+        "version": 2
       },
       {
         "id": "2bfe10ef-ab1c-5d5f-862f-9794d7b22f9c",
         "title": "Educação financeira • explorador • revisão final",
-        "state": "draft",
+        "state": "published",
         "activityCount": 1,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 1,
+        "version": 2
       },
       {
         "id": "70750c2a-0396-5900-bab5-aac2b4c52d92",
         "title": "Educação financeira • Construtor • Básico",
-        "state": "draft",
+        "state": "published",
         "activityCount": 44,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 44,
+        "version": 2
       },
       {
         "id": "0ce82831-2ea2-517b-8bfd-30d420d38c6b",
         "title": "Educação financeira • Construtor • Intermediário",
-        "state": "draft",
+        "state": "published",
         "activityCount": 44,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 44,
+        "version": 2
       },
       {
         "id": "467d1af5-7556-5f11-82c4-fd8d93d04d96",
         "title": "Educação financeira • Construtor • Avançado",
-        "state": "draft",
+        "state": "published",
         "activityCount": 44,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 44,
+        "version": 2
       },
       {
         "id": "056e1aae-00e1-5388-a0d3-945febb2ef7d",
         "title": "Educação financeira • construtor • revisão final",
-        "state": "draft",
+        "state": "published",
         "activityCount": 1,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 1,
+        "version": 2
       },
       {
         "id": "29107e2b-58db-50eb-8e05-ff0e06168641",
         "title": "Educação financeira • Inventor • Básico",
-        "state": "draft",
+        "state": "published",
         "activityCount": 46,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 46,
+        "version": 2
       },
       {
         "id": "e0cc8fcc-2ccf-535b-9786-12ea0e0ffb0d",
         "title": "Educação financeira • Inventor • Intermediário",
-        "state": "draft",
+        "state": "published",
         "activityCount": 46,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 46,
+        "version": 2
       },
       {
         "id": "02ac1e06-11b1-58cf-89a6-307b97f9542a",
         "title": "Educação financeira • Inventor • Avançado",
-        "state": "draft",
+        "state": "published",
         "activityCount": 46,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 46,
+        "version": 2
       },
       {
         "id": "4840e2d8-462e-596f-97eb-4f22216579d2",
         "title": "Educação financeira • inventor • revisão final",
-        "state": "draft",
+        "state": "published",
         "activityCount": 1,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 1,
+        "version": 2
       },
       {
         "id": "fcec3fe3-b27c-57b2-98ba-636b25a94e6c",
         "title": "Educação financeira • Arquiteto • Básico",
-        "state": "draft",
+        "state": "published",
         "activityCount": 48,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 48,
+        "version": 2
       },
       {
         "id": "6fcc8cbc-89d1-5f5a-9c78-a840824cd8d1",
         "title": "Educação financeira • Arquiteto • Intermediário",
-        "state": "draft",
+        "state": "published",
         "activityCount": 48,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 48,
+        "version": 2
       },
       {
         "id": "4635788e-e50f-532f-8402-90b903db7df0",
         "title": "Educação financeira • Arquiteto • Avançado",
-        "state": "draft",
+        "state": "published",
         "activityCount": 48,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 48,
+        "version": 2
       },
       {
         "id": "f838e9b6-8c5e-5cb3-9a1a-8d4e413784e3",
         "title": "Educação financeira • arquiteto • revisão final",
-        "state": "draft",
+        "state": "published",
         "activityCount": 1,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 1,
+        "version": 2
       },
       {
         "id": "f8be9d54-f7d8-5035-936c-40294664ec5f",
         "title": "Educação financeira • Visionário • Básico",
-        "state": "draft",
+        "state": "published",
         "activityCount": 48,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 48,
+        "version": 2
       },
       {
         "id": "3b0b0a88-14ec-5d7d-8226-39cdc0218a58",
         "title": "Educação financeira • Visionário • Intermediário",
-        "state": "draft",
+        "state": "published",
         "activityCount": 48,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 48,
+        "version": 2
       },
       {
         "id": "ac84130f-e49a-5c90-b67f-24542b5e1f14",
         "title": "Educação financeira • Visionário • Avançado",
-        "state": "draft",
+        "state": "published",
         "activityCount": 48,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 48,
+        "version": 2
       },
       {
         "id": "d3d0eb50-b026-5e81-999b-92425a1e5e88",
         "title": "Educação financeira • visionario • revisão final",
-        "state": "draft",
+        "state": "published",
         "activityCount": 1,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 1,
+        "version": 2
       },
       {
         "id": "da212cf6-5f52-5dd0-8ad9-195c0b39e569",
         "title": "Educação financeira • Realizador • Básico",
-        "state": "draft",
+        "state": "published",
         "activityCount": 48,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 48,
+        "version": 2
       },
       {
         "id": "72ab90b9-c4c2-5f3b-ac18-782daae7b496",
         "title": "Educação financeira • Realizador • Intermediário",
-        "state": "draft",
+        "state": "published",
         "activityCount": 48,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 48,
+        "version": 2
       },
       {
         "id": "9d41b811-22e7-583e-96c3-fe31a00fadd2",
         "title": "Educação financeira • Realizador • Avançado",
-        "state": "draft",
+        "state": "published",
         "activityCount": 48,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 48,
+        "version": 2
       },
       {
         "id": "8fca57cd-ad20-5f16-95f8-a8784be6b38e",
         "title": "Educação financeira • realizador • revisão final",
-        "state": "draft",
+        "state": "published",
         "activityCount": 1,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 1,
+        "version": 2
       },
       {
         "id": "b3ca937a-12af-5c9b-ab16-70d3efa7aab2",
         "title": "Educação financeira • Pais • basico",
-        "state": "draft",
+        "state": "published",
         "activityCount": 12,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 12,
+        "version": 2
       },
       {
         "id": "6da2d4f4-7f83-54b3-93fa-9fc4fe3ede19",
         "title": "Educação financeira • Pais • intermediario",
-        "state": "draft",
+        "state": "published",
         "activityCount": 12,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 12,
+        "version": 2
       },
       {
         "id": "ae3bcd75-6179-56fc-8b45-4b24bf8ad6be",
         "title": "Educação financeira • Pais • avancado",
-        "state": "draft",
+        "state": "published",
         "activityCount": 12,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 12,
+        "version": 2
       },
       {
         "id": "430a1bab-8e53-535b-95b1-c74919e7e39b",
         "title": "Educação financeira • Educadores • basico",
-        "state": "draft",
+        "state": "published",
         "activityCount": 12,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 12,
+        "version": 2
       },
       {
         "id": "ac8e2009-4b55-528a-8dfb-67ed42dc0a7e",
         "title": "Educação financeira • Educadores • intermediario",
-        "state": "draft",
+        "state": "published",
         "activityCount": 12,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 12,
+        "version": 2
       },
       {
         "id": "ad7d2552-1774-58a0-b662-5bcde164cfb2",
         "title": "Educação financeira • Educadores • avancado",
-        "state": "draft",
+        "state": "published",
         "activityCount": 12,
-        "publishedActivityCount": 0,
-        "version": 1
+        "publishedActivityCount": 12,
+        "version": 2
       }
     ],
     "tracks": [
       {
         "id": "b78dc15f-0c94-4ea9-b849-25a84e94c652",
-        "status": "draft",
+        "status": "published",
         "items": 5,
-        "version": 1
+        "version": 2
       },
       {
         "id": "8cc764c5-4f97-46e6-98df-de4755250a8c",
-        "status": "draft",
+        "status": "published",
         "items": 5,
-        "version": 1
+        "version": 2
       },
       {
         "id": "a63a087f-0c15-48a2-893f-fa5c34d3d1fe",
-        "status": "draft",
+        "status": "published",
         "items": 5,
-        "version": 1
+        "version": 2
       },
       {
         "id": "e05853d9-9ab0-4fce-aba1-506b2fdbc7b4",
-        "status": "draft",
+        "status": "published",
         "items": 5,
-        "version": 1
+        "version": 2
       },
       {
         "id": "70c585a2-c32c-419e-aec6-bba09c92ff1e",
-        "status": "draft",
+        "status": "published",
         "items": 5,
-        "version": 1
+        "version": 2
       },
       {
         "id": "002b88f3-89d9-4e27-bfe9-d7cbb5a907d0",
@@ -1690,17 +1729,110 @@
       },
       {
         "id": "8385e9b3-dbd7-41b3-88fa-8cdc003c09f8",
-        "status": "draft",
+        "status": "published",
         "items": 5,
-        "version": 1
+        "version": 2
       },
       {
         "id": "f838e417-b536-4309-8fe9-5214a97b4d44",
-        "status": "draft",
+        "status": "published",
         "items": 5,
-        "version": 1
+        "version": 2
       }
     ]
+  },
+  "publicationBrowserReadback": {
+    "checkedAt": "2026-12-12T20:12:59.464859+00:00",
+    "environment": "staging",
+    "courses": [
+      {
+        "id": "576c67a0-e92c-492d-acb3-8b9ead08a91c",
+        "status": "published",
+        "mobileHorizontalOverflow": false
+      },
+      {
+        "id": "ea44aac1-ed30-4e4c-93fb-a9beb9d53201",
+        "status": "published",
+        "mobileHorizontalOverflow": false
+      },
+      {
+        "id": "a7720008-6d24-40f4-a35d-2428355590a0",
+        "status": "published",
+        "mobileHorizontalOverflow": false
+      },
+      {
+        "id": "6a6be9b9-a445-4341-8e92-1e4826824812",
+        "status": "published",
+        "mobileHorizontalOverflow": false
+      },
+      {
+        "id": "a5b2b98b-447e-4d40-867d-f106009c8791",
+        "status": "published",
+        "mobileHorizontalOverflow": false
+      },
+      {
+        "id": "87bb5df8-9234-4b78-9789-e9ae0609f240",
+        "status": "published",
+        "mobileHorizontalOverflow": false
+      },
+      {
+        "id": "f7ce1dc5-2739-47e2-9a6d-693458eaf84e",
+        "status": "published",
+        "mobileHorizontalOverflow": false
+      },
+      {
+        "id": "ca65b558-d700-4b92-a256-c8fd04b83d32",
+        "status": "published",
+        "mobileHorizontalOverflow": false
+      },
+      {
+        "id": "20a2f5ac-1890-4318-84c6-be995c866e3a",
+        "status": "published",
+        "mobileHorizontalOverflow": false
+      }
+    ],
+    "libraries": 34,
+    "publishedActivities": 961,
+    "tracks": [
+      {
+        "id": "b78dc15f-0c94-4ea9-b849-25a84e94c652",
+        "status": "published"
+      },
+      {
+        "id": "8cc764c5-4f97-46e6-98df-de4755250a8c",
+        "status": "published"
+      },
+      {
+        "id": "a63a087f-0c15-48a2-893f-fa5c34d3d1fe",
+        "status": "published"
+      },
+      {
+        "id": "e05853d9-9ab0-4fce-aba1-506b2fdbc7b4",
+        "status": "published"
+      },
+      {
+        "id": "70c585a2-c32c-419e-aec6-bba09c92ff1e",
+        "status": "published"
+      },
+      {
+        "id": "002b88f3-89d9-4e27-bfe9-d7cbb5a907d0",
+        "status": "draft"
+      },
+      {
+        "id": "87f4fcc8-3d01-4f07-a080-4be933daf755",
+        "status": "draft"
+      },
+      {
+        "id": "8385e9b3-dbd7-41b3-88fa-8cdc003c09f8",
+        "status": "published"
+      },
+      {
+        "id": "f838e417-b536-4309-8fe9-5214a97b4d44",
+        "status": "published"
+      }
+    ],
+    "pageErrors": [],
+    "scope": "Estados reais no Admin: nove catálogos publicados em desktop e celular, 34 bibliotecas com contagem publicada e nove trilhas. Não simula vídeo, matrícula nem progresso."
   },
   "downloadsHtmlTest": [
     {

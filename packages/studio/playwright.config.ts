@@ -124,7 +124,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'bun run serve:e2e',
+    command:
+      process.env.E2E_PREBUILT === '1' ? 'bun run serve:e2e --preview-only' : 'bun run serve:e2e',
     env: { E2E_PORT: String(e2ePort) },
     url: baseURL,
     reuseExistingServer,

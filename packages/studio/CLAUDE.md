@@ -1,5 +1,13 @@
 # @sistemazero/studio
 
+## Build e prontidão do WebKit em CI (revisão Família, 12/12/2026)
+
+O build de produção roda em uma etapa anterior ao Playwright, no mesmo runner. Os modos
+`serve-e2e.ts --build-only/--preview-only` são exclusivos do checkout de CI: o recibo do build
+confere SHA, execução, tentativa e porta, e exige o index gerado. Não há fallback para um
+artefato de outra execução. `E2E_PREBUILT=1` escolhe a fase de preview; a prontidão continua
+com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo comando.
+
 ## Versões nomeadas dentro do projeto de blocos (Explorador e Construtor, 11/12/2026)
 
 - `blockVersions` no documento (`@sistemazero/core/studio/block-versions`, só no clássico em
