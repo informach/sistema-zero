@@ -1,0 +1,205 @@
+// Operações oficiais, exclusivamente em staging. Não aprova nem publica conteúdo.
+export async function run(p) {
+  if (
+    p.environmentId !== 'f634cff6-aafb-4804-8b69-172fad4e946e' ||
+    process.env.RAILWAY_ENVIRONMENT_ID !== p.environmentId ||
+    process.env.RAILWAY_SERVICE_NAME !== 'members'
+  )
+    throw Error('Somente members de staging')
+  const sql = new Bun.SQL(process.env.DATABASE_URL)
+  let actor
+  try {
+    const rows = await sql.begin(
+      'read only',
+      (tx) =>
+        tx`select id, role, status, first_name, last_name from auth.users where id=${p.actorId}::uuid`,
+    )
+    actor = rows[0]
+    if (!actor || actor.status !== 'active' || !['admin', 'superadmin'].includes(actor.role))
+      throw Error('Operador real inativo ou sem autoridade')
+  } finally {
+    await sql.close()
+  }
+  const headers = {
+    'content-type': 'application/json',
+    'x-internal-token': process.env.INTERNAL_API_TOKEN,
+    'x-auth-user-id': actor.id,
+    'x-auth-user-role': actor.role,
+    'x-auth-user-status': actor.status,
+    'x-auth-user-name': [actor.first_name, actor.last_name].filter(Boolean).join(' '),
+  }
+  const base = `http://[::1]:${process.env.PORT}/members/admin`
+  const call = async (path, method = 'GET', body) => {
+    const r = await fetch(base + path, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(60000),
+    })
+    const j = await r.json().catch(() => null)
+    if (!r.ok) throw Error(`${method} ${path} ${r.status}: ${JSON.stringify(j).slice(0, 1600)}`)
+    return j
+  }
+  const uuid = () => crypto.randomUUID()
+  if (p.action === 'probe') {
+    const bands = await call('/age-bands')
+    const courses = await call('/courses?q=educacao-financeira&limit=100&offset=0')
+    return {
+      areas: bands.areas,
+      courses: courses.items.map((c) => ({ id: c.id, slug: c.slug, status: c.status })),
+      tracks: await call('/band-tracks'),
+    }
+  }
+  if (p.action === 'courses') {
+    const results = []
+    for (const c of p.courses) {
+      const page = await call('/courses?q=' + encodeURIComponent(c.slug) + '&limit=100&offset=0')
+      let course = page.items.find((x) => x.slug === c.slug)
+      if (
+        course &&
+        (course.audience !== c.audience ||
+          course.learner !== c.learner ||
+          course.status !== 'draft')
+      )
+        throw Error('Colisão com curso existente: ' + c.slug)
+      if (!course)
+        course = await call('/courses', 'POST', {
+          slug: c.slug,
+          title: c.title,
+          subtitle: 'Educação financeira com explicações em vídeo e prática progressiva.',
+          description:
+            'Preparação adaptada ao perfil pedagógico. Curso em produção: vídeos planejados, ainda não gravados. Uso de revisão em staging.',
+          status: 'draft',
+          audience: c.audience,
+          learner: c.learner,
+          modality: 'recorded',
+          sequentialLock: true,
+          videoBeforeActivity: false,
+        })
+      let tree = await call('/courses/' + course.id)
+      const lessonResults = []
+      const role = c.profile.startsWith('realizador-')
+      for (const [index, document] of c.documents.entries()) {
+        const moduleIndex = role && index >= 14 ? 1 : 0
+        if (!tree.modules[moduleIndex]) {
+          await call('/courses/' + course.id + '/modules', 'POST', {
+            title: moduleIndex
+              ? 'Aplicar ao papel de ' + (c.learner === 'parents' ? 'responsável' : 'educador')
+              : 'Fundamentos de educação financeira',
+            summary: moduleIndex
+              ? 'Acompanhamento, mediação e avaliação.'
+              : 'Conceitos, exemplos e retomadas.',
+          })
+          tree = await call('/courses/' + course.id)
+        }
+        const module = tree.modules[moduleIndex]
+        let lesson = module.lessons.find((l) => l.slug === document.lessonSlug)
+        if (!lesson)
+          lesson = await call('/modules/' + module.id + '/lessons', 'POST', {
+            slug: document.lessonSlug,
+            title: document.title,
+            isPublished: false,
+          })
+        const draft = await call('/lessons/' + lesson.id + '/draft')
+        // Um curso já alterado por outra pessoa não é substituído silenciosamente.
+        if (draft.document.title !== document.title || draft.document.slug !== document.lessonSlug)
+          throw Error('Aula divergente: ' + document.lessonSlug)
+        const preview = await call('/lessons/' + lesson.id + '/import-preview', 'POST', {
+          document,
+          mode: 'preserve',
+        })
+        await call('/lessons/' + lesson.id + '/import-learning', 'POST', {
+          document,
+          mode: 'preserve',
+          expectedFingerprint: preview.fingerprint,
+          operationId: uuid(),
+        })
+        const after = await call('/lessons/' + lesson.id + '/draft')
+        lessonResults.push({
+          id: lesson.id,
+          slug: document.lessonSlug,
+          revision: after.revision,
+          sections: after.document.sections.length,
+          plannedVideos: after.document.plannedVideos.length,
+          blockKinds: after.document.blocks.map((b) => b.content.kind),
+        })
+        tree = await call('/courses/' + course.id)
+      }
+      if (c.ageBand)
+        await call('/courses/' + course.id + '/band-markings', 'PUT', {
+          ageBand: c.ageBand,
+          allAges: false,
+          primaryArea: p.areaSlug,
+          supportCourseId: null,
+          bnccCodes: [],
+          socioSkills: [],
+        })
+      results.push({
+        id: course.id,
+        slug: c.slug,
+        profile: c.profile,
+        audience: c.audience,
+        learner: c.learner,
+        status: 'draft',
+        lessons: lessonResults,
+      })
+    }
+    return results
+  }
+  if (p.action === 'area') {
+    const { areas } = await call('/age-bands')
+    const existing = areas.find((x) => x.slug === p.area.slug)
+    if (existing) {
+      if (
+        existing.audience !== p.area.audience ||
+        existing.archived ||
+        existing.fromBand !== p.area.fromBand ||
+        existing.toBand !== p.area.toBand
+      )
+        throw Error('Área existente incompatível')
+      return existing
+    }
+    return call('/learning-areas', 'POST', p.area)
+  }
+  if (p.action === 'library') {
+    const preview = await call('/activity-manifests/preview', 'POST', {
+      manifest: p.manifest,
+      targetLibraryId: null,
+    })
+    if (preview.library.status === 'conflict' || preview.items.some((x) => x.status === 'conflict'))
+      throw Error('Conflito editorial: resolução humana necessária')
+    const result = await call('/activity-manifests/apply', 'POST', {
+      manifest: p.manifest,
+      targetLibraryId: null,
+      operationId: p.operationId,
+      expectedFingerprint: preview.fingerprint,
+      resolutions: [],
+    })
+    return { file: p.file, fingerprint: preview.fingerprint, ...result }
+  }
+  if (p.action === 'previews') {
+    const results = []
+    for (const item of p.items) {
+      const draft = await call('/activity-drafts/' + item.draftId)
+      const preview = await call('/activity-drafts/' + draft.id + '/previews', 'POST', {
+        requestId: uuid(),
+        draftId: draft.id,
+        expectedVersion: draft.version,
+      })
+      results.push({ key: item.key, draftId: draft.id, version: draft.version, preview })
+    }
+    return results
+  }
+  if (p.action === 'tracks') {
+    const matrix = await call('/band-tracks')
+    const results = []
+    for (const t of p.tracks) {
+      const all = matrix.tracks ?? []
+      if (all.some((x) => x.name === t.name && x.audience === t.audience))
+        throw Error('Trilha já existente: conferir recibo antes de repetir ' + t.name)
+      results.push(await call('/band-tracks', 'POST', t))
+    }
+    return results
+  }
+  throw Error('Ação desconhecida')
+}

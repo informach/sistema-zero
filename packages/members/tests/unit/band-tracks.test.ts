@@ -539,7 +539,7 @@ test('a biblioteca inteira como etapa: planejamento em rascunho; publicação no
     await recusa(() =>
       service.update(ADMIN, adult.id, {
         version: adult.version,
-        publish: true,
+        status: 'published',
       }),
     ),
   ).toContain('não entram na trilha dos adultos')
