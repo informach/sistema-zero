@@ -149,3 +149,11 @@ A prova real adiciona duas matrículas com nomes diferentes: bilhete prevalece s
 remoção do bilhete permite o crachá e remoção das duas fontes conserva null, sem misturar a
 outra matrícula. A medição permanece3 aquecimentos/10amostras e projeção integral igual;
 exige uma ida SQL para os nomes, além da única leitura dos históricos. Resultados pendentes.
+
+Resultado cce13de9a5/QA48990559937: todos19grupos passaram. PostgreSQL16 e18 aprovaram a
+precedência real de nomes e o isolamento das matrículas. No18/job150683870977:25consultas em
+cada uma das10amostras; p5080,31ms/p9597,83ms.24casos do repositório passaram e o plano de
+histórico com20mil linhas manteve o índice, sem Sort/Seq Scan. Log qa-cce13de9a5-chain18.log.
+A contagem caiu34→25; esta amostra entre máquinas não comprova redução de latência, e o p95
+observado não foi menor que na amostra anterior. F17 segue aberto para perfilamento e restantes
+verificações da origem/hasWork, janela original e validação de desempenho no ambiente.

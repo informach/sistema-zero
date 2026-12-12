@@ -187,3 +187,22 @@ porque o próprio receipt é readonly. A fixture agora retorna um novo envelope 
 caso adulterado.36provas/233asserções permanecem verdes; tipos da próxima árvore pendentes.
 Railway leitura seguinte: Members/Auth/Gateway já SUCCESS em0c71, Família ainda65d na página
 recente; há onda pública em andamento,27serviços sem falhas informadas. Nenhum deploy privado.
+
+## Navegação contextual em preparação (sem ativar a interface)
+Provider local D/P/SID, LearningLink e useLearningRouter preparados no member-shell.
+Sem substituir fetch/history globais. Um mesmo P continua em Next; transição D/P ou saída
+para conta/cobrança/área dos responsáveis usa documento completo, sem prefetch misturado.
+URL explícita conserva seus demais parâmetros, repetições e âncora. Objetos URL respeitam
+search sobre query e não são mutados; aliases devem conservar o mesmo sujeito do destino.
+Links HTTP absolutos sempre usam documento completo: podem apontar ao mesmo app, e uma
+transição SPA sem query não poderia reter o layout de outro perfil. Não se acrescenta P
+em links externos. Fragmentos e links de email conservam seu comportamento.
+Handlers do consumidor e cliques com modificadores/download/outra janela são preservados;
+onNavigate pode impedir a transição. Rota/seleção malformadas falham antes da navegação.
+16provas75asserções de intenção URL/escopo passaram. Testes dos eventos React/Next reais,
+consumidores/layout e tipos desses módulos ainda são pendentes. Nenhum import existente foi
+substituído ainda; Familia continua com seleção OFF. O provider fica em components conforme
+o export .tsx do pacote, sem exceção de resolução ou novo alias.
+
+QA48989722742 emd42 terminou todos19SUCCESS. FULL48989752938 dessa mesma árvore ainda em
+execução, sem falhas na última leitura. QA48990559937 emcce também concluiu19SUCCESS.

@@ -267,6 +267,7 @@ jobs:
         run: >-
           bun --no-env-file test ./tests/owned-learning-selection.test.ts
           ./tests/learning-profile-selection.test.ts ./tests/session-fetch-lesson-api.test.ts
+          ./tests/learning-navigation.test.ts
           ./tests/gateway-learning-profile.test.ts
           ./tests/proxy-learning-profile.test.ts
           ./tests/free-tool-access-read.test.ts ./tests/course-download-read.test.ts
