@@ -1,9 +1,11 @@
 'use client'
 
 import { ParentConsentChangesSchema } from '@sistemazero/core/consents'
+import { GuardianManagementViewSchema } from '@sistemazero/core/family-identity/guardian-management'
+import { maskFamilyInvitationEmail } from '@sistemazero/core/family-membership/nickname'
 import { PedidosMuralDoResponsavelSchema } from '@sistemazero/core/mural/pedidos'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Image as ImageIcon, ShieldCheck, Tablet } from 'lucide-react'
+import { Image as ImageIcon, ShieldCheck, Tablet, UserRoundCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { PURPOSE_LABELS } from '@/app/(app)/minha-familia/_components/consent-card'
@@ -21,6 +23,14 @@ interface PedidoPendente {
   name: string
   titulo: string
 }
+
+interface AceitePendente {
+  profileId: string
+  name: string
+  email: string
+}
+
+const SETE_DIAS = 7 * 24 * 60 * 60 * 1000
 
 interface MudancaPendente {
   profileId: string
@@ -72,6 +82,7 @@ export function PrecisaDeVoce({
 }) {
   const [pedidos, setPedidos] = useState<readonly PedidoPendente[]>([])
   const [mudancas, setMudancas] = useState<readonly MudancaPendente[]>([])
+  const [aceites, setAceites] = useState<readonly AceitePendente[]>([])
   const chave = filhos.map((filho) => filho.id).join(',')
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a chave resume a lista de filhos.
@@ -111,10 +122,35 @@ export function PrecisaDeVoce({
     ).then((lista) => {
       if (!signal.aborted) setMudancas(lista)
     })
+    // Quem aceitou acompanhar nos últimos 7 dias (só o responsável principal lê; 403 cai calado).
+    lerPorFilho(
+      filhos,
+      (id) => `/api/familia/children/${id}/guardians?limit=50`,
+      (filho, body) => {
+        const parsed = GuardianManagementViewSchema.safeParse(body)
+        if (!parsed.success || parsed.data.profileId !== filho.id) return []
+        const desde = Date.now() - SETE_DIAS
+        return parsed.data.invitations
+          .filter(
+            (invitation) =>
+              invitation.state === 'accepted' &&
+              invitation.acceptedAt &&
+              Date.parse(invitation.acceptedAt) >= desde,
+          )
+          .map((invitation) => ({
+            profileId: filho.id,
+            name: filho.name,
+            email: maskFamilyInvitationEmail(invitation.recipientEmail),
+          }))
+      },
+      signal,
+    ).then((lista) => {
+      if (!signal.aborted) setAceites(lista)
+    })
     return () => controller.abort()
   }, [chave])
 
-  const total = aparelhos.length + pedidos.length + mudancas.length
+  const total = aparelhos.length + pedidos.length + mudancas.length + aceites.length
   if (esconderVazio && total === 0) return null
   return (
     <section aria-labelledby="precisa-de-voce" className="sz-card flex flex-col gap-1 p-5">
@@ -171,6 +207,27 @@ export function PrecisaDeVoce({
                 className="sz-btn-outline sz-btn-sm"
               >
                 Ler e decidir
+              </Link>
+            </li>
+          ))}
+          {aceites.map((aceite) => (
+            <li
+              key={`aceite-${aceite.profileId}-${aceite.email}`}
+              className="flex flex-wrap items-center gap-3 border-border border-b py-3 last:border-b-0"
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-[0.6rem] bg-muted">
+                <UserRoundCheck className="size-5" aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1 basis-56">
+                <strong>{aceite.email}</strong> aceitou acompanhar {aceite.name}. Confira o que a
+                pessoa pode fazer.
+              </span>
+              <Link
+                href={`/minha-familia/responsaveis?perfil=${encodeURIComponent(aceite.profileId)}`}
+                prefetch={false}
+                className="sz-btn-outline sz-btn-sm"
+              >
+                Ver permissões
               </Link>
             </li>
           ))}

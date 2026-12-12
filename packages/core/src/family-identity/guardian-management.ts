@@ -50,6 +50,8 @@ export const GuardianManagementViewSchema = z
             state: z.enum(['pending', 'accepted', 'withdrawn', 'expired']),
             expiresAt: InstantSchema,
             version: VersionSchema,
+            /** Quando a pessoa aceitou (só no aceito; o "Precisa de você" do Família, 12/12/2026). */
+            acceptedAt: InstantSchema.nullable().optional(),
           })
           .readonly(),
       )
@@ -70,6 +72,16 @@ export const IssueGuardianInvitationSchema = z.strictObject({
     .strictObject({ invitationId: IdentityUuidSchema, expectedVersion: VersionSchema })
     .nullable(),
 })
+/**
+ * Mudar o que quem acompanha pode fazer, sem encerrar o vínculo (F11, redesenho do Realizador,
+ * 12/12/2026). A lista inteira nova; a versão de autorização confere a concorrência.
+ */
+export const UpdateGuardianPermissionsSchema = z.strictObject({
+  permissions: PermissionsSchema,
+  expectedVersion: VersionSchema,
+  requestId: IdentityUuidSchema,
+})
+export type UpdateGuardianPermissions = z.infer<typeof UpdateGuardianPermissionsSchema>
 export const GuardianInvitationTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/)
 export const GuardianInvitationIssuedSchema = z
   .strictObject({
