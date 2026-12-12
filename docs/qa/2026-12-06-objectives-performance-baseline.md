@@ -2221,3 +2221,104 @@ Dados/resumo em `output/concepts-1b5f/qualification-summary.json`.
 Restam prova em SDK original para esta composição, papéis locais necessários,
 leitores/migração de todos os destinos/status, compatibilidade de abas/SDK e
 medição da latência integral antes da reconciliação e corte público único.
+
+### Conceitos Turtle na imagem real — composição privada qualificada
+
+QA `6847d7361d` e gate de tipos anterior ao build `6c3c19ed02`. O harness real
+acrescenta quatro cenários `--verify-mission --concepts`: correto, método errado,
+revogação após execução e sintaxe inválida antes da curadoria. Os quatro cenários
+anteriores de execução continuam obrigatórios. Sem alteração do código executável
+de produção em relação à fonte qualificada `1cc44e6e11`.
+
+Onze critérios combinam métodos Turtle, laço, função/receptor renomeados, variável,
+condição, retorno e console. O caso negativo mantém retorno e demais conceitos
+corretos e erra somente a operação pedida. O entrypoint do modelo lança marcador
+de recusa; não pode executar. O roteiro exige retirada e encerramento confirmados.
+
+Imagem 48899519439 rejeitada: primeiro caso Turtle sem a extensão instalada no
+fixture; cabeçalho recusado antes de executar o aluno. Quatro casos antigos sem
+conceitos passaram. `5d0e3ab631` habilita `python-turtle` no release/projeto da
+prova, sem mudar critérios. `be2c92d93f` preserva cabeçalhos SDK recusados em
+diagnóstico privado e a porta de QA os copia antes da retirada, mantendo a recusa.
+
+Perfil remoto 48901135766 importado em `261d78cf67`:
+`b2fd359d9eb202aa251ba25a8766afa4d727ff292e8210f78d70f59010ab90d0`.
+Sete bundles idênticos. Imagem 48901379386 REJEITADA no veredito positivo, depois
+de SDK/compilação/execução concluídos. Os status de processo não mostravam qual
+objetivo falhou. `3556cbb1be` salva observações e resultados por objetivo antes das
+asserções. A rodada 48902960255 mostrou nove conceitos corretos e retornos 2/-1;
+só o marcador de console falhou. Ele estava após importação animada, fora da janela
+de 250 ms: console observado em 279 ms, função em 1515 ms; ambas saudáveis.
+`af2ab508cf` move o marcador de início para antes da importação e exige ocorrência
+única em cada execução, sem aumentar janela ou relaxar comparação. A intenção é
+testar entrada no programa, não fim da animação. Imagem 48904564353 REJEITADA no
+segundo cenário (operação errada), antes de executar: a ausência do método acionou
+a recusa de chamada desconhecida (`python-concepts.ts:238`). O cenário correto
+passou nos 11 critérios e na ocorrência única do marcador; os quatro cenários
+antigos também passaram. Suspeita: `range(1)` não resolvido pela projeção de membros
+de módulo, que não aplica o fallback léxico para builtins. Reprodução nativa menor
+`147f39e40f`, rodada 48906475003: builtin capturado/alias, função própria, sombra
+opaca e nome fora do SDK. Não ignorar chamadas desconhecidas para aceitar o teste.
+
+A primeira reprodução 48906475003 parou na preparação do contrato do teste; seu
+provedor builtin precisava existir antes de validar a tabela inicial. Corrigida
+a ordem em `dcd7e84076`, 48906912476 reproduziu a recusa exata do conceito ausente
+com `range()`. Fonte `8b9f8cb714`: consulta léxica global usa a tabela capturada,
+mantendo consulta exata de membros, sombras e recusa de chamadas desconhecidas.
+Sete novos projetos nativos, dois testes de namespace e contraprova de alias de
+`eval` preservam as distinções. Nativa 48907374401 APROVADA nos três jobs:
+81 projetos/98 arquivos, 18 conceitos, tipos e reconciliação. JSON 457202 bytes,
+SHA256 `34e2fcb15531f013e51608818cc1531029ac10642ea40ffccc0bfeb8396cc5b4`;
+ZIP 125651 bytes, artefato 16586194148, digest
+`39239859f2d82e0ad08a5bd43deffba4a19ff05a931d0a6b24d1efe2418ad479`.
+Focal 48907374455 APROVADO nos cinco jobs: 252 contratos (5/27/66/115/21/18),
+sete CPython SDK, dois RPC/SQLite e tipos Core/Members/runtime+runtime.test.
+
+Perfil gerado 48907374459, importado em `8145782ad2` e conferido em 48907657467:
+`cf3aa1f27195d5d4e0cd46b0f98ffe7dae7ce2b5e9336ebc1594c8b10a181ebe`;
+sete bundles idênticos. Matriz final 48907681277 APROVADA nos nove jobs: 1291
+funcionais/29 grupos, cinco PostgreSQL, três inventário e dez externos; tipos dos
+cinco pacotes+runtime.test. Inventário permanece 157 manifestos/1995 objetivos.
+Imagem real 48907720295 APROVADA e recibos conferidos abaixo. Automática
+48907374449 rejeitada no perfil anterior à importação; duplicada 48907657536
+cancelada para liberar a matriz completa. Rodadas intermediárias não autorizam
+publicação.
+
+Matriz anterior à correção de builtins 48901573697 APROVADA nos nove jobs em
+`261d78cf67`: 1289 funcionais/29 grupos, cinco PostgreSQL, três inventário, dez
+externos e tipos dos cinco pacotes+runtime.test. Focal anterior 48901135939:
+250 contratos, sete CPython SDK, dois ciclos RPC/SQLite e tipos. O delta imediatamente
+seguinte era somente QA; a correção Core posterior foi qualificada separadamente
+nas rodadas acima. Contratos 48899429847 passaram com 1289 funcionais/29 grupos e
+PostgreSQL/inventário; são anteriores ao driver de diagnóstico.
+
+Imagem final [48907720295](https://github.com/informach/sistema-zero/actions/runs/48907720295)
+APROVADA na fonte `8145782ad2419c591fa103cdb947a0692cabf60f`. Conferidos oito recibos
+privados: correto 11/11; operação errada somente `concept-0` falso, preservando
+outros oito conceitos, função e console; revogação e sintaxe sem veredito. Quatro
+casos anteriores sem conceitos também aprovados. Sintaxe sem captura SDK nem
+execução; demais sessões encerradas/retiradas e sandboxes destruídos. Uma retirada
+de fontes por cenário. Programa/modelo/SDK mantêm suas identidades originais;
+somente o programa do aluno executa.
+
+Imagem `sha256:b97504e2a8f29705034461e6736cdb3842b7ce701db17360ae3ca4d2d81992be`;
+distribuição Python/SDK
+`e79c0df28d51a191d0409e1c405845677dcca5fccc6b5b684d258f926f455a84`;
+perfil `cf3aa1f27195d5d4e0cd46b0f98ffe7dae7ce2b5e9336ebc1594c8b10a181ebe`.
+Também conferidos 51 recibos de missão (18 com seleção), 12 cenários/252 observações
+pgzero/pygame/turtle e seis curadorias. Saúde/encerramento Python, cenas regionais e
+Three passaram. Autoridade/HTTP de QA continuam controlados; isto não mede latência
+integral de aluno nem autenticação/SQL hospedados.
+
+ZIP dos oito recibos: 5524 bytes, artefato 16587328024, digest
+`22ab8b3b1b97efd23d6a6c5f62ee65c3fec33b77dfa3dac7820b061deb366337`.
+Imagem completa: 512325265 bytes, artefato 16587363088, digest
+`9c926b36d476262af8c7349733a830e209b743d9efd3dbea807ec912862afcf0`;
+fica no GitHub, sem download/execução local. Resumo e índice SHA256 dos recibos em
+`output/concepts-builtin-8b9/qualification-summary.json` e
+`output/concepts-builtin-8b9/image/receipt-file-index.json`.
+
+Pendentes antes do corte público: papéis locais necessários, consumidores/referências
+de todos os destinos/status, migração protegida, compatibilidade SDK/abas, latência
+integral e reconciliação das outras frentes. Nenhum leitor público ativado e nenhum
+deploy deste motor parcial. O alvo de desempenho continua sem novo aceite público.

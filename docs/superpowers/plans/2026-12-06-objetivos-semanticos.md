@@ -15,11 +15,28 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 11/12, identidades de acesso por escopo qualificadas; composição/conceitos/destinos pendentes
+## Estado atual — 11/12, conceitos Python qualificados no SDK real; consumidores e corte pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
 acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
+
+**Resumo vigente:** a composição privada dos conceitos Python está ligada ao
+grader canônico e foi qualificada no SDK de execução real em 48907720295, fonte
+`8145782ad2`: oito fluxos privados, 51 missões, 252 observações e seis curadorias.
+Nomes/arquivos e aliases diferentes passam; operação errada reprova somente seu
+conceito, preservando os outros dez critérios. Revogação/sintaxe não devolvem
+veredito. A recusa indevida de `range()` foi reproduzida e corrigida em `8b9f8cb714`,
+sem ignorar chamadas desconhecidas. Nativa 48907374401 e focal 48907374455 APROVADAS.
+Matriz 48907681277 APROVADA nos nove jobs: 1291 funcionais, banco, inventário,
+observador e tipos. Perfil atual `cf3aa1f2…`, gerado/conferido no GitHub e importado.
+
+**Pendências de entrega:** papéis locais necessários aos critérios, consumidores
+concretos de todos os destinos/status, migração protegida, compatibilidade de
+SDK/abas e latência integral. Depois dos aceites, reconciliar a staging atual e
+fazer o corte público único. Nenhum leitor público usa ainda o motor completo.
+Os registros abaixo documentam os incrementos anteriores; as pendências descritas
+em cada baseline se referem àquela fonte. A evidência mais recente está no fim.
 
 **Incremento qualificado — identidades de acessos/métodos por escopo:** a análise Core única
 passa a atender chamadas, acessos e bindings. Preserva o último lookup real de
@@ -4124,3 +4141,155 @@ Próximo: qualificar esta composição no programa/SDK originais, fechar papéis
 necessários e ligar os leitores/critério migrado de todos os destinos/status.
 Compatibilidade de abas/SDK, migração protegida, latência integral, reconciliação
 do staging e corte único permanecem obrigatórios antes da publicação.
+
+#### Prova dos conceitos na imagem e SDK reais — preparação e aceites
+
+QA em `6847d7361d`, tipos antes do build em `6c3c19ed02`. O roteiro
+`packages/studio-runtime/tests/python-namespace-benchmark.ts --verify-mission --concepts`
+compõe, no grader canônico, os sete critérios Turtle atuais mais variável e condição,
+retorno da função e saída de console. O modelo tem um entrypoint que lança
+`MODEL_MUST_NOT_EXECUTE`; só as fontes do aluno podem executar. Helper/entrypoint,
+função e receptor são renomeados, com `fd`/`forward` e `backward`/`back`.
+
+Quatro cenários adicionais na mesma imagem: correto, método errado com retorno
+correto, autorização revogada após a execução e sintaxe inválida antes de capturar
+SDK. O caso de método errado deve reprovar somente esse conceito e a conclusão
+agregada, mantendo os outros resultados corretos. Preservam-se os quatro cenários
+anteriores de execução sem conceitos. As provas exigem encerramento do executor,
+retirada das sessões e recibos vinculados à imagem/distribuição e revisões exatas.
+
+O workflow confere os tipos dos testes antes de construir a imagem. Uma imagem
+nova é necessária para o perfil atual; não se reclassifica a distribuição antiga
+como se tivesse a identidade nova. A imagem e a distribuição completas ficam no
+GitHub. Localmente, conferir somente recibos e metadados pequenos.
+
+48899519439 foi rejeitada no primeiro caso Turtle: o fixture importava a biblioteca
+sem declarar `python-turtle` no release/projeto. O intérprete instala o módulo via
+essa extensão; a curadoria recusou o cabeçalho antes de executar o aluno. Os quatro
+casos anteriores sem conceitos passaram na mesma imagem. `5d0e3ab631` habilita a
+extensão no release e nos snapshots do teste, como nas aulas e na prova de SDK
+existente; não altera critério nem aceita uma biblioteca indisponível.
+
+`be2c92d93f` conserva o cabeçalho nativo recusado em diagnóstico privado, sem
+reclassificar ou ignorar a falha. A porta Docker de QA copia esse diagnóstico antes
+da retirada e registra os imports/revisão/pin solicitados. Perfil remoto gerado
+48901135766 e importado em `261d78cf67`:
+`b2fd359d9eb202aa251ba25a8766afa4d727ff292e8210f78d70f59010ab90d0`.
+Sete bundles gerados idênticos; apenas o driver de diagnóstico/perfil mudaram.
+
+48901379386 confirmou a correção do ambiente: quatro capturas SDK, compilação e
+execução de dois probes concluídas, sem a recusa anterior de cabeçalho. Ainda foi
+REJEITADA: o cenário positivo retornou `passed:false`. Os arquivos de processo
+guardavam apenas status/contagem; não permitiam distinguir o conceito ou a
+observação que reprovou. `3556cbb1be` persiste `execution-report.json` e
+`grade-result.json` antes das asserções, sem alterar critérios nem a produção.
+
+48902960255 foi REJEITADA no marcador de console, e os relatórios detalhados
+identificaram a diferença: os nove conceitos passaram e os retornos foram 2/-1,
+na instância confirmada de `calculo.py`. Só `output` falhou: console vazio na
+janela de 250 ms. O marcador estava após a importação que executa animação Turtle;
+o programa permanecia saudável/em execução e ainda não o havia emitido. A sonda
+de função observou 1515 ms; a sonda de console terminou em 279 ms.
+
+`af2ab508cf` posiciona o marcador de início antes dessa importação e exige uma
+ocorrência por execução isolada. Não aumenta a janela, não relaxa a comparação e
+não altera a produção. A intenção desse marcador é comprovar entrada no programa,
+não término da animação. Os conceitos e retornos continuam idênticos.
+
+Imagem 48904564353 REJEITADA no cenário `--concepts --wrong`, antes da execução:
+`python-concepts.ts:238` recusou chamada desconhecida ao tentar provar ausência.
+O cenário correto anterior passou nos 11 critérios, incluindo console e ocorrência
+única do marcador por execução. Quatro cenários antigos também passaram. O fixture
+contém `range(1)`; a projeção de membros de módulo não aplica fallback léxico para
+builtins. Hipótese em reprodução menor `147f39e40f`, rodada nativa 48906475003:
+builtin capturado e função própria conhecida devem permitir resultado falso para
+o método ausente; sombra opaca e builtin não capturado continuam inconclusivos.
+Não retirar a recusa geral de chamadas desconhecidas nem ignorar nomes específicos.
+
+48906475003 foi rejeitada na preparação da reprodução: a tabela inicial de
+builtins era validada antes de incluir seu provedor no contrato SDK do teste.
+`dcd7e84076` corrige somente essa ordem. 48906912476 então reproduziu a falha
+exata em `concept-builtin-wrong-operation`, na mesma linha do planejador de
+conceitos; tipos e reconciliação passaram antes dessa recusa. Não é aceite.
+
+Correção `8b9f8cb714`: `lookupGlobal` compartilha o loader/fallback já usado pelos
+inicializadores, consultando globais do projeto e depois a tabela capturada do SDK.
+O resolvedor de objetos usa essa entrada apenas para referência léxica sem binding;
+`lookup`/membros continuam exatos. Não há lista nominal de builtins nem execução
+para descobrir identidades. Sombras locais/globais continuam nas origens nativas;
+chamadas desconhecidas e o guard de importação não foram removidos. Provas novas:
+sete projetos nativos (builtin, alias capturado/local, função própria, sombra opaca,
+nome não capturado e alias de `eval` recusado) e dois testes de namespace sobre
+precedência, contexto, cópias e ausência de fallback em membros SDK. Total previsto:
+81 projetos nativos/98 arquivos e 18 conceitos. Nativa 48907374401 APROVADA nos
+três jobs, incluindo tipos, guard, regressões e reconciliação. JSON: 457202 bytes,
+SHA256 `34e2fcb15531f013e51608818cc1531029ac10642ea40ffccc0bfeb8396cc5b4`.
+Artefato 16586194148, 125651 bytes, digest
+`39239859f2d82e0ad08a5bd43deffba4a19ff05a931d0a6b24d1efe2418ad479`.
+Focal 48907374455 APROVADO nos cinco jobs: 252 contratos (5/27/66/115/21/18),
+sete CPython SDK, dois RPC/SQLite e tipos Core/Members/runtime+runtime.test.
+
+Perfil gerado em 48907374459 e importado em `8145782ad2`; conferência 48907657467
+APROVADA. Novo fingerprint:
+`cf3aa1f27195d5d4e0cd46b0f98ffe7dae7ce2b5e9336ebc1594c8b10a181ebe`;
+SHA256 do arquivo `7306c8c987548dc6b1b0f80295e6e5aa15ffa04797f68682fc21b5f3e3d2eb48`.
+Sete bundles idênticos. Matriz completa 48907681277 APROVADA nos nove jobs na fonte
+`8145782ad2419c591fa103cdb947a0692cabf60f`: 1291 funcionais/29 grupos, cinco
+PostgreSQL, três inventário e dez externos de observador/navegador/ciclo; tipos
+Core/Studio/Members/Admin/runtime e runtime.test aprovados. Inventário permanece
+157 manifestos/1995 objetivos. Imagem 48907720295 APROVADA; recibos conferidos abaixo.
+Automática 48907374449
+foi rejeitada no perfil anterior à importação; não é aceite. Automática duplicada
+48907657536 foi cancelada para liberar a matriz completa, que cobre seus gates.
+
+Baseline anterior à correção de builtins: matriz 48901573697 APROVADA nos nove jobs
+em `261d78cf67`, com 1289 funcionais/29 grupos,
+cinco PostgreSQL, três inventário, dez externos de observador/navegador/ciclo e
+tipos dos cinco pacotes+runtime.test. Focal 48901135939 APROVADO nos cinco jobs:
+250 contratos, sete CPython SDK, dois ciclos RPC/SQLite e tipos. O delta imediatamente
+seguinte alterava somente o harness/artefatos. Essa evidência antecede `8b9f8cb714`;
+a correção Core posterior tem matriz/imagem próprias acima e abaixo.
+Contratos 48899429847 passaram (1289 funcionais/29 grupos, cinco PostgreSQL e
+inventário); são anteriores ao diagnóstico adicional, não substituem o aceite
+final. A primeira solicitação 48899428592 foi substituída pelo gate de tipos.
+As portas de autoridade/HTTP/recibo de QA continuam controladas; a execução usa
+CPython, SDK, curadoria, namespace, grader e executor reais. Não é prova de login,
+SQL de produção ou latência percebida pelo aluno.
+
+#### Aceite da composição privada na imagem real — fonte `8145782ad2`
+
+[48907720295](https://github.com/informach/sistema-zero/actions/runs/48907720295)
+APROVADA. Conferidos oito recibos privados na imagem
+`sha256:b97504e2a8f29705034461e6736cdb3842b7ce701db17360ae3ca4d2d81992be`,
+distribuição Python/SDK
+`e79c0df28d51a191d0409e1c405845677dcca5fccc6b5b684d258f926f455a84`.
+Perfil `cf3aa1f27195d5d4e0cd46b0f98ffe7dae7ce2b5e9336ebc1594c8b10a181ebe`.
+O programa e o SDK do aluno permaneceram originais; o modelo não executou.
+
+- Correto com conceitos: 11/11, incluindo funções/arquivos/receptor renomeados,
+  aliases Turtle, retornos 2/-1 e saída do programa.
+- Operação errada: somente `concept-0` falso; outros oito conceitos, função e
+  console verdadeiros. Nenhuma recusa técnica substituiu o resultado pedagógico.
+- Revogação depois de executar: nenhum veredito. Sintaxe inválida: nenhum veredito
+  nem captura SDK. As quatro provas anteriores sem conceitos também passaram.
+- Uma retirada de fontes por cenário; SDKs retirados, execuções encerradas e
+  sandboxes destruídos antes dos recibos. Cenários de sintaxe não executam.
+- Regressões reais: 51 missões (18 com seleção), 12 cenários/252 observações nos
+  renderizadores pgzero/pygame/turtle, seis curadorias (Turtle, pgzero, raylib 2D/3D,
+  stdlib e topologia), saúde/encerramento Python, cenas regionais e Three.
+
+Artefato dos oito recibos: 16587328024, 5524 bytes, digest
+`22ab8b3b1b97efd23d6a6c5f62ee65c3fec33b77dfa3dac7820b061deb366337`.
+Imagem/distribuição completas permanecem no GitHub: artefato 16587363088,
+512325265 bytes, digest
+`9c926b36d476262af8c7349733a830e209b743d9efd3dbea807ec912862afcf0`.
+Não foram baixadas nem executadas localmente. Recibos pequenos e índice SHA256:
+`output/concepts-builtin-8b9/image/receipt-file-index.json`; resumo de qualificação:
+`output/concepts-builtin-8b9/qualification-summary.json`.
+
+**Próximo corte:** fechar os papéis locais necessários e os consumidores concretos
+com referências privadas de cada destino/status; depois migração protegida,
+compatibilidade de SDK/abas e medição da latência integral. A matriz 1291 e a imagem
+qualificam esta composição privada, não o produto já integrado. Sem ativação de
+leitores públicos, integração de saída ou deploy do motor parcial. Reconciliar as
+outras frentes antes da promoção; manter um único caminho público após o corte.
