@@ -2312,7 +2312,8 @@ describe.skipIf(!url)(
         },
       }
       expect(await storage.read(actor)).toMatchObject(expected)
-      expect(await storage.read(actor)).toMatchObject({
+      expect(await storage.read(actor)).not.toHaveProperty('adultSelf')
+      expect(await storage.read({ ...actor, includeAdultSelf: true })).toMatchObject({
         adultSelf: {
           accountId: s.owner.userId,
           ownershipVersion: 1,

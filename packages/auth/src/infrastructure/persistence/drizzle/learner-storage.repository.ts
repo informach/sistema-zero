@@ -27,7 +27,7 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
   ) {}
 
   async read(input: LearnerStorageScopeRequest) {
-    const actor = LearnerStorageScopeRequestSchema.parse(input)
+    const { includeAdultSelf, ...actor } = LearnerStorageScopeRequestSchema.parse(input)
     return readAuthSnapshot(this.db, this.clock, async (tx, window) => {
       const at = window.now
       const beforeRead = async (validUntil?: Date) => {
@@ -88,7 +88,7 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
             authorizationVersion: scope.authorizationVersion,
           },
           identity: provenance.identity,
-          ...(learner?.adultSelf ? { adultSelf: learner.adultSelf } : {}),
+          ...(includeAdultSelf && learner?.adultSelf ? { adultSelf: learner.adultSelf } : {}),
           familyDependency,
           ...(provenance.identity.creatorAccountSnapshotId === null
             ? { authCreatedAtUTC6: provenance.authCreatedAtUTC6 }

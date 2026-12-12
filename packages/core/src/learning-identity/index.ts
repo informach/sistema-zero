@@ -19,7 +19,12 @@ export * from './school-scope'
 export * from './storage-identity'
 
 /** The private caller derives these IDs from the authenticated student session. */
-export const LearnerStorageScopeRequestSchema = LearnerProfileActorSchema
+export const LearnerStorageScopeRequestSchema = LearnerProfileActorSchema.unwrap()
+  .extend({
+    /** Opt-in para preservar o protocolo estrito de consumidores anteriores durante o deploy. */
+    includeAdultSelf: z.literal(true).optional(),
+  })
+  .readonly()
 export type LearnerStorageScopeRequest = z.infer<typeof LearnerStorageScopeRequestSchema>
 
 /** A current study identity is not a lesson license, payment proof or parental permission. */

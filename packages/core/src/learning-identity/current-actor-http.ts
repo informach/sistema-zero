@@ -10,6 +10,7 @@ export type CurrentLearningActorHttpOptions = {
   consumerId: 'members' | 'hub'
   clock: () => Date
   includeTeamAccess?: true
+  includeAdultSelf?: true
   errors?: { denied: new () => DomainError; unavailable: new () => DomainError }
   fetchImpl?: (url: URL, init: RequestInit) => Promise<Response>
 }
@@ -109,7 +110,10 @@ export function createCurrentLearningActorHttpSource(options: CurrentLearningAct
           return capture.accept({ kind: 'adult_account', session, lifecycle }, read)
         }
         const [study, origin, lifecycle] = await Promise.all([
-          post('study', '/auth/internal/learner-storage', actor.actor),
+          post('study', '/auth/internal/learner-storage', {
+            ...actor.actor,
+            ...(options.includeAdultSelf ? { includeAdultSelf: true } : {}),
+          }),
           post('origin', '/auth/internal/learner-legacy-access-origin-v2', {
             purpose: 'learner_legacy_access_origin_v2',
             actor: actor.actor,

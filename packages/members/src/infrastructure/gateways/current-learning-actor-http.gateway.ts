@@ -7,11 +7,12 @@ import { LearningIdentityUnavailableError } from '../../domain/learning/learning
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 
 export function createCurrentLearningActorHttpGateway(
-  options: Omit<CurrentLearningActorHttpOptions, 'consumerId' | 'errors'>,
+  options: Omit<CurrentLearningActorHttpOptions, 'consumerId' | 'errors' | 'includeAdultSelf'>,
 ): CurrentLearningActorAuthority {
   return createCurrentLearningActorHttpSource({
     ...options,
     consumerId: 'members',
+    includeAdultSelf: true,
     errors: {
       denied: AccessDeniedError,
       unavailable: LearningIdentityUnavailableError,
