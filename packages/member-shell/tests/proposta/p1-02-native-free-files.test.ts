@@ -9,6 +9,7 @@ import { drizzle } from 'drizzle-orm/postgres-js'
 import { z } from 'zod'
 import {
   familyAccounts,
+  profileCreationIntents,
   refreshTokenFamilies,
   users,
 } from '../../../auth/src/infrastructure/persistence/drizzle/schema'
@@ -56,9 +57,15 @@ describe.skipIf(!configured)('P1-02: composição privada e arquivos próprios c
     if (!stack) throw new Error('Stack ausente.')
     const s = stack,
       home = await s.household(),
-      admission = await s.familySource(home.familyId, [{ kind: 'journey', audience: 'kids' }], 1),
-      profileId = await s.prepareChild(home, admission)
+      profileId = await s.prepareHistoricalChild(home)
     expect((await s.settleAdmission(profileId)).profile).toBe('ready')
+    // Existing paid history uses the legacy payer. Native creation requires its real allocation.
+    expect(
+      await s.db
+        .select()
+        .from(profileCreationIntents)
+        .where(eq(profileCreationIntents.profileId, profileId)),
+    ).toHaveLength(0)
     const guest = await s.inviteGuardian(home, profileId, ['read_progress', 'organize_activities']),
       study = await s.studySession(guest.guestId, profileId),
       payer = await s.user(),

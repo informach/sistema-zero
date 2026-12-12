@@ -171,6 +171,12 @@ jobs:
           tests/proposta/p1-02-hub-access.test.ts
           tests/proposta/p1-02-course-native.test.ts
           tests/proposta/p1-02-hub-identity.test.ts
+      - name: Arquivos históricos pela BFF com Auth e Members reais
+        working-directory: packages/member-shell
+        env:
+          P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          P102_TEST_REQUIRED: '1'
+        run: bun --no-env-file test tests/proposta/p1-02-native-free-files.test.ts
   members:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

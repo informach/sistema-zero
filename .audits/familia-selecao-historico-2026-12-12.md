@@ -75,3 +75,17 @@ ausência do contexto de request. Cabeçalhos extras do caller não podem substi
 Esta configuração AINDA NÃO foi ligada no Família: faltam consumidores, layout, links, caches
 e filas. O protocolo antigo de rascunhos continua exclusivo da conta e recusa seleção P; essa
 recusa protege a integridade, mas não conclui a continuidade dos rascunhos históricos.
+
+O CI completo48978916556 em d0c295d379 aprovou os quatro shards Chromium e as baterias do
+Estúdio, Firefox, WebKit, armazenamento macOS e desktop Windows. Falhou na política do índice
+Auth, na chamada de investigações incompatível com a janela capturada e no caso SQL/BFF de
+arquivos históricos. As duas primeiras correções passaram nos19 grupos do QA48981746386
+em457ace45a6, incluindo o plano real com20mil históricos sem Seq Scan/Sort, índice online
+interrompido e definição alheia preservada. Isto ainda não é CI completo verde.
+
+O último caso da BFF criava P por admissão nativa e depois esperava licença V1 paga por C.
+Seu propósito é histórico: A/C sem login, guarda B atual e arquivos/autoria existentes.
+A fixture passa a usar `prepareHistoricalChild`, com a admissão legada e revisão real dos
+quatro domínios, e confere ausência de intenção nativa. Mantém reserva, bytes, PUT, confirmação,
+ACK e revogação; o produto continua exigindo alocação verdadeira para perfis nativos.
+O cenário agora também roda na bateria rápida PostgreSQL16/18. Sua nova execução é pendente.
