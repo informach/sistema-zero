@@ -3356,7 +3356,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -3364,11 +3364,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas.",
+                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta."
                     }
@@ -3466,7 +3466,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -3474,11 +3474,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas.",
+                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta."
                     }
@@ -8072,7 +8072,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
+                    "prompt": "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8080,11 +8080,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A taxa e as datas de cada fluxo, com uma data de referência.",
+                      "sampleResponse": "A taxa e as datas de cada fluxo, com uma data de referência. A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas."
                     }
@@ -8182,7 +8182,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
+                    "prompt": "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8190,11 +8190,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A taxa e as datas de cada fluxo, com uma data de referência.",
+                      "sampleResponse": "A taxa e as datas de cada fluxo, com uma data de referência. A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas."
                     }

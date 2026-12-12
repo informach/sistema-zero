@@ -5030,25 +5030,107 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -5099,7 +5181,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -5109,54 +5191,124 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "As duas usaram sempre a mesma base."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
                     }
                   }
                 },
@@ -5214,25 +5366,107 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -5283,7 +5517,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -5293,54 +5527,124 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "As duas usaram sempre a mesma base."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
                     }
                   }
                 },
@@ -5492,25 +5796,107 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -5561,7 +5947,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -5571,54 +5957,124 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "As duas usaram sempre a mesma base."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
                     }
                   }
                 },
@@ -5676,25 +6132,107 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -5745,7 +6283,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -5755,54 +6293,124 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "As duas usaram sempre a mesma base."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
                     }
                   }
                 },
@@ -6551,7 +7159,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
+                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -6606,31 +7214,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A quantidade de fichas aumentou."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "A cesta ficou necessariamente mais barata."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "O poder de compra das 10 fichas diminuiu."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "As mesmas fichas compram menos itens equivalentes.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-2": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-3": "Isso. As mesmas fichas compram menos itens equivalentes."
-                      }
+                      "sampleResponse": "O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "As mesmas fichas compram menos itens equivalentes."
                     }
                   }
                 },
@@ -6779,7 +7375,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
+                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -6834,31 +7430,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A quantidade de fichas aumentou."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "A cesta ficou necessariamente mais barata."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "O poder de compra das 10 fichas diminuiu."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "As mesmas fichas compram menos itens equivalentes.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-2": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-3": "Isso. As mesmas fichas compram menos itens equivalentes."
-                      }
+                      "sampleResponse": "O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "As mesmas fichas compram menos itens equivalentes."
                     }
                   }
                 },

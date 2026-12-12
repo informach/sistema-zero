@@ -94,6 +94,9 @@ def md_docx(text,dest):
 
 def make_script(t,p):
     key=t['key'];mode=p['mode']
+    if p['slug']=='explorador':
+        from falas_explorador import SCRIPTS as EXPLORADOR
+        if key in EXPLORADOR:return EXPLORADOR[key]
     if mode=='concreto':
         from falas_faisca import SCRIPTS
         return SCRIPTS[key]

@@ -371,7 +371,7 @@ export function CourseEditorClient({
         <div
           role="group"
           aria-label="O que mostrar do curso"
-          className="flex items-center gap-1 border-b border-border"
+          className="flex flex-wrap items-center gap-1 border-b border-border"
         >
           {(
             [
@@ -652,7 +652,7 @@ function SortableModuleItem({
 
   return (
     <Card ref={setNodeRef} style={style} className="p-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 items-start gap-1">
           {canWrite ? (
             <button
@@ -758,7 +758,7 @@ function SortableLessonItem({
     <div
       ref={setNodeRef}
       style={style}
-      className="flex items-center justify-between gap-3 bg-background py-2"
+      className="flex flex-col items-stretch gap-2 bg-background py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
     >
       <div className="flex min-w-0 items-center gap-2">
         {canWrite ? (
@@ -772,9 +772,9 @@ function SortableLessonItem({
             <GripVertical className="size-4" />
           </button>
         ) : null}
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="truncate text-sm font-medium">{lesson.title}</span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="min-w-0 break-words text-sm font-medium">{lesson.title}</span>
             <Badge variant={lesson.isPublished ? 'success' : 'muted'}>
               {lesson.isPublished ? 'Publicada' : 'Rascunho'}
             </Badge>
@@ -785,7 +785,7 @@ function SortableLessonItem({
           </div>
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center justify-end gap-1">
         <Link
           href={`/admin/membros/cursos/${courseId}/aulas/${lesson.id}`}
           className={buttonVariants({ variant: 'ghost', size: 'sm' })}
