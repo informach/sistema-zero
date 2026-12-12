@@ -9,6 +9,8 @@ import {
   remapStudioExampleSections,
 } from '@sistemazero/core/learning'
 import { createEmptyProject } from '@sistemazero/studio'
+import { z } from 'zod'
+import { SZIRInputSchema } from '../../studio/src/ir/schema'
 import { buildLessonManifest, ManifestExportError } from '../src/lib/lesson-manifest-export'
 import type { LessonBlockContent } from '../src/lib/types'
 
@@ -128,12 +130,33 @@ describe('buildLessonManifest', () => {
         if (!('content' in block))
           return { id: id(n + 1), content: { kind: 'video', provider: 'vimeo', src: '' } }
         if (block.content.kind === 'studio' && block.content.projectExamples) {
+          const initialProject = z
+            .object({
+              id: z.string(),
+              name: z.string(),
+              createdAt: z.number(),
+              updatedAt: z.number(),
+              mode: z.literal('blocks'),
+              files: z.object({
+                'index.html': z.string(),
+                'style.css': z.string(),
+                'script.js': z.string(),
+              }),
+              ir: SZIRInputSchema.nullable(),
+              blocksState: z.unknown(),
+              installedExtensions: z.array(
+                z.object({ id: z.string(), version: z.string(), installedAt: z.number() }),
+              ),
+            })
+            .passthrough()
+            .parse(block.content.initialProject)
           const examples = readManifestStudioProjectExamples(block.content.projectExamples)
           if (examples.kind !== 'valid') throw new Error('Exemplos fonte inválidos')
           return {
             id: id(n + 1),
             content: {
               ...block.content,
+              initialProject,
               projectExamples: remapStudioExampleSections(examples.value, (key) =>
                 sectionKeyToId.get(key),
               ),

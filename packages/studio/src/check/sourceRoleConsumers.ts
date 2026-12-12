@@ -65,7 +65,38 @@ export function sourceRoleConsumerSignatures(
   const callSignature = (call: Node) => {
     const callee = canonical(call.callee, 0)
     if (callee === undefined || !Array.isArray(call.arguments)) return undefined
-    const args = call.arguments.map((argument) => canonical(argument, 0))
+    let argumentsToMatch = call.arguments
+    const member = call.callee
+    // These optional SDK arguments are compiler registration IDs, regenerated
+    // after a Blockly round trip (generators/js.ts). Keep the event key/actors,
+    // but do not mistake a new handler ID for a different memory's use.
+    if (
+      javaScriptNode(member) &&
+      member.type === 'MemberExpression' &&
+      !member.computed &&
+      javaScriptNode(member.object) &&
+      member.object.type === 'Identifier' &&
+      member.object.name === 'SZGame2D' &&
+      !index.identifierBinding(member.object) &&
+      javaScriptNode(member.property) &&
+      member.property.type === 'Identifier'
+    ) {
+      const slot = new Map<string, number>([
+        ['onStart', 1],
+        ['onKey', 2],
+        ['onOverlap', 3],
+        ['gameLoop', 1],
+      ]).get(String(member.property.name))
+      const token = slot === undefined ? undefined : call.arguments[slot]
+      if (
+        slot !== undefined &&
+        call.arguments.length === slot + 1 &&
+        javaScriptNode(token) &&
+        token.type === 'StringLiteral'
+      )
+        argumentsToMatch = call.arguments.slice(0, slot)
+    }
+    const args = argumentsToMatch.map((argument) => canonical(argument, 0))
     return args.some((argument) => argument === undefined)
       ? undefined
       : JSON.stringify(['callback-write', callee, args])
