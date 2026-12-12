@@ -43,13 +43,14 @@ def figure(topic,prompt,case=None,family=''):
         normalized=re.sub(r'\b('+'|'.join(words)+r')\b',lambda m:words[m[0].lower()],prompt,flags=re.I)
         numbers=[int(n) for n in re.findall(r'\b\d+\b',normalized)]
     if not case and topic in ['juros-simples','juros-compostos'] and progressions:
+        named_colors='Azul:' in prompt and 'Verde:' in prompt
         for row,values in enumerate(progressions[:2]):
             y=15+row*140 if len(progressions)>1 else 85
-            label(20,y+50,'Tabela '+('A' if row==0 else 'B') if len(progressions)>1 else 'Grupo',18)
+            label(20,y+50,('Azul' if row==0 else 'Verde') if named_colors else 'Tabela '+('A' if row==0 else 'B') if len(progressions)>1 else 'Grupo',18)
             for col,value in enumerate(values):
                 x=135+col*150;box(x,y,135,100)
                 if value<=12:
-                    for j in range(value):elements.append(dict(shape='circle',center=[x+25+(j%4)*24,y+25+(j//4)*20],radius=7,color='amber',outline=False))
+                    for j in range(value):elements.append(dict(shape='circle',center=[x+25+(j%4)*24,y+25+(j//4)*20],radius=7,color=('blue' if row==0 else 'teal') if named_colors else 'amber',outline=False))
                     label(x+16,y+90,str(value),18)
                 else:label(x+16,y+65,str(value),28)
     elif not case and family=='saldo-movimentos' and len(numbers)>=3:

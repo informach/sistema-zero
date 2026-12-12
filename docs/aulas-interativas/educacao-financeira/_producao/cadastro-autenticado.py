@@ -31,23 +31,29 @@ def run(context,action):
     # Esta comparação limita a identidade da sessão. Cada BFF verifica assinatura e autoridade.
     assert claims['sub']==expected['id'] and claims['role'] in ['admin','superadmin'],'Sessão diferente do operador real verificado'
     catalog=read(ROOT/'docs/aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json')
-    if action=='libraries':
+    if action in ['libraries','refresh-libraries']:
+        selected=set((CACHE/'changed-manifests.txt').read_text(encoding='utf-8-sig').splitlines()) if action=='refresh-libraries' else None
+        if selected is not None:assert selected and selected<={f for l in catalog['libraries'] for f in l['files']}
         for library in catalog['libraries']:
             for file in library['files']:
                 receipt=CACHE/'imports'/(Path(file).name+'.json')
-                if receipt.exists():continue
+                if selected is None and receipt.exists():continue
+                if selected is not None and file not in selected:continue
                 manifest=read(ROOT/file)
                 preview=call('/api/activity-library/manifests/preview','POST',dict(manifest=manifest,targetLibraryId=None))
                 assert preview['library']['status']!='conflict' and all(i['status']!='conflict' for i in preview['items']),'Conflito exige exame editorial'
                 result=call('/api/activity-library/manifests/apply','POST',dict(manifest=manifest,targetLibraryId=None,operationId=uid(),expectedFingerprint=preview['fingerprint'],resolutions=[]))
                 save(receipt,dict(file=file,fingerprint=preview['fingerprint'],**result))
                 print('Lote cadastrado na sessão: '+Path(file).name,flush=True)
-    elif action=='previews':
+    elif action in ['previews','refresh-previews']:
         items=[item for p in sorted((CACHE/'imports').glob('*.json')) for item in read(p)['items']]
+        changed={i['draftId'] for i in items if i['status']=='updated'} if action=='refresh-previews' else set()
         page=context.new_page();page.goto(BASE+'/admin/hoje')
         for start in range(0,len(items),30):
             receipt=CACHE/'previews'/(str(start)+'.json')
-            if receipt.exists():continue
+            old=read(receipt) if receipt.exists() else []
+            candidates=[i for i in items[start:start+30] if not old or i['draftId'] in changed]
+            if not candidates:continue
             results=page.evaluate('''async items => {
                 const call=async(path,body)=>{
                     for(let attempt=0;attempt<6;attempt++){
@@ -65,7 +71,9 @@ def run(context,action):
                     return {key:item.key,draftId:draft.id,version:draft.version,preview};
                 })));
                 return results;
-            }''',items[start:start+30])
+            }''',candidates)
+            merged={r['draftId']:r for r in old+results}
+            results=[merged[i['draftId']] for i in items[start:start+30]]
             save(receipt,results)
             print('Prévias reais: '+str(min(start+30,len(items)))+'/'+str(len(items)),flush=True)
         page.close()
@@ -112,7 +120,7 @@ def run(context,action):
             courses.append(dict(id=course['id'],slug=course['slug'],status=course['status'],audience=course['audience'],learner=course['learner'],cover=bool(course['coverImageUrl']),lessons=lessons))
         save(CACHE/'audit.json',dict(checkedAt=datetime.now(timezone.utc).isoformat(),serviceSha=None,transport='BFF autenticado pela sessão real da equipe',courses=courses))
         print('Auditoria por BFF: nove cursos.',flush=True)
-    else:raise ValueError('Use libraries, previews, tracks, materials ou audit')
+    else:raise ValueError('Use libraries, previews, refresh-libraries, refresh-previews, tracks, materials ou audit')
 
 if __name__=='__main__':
     with sync_playwright() as p:

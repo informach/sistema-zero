@@ -138,9 +138,19 @@ def adapt_concrete_interest(rows):
         row['predictionPrompt']='O azul recebe sempre o mesmo grupo. O verde dobra. O que muda na segunda rodada?'
         for i,case in enumerate(row['cases']):
             case.update(principal=2+i,rate=100,periods=2)
-            options=['O grupo que já ficou depois da primeira rodada.','Sempre o grupo pequeno do começo.','Fichas trazidas por alguém de fora.','Um grupo vazio, sem fichas.','Apenas a cor do cartão.']
+            prompt='Na segunda rodada, qual grupo o verde vai dobrar?'
+            answer='O grupo que já ficou depois da primeira rodada.'
+            options=[answer,'Sempre o grupo pequeno do começo.','Só as fichas que acabaram de entrar.','O grupo que só vai existir depois da segunda rodada.','Um grupo trazido por alguém de fora.']
+            if row['difficultyWithinBand']=='intermediario':
+                prompt='Por que o verde e o azul recebem grupos diferentes na segunda rodada?'
+                answer='O verde dobra o grupo atualizado; o azul recebe sempre o mesmo grupo.'
+                options=[answer,'As duas regras dobram o grupo atualizado.','O verde recebeu um depósito de fora.','O azul dobra; o verde recebe sempre o mesmo grupo.','O grupo atualizado não muda o tamanho do acréscimo.']
+            elif row['difficultyWithinBand']=='avancado':
+                prompt='Se começarmos os dois caminhos com outro grupo igual, os dois combinados passam a fazer a mesma coisa?'
+                answer='Não. Trocar o começo não torna iguais os dois combinados.'
+                options=[answer,'Sim. Mesmo começo obriga mesmos resultados.','Sim. Todo aumento significa dobrar.','Sim. Só o número inicial define todas as rodadas.','Não, porque alguém colocou fichas de fora.']
             random.Random(row['key']+str(i)).shuffle(options)
-            case['exam']=dict(prompt='Na segunda rodada, qual grupo o verde vai dobrar?',options=options,correct=options.index('O grupo que já ficou depois da primeira rodada.'),explanation='O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.')
+            case['exam']=dict(prompt=prompt,options=options,correct=options.index(answer),explanation='O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.')
     return rows
 
 def generate(rows=None):

@@ -3,6 +3,7 @@ import json
 import xml.etree.ElementTree as ET
 from projeto import BASE,TARGETS
 from cenas_didaticas import scene,captions
+from nativo import figure,givens
 
 SVG='{http://www.w3.org/2000/svg}'
 checks=[]
@@ -48,6 +49,9 @@ experiences=json.loads((BASE/'experiencias/atividades-experimentais.json').read_
 for item in [x for x in experiences if x['ageBand']=='explorador' and x['family']=='juros']:
     for index,case in enumerate(item['cases']):
         check(item['key']+'/caso-'+str(index+1)+'/grupos-contaveis',case['principal']==2+index and case['rate']==100 and case['periods']==2)
-        check(item['key']+'/caso-'+str(index+1)+'/pergunta-concreta','grupo' in case['exam']['prompt'] and 'capital' not in case['exam']['prompt'] and '%' not in case['exam']['prompt'])
+        check(item['key']+'/caso-'+str(index+1)+'/pergunta-concreta',any(w in case['exam']['prompt'] for w in ['grupo','combinados']) and 'capital' not in case['exam']['prompt'] and '%' not in case['exam']['prompt'])
+        visual=figure('juros',givens(item,case),case|dict(concreteGroups=True))
+        check(item['key']+'/caso-'+str(index+1)+'/figura-nativa-cor-e-contagem',sum(e['shape']=='circle' and e['color']=='blue' for e in visual['elements'])==6*case['principal'] and sum(e['shape']=='circle' and e['color']=='teal' for e in visual['elements'])==7*case['principal'] and {'Azul','Verde'}<={e['text'] for e in visual['elements'] if e['shape']=='text'})
+check('explorador/experiencia-crescimento/demandas-distintas-por-dificuldade',len({x['cases'][0]['exam']['prompt'] for x in experiences if x['ageBand']=='explorador' and x['family']=='juros'})==3)
 target=BASE/'autoria/qa-coerencia-visual.json';target.write_text(json.dumps(dict(checks=len(checks),errors=[],details=checks),ensure_ascii=False,indent=2),encoding='utf-8')
 print(len(checks),'conferências de correspondência entre fala, figura, objeto, quantidade e regra; zero erro.')

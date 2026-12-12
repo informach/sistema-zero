@@ -1505,14 +1505,14 @@
         "exam": {
           "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
           "options": [
-            "Um grupo vazio, sem fichas.",
+            "O grupo que só vai existir depois da segunda rodada.",
             "Sempre o grupo pequeno do começo.",
-            "Fichas trazidas por alguém de fora.",
+            "Só as fichas que acabaram de entrar.",
             "O grupo que já ficou depois da primeira rodada.",
-            "Apenas a cor do cartão."
+            "Um grupo trazido por alguém de fora."
           ],
           "correct": 3,
-          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+          "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
         }
       },
       {
@@ -1523,14 +1523,14 @@
         "exam": {
           "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
           "options": [
-            "Fichas trazidas por alguém de fora.",
-            "Um grupo vazio, sem fichas.",
+            "Só as fichas que acabaram de entrar.",
+            "O grupo que só vai existir depois da segunda rodada.",
             "O grupo que já ficou depois da primeira rodada.",
-            "Apenas a cor do cartão.",
+            "Um grupo trazido por alguém de fora.",
             "Sempre o grupo pequeno do começo."
           ],
           "correct": 2,
-          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+          "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
         }
       }
     ],
@@ -1600,16 +1600,16 @@
         "rate": 100,
         "periods": 2,
         "exam": {
-          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
+          "prompt": "Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
           "options": [
-            "Apenas a cor do cartão.",
-            "Sempre o grupo pequeno do começo.",
-            "Um grupo vazio, sem fichas.",
-            "O grupo que já ficou depois da primeira rodada.",
-            "Fichas trazidas por alguém de fora."
+            "O grupo atualizado não muda o tamanho do acréscimo.",
+            "As duas regras dobram o grupo atualizado.",
+            "O azul dobra; o verde recebe sempre o mesmo grupo.",
+            "O verde dobra o grupo atualizado; o azul recebe sempre o mesmo grupo.",
+            "O verde recebeu um depósito de fora."
           ],
           "correct": 3,
-          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+          "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
         }
       },
       {
@@ -1618,16 +1618,16 @@
         "rate": 100,
         "periods": 2,
         "exam": {
-          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
+          "prompt": "Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
           "options": [
-            "Um grupo vazio, sem fichas.",
-            "Apenas a cor do cartão.",
-            "Sempre o grupo pequeno do começo.",
-            "Fichas trazidas por alguém de fora.",
-            "O grupo que já ficou depois da primeira rodada."
+            "O azul dobra; o verde recebe sempre o mesmo grupo.",
+            "O grupo atualizado não muda o tamanho do acréscimo.",
+            "As duas regras dobram o grupo atualizado.",
+            "O verde recebeu um depósito de fora.",
+            "O verde dobra o grupo atualizado; o azul recebe sempre o mesmo grupo."
           ],
           "correct": 4,
-          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+          "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
         }
       }
     ],
@@ -1697,16 +1697,16 @@
         "rate": 100,
         "periods": 2,
         "exam": {
-          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
+          "prompt": "Se começarmos os dois caminhos com outro grupo igual, os dois combinados passam a fazer a mesma coisa?",
           "options": [
-            "O grupo que já ficou depois da primeira rodada.",
-            "Sempre o grupo pequeno do começo.",
-            "Fichas trazidas por alguém de fora.",
-            "Um grupo vazio, sem fichas.",
-            "Apenas a cor do cartão."
+            "Não. Trocar o começo não torna iguais os dois combinados.",
+            "Sim. Mesmo começo obriga mesmos resultados.",
+            "Sim. Todo aumento significa dobrar.",
+            "Sim. Só o número inicial define todas as rodadas.",
+            "Não, porque alguém colocou fichas de fora."
           ],
           "correct": 0,
-          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+          "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
         }
       },
       {
@@ -1715,16 +1715,16 @@
         "rate": 100,
         "periods": 2,
         "exam": {
-          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
+          "prompt": "Se começarmos os dois caminhos com outro grupo igual, os dois combinados passam a fazer a mesma coisa?",
           "options": [
-            "Apenas a cor do cartão.",
-            "O grupo que já ficou depois da primeira rodada.",
-            "Sempre o grupo pequeno do começo.",
-            "Um grupo vazio, sem fichas.",
-            "Fichas trazidas por alguém de fora."
+            "Não, porque alguém colocou fichas de fora.",
+            "Não. Trocar o começo não torna iguais os dois combinados.",
+            "Sim. Mesmo começo obriga mesmos resultados.",
+            "Sim. Só o número inicial define todas as rodadas.",
+            "Sim. Todo aumento significa dobrar."
           ],
           "correct": 1,
-          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+          "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
         }
       }
     ],

@@ -19568,7 +19568,7 @@
                         {
                           "shape": "text",
                           "origin": [20, 65],
-                          "text": "Tabela A",
+                          "text": "Azul",
                           "size": 18,
                           "color": "ink"
                         },
@@ -19584,14 +19584,14 @@
                           "shape": "circle",
                           "center": [160, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [184, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -19613,28 +19613,28 @@
                           "shape": "circle",
                           "center": [310, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [358, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [382, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -19656,42 +19656,42 @@
                           "shape": "circle",
                           "center": [460, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -19704,7 +19704,7 @@
                         {
                           "shape": "text",
                           "origin": [20, 205],
-                          "text": "Tabela B",
+                          "text": "Verde",
                           "size": 18,
                           "color": "ink"
                         },
@@ -19720,14 +19720,14 @@
                           "shape": "circle",
                           "center": [160, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [184, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -19749,28 +19749,28 @@
                           "shape": "circle",
                           "center": [310, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [358, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [382, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -19792,56 +19792,56 @@
                           "shape": "circle",
                           "center": [460, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -19858,7 +19858,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um grupo vazio, sem fichas."
+                          "label": "O grupo que só vai existir depois da segunda rodada."
                         },
                         {
                           "id": "opcao-2",
@@ -19866,7 +19866,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Fichas trazidas por alguém de fora."
+                          "label": "Só as fichas que acabaram de entrar."
                         },
                         {
                           "id": "opcao-4",
@@ -19874,19 +19874,19 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Apenas a cor do cartão."
+                          "label": "Um grupo trazido por alguém de fora."
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
+                      "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-2": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-3": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-4": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-5": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+                        "opcao-1": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-2": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-3": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-4": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-5": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
                       }
                     }
                   }
@@ -19921,7 +19921,7 @@
                         {
                           "shape": "text",
                           "origin": [20, 65],
-                          "text": "Tabela A",
+                          "text": "Azul",
                           "size": 18,
                           "color": "ink"
                         },
@@ -19937,21 +19937,21 @@
                           "shape": "circle",
                           "center": [160, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [184, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [208, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -19973,42 +19973,42 @@
                           "shape": "circle",
                           "center": [310, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [358, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [382, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [310, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -20030,63 +20030,63 @@
                           "shape": "circle",
                           "center": [460, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 80],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -20099,7 +20099,7 @@
                         {
                           "shape": "text",
                           "origin": [20, 205],
-                          "text": "Tabela B",
+                          "text": "Verde",
                           "size": 18,
                           "color": "ink"
                         },
@@ -20115,21 +20115,21 @@
                           "shape": "circle",
                           "center": [160, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [184, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [208, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -20151,42 +20151,42 @@
                           "shape": "circle",
                           "center": [310, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [358, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [382, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [310, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -20208,84 +20208,84 @@
                           "shape": "circle",
                           "center": [460, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 220],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 220],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 220],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 220],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -20302,11 +20302,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Fichas trazidas por alguém de fora."
+                          "label": "Só as fichas que acabaram de entrar."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Um grupo vazio, sem fichas."
+                          "label": "O grupo que só vai existir depois da segunda rodada."
                         },
                         {
                           "id": "opcao-3",
@@ -20314,7 +20314,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Apenas a cor do cartão."
+                          "label": "Um grupo trazido por alguém de fora."
                         },
                         {
                           "id": "opcao-5",
@@ -20324,13 +20324,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
+                      "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-2": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-3": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-4": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-5": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+                        "opcao-1": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-2": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-3": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-4": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-5": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
                       }
                     }
                   }
@@ -20391,7 +20391,7 @@
                         {
                           "shape": "text",
                           "origin": [20, 65],
-                          "text": "Tabela A",
+                          "text": "Azul",
                           "size": 18,
                           "color": "ink"
                         },
@@ -20407,14 +20407,14 @@
                           "shape": "circle",
                           "center": [160, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [184, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -20436,28 +20436,28 @@
                           "shape": "circle",
                           "center": [310, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [358, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [382, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -20479,42 +20479,42 @@
                           "shape": "circle",
                           "center": [460, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -20527,7 +20527,7 @@
                         {
                           "shape": "text",
                           "origin": [20, 205],
-                          "text": "Tabela B",
+                          "text": "Verde",
                           "size": 18,
                           "color": "ink"
                         },
@@ -20543,14 +20543,14 @@
                           "shape": "circle",
                           "center": [160, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [184, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -20572,28 +20572,28 @@
                           "shape": "circle",
                           "center": [310, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [358, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [382, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -20615,56 +20615,56 @@
                           "shape": "circle",
                           "center": [460, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -20681,7 +20681,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um grupo vazio, sem fichas."
+                          "label": "O grupo que só vai existir depois da segunda rodada."
                         },
                         {
                           "id": "opcao-2",
@@ -20689,7 +20689,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Fichas trazidas por alguém de fora."
+                          "label": "Só as fichas que acabaram de entrar."
                         },
                         {
                           "id": "opcao-4",
@@ -20697,19 +20697,19 @@
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Apenas a cor do cartão."
+                          "label": "Um grupo trazido por alguém de fora."
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
+                      "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-2": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-3": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-4": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-5": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+                        "opcao-1": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-2": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-3": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-4": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-5": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
                       }
                     }
                   }
@@ -20744,7 +20744,7 @@
                         {
                           "shape": "text",
                           "origin": [20, 65],
-                          "text": "Tabela A",
+                          "text": "Azul",
                           "size": 18,
                           "color": "ink"
                         },
@@ -20760,21 +20760,21 @@
                           "shape": "circle",
                           "center": [160, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [184, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [208, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -20796,42 +20796,42 @@
                           "shape": "circle",
                           "center": [310, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [358, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [382, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [310, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -20853,63 +20853,63 @@
                           "shape": "circle",
                           "center": [460, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 40],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 60],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 80],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "blue",
                           "outline": false
                         },
                         {
@@ -20922,7 +20922,7 @@
                         {
                           "shape": "text",
                           "origin": [20, 205],
-                          "text": "Tabela B",
+                          "text": "Verde",
                           "size": 18,
                           "color": "ink"
                         },
@@ -20938,21 +20938,21 @@
                           "shape": "circle",
                           "center": [160, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [184, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [208, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -20974,42 +20974,42 @@
                           "shape": "circle",
                           "center": [310, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [358, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [382, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [310, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [334, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -21031,84 +21031,84 @@
                           "shape": "circle",
                           "center": [460, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 180],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 200],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [460, 220],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [484, 220],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [508, 220],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
                           "shape": "circle",
                           "center": [532, 220],
                           "radius": 7,
-                          "color": "amber",
+                          "color": "teal",
                           "outline": false
                         },
                         {
@@ -21125,11 +21125,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Fichas trazidas por alguém de fora."
+                          "label": "Só as fichas que acabaram de entrar."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Um grupo vazio, sem fichas."
+                          "label": "O grupo que só vai existir depois da segunda rodada."
                         },
                         {
                           "id": "opcao-3",
@@ -21137,7 +21137,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Apenas a cor do cartão."
+                          "label": "Um grupo trazido por alguém de fora."
                         },
                         {
                           "id": "opcao-5",
@@ -21147,13 +21147,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
+                      "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-2": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-3": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-4": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo.",
-                        "opcao-5": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
+                        "opcao-1": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-2": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-3": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-4": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-5": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
                       }
                     }
                   }
