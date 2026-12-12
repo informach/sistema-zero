@@ -108,18 +108,27 @@ for (const commit of commits) {
           !file.path.split('/').includes('..') &&
           validSha.test(file.sourceBlob),
       )
-      assert.equal(git(['rev-parse', `:2:${file.path}`], directory).trim(), file.sourceBlob)
+      assert(file.sourceKind === undefined || file.sourceKind === 'conflict')
+      const actualBlob =
+        file.sourceKind === 'conflict'
+          ? git(['hash-object', '--', file.path], directory).trim()
+          : git(['rev-parse', `:2:${file.path}`], directory).trim()
+      assert.equal(actualBlob, file.sourceBlob)
       assert(file.replacementBlob === undefined || validSha.test(file.replacementBlob))
       assert(
         (file.replacementBlob === undefined && Array.isArray(file.substitutions)) ||
           (file.replacementBlob !== undefined && file.substitutions === undefined),
         'Resolution must have exactly one reviewed transformation',
       )
-      let source = git(['show', file.replacementBlob ?? `:2:${file.path}`], directory)
+      let source =
+        file.sourceKind === 'conflict'
+          ? readFileSync(join(directory, file.path), 'utf8')
+          : git(['show', file.replacementBlob ?? `:2:${file.path}`], directory)
       for (const substitution of file.substitutions ?? []) {
         assert.equal(source.split(substitution.before).length, 2, 'Reviewed hunk must match once')
         source = source.replace(substitution.before, substitution.after)
       }
+      assert(!/^(<<<<<<<|=======|>>>>>>>)/m.test(source), 'Unresolved marker in reviewed result')
       const destination = join(directory, file.path)
       mkdirSync(dirname(destination), { recursive: true })
       writeFileSync(destination, source)
@@ -135,6 +144,11 @@ for (const commit of commits) {
     commit,
     subject: git(['show', '-s', '--format=%s', commit]).trim(),
     files,
+    details: files.map((path) => ({
+      path,
+      oursBlob: git(['rev-parse', `:2:${path}`], directory).trim(),
+      conflictBlob: git(['hash-object', '--', path], directory).trim(),
+    })),
   }
   break
 }
