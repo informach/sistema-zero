@@ -12,6 +12,7 @@ import { GUARDIAN_REVIEW_DOCUMENT_HEADER } from '../src/lib/guardian-review-docu
 import type { SessionUser } from '../src/lib/types'
 import type { CallOpts } from '../src/server/gateway'
 import { createProfileMergeRevertHandlers } from '../src/server/profile-merge-revert-handlers'
+import { ServerRequest } from './server-http'
 
 const operator: SessionUser = {
   id: randomUUID(),
@@ -60,7 +61,7 @@ function fixture(): ProfileMergeStaffCaseView {
   })
 }
 const request = (body: unknown, headers: Record<string, string> = {}) =>
-  new Request('https://admin.test/api/profile-merge-reverts/prepare', {
+  new ServerRequest('https://admin.test/api/profile-merge-reverts/prepare', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',

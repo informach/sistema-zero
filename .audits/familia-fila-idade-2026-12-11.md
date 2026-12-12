@@ -93,6 +93,11 @@ consulta a origem corretamente. Falta corrigir a separação do HTTP servidor no
 testes do Admin e repetir a bateria completa; não ignorar a falha nem chamar b9
 de completamente qualificado só porque a QA focada13 ficou verde.
 
+9c034f49b9/QA48909410869: Members150420621495 SUCCESS, incluindo a nova seleção
+SQL parental (relatórios/guarda), as demos nativas e o perfil de consultas. Tipos
+e demais jobs dessa rodada ainda precisam ser conferidos. Falha HTTP do Admin
+tratada separadamente em familia-http-servidor-qa-2026-12-11.md.
+
 efc760cc89/QA48903988517: os12 outros jobs passaram; Members falhou apenas nos
 dois novos SQL da inbox. Causa exata: o Drizzle emite SET TRANSACTION vazio quando
 recebe config{}. O ramo de escrita agora omite o argumento (undefined), mantendo

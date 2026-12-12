@@ -82,7 +82,8 @@ jobs:
         run: bun --no-env-file test tests/db/profile-merge.test.ts
       - name: Borda privada da revisão no Admin e regressões de sessão
         run: >-
-          bun --no-env-file test packages/admin/tests/guardian-review-handlers.test.ts
+          bun --no-env-file test --preload ./packages/admin/tests/server-http.ts
+          packages/admin/tests/guardian-review-handlers.test.ts
           packages/admin/tests/profile-merge-revert-handlers.test.ts
           packages/admin/tests/gateway-document-session.test.ts
           packages/admin/tests/session-claims.test.ts
