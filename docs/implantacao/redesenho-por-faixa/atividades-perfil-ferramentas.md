@@ -151,3 +151,15 @@ Cada opção tem o desenho da faixa (o `Interruptor`) e uma frase curta do que f
   - O palco não mostra mais "Cena Viva · palco 2D/3D".
   - A barra do palco tem só Rodar, Parar, Começo (no Explorador) e as estrelas.
   - O cabeçalho do editor continua "Jogo".
+
+## Unidades na trilha (decisão de 12/12/2026)
+
+- **Unidades:** a trilha é dividida em unidades, como os módulos do curso. Cada unidade tem título, ordem e itens em ordem: cursos, bibliotecas inteiras e atividades.
+- **Baú:** fica sempre no fim de cada unidade.
+  - Paga a soma dos baús dos módulos dos cursos que estão nela.
+  - Sem curso na unidade, paga o padrão da faixa.
+  - O Admin pode trocar o prêmio de cada unidade.
+  - O baú da última unidade é o baú grande da trilha.
+- **Admin:** a equipe cria as unidades e escolhe os itens de cada uma.
+- **Trilhas que já existem:** continuam funcionando como uma "Unidade 1".
+- **Atividade fora de trilha:** não aparece para a criança. A exceção é o "Para fazer", quando a escola passa a atividade ou a família sugere.
