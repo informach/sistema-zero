@@ -32,6 +32,7 @@ console.log(
 )
 let live = [],
   created = 0
+let abiParameterCount = 0
 async function renew() {
   live = []
   const next = []
@@ -40,6 +41,15 @@ async function renew() {
       memory = instance.exports.memory
     if (!(memory instanceof WebAssembly.Memory) || memory.buffer.byteLength !== 32 * 1024 * 1024)
       throw new Error('Unexpected kernel memory geometry')
+    for (const entry of WebAssembly.Module.exports(module)) {
+      if (entry.kind !== 'function') continue
+      const fn = instance.exports[entry.name]
+      if (typeof fn !== 'function') throw new Error('Unexpected ABI function')
+      abiParameterCount += fn.length
+      if (entry.name === 'sz_abi_version' || entry.name === 'sz_dimension_mask') {
+        if (!Number.isInteger(fn())) throw new Error('Invalid ABI constant')
+      }
+    }
     // Only the memory allocator is exercised: do not call kernel functions after this write.
     new Uint8Array(memory.buffer).fill(1)
     // Compare the loader's forbidden-growth check against the previous plain-allocation probe.
@@ -81,6 +91,7 @@ try {
       mode,
       passed: true,
       forbiddenGrowth: true,
+      abiParameterCount,
       created,
       memory: process.memoryUsage(),
       native: native(),
