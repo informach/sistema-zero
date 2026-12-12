@@ -69,7 +69,7 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
           refreshTtlDays: 30,
           impersonationRefreshTtlSeconds: 7200,
         }),
-      ).execute({ email: user.email, password: 'synthetic-fam115' }),
+      ).execute({ email: user.email, password: 'synthetic-fam115', app: 'familia' }),
       claims = await issuer.verifyAccessToken(tokens.accessToken),
       exp = decodeJwt(tokens.accessToken).exp
     if (!claims?.sid || !exp) throw new Error('Real regular session absent.')
@@ -315,7 +315,7 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
     if (!native) throw new Error('Native course fixture absent.')
     const headers = {
         'x-auth-user-id': f.actor.accountId,
-        'x-auth-account-id': f.actor.accountId,
+      'x-consumer-id': 'member-shell',
         'x-auth-user-role': 'customer',
         'x-auth-user-status': 'active',
         'x-auth-app': 'familia',
