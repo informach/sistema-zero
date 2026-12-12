@@ -273,7 +273,8 @@ export const CreateConsentPolicyCommandSchema = z
     changeSummary: ConsentChangeSummarySchema.optional().transform((value) => value ?? null),
   })
   .readonly()
-export type CreateConsentPolicyCommand = z.infer<typeof CreateConsentPolicyCommandSchema>
+/** O que se envia (o resumo é opcional); quem grava interpreta com o schema. */
+export type CreateConsentPolicyCommand = z.input<typeof CreateConsentPolicyCommandSchema>
 export const PublishConsentPolicyCommandSchema = z
   .strictObject({
     requestId: IdentityUuidSchema,

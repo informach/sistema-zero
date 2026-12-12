@@ -128,8 +128,9 @@ test('draft transport preserves nonce and normalized text while gateway owns act
     request('?audience=kids', { ...draft, textBody: `\r\n${document.textBody}\r\n` }),
   )
   expect(response.status).toBe(201)
-  expect(await response.json()).toEqual(document)
-  expect(calls[0]?.options.body).toEqual(draft)
+  // Realizador (12/12/2026): o documento e o comando levam o resumo da mudança (vazio = null).
+  expect(await response.json()).toEqual({ ...document, changeSummary: null })
+  expect(calls[0]?.options.body).toEqual({ ...draft, changeSummary: null })
 })
 test('unknown success payload is rejected without leaking extra upstream fields', async () => {
   responseBody = { policies: [document], nextCursor: null, privateEmail: 'secret@example.test' }
