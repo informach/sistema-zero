@@ -45,8 +45,8 @@ assert(Array.isArray(resolutions))
 const resolved = []
 // Reviewed outputs of validation-profile.ts. The reconstructed source must regenerate
 // them on GitHub before any build/image qualification; an intermediate hash is no proof.
-const generatedOutputs = new Set(
-  [
+const generatedOutputs = new Set([
+  ...[
     'validation-profile.json',
     'portable-path.generated.mjs',
     'python-playtest.generated.mjs',
@@ -56,7 +56,9 @@ const generatedOutputs = new Set(
     'click-target.generated.mjs',
     'scene3d-pro.generated.mjs',
   ].map((name) => `packages/studio-runtime/runtime/${name}`),
-)
+  'packages/studio/src/three/scene3dProRuntime.generated.ts',
+  'packages/studio/src/three/scene3dRuntime.generated.ts',
+])
 const deferredGenerated = []
 let conflict
 for (const commit of commits) {
