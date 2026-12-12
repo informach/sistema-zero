@@ -6067,6 +6067,17 @@ Kids Pinta S2S agora leva subjectKind factual da sessão/perfil; ticket não o e
 Guards de aula não liberam editor FREE nem ativam canonical global. V1 e gate30/90
 adultlesson são distintos; a fachada não fabrica histórico/binding em GET.
 
+### Editores livres no histórico do titular (revisão de12/12/2026)
+
+`selectedProfileId` também serve ao transporte FREE quando a fonte recebida é canônica.
+Pinta, Molda e os dois Estúdios recebem a seleção do `LearningDocumentProvider`; o
+namespace local já separa conta/perfil. O viewer da API e do causal continua sendo a conta
+adulta autenticada. Somente a correlação física do bilhete selado usa o perfil histórico.
+Uma recusa canônica indicando `legacy` não muda esse transporte para a conta V1; a recusa
+é preservada. Fonte legacy/migrating não admite essa montagem. Essas regras não concedem
+acesso: cada chamada ainda depende do Auth/Members atual. A seleção no layout principal
+continua desligada até concluir os leitores de acesso e os demais consumidores.
+
 ## As crianças da família nos dois formatos (07/12/2026)
 
 - `server/family-learner-list.ts` (`createFamilyLearnerList({ session, gateway })`): a lista das

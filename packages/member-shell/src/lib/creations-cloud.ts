@@ -625,7 +625,7 @@ export function createCreationsCloud(options: {
   maxFormatVersion?: number
   /** Perfil dono da fila: vai em `x-sz-viewer` (o BFF confere com a sessão). */
   viewerId?: string
-  /** Documentary selection for lesson drafts; server ownership remains mandatory. */
+  /** Documentary subject selection; server ownership remains mandatory on every operation. */
   selectedProfileId?: string
   audience?: 'adult' | 'kids'
   pintaCausalEnabled?: boolean
@@ -663,11 +663,16 @@ export function createCreationsCloud(options: {
   const tool = options.tool
   const optionsViewerId = options.viewerId
   const optionsAudience = options.audience ?? 'kids'
+  const selectedFreeSubject = options.selectedProfileId !== undefined && !tool.startsWith('lesson-')
   if (
     options.selectedProfileId !== undefined &&
-    (optionsAudience !== 'adult' || !optionsViewerId || !tool.startsWith('lesson-'))
+    (optionsAudience !== 'adult' ||
+      !optionsViewerId ||
+      (selectedFreeSubject && options.wires?.initial !== 'canonical'))
   )
-    throw new TypeError('A seleção do titular exige um rascunho de aula na sessão adulta.')
+    throw new TypeError(
+      'O histórico do titular exige sessão adulta e transporte próprio do sujeito.',
+    )
   const physicalViewerId =
       options.selectedProfileId === undefined
         ? optionsViewerId
@@ -703,6 +708,9 @@ export function createCreationsCloud(options: {
     : v1CreationsWire(tool)
   /** Passa ao fio indicado. `false` = nada muda (sem os dois fios, ou já nele). */
   function switchWire(source: 'legacy' | 'canonical'): boolean {
+    // Owned free creations have no legacy account facade. Retain the server refusal instead of
+    // retrying under the authenticated account's independent V1 storage.
+    if (selectedFreeSubject && source === 'legacy') return false
     if (!wires || wire.source === source) return false
     wire = wires[source]
     return true
@@ -791,11 +799,11 @@ export function createCreationsCloud(options: {
   const studioWriter =
     tool === 'studio' &&
     options.studioSealedWriter &&
-    options.viewerId &&
+    physicalViewerId &&
     supported &&
     hashSupported()
       ? createStudioSealedCloud({
-          viewerId: options.viewerId,
+          viewerId: physicalViewerId,
           api: api<unknown>,
           put: putBlob,
           gzip: gzipText,

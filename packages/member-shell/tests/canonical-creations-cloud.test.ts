@@ -170,6 +170,104 @@ const upload = (cloud: CreationsCloud, baseRevision: number) =>
     '{"id":"pedra"}',
   )
 
+describe('editores livres do titular no documento adulto', () => {
+  const accountId = '11111111-1111-4111-8111-111111111111'
+  const profileId = '22222222-2222-4222-8222-222222222222'
+  for (const tool of ['pinta', 'molda', 'studio'] as const) {
+    test(`${tool}: lê o canônico mantendo a conta autenticada`, async () => {
+      const seen: string[] = []
+      const cloud = creationsCloudFor('canonical', {
+        tool,
+        viewerId: accountId,
+        audience: 'adult',
+        selectedProfileId: profileId,
+        fetch: async (input, init) => {
+          seen.push(String(input))
+          expect(new Headers(init?.headers).get('x-sz-viewer')).toBe(accountId)
+          return json(200, { items: [summary('pedra', 4)], nextCursor: null })
+        },
+      })
+      try {
+        expect((await cloud.list()).map((item) => item.itemId)).toEqual(['pedra'])
+        expect(seen).toEqual([`/api/criacoes/livres/${tool}`])
+      } finally {
+        cloud.dispose()
+      }
+    })
+  }
+
+  test('uma recusa canônica não redireciona o histórico à conta V1', async () => {
+    const server = fakeServer('legacy')
+    const cloud = creationsCloudFor('canonical', {
+      tool: 'molda',
+      viewerId: accountId,
+      audience: 'adult',
+      selectedProfileId: profileId,
+      fetch: server.fetchImpl,
+    })
+    try {
+      await expect(cloud.list()).rejects.toMatchObject({ code: 'CREATION_REOPEN_REQUIRED' })
+      await expect(cloud.peek('pedra')).rejects.toMatchObject({ code: 'CREATION_REOPEN_REQUIRED' })
+      await expect(upload(cloud, 4)).rejects.toMatchObject({ code: 'CREATION_REOPEN_REQUIRED' })
+      await expect(cloud.remove('pedra', 4)).rejects.toMatchObject({
+        code: 'CREATION_REOPEN_REQUIRED',
+      })
+      expect(server.calls.length).toBe(4)
+      expect(server.calls.every((call) => call.url.startsWith('/api/criacoes/livres/molda'))).toBe(
+        true,
+      )
+    } finally {
+      cloud.dispose()
+    }
+  })
+
+  test('recusa a seleção sem fonte canônica, conta adulta ou identidade válida', () => {
+    for (const source of [undefined, 'legacy', 'migrating'] as const)
+      expect(() =>
+        creationsCloudFor(source, {
+          tool: 'molda',
+          viewerId: accountId,
+          audience: 'adult',
+          selectedProfileId: profileId,
+        }),
+      ).toThrow()
+    for (const options of [
+      { viewerId: accountId, audience: 'kids' as const, selectedProfileId: profileId },
+      { audience: 'adult' as const, selectedProfileId: profileId },
+      { viewerId: accountId, audience: 'adult' as const, selectedProfileId: 'invalid' },
+    ])
+      expect(() => creationsCloudFor('canonical', { tool: 'molda', ...options })).toThrow()
+  })
+
+  test('o causal mantém a conta adulta e não segue uma recusa para o V1', async () => {
+    const seen: string[] = []
+    const cloud = creationsCloudFor('canonical', {
+      tool: 'pinta',
+      viewerId: accountId,
+      audience: 'adult',
+      selectedProfileId: profileId,
+      pintaCausalEnabled: true,
+      fetch: async (input, init) => {
+        seen.push(String(input))
+        expect(new Headers(init?.headers).get('x-sz-viewer')).toBe(accountId)
+        expect(new Headers(init?.headers).get('x-sz-viewer-audience')).toBe('adult')
+        return json(409, { reason: 'source-legacy' })
+      },
+    })
+    try {
+      if (!cloud.pintaCausal) throw new Error('Fila causal ausente.')
+      await expect(cloud.pintaCausal.snapshot()).rejects.toMatchObject({ reason: 'source-legacy' })
+      await expect(cloud.pintaCausal.snapshot()).rejects.toMatchObject({ reason: 'source-legacy' })
+      expect(seen).toEqual([
+        '/api/criacoes/livres/pinta/causal/graph?reader=1',
+        '/api/criacoes/livres/pinta/causal/graph?reader=1',
+      ])
+    } finally {
+      cloud.dispose()
+    }
+  })
+})
+
 describe('a fonte que o servidor manda', () => {
   test('canonical_subject vira canonical; migrating, migrating; o resto, legacy', () => {
     expect(creationSourceFromServer('canonical_subject')).toBe('canonical')

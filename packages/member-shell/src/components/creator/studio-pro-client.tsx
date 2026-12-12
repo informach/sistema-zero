@@ -22,6 +22,7 @@ import {
 import { createStudioCloudSync } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { reportStudioError } from '../../lib/studio-error'
+import { useSelectedLearningProfile } from '../learning-document-provider'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { openCreationInMolda, openDrawingInPinta } from './open-creation-tab'
 import { useCreatorStorageNamespace } from './use-creator-storage-namespace'
@@ -108,6 +109,7 @@ function StudioProClientSession({
   // comportamento. Se o eixo claro/escuro voltar, ele volta com atributo e hook próprios.
   const theme: 'light' | 'dark' = 'light'
   const localNamespace = useCreatorStorageNamespace(viewerId, audience)
+  const selectedProfileId = useSelectedLearningProfile(viewerId, audience) ?? undefined
   const router = useRouter()
   const handoff = usePensaMissionHandoff(taskId, 'studio', viewerId)
   const boundHandoff =
@@ -224,6 +226,8 @@ function StudioProClientSession({
     mod.setStudioStorageNamespace(localNamespace)
     const created = createStudioCloudTransport({
       viewerId,
+      audience,
+      selectedProfileId,
       idleMs: 10_000,
       source: creationSourceFromServer(creationSource),
     })
@@ -266,7 +270,7 @@ function StudioProClientSession({
       setCloud(null)
       setPreparation(null)
     }
-  }, [viewerId, projectId, mod, localNamespace, creationSource])
+  }, [viewerId, projectId, mod, localNamespace, creationSource, audience, selectedProfileId])
 
   const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
 

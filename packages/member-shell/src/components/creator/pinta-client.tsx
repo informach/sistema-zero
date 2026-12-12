@@ -31,6 +31,7 @@ import {
 import { recordPintaImageExport } from '../../lib/pinta-image-export'
 import { pintaRecoveryHelpFor } from '../../lib/pinta-recovery-help'
 import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabilities'
+import { useSelectedLearningProfile } from '../learning-document-provider'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
@@ -125,6 +126,7 @@ export function PintaClient({
   const account = usePintaAccount(viewerId, audience)
   const source = creationSourceFromServer(creationSource)
   const localNamespace = useCreatorStorageNamespace(viewerId, audience)
+  const selectedProfileId = useSelectedLearningProfile(viewerId, audience) ?? undefined
   const [attempt, setAttempt] = useState(0)
   const loadKey = JSON.stringify([viewerId, audience, attempt, account])
   // biome-ignore lint/correctness/useExhaustiveDependencies: retire pending work when the profile, access or workshop lifetime changes.
@@ -213,6 +215,7 @@ export function PintaClient({
             maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION,
             viewerId,
             audience,
+            selectedProfileId,
             pintaPaletteWriteEnabled: !!account,
             pintaCausalEnabled: !!account,
             pintaCausalReader: PINTA_WORKSHOP_CAPABILITIES.reader,
@@ -268,7 +271,7 @@ export function PintaClient({
       // The old profile's documents and outbox stay in its database for the next session.
       cloud?.dispose({ abort: true })
     }
-  }, [audience, loadKey, localNamespace, account, viewerId, source])
+  }, [audience, loadKey, localNamespace, account, viewerId, source, selectedProfileId])
 
   // O selo acompanha a descida (a galeria já abriu com o local; os desenhos de outro aparelho
   // vão chegando). Ao trocar de persistência (perfil), a antiga desliga o que escutava por fora.

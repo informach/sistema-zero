@@ -47,6 +47,7 @@ import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
+import { useSelectedLearningProfile } from '../learning-document-provider'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { StudioFullEditor } from './studio-full-editor'
@@ -168,6 +169,7 @@ export function StudioFullClient({
   preferencesReadOnly?: boolean
 }) {
   const localNamespace = useCreatorStorageNamespace(viewerId, audience)
+  const selectedProfileId = useSelectedLearningProfile(viewerId, audience) ?? undefined
   const router = useRouter()
   const curatedPresentation = tier.presentationPolicy?.catalog === 'earned'
   const {
@@ -383,6 +385,8 @@ export function StudioFullClient({
           // efeito `[cloudSync]` (nunca aqui dentro nem num updater).
           const nextCloud = createStudioCloudTransport({
             viewerId,
+            audience,
+            selectedProfileId,
             idleMs: 10_000,
             source,
           })
@@ -423,7 +427,7 @@ export function StudioFullClient({
         setLoadError(true)
       }
     },
-    [viewerId, localNamespace, source],
+    [viewerId, localNamespace, source, audience, selectedProfileId],
   )
 
   useEffect(() => {

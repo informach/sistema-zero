@@ -11,9 +11,15 @@ ci-demais passou, demais grupos ainda não encerrados na leitura seguinte.
 QA49002247681/a0133336 encontrou um defeito no teste de paleta completa: no Bun1.3.11,
 toMatchObject com arrayContaining substitui a lista recebida por um matcher. A reprodução
 isolada confirmou a mutação; validação Zod e asserts simples preservam a lista. A resposta
-real já havia sido200, mas idempotência e revogação aguardam nova rodada PostgreSQL16/18.
+real já havia sido200. A correção130b6cca4d passou os grupos historical-integration de
+PostgreSQL16/18 no QA49003419490, incluindo idempotência e revogação; o run total segue aberto.
 Leitura protegida em staging às17:14UTC confirmou criação canônica, versão2, sem alteração
 do ambiente. Isso permite concluir os consumidores nativos sem nova migração da fonte.
+O cliente FREE agora aceita a seleção canônica e os quatro editores a propagam. O viewer
+autenticado permanece a conta adulta; o bilhete selado é correlacionado ao perfil físico.
+Prova RED/GREEN: antes, aceitava bilhete da conta e recusava o do perfil; depois, o inverso.
+Recusas para legacy permanecem recusas, sem troca de destino. Os51casos focais/286asserts
+passaram; tipos e integração da composição principal ainda aguardam qualificação remota.
 F08 ainda depende de concluir layout/navegação, acesso e editores livres, catálogo histórico
 e prova visual autenticada. F17 caiu de53 para16consultas na amostra factual de dez históricos,
 com projeção igual; medição em staging, RPCs restantes e budgetSQL ainda pendentes.

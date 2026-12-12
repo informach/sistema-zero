@@ -29,6 +29,7 @@ import {
   type MoldaPersistenceLike,
 } from '../../lib/molda-cloud-persistence'
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
+import { useSelectedLearningProfile } from '../learning-document-provider'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
@@ -96,6 +97,7 @@ export function MoldaClient({
     band: band ?? (audience === 'adult' ? 'realizador' : null),
   })
   const localNamespace = useCreatorStorageNamespace(viewerId, audience)
+  const selectedProfileId = useSelectedLearningProfile(viewerId, audience) ?? undefined
   const [mod, setMod] = useState<MoldaModule | null>(null)
   const [loadError, setLoadError] = useState(false)
   // "Guardado na sua conta": a fila da nuvem (uma por montagem, por perfil) e o
@@ -216,6 +218,7 @@ export function MoldaClient({
                 audience,
                 maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION,
                 viewerId,
+                selectedProfileId,
               })
             : null
         const mirroredPinta =
@@ -255,6 +258,8 @@ export function MoldaClient({
           tool: 'molda',
           maxFormatVersion: MOLDA_MAX_READ_VERSION,
           viewerId,
+          audience,
+          selectedProfileId,
           idleMs: MOLDA_CLOUD_IDLE_MS,
         })
         // O desligar da fila ANTERIOR é o cleanup do efeito `[cloud]` (nunca dentro do
@@ -284,7 +289,7 @@ export function MoldaClient({
       resetPaletteBridge()
       setLoadError(true)
     }
-  }, [viewerId, localNamespace, audience, source])
+  }, [viewerId, localNamespace, audience, source, selectedProfileId])
 
   useEffect(() => {
     void loadMolda()

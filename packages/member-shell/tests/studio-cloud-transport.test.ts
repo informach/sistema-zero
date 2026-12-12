@@ -1,12 +1,137 @@
 import { expect, test } from 'bun:test'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
+import { gunzipSync } from 'node:zlib'
 import {
   STUDIO_SEALED_STORAGE_PROTOCOL,
   STUDIO_SEALED_STORAGE_READER,
 } from '@sistemazero/core/creations/studio-sealed-storage'
+import {
+  StudioSealedReserveSchema,
+  StudioSealedTicketSchema,
+} from '@sistemazero/core/creations/studio-sealed-writer'
 import { canonicalJson, sha256Hex } from '../src/lib/creations-cloud'
 import { buildStudioCloudSnapshot, resolveStudioCloudDocument } from '../src/lib/studio-cloud'
 import { createStudioCloudTransport } from '../src/lib/studio-cloud-transport'
+import { studioSealedFixture } from './fixtures/studio-sealed.fixture'
+
+for (const ticketOwner of ['profile', 'account'] as const) {
+  test(`titular: o bilhete selado de ${ticketOwner} é correlacionado ao histórico`, async () => {
+    const fixture = await studioSealedFixture()
+    const accountId = randomUUID(),
+      profileId = fixture.ticket.scope.userId
+    const calls: string[] = []
+    const staged = new Map<string, Uint8Array>()
+    let ticket = fixture.ticket
+    const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
+    const cloud = createStudioCloudTransport({
+      viewerId: accountId,
+      audience: 'adult',
+      selectedProfileId: profileId,
+      source: 'canonical',
+      fetch: async (input, init) => {
+        const url = String(input)
+        calls.push(url)
+        if (url.startsWith('https://storage.test/')) {
+          expect(new Headers(init?.headers).has('x-sz-viewer')).toBe(false)
+          if (!(init?.body instanceof Uint8Array)) throw new Error('Blob ausente.')
+          staged.set(url, new Uint8Array(init.body))
+          return new Response(null, { status: 200 })
+        }
+        expect(new Headers(init?.headers).get('x-sz-viewer')).toBe(accountId)
+        expect(url.startsWith('/api/criacoes/livres/studio/')).toBe(true)
+        if (url.endsWith('/head'))
+          return Response.json({
+            studioHead: {
+              protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+              generation: null,
+              revision: 0,
+              exists: false,
+              adopted: false,
+            },
+          })
+        if (url.endsWith('/reserve')) {
+          const {
+            itemId: _itemId,
+            thumb: _thumb,
+            ...reservation
+          } = StudioSealedReserveSchema.parse(JSON.parse(String(init?.body)))
+          ticket = StudioSealedTicketSchema.parse({
+            ...reservation,
+            scope: {
+              ...fixture.ticket.scope,
+              userId: ticketOwner === 'profile' ? profileId : accountId,
+            },
+            nonce: randomUUID(),
+            expiresAt: new Date(Date.now() + 600_000).toISOString(),
+            revision: 1,
+            parts: [],
+          })
+          return Response.json({
+            ticket,
+            uploadUrl: 'https://storage.test/project',
+            method: 'PUT',
+            headers: { 'content-type': 'application/gzip', 'if-none-match': '*' },
+            parts: [],
+          })
+        }
+        if (!url.endsWith('/commit')) throw new Error(`Operação inesperada: ${url}`)
+        const bytes = staged.get('https://storage.test/project')
+        if (!bytes) throw new Error('Manifesto ausente.')
+        return Response.json({
+          studioHead: {
+            protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+            generation: randomUUID(),
+            revision: 1,
+            exists: true,
+            adopted: true,
+          },
+          item: {
+            itemId: fixture.project.id,
+            revision: 1,
+            kind: ticket.kind,
+            formatVersion: ticket.requirements.projectFormat,
+            itemUpdatedAt: ticket.itemUpdatedAt,
+          },
+          studioSealReceipt: {
+            protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+            nonce: ticket.nonce,
+            requirements: ticket.requirements,
+            jsonSha256: hash(gunzipSync(bytes)),
+            gzipSha256: hash(bytes),
+            manifestBytes: bytes.length,
+          },
+        })
+      },
+    })
+    try {
+      const { project } = fixture
+      const snapshot = await buildStudioCloudSnapshot(project)
+      const result = cloud.upload(
+        {
+          itemId: project.id,
+          name: project.name,
+          kind: project.kind,
+          updatedAt: project.updatedAt,
+          formatVersion: project.formatVersion,
+          baseRevision: 0,
+        },
+        snapshot.json,
+        snapshot.parts ?? [],
+      )
+      if (ticketOwner === 'profile') {
+        await expect(result).resolves.toEqual({ revision: 1 })
+        expect(staged.size).toBe(1)
+        expect(calls.at(-1)).toEndWith('/commit')
+      } else {
+        await expect(result).rejects.toMatchObject({ code: 'STUDIO_SEALED_CONTENT_INVALID' })
+        expect(staged.size).toBe(0)
+        expect(calls.length).toBe(2)
+      }
+    } finally {
+      cloud.dispose()
+    }
+  })
+}
 
 test('material regional privado não gera manifesto multipart para o espelho', async () => {
   await expect(
