@@ -15,6 +15,7 @@ import {
 } from '../../src/domain/access-rights/family-adult-license'
 import { purchaseSourceId } from '../../src/domain/commerce/purchase-delivery'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
+import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import type { OwnRegularSessionAuthority } from '../../src/domain/ports/own-regular-session-authority.port'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
@@ -25,6 +26,7 @@ import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistenc
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { DrizzleLearningCourseCollectionReader } from '../../src/infrastructure/persistence/drizzle/learning-course-collection.reader'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
+import { assertNativeAdultRecordedCourseRewardOn } from '../../src/infrastructure/persistence/drizzle/native-own-course-reward-license'
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import {
   accessGrantSources,
@@ -237,6 +239,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             )
           expect(courseLicense?.period.endsAt).toBe('2027-01-08T12:05:00.000Z')
           expect(courseLicense?.validUntil).toBe(at + 2000)
+          const licensedCourse = await new DrizzleCourseRepository(db()).findCourseById(publishedId)
+          if (!licensedCourse) throw new Error('Curso declarado ausente.')
+          const rewardContext = LearningCreationContext.capture(source, clock)
+          await withLearningStorageWrite(
+            db(),
+            rewardContext.storage,
+            clock,
+            (tx, _identity, _at, budget) =>
+              assertNativeAdultRecordedCourseRewardOn(tx, rewardContext, licensedCourse, budget),
+          )
           expect(
             await family.read(
               executionActor,
@@ -286,6 +298,24 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .set({ state: 'revoked', version: 2, updatedAt: clock() })
         .where(eq(accessGrantSources.id, id))
       expect((await read(accountId)).coverage.state).toBe('revoked')
+      const revokedSource = freeToolActorFixture({
+          kind: 'adult_account',
+          subjectId: accountId,
+          familyMemberships: snapshot(accountId).facts.memberships,
+          clock,
+        }),
+        revokedContext = LearningCreationContext.capture(revokedSource, clock),
+        revokedCourse = await new DrizzleCourseRepository(db()).findCourseById(publishedId)
+      if (!revokedCourse) throw new Error('Curso declarado ausente.')
+      await expect(
+        withLearningStorageWrite(
+          db(),
+          revokedContext.storage,
+          clock,
+          (tx, _identity, _at, budget) =>
+            assertNativeAdultRecordedCourseRewardOn(tx, revokedContext, revokedCourse, budget),
+        ),
+      ).rejects.toBeInstanceOf(AccessDeniedError)
     })
     test('a carência mantém acesso e o período renovado prevalece sobre a carência anterior', async () => {
       const service = new FulfillPurchasedComponentsService({

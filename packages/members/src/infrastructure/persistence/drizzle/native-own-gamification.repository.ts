@@ -53,6 +53,7 @@ import {
 } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import {
+  assertNativeAdultRecordedCourseRewardOn,
   assertNativeLiveCourseRewardOn,
   assertNativeRecordedCourseRewardOn,
 } from './native-own-course-reward-license'
@@ -432,16 +433,19 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         )
       } else if (context.requiresProfileAllocation) {
         await assertNativeRecordedCourseRewardOn(tx, context, authorized.course, budget)
+      } else if (authorized.commerceAccessSource === null) {
+        await assertNativeAdultRecordedCourseRewardOn(tx, context, authorized.course, budget)
       } else {
-        if (!authorized.commerceAccessSource || payer === null)
-          throw new AccessDeniedError('O baú exige a autorização atual do curso.')
+        if (payer === null) throw new AccessDeniedError('O baú exige a autorização atual do curso.')
         await budget()
         const active = await readActiveEntitlementsForReservation(
           tx,
           payer,
           new Date(context.assertCurrent()),
         )
-        const selected = courseEnrollments(active, audience).forCourse(authorized.course.slug),
+        const selected = courseEnrollments(active, context.presentationAudience).forCourse(
+            authorized.course.slug,
+          ),
           state = selected?.toSnapshot()
         if (
           !selected ||
@@ -460,6 +464,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         context.identity,
         authorized.course.id,
         budget,
+        context.presentationAudience,
       )
       if (
         !module.lessons.length ||

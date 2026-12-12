@@ -5,6 +5,7 @@ import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
+import type { CurrentLearningActorRequirements } from '@sistemazero/core/learning-identity/current-actor'
 import type { CourseAudience } from '../../domain/course/course'
 import { LearningCreationContext } from '../../domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -75,16 +76,24 @@ export class NativeOwnGamificationService {
     },
   ) {}
 
-  private async current(input: LearningDeliveryActor, presentation?: CourseAudience) {
-    return (await this.currentView(input, presentation)).context
+  private async current(
+    input: LearningDeliveryActor,
+    presentation?: CourseAudience,
+    requirements?: CurrentLearningActorRequirements,
+  ) {
+    return (await this.currentView(input, presentation, requirements)).context
   }
   /**
    * O contexto e se a sessão é o suporte na área da criança (09/12/2026), pelo caso de suporte
    * que o Auth atesta (`verifiedActor.supportCaseId`), nunca por cabeçalho.
    */
-  private async currentView(input: LearningDeliveryActor, presentation?: CourseAudience) {
+  private async currentView(
+    input: LearningDeliveryActor,
+    presentation?: CourseAudience,
+    requirements?: CurrentLearningActorRequirements,
+  ) {
     const actor = LearningDeliveryActorSchema.parse(input),
-      source = await this.deps.actors.resolve(actor)
+      source = await this.deps.actors.resolve(actor, undefined, requirements)
     source.assertCurrent()
     if (JSON.stringify(source.actor) !== JSON.stringify(actor))
       throw new NativeOwnGamificationUnavailableError()
@@ -249,7 +258,11 @@ export class NativeOwnGamificationService {
   }
   async unitChest(input: LearningDeliveryActor, courseSlug: string, moduleId: string) {
     const actor = LearningDeliveryActorSchema.parse(input),
-      context = await this.current(actor),
+      context = await this.current(
+        actor,
+        undefined,
+        actor.kind === 'learner_profile' ? undefined : { includeFamilyMembership: true },
+      ),
       request: LearningCourseRequest = {
         actor:
           actor.kind === 'learner_profile'
@@ -260,7 +273,10 @@ export class NativeOwnGamificationService {
                 sessionExpiresAt: actor.sessionExpiresAt,
               }
             : {
-                userId: actor.accountId,
+                userId:
+                  context.identity.kind === 'learner_profile'
+                    ? context.identity.profileId
+                    : actor.accountId,
                 accountId: actor.accountId,
                 regularSessionId: actor.sessionId,
                 sessionExpiresAt: actor.sessionExpiresAt,

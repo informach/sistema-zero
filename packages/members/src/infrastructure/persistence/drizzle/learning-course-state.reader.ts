@@ -1,5 +1,6 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { LearningCourseStateReader } from '../../../domain/ports/learning-course-state-reader.port'
 import { DrizzleCourseRepository } from './course.repository'
@@ -20,7 +21,13 @@ export class DrizzleLearningCourseStateReader implements LearningCourseStateRead
   read(context: LearningStorageContext, courseInput: string) {
     const courseId = IdentityUuidSchema.parse(courseInput)
     return withLearningStorageRead(this.db, context, this.clock, async (tx, identity) => {
-      const state = await readQualifiedLearningCourseProgress(tx, identity, courseId),
+      const state = await readQualifiedLearningCourseProgress(
+          tx,
+          identity,
+          courseId,
+          undefined,
+          learningPresentationAudience(context),
+        ),
         owner = learningSubjectCoordinates(identity),
         catalogue = new DrizzleCourseRepository(tx),
         rating = await readQualifiedLearningCourseRating(tx, identity, courseId),

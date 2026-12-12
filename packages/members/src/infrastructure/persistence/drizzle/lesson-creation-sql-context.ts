@@ -135,7 +135,7 @@ export async function assertCurrentOwnedLessonCurriculum(
   const curriculum = context.curriculum
   if (curriculum) {
     const course = await lockLessonCourse(tx, curriculum.lessonId, beforeSql)
-    assertLessonSubject(context.identity, course)
+    assertLessonSubject(context.identity, course, context.presentationAudience)
     await beforeSql()
     const [version] = await tx
       .select({ version: courses.version })

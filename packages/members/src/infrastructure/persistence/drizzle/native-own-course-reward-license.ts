@@ -1,13 +1,48 @@
+import { familyAdultLicenseCoverage } from '../../../domain/access-rights/family-adult-license'
 import type { Course } from '../../../domain/course/course'
+import { isSchoolCourse } from '../../../domain/course/course-distribution'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { INDEPENDENT_JOURNEY_COURSES } from '../../../domain/entitlement/independent-course-access'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
 import type { Database } from './db'
+import { readFamilyAdultSourceEvidenceOn } from './family-adult-license.reader'
 import { readOpenLearningLiveSeatsForReward } from './learning-live-lesson.reader'
 import { readProfileLicenseEvidenceOn } from './profile-license-evidence'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/** Same real sources are revalidated under source/grant locks at the reward effect. */
+export async function assertNativeAdultRecordedCourseRewardOn(
+  tx: Tx,
+  context: LearningCreationContext,
+  course: Pick<Course, 'id' | 'status' | 'origin' | 'destination' | 'modality'>,
+  budget: () => Promise<void>,
+) {
+  const membership = context.familyMembership,
+    accountId = context.adultSelfAccountId
+  if (!membership || !accountId || isSchoolCourse(course) || course.modality === 'live')
+    throw new AccessDeniedError()
+  const resource = { kind: 'course' as const, courseId: course.id },
+    sources = await readFamilyAdultSourceEvidenceOn(
+      tx,
+      membership,
+      resource,
+      () => context.assertCurrent(),
+      budget,
+      true,
+    ),
+    coverage = familyAdultLicenseCoverage(
+      { accountId, resource, action: 'read', catalogPublished: course.status === 'published' },
+      membership,
+      sources,
+      new Date(context.assertCurrent()),
+    )
+  if (coverage.state === 'unavailable') throw new NativeOwnGamificationUnavailableError()
+  if (coverage.state !== 'covered') throw new AccessDeniedError()
+  if (coverage.validUntil !== null)
+    context.restrictUntil(new Date(coverage.validUntil).toISOString())
+}
 /** Recorded school-origin profiles need the actual allocation again at the reward effect. */
 export async function assertNativeRecordedCourseRewardOn(
   tx: Tx,

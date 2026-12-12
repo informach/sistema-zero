@@ -2,6 +2,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { and, desc, eq, isNull, or, sql } from 'drizzle-orm'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
@@ -123,7 +124,7 @@ export class DrizzleLearningCertificateRepository implements LearningCertificate
         .where(eq(courses.id, command.courseId))
         .for('share')
       if (!course) throw new CourseNotFoundError()
-      if (!courseInLearningSpace(course, identity.kind))
+      if (!courseInLearningSpace(course, identity.kind, learningPresentationAudience(context)))
         throw new ForbiddenError('Este curso não pertence a este espaço de aprendizagem.')
       if (command.completedAt.getTime() > at.getTime())
         throw new ValidationError('A conclusão não pode estar no futuro.')

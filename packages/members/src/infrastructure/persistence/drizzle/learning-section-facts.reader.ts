@@ -5,6 +5,7 @@ import type {
   LearningStorageContext,
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
 import { isCourseAccessible, type LessonWithContent } from '../../../domain/course/course'
 import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
@@ -52,7 +53,7 @@ export async function readQualifiedLearningSectionFacts(
   tx: Transaction,
   identity: LearningStorageIdentity,
   lesson: LessonWithContent,
-  options: { historicalReport?: boolean } = {},
+  options: { historicalReport?: boolean; presentationAudience?: 'kids' | 'adult' } = {},
 ): Promise<LearningSectionFacts> {
   const binding = await readLearningLessonSubject(tx, identity, lesson.id)
   const [course] = await tx
@@ -71,7 +72,10 @@ export async function readQualifiedLearningSectionFacts(
     .where(eq(lessons.id, lesson.id))
     .limit(1)
   if (!course) throw new LessonNotFoundError()
-  if (!(options.historicalReport && binding) && !courseInLearningSpace(course, identity.kind))
+  if (
+    !(options.historicalReport && binding) &&
+    !courseInLearningSpace(course, identity.kind, options.presentationAudience)
+  )
     throw new ForbiddenError('Esta aula não pertence a este espaço de aprendizagem.')
   await assertLearningFactProvenance(tx, identity, [lesson.id])
   const owner = learningSubjectCoordinates(identity),
@@ -202,7 +206,9 @@ export class DrizzleLearningSectionFactsReader implements LearningSectionFactsRe
   async read(context: LearningStorageContext, lessonInput: LessonWithContent) {
     const lesson = structuredClone(lessonInput)
     return withLearningStorageRead(this.db, context, this.clock, (tx, identity) =>
-      readQualifiedLearningSectionFacts(tx, identity, lesson),
+      readQualifiedLearningSectionFacts(tx, identity, lesson, {
+        presentationAudience: learningPresentationAudience(context),
+      }),
     )
   }
 }

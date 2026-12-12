@@ -26,6 +26,8 @@ describe('regras do espaço e do público (J7)', () => {
     expect(courseInLearningSpace(shared, 'learner_profile')).toBe(true)
     expect(courseInLearningSpace(kidsOnly, 'adult_account')).toBe(false)
     expect(courseInLearningSpace({ audience: 'adult' }, 'learner_profile')).toBe(false)
+    expect(courseInLearningSpace({ audience: 'adult' }, 'learner_profile', 'adult')).toBe(true)
+    expect(courseInLearningSpace(kidsOnly, 'learner_profile', 'adult')).toBe(false)
     expect(courseMatchesAudience(shared, 'adult')).toBe(true)
     expect(courseMatchesAudience(kidsOnly, 'adult')).toBe(false)
     expect(courseMatchesAudience({ audience: 'adult' }, 'kids')).toBe(false)

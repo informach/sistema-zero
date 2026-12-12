@@ -1,5 +1,6 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
 import { lessonCompletionEvents } from '../../../domain/gamification/learning-awards'
 import {
@@ -56,7 +57,13 @@ export class DrizzleLearningLessonStateRepository implements LearningLessonState
         async (tx, owner, at, course, identity) => {
           await assertLearningLessonPublication(tx, lessonId, course, expected)
           const firstCompletion = await recordLessonCompletion(tx, owner, lessonId, course.id, at),
-            progress = await readQualifiedLearningCourseProgress(tx, identity, course.id),
+            progress = await readQualifiedLearningCourseProgress(
+              tx,
+              identity,
+              course.id,
+              undefined,
+              learningPresentationAudience(context),
+            ),
             [lesson] = await tx
               .select({ moduleId: lessons.moduleId })
               .from(lessons)

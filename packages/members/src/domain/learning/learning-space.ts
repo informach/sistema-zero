@@ -16,8 +16,10 @@ export function courseInLearningSpace(
     origin?: CourseOrigin | null
   },
   kind: 'learner_profile' | 'adult_account',
+  presentationAudience?: 'kids' | 'adult',
 ): boolean {
   const child = course.audience === 'kids' && (course.learner ?? 'child') === 'child'
-  if (kind === 'learner_profile') return child
+  if ((presentationAudience ?? (kind === 'learner_profile' ? 'kids' : 'adult')) === 'kids')
+    return child
   return !child || course.origin === 'shared_journey'
 }

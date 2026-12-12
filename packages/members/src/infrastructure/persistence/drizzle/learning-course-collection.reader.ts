@@ -1,3 +1,4 @@
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { CourseMilestones } from '../../../domain/ports/gamification-repository.port'
 import type { LearningCourseCollectionReader } from '../../../domain/ports/learning-course-collection-reader.port'
@@ -18,7 +19,13 @@ export class DrizzleLearningCourseCollectionReader implements LearningCourseColl
     courseIds: readonly string[],
   ) {
     return withLearningStorageRead(this.db, context, this.clock, async (tx, identity) => {
-      const courses = await readQualifiedLearningCourseProgressCollection(tx, identity, courseIds)
+      const courses = await readQualifiedLearningCourseProgressCollection(
+        tx,
+        identity,
+        courseIds,
+        undefined,
+        learningPresentationAudience(context),
+      )
       if (identity.kind === 'adult_account')
         return { courses, milestones: new Map<string, CourseMilestones>() }
       const profile = await readGamificationProfile(tx, identity.profileId, 'kids')

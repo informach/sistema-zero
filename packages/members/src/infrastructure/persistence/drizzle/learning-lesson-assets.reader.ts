@@ -1,6 +1,7 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { studioArtSlotsIssue } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 import {
   LessonNotFoundError,
@@ -54,7 +55,13 @@ export class DrizzleLearningLessonAssetsReader implements LearningLessonAssetsRe
         this.clock,
         async (tx, owner, { course, identity }) => {
           await assertLearningLessonPublication(tx, query.lessonId, course, query.publication)
-          const facts = await this.facts(tx, owner, identity, query)
+          const facts = await this.facts(
+            tx,
+            owner,
+            identity,
+            query,
+            learningPresentationAudience(context),
+          )
           return work(facts)
         },
       ),
@@ -66,10 +73,17 @@ export class DrizzleLearningLessonAssetsReader implements LearningLessonAssetsRe
     owner: LearningFactCoordinates,
     identity: Parameters<typeof readQualifiedLearningCourseProgress>[1],
     query: LearningLessonAssetsQuery,
+    presentationAudience: 'kids' | 'adult',
   ) {
     const catalogue = new DrizzleCourseRepository(tx),
       lesson = await catalogue.findLessonWithContent(query.lessonId),
-      progress = await readQualifiedLearningCourseProgress(tx, identity, query.publication.courseId)
+      progress = await readQualifiedLearningCourseProgress(
+        tx,
+        identity,
+        query.publication.courseId,
+        undefined,
+        presentationAudience,
+      )
     if (!lesson?.isPublished || lesson.courseId !== progress.course.id)
       throw new LessonNotFoundError()
     const block = lesson.blocks.find((item) => item.id === query.blockId)

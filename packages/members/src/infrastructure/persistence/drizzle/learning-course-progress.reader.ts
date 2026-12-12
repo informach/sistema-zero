@@ -4,6 +4,7 @@ import type {
   LearningStorageContext,
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { isCourseAccessible } from '../../../domain/course/course'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
@@ -28,6 +29,7 @@ export async function readQualifiedLearningCourseProgressCollection(
   identity: LearningStorageIdentity,
   courseInputs: readonly string[],
   beforeSql: () => Promise<void> = async () => {},
+  presentationAudience?: 'kids' | 'adult',
 ): Promise<Map<string, LearningCourseProgress>> {
   const courseIds = [...new Set(courseInputs.map((id) => IdentityUuidSchema.parse(id)))],
     catalogue = new DrizzleCourseRepository(tx, beforeSql),
@@ -39,7 +41,7 @@ export async function readQualifiedLearningCourseProgressCollection(
   )
     throw new CourseNotFoundError()
   for (const course of courses) {
-    if (!courseInLearningSpace(course, identity.kind))
+    if (!courseInLearningSpace(course, identity.kind, presentationAudience))
       throw new ForbiddenError('Este curso não pertence a este espaço de aprendizagem.')
   }
   const outlines = await catalogue.findOutlinesByCourseIds(courseIds, { publishedOnly: true }),
@@ -148,10 +150,17 @@ export async function readQualifiedLearningCourseProgress(
   identity: LearningStorageIdentity,
   courseId: string,
   beforeSql: () => Promise<void> = async () => {},
+  presentationAudience?: 'kids' | 'adult',
 ): Promise<LearningCourseProgress> {
   const id = IdentityUuidSchema.parse(courseId),
     result = (
-      await readQualifiedLearningCourseProgressCollection(tx, identity, [id], beforeSql)
+      await readQualifiedLearningCourseProgressCollection(
+        tx,
+        identity,
+        [id],
+        beforeSql,
+        presentationAudience,
+      )
     ).get(id)
   if (!result) throw new CourseNotFoundError()
   return result
@@ -170,7 +179,13 @@ export class DrizzleLearningCourseProgressReader implements LearningCourseProgre
   ): Promise<LearningCourseProgress> {
     const courseId = IdentityUuidSchema.parse(courseInput)
     return withLearningStorageRead(this.db, context, this.clock, (tx, identity) =>
-      readQualifiedLearningCourseProgress(tx, identity, courseId),
+      readQualifiedLearningCourseProgress(
+        tx,
+        identity,
+        courseId,
+        undefined,
+        learningPresentationAudience(context),
+      ),
     )
   }
 }

@@ -5,6 +5,7 @@ import type {
   LearningStorageContext,
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { and, eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { isCourseAccessible } from '../../../domain/course/course'
@@ -113,7 +114,7 @@ export class DrizzleLearningCourseRatingRepository implements LearningCourseRati
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity) => {
       const [course] = await tx.select().from(courses).where(eq(courses.id, courseId)).for('share')
       if (!course || !isCourseAccessible(course.status)) throw new CourseNotFoundError()
-      if (!courseInLearningSpace(course, identity.kind))
+      if (!courseInLearningSpace(course, identity.kind, learningPresentationAudience(context)))
         throw new ForbiddenError('Este curso não pertence a este espaço de aprendizagem.')
       const [previous] = await tx.select().from(ratings).where(owned(identity, courseId)).limit(1)
       if (previous) project(previous, identity)

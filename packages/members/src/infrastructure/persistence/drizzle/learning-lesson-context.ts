@@ -3,6 +3,7 @@ import type {
   LearningStorageContext,
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
 import { isCourseAccessible } from '../../../domain/course/course'
 import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
@@ -80,8 +81,9 @@ export async function lockLessonCourse(
 export function assertLessonSubject(
   identity: LearningStorageIdentity,
   course: Awaited<ReturnType<typeof readLessonCourse>>,
+  presentationAudience?: 'kids' | 'adult',
 ) {
-  if (!courseInLearningSpace(course, identity.kind))
+  if (!courseInLearningSpace(course, identity.kind, presentationAudience))
     throw new ForbiddenError('Esta aula não pertence a este espaço de aprendizagem.')
 }
 
@@ -149,7 +151,7 @@ export async function withLearningLessonRead<T>(
   return withLearningStorageRead(db, context, clock, async (tx, identity) => {
     await readLearningLessonSubject(tx, identity, lessonId)
     const course = await readLessonCourse(tx, lessonId)
-    assertLessonSubject(identity, course)
+    assertLessonSubject(identity, course, learningPresentationAudience(context))
     await assertLearningFactProvenance(tx, identity, [lessonId])
     return work(tx, learningSubjectCoordinates(identity), { identity, course })
   })
@@ -171,7 +173,7 @@ export async function withLearningLessonWrite<T>(
   return withLearningStorageWrite(db, context, clock, async (tx, identity, at) => {
     await readLearningLessonSubject(tx, identity, lessonId)
     const course = await lockLessonCourse(tx, lessonId)
-    assertLessonSubject(identity, course)
+    assertLessonSubject(identity, course, learningPresentationAudience(context))
     await assertLearningFactProvenance(tx, identity, [lessonId])
     await bindLearningLessonSubject(tx, identity, lessonId, at)
     return work(tx, learningSubjectCoordinates(identity), at, course, identity)

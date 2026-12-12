@@ -4,6 +4,7 @@ import type {
   LearningStorageContext,
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
+import { learningPresentationAudience } from '@sistemazero/core/learning-identity'
 import { assertLessonUnlockedFromState } from '../../../application/lesson-locking/lesson-locking'
 import {
   eligibleForCertificate,
@@ -56,14 +57,23 @@ export class DrizzleLearningCertificateIssuance implements LearningCertificateIs
     identity: LearningStorageIdentity,
     target: LearningCertificateTarget,
     at: Date,
+    presentationAudience: 'kids' | 'adult',
   ) {
-    const state = await readQualifiedLearningCourseProgress(tx, identity, target.courseId),
+    const state = await readQualifiedLearningCourseProgress(
+        tx,
+        identity,
+        target.courseId,
+        undefined,
+        presentationAudience,
+      ),
       lesson = await new DrizzleCourseRepository(tx).findLessonWithContent(target.lessonId)
     if (state.course.version !== target.courseVersion) throw new LearningConflictError()
     if (!lesson?.isPublished || lesson.courseId !== target.courseId) throw new LessonNotFoundError()
     const block = lesson.blocks.find((item) => item.id === target.blockId)
     if (block?.content.kind !== 'certificate') throw new CertificateBlockNotFoundError()
-    const facts = await readQualifiedLearningSectionFacts(tx, identity, lesson),
+    const facts = await readQualifiedLearningSectionFacts(tx, identity, lesson, {
+        presentationAudience,
+      }),
       ordered = state.modules.flatMap((module) => module.lessons.map((item) => item.id)),
       preceding = precedingPublishedLessonIds(ordered, lesson.id)
     let unlocked = true
@@ -104,6 +114,7 @@ export class DrizzleLearningCertificateIssuance implements LearningCertificateIs
             metadata.identity,
             target,
             new Date(current.assertCurrent()),
+            learningPresentationAudience(current.context),
           )
           return { eligible: value.eligible, config: value.config }
         },
@@ -139,7 +150,13 @@ export class DrizzleLearningCertificateIssuance implements LearningCertificateIs
             return { certificate, config: block.content }
           }
           const at = new Date(current.assertCurrent()),
-            value = await this.inspectAt(tx, current.identity, command, at)
+            value = await this.inspectAt(
+              tx,
+              current.identity,
+              command,
+              at,
+              learningPresentationAudience(current.context),
+            )
           if (!value.eligible) throw new CertificateNotEligibleError()
           if (!command.studentName.trim() || command.studentName.trim().length > 300)
             throw new ValidationError('Nome do aluno inválido para o certificado.')
