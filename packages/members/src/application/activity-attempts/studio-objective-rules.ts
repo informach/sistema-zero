@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { resolveActivityStudioObjective } from '@sistemazero/core/activity-library'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
@@ -99,5 +100,3 @@ export class PinnedRevisionActivityRules implements ActivityRuleSource {
     return { criteria, initialProject, referenceProjects: [initialProject, referenceProject] }
   }
 }
-
-import { createHash } from 'node:crypto'

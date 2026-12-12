@@ -90,8 +90,9 @@ function projetoPython(
           files: { 'main.py': fonte, 'requirements.txt': '' },
         }
   // A fixture é um documento que o próprio Estúdio aceitaria.
-  expect(StudioProjectDocumentSchema.safeParse(projeto).success).toBe(true)
-  return projeto
+  const document = StudioProjectDocumentSchema.parse(projeto)
+  if (document.programmingLanguage !== 'python') throw new Error('Python required')
+  return document
 }
 const inicialPy = projetoPython('pontos = 0\n')
 const gabaritoPy = projetoPython('pontos = 0\ndef on_mouse_down(pos):\n    pass\n')

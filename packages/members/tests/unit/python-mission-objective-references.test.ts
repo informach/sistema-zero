@@ -6,6 +6,7 @@ import { studioObjectiveRequestAuthority } from '../fakes/studio-objective-reque
 
 async function fixture() {
   const f = await authoringFixture('python', 'classic')
+  if (f.project.programmingLanguage !== 'python') throw new Error('Python required')
   return {
     userId: 'profile',
     accountId: 'family',
