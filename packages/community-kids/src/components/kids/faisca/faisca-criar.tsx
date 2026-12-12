@@ -1,7 +1,7 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
-import { Blocks, Box, Lightbulb, Pencil } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
+import { ToolArt } from '../tool-art'
 import { figura } from './cena-art'
 import { FAISCA_COR, FaiscaBloco, type FaiscaParte } from './faisca-parts'
 
@@ -14,16 +14,14 @@ const COR_DA_FERRAMENTA: Record<CreativeToolId, FaiscaParte> = {
 
 /** O desenho de cada ferramenta no bloco do Criar (proposta visual de 11/12/2026, prancha P7). */
 function desenho(id: CreativeToolId): ReactNode {
-  const { cor } = FAISCA_COR[COR_DA_FERRAMENTA[id]]
+  // Marco C (C7): a imagem aprovada da ferramenta no ladrilho branco.
   const peca = (icone: ReactNode) => (
-    <span className="fx-peca size-28 rounded-[1.9rem]" style={{ color: cor }}>
-      {icone}
-    </span>
+    <span className="fx-peca size-28 rounded-[1.9rem]">{icone}</span>
   )
   if (id === 'pinta')
     return (
       <span className="flex items-center gap-4">
-        {peca(<Pencil className="size-16" strokeWidth={2.2} />)}
+        {peca(<ToolArt tool="pinta" className="size-[4.5rem]" />)}
         <span className="grid grid-cols-2 gap-2.5">
           {['#ff5a4e', '#ffc02e', '#2fbf71', '#4fc3f7'].map((c) => (
             <i
@@ -35,17 +33,17 @@ function desenho(id: CreativeToolId): ReactNode {
         </span>
       </span>
     )
-  if (id === 'molda') return peca(<Box className="size-16" strokeWidth={2.2} />)
+  if (id === 'molda') return peca(<ToolArt tool="molda" className="size-[4.5rem]" />)
   if (id === 'estudio-completo')
     return (
       <span className="flex items-center gap-3">
-        {peca(<Blocks className="size-16" strokeWidth={2.2} />)}
+        {peca(<ToolArt tool="estudio-completo" className="size-[4.5rem]" />)}
         <img src={figura('gato')} alt="" width={84} height={84} />
       </span>
     )
   return (
     <span className="flex items-center gap-3">
-      {peca(<Lightbulb className="size-16" strokeWidth={2.2} />)}
+      {peca(<ToolArt tool="pensa" className="size-[4.5rem]" />)}
       <img src={figura('estrela')} alt="" width={76} height={76} />
     </span>
   )

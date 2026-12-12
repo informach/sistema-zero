@@ -5,6 +5,11 @@ import {
   type CreatorToolPreferences,
   CreatorToolPreferencesSchema,
 } from '@sistemazero/core/creator-tools'
+import {
+  type ApoiosDeUso,
+  type KidsPlatformPreferences,
+  KidsPlatformPreferencesSchema,
+} from '@sistemazero/core/kids-platform'
 import { sessionFetch } from './session-fetch'
 
 /** O BFF já existente nos apps Família e Kids. */
@@ -79,7 +84,27 @@ function responseError(body: unknown, saving: boolean): CreatorToolPreferencesRe
   )
 }
 
+/**
+ * O retrato das preferências que a mesma resposta traz: as das ferramentas e as da plataforma
+ * (onde moram os apoios de uso desde 12/12/2026). A da plataforma é lida com tolerância: ausente ou
+ * de formato desconhecido, fica `null` (o padrão da faixa), sem derrubar as ferramentas.
+ */
+export interface PreferencesSnapshot {
+  creatorTools: CreatorToolPreferences
+  platform: KidsPlatformPreferences | null
+}
+
+function platformOf(body: unknown): KidsPlatformPreferences | null {
+  if (!body || typeof body !== 'object' || !('platform' in body)) return null
+  const parsed = KidsPlatformPreferencesSchema.strip().safeParse(body.platform)
+  return parsed.success ? parsed.data : null
+}
+
 async function readResponse(response: Response, saving: boolean): Promise<CreatorToolPreferences> {
+  return (await readSnapshot(response, saving)).creatorTools
+}
+
+async function readSnapshot(response: Response, saving: boolean): Promise<PreferencesSnapshot> {
   const body: unknown = await response.json().catch(() => null)
   // O contrato confirma com 200 e o retrato guardado. Um 202/204 não prova que já foi salvo.
   if (response.status !== 200) throw responseError(body, saving)
@@ -93,7 +118,7 @@ async function readResponse(response: Response, saving: boolean): Promise<Creato
         : 'Não consegui ler suas preferências. Atualize a página e tente de novo.',
       'INVALID_PREFERENCES_RESPONSE',
     )
-  return parsed.data
+  return { creatorTools: parsed.data, platform: platformOf(body) }
 }
 
 export async function readCreatorToolPreferencesForViewer(
@@ -101,12 +126,51 @@ export async function readCreatorToolPreferencesForViewer(
   signal: AbortSignal,
   endpoint: CreatorToolPreferencesEndpoint = CREATOR_TOOL_PREFERENCES_PATH,
 ): Promise<CreatorToolPreferences> {
+  return (await readPreferencesSnapshotForViewer(viewerId, signal, endpoint)).creatorTools
+}
+
+/** A mesma leitura, com os apoios da plataforma junto. */
+export async function readPreferencesSnapshotForViewer(
+  viewerId: string,
+  signal: AbortSignal,
+  endpoint: CreatorToolPreferencesEndpoint = CREATOR_TOOL_PREFERENCES_PATH,
+): Promise<PreferencesSnapshot> {
   const response = await sessionFetch(preferenceEndpoint(endpoint), {
     signal,
     cache: 'no-store',
     headers: { 'x-sz-viewer': viewerId },
   })
-  return readResponse(response, false)
+  return readSnapshot(response, false)
+}
+
+/**
+ * Grava apoios de uso no perfil (o namespace `platform`, o mesmo da página "Meu espaço"): vale para
+ * a plataforma e as quatro ferramentas. Só confirma quando a resposta traz o valor gravado.
+ */
+export async function savePlatformApoiosForViewer(
+  viewerId: string,
+  patch: Partial<ApoiosDeUso>,
+  signal: AbortSignal,
+  endpoint: CreatorToolPreferencesEndpoint = CREATOR_TOOL_PREFERENCES_PATH,
+): Promise<PreferencesSnapshot> {
+  const platform = KidsPlatformPreferencesSchema.parse({ version: 1, ...patch })
+  const response = await sessionFetch(preferenceEndpoint(endpoint), {
+    method: 'PUT',
+    signal,
+    cache: 'no-store',
+    headers: { 'content-type': 'application/json', 'x-sz-viewer': viewerId },
+    body: JSON.stringify({ platform }),
+  })
+  const saved = await readSnapshot(response, true)
+  const confirmed = (Object.keys(patch) as (keyof ApoiosDeUso)[]).every(
+    (key) => saved.platform?.[key] === patch[key],
+  )
+  if (!confirmed)
+    throw new CreatorToolPreferencesRequestError(
+      'A resposta não confirmou sua escolha. Leia suas preferências novamente.',
+      'PREFERENCES_NOT_CONFIRMED',
+    )
+  return saved
 }
 
 export async function saveCreatorToolPreferenceForViewer(

@@ -1,6 +1,6 @@
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Blocks, ChevronRight, Lightbulb, Palette, Play } from 'lucide-react'
+import { Blocks, Play, Pointer } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
@@ -11,16 +11,15 @@ import { brilho, casas, cenaComposta } from '../faisca/cena-art'
 import { FAISCA_COR, FaiscaBotao } from '../faisca/faisca-parts'
 import { FAISCA_FERRAMENTA } from '../home/faisca-home'
 import { HomeRetry } from '../home/home-retry'
+import { SeuDia } from '../home/seu-dia'
 import { EscolhaDoTema } from '../inventor/escolha-do-tema'
 import { HipoteseEmAberto } from '../inventor/hipotese-em-aberto'
-import { MetaDoDiaCartao, PartesEmGrade } from '../inventor/inventor-inicio'
+import { PartesEmGrade } from '../inventor/inventor-inicio'
 import { OQueJaFez } from '../inventor/o-que-ja-fez'
 import { KidsMascot } from '../mascot'
+import { ToolArt } from '../tool-art'
 import {
-  DiasCartao,
   ExploradorNumeros,
-  LigaCartao,
-  MissoesCartao,
   type ParteDaAula,
   PartesDaAula,
   PlanoDasPartes,
@@ -195,14 +194,18 @@ export function ExploradorHome({
           <SuasCriacoes creations={creations} construtor={construtor} />
         </div>
         {primeiraVez ? null : (
-          <aside aria-label="Seu dia" className="flex flex-col gap-5 xl:w-[21.25rem] xl:shrink-0">
-            {inventor ? <MetaDoDiaCartao meta={numeros?.meta ?? null} /> : null}
-            <MissoesCartao missoes={missoes} />
-            {rankingShown ? <LigaCartao liga={liga} descida={construtor} /> : null}
-            {numeros?.mostrarDias ? (
-              <DiasCartao dias={numeros.dias} semana={numeros.semana} hoje={numeros.hoje} />
-            ) : null}
-          </aside>
+          // Marco C (C2): um cartão só, "Seu dia" (a sequência, as missões e a liga). No Inventor, a
+          // meta do dia em anel entra junto da sequência (decisão da dona, 12/12).
+          <SeuDia
+            dias={
+              numeros?.mostrarDias
+                ? { dias: numeros.dias, semana: numeros.semana, hoje: numeros.hoje }
+                : null
+            }
+            missoes={missoes}
+            liga={rankingShown ? liga : null}
+            meta={inventor ? (numeros?.meta ?? null) : null}
+          />
         )}
       </div>
     </div>
@@ -415,8 +418,8 @@ function PrimeiraVez({
           ferramenta="pinta"
           arte={
             <span className="grid size-full place-items-center">
-              <span className="fx-peca size-32" style={{ color: FAISCA_COR.pinta.cor }}>
-                <Palette className="size-16" aria-hidden />
+              <span className="fx-peca size-32">
+                <ToolArt tool="pinta" className="size-20" />
               </span>
             </span>
           }
@@ -501,8 +504,8 @@ function PrimeiraVezConstrutor({
           baixa
           arte={
             <span className="grid size-full place-items-center">
-              <span className="fx-peca size-24" style={{ color: FAISCA_COR.pinta.cor }}>
-                <Palette className="size-12" aria-hidden />
+              <span className="fx-peca size-24">
+                <ToolArt tool="pinta" className="size-16" />
               </span>
             </span>
           }
@@ -517,8 +520,8 @@ function PrimeiraVezConstrutor({
             baixa
             arte={
               <span className="grid size-full place-items-center">
-                <span className="fx-peca size-24" style={{ color: FAISCA_COR.pensa.cor }}>
-                  <Lightbulb className="size-12" aria-hidden />
+                <span className="fx-peca size-24">
+                  <ToolArt tool="pensa" className="size-16" />
                 </span>
               </span>
             }
@@ -607,7 +610,7 @@ function SuasCriacoes({
           className="ml-auto inline-flex min-h-11 items-center gap-1 font-black text-(--sz-action) text-lg"
         >
           {construtor ? 'Meu acervo' : 'Ver todas'}{' '}
-          <ChevronRight className="size-5" strokeWidth={3} aria-hidden />
+          <Pointer className="size-5" strokeWidth={2.5} aria-hidden />
         </Link>
       </div>
       <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-3">
@@ -633,11 +636,12 @@ export function Miniatura({ creation }: { creation: HomeCreation }) {
           <img src={creation.coverImageUrl} alt="" className="size-full bg-white object-contain" />
         ) : (
           <span className="grid size-full place-items-center bg-(--sz-surface-2)">
-            <span
-              className="fx-peca size-20 rounded-[1.4rem]"
-              style={{ color: FAISCA_COR[parte].cor }}
-            >
-              <Icone className="size-10" aria-hidden />
+            <span className="fx-peca size-20 rounded-[1.4rem]">
+              {creation.tool ? (
+                <ToolArt tool={creation.tool} className="size-12" />
+              ) : (
+                <Icone className="size-10" style={{ color: FAISCA_COR[parte].cor }} aria-hidden />
+              )}
             </span>
           </span>
         )}

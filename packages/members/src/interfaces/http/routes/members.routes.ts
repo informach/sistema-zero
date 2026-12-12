@@ -134,6 +134,7 @@ import {
   StudioSubmissionBody,
   StudioSubmissionParams,
   splitRequestedRefs,
+  TrackUnitChestParams,
   UnitChestParams,
   UsageHeartbeatBody,
   VacationBody,
@@ -860,6 +861,22 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           )
         },
         { params: UnitChestParams },
+      )
+      // Marco B (B5): o baú no fim de uma unidade da trilha (só a criança; todos os itens da
+      // unidade feitos; abre os baús dos módulos dos cursos dela e grava um por unidade e perfil).
+      // Na trilha sem unidades, a "Unidade 1" implícita tem o id da trilha.
+      .post(
+        '/band-tracks/:id/units/:unitId/chest/claim',
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().trackUnitChest(
+            gamificationActor(headers, 'kids'),
+            resolveCourseSession(headers),
+            params.id,
+            params.unitId,
+          )
+        },
+        { params: TrackUnitChestParams },
       )
       // Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco de missão
       // gated por estudio-completo. O service valida posse + playId no hub + não-self.

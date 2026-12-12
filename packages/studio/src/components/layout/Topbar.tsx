@@ -43,6 +43,7 @@ import {
   Modal,
 } from '#ui'
 import type { EditableStudioProject as Project } from '../../core/editableProject'
+import { javaScriptProject } from '../../core/editableProject'
 import { downloadProjectAsJSON, triggerDownload } from '../../export/download'
 import { flushProjectOperations } from '../../state/projectOperations'
 import { useProjectStore } from '../../state/projectStore'
@@ -149,6 +150,15 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
         has3DInProject: projectHas3DMaterials(s.project, false),
       })),
     )
+  // Cena Viva (C4, 12/12/2026): o jogo se controla pelo PALCO (Rodar, Parar e Começo moram nele).
+  // A barra de cima não repete "Rodar de novo" nem "Parar", e a única ação colorida dela é o
+  // Compartilhar. Um boolean só: a barra não re-renderiza a cada edição.
+  const cenaViva = useProjectStore(
+    (s) =>
+      javaScriptProject(s.project)?.installedExtensions?.some(
+        (extension) => extension.id === 'cena-viva',
+      ) ?? false,
+  )
   const isDirty = useProjectStore((s) => s.isDirty)
   const persistence = useStudioPersistence()
   const saveError = useProjectStore((s) => s.saveError)
@@ -583,7 +593,10 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
 
   return (
     <>
-      <header className={cn('sz-bar', tight && 'sz-bar--tight', compactBar && 'sz-bar--compact')}>
+      <header
+        className={cn('sz-bar', tight && 'sz-bar--tight', compactBar && 'sz-bar--compact')}
+        data-sz-cena-viva={cenaViva ? '' : undefined}
+      >
         <div className="sz-bar__start">
           {/* Esconder/mostrar o menu da comunidade (host): PRIMEIRO da barra, no canto mais
               perto do painel que ele controla, na receita compartilhada das ferramentas. */}
@@ -615,7 +628,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
             lugar de onde o jogo é posto para rodar. Sem prévia (o host desligou) não há centro: a
             direita vai à ponta pelo `.sz-bar__start + .sz-bar__end`. No celular o Rodar é o botão
             flutuante e o par embaixo do palco. */}
-        {config.preview && proLayoutTier(width) !== 'phone' ? (
+        {config.preview && proLayoutTier(width) !== 'phone' && !cenaViva ? (
           <div className="sz-bar__center">
             <ProRunControls iconOnly={iconOnly} />
           </div>

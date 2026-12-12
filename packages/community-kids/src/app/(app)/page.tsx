@@ -250,12 +250,15 @@ export default async function HomePage() {
         ) : (
           <>
             <header className="mb-6 flex flex-wrap items-center gap-4">
-              <span
-                aria-hidden
-                className="grid size-16 place-items-center rounded-2xl bg-(--sz-kids-amarelo)"
-              >
-                <KidsMascot expression="happy" className="size-12" />
-              </span>
+              {/* Marco C (C5): o Realizador não tem mascote nas páginas. */}
+              {band === 'realizador' ? null : (
+                <span
+                  aria-hidden
+                  className="grid size-16 place-items-center rounded-2xl bg-(--sz-kids-amarelo)"
+                >
+                  <KidsMascot expression="happy" className="size-12" />
+                </span>
+              )}
               <div className="min-w-0 flex-1">
                 <h1 className="sz-display text-3xl md:text-4xl">
                   Olá{greetName ? `, ${greetName}` : ''}!
@@ -364,12 +367,20 @@ async function ExploradorInicio(
 async function ArquitetoInicio(
   props: Omit<
     Parameters<typeof ArquitetoHome>[0],
-    'bandName' | 'gamification' | 'semana' | 'liga' | 'rankingShown' | 'retomada' | 'paraRetomar'
+    | 'bandName'
+    | 'gamification'
+    | 'semana'
+    | 'liga'
+    | 'rankingShown'
+    | 'missoes'
+    | 'retomada'
+    | 'paraRetomar'
   >,
 ) {
-  const [gamification, league, catalog, retomada, duvidas, testes] = await Promise.all([
+  const [gamification, league, missions, catalog, retomada, duvidas, testes] = await Promise.all([
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     getLeagueReadonly().catch(() => null),
+    getMissionsReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
     props.model.primary?.kind === 'course'
       ? retomadaDaAula(props.model.primary.href)
@@ -410,6 +421,7 @@ async function ArquitetoInicio(
   const semana: ArqSemana | null = g
     ? {
         xpSemana: liga?.entries.find((entry) => entry.isMe)?.weeklyXp ?? null,
+        diasSeguidos: g.streak.current,
         dias: g.streak.weekDays,
         hoje: hojeNaSemana(),
         mostrarDias: parentShowsStreak(g),
@@ -423,6 +435,7 @@ async function ArquitetoInicio(
       semana={semana}
       liga={liga}
       rankingShown={rankingShownFor(g)}
+      missoes={missions?.status === 200 ? (missions.body?.daily ?? []) : []}
       retomada={retomada}
       paraRetomar={paraRetomar}
     />

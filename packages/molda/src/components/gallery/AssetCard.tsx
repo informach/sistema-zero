@@ -19,7 +19,6 @@ import { memo } from 'react'
 import type { MoldaAssetSummary } from '../../core/assetSummary'
 import { COPY } from '../../core/copy'
 import type { GalleryPreviews } from '../../state/galleryPreviews'
-import { IconButton } from '../ui/Button'
 import { Copy, Pencil, Trash2 } from '../ui/icons'
 import { KindChip } from './kinds'
 import { ProgressiveThumb } from './ProgressiveThumb'
@@ -46,27 +45,47 @@ export const AssetCard = memo(function AssetCard({
 }: AssetCardProps): JSX.Element {
   const kindTitle = COPY.kinds[asset.kind].title
   const openLabel = COPY.a11y.assetCard(asset.name, kindTitle)
+  // As três ações num padrão só (C3, 12/12/2026): o ícone com o nome embaixo (`sz-tool-act`, o
+  // secundário da faixa). Na linha da tabela e do Visionário em diante fica só o ícone; o nome
+  // segue no nome acessível.
   const actionButtons = (
     <>
-      <IconButton
+      <button
+        type="button"
         aria-label={`${COPY.gallery.rename} ${asset.name}`}
+        title={COPY.gallery.rename}
         onClick={() => onRename(asset)}
+        className="sz-tool-act hover:bg-mld-border/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent"
       >
         <Pencil aria-hidden="true" className="size-4" />
-      </IconButton>
-      <IconButton
+        <span className="sz-tool-act__nome" aria-hidden="true">
+          {COPY.gallery.rename}
+        </span>
+      </button>
+      <button
+        type="button"
         aria-label={`${COPY.gallery.duplicate} ${asset.name}`}
+        title={COPY.gallery.duplicate}
         onClick={() => onDuplicate(asset)}
+        className="sz-tool-act hover:bg-mld-border/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent"
       >
         <Copy aria-hidden="true" className="size-4" />
-      </IconButton>
-      <IconButton
+        <span className="sz-tool-act__nome" aria-hidden="true">
+          {COPY.gallery.duplicate}
+        </span>
+      </button>
+      <button
+        type="button"
         aria-label={`${COPY.gallery.remove} ${asset.name}`}
+        title={COPY.gallery.remove}
         onClick={() => onRemove(asset)}
-        className="hover:text-mld-danger"
+        className="sz-tool-act sz-tool-act--perigo hover:bg-mld-border/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent"
       >
         <Trash2 aria-hidden="true" className="size-4" />
-      </IconButton>
+        <span className="sz-tool-act__nome" aria-hidden="true">
+          {COPY.gallery.remove}
+        </span>
+      </button>
     </>
   )
 

@@ -341,6 +341,8 @@ export const AvatarsBatchQuery = t.Object({
 export const MissionSlugParams = t.Object({ slug: AVATAR_SLUG })
 /** Baú de fim de unidade: o curso pelo slug, a unidade pelo id do módulo. */
 export const UnitChestParams = t.Object({ slug: SLUG, moduleId: UUID })
+/** Marco B (B5): o baú no fim de uma unidade da trilha. */
+export const TrackUnitChestParams = t.Object({ id: UUID, unitId: UUID })
 
 const ISO_DATE = t.String({ minLength: 10, maxLength: 10, pattern: '^\\d{4}-\\d{2}-\\d{2}$' })
 /** Corpo de `PUT /members/gamification/vacation` — janela (ou null/null p/ limpar). */

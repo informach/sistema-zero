@@ -49,6 +49,7 @@ export async function CreatorWorks({
                   itemId: z.string(),
                   name: z.string(),
                   deletedAt: z.string().nullable().optional(),
+                  thumb: z.string().nullable().optional(),
                 }),
                 z.object({ itemId: z.string(), deletedAt: z.string() }),
               ]),
@@ -128,8 +129,11 @@ export async function CreatorWorks({
                   viewerId={session.id}
                   tool={space.tool}
                   initialItems={items.flatMap((item) =>
-                    'name' in item ? [{ itemId: item.itemId, name: item.name }] : [],
+                    'name' in item
+                      ? [{ itemId: item.itemId, name: item.name, thumb: item.thumb ?? null }]
+                      : [],
                   )}
+                  grande={visual === 'faisca'}
                   nextCursor={space.response?.body?.nextCursor}
                   editorHref={available.includes(space.id) ? TOOL_SIGNATURE[space.id].href : null}
                   parameter={space.parameter}
@@ -150,7 +154,12 @@ export async function CreatorWorks({
               key={`${session.id}:boards`}
               viewerId={session.id}
               tool="pensa"
-              initialItems={boards.data.map((board) => ({ itemId: board.id, name: board.title }))}
+              initialItems={boards.data.map((board) => ({
+                itemId: board.id,
+                name: board.title,
+                thumb: board.thumb ?? null,
+              }))}
+              grande={visual === 'faisca'}
               editorHref={available.includes('pensa') ? '/pensa' : null}
               parameter="quadro"
             />

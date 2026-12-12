@@ -6,6 +6,7 @@ import {
   PensaBoardSaveSchema,
   type PensaBoardView,
   type PensaOpenQuestion,
+  pensaBoardThumb,
   pensaOpenQuestions,
 } from '@sistemazero/core/pensa'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -59,6 +60,7 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
             title: pensaBoards.title,
             revision: pensaBoards.revision,
             updatedAt: pensaBoards.updatedAt,
+            thumb: pensaBoards.thumb,
           })
           .from(pensaBoards)
           .where(and(scope(context), isNull(pensaBoards.deletedAt)))
@@ -215,6 +217,7 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
               revision: 1,
               requestId: input.requestId,
               document: input.document,
+              thumb: pensaBoardThumb(input.document),
               updatedAt: at,
             })
             .onConflictDoNothing()
@@ -256,6 +259,8 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
           .set({
             title: input.document.title,
             document: input.document,
+            // Marco C (C3b): a miniatura desenhada, gerada aqui do documento já conferido.
+            thumb: pensaBoardThumb(input.document),
             revision,
             requestId: input.requestId,
             updatedAt: at,
@@ -316,6 +321,7 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
             deletedAt: at,
             document: { version: 1, title: 'Quadro apagado', nodes: [], links: [] },
             title: 'Quadro apagado',
+            thumb: null,
           })
           .where(and(scope(context), eq(pensaBoards.id, id)))
           .returning({ id: pensaBoards.id })

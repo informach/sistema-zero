@@ -6,7 +6,6 @@ import {
   Box,
   Check,
   ChevronRight,
-  Flame,
   FlaskConical,
   GitCompareArrows,
   Lightbulb,
@@ -15,7 +14,6 @@ import {
   Play,
   Route,
   Target,
-  Trophy,
 } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -23,11 +21,11 @@ import { itemHref } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
 import { fromTrack } from '@/lib/course-return'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
-import { nextTier, tierInfo } from '@/lib/league-info'
-import type { GamificationMeView, LeagueMeView } from '@/lib/types'
+import type { GamificationMeView, LeagueMeView, MissionView } from '@/lib/types'
 import type { ParteDaAula } from '../explorador/explorador-parts'
 import { cenaComposta } from '../faisca/cena-art'
 import { HomeRetry } from '../home/home-retry'
+import { SeuDia } from '../home/seu-dia'
 import { ArqFaixa, ArqStats } from './arquiteto-parts'
 import { JaProgramou } from './ja-programou'
 import type { JaProgramouResposta } from './ja-programou-resposta'
@@ -42,13 +40,15 @@ export interface ArqRetomada {
 /** "Minha semana": XP da semana e os dias ativos (seg a dom), com a liga quando à mostra. */
 export interface ArqSemana {
   xpSemana: number | null
+  /** Os dias seguidos (a sequência). */
+  diasSeguidos: number
   dias: readonly boolean[] | undefined
   hoje: number
   mostrarDias: boolean
 }
 
-const DIAS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
-const DIAS_NOME = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo']
+const _DIAS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']
+const _DIAS_NOME = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo']
 
 /**
  * O Início do Arquiteto (13–14 anos, proposta visual de 11/12/2026, pranchas P1, P2 e T1).
@@ -67,6 +67,7 @@ export function ArquitetoHome({
   semana,
   liga,
   rankingShown,
+  missoes,
   retomada,
   trilha,
   desafio,
@@ -83,6 +84,8 @@ export function ArquitetoHome({
   semana: ArqSemana | null
   liga: LeagueMeView | null
   rankingShown: boolean
+  /** As missões do dia (Marco C, C2: o Arquiteto passa a ter, na lista compacta). */
+  missoes: readonly MissionView[]
   retomada: ArqRetomada
   trilha: LearnerTrackView | null
   desafio: LearnerTrackItemView | null
@@ -132,20 +135,23 @@ export function ArquitetoHome({
             {trilha ? <TrilhaAgora trilha={trilha} /> : null}
             <SuasCriacoes creations={creations} />
           </div>
-          <aside
-            aria-label="Sua semana"
-            className="flex flex-col gap-5 xl:w-[21.25rem] xl:shrink-0"
-          >
-            {semana ? (
-              <MinhaSemana
-                semana={semana}
-                liga={rankingShown ? liga : null}
-                placar={rankingShown}
-              />
-            ) : null}
+          <div className="flex flex-col gap-5 xl:w-[21.25rem] xl:shrink-0">
+            {/* Marco C (C2): "Sua semana" num cartão só: a semana, as missões e a liga. */}
+            <SeuDia
+              titulo="Sua semana"
+              arquiteto
+              dias={
+                semana?.mostrarDias
+                  ? { dias: semana.diasSeguidos, semana: semana.dias, hoje: semana.hoje }
+                  : null
+              }
+              xpSemana={semana?.xpSemana ?? null}
+              missoes={missoes}
+              liga={rankingShown ? liga : null}
+            />
             {liveSlot}
             {desafio ? <QuerIrAlem desafio={desafio} /> : null}
-          </aside>
+          </div>
         </div>
       )}
       <p className="font-bold text-(--sz-ink-muted) text-[0.9375rem] lg:hidden">
@@ -450,90 +456,6 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
           )
         })}
       </ul>
-    </section>
-  )
-}
-
-function MinhaSemana({
-  semana,
-  liga,
-  placar,
-}: {
-  semana: ArqSemana
-  liga: LeagueMeView | null
-  placar: boolean
-}) {
-  const ativos = semana.dias?.filter(Boolean).length ?? null
-  const tier = liga ? tierInfo(liga.tier) : null
-  const acima = liga ? nextTier(liga.tier) : null
-  return (
-    <section aria-labelledby="aq-semana" className="aq-carta flex flex-col gap-4 p-5">
-      <TituloCartao id="aq-semana" ver={placar ? <Ver href="/ranking">Ver o placar</Ver> : null}>
-        Minha semana
-      </TituloCartao>
-      <div className="flex gap-5">
-        {semana.xpSemana !== null ? (
-          <div className="aq-kpi">
-            <b className="text-(--sz-action)">{semana.xpSemana.toLocaleString('pt-BR')}</b>
-            <span>XP na semana</span>
-          </div>
-        ) : null}
-        {semana.mostrarDias && ativos !== null ? (
-          <div className="aq-kpi">
-            <b className="text-[#e8590c]">{ativos}</b>
-            <span>{ativos === 1 ? 'dia ativo' : 'dias ativos'}</span>
-          </div>
-        ) : null}
-      </div>
-      {semana.mostrarDias && semana.dias ? (
-        <ol aria-label="Dias da semana" className="m-0 flex list-none justify-between p-0">
-          {DIAS.map((dia, index) => {
-            const feito = semana.dias?.[index] === true
-            return (
-              <li
-                // biome-ignore lint/suspicious/noArrayIndexKey: os sete dias são fixos
-                key={index}
-                className="flex flex-col items-center gap-1"
-                aria-label={`${DIAS_NOME[index]}: ${feito ? 'ativo' : index > semana.hoje ? 'ainda não chegou' : 'sem atividade'}`}
-              >
-                <span
-                  aria-hidden
-                  className={cn(
-                    'grid size-[1.875rem] place-items-center rounded-full',
-                    feito ? 'bg-[#ff9600] text-white' : 'bg-(--chao-alt) text-[#b9c6d9]',
-                    index === semana.hoje && !feito && 'shadow-[inset_0_0_0_2px_#ff9600]',
-                  )}
-                >
-                  <Flame className="size-4" strokeWidth={2.25} />
-                </span>
-                <b aria-hidden className="text-(--sz-ink-muted) text-xs">
-                  {dia}
-                </b>
-              </li>
-            )
-          })}
-        </ol>
-      ) : null}
-      {liga && tier ? (
-        <div className="flex items-center gap-3 rounded-[0.875rem] bg-[#fff7dd] p-3">
-          <span
-            aria-hidden
-            className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#ffc02e] text-[#7a4a00] shadow-[inset_0_-4px_0_#b98100]"
-          >
-            <Trophy className="size-6" />
-          </span>
-          <div>
-            <p className="font-black">
-              Liga {tier.labelPt} · {liga.myPosition}º lugar
-            </p>
-            <p className="font-bold text-(--sz-ink-muted) text-sm">
-              {acima && liga.promotionCount > 0
-                ? `Os ${liga.promotionCount} primeiros sobem para ${tierInfo(acima).labelPt} no domingo.`
-                : 'A liga fecha no domingo.'}
-            </p>
-          </div>
-        </div>
-      ) : null}
     </section>
   )
 }

@@ -26,7 +26,7 @@ const QUADROS = [
   },
 ]
 
-function setup(band: AgeBand | null) {
+function setup(band: AgeBand | null, quadros: readonly unknown[] = QUADROS) {
   const paths: string[] = []
   const adapter: PensaHostAdapter = {
     viewerId: 'fixture',
@@ -37,7 +37,7 @@ function setup(band: AgeBand | null) {
     transport: {
       async request<T>(path: string): Promise<T> {
         paths.push(path)
-        if (path === '/boards') return QUADROS as T
+        if (path === '/boards') return quadros as T
         throw Error('offline')
       },
     },
@@ -94,10 +94,85 @@ describe('Pensa: a tela inicial por faixa', () => {
         .getAllByRole('listitem')
         .map((li) => li.querySelector('.sz-tool-row__name')?.textContent)
     expect(nomes()).toEqual(['Aventura', 'Castelo'])
-    fireEvent.change(screen.getByRole('combobox', { name: 'Ordenar' }), {
-      target: { value: 'antigos' },
-    })
+    // O "Ordenar" é a Escolha da faixa (C3): três botões, sem lista nativa.
+    expect(screen.queryByRole('combobox', { name: 'Ordenar' })).toBeNull()
+    fireEvent.click(
+      within(screen.getByRole('group', { name: 'Ordenar' })).getByRole('button', {
+        name: 'Mais antigos',
+      }),
+    )
     expect(nomes()).toEqual(['Castelo', 'Aventura'])
+  })
+
+  test('a galeria na casca comum das outras ferramentas (sz-tool-bands)', async () => {
+    setup('explorador')
+    await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
+    expect(document.querySelector('.pz-screen')?.className).toContain('sz-tool-bands')
+  })
+
+  test('Arquiteto: o cartão "Nova ideia" vira o ÚNICO começo, "+ Nova ideia"', async () => {
+    setup('arquiteto')
+    await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
+    const comecos = screen.getAllByRole('button', { name: /Nova ideia/ })
+    expect(comecos).toHaveLength(1)
+    expect(comecos[0]?.className).toContain('sz-tool-pill--primary')
+    expect(document.querySelector('.pz-board__new')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Abrir cópia de um quadro' })).toBeTruthy()
+  })
+
+  test('Visionário: o portfólio com a revisão guardada de cada quadro (dado da lista)', async () => {
+    setup('visionario')
+    await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
+    expect(document.querySelector('.sz-tool-grid--portfolio')).toBeTruthy()
+    expect(screen.getByText('1 versão')).toBeTruthy()
+    expect(screen.getByText('2 versões')).toBeTruthy()
+    expect(screen.queryByText('Publicado')).toBeNull()
+  })
+
+  test('Realizador: a tabela (Nome, Mudou e a versão) com o "Ordenar" na linha', async () => {
+    setup('realizador')
+    await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
+    const tabela = screen.getByRole('list', { name: 'Meus quadros' })
+    expect(within(tabela).getAllByRole('listitem')).toHaveLength(2)
+    expect(screen.getByRole('group', { name: 'Ordenar' })).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: /Nova ideia/ })).toHaveLength(1)
+  })
+
+  test('sem quadros: o estado vazio cita o único começo (Zappy até o Inventor, texto depois)', async () => {
+    setup('faisca', [])
+    await waitFor(() =>
+      expect(screen.queryByText('Toque em Guardar uma ideia e faça a primeira!') !== null).toBe(
+        true,
+      ),
+    )
+    expect(document.querySelector('.sz-tool-empty--zappy')).toBeTruthy()
+    expect(document.querySelector('.sz-tool-band-intro__zappy')).toBeNull()
+    cleanup()
+    setup('visionario', [])
+    await waitFor(() =>
+      expect(screen.queryByText('Crie o primeiro quadro em Nova ideia.') !== null).toBe(true),
+    )
+    expect(document.querySelector('.sz-tool-empty--zappy')).toBeNull()
+  })
+
+  test('Marco C (C3b): a miniatura desenhada do quadro em todas as faixas; sem ela, o ícone', async () => {
+    const miniatura =
+      'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E'
+    for (const band of [
+      'faisca',
+      'explorador',
+      'construtor',
+      'arquiteto',
+      'visionario',
+      'realizador',
+    ] as const) {
+      setup(band, [{ ...QUADROS[0], thumb: miniatura }, QUADROS[1]])
+      await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
+      const imagens = document.querySelectorAll('img[data-miniatura-do-quadro]')
+      expect([band, imagens.length]).toEqual([band, 1])
+      expect(imagens[0]?.getAttribute('src')).toBe(miniatura)
+      cleanup()
+    }
   })
 
   test('sem faixa: a galeria de sempre, com o cartão "Nova ideia"', async () => {

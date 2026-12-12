@@ -231,7 +231,8 @@ describe('CourseTrail', () => {
         (body) => body.style.paddingBottom === '0px',
       ),
     ).toBe(true)
-    expect(container.querySelectorAll('[data-trail-obstacle]')).toHaveLength(10)
+    // Marco B (B4): sem os baús na página do curso, só as 7 aulas são obstáculos.
+    expect(container.querySelectorAll('[data-trail-obstacle]')).toHaveLength(7)
     expect(container.querySelector('[data-trail-obstacle] .kids-balloon')).not.toBeNull()
   })
 

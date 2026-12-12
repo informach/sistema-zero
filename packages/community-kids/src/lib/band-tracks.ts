@@ -1,10 +1,11 @@
 import { AGE_BAND_DEFINITIONS, type AgeBand } from '@sistemazero/core/age-bands'
 import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
-import type {
-  LearnerChallengeItemView,
-  LearnerTrackItemView,
-  LearnerTracksView,
-  LearnerTrackView,
+import {
+  bandTrackLibraryProgress,
+  type LearnerChallengeItemView,
+  type LearnerTrackItemView,
+  type LearnerTracksView,
+  type LearnerTrackView,
 } from '@sistemazero/core/band-tracks'
 import { activityOrigin } from './activity-return'
 
@@ -41,6 +42,12 @@ export function areaName(slug: string | null, catalog: AgeBandsCatalog | null): 
  * revisão no ar.
  */
 export function itemHref(item: LearnerTrackItemView, from?: string): string | null {
+  if (item.kind === 'library') {
+    // A etapa biblioteca inteira (Marco B) abre a lista das atividades dela, dentro da trilha.
+    const trackId =
+      'trackId' in item && typeof item.trackId === 'string' ? item.trackId : trackOfOrigin(from)
+    return trackId ? libraryStepHref(trackId, item.id) : null
+  }
   if (item.kind === 'course')
     return item.slug ? `/cursos/${item.slug}${from ? `?de=${encodeURIComponent(from)}` : ''}` : null
   if (!item.activity) return null
@@ -53,12 +60,55 @@ export function itemHref(item: LearnerTrackItemView, from?: string): string | nu
   return `/bibliotecas/atividade/${item.id}?${query.toString()}`
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** A trilha do `?de=trilha-<id>` (a etapa biblioteca mora dentro de uma trilha). */
+function trackOfOrigin(from: string | undefined): string | null {
+  const id = from?.startsWith('trilha-') ? from.slice('trilha-'.length) : null
+  return id && UUID.test(id) ? id.toLowerCase() : null
+}
+
+/** A lista das atividades da etapa biblioteca inteira (Marco B); a volta é para a trilha. */
+export function libraryStepHref(trackId: string, libraryId: string): string {
+  return `/trilhas/${encodeURIComponent(trackId)}/biblioteca/${encodeURIComponent(libraryId)}`
+}
+
+/** Uma atividade de dentro da etapa biblioteca: abre pela revisão no ar e volta para a trilha. */
+export function libraryActivityHref(
+  trackId: string,
+  libraryId: string,
+  activity: { id: string; revisionId: string },
+): string {
+  const query = new URLSearchParams({
+    revisao: activity.revisionId,
+    biblioteca: libraryId,
+    de: `trilha-${trackId.toLowerCase()}`,
+  })
+  return `/bibliotecas/atividade/${encodeURIComponent(activity.id)}?${query.toString()}`
+}
+
+/** O estado de cada atividade dentro da etapa biblioteca: Feita, a de agora (Começar) e Ainda não. */
+export function libraryActivityStates(
+  library: NonNullable<LearnerTrackItemView['library']>,
+): ('feita' | 'agora' | 'ainda-nao')[] {
+  const next = library.activities.findIndex((activity) => !activity.done)
+  return library.activities.map((activity, index) =>
+    activity.done ? 'feita' : index === next ? 'agora' : 'ainda-nao',
+  )
+}
+
 export type ItemAction = 'Revisar' | 'Fazer de novo' | 'Continuar' | 'Começar'
 
 const aulas = (n: number) => (n === 1 ? '1 aula' : `${n} aulas`)
 
 /** A linha de cada item ("Curso · 2 de 4 aulas") e o que o botão faz. */
 export function itemStatus(item: LearnerTrackItemView): { line: string; action: ItemAction } {
+  if (item.kind === 'library') {
+    const library = item.library ?? { done: 0, total: 0 }
+    const line = `Biblioteca · ${bandTrackLibraryProgress(library.done, library.total)}`
+    if (item.done) return { line, action: 'Revisar' }
+    return { line, action: library.done > 0 ? 'Continuar' : 'Começar' }
+  }
   if (item.kind === 'activity')
     return item.done
       ? { line: 'Atividade · você já fez', action: 'Fazer de novo' }
@@ -151,4 +201,79 @@ export function alsoIn(
   return [...view.official, ...view.free, ...view.review]
     .filter((track) => track.id !== trackId && track.items.some((other) => other.id === item.id))
     .map((track) => track.name)
+}
+
+/**
+ * Marco B (B5): a unidade que começa neste item da trilha (para pôr o título dela antes), com a
+ * ordem e o total; `null` no meio da unidade ou sem unidades na leitura.
+ */
+export function unitStartingAt(
+  track: Pick<LearnerTrackView, 'units'>,
+  index: number,
+): { unit: NonNullable<LearnerTrackView['units']>[number]; order: number; total: number } | null {
+  const units = track.units ?? []
+  const order = units.findIndex((unit) => unit.start === index && unit.count > 0)
+  const unit = units[order]
+  return unit ? { unit, order, total: units.length } : null
+}
+
+/**
+ * Marco C (C1): as trilhas do Aprender numa lista só. A que está em andamento vem primeiro (e é a
+ * maior); sem nenhuma em andamento, a principal da faixa. As outras seguem na ordem do Members
+ * (as oficiais da faixa e depois as livres).
+ */
+export function aprenderTrilhas(view: LearnerTracksView): {
+  destaque: LearnerTrackView | null
+  demais: LearnerTrackView[]
+} {
+  const todas = [...view.official, ...view.free]
+  const emAndamento = todas.find((track) => track.done > 0 && track.done < track.total)
+  const principal = mainTrack(view)
+  const destaque =
+    emAndamento ??
+    (principal && principal.done < principal.total ? principal : null) ??
+    todas[0] ??
+    null
+  return { destaque, demais: todas.filter((track) => track.id !== destaque?.id) }
+}
+
+/** "A seguir: Sequências · biblioteca inteira" (`null` com a trilha toda feita). */
+export function proximaEtapa(track: Pick<LearnerTrackView, 'items'>): string | null {
+  const next = track.items.find((item) => !item.done)
+  if (!next) return null
+  return `A seguir: ${next.title}${next.kind === 'library' ? ' · biblioteca inteira' : ''}`
+}
+
+/** "3 de 6 etapas" (e "1 de 1 etapa"). */
+export function etapasLine(done: number, total: number): string {
+  return `${done} de ${total} ${total === 1 ? 'etapa' : 'etapas'}`
+}
+
+export interface AprenderDesafio {
+  readonly trackId: string
+  readonly trackName: string
+  readonly areaSlug: string | null
+  /** A faixa de onde o desafio vem (a seguinte). */
+  readonly band: AgeBand
+  readonly done: number
+  readonly total: number
+  readonly proxima: string | null
+}
+
+/**
+ * Marco C (C1): o desafio da faixa seguinte, o último cartão da lista do Aprender (um por trilha
+ * de origem). O Realizador não tem faixa seguinte: nada.
+ */
+export function aprenderDesafios(view: LearnerTracksView, band: AgeBand | null): AprenderDesafio[] {
+  const faixa = view.challenges?.band
+  if (!faixa || band === 'realizador') return []
+  return challengeGroups(view).map((group) => ({
+    trackId: group.trackId,
+    trackName: group.trackName,
+    areaSlug: group.areaSlug,
+    band: faixa,
+    done: group.items.filter((item) => item.done).length,
+    total: group.items.length,
+    proxima: proximaEtapa(group),
+  }))
 }

@@ -258,6 +258,37 @@ await runKidsComponentBrowser(
             verdict: 'PASS',
           })
         }
+        {
+          // Marco C (C1): o Aprender numa coluna só, nas 7 faixas: as trilhas em lista, o desafio
+          // por último (nenhum no Realizador) e "Para relembrar" no fim. Sem liga, missões, mapa
+          // ou o "Caminho/Lista" (ficam no Início e na página da trilha). Curso só aparece dentro de
+          // trilha: nem "Para todas as idades" nem "Seus outros cursos", mesmo com `allAges`.
+          await page.goto(`${origin}/aprender-mais?band=${band}`)
+          await page.getByRole('heading', { name: 'Para relembrar', exact: true }).waitFor()
+          for (const fora of ['Para todas as idades', 'Seus outros cursos'])
+            assert.equal(
+              await page.getByRole('heading', { name: fora, exact: true }).count(),
+              0,
+              `${band}: ${fora}`,
+            )
+          assert.equal(await page.getByText('Jogo da memória', { exact: true }).count(), 0)
+          const titulos = await page.locator('main h2').allTextContents()
+          assert.equal(titulos.at(-1), 'Para relembrar', `${band}: ${titulos.join(' | ')}`)
+          const desafio = page.getByText(/^Desafio · faixa /)
+          assert.equal(await desafio.count(), band === 'realizador' ? 0 : 1)
+          assert.equal(await page.getByRole('button', { name: 'Lista', exact: true }).count(), 0)
+          assert.equal(await page.getByText('Missões do dia').count(), 0)
+          assert.equal(await page.locator('main a[href="/bibliotecas"]').count(), 0)
+          assert.equal(
+            await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),
+            false,
+            `${band}/aprender-mais/${width}: horizontal overflow`,
+          )
+          await page.screenshot({
+            path: join(artifacts, `${band}-aprender-mais-${width}.png`),
+            fullPage: true,
+          })
+        }
         if (band === 'arquiteto') {
           // A trilha do Arquiteto começa na lista (prancha P4) e tem o mapa a um clique (P4b).
           await page.goto(`${origin}/trilha?band=arquiteto`)
@@ -273,27 +304,6 @@ await runKidsComponentBrowser(
             fullPage: true,
           })
           continue
-        }
-        if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
-          // O Aprender abaixo da trilha principal, no jeito da faixa (redesenho por faixa).
-          await page.goto(`${origin}/aprender-mais?band=${band}`)
-          for (const secao of [
-            'Mais trilhas da sua faixa',
-            'Para todas as idades',
-            'Para relembrar',
-            'Seus outros cursos',
-            'Atividades',
-          ])
-            await page.getByRole('heading', { name: secao, exact: true }).waitFor()
-          assert.equal(
-            await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),
-            false,
-            `${band}/aprender-mais/${width}: horizontal overflow`,
-          )
-          await page.screenshot({
-            path: join(artifacts, `${band}-aprender-mais-${width}.png`),
-            fullPage: true,
-          })
         }
         await page.goto(`${origin}/trilhas?band=${band}`)
         if (band === 'faisca' || band === 'explorador' || band === 'construtor') {
@@ -351,22 +361,28 @@ await runKidsComponentBrowser(
     await page.goBack()
     await page.locator('main[data-ready]').waitFor()
     await page.goto(`${origin}/perfil?band=realizador`)
-    await page.getByRole('checkbox', { name: 'Controles maiores' }).click()
+    // O interruptor é a linha inteira (o campo fica escondido para os olhos).
+    await page
+      .locator('label', { has: page.getByRole('switch', { name: 'Botões maiores' }) })
+      .click()
     await page.getByRole('status').filter({ hasText: 'Preferência guardada.' }).waitFor()
-    assert.equal(await page.getByRole('checkbox', { name: 'Controles maiores' }).isChecked(), true)
+    assert.equal(await page.getByRole('switch', { name: 'Botões maiores' }).isChecked(), true)
     assert.equal(await page.locator('html').getAttribute('data-sz-large-controls'), 'true')
     failPreference = true
-    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).click()
+    // O interruptor é a linha inteira (o campo fica escondido para os olhos).
+    await page
+      .locator('label', { has: page.getByRole('switch', { name: 'Menos movimento' }) })
+      .click()
     await page
       .getByRole('status')
       .filter({ hasText: 'Sua preferência anterior foi mantida' })
       .waitFor()
-    assert.equal(
-      await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).isChecked(),
-      false,
-    )
+    assert.equal(await page.getByRole('switch', { name: 'Menos movimento' }).isChecked(), false)
     failPreference = false
-    await page.getByRole('checkbox', { name: 'Menos movimento e animações' }).click()
+    // O interruptor é a linha inteira (o campo fica escondido para os olhos).
+    await page
+      .locator('label', { has: page.getByRole('switch', { name: 'Menos movimento' }) })
+      .click()
     await page.getByRole('status').filter({ hasText: 'Preferência guardada.' }).waitFor()
     assert.equal(await page.locator('html').getAttribute('data-sz-reduced-motion'), 'true')
     await page.screenshot({ path: join(artifacts, 'realizador-apoios-mobile.png'), fullPage: true })

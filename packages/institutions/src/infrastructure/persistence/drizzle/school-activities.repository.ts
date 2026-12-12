@@ -39,6 +39,7 @@ import type {
   ClassStudentRef,
   FamilySchoolRecord,
   FamilyThreadRecord,
+  LearnerHomeActivityRecord,
   MessagePage,
   MessageReader,
   NewActivityMessage,
@@ -1290,6 +1291,93 @@ export class DrizzleSchoolActivitiesSystemRepository implements SchoolActivities
         })
       }
       return out
+    })
+  }
+  /**
+   * Marco B (B3): as atividades abertas que o perfil recebeu nas matrículas ATIVAS (o filtro de
+   * AUTORIZAÇÃO é o perfil já conferido), com a escola, a turma, quem passou e os recados da
+   * professora que ele ainda não leu. As só de sala também vêm (a tela marca "Fazer na escola").
+   */
+  learnerHomeActivities(profileId: string, limit: number): Promise<LearnerHomeActivityRecord[]> {
+    return withStaff(this.db, async (tx) => {
+      const unread = sql<number>`(
+        select count(*)::int from ${assignmentMessages}
+        join ${assignmentThreads} on ${assignmentThreads.id} = ${assignmentMessages.threadId}
+        where ${assignmentThreads.assignmentId} = ${assignments.id}
+          and ${assignmentThreads.classEnrollmentId} = ${classEnrollments.id}
+          and ${assignmentMessages.authorKind} = 'professor'
+          and ${assignmentMessages.readByStudentAt} is null)`
+      const rows = await tx
+        .select({
+          row: assignments,
+          receivedAt: assignmentStudents.createdAt,
+          className: classes.name,
+          institutionName: institutions.name,
+          unread,
+        })
+        .from(classEnrollments)
+        .innerJoin(
+          assignmentStudents,
+          and(
+            eq(assignmentStudents.classEnrollmentId, classEnrollments.id),
+            eq(assignmentStudents.institutionId, classEnrollments.institutionId),
+          ),
+        )
+        .innerJoin(
+          assignments,
+          and(
+            eq(assignments.id, assignmentStudents.assignmentId),
+            eq(assignments.institutionId, assignmentStudents.institutionId),
+          ),
+        )
+        .innerJoin(
+          classes,
+          and(
+            eq(classes.id, classEnrollments.classId),
+            eq(classes.institutionId, classEnrollments.institutionId),
+          ),
+        )
+        .innerJoin(institutions, eq(institutions.id, classEnrollments.institutionId))
+        .where(
+          and(
+            eq(classEnrollments.profileId, profileId),
+            eq(classEnrollments.status, 'ativa'),
+            CLASS_ACTIVITY,
+            eq(assignments.status, 'ativa'),
+          ),
+        )
+        .orderBy(
+          sql`${assignments.dueAt} asc nulls last`,
+          desc(assignmentStudents.createdAt),
+          desc(assignments.id),
+        )
+        .limit(limit)
+      const seen = new Set<string>()
+      return rows.flatMap(({ row, receivedAt, className, institutionName, unread: count }) => {
+        if (seen.has(row.id)) return []
+        seen.add(row.id)
+        return [
+          {
+            activityId: row.id,
+            institutionName,
+            className,
+            content: {
+              kind: required(row.contentKind, 'content_kind'),
+              id: required(row.contentRefId, 'content_ref_id'),
+              revisionId: required(row.contentRevisionId, 'content_revision_id'),
+              title: required(row.contentTitle, 'content_title'),
+              parentId: required(row.contentParentId, 'content_parent_id'),
+              parentTitle: required(row.contentParentTitle, 'content_parent_title'),
+              number: row.contentNumber,
+            },
+            dueAt: iso(row.dueAt),
+            mayContinueAtHome: row.mayContinueAtHome,
+            teacherName: row.createdByName,
+            unreadMessages: Number(count ?? 0),
+            receivedAt: receivedAt.toISOString(),
+          },
+        ]
+      })
     })
   }
 }

@@ -1,13 +1,20 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import type { KidsPlatformPreferences } from '@sistemazero/core/kids-platform'
+import {
+  type ApoiosDeUso,
+  apoiosDeUso,
+  type KidsPlatformPreferences,
+} from '@sistemazero/core/kids-platform'
+import { avisarApoios, ouvirApoios } from '@sistemazero/member-shell/lib/apoios-evento'
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 
 interface Supports {
   band: AgeBand | null
   preferences: KidsPlatformPreferences | undefined
+  /** Os quatro apoios de uso já resolvidos (o guardado ou o padrão da faixa). */
+  apoios: ApoiosDeUso
   readOnly: boolean
   save: (patch: Omit<KidsPlatformPreferences, 'version'>) => Promise<void>
 }
@@ -27,8 +34,21 @@ export function PlatformSupports({
   children: ReactNode
 }) {
   const [preferences, setPreferences] = useState(initial)
-  const large = preferences?.largeControls === true
-  const reduced = preferences?.reducedMotion === true
+  const apoios = apoiosDeUso(preferences, band)
+  const large = apoios.largeControls
+  const reduced = apoios.reducedMotion
+  // Palavras e Ouvir só mexem na página quando a pessoa ESCOLHEU (o padrão de cada tela continua):
+  // desligar o Ouvir esconde o botão; sem escolha, nenhum Ouvir que já existe some.
+  const words = preferences?.words
+  const listen = preferences?.listen
+  // O menu das ferramentas gravou os apoios no mesmo perfil: a página segue, sem recarregar.
+  useEffect(
+    () =>
+      ouvirApoios(viewerId, (platform) =>
+        setPreferences((previous) => ({ ...previous, ...platform, version: 1 })),
+      ),
+    [viewerId],
+  )
   // A faixa na raiz do documento: as celebrações e as janelas abertas por cima da página ficam fora
   // do envoltório abaixo e também precisam do estilo da faixa (`[data-band="arquiteto"]`).
   useEffect(() => {
@@ -43,25 +63,37 @@ export function PlatformSupports({
     const root = document.documentElement
     root.dataset.szLargeControls = String(large)
     root.dataset.szReducedMotion = String(reduced)
+    // "Palavras junto aos ícones" e "Botão para ouvir" (12/12/2026): o CSS da plataforma os lê.
+    if (words === undefined) delete root.dataset.szPalavras
+    else root.dataset.szPalavras = String(words)
+    if (listen === undefined) delete root.dataset.szOuvir
+    else root.dataset.szOuvir = String(listen)
     window.dispatchEvent(new Event('sz-platform-supports'))
     return () => {
       delete root.dataset.szLargeControls
       delete root.dataset.szReducedMotion
+      delete root.dataset.szPalavras
+      delete root.dataset.szOuvir
       window.dispatchEvent(new Event('sz-platform-supports'))
     }
-  }, [large, reduced])
+  }, [large, reduced, words, listen])
   async function save(patch: Omit<KidsPlatformPreferences, 'version'>) {
     if (readOnly) throw new Error('Esta sessão permite apenas consulta.')
     await savePlatformPreference(viewerId, patch)
-    setPreferences((previous) => ({ ...previous, ...patch, version: 1 }))
+    const next: KidsPlatformPreferences = { ...preferences, ...patch, version: 1 }
+    setPreferences(next)
+    // As ferramentas abertas nesta página seguem a mesma escolha.
+    avisarApoios(viewerId, next)
   }
   return (
-    <Context.Provider value={{ band, preferences, readOnly, save }}>
+    <Context.Provider value={{ band, preferences, apoios, readOnly, save }}>
       <div
         className="contents"
         data-band={band ?? undefined}
         data-sz-large-controls={String(large)}
         data-sz-reduced-motion={String(reduced)}
+        data-sz-palavras={words === undefined ? undefined : String(words)}
+        data-sz-ouvir={listen === undefined ? undefined : String(listen)}
       >
         {children}
       </div>

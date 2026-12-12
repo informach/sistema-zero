@@ -412,6 +412,43 @@ describe('lote F: a escola do filho e a correção depois do bilhete', () => {
     ).toBe(401)
   })
 
+  test('Marco B: o "Para fazer" de casa só pela sessão da própria criança (ou suporte)', async () => {
+    const { server } = montar()
+    const path = '/institutions/learner/school-activities'
+    const crianca = {
+      'content-type': 'application/json',
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': PERFIL,
+      'x-auth-account-id': FAMILIA,
+      'x-auth-user-status': 'active',
+      'x-auth-kids-context': 'student',
+      'x-auth-kids-session-id': 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1',
+    }
+    const lida = await call(server, 'GET', path, crianca)
+    expect([lida.status, lida.cache]).toEqual([200, 'private, no-store'])
+    expect(lida.body?.activities).toEqual([])
+    expect(
+      (await call(server, 'GET', path, { ...crianca, 'x-auth-kids-context': 'support' })).status,
+    ).toBe(200)
+    // A conta adulta, o crachá da escola e outra conta não leem.
+    expect((await call(server, 'GET', path, conta)).status).toBe(401)
+    expect(
+      (
+        await call(server, 'GET', path, {
+          ...crianca,
+          'x-auth-kids-context': 'school',
+          'x-auth-kids-institution-id': A,
+        })
+      ).status,
+    ).toBe(401)
+    expect(
+      (await call(server, 'GET', path, { ...crianca, 'x-auth-account-id': MISSING })).status,
+    ).toBe(404)
+    expect(
+      (await call(server, 'GET', path, { ...crianca, 'x-internal-token': 'outro' })).status,
+    ).toBe(401)
+  })
+
   test('a correção: só a conta dona, nunca a sessão de suporte; sem o serviço do acesso, 502', async () => {
     const { activities, server } = montar()
     const synced: string[] = []

@@ -54,6 +54,44 @@ da cerca do SDK original (histórico). Lote de dono/perfil escolar502a359a98: fo
 5204e92ea0 e exige a divergência exata do dono; restaura os quatro arquivos em `finally` e
 só roda no GitHub. Ela não muda código publicado nem reintroduz a lógica anterior. Estado
 completo e matriz: `docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
+## As unidades da trilha e o baú da unidade (12/12/2026, Marco B, B5, migration 0328)
+
+- `editorial_track_units` (id estável vindo do editor, título 3–80, posição, `chest_xp`/`chest_coins`
+  os dois ou nenhum) e `editorial_track_items.unit_id` (nulo = a primeira unidade; FK `set null`).
+  Trilha sem unidades = "Unidade 1" implícita com o id da trilha (sem backfill). O repositório
+  apaga as unidades que saíram, guarda os ids das que ficam e recusa id de unidade de outra trilha
+  (`onConflictDoUpdate` com `setWhere` na trilha). `bandTrackUnitIssue` no serviço.
+- Leitura de quem aprende: `trackUnitGroups` (itens agrupados na ordem das unidades), `unitChestPlan`
+  e `unitChestView` (`learner-tracks.service.ts`); `units` só para a criança. `unitChest(actor,
+  session, trackId, unitId)` devolve o plano.
+- Abrir: `POST /members/band-tracks/:id/units/:unitId/chest/claim` →
+  `NativeOwnGamificationService.trackUnitChest`: os módulos de cada curso pelo `courseChest` (o
+  corpo do baú do módulo, `claimUnitChests`), depois `trackChest` (`track_chest`, sourceId = a
+  unidade). `track_chest` nos enums de XP e moedas (moedas no teto do dia). Missão `unit_complete`
+  = `unit_complete` + `track_chest`. Saíram as rotas do B4 (`/courses/:slug/chest/claim` e
+  `/band-tracks/:id/chest/claim`). `ClaimUnitChestService` (legado, sem rota) não é usado: o
+  caminho vivo do baú do módulo é o da gamificação nativa.
+- Testes: `tests/unit/track-chests.test.ts`, `tests/unit/learner-tracks.test.ts`,
+  `tests/unit/band-tracks.test.ts` e o caso B5 de `tests/db/band-track-library.test.ts` (opt-in).
+- **B6 (migration 0329):** `editorial_track_units.summary` (até 200, CHECK; vazio vira nulo) e
+  `animation` (jsonb, o `ModuleAnimation` do módulo do curso, conferido pelo contrato do core e lido
+  com `moduleAnimation`). Os dois vão para o Admin (`BandTrackUnitView`) e para a criança
+  (`LearnerTrackUnitView`, só quando existem); a "Unidade 1" implícita não tem. O patch sem
+  `units` conserva resumo e animação. ⚠️ As 0328/0329 deste ramo são regeradas na integração (a
+  staging tem a própria 0328).
+
+## A biblioteca inteira como etapa da trilha (12/12/2026, Marco B, migration 0328 refeita no B5)
+
+- `editorial_track_items.library_id` (kind `library`, CHECK dos três tipos, único por trilha). A
+  autoria aceita a biblioteca só no Kids e, na trilha com faixa, só com atividade no ar da faixa
+  (`itemRefs` devolve `liveBands`). A leitura de quem aprende (`DrizzleLearnerTrackReader`) traz as
+  atividades no ar da biblioteca na ordem do catálogo (criação, id), só as da faixa da trilha; a
+  etapa sem nenhuma some. `LearnerTracksService`: feita = todas feitas. Os prêmios de trilha
+  expandem a etapa nas atividades (`track-rewards.reader`). `activitiesWithoutTrack` (até 200) vai
+  na matriz para a aba "Atividades fora de trilha" do Admin; "fora" = nem solta, nem pela
+  biblioteca. Testes: `tests/unit/band-tracks.test.ts`, `tests/unit/learner-tracks.test.ts`,
+  `tests/db/band-track-library.test.ts` (opt-in).
+
 ## Resultados dos casos de teste e encerramento do sujeito (11/12/2026)
 
 `StudentTestRunsService` resolve a autoridade atual no Auth para toda leitura e gravação.

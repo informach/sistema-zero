@@ -35,6 +35,8 @@ export function ZappyStill({
       width={48}
       height={48}
       aria-hidden="true"
+      // A figura parada do Zappy: o Realizador (18+) não mostra mascote nas páginas (Marco C, C5).
+      data-zappy=""
       draggable={false}
       fetchPriority="low"
       className={cn('size-12 shrink-0 select-none object-contain', className)}

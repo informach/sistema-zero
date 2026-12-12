@@ -13,7 +13,8 @@ import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Spinner } from '@sistemazero/ui/spinner'
-import { useEffect, useState } from 'react'
+import { ChevronDown, LibraryBig, Plus, SquareArrowOutUpRight, Video } from 'lucide-react'
+import { useEffect, useId, useState } from 'react'
 import { activityErrorMessage, activityRequest } from '@/lib/activity-library'
 import { apiGet } from '@/lib/api'
 import { courseBandIssue, type TrackFormItem } from '@/lib/band-tracks-admin'
@@ -349,6 +350,234 @@ export function ActivityPickerDialog({
                     }
                   >
                     {inTrack ? 'Já está na trilha' : 'Acrescentar'}
+                  </Button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </div>
+    </Dialog>
+  )
+}
+
+const STEP_OPTIONS = [
+  {
+    kind: 'course',
+    title: 'Curso',
+    description: 'Um curso com aulas. Entra como uma etapa.',
+    Icon: Video,
+    tone: 'bg-[#1b5cf3]',
+  },
+  {
+    kind: 'activity',
+    title: 'Atividade',
+    description: 'Uma atividade de uma biblioteca, com revisão publicada.',
+    Icon: SquareArrowOutUpRight,
+    tone: 'bg-[#0b7a3e]',
+  },
+  {
+    kind: 'library',
+    title: 'Biblioteca inteira',
+    description:
+      'Todas as atividades de uma biblioteca, numa etapa só. A criança abre a etapa e vê as atividades em ordem.',
+    Icon: LibraryBig,
+    tone: 'bg-[#6b3fd1]',
+  },
+] as const
+
+/**
+ * "Adicionar etapa" (Marco B, prancha ADM-1): Curso, Atividade e Biblioteca inteira num menu só.
+ * Atividade e biblioteca são só das trilhas do Kids (o servidor também confere).
+ */
+export function AddStepMenu({
+  disabled,
+  withActivities,
+  onChoose,
+}: {
+  disabled: boolean
+  withActivities: boolean
+  onChoose: (kind: 'course' | 'activity' | 'library') => void
+}) {
+  const [open, setOpen] = useState(false)
+  const menuId = useId()
+  const options = STEP_OPTIONS.filter((option) => withActivities || option.kind === 'course')
+  return (
+    <div
+      className="relative"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setOpen(false)
+      }}
+    >
+      <Button
+        variant="outline"
+        disabled={disabled}
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <Plus aria-hidden />
+        Adicionar etapa
+        <ChevronDown aria-hidden />
+      </Button>
+      {open ? (
+        <ul
+          id={menuId}
+          aria-label="Tipo de etapa"
+          className="absolute right-0 z-20 mt-2 w-[22rem] space-y-1 rounded-2xl border border-border bg-card p-2 shadow-lg"
+        >
+          {options.map(({ kind, title, description, Icon, tone }) => (
+            <li key={kind}>
+              <button
+                type="button"
+                className="flex w-full items-start gap-3 rounded-xl p-3 text-left hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+                onClick={() => {
+                  setOpen(false)
+                  onChoose(kind)
+                }}
+              >
+                <span
+                  aria-hidden
+                  className={`grid size-9 shrink-0 place-items-center rounded-lg text-white ${tone}`}
+                >
+                  <Icon className="size-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-bold">{title}</span>
+                  <span className="block text-sm text-muted-foreground">{description}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  )
+}
+
+/**
+ * "Biblioteca inteira" (Marco B): a biblioteca entra como uma etapa só. Ao escolher, contamos as
+ * atividades com revisão no ar; numa trilha com faixa, o servidor confere ao salvar se alguma é
+ * da faixa da trilha (a criança vê só essas).
+ */
+export function LibraryPickerDialog({
+  trackBand,
+  exclude,
+  onClose,
+  onPick,
+}: {
+  trackBand: AgeBand | null
+  /** Os ids das bibliotecas que já são etapa da trilha. */
+  exclude: ReadonlySet<string>
+  onClose: () => void
+  onPick: (item: TrackFormItem) => void
+}) {
+  const [libraries, setLibraries] = useState<Load<ActivityLibraryView[]>>({ state: 'loading' })
+  const [checking, setChecking] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    loadAllCursorPages<ActivityLibraryView>('/libraries', controller.signal)
+      .then((data) =>
+        setLibraries({
+          state: 'ready',
+          data: data
+            .filter((library) => library.state !== 'archived')
+            .sort((a, b) => a.title.localeCompare(b.title, 'pt-BR')),
+        }),
+      )
+      .catch((err) => {
+        if (controller.signal.aborted) return
+        setError(activityErrorMessage(err))
+        setLibraries({ state: 'error' })
+      })
+    return () => controller.abort()
+  }, [])
+
+  const pick = async (library: ActivityLibraryView) => {
+    setChecking(library.id)
+    setError(null)
+    try {
+      const activities = await loadAllCursorPages<ActivityLibraryActivitySummary>(
+        `/libraries/${library.id}/activities`,
+        new AbortController().signal,
+      )
+      const live = activities.filter((activity) => activity.currentRevisionId !== null).length
+      if (live === 0) {
+        setError(`${library.title}: ainda não tem atividade com revisão publicada.`)
+        return
+      }
+      onPick({
+        kind: 'library',
+        id: library.id,
+        title: library.title,
+        state: library.state === 'published' ? 'live' : 'draft',
+        ageBand: null,
+        allAges: false,
+        challenge: false,
+        bandUnknown: trackBand !== null,
+        libraryActivities: live,
+      })
+    } catch (err) {
+      setError(
+        `Não conseguimos contar as atividades de ${library.title}. ${activityErrorMessage(err)}`,
+      )
+    } finally {
+      setChecking(null)
+    }
+  }
+
+  return (
+    <Dialog
+      open
+      onClose={onClose}
+      title="Adicionar biblioteca inteira"
+      description="A biblioteca entra como uma etapa só, com as atividades no ar na ordem dela. Numa trilha com faixa, a criança vê as atividades da faixa da trilha."
+      className="max-w-2xl"
+      footer={
+        <Button variant="outline" onClick={onClose}>
+          Fechar
+        </Button>
+      }
+    >
+      <div className="space-y-4">
+        {error ? (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        ) : null}
+        {libraries.state === 'loading' ? (
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Spinner /> Carregando as bibliotecas…
+          </p>
+        ) : libraries.state === 'error' ? null : libraries.data.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Nenhuma biblioteca para acrescentar.</p>
+        ) : (
+          <ul className="max-h-[50vh] divide-y divide-border overflow-y-auto">
+            {libraries.data.map((library) => {
+              const inTrack = exclude.has(library.id)
+              return (
+                <li key={library.id} className="flex items-center gap-3 py-2">
+                  <span className="min-w-0 flex-1">
+                    {library.title}
+                    {library.state === 'published' ? null : (
+                      <span className="block text-sm text-muted-foreground">
+                        Rascunho: a criança só vê depois de publicada.
+                      </span>
+                    )}
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={inTrack || checking !== null}
+                    onClick={() => void pick(library)}
+                  >
+                    {inTrack
+                      ? 'Já está na trilha'
+                      : checking === library.id
+                        ? 'Contando…'
+                        : 'Acrescentar'}
                   </Button>
                 </li>
               )

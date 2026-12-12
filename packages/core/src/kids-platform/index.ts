@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { type AgeBand, AgeBandSchema } from '../age-bands'
 
+export * from './apoios'
 export * from './learning'
 export * from './pages'
 export * from './preferences'

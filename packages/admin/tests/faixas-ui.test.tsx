@@ -26,6 +26,7 @@ Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', {
 })
 
 const replaced: string[] = []
+const pushed: string[] = []
 const nextNavigation = await import('next/navigation')
 mock.module('next/navigation', () => ({
   ...nextNavigation,
@@ -33,7 +34,7 @@ mock.module('next/navigation', () => ({
     back: () => {},
     forward: () => {},
     prefetch: () => {},
-    push: () => {},
+    push: (href: string) => pushed.push(href),
     refresh: () => {},
     replace: (href: string) => replaced.push(href),
   }),
@@ -47,6 +48,9 @@ const { MatrizClient } = await import('../src/app/admin/faixas/matriz/matriz-cli
 const { RecursosClient } = await import('../src/app/admin/faixas/recursos/recursos-client')
 const { CoberturaClient } = await import('../src/app/admin/faixas/cobertura/cobertura-client')
 const { TrackEditor } = await import('../src/app/admin/faixas/trilhas/track-editor')
+const { ForaDeTrilhaClient } = await import(
+  '../src/app/admin/faixas/fora-de-trilha/fora-de-trilha-client'
+)
 
 /** Faixas e trilhas no Admin (trilhas por faixa, U4: pranchas Adm-Faixas, Matriz, Trilha, Recursos e Cobertura). */
 
@@ -130,6 +134,36 @@ const matrix: BandTrackMatrixView = {
   itemsWithoutTrack: [
     { kind: 'course', id: LOOSE, title: 'Corrida Infinita', ageBand: 'construtor' },
     { kind: 'course', id: NOBAND, title: 'Escudo temporário', ageBand: null },
+  ],
+  activitiesWithoutTrack: [
+    {
+      kind: 'activity',
+      id: id(20),
+      title: 'Placar com vidas',
+      libraryId: id(30),
+      libraryTitle: 'Regras de jogo',
+      ageBand: 'construtor',
+      publishedAt: '2027-02-24T15:00:00.000Z',
+    },
+    {
+      kind: 'activity',
+      id: id(21),
+      title: 'Desenho com simetria',
+      libraryId: id(31),
+      libraryTitle: 'Arte com regras',
+      ageBand: null,
+      publishedAt: '2027-02-20T15:00:00.000Z',
+    },
+    {
+      kind: 'library',
+      id: id(30),
+      title: 'Regras de jogo',
+      libraryId: id(30),
+      libraryTitle: 'Regras de jogo',
+      ageBand: 'construtor',
+      publishedAt: '2027-02-01T15:00:00.000Z',
+      activities: 12,
+    },
   ],
 }
 
@@ -622,7 +656,114 @@ describe('Editar trilha', () => {
     expect(text()).toContain('Só leitura')
     expect(input('#trilha-nome')?.disabled).toBe(true)
     expect(button('Publicar alterações') === undefined).toBe(true)
-    expect(button('Acrescentar curso')?.disabled).toBe(true)
+    expect(button('Adicionar etapa')?.disabled).toBe(true)
+    await act(async () => root.unmount())
+  })
+})
+
+describe('Biblioteca inteira e atividades fora de trilha (Marco B)', () => {
+  test('"Adicionar etapa" tem Curso, Atividade e Biblioteca inteira', async () => {
+    const root = await mount(<TrackEditor trackId={TRACK} currentRole="admin" />)
+    await click(button('Adicionar etapa'))
+    const options = [...document.querySelectorAll('[aria-label="Tipo de etapa"] button')].map(
+      (el) => el.querySelector('span span')?.textContent,
+    )
+    expect(options).toEqual(['Curso', 'Atividade', 'Biblioteca inteira'])
+    await act(async () => root.unmount())
+  })
+
+  test('"Pôr numa trilha" da biblioteca inteira entra no fim com o número de atividades', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      `/admin/faixas/trilhas/${TRACK}?acrescentar=library:${id(30)}`,
+    )
+    const root = await mount(
+      <TrackEditor trackId={TRACK} currentRole="admin" append={`library:${id(30)}`} />,
+    )
+    expect(text()).toContain('Regras de jogo')
+    expect(text()).toContain('Biblioteca inteira · 12 atividades publicadas')
+    await act(async () => root.unmount())
+  })
+
+  test('a lista: abas, filtros e o diálogo com as trilhas da faixa', async () => {
+    pushed.length = 0
+    const root = await mount(<ForaDeTrilhaClient currentRole="admin" />)
+    expect(text()).toContain('Atividades (2)')
+    expect(text()).toContain('Bibliotecas inteiras (1)')
+    expect(text()).toContain('Placar com vidas')
+    expect(text()).toContain('sem faixa ainda')
+    expect(text().includes('12 atividades')).toBe(false)
+    await click(
+      [...document.querySelectorAll('[role="tab"]')].find((el) =>
+        el.textContent?.startsWith('Bibliotecas'),
+      ) ?? null,
+    )
+    expect(text()).toContain('12 atividades')
+    expect(text().includes('Placar com vidas')).toBe(false)
+    await click(button('Pôr numa trilha'))
+    expect(text()).toContain('Pôr numa trilha: Regras de jogo')
+    await click(button('Escolher'))
+    expect(pushed).toEqual([`/admin/faixas/trilhas/${TRACK}?acrescentar=library%3A${id(30)}`])
+    await act(async () => root.unmount())
+  })
+})
+
+describe('as unidades da trilha (Marco B, B5)', () => {
+  test('nova unidade, renomear, mover item, prêmio próprio e o PATCH com unidades e itens', async () => {
+    const root = await mount(<TrackEditor trackId={TRACK} currentRole="admin" />)
+    // Sem unidades, a "Unidade 1" implícita com os itens de antes.
+    expect(text()).toContain('Unidade 1')
+    await click(button('Nova unidade'))
+    const titulos = [...document.querySelectorAll<HTMLInputElement>('input[id^="unidade-titulo-"]')]
+    expect(titulos.map((el) => el.value)).toEqual(['Unidade 1', 'Unidade 2'])
+    // Mover o segundo item para a Unidade 2.
+    const mover = document.querySelector<HTMLSelectElement>(
+      '[aria-label="Unidade de Patrulha Espacial"]',
+    )
+    const segunda = titulos[1]?.id.replace('unidade-titulo-', '') ?? ''
+    await act(async () => {
+      if (!mover) throw new Error('sem seletor')
+      mover.value = segunda
+      mover.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    await settle()
+    // O baú da última unidade é o baú da trilha; prêmio próprio.
+    expect(text()).toContain('Baú da trilha (fim da última unidade)')
+    await click(document.querySelector(`#bau-padrao-${segunda}`))
+    expect(input(`#bau-xp-${segunda}`)?.value).toBe('60')
+    calls.length = 0
+    await click(button('Publicar alterações'))
+    const patch = calls.find((call) => call.method === 'PATCH')?.body as {
+      units?: { id: string; title: string; chest: unknown }[]
+      items?: { id: string; unit?: string }[]
+    }
+    expect(patch?.units?.map((unit) => [unit.title, unit.chest])).toEqual([
+      ['Unidade 1', null],
+      ['Unidade 2', { xp: 60, coins: 35 }],
+    ])
+    expect(patch?.items?.map((item) => item.unit)).toEqual([patch?.units?.[0]?.id, segunda])
+    await act(async () => root.unmount())
+  })
+})
+
+describe('o resumo e a animação da unidade (Marco B, B6)', () => {
+  test('resumo vai no PATCH; o envio da animação fica em cada unidade', async () => {
+    const root = await mount(<TrackEditor trackId={TRACK} currentRole="admin" />)
+    await click(button('Nova unidade'))
+    const resumos = [...document.querySelectorAll<HTMLInputElement>('input[id^="unidade-resumo-"]')]
+    expect(resumos).toHaveLength(2)
+    expect(document.querySelectorAll('input[id^="unidade-animacao-"]')).toHaveLength(2)
+    await setValue(resumos[0] ?? null, 'Mover o herói e contar pontos.')
+    calls.length = 0
+    await click(button('Publicar alterações'))
+    const patch = calls.find((call) => call.method === 'PATCH')?.body as {
+      units?: { summary: string | null; animation: unknown }[]
+    }
+    expect(patch?.units?.map((unit) => [unit.summary, unit.animation])).toEqual([
+      ['Mover o herói e contar pontos.', null],
+      [null, null],
+    ])
     await act(async () => root.unmount())
   })
 })

@@ -25,6 +25,9 @@ export function kidsMayAccess(
   // leitura também é barrado no `impersonation-write`). Sair é o logout público, que revoga a
   // família. Os serviços conferem de novo a sessão e a autorização.
   if (claim.kind === 'support' && method !== 'GET') return false
+  // Marco B (B3): o "Para fazer" de casa lê as atividades da escola da própria criança (só o GET
+  // exato; o resto de `/institutions/*` segue fechado à sessão de casa).
+  if (pathname === LEARNER_SCHOOL_ACTIVITIES) return method === 'GET'
   if (pathname.toLowerCase().startsWith('/arquipelago/equipe/')) return false
   // Rotas com nome histórico /internal que já são APIs JWT do aluno.
   // Os serviços continuam validando visibilidade, posse e direito de publicar.
@@ -98,6 +101,8 @@ export function kidsMayAccess(
   )
 }
 
+/** Marco B (B3): as atividades da escola no "Para fazer" de casa (só `GET`). */
+const LEARNER_SCHOOL_ACTIVITIES = '/institutions/learner/school-activities'
 const SCHOOL_ACTIVITY = '/institutions/school-student/activities'
 /** Trilhas por faixa (G1b): o ranking da turma do aluno (só `GET`; a turma é a da matrícula ativa). */
 const SCHOOL_CLASS_RANKING = '/institutions/school-student/class-ranking'
