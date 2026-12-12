@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "courseSlug": "educacao-financeira-realizador-educadores",
+  "learner": "child",
+  "lessonFiles": [
+    "aula-1.manifesto.json",
+    "aula-2.manifesto.json",
+    "aula-3.manifesto.json",
+    "aula-4.manifesto.json",
+    "aula-5.manifesto.json",
+    "aula-6.manifesto.json",
+    "aula-7.manifesto.json",
+    "aula-8.manifesto.json",
+    "aula-9.manifesto.json",
+    "aula-10.manifesto.json",
+    "aula-11.manifesto.json",
+    "aula-12.manifesto.json",
+    "aula-13.manifesto.json",
+    "aula-14.manifesto.json",
+    "aula-15.manifesto.json",
+    "aula-16.manifesto.json",
+    "aula-17.manifesto.json",
+    "aula-18.manifesto.json",
+    "aula-19.manifesto.json",
+    "aula-20.manifesto.json"
+  ]
+}

@@ -276,7 +276,7 @@ Uma instituição é supervisora, e outra oferece um produto financeiro. Exercem
 TR significa Taxa Referencial; CDI e IPCA têm outras funções.
 
 **Situação 2:** TR significa Taxa Referencial; CDI e IPCA têm outras funções.
-Um anúncio informa 110%do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%? Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.
+Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%? Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.
 
 **Observar:** Conservar a diferença de função ou condição ensinada. Usar os dados do caso, com quadro disponível no estudo. Aceitar demonstração ou fala sem exigir memorização de siglas.
 
@@ -379,3 +379,23 @@ O retorno de uma participação pode envolver variação de preço e distribuiç
 Uma empresa distribuiu resultado uma vez. Isso permite prometer um pagamento igual todo mês? Não. A distribuição observada não é promessa de pagamento fixo futuro.
 
 **Observar:** Conservar a diferença de função ou condição ensinada. Usar os dados do caso, com quadro disponível no estudo. Aceitar demonstração ou fala sem exigir memorização de siglas.
+
+## Poupança: cenário, referência e período
+
+**Situação 1:** Colocar taxas e condições no mesmo período antes de comparar.
+Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas.
+
+**Situação 2:** Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas.
+Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas.
+
+**Observar:** Usar a regra e os dados do caso. Distinguir referência, período ou agrupamento; não repetir só o número.
+
+## FGC: somar créditos e considerar os limites
+
+**Situação 1:** Restam R$ 100.000 na janela global informada; o teto ordinário não cria uma janela nova.
+R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.
+
+**Situação 2:** R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.
+R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.
+
+**Observar:** Usar a regra e os dados do caso. Distinguir referência, período ou agrupamento; não repetir só o número.

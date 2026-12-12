@@ -401,7 +401,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## A referência de uma regra
 
 ### Situação 1
-Um anúncio informa 110%do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?
+Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?
 
 - A. TR é o nome de uma empresa de energia.
 - B. Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.

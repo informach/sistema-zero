@@ -111,36 +111,36 @@ Duas coleções têm 120 e 240 itens. Separamos metade de cada uma. Qual compara
 ## Desconto, aumento e nova base
 
 ### Situação 1
-Um item deR$ 100,00 aumenta 20% e depois recebe 20%de desconto sobre o novo preço. Quanto custa ao final?
+Um item de R$ 100,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?
 
 Resposta: __________ reais
 
 ### Situação 2
-Um item deR$ 200,00 aumenta 20% e depois recebe 20%de desconto sobre o novo preço. Quanto custa ao final?
+Um item de R$ 200,00 aumenta 20% e depois recebe 20% de desconto sobre o novo preço. Quanto custa ao final?
 
 Resposta: __________ reais
 
 ## O valor inicial como referência
 
 ### Situação 1
-Um capital chegou aR$ 130,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?
+Um capital chegou a R$ 130,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?
 
 Resposta: __________ reais
 
 ### Situação 2
-Um capital chegou aR$ 260,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?
+Um capital chegou a R$ 260,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?
 
 Resposta: __________ reais
 
 ## Quando os juros entram na base
 
 ### Situação 1
-Um capital chegou aR$ 133,10 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?
+Um capital chegou a R$ 133,10 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?
 
 Resposta: __________ reais
 
 ### Situação 2
-Um capital chegou aR$ 266,20 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?
+Um capital chegou a R$ 266,20 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?
 
 Resposta: __________ reais
 
@@ -161,12 +161,12 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## O mesmo dinheiro compra a mesma coisa?
 
 ### Situação 1
-No mesmo período, o saldo líquido rende 10%e a inflação é 5%. Qual é o ganho real, em porcentagem, arredondado a duas casas?
+No mesmo período, o saldo líquido rende 10% e a inflação é 5%. Qual é o ganho real, em porcentagem, arredondado a duas casas?
 
 Resposta: __________ porcentagem
 
 ### Situação 2
-No mesmo período, o saldo líquido rende 12%e a inflação é 6%. Qual é o ganho real, em porcentagem, arredondado a duas casas?
+No mesmo período, o saldo líquido rende 12% e a inflação é 6%. Qual é o ganho real, em porcentagem, arredondado a duas casas?
 
 Resposta: __________ porcentagem
 
@@ -243,18 +243,18 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## CDI, IPCA e comparações de rendimento
 
 ### Situação 1
-Uma aplicação rende 100%de uma referência. O valor dessa referência no futuro não foi informado. O que sabemos?
+Uma aplicação rende 100% de uma referência. O valor dessa referência no futuro não foi informado. O que sabemos?
 
 - A. A regra é conhecida, mas o rendimento nominal futuro depende da referência.
-- B. O retorno futuro é exatamente 100%do capital.
+- B. O retorno futuro é exatamente 100% do capital.
 - C. O retorno não tem regra contratada.
 
 ### Situação 2
-Uma aplicação rende 110%de uma referência. O valor dessa referência no futuro não foi informado. O que sabemos?
+Uma aplicação rende 110% de uma referência. O valor dessa referência no futuro não foi informado. O que sabemos?
 
 - A. O retorno não tem regra contratada.
 - B. A regra é conhecida, mas o rendimento nominal futuro depende da referência.
-- C. O retorno futuro é exatamente 110%do capital.
+- C. O retorno futuro é exatamente 110% do capital.
 
 ## Poupar é uma ação; poupança é um produto
 
@@ -345,12 +345,12 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Ganhar reais e ganhar poder de compra
 
 ### Situação 1
-No mesmo período, o saldo líquido rende 10%e a inflação é 5%. Qual é o ganho real, em porcentagem, arredondado a duas casas?
+No mesmo período, o saldo líquido rende 10% e a inflação é 5%. Qual é o ganho real, em porcentagem, arredondado a duas casas?
 
 Resposta: __________ porcentagem
 
 ### Situação 2
-No mesmo período, o saldo líquido rende 12%e a inflação é 6%. Qual é o ganho real, em porcentagem, arredondado a duas casas?
+No mesmo período, o saldo líquido rende 12% e a inflação é 6%. Qual é o ganho real, em porcentagem, arredondado a duas casas?
 
 Resposta: __________ porcentagem
 
@@ -413,7 +413,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## A referência de uma regra
 
 ### Situação 1
-Um anúncio informa 110%do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?
+Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?
 
 - A. Todo percentual mede inflação.
 - B. Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.
@@ -561,5 +561,33 @@ Uma empresa distribuiu resultado uma vez. Isso permite prometer um pagamento igu
 
 ### Situação 2
 Mude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.
+
+Resposta por fala, desenho, demonstração ou escrita.
+
+## Poupança: cenário, referência e período
+
+### Situação 1
+Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes da mensalização e da TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?
+
+- A. Colocar taxas e condições no mesmo período antes de comparar.
+- B. Somar as duas taxas e atribuir o resultado a qualquer poupança.
+- C. Comparar só os números, pois o símbolo % elimina a diferença de período.
+
+### Situação 2
+Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.
+
+Resposta por fala, desenho, demonstração ou escrita.
+
+## FGC: somar créditos e considerar os limites
+
+### Situação 1
+Num exercício sobre a mesma janela de quatro anos ainda em curso, uma pessoa já recebeu R$ 900.000 de indenizações computáveis no teto global de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?
+
+- A. Os R$ 250.000 sempre são somados sem considerar indenizações anteriores.
+- B. Restam R$ 100.000 na janela global informada; o teto ordinário não cria uma janela nova.
+- C. Cada novo produto reinicia automaticamente os quatro anos e o milhão.
+
+### Situação 2
+Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.
 
 Resposta por fala, desenho, demonstração ou escrita.

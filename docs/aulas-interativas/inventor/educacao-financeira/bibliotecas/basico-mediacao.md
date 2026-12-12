@@ -234,8 +234,8 @@ Retorno considera variação de preço e distribuições, quando houver. Observe
 
 ## Bolsa, índices e diferentes fundos
 
-**Situação 1:** B 3 é a instituição; Ibovespa é um índice.
-B 3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.
+**Situação 1:** B3 é a instituição; Ibovespa é um índice.
+B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.
 
 **Situação 2:** É preciso conhecer os ativos de um fundo, não apenas seu nome.
 É preciso conhecer os ativos de um fundo, não apenas seu nome. Observe a função dos termos e as condições da situação.
@@ -381,3 +381,23 @@ O retorno de uma participação pode envolver variação de preço e distribuiç
 Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total? Não. É necessário incluir a distribuição recebida.
 
 **Observar:** Conservar a diferença de função ou condição ensinada. Usar os dados do caso, com quadro disponível no estudo. Aceitar demonstração ou fala sem exigir memorização de siglas.
+
+## Poupança: cenário, referência e período
+
+**Situação 1:** A: 0,5% ao mês. B: 70% da meta anual, mensalizada.
+O limite é a meta de 8,5% ao ano: acima dele, a parcela adicional é 0,5% ao mês; até ele, a referência adicional é 70% da meta anual, mensalizada. A TR compõe a remuneração.
+
+**Situação 2:** O limite é a meta de 8,5% ao ano: acima dele, a parcela adicional é 0,5% ao mês; até ele, a referência adicional é 70% da meta anual, mensalizada. A TR compõe a remuneração.
+O limite é a meta de 8,5% ao ano: acima dele, a parcela adicional é 0,5% ao mês; até ele, a referência adicional é 70% da meta anual, mensalizada. A TR compõe a remuneração.
+
+**Observar:** Usar a regra e os dados do caso. Distinguir referência, período ou agrupamento; não repetir só o número.
+
+## FGC: somar créditos e considerar os limites
+
+**Situação 1:** Não. Os créditos elegíveis do mesmo conglomerado são somados para esse limite.
+O limite ordinário é por CPF ou CNPJ, por instituição ou conglomerado, somando créditos elegíveis. Há ainda teto global; cobertura não significa resgate imediato nem proteção de qualquer ativo.
+
+**Situação 2:** O limite ordinário é por CPF ou CNPJ, por instituição ou conglomerado, somando créditos elegíveis. Há ainda teto global; cobertura não significa resgate imediato nem proteção de qualquer ativo.
+O limite ordinário é por CPF ou CNPJ, por instituição ou conglomerado, somando créditos elegíveis. Há ainda teto global; cobertura não significa resgate imediato nem proteção de qualquer ativo.
+
+**Observar:** Usar a regra e os dados do caso. Distinguir referência, período ou agrupamento; não repetir só o número.

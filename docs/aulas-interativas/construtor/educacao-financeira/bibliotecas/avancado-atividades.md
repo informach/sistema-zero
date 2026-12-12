@@ -111,12 +111,12 @@ Duas coleções têm 120 e 240 itens. Separamos metade de cada uma. Qual compara
 ## Desconto, aumento e nova base
 
 ### Situação 1
-Um item deR$ 100,00 aumenta 10% e depois recebe 10%de desconto sobre o novo preço. Quanto custa ao final?
+Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?
 
 Resposta: __________ reais
 
 ### Situação 2
-Um item deR$ 200,00 aumenta 10% e depois recebe 10%de desconto sobre o novo preço. Quanto custa ao final?
+Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?
 
 Resposta: __________ reais
 
@@ -397,7 +397,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## A referência de uma regra
 
 ### Situação 1
-Um anúncio informa 110%do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?
+Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?
 
 - A. Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.
 - B. TR é o nome de uma empresa de energia.

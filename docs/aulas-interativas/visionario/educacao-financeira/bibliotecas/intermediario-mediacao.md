@@ -375,3 +375,23 @@ O retorno de uma participação pode envolver variação de preço e distribuiç
 Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total? Não. É necessário incluir a distribuição recebida.
 
 **Observar:** Conservar a diferença de função ou condição ensinada. Usar os dados do caso, com quadro disponível no estudo. Aceitar demonstração ou fala sem exigir memorização de siglas.
+
+## Poupança: cenário, referência e período
+
+**Situação 1:** 5.6
+70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.
+
+**Situação 2:** 70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.
+70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.
+
+**Observar:** Usar a regra e os dados do caso. Distinguir referência, período ou agrupamento; não repetir só o número.
+
+## FGC: somar créditos e considerar os limites
+
+**Situação 1:** 250000
+Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.
+
+**Situação 2:** Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.
+Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.
+
+**Observar:** Usar a regra e os dados do caso. Distinguir referência, período ou agrupamento; não repetir só o número.

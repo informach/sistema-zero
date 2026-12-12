@@ -89,7 +89,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Guardar para depois
 
 ### Situação 1
-A personagem quer guardar 2 fichas. Qual imagem deve escolher?
+A personagem quer guardar 2 fichas para usar depois. Qual escolha faz isso?
 
 - A. Duas fichas separadas para depois.
 - B. As duas fichas gastas e ainda contadas como guardadas.
@@ -103,7 +103,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Quando vou precisar?
 
 ### Situação 1
-Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?
+A caixa A abre hoje; B abre após 3 rodadas. A personagem precisa após 4 rodadas. Saber apenas esses prazos basta para decidir?
 
 - A. Sim; a caixa B passa a ser sempre a melhor.
 - B. Sim; a maior promessa elimina qualquer cuidado.

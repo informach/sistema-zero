@@ -1,443 +1,3 @@
-[engaging, energetic, conversational voice] Há 5 fichas. Uma escolha custa 3 e outra custa 4. É possível fazer as duas sem receber mais?
-
-[long pause]
-
-[engaging, energetic, conversational voice] As escolhas usam o mesmo grupo de 5. Somar os custos mostra que faltam 2.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Há 5 fichas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Uma escolha custa 3 e outra custa 4.
-
-[long pause]
-
-[engaging, energetic, conversational voice] É possível fazer as duas sem receber mais?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Agora havia seis fichas e duas foram usadas. Mostre o que ficou.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Separe as duas usadas e conte ou pareie as quatro que ficaram.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Agora havia seis fichas e duas foram usadas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre o que ficou.
-
-[long pause]
-
-[engaging, energetic, conversational voice] O desenho mostra um cartão e uma conta vazia. Só ter o cartão significa ter dinheiro de presente?
-
-[long pause]
-
-[engaging, energetic, conversational voice] O cartão não é uma fonte ilimitada de recursos.
-
-[long pause]
-
-[engaging, energetic, conversational voice] O desenho mostra um cartão e uma conta vazia.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Só ter o cartão significa ter dinheiro de presente?
-
-[long pause]
-
-[engaging, energetic, conversational voice] A conta desenhada tem cinco fichas. Um pagamento usa duas. Mostre a conta depois.
-
-[long pause]
-
-[engaging, energetic, conversational voice] O pagamento retirou duas das cinco, deixando três.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A conta desenhada tem cinco fichas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Um pagamento usa duas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre a conta depois.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A personagem tem proteção e guardou fichas para um brinquedo. Pode ser uma escolha diferente da anterior?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Desejos podem ser planejados; o contexto muda a prioridade.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A personagem tem proteção e guardou fichas para um brinquedo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Pode ser uma escolha diferente da anterior?
-
-[long pause]
-
-[engaging, energetic, conversational voice] A personagem já ganhou o material que faltava. Agora aparecem duas escolhas que ela pode adiar. Mostre o que mudou.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Não manter a prioridade anterior sem olhar a nova situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A personagem já ganhou o material que faltava.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Agora aparecem duas escolhas que ela pode adiar.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre o que mudou.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Há 5 fichas. Duas já foram separadas para um compromisso. Restam quantas para uma nova escolha?
-
-[long pause]
-
-[engaging, energetic, conversational voice] As mesmas 2 fichas não podem cumprir o compromisso e uma nova compra ao mesmo tempo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Duas já foram separadas para um compromisso.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Restam quantas para uma nova escolha?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Comece com seis fichas. Primeiro saem duas; depois sai mais uma. Mostre o que ficou.
-
-[long pause]
-
-[engaging, energetic, conversational voice] As duas saídas usam três das seis fichas; ficam três.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Comece com seis fichas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Primeiro saem duas
-
-[long pause]
-
-[engaging, energetic, conversational voice] depois sai mais uma.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Em A, o item custa 3 e a entrega custa 2. Em B, o mesmo item custa 4 com entrega incluída. Qual total é menor?
-
-[long pause]
-
-[engaging, energetic, conversational voice] A custa 5 no total e B custa 4.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Em A, o item custa 3 e a entrega custa 2.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Em B, o mesmo item custa 4 com entrega incluída.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Qual total é menor?
-
-[long pause]
-
-[engaging, energetic, conversational voice] O mesmo item custa quatro fichas em A e cinco em B. Agora A cobra mais duas pela entrega. Mostre o total de cada lugar.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A entrega muda a comparação entre quatro e cinco para seis e cinco.
-
-[long pause]
-
-[engaging, energetic, conversational voice] O mesmo item custa quatro fichas em A e cinco em B.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Agora A cobra mais duas pela entrega.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre o total de cada lugar.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A meta era 6. A personagem já tem 4. Se guardar mais 2, chega à meta?
-
-[long pause]
-
-[engaging, energetic, conversational voice] A chegada vem do novo aporte de 2, não de fichas criadas pela caixa.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A meta era 6.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A personagem já tem 4.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Se guardar mais 2, chega à meta?
-
-[long pause]
-
-[engaging, energetic, conversational voice] O alvo agora é oito. Já há quatro marcas preenchidas. Cada cartão acrescenta duas. Mostre quantos cartões faltam.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Quatro mais duas mais duas completam oito.
-
-[long pause]
-
-[engaging, energetic, conversational voice] O alvo agora é oito.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Já há quatro marcas preenchidas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Cada cartão acrescenta duas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre quantos cartões faltam.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A personagem quer guardar 2 fichas. Qual imagem deve escolher?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Guardar mantém um recurso disponível para outro momento.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A personagem quer guardar 2 fichas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Qual imagem deve escolher?
-
-[long pause]
-
-[engaging, energetic, conversational voice] A caixa ficou com quatro fichas. Ninguém colocou ou retirou nada. Mostre o que há na próxima rodada, sem rendimento.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A caixa não fabrica uma nova ficha.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A caixa ficou com quatro fichas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Ninguém colocou ou retirou nada.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre o que há na próxima rodada, sem rendimento.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Agora a personagem só precisa depois de todas essas rodadas. Ainda é possível escolher apenas pelo prazo?
-
-[long pause]
-
-[engaging, energetic, conversational voice] A mudança do prazo permite outra comparação, mas não resolve todos os critérios.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Agora a personagem só precisa depois de todas essas rodadas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Ainda é possível escolher apenas pelo prazo?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Uma caixa abre hoje. Outra abre depois de três rodadas. A personagem precisa da ficha na segunda rodada. Mostre qual atende ao prazo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A terceira rodada chega depois da necessidade na segunda.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Uma caixa abre hoje.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Outra abre depois de três rodadas.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A personagem precisa da ficha na segunda rodada.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre qual atende ao prazo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver. Qual informação precisa ser comparada?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Condições diferentes podem atender a necessidades diferentes.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Qual informação precisa ser comparada?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Um cartão promete devolver depois de duas rodadas; outro, depois de quatro. A personagem precisa após três. Mostre qual prazo pode atender.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Quatro rodadas ultrapassam a necessidade; o prazo sozinho não resolve todas as condições.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Um cartão promete devolver depois de duas rodadas
-
-[long pause]
-
-[engaging, energetic, conversational voice] outro, depois de quatro.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A personagem precisa após três.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre qual prazo pode atender.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A seta mostra um empréstimo ao governo. Isso é o mesmo que guardar fichas numa caixa de casa?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Guardar fisicamente e ter um compromisso de um devedor são situações diferentes.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A seta mostra um empréstimo ao governo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Isso é o mesmo que guardar fichas numa caixa de casa?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Agora a seta mostra um empréstimo a um banco, em vez do governo. Mostre quem recebeu e diga se continua sendo o mesmo devedor.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Reconhecer a mudança de quem assume o compromisso, sem exigir o nome técnico do produto.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Agora a seta mostra um empréstimo a um banco, em vez do governo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre quem recebeu e diga se continua sendo o mesmo devedor.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Um cartão pode ir de 5 para 4 ou de 5 para 6. Podemos prometer que sempre sobe?
-
-[long pause]
-
-[engaging, energetic, conversational voice] A participação pode mudar de valor; gostar não garante resultado.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Um cartão pode ir de 5 para 4 ou de 5 para 6.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Podemos prometer que sempre sobe?
-
-[long pause]
-
-[engaging, energetic, conversational voice] A participação valia cinco e agora vale seis. Mostre o que mudou e se isso promete que subirá de novo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Observar o movimento ocorrido sem transformar a observação em promessa.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A participação valia cinco e agora vale seis.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre o que mudou e se isso promete que subirá de novo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] No lugar organizado, uma pessoa quer comprar e outra vender. O lugar garante que ninguém terá um resultado menor?
-
-[long pause]
-
-[engaging, energetic, conversational voice] Organização não transforma resultado variável em promessa.
-
-[long pause]
-
-[engaging, energetic, conversational voice] No lugar organizado, uma pessoa quer comprar e outra vender.
-
-[long pause]
-
-[engaging, energetic, conversational voice] O lugar garante que ninguém terá um resultado menor?
-
-[long pause]
-
-[engaging, energetic, conversational voice] No lugar organizado, o preço do cartão ficou menor. Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Distinguir ativo e ambiente, com cartões e fala.
-
-[long pause]
-
-[engaging, energetic, conversational voice] No lugar organizado, o preço do cartão ficou menor.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.
-
-[long pause]
-
 [engaging, energetic, conversational voice] A personagem tem 5 fichas e usa 2. Qual grupo continua com ela?
 
 [long pause]
@@ -643,6 +203,450 @@
 [long pause]
 
 [engaging, energetic, conversational voice] Eles têm a mesma função?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Há 5 fichas. Uma escolha custa 3 e outra custa 4. É possível fazer as duas sem receber mais?
+
+[long pause]
+
+[engaging, energetic, conversational voice] As escolhas usam o mesmo grupo de 5. Somar os custos mostra que faltam 2.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Há 5 fichas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma escolha custa 3 e outra custa 4.
+
+[long pause]
+
+[engaging, energetic, conversational voice] É possível fazer as duas sem receber mais?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O desenho mostra um cartão e uma conta vazia. Só ter o cartão significa ter dinheiro de presente?
+
+[long pause]
+
+[engaging, energetic, conversational voice] O cartão não é uma fonte ilimitada de recursos.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O desenho mostra um cartão e uma conta vazia.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Só ter o cartão significa ter dinheiro de presente?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem tem proteção e guardou fichas para um brinquedo. Pode ser uma escolha diferente da anterior?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Desejos podem ser planejados; o contexto muda a prioridade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem tem proteção e guardou fichas para um brinquedo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Pode ser uma escolha diferente da anterior?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Há 5 fichas. Duas já foram separadas para um compromisso. Restam quantas para uma nova escolha?
+
+[long pause]
+
+[engaging, energetic, conversational voice] As mesmas 2 fichas não podem cumprir o compromisso e uma nova compra ao mesmo tempo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Duas já foram separadas para um compromisso.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Restam quantas para uma nova escolha?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Em A, o item custa 3 e a entrega custa 2. Em B, o mesmo item custa 4 com entrega incluída. Qual total é menor?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A custa 5 no total e B custa 4.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Em A, o item custa 3 e a entrega custa 2.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Em B, o mesmo item custa 4 com entrega incluída.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual total é menor?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A meta era 6. A personagem já tem 4. Se guardar mais 2, chega à meta?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A chegada vem do novo aporte de 2, não de fichas criadas pela caixa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A meta era 6.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem já tem 4.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Se guardar mais 2, chega à meta?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem quer guardar 2 fichas para usar depois. Qual escolha faz isso?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Guardar mantém um recurso disponível para outro momento.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem quer guardar 2 fichas para usar depois.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual escolha faz isso?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A caixa A abre hoje; B abre após 3 rodadas. A personagem precisa após 4 rodadas. Saber apenas esses prazos basta para decidir?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A mudança do prazo permite outra comparação, mas não resolve todos os critérios.
+
+[long pause]
+
+[engaging, energetic, conversational voice] B abre após 3 rodadas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem precisa após 4 rodadas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Saber apenas esses prazos basta para decidir?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver. Qual informação precisa ser comparada?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Condições diferentes podem atender a necessidades diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Dois cartões têm o mesmo número inicial, mas datas diferentes para devolver.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Qual informação precisa ser comparada?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A seta mostra um empréstimo ao governo. Isso é o mesmo que guardar fichas numa caixa de casa?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Guardar fisicamente e ter um compromisso de um devedor são situações diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A seta mostra um empréstimo ao governo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Isso é o mesmo que guardar fichas numa caixa de casa?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão pode ir de 5 para 4 ou de 5 para 6. Podemos prometer que sempre sobe?
+
+[long pause]
+
+[engaging, energetic, conversational voice] A participação pode mudar de valor; gostar não garante resultado.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão pode ir de 5 para 4 ou de 5 para 6.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Podemos prometer que sempre sobe?
+
+[long pause]
+
+[engaging, energetic, conversational voice] No lugar organizado, uma pessoa quer comprar e outra vender. O lugar garante que ninguém terá um resultado menor?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Organização não transforma resultado variável em promessa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No lugar organizado, uma pessoa quer comprar e outra vender.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O lugar garante que ninguém terá um resultado menor?
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora havia seis fichas e duas foram usadas. Mostre o que ficou.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Separe as duas usadas e conte ou pareie as quatro que ficaram.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora havia seis fichas e duas foram usadas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre o que ficou.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A conta desenhada tem cinco fichas. Um pagamento usa duas. Mostre a conta depois.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O pagamento retirou duas das cinco, deixando três.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A conta desenhada tem cinco fichas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um pagamento usa duas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre a conta depois.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem já ganhou o material que faltava. Agora aparecem duas escolhas que ela pode adiar. Mostre o que mudou.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Não manter a prioridade anterior sem olhar a nova situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem já ganhou o material que faltava.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora aparecem duas escolhas que ela pode adiar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre o que mudou.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece com seis fichas. Primeiro saem duas; depois sai mais uma. Mostre o que ficou.
+
+[long pause]
+
+[engaging, energetic, conversational voice] As duas saídas usam três das seis fichas; ficam três.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece com seis fichas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Primeiro saem duas
+
+[long pause]
+
+[engaging, energetic, conversational voice] depois sai mais uma.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O mesmo item custa quatro fichas em A e cinco em B. Agora A cobra mais duas pela entrega. Mostre o total de cada lugar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A entrega muda a comparação entre quatro e cinco para seis e cinco.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O mesmo item custa quatro fichas em A e cinco em B.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora A cobra mais duas pela entrega.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre o total de cada lugar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O alvo agora é oito. Já há quatro marcas preenchidas. Cada cartão acrescenta duas. Mostre quantos cartões faltam.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Quatro mais duas mais duas completam oito.
+
+[long pause]
+
+[engaging, energetic, conversational voice] O alvo agora é oito.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Já há quatro marcas preenchidas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Cada cartão acrescenta duas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre quantos cartões faltam.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A caixa ficou com quatro fichas. Ninguém colocou ou retirou nada. Mostre o que há na próxima rodada, sem rendimento.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A caixa não fabrica uma nova ficha.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A caixa ficou com quatro fichas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ninguém colocou ou retirou nada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre o que há na próxima rodada, sem rendimento.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma caixa abre hoje. Outra abre depois de três rodadas. A personagem precisa da ficha na segunda rodada. Mostre qual atende ao prazo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A terceira rodada chega depois da necessidade na segunda.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Uma caixa abre hoje.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Outra abre depois de três rodadas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem precisa da ficha na segunda rodada.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre qual atende ao prazo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão promete devolver depois de duas rodadas; outro, depois de quatro. A personagem precisa após três. Mostre qual prazo pode atender.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Quatro rodadas ultrapassam a necessidade; o prazo sozinho não resolve todas as condições.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Um cartão promete devolver depois de duas rodadas
+
+[long pause]
+
+[engaging, energetic, conversational voice] outro, depois de quatro.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A personagem precisa após três.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre qual prazo pode atender.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora a seta mostra um empréstimo a um banco, em vez do governo. Mostre quem recebeu e diga se continua sendo o mesmo devedor.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Reconhecer a mudança de quem assume o compromisso, sem exigir o nome técnico do produto.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Agora a seta mostra um empréstimo a um banco, em vez do governo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre quem recebeu e diga se continua sendo o mesmo devedor.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A participação valia cinco e agora vale seis. Mostre o que mudou e se isso promete que subirá de novo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observar o movimento ocorrido sem transformar a observação em promessa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] A participação valia cinco e agora vale seis.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre o que mudou e se isso promete que subirá de novo.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No lugar organizado, o preço do cartão ficou menor. Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Distinguir ativo e ambiente, com cartões e fala.
+
+[long pause]
+
+[engaging, energetic, conversational voice] No lugar organizado, o preço do cartão ficou menor.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Mostre se mudou o preço do que é negociado ou se o lugar virou o cartão.
 
 [long pause]
 

@@ -95,36 +95,36 @@ Resposta: __________ itens
 ## Desconto, aumento e nova base
 
 ### Situação 1
-Um item deR$ 100,00 aumenta 10% e depois recebe 10%de desconto sobre o novo preço. Quanto custa ao final?
+Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?
 
 Resposta: __________ reais
 
 ### Situação 2
-Um item deR$ 200,00 aumenta 10% e depois recebe 10%de desconto sobre o novo preço. Quanto custa ao final?
+Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?
 
 Resposta: __________ reais
 
 ## O valor inicial como referência
 
 ### Situação 1
-Capital deR$ 100,00, taxa de 10%por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?
+Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?
 
 Resposta: __________ reais
 
 ### Situação 2
-Capital deR$ 200,00, taxa de 10%por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?
+Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?
 
 Resposta: __________ reais
 
 ## Quando os juros entram na base
 
 ### Situação 1
-Capital deR$ 100,00, taxa de 10%por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?
+Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?
 
 Resposta: __________ reais
 
 ### Situação 2
-Capital deR$ 200,00, taxa de 10%por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?
+Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?
 
 Resposta: __________ reais
 
@@ -143,14 +143,14 @@ Resposta: __________ reais
 ## O mesmo dinheiro compra a mesma coisa?
 
 ### Situação 1
-O saldo cresce 10%e a cesta cresce 5%no mesmo período, sem custos. Qual conclusão cabe nesse modelo?
+O saldo cresce 10% e a cesta cresce 5% no mesmo período, sem custos. Qual conclusão cabe nesse modelo?
 
 - A. O poder de compra necessariamente diminui.
 - B. Só o número de reais muda; a comparação é impossível com os dados dados.
 - C. O poder de compra aumenta.
 
 ### Situação 2
-O saldo cresce 12%e a cesta cresce 6%no mesmo período, sem custos. Qual conclusão cabe nesse modelo?
+O saldo cresce 12% e a cesta cresce 6% no mesmo período, sem custos. Qual conclusão cabe nesse modelo?
 
 - A. Só o número de reais muda; a comparação é impossível com os dados dados.
 - B. O poder de compra aumenta.
@@ -215,26 +215,26 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## O que fica combinado na renda fixa?
 
 ### Situação 1
-A regra diz 100%de um indicador que muda. O que é conhecido antes?
+A regra diz 100% de um indicador que muda. O que é conhecido antes?
 
 - A. O resultado exato em reais, sem saber indicador ou capital.
 - B. Nenhuma regra, porque é pós-fixado.
 - C. A regra contratada, embora o resultado dependa do indicador.
 
 ### Situação 2
-A regra diz 100%de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
 ## CDI, IPCA e comparações de rendimento
 
 ### Situação 1
-Num modelo simplificado de um período, a referência rendeu 8%. Quanto corresponde a 100%dessa referência, em porcentagem?
+Num modelo simplificado de um período, a referência rendeu 8%. Quanto corresponde a 100% dessa referência, em porcentagem?
 
 Resposta: __________ porcentagem
 
 ### Situação 2
-Num modelo simplificado de um período, a referência rendeu 10%. Quanto corresponde a 110%dessa referência, em porcentagem?
+Num modelo simplificado de um período, a referência rendeu 10%. Quanto corresponde a 110% dessa referência, em porcentagem?
 
 Resposta: __________ porcentagem
 
@@ -323,14 +323,14 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Ganhar reais e ganhar poder de compra
 
 ### Situação 1
-O saldo cresce 10%e a cesta cresce 5%no mesmo período, sem custos. Qual conclusão cabe nesse modelo?
+O saldo cresce 10% e a cesta cresce 5% no mesmo período, sem custos. Qual conclusão cabe nesse modelo?
 
 - A. O poder de compra necessariamente diminui.
 - B. Só o número de reais muda; a comparação é impossível com os dados dados.
 - C. O poder de compra aumenta.
 
 ### Situação 2
-O saldo cresce 12%e a cesta cresce 6%no mesmo período, sem custos. Qual conclusão cabe nesse modelo?
+O saldo cresce 12% e a cesta cresce 6% no mesmo período, sem custos. Qual conclusão cabe nesse modelo?
 
 - A. O poder de compra aumenta.
 - B. Só o número de reais muda; a comparação é impossível com os dados dados.
@@ -339,12 +339,12 @@ O saldo cresce 12%e a cesta cresce 6%no mesmo período, sem custos. Qual conclus
 ## Comparar valores em datas diferentes
 
 ### Situação 1
-Com taxa hipotética de 10%por período, qual valor de hoje equivale aR$ 121,00 daqui a 2 períodos, sem custos?
+Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 121,00 daqui a 2 períodos, sem custos?
 
 Resposta: __________ reais
 
 ### Situação 2
-Com taxa hipotética de 10%por período, qual valor de hoje equivale aR$ 242,00 daqui a 2 períodos, sem custos?
+Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 242,00 daqui a 2 períodos, sem custos?
 
 Resposta: __________ reais
 
@@ -541,5 +541,29 @@ Um cartão foi vendido por menos que o preço de compra, mas houve distribuiçã
 
 ### Situação 2
 Explique qual dado ou função sustenta a resposta da situação anterior.
+
+Resposta por fala, desenho, demonstração ou escrita.
+
+## Poupança: cenário, referência e período
+
+### Situação 1
+Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, ANTES da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.
+
+Resposta: __________ porcentagem ao ano
+
+### Situação 2
+Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.
+
+Resposta por fala, desenho, demonstração ou escrita.
+
+## FGC: somar créditos e considerar os limites
+
+### Situação 1
+Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000?
+
+Resposta: __________ reais
+
+### Situação 2
+Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.
 
 Resposta por fala, desenho, demonstração ou escrita.

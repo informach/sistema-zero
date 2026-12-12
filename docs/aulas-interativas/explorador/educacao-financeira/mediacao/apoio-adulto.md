@@ -50,7 +50,7 @@ Vídeo: `olitef-explorador-fundamentos-a03-p02`.
 
 ## Uma parte de qual total?
 
-Objetivo: Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com50%.
+Objetivo: Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.
 
 Vídeo: `olitef-explorador-fundamentos-a04-p01`.
 

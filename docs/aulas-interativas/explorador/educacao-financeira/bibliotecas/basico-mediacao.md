@@ -234,8 +234,8 @@ Retorno considera variação de preço e distribuições, quando houver. Observe
 
 ## Bolsa, índices e diferentes fundos
 
-**Situação 1:** B 3 é a instituição; Ibovespa é um índice.
-B 3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.
+**Situação 1:** B3 é a instituição; Ibovespa é um índice.
+B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.
 
 **Situação 2:** É preciso conhecer os ativos de um fundo, não apenas seu nome.
 É preciso conhecer os ativos de um fundo, não apenas seu nome. Observe a função dos termos e as condições da situação.

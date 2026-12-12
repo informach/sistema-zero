@@ -260,7 +260,7 @@ Uma instituição é supervisora, e outra oferece um produto financeiro. Exercem
 TR significa Taxa Referencial; CDI e IPCA têm outras funções.
 
 **Situação 2:** TR significa Taxa Referencial; CDI e IPCA têm outras funções.
-Um anúncio informa 110%do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%? Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.
+Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%? Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.
 
 **Observar:** Conservar a diferença de função ou condição ensinada. Usar os dados do caso, com quadro disponível no estudo. Aceitar demonstração ou fala sem exigir memorização de siglas.
 

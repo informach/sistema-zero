@@ -21,22 +21,7 @@
       "detail": null
     },
     {
-      "name": "Percurso móvel arquiteto",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "Percurso móvel construtor",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "Percurso móvel explorador",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "Percurso móvel faisca",
+      "name": "Percurso móvel visionario",
       "passed": true,
       "detail": null
     },
@@ -46,7 +31,7 @@
       "detail": null
     },
     {
-      "name": "Percurso móvel realizador",
+      "name": "Percurso móvel faisca",
       "passed": true,
       "detail": null
     },
@@ -56,12 +41,27 @@
       "detail": null
     },
     {
+      "name": "Percurso móvel explorador",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel realizador",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel construtor",
+      "passed": true,
+      "detail": null
+    },
+    {
       "name": "Percurso móvel realizador-responsaveis",
       "passed": true,
       "detail": null
     },
     {
-      "name": "Percurso móvel visionario",
+      "name": "Percurso móvel arquiteto",
       "passed": true,
       "detail": null
     },

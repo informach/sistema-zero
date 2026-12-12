@@ -5,7 +5,7 @@ Atividades autorais. As soluções comentadas estão em arquivo de mediação se
 ## Para que existe dinheiro?
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Para que existe dinheiro??
+Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.
 
 - A. O dinheiro facilita trocas e comparação de preços.
 - B. Cria produtos quando é transferido.
@@ -19,7 +19,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Dinheiro, conta, Pix e instituições
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Dinheiro, conta, Pix e instituições?
+Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.
 
 - A. Um Pix cria uma nova receita para quem paga.
 - B. Um Pix é sempre um investimento.
@@ -33,7 +33,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## O que importa nesta escolha?
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: O que importa nesta escolha??
+Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.
 
 - A. Tudo que dá vontade de comprar é essencial.
 - B. A necessidade depende da situação e da finalidade.
@@ -47,7 +47,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Entradas, saídas e saldo
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Entradas, saídas e saldo?
+Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.
 
 - A. O saldo é sempre igual à receita.
 - B. O saldo compara entradas e saídas do mesmo período.
@@ -61,7 +61,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Comparar o que realmente se compra
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Comparar o que realmente se compra?
+Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.
 
 - A. Para comparar preço por unidade, considere quantidade e custo.
 - B. A menor etiqueta sempre representa o menor custo.
@@ -75,7 +75,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Quanto falta e em quanto tempo?
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Quanto falta e em quanto tempo??
+Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.
 
 - A. Uma meta é atingida só por estar planejada.
 - B. A meta deve ignorar o que já foi guardado.
@@ -89,7 +89,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Uma parte de qual total?
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Uma parte de qual total??
+Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.
 
 - A. Metade corresponde a 50% de um total.
 - B. Metade corresponde sempre a 50 reais.
@@ -103,7 +103,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Desconto, aumento e nova base
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Desconto, aumento e nova base?
+Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.
 
 - A. O preço final é o preço inicial menos o desconto.
 - B. Todo desconto aumenta o preço da mesma etapa.
@@ -117,7 +117,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## O valor inicial como referência
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: O valor inicial como referência?
+Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.
 
 - A. No regime simples, a taxa incide sobre o capital inicial.
 - B. No regime simples, a base cresce obrigatoriamente a cada período.
@@ -131,7 +131,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Quando os juros entram na base
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Quando os juros entram na base?
+Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.
 
 - A. Todo aumento de saldo é causado por juros.
 - B. O saldo atualizado vira base do período seguinte.
@@ -145,7 +145,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Uma parcela faz parte de um compromisso
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Uma parcela faz parte de um compromisso?
+Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.
 
 - A. A menor parcela sempre indica a compra mais barata.
 - B. A soma das parcelas ajuda a conhecer o custo nominal total.
@@ -159,7 +159,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## O mesmo dinheiro compra a mesma coisa?
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: O mesmo dinheiro compra a mesma coisa??
+Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.
 
 - A. A alta de um item mede sozinha a inflação de todo o país.
 - B. Inflação é o lucro de uma empresa.
@@ -173,7 +173,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## A taxa de referência e o Copom
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: A taxa de referência e o Copom?
+Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.
 
 - A. A meta da Selic é uma medida de produção de mercadorias.
 - B. O Copom define a meta da Selic no Banco Central.
@@ -187,7 +187,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Produção não conta toda a história
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Produção não conta toda a história?
+Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.
 
 - A. O PIB é o saldo bancário de cada família.
 - B. O PIB se refere à produção de bens e serviços finais num território e período.
@@ -201,7 +201,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Guardar, investir e ter um objetivo
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Guardar, investir e ter um objetivo?
+Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.
 
 - A. Guardar numa caixa cria juros automaticamente.
 - B. Poupar é separar recursos para outro momento.
@@ -215,7 +215,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Risco, retorno, prazo e liquidez
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Risco, retorno, prazo e liquidez?
+Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.
 
 - A. Liquidez é sempre o maior lucro.
 - B. Liquidez envolve obter dinheiro no momento e nas condições necessários.
@@ -229,7 +229,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## O que fica combinado na renda fixa?
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: O que fica combinado na renda fixa??
+Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.
 
 - A. Na renda fixa, a regra da remuneração é conhecida na contratação.
 - B. Na renda fixa, o preço nunca pode oscilar.
@@ -243,7 +243,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## CDI, IPCA e comparações de rendimento
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: CDI, IPCA e comparações de rendimento?
+Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.
 
 - A. IGP-M é o valor da renda de toda família.
 - B. IPCA é o nome da bolsa de valores.
@@ -257,7 +257,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Poupar é uma ação; poupança é um produto
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Poupar é uma ação; poupança é um produto?
+Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.
 
 - A. Poupança é outro nome para ação de empresa.
 - B. Todo ato de guardar dinheiro usa necessariamente uma caderneta.
@@ -271,7 +271,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Os títulos do Tesouro e seus objetivos
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Os títulos do Tesouro e seus objetivos?
+Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.
 
 - A. Em títulos públicos federais, o devedor é o Tesouro Nacional.
 - B. CDB é um título emitido pelo Tesouro Nacional.
@@ -285,7 +285,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Quem recebe o empréstimo?
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Quem recebe o empréstimo??
+Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.
 
 - A. CDB é um índice de inflação.
 - B. CDB representa participação societária em qualquer empresa.
@@ -299,7 +299,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Proteção tem cobertura e limite
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Proteção tem cobertura e limite?
+Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.
 
 - A. Tudo que é vendido num banco recebe proteção do FGC.
 - B. O FGC cobre qualquer perda de preço de ação.
@@ -313,7 +313,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Emprestar e ser sócio são papéis diferentes
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Emprestar e ser sócio são papéis diferentes?
+Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.
 
 - A. Uma ação representa participação numa empresa.
 - B. Uma ação garante juro fixo mensal.
@@ -327,10 +327,10 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Bolsa, índices e diferentes fundos
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Bolsa, índices e diferentes fundos?
+Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.
 
-- A. B 3 e inflação são a mesma informação.
-- B. B 3 é a instituição; Ibovespa é um índice.
+- A. B3 e inflação são a mesma informação.
+- B. B3 é a instituição; Ibovespa é um índice.
 - C. Ibovespa é um banco que emite CDB.
 
 ### Situação 2
@@ -341,7 +341,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Ofertas, pressão e proteção dos dados
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Ofertas, pressão e proteção dos dados?
+Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.
 
 - A. Um teste gratuito nunca pode prever cobrança futura.
 - B. A menor etiqueta basta para decidir qualquer compra virtual.
@@ -355,7 +355,7 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## Como pensar e conferir suas respostas
 
 ### Situação 1
-Qual afirmação explica corretamente esta ideia: Como pensar e conferir suas respostas?
+Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.
 
 - A. A operação deve responder ao que a pergunta pede.
 - B. Todo número do texto precisa entrar na conta.
@@ -531,5 +531,33 @@ Qual relação está correta?
 
 ### Situação 2
 Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.
+
+Resposta por fala, desenho, demonstração ou escrita.
+
+## Poupança: cenário, referência e período
+
+### Situação 1
+Considere depósitos sujeitos à regra nova. No cenário fictício A, a meta Selic é de 10% ao ano; no B, é de 8%. Qual parcela adicional corresponde às regras ensinadas, antes de combinar com a TR?
+
+- A. A: 0,5% ao mês. B: 70% da meta anual, mensalizada.
+- B. A: 70% da meta anual. B: sempre 0,5% ao mês.
+- C. Os dois: 70% do saldo a cada mês.
+
+### Situação 2
+Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.
+
+Resposta por fala, desenho, demonstração ou escrita.
+
+## FGC: somar créditos e considerar os limites
+
+### Situação 1
+Uma pessoa tem CDB e RDB elegíveis no mesmo conglomerado. Neste exercício, as demais condições de cobertura estão atendidas. O limite ordinário de R$ 250.000 vale separadamente para cada nome de produto?
+
+- A. Sim. Cada CDB ou RDB cria automaticamente outro limite de R$ 250.000.
+- B. Não. Os créditos elegíveis do mesmo conglomerado são somados para esse limite.
+- C. Sim. Qualquer investimento no aplicativo passa a ter esse limite.
+
+### Situação 2
+Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.
 
 Resposta por fala, desenho, demonstração ou escrita.

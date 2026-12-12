@@ -27,7 +27,7 @@ jobs:
           bun --no-env-file docs/aulas-interativas/educacao-financeira/_producao/preparar-laboratorios.ts
           python docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais/nativo.py
           bun --no-env-file docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
-          bun --no-env-file test packages/core/tests/activity-illustration.test.ts packages/members/tests/unit/band-tracks.test.ts
+          bun --no-env-file test packages/core/tests/activity-illustration.test.ts packages/members/tests/unit/band-tracks.test.ts docs/aulas-interativas-tecnico/qa/curso-para-pais.test.ts docs/aulas-interativas-tecnico/qa/materiais-sem-texto.test.ts
       - name: Preparar renderização remota
         run: |
           sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs

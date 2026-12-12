@@ -6,15 +6,15 @@
       "pages": 18,
       "minimumFooterGapPt": 186.3,
       "renderedPages": 18,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Faísca.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/pdf/Apostila-Educacao-Financeira-Faísca.pdf"
     },
     {
       "profile": "faisca",
       "kind": "word",
       "pages": 13,
-      "minimumFooterGapPt": 204.9,
+      "minimumFooterGapPt": 205.4,
       "renderedPages": 13,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Faísca.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Apostila-Educacao-Financeira-Faísca.pdf"
     },
     {
       "profile": "explorador",
@@ -22,15 +22,15 @@
       "pages": 34,
       "minimumFooterGapPt": 190.2,
       "renderedPages": 34,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Explorador.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/pdf/Apostila-Educacao-Financeira-Explorador.pdf"
     },
     {
       "profile": "explorador",
       "kind": "word",
       "pages": 27,
-      "minimumFooterGapPt": 187.5,
+      "minimumFooterGapPt": 187.9,
       "renderedPages": 27,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Explorador.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Apostila-Educacao-Financeira-Explorador.pdf"
     },
     {
       "profile": "construtor",
@@ -38,15 +38,15 @@
       "pages": 32,
       "minimumFooterGapPt": 183.1,
       "renderedPages": 32,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Construtor.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/pdf/Apostila-Educacao-Financeira-Construtor.pdf"
     },
     {
       "profile": "construtor",
       "kind": "word",
       "pages": 27,
-      "minimumFooterGapPt": 200.0,
+      "minimumFooterGapPt": 200.1,
       "renderedPages": 27,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Construtor.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Apostila-Educacao-Financeira-Construtor.pdf"
     },
     {
       "profile": "inventor",
@@ -54,7 +54,7 @@
       "pages": 57,
       "minimumFooterGapPt": 185.3,
       "renderedPages": 57,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Inventor.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/pdf/Apostila-Educacao-Financeira-Inventor.pdf"
     },
     {
       "profile": "inventor",
@@ -62,7 +62,7 @@
       "pages": 53,
       "minimumFooterGapPt": 148.2,
       "renderedPages": 53,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Inventor.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Apostila-Educacao-Financeira-Inventor.pdf"
     },
     {
       "profile": "arquiteto",
@@ -70,7 +70,7 @@
       "pages": 60,
       "minimumFooterGapPt": 117.8,
       "renderedPages": 60,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Arquiteto.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/pdf/Apostila-Educacao-Financeira-Arquiteto.pdf"
     },
     {
       "profile": "arquiteto",
@@ -78,7 +78,7 @@
       "pages": 57,
       "minimumFooterGapPt": 109.2,
       "renderedPages": 57,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Arquiteto.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Apostila-Educacao-Financeira-Arquiteto.pdf"
     },
     {
       "profile": "visionario",
@@ -86,7 +86,7 @@
       "pages": 60,
       "minimumFooterGapPt": 117.8,
       "renderedPages": 60,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Visionário.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/pdf/Apostila-Educacao-Financeira-Visionário.pdf"
     },
     {
       "profile": "visionario",
@@ -94,7 +94,7 @@
       "pages": 57,
       "minimumFooterGapPt": 109.2,
       "renderedPages": 57,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Visionário.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Apostila-Educacao-Financeira-Visionário.pdf"
     },
     {
       "profile": "realizador",
@@ -102,7 +102,7 @@
       "pages": 60,
       "minimumFooterGapPt": 117.8,
       "renderedPages": 60,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Realizador.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/pdf/Apostila-Educacao-Financeira-Realizador.pdf"
     },
     {
       "profile": "realizador",
@@ -110,7 +110,7 @@
       "pages": 57,
       "minimumFooterGapPt": 109.2,
       "renderedPages": 57,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Realizador.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Apostila-Educacao-Financeira-Realizador.pdf"
     },
     {
       "profile": "realizador-responsaveis",
@@ -118,15 +118,15 @@
       "pages": 28,
       "minimumFooterGapPt": 185.2,
       "renderedPages": 28,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Pais e responsáveis.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/pdf/Apostila-Educacao-Financeira-Pais e responsáveis.pdf"
     },
     {
       "profile": "realizador-responsaveis",
       "kind": "word",
       "pages": 25,
-      "minimumFooterGapPt": 164.6,
+      "minimumFooterGapPt": 164.7,
       "renderedPages": 25,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Pais e responsáveis.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Apostila-Educacao-Financeira-Pais e responsáveis.pdf"
     },
     {
       "profile": "realizador-educadores",
@@ -134,17 +134,89 @@
       "pages": 28,
       "minimumFooterGapPt": 169.5,
       "renderedPages": 28,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\pdf\\Apostila-Educacao-Financeira-Professores e educadores.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/pdf/Apostila-Educacao-Financeira-Professores e educadores.pdf"
     },
     {
       "profile": "realizador-educadores",
       "kind": "word",
       "pages": 25,
-      "minimumFooterGapPt": 137.1,
+      "minimumFooterGapPt": 78.1,
       "renderedPages": 25,
-      "source": "C:\\Users\\tocha\\Downloads\\Preparatorio OLITEF - Sistema Zero\\autoria\\word-render\\Apostila-Educacao-Financeira-Professores e educadores.pdf"
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Apostila-Educacao-Financeira-Professores e educadores.pdf"
+    },
+    {
+      "profile": "Equipe-00-Projeto-pedagogico",
+      "kind": "equipe",
+      "pages": 6,
+      "minimumFooterGapPt": 41.4,
+      "renderedPages": 6,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-00-Projeto-pedagogico.pdf"
+    },
+    {
+      "profile": "Equipe-01-Estudo-das-fontes",
+      "kind": "equipe",
+      "pages": 4,
+      "minimumFooterGapPt": 48.8,
+      "renderedPages": 4,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-01-Estudo-das-fontes.pdf"
+    },
+    {
+      "profile": "Equipe-02-Matriz-de-conteudos",
+      "kind": "equipe",
+      "pages": 7,
+      "minimumFooterGapPt": 51.5,
+      "renderedPages": 7,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-02-Matriz-de-conteudos.pdf"
+    },
+    {
+      "profile": "Equipe-03-Bibliotecas-e-trilhas",
+      "kind": "equipe",
+      "pages": 5,
+      "minimumFooterGapPt": 38.7,
+      "renderedPages": 5,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-03-Bibliotecas-e-trilhas.pdf"
+    },
+    {
+      "profile": "Equipe-04-Mapa-das-questoes-oficiais",
+      "kind": "equipe",
+      "pages": 7,
+      "minimumFooterGapPt": 46.9,
+      "renderedPages": 7,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-04-Mapa-das-questoes-oficiais.pdf"
+    },
+    {
+      "profile": "Equipe-05-Realizador-tres-cursos",
+      "kind": "equipe",
+      "pages": 2,
+      "minimumFooterGapPt": 92.9,
+      "renderedPages": 2,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-05-Realizador-tres-cursos.pdf"
+    },
+    {
+      "profile": "Equipe-06-Cobertura-e-verificacao",
+      "kind": "equipe",
+      "pages": 21,
+      "minimumFooterGapPt": 71.2,
+      "renderedPages": 21,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-06-Cobertura-e-verificacao.pdf"
+    },
+    {
+      "profile": "Equipe-07-Experiencias-e-tecnologia",
+      "kind": "equipe",
+      "pages": 3,
+      "minimumFooterGapPt": 40.4,
+      "renderedPages": 3,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-07-Experiencias-e-tecnologia.pdf"
+    },
+    {
+      "profile": "Equipe-08-Adequacao-por-perfil-e-voz",
+      "kind": "equipe",
+      "pages": 3,
+      "minimumFooterGapPt": 46.5,
+      "renderedPages": 3,
+      "source": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/autoria/word-render/Equipe-08-Adequacao-por-perfil-e-voz.pdf"
     }
   ],
   "errors": [],
-  "totalPages": 718
+  "totalPages": 776
 }

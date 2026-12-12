@@ -1,6 +1,6 @@
 """Manifestos privados para os importadores reais. Não são DTOs do aluno."""
 from pathlib import Path
-import json,copy,math,re,textwrap
+import json,copy,math,re,textwrap,os
 from projeto import REPO,COMMON,TARGETS
 
 NS='informach.educacao-financeira'
@@ -160,7 +160,7 @@ def library(folder,slug,title,entries):
     paths=[]
     for i in range(0,len(entries),40):
         manifest=dict(schemaVersion=1,kind='library',sourceNamespace=NS,key=slug,contentVersion=2,library=dict(slug=slug,title=title[:120],description='Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.',curriculumFramework=None),activities=entries[i:i+40])
-        path=folder/'nativo'/f'{slug}-parte-{i//40+1:02d}.manifesto.json';save(path,manifest);paths.append(path.relative_to(REPO).as_posix())
+        path=folder/'nativo'/f'{slug}-parte-{i//40+1:02d}.biblioteca.json';save(path,manifest);paths.append(path.relative_to(REPO).as_posix())
     return paths
 
 def courses(catalog):
@@ -186,6 +186,9 @@ def courses(catalog):
             if c.get('foundationModule') and li==15:md += ['','## Módulo 2 · '+('Acompanhamento em família' if band.endswith('responsaveis') else 'Ensino e mediação'),'','**Resumo:** Aplicar os fundamentos ao papel, com apoios e avaliação coerentes.','']
             md += ['### Aula '+str(li)+'. '+l['title'],'']
         (folder/'nativo/modulos.md').write_text('\n'.join(md),encoding='utf-8');save(folder/'nativo/blocos.json',[])
+        save(folder/'nativo/curso.json',dict(schemaVersion=1,courseSlug=slug,learner='parents' if band=='realizador-responsaveis' else 'child',lessonFiles=[Path(p).name for p in native]))
+        source=Path(os.path.relpath(COMMON/'orientacoes/01-Estudo-das-fontes.md',folder)).as_posix()
+        (folder/'fontes.md').write_text('# Fontes internas de produção\n\n[Estudo e limites das fontes]('+source+'). A correspondência por parte de vídeo está no JSON canônico de roteiro. Este arquivo é da equipe.\n',encoding='utf-8')
         catalog['courses'].append(dict(profile=band,slug=slug,title=c['name'],folder=(folder/'nativo').relative_to(REPO).as_posix(),audience='adult' if band=='realizador-educadores' else 'kids',learner='parents' if band=='realizador-responsaveis' else 'child',ageBand=band if band in AGES else None,lessons=native,videoParts=video_parts,videoState='planned-not-recorded'))
 
 def generate():

@@ -95,12 +95,12 @@ Resposta: __________ itens
 ## Desconto, aumento e nova base
 
 ### Situação 1
-Um item deR$ 100,00 aumenta 10% e depois recebe 10%de desconto sobre o novo preço. Quanto custa ao final?
+Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?
 
 Resposta: __________ reais
 
 ### Situação 2
-Um item deR$ 200,00 aumenta 10% e depois recebe 10%de desconto sobre o novo preço. Quanto custa ao final?
+Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?
 
 Resposta: __________ reais
 
@@ -223,14 +223,14 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## O que fica combinado na renda fixa?
 
 ### Situação 1
-A regra diz 100%de um indicador que muda. O que é conhecido antes?
+A regra diz 100% de um indicador que muda. O que é conhecido antes?
 
 - A. Nenhuma regra, porque é pós-fixado.
 - B. O resultado exato em reais, sem saber indicador ou capital.
 - C. A regra contratada, embora o resultado dependa do indicador.
 
 ### Situação 2
-A regra diz 100%de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
 
 Resposta por fala, desenho, demonstração ou escrita.
 

@@ -227,14 +227,14 @@ Resposta por fala, desenho, demonstração ou escrita.
 ## O que fica combinado na renda fixa?
 
 ### Situação 1
-A regra diz 100%de um indicador que muda. O que é conhecido antes?
+A regra diz 100% de um indicador que muda. O que é conhecido antes?
 
 - A. O resultado exato em reais, sem saber indicador ou capital.
 - B. Nenhuma regra, porque é pós-fixado.
 - C. A regra contratada, embora o resultado dependa do indicador.
 
 ### Situação 2
-A regra diz 100%de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
+A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.
 
 Resposta por fala, desenho, demonstração ou escrita.
 

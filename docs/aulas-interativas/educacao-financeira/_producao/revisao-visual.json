@@ -7,6 +7,20 @@
     "profile": "faisca"
   },
   {
+    "pages": 34,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 197,
+    "errors": [],
+    "profile": "explorador"
+  },
+  {
+    "pages": 32,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 191,
+    "errors": [],
+    "profile": "construtor"
+  },
+  {
     "pages": 57,
     "footerSafeAreaMm": 38,
     "minimumFooterGapPx": 195,
@@ -47,19 +61,5 @@
     "minimumFooterGapPx": 173,
     "errors": [],
     "profile": "realizador-educadores"
-  },
-  {
-    "pages": 34,
-    "footerSafeAreaMm": 38,
-    "minimumFooterGapPx": 197,
-    "errors": [],
-    "profile": "explorador"
-  },
-  {
-    "pages": 32,
-    "footerSafeAreaMm": 38,
-    "minimumFooterGapPx": 191,
-    "errors": [],
-    "profile": "construtor"
   }
 ]

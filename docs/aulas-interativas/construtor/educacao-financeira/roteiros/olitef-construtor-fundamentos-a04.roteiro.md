@@ -28,7 +28,7 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a04-p02`
 
-**Na tela:** No "Um brinquedo de dez fichas aparece pela metade do preço", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em outro cartaz, o preço caiu de dez para oito", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O desconto é uma parte que sai do preço", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare as duas etiquetas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Um brinquedo de dez fichas aparece pela metade do preço", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em outro cartaz, o preço caiu de dez para oito", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O desconto é uma parte que sai do preço", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare as duas etiquetas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos acompanhar duas mudanças", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
 
 **Fala para ElevenLabs:**
 
@@ -40,4 +40,6 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 [engaging, conversational voice] O desconto é uma parte que sai do preço. O preço final é o que permanece para pagar. Ao mudar o preço de novo, a base da nova mudança pode ser diferente. Use duas etiquetas antes de generalizar a regra.
 
 [engaging, conversational voice] Compare as duas etiquetas. O preço de 40 reais cai pela metade. O desconto é 20 e o preço final também é 20. Agora compare com retirar apenas dez por cento: o desconto seria 4, outra parte. Sempre indicamos se o número corresponde ao desconto ou ao que será pago.
+
+[engaging, conversational voice] Vamos acompanhar duas mudanças. A primeira etiqueta mostra cem reais. Dez por cento de cem são dez: depois do primeiro desconto, ficam noventa reais. Essa é a nova etiqueta. Outro desconto de dez por cento agora usa os noventa. Dividimos noventa em dez partes iguais: cada parte vale nove. Retiramos nove de noventa e chegamos a oitenta e um reais. Vamos apontar cada etiqueta: cem, noventa, oitenta e um. O total retirado foi dezenove, porque a segunda parte foi calculada sobre outro preço. Fazer dois descontos de dez por cento não é retirar vinte reais de cem.
 ```

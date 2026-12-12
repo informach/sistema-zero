@@ -90,7 +90,7 @@ def generate():
         readme=f'# {c["name"]}\n\nCurso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da equipe; não são aulas obrigatórias em texto.\n\n- [Abrir o percurso](index.html).\n- [Apostila PDF](apostila.pdf).\n- [Apostila Word editável](apostila.docx).\n- [Orientações de produção](roteiros/README-producao.md).\n- [Pesquisa e projeto comum]({rel}/index.html).\n\n'
         readme+=(f'{n} aulas próprias, mais as 14 aulas financeiras comuns ao público adulto.\n\n' if common else f'{n} aulas e '+str(sum(len(l['parts']) for l in c['lessons']))+' partes, com fala integral para gravação.\n\n')
         if band=='realizador':readme+='Público: aluno de 18 a 24 anos. Preparação única até o Ensino Médio, sem seleção de série; bibliotecas básica, intermediária e avançada.\n\n'
-        readme+='Apresentação dos vídeos: Helena ou Júlio, a definir. Nas atividades: Zappy com instruções curtas e controle Ouvir sob demanda; áudio ElevenLabs ainda não produzido. Gravação, integração nativa, ensaio e publicação são etapas seguintes.\n'
+        readme+='Apresentação dos vídeos: Helena ou Júlio, a definir; gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração]('+rel+'/revisao/REVISAO-COMPLETA.md).\n'
         (dst/'README.md').write_text(readme,encoding='utf-8')
     (ROOT/'educadores/README.md').write_text('# Cursos para professores e educadores\n\n- [Educação financeira](educacao-financeira/README.md).\n',encoding='utf-8')
     # REPRODUCAO.md é o contrato operacional mantido no repositório; não sobrescrever.
