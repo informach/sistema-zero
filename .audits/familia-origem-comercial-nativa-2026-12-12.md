@@ -1,0 +1,22 @@
+# Cadastro novo e histórico — qualificação em andamento
+
+A criação familiar nova conserva o criador A no namespace e registra a fonte/alocação em
+`profile_creation_intents`. A existência desse registro identifica o modelo comercial; não prova
+licença atual. Auth V2 retorna `profile_allocation`, Members revalida as concessões e o V1 recusa
+o modelo que não consegue representar. Um pagador legado C na família não muda essa identidade.
+
+O CI completo 48963299915, fonte 5a87f1af80, encontrou nove falhas na suíte SQL integrada.
+Os cenários declaravam perfil histórico financiado por C, mas criavam o perfil pelo fluxo novo:
+compra, reserva, intenção e admissão reais. Depois esperavam C em lugar da alocação registrada.
+O log está preservado em `tmp/revisao-familia-2026-12-10/full-5a87f1af80-bank.log` no workspace
+operacional. Asserções de acesso, revogação, autoria e histórico não foram removidas.
+
+O fixture agora possui `prepareHistoricalChild`: insere o perfil preexistente de janeiro/2026,
+sem intenção nativa, e executa `attachLegacyProfileGuardian`, a ponte real de migração de guarda.
+Os nove cenários de compatibilidade usam esse cadastro. A admissão nova continua usando a fonte
+e o worker reais nos demais cenários. Um teste HTTP adicional exige alocação para perfil novo
+mesmo com C registrado na família e exige recusa do V1, impedindo regressão para herança de conta.
+
+Nova matriz SQL em PostgreSQL 16/18 executa esses cenários com Auth, Members e Hub reais, com
+variável REQUIRED: ausência de banco não qualifica como aprovação. A alteração do fixture ainda
+aguarda essa prova; não é declaração de CI completo aprovado nem de implantação em staging.

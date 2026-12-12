@@ -55,6 +55,7 @@ import { ReadStaffConversationAuthorityService } from '../../../src/application/
 import { ReadStaffLearningPreviewService } from '../../../src/application/internal/read-staff-learning-preview.service'
 import { ReadStaffRecipientDirectoryService } from '../../../src/application/internal/read-staff-recipient-directory.service'
 import { FamilyAdmissionService } from '../../../src/application/profiles/family-admission.service'
+import { ProfileAggregate } from '../../../src/domain/profile/profile.aggregate'
 import { createAdultRemovalPeerHttpGateway } from '../../../src/infrastructure/gateways/adult-removal-peer-http.gateway'
 import { createMembersLearnerMaterializationGateway } from '../../../src/infrastructure/gateways/members-learner-materialization.gateway'
 import { createMembersProfileCapacityGateway } from '../../../src/infrastructure/gateways/members-profile-capacity.gateway'
@@ -77,6 +78,7 @@ import {
 import { DrizzleFamilyRepository } from '../../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyAdmissionRepository } from '../../../src/infrastructure/persistence/drizzle/family-admission.repository'
 import { DrizzleFamilyAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/family-authority.repository'
+import { attachLegacyProfileGuardian } from '../../../src/infrastructure/persistence/drizzle/family-bootstrap'
 import { DrizzleFamilyMembershipRepository } from '../../../src/infrastructure/persistence/drizzle/family-membership.repository'
 import { DrizzleFamilyProfileCreationRepository } from '../../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
@@ -860,6 +862,33 @@ export async function startP102Stack(configuredUrl: string) {
       const prepared = await creation.prepare(home.session.actor, command)
       return prepared.profileId
     }
+    /** Historical profile, then the real legacy-to-guardianship bridge. No native creation intent. */
+    async function prepareHistoricalChild(
+      home: Awaited<ReturnType<typeof household>>,
+      name = 'Criança Histórica',
+    ) {
+      const snapshot = ProfileAggregate.create({
+        id: randomUUID(),
+        accountUserId: home.principalId,
+        name,
+        publicNickname: 'Criador',
+        birthDate: childBirthDate(),
+        now: new Date('2026-01-01T12:00:00.000Z'),
+      }).toSnapshot()
+      await db.transaction(async (tx) => {
+        await tx.insert(profiles).values({ ...snapshot, admissionState: 'ready' })
+        await attachLegacyProfileGuardian(
+          tx,
+          snapshot.id,
+          home.principalId,
+          home.familyId,
+          clock(),
+          randomUUID,
+        )
+      })
+      return snapshot.id
+    }
+
     async function familyVersion(familyId: string) {
       const rows = await connection.sql<{ version: number }[]>`
         select version from auth.family_accounts where id = ${familyId}`
@@ -1030,6 +1059,7 @@ export async function startP102Stack(configuredUrl: string) {
       household,
       familySource,
       prepareChild,
+      prepareHistoricalChild,
       settleAdmission,
       admissionState,
       inviteGuardian,

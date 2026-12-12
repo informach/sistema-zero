@@ -347,9 +347,8 @@ describe.skipIf(!configured)('P1-02 Hub geral: fluxo publicado com autoridade at
   test('DI real lê licença histórica C e controle P no Mural/Clube, sem acesso do autorizador B nem oficina semnamespace', async () => {
     const { s, store } = context(),
       home = await s.household(),
-      source = await s.familySource(home.familyId, [{ kind: 'journey', audience: 'kids' }], 1),
-      p = await s.prepareChild(home, source)
-    expect((await s.settleAdmission(p)).profile).toBe('ready')
+      p = await s.prepareHistoricalChild(home)
+    expect((await s.admissionState(p)).profile).toBe('ready')
     const guardian = await s.inviteGuardian(home, p, ['read_progress', 'organize_activities']),
       study = await s.studySession(guardian.guestId, p),
       c = await s.user(),

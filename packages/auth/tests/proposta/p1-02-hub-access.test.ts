@@ -80,9 +80,8 @@ describe.skipIf(!configured)('P1-02: consulta de acesso Hub com Auth e Members r
   test('P/A/B/C diferentes: lê licença C e controle P, preserva criança após excluir A; Cnull não usa B', async () => {
     const s = context(),
       home = await s.household(),
-      source = await s.familySource(home.familyId, [{ kind: 'journey', audience: 'kids' }], 1),
-      p = await s.prepareChild(home, source)
-    expect((await s.settleAdmission(p)).profile).toBe('ready')
+      p = await s.prepareHistoricalChild(home)
+    expect((await s.admissionState(p)).profile).toBe('ready')
     const b = await s.inviteGuardian(home, p, ['read_progress', 'organize_activities']),
       study = await s.studySession(b.guestId, p),
       c = await s.user(),

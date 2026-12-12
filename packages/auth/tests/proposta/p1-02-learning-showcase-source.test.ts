@@ -37,9 +37,8 @@ describe.skipIf(!configured)('P1-02 E8: geração factual na fonte de Showcase',
     if (!stack) throw new Error('Stack real ausente.')
     const s = stack,
       home = await s.household(),
-      source = await s.familySource(home.familyId, [{ kind: 'journey', audience: 'kids' }], 2),
-      profileId = await s.prepareChild(home, source)
-    expect((await s.settleAdmission(profileId)).profile).toBe('ready')
+      profileId = await s.prepareHistoricalChild(home)
+    expect((await s.admissionState(profileId)).profile).toBe('ready')
     const guardian = await s.inviteGuardian(home, profileId, [
         'read_progress',
         'organize_activities',

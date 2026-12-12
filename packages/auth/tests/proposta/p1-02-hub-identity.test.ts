@@ -97,9 +97,8 @@ describe.skipIf(!configured)('P1-02: fonte atual de identidade do Hub com Auth r
   test('Study B preserva criança/origem A após remoção A; C financeiro factual continua distinto', async () => {
     const s = context(),
       home = await s.household(),
-      source = await s.familySource(home.familyId, [{ kind: 'journey', audience: 'kids' }], 1),
-      profileId = await s.prepareChild(home, source)
-    expect((await s.settleAdmission(profileId)).profile).toBe('ready')
+      profileId = await s.prepareHistoricalChild(home)
+    expect((await s.admissionState(profileId)).profile).toBe('ready')
     const guest = await s.inviteGuardian(home, profileId, ['read_progress', 'organize_activities']),
       study = await s.studySession(guest.guestId, profileId),
       financial = await s.user()

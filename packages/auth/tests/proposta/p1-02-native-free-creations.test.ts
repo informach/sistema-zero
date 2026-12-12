@@ -36,10 +36,9 @@ describe.skipIf(!configured)('aplicação livre nativa — Auth HTTP e SQL reais
     if (!stack) throw new Error('Stack ausente.')
     const s = stack,
       home = await s.household(),
-      source = await s.familySource(home.familyId, [{ kind: 'journey', audience: 'kids' }], 2),
-      profileId = await s.prepareChild(home, source),
+      profileId = await s.prepareHistoricalChild(home),
       payer = await s.user()
-    expect((await s.settleAdmission(profileId)).profile).toBe('ready')
+    expect((await s.admissionState(profileId)).profile).toBe('ready')
     const guest = await s.inviteGuardian(home, profileId, [
         'read_progress',
         'organize_activities',

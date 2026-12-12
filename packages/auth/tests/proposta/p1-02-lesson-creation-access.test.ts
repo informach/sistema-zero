@@ -48,13 +48,8 @@ describe.skipIf(!configured)('origem contextual de rascunho de aula — Auth rea
         tool: 'lesson-pinta' as const,
         blockId: randomUUID(),
       }
-    const admission = await s.familySource(
-        home.familyId,
-        [{ kind: 'journey', audience: 'kids' }],
-        1,
-      ),
-      profileId = await s.prepareChild(home, admission)
-    expect((await s.settleAdmission(profileId)).profile).toBe('ready')
+    const profileId = await s.prepareHistoricalChild(home)
+    expect((await s.admissionState(profileId)).profile).toBe('ready')
     const guest = await s.inviteGuardian(home, profileId, ['read_progress', 'organize_activities']),
       study = await s.studySession(guest.guestId, profileId),
       payer = await s.user(),

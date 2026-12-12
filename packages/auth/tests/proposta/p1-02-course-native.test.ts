@@ -277,10 +277,9 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
     if (!stack) throw new Error('Stack real ausente.')
     const s = stack,
       home = await s.household(),
-      purchased = await s.familySource(home.familyId, [{ kind: 'journey', audience: 'kids' }], 2),
-      profileId = await s.prepareChild(home, purchased),
+      profileId = await s.prepareHistoricalChild(home),
       financialOwner = await s.user()
-    expect((await s.settleAdmission(profileId)).profile).toBe('ready')
+    expect((await s.admissionState(profileId)).profile).toBe('ready')
     const guest = await s.inviteGuardian(home, profileId, [
         'read_progress',
         'organize_activities',

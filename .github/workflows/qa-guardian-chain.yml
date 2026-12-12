@@ -132,6 +132,45 @@ jobs:
         run: >-
           bun --no-env-file test tests/db/family-identity.test.ts
           --test-name-pattern 'agendamento: snapshot anterior'
+  historical-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ['16', '18']
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review_tests
+        ports: [15439:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Perfis históricos e admissão nativa com Auth, Members e Hub reais
+        working-directory: packages/auth
+        env:
+          P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          P102_TEST_REQUIRED: '1'
+        run: >-
+          bun --no-env-file test tests/proposta/p1-02-lesson-creation-access.test.ts
+          tests/proposta/p1-02-own-gamification.test.ts
+          tests/proposta/p1-02-native-free-creations.test.ts
+          tests/proposta/p1-02-learning-showcase-source.test.ts
+          tests/proposta/p1-02-hub-general.test.ts
+          tests/proposta/p1-02-legacy-access-origin-v2.test.ts
+          tests/proposta/p1-02-hub-access.test.ts
+          tests/proposta/p1-02-course-native.test.ts
+          tests/proposta/p1-02-hub-identity.test.ts
   members:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

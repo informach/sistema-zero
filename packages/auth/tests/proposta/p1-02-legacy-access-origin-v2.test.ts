@@ -140,12 +140,37 @@ describe.skipIf(!configured)('D3: origem financeira V2 aditiva, Auth/SQL/HTTP re
       (await read({ ...f.study, userId: regular.userId, sessionId: regular.sessionId })).state,
     ).toBe('denied')
   })
-  test('família mantém A/P/B/C distintos após A e C removidos; financeiro familiar NULL é conhecido', async () => {
+  test('perfil familiar novo conserva A e usa sua alocação mesmo quando a família guarda C legado', async () => {
     const s = current(),
       home = await s.household(),
       source = await s.familySource(home.familyId, [{ kind: 'journey', audience: 'kids' }], 1),
-      profileId = await s.prepareChild(home, source)
+      profileId = await s.prepareChild(home, source),
+      financial = await s.user()
     expect((await s.settleAdmission(profileId)).profile).toBe('ready')
+    const study = await s.studySession(home.principalId, profileId)
+    await s.db
+      .update(familyAccounts)
+      .set({ legacyOwnerUserId: financial })
+      .where(eq(familyAccounts.id, home.familyId))
+    expect(await read(study)).toMatchObject({
+      state: 'resolved',
+      identity: { profileId, creatorAccountSnapshotId: home.principalId },
+      family: { familyId: home.familyId, legacyAccountId: financial },
+      financialOrigin: { kind: 'profile_allocation', accountId: null, familyId: home.familyId },
+    })
+    const old = await s.authPost('/auth/internal/learner-legacy-access-origin', {
+      purpose: 'learner_legacy_access_origin',
+      actor: study,
+    })
+    expect(old.status).toBe(200)
+    expect(LearnerLegacyAccessOriginScopeSchema.parse(await old.json()).state).toBe('denied')
+  })
+
+  test('família mantém A/P/B/C distintos após A e C removidos; financeiro familiar NULL é conhecido', async () => {
+    const s = current(),
+      home = await s.household(),
+      profileId = await s.prepareHistoricalChild(home)
+    expect((await s.admissionState(profileId)).profile).toBe('ready')
     const guest = await s.inviteGuardian(home, profileId, ['read_progress', 'organize_activities']),
       study = await s.studySession(guest.guestId, profileId),
       financial = await s.user()
