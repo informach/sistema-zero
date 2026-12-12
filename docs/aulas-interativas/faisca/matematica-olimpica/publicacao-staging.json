@@ -1,0 +1,210 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "state": "registered-draft-for-team-testing",
+  "courseId": "48c71547-8572-463f-a22e-f02e856d232d",
+  "courseSlug": "matematica-olimpica-faisca",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/48c71547-8572-463f-a22e-f02e856d232d",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "faisca",
+  "trackId": "12db53a6-418b-4c4c-8176-1b65d19618ba",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/12db53a6-418b-4c4c-8176-1b65d19618ba",
+  "modules": [
+    {
+      "id": "93dd798f-6802-4550-a9b6-96c2ed0a9edd",
+      "title": "Contar e perceber padrões",
+      "lessons": 4
+    },
+    {
+      "id": "5b668bd2-037a-4b64-a713-bc0f70d923f1",
+      "title": "Formas, caminhos e medidas",
+      "lessons": 4
+    },
+    {
+      "id": "b534c669-4810-4aca-82e7-80fdc09f990f",
+      "title": "Tempo, pistas e descobertas",
+      "lessons": 4
+    }
+  ],
+  "lessons": [
+    {
+      "id": "d39fd78d-f431-4f73-b8df-c470923d45ce",
+      "slug": "matematica-olimpica-faisca-01-um-a-um",
+      "published": false,
+      "sections": 4,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": [
+        {
+          "id": "2d694fda-279e-4a44-b12e-7da202ab85d3",
+          "label": "Apostila ilustrada do curso",
+          "fileType": "application/pdf",
+          "sizeBytes": 4987178,
+          "private": true
+        },
+        {
+          "id": "91a04b8f-9187-4990-aa27-78fe82aa04b6",
+          "label": "Apostila editável do curso",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1354817,
+          "private": true
+        },
+        {
+          "id": "4cc9fe10-fa2c-4d6c-822b-ed909758d355",
+          "label": "Atividades: apoio opcional para imprimir",
+          "fileType": "application/pdf",
+          "sizeBytes": 6419390,
+          "private": true
+        },
+        {
+          "id": "3d5cfc23-e2b0-4196-824e-bc5a6b859e18",
+          "label": "Atividades: apoio opcional editável",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1217840,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "28f30aef-50aa-4997-b289-6821df93608d",
+      "slug": "matematica-olimpica-faisca-02-juntar-retirar",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "47f494a6-3c66-444a-a3de-bdf34ec48b3e",
+      "slug": "matematica-olimpica-faisca-03-igual-diferente",
+      "published": false,
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "d2285b88-ca14-4b4a-bd0a-8bd39c04f49d",
+      "slug": "matematica-olimpica-faisca-04-bloco",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "7e8d3a82-f0a1-4e69-a982-0dbbb5adb48b",
+      "slug": "matematica-olimpica-faisca-05-formas",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "daa73a74-a468-4766-b1f3-3d39aab8df32",
+      "slug": "matematica-olimpica-faisca-06-caminho",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "a8366608-d14d-4672-aa8a-456f29845813",
+      "slug": "matematica-olimpica-faisca-07-montagem",
+      "published": false,
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "24bb0a31-47c5-4eb1-98c1-36c13850fa2e",
+      "slug": "matematica-olimpica-faisca-08-comprimento",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "5210792c-e0e6-4d38-b017-0d00622b1cc5",
+      "slug": "matematica-olimpica-faisca-09-tempo",
+      "published": false,
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "3e4b77bc-27a7-4774-993e-20002443ad26",
+      "slug": "matematica-olimpica-faisca-10-pistas",
+      "published": false,
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "d8b8f45b-feb3-4ba2-a0e9-4cf2a535d451",
+      "slug": "matematica-olimpica-faisca-11-chance",
+      "published": false,
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "2148f647-fa8e-410a-86a6-c30913cdb57a",
+      "slug": "matematica-olimpica-faisca-12-mostrar",
+      "published": false,
+      "sections": 2,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    }
+  ],
+  "materials": {
+    "courseId": "48c71547-8572-463f-a22e-f02e856d232d",
+    "lessonId": "d39fd78d-f431-4f73-b8df-c470923d45ce",
+    "attachments": [
+      {
+        "id": "2d694fda-279e-4a44-b12e-7da202ab85d3",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 4987178,
+        "private": true
+      },
+      {
+        "id": "91a04b8f-9187-4990-aa27-78fe82aa04b6",
+        "label": "Apostila editável do curso",
+        "bytes": 1354817,
+        "private": true
+      },
+      {
+        "id": "4cc9fe10-fa2c-4d6c-822b-ed909758d355",
+        "label": "Atividades: apoio opcional para imprimir",
+        "bytes": 6419390,
+        "private": true
+      },
+      {
+        "id": "3d5cfc23-e2b0-4196-824e-bc5a6b859e18",
+        "label": "Atividades: apoio opcional editável",
+        "bytes": 1217840,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/faisca/44b8fa9e58280efb4b0628b0e2e39185651f78513f0269be7b16316a1759801a/capa.png",
+      "sha256": "44b8fa9e58280efb4b0628b0e2e39185651f78513f0269be7b16316a1759801a",
+      "bytes": 791420
+    }
+  },
+  "pending": [
+    "Escolher o avatar docente.",
+    "Produzir os vídeos finais e associar às partes planejadas.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão editorial por outra pessoa antes de publicar para alunos."
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "state": "registered-draft-for-team-testing",
+  "courseId": "399d70d8-31f7-4c59-a0fa-d56b49d91d8b",
+  "courseSlug": "matematica-olimpica-realizador",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/399d70d8-31f7-4c59-a0fa-d56b49d91d8b",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "realizador",
+  "trackId": "cb6070a2-8578-48ef-a692-f631c02dc9cc",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/cb6070a2-8578-48ef-a692-f631c02dc9cc",
+  "modules": [
+    {
+      "id": "7a3bd03f-4a3d-4be1-b1d7-8e906154a15b",
+      "title": "Contar, comparar e transformar quantidades",
+      "lessons": 4
+    },
+    {
+      "id": "f9ef35e9-7033-42e6-845e-c1c9a7a85788",
+      "title": "O que uma medida realmente conta",
+      "lessons": 4
+    },
+    {
+      "id": "aed20dfb-cbfd-4eb0-956e-5325072ff2d4",
+      "title": "Igualdades que se mantêm",
+      "lessons": 4
+    },
+    {
+      "id": "a9602a33-a641-44c7-943a-b38849192f9d",
+      "title": "Garantir exige olhar o pior caso",
+      "lessons": 4
+    },
+    {
+      "id": "d9279df1-06b1-4e9a-b588-f5d73165ac01",
+      "title": "Área e perímetro são perguntas diferentes",
+      "lessons": 4
+    },
+    {
+      "id": "f277f921-bd38-49ff-9623-14a5b830f7c5",
+      "title": "Razões, proporcionalidade e situações que não são proporcionais",
+      "lessons": 4
+    },
+    {
+      "id": "7ebbaeb8-9e34-42a7-991b-8a07980cdeed",
+      "title": "Transformar relações em equações",
+      "lessons": 4
+    },
+    {
+      "id": "c194a04d-34b5-430c-aa50-4e97aaa085ca",
+      "title": "Construções, vistas, planificações e volume",
+      "lessons": 4
+    },
+    {
+      "id": "c876f6e1-66e1-47b1-a210-bf6523f14a44",
+      "title": "Equações, restrições e soluções que precisam voltar ao início",
+      "lessons": 4
+    },
+    {
+      "id": "d290091b-a353-43fd-ac9c-6b902560a7b8",
+      "title": "Distâncias com triângulos retângulos",
+      "lessons": 4
+    },
+    {
+      "id": "ab5372a0-b684-4e48-825f-53f09fa4505e",
+      "title": "Sequências definidas pelo próximo passo",
+      "lessons": 4
+    },
+    {
+      "id": "6a6f889e-7205-42ab-bef7-41c5b265ea59",
+      "title": "Dependência, condicionamento e equiprobabilidade",
+      "lessons": 4
+    },
+    {
+      "id": "8da9045a-e6fc-4e19-a239-3687b36b7070",
+      "title": "Escolher e conferir as quatro operações",
+      "lessons": 4
+    },
+    {
+      "id": "f97fe844-ac98-4280-87a5-a614dec4339e",
+      "title": "Conjuntos que se sobrepõem",
+      "lessons": 4
+    },
+    {
+      "id": "c5de0789-2c8e-41c5-afed-b9970ff2f83a",
+      "title": "Lados, cantos e decomposições de polígonos",
+      "lessons": 4
+    },
+    {
+      "id": "fc00a0d1-12d3-48d0-bb31-42dcdb7a0d8d",
+      "title": "Seguir, desfazer e explicar um procedimento",
+      "lessons": 4
+    },
+    {
+      "id": "53cd7a01-9b08-4f62-8958-70f591293028",
+      "title": "Retas, planos e distâncias em três dimensões",
+      "lessons": 4
+    }
+  ],
+  "lessons": [
+    {
+      "id": "a9cc0558-8dfb-4730-85d7-55ccb9c6ff4b",
+      "slug": "matematica-olimpica-realizador-01-contar-e-comparar",
+      "published": false,
+      "sections": 9,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": [
+        {
+          "id": "c07d7362-4773-4d11-8535-ee9ba816c667",
+          "label": "Apostila ilustrada do curso",
+          "fileType": "application/pdf",
+          "sizeBytes": 11933728,
+          "private": true
+        },
+        {
+          "id": "a0fd0409-27fa-4630-af2c-24e99681c55d",
+          "label": "Apostila editável do curso",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1632964,
+          "private": true
+        },
+        {
+          "id": "c0e514ff-54ed-464f-8333-76044a3dcd26",
+          "label": "Atividades: apoio opcional para imprimir",
+          "fileType": "application/pdf",
+          "sizeBytes": 3914877,
+          "private": true
+        },
+        {
+          "id": "aa2390d6-ed6d-4d5a-b53d-9c6f04975a78",
+          "label": "Atividades: apoio opcional editável",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 810926,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "36bbd6d4-797d-4f07-b1e9-8ff1eb764ea2",
+      "slug": "matematica-olimpica-realizador-02-sequencias-iniciais",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "a690f8a5-251d-42a5-997f-d79dcb0961c8",
+      "slug": "matematica-olimpica-realizador-03-formas-e-posicoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "c1668276-711c-4db6-a73a-9d56e1ca1bdc",
+      "slug": "matematica-olimpica-realizador-04-problemas-com-desenho",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "e6061b99-8a39-4372-a7e5-7ff34d891f58",
+      "slug": "matematica-olimpica-realizador-05-medir-e-comparar",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "bd0af9e3-e2c5-4cf0-9db1-7014da4450df",
+      "slug": "matematica-olimpica-realizador-06-orientacao-espacial",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "50c18af0-51b3-4f5f-83d9-906588c9d038",
+      "slug": "matematica-olimpica-realizador-07-contagem-inicial",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "60d4bf73-d414-47ec-8c9e-800bf6a87460",
+      "slug": "matematica-olimpica-realizador-08-tabelas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "18149284-3ce2-47a4-8f9b-c9aadf73a048",
+      "slug": "matematica-olimpica-realizador-09-balancas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "13f39ed9-045b-4e54-801d-0bea98cdaa5d",
+      "slug": "matematica-olimpica-realizador-10-caminhos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "cc1bed53-23c8-41c1-a406-d177d68b6f7c",
+      "slug": "matematica-olimpica-realizador-11-composicao-de-figuras",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "d1d50d6b-03fc-41f4-b618-aaed28281d6e",
+      "slug": "matematica-olimpica-realizador-12-padroes-iniciais",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8bde2250-b094-47ee-a942-6bde06461719",
+      "slug": "matematica-olimpica-realizador-13-gavetas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "fb1a05ac-da20-49a7-afe3-85f75d2b3ccf",
+      "slug": "matematica-olimpica-realizador-14-tempo-e-medidas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "0388dd85-fd50-4c95-b307-11b7bde05c47",
+      "slug": "matematica-olimpica-realizador-15-fracoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "9ce47024-e147-4549-aea7-34321c3cb5b9",
+      "slug": "matematica-olimpica-realizador-16-simetria",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "36bc2cc7-58cf-4063-a5a3-2c76af978726",
+      "slug": "matematica-olimpica-realizador-17-medidas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "9ce07f12-6e33-4f29-8818-c269439837c4",
+      "slug": "matematica-olimpica-realizador-18-contagem",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "57144049-a1d0-4e5a-83dd-028384abecae",
+      "slug": "matematica-olimpica-realizador-19-logica",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "edb87ce3-e68e-42ff-a41d-9cc19cbb8641",
+      "slug": "matematica-olimpica-realizador-20-porcentagem",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8c505740-2f72-4b90-9d30-c8c55b47148e",
+      "slug": "matematica-olimpica-realizador-21-proporcao",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b92b7b60-fc81-41f5-80bf-c1ef1b5a6b6d",
+      "slug": "matematica-olimpica-realizador-22-restos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "ab09a57c-c020-4aca-b831-89d6349361d8",
+      "slug": "matematica-olimpica-realizador-23-paridade",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "f43ca3c3-f5ad-42f5-b060-28d2a52881eb",
+      "slug": "matematica-olimpica-realizador-24-estruturas-numericas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "36c4af8d-40de-40f7-9529-1cd4bfafa5db",
+      "slug": "matematica-olimpica-realizador-25-equacoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "310ecf7f-a494-4fdc-8774-a08d1b4b55d6",
+      "slug": "matematica-olimpica-realizador-26-padroes",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6990a270-6ec8-4c24-90fc-2d73df231af8",
+      "slug": "matematica-olimpica-realizador-27-coordenadas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "9885b4bf-f6f3-485b-9ae8-892be375ff20",
+      "slug": "matematica-olimpica-realizador-28-geometria-plana",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "bc6b152d-8d64-4150-be7c-3175f9d8f63f",
+      "slug": "matematica-olimpica-realizador-29-espaco",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "4fef6f07-5afc-436f-b8b3-d8d703f03e94",
+      "slug": "matematica-olimpica-realizador-30-contagem-casos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "5f8012b9-3f09-441d-a70e-001393489eaf",
+      "slug": "matematica-olimpica-realizador-31-probabilidade",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "0e4d55e1-1be8-4744-94a6-f7c737fc74fb",
+      "slug": "matematica-olimpica-realizador-32-invariantes",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "70975569-53ea-468f-a142-78b1d74bd586",
+      "slug": "matematica-olimpica-realizador-33-equacoes-em",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "047f643f-9e56-4737-9710-326d426b536e",
+      "slug": "matematica-olimpica-realizador-34-porcentagem-n2",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "652c8dda-3b35-43d9-8d59-de30ddca2977",
+      "slug": "matematica-olimpica-realizador-35-funcoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "37e69940-4f1f-42ad-801a-52336bed93f1",
+      "slug": "matematica-olimpica-realizador-36-semelhanca",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "c1ece4ba-15f1-42ea-afb4-a53a79c33ec5",
+      "slug": "matematica-olimpica-realizador-37-pitagoras",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "cca02d43-5fa9-4a36-9ca3-700922562613",
+      "slug": "matematica-olimpica-realizador-38-combinacoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "76cb78ef-2bb0-401e-86ee-2e2208724094",
+      "slug": "matematica-olimpica-realizador-39-logica-n2",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "5870aeb8-fc8a-46cd-a30f-59674a57c261",
+      "slug": "matematica-olimpica-realizador-40-polinomios",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "9bd31b1a-2066-46ba-9388-102365667caf",
+      "slug": "matematica-olimpica-realizador-41-recorrencias",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "c6250521-6d3d-4cb5-9301-e8066a3c54c3",
+      "slug": "matematica-olimpica-realizador-42-inducao",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "88637323-b65e-4d80-b09c-b61d150a46e8",
+      "slug": "matematica-olimpica-realizador-43-coordenadas-em",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "40cae9cf-55e0-405d-9f8e-c02c13b95f16",
+      "slug": "matematica-olimpica-realizador-44-trigonometria",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8c980350-e5ed-4ec9-8177-516713e7dd41",
+      "slug": "matematica-olimpica-realizador-45-probabilidade-em",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "374caa74-c736-48ae-b4af-14a004d6cf1e",
+      "slug": "matematica-olimpica-realizador-46-logica-em",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "4d7976f3-732f-42e1-b02f-fc45aacb8342",
+      "slug": "matematica-olimpica-realizador-47-argumentacao-em",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6a9fccfa-fb99-4e83-b69e-421612aa8bb1",
+      "slug": "matematica-olimpica-realizador-48-codigos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "666f388a-687d-442b-93b7-9cdcc0b77b75",
+      "slug": "matematica-olimpica-realizador-49-operacoes",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "cc1e37a2-e083-436e-8176-9d86ccb15e84",
+      "slug": "matematica-olimpica-realizador-50-medidas-unidades",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "64b1fbea-5cf7-492d-a676-c78e5d2a44cc",
+      "slug": "matematica-olimpica-realizador-51-calendario",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "4ddba75f-f118-4be6-a286-3d7c07a7d32e",
+      "slug": "matematica-olimpica-realizador-52-extremos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "787c8b44-c7ac-40d8-847f-4ced69dca881",
+      "slug": "matematica-olimpica-realizador-53-conjuntos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "e8f4d479-cfee-41a0-ac18-f7571f73a6b1",
+      "slug": "matematica-olimpica-realizador-54-trocas-posicionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "3c729a9d-75e5-4499-85b8-2db1a1a2669f",
+      "slug": "matematica-olimpica-realizador-55-multiplicar-decompor",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "dc136b56-473a-4e20-8681-e102d712819e",
+      "slug": "matematica-olimpica-realizador-56-divisao-euclidiana",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "35eddf29-eda7-42c1-8325-6956e1873157",
+      "slug": "matematica-olimpica-realizador-57-poligonos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "524f12d2-b2c4-47d2-b7a1-df77ef1598aa",
+      "slug": "matematica-olimpica-realizador-58-estatistica",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "f417fcb4-2fbe-4248-8119-7863b58e2407",
+      "slug": "matematica-olimpica-realizador-59-inteiros-racionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b68f92e1-aabf-4f01-b5cb-e0f1e35e0d0a",
+      "slug": "matematica-olimpica-realizador-60-quadrados-magicos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b0a99d1a-9fd2-47a4-8519-c9d2dd496cfc",
+      "slug": "matematica-olimpica-realizador-61-algoritmos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "964a6895-a3fc-4cfc-beca-b4a32b4c2a34",
+      "slug": "matematica-olimpica-realizador-62-reais-potencias",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b6c37231-e209-43ca-b817-14ea2031a1a1",
+      "slug": "matematica-olimpica-realizador-63-sistemas",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "24316f0d-83ff-4eec-9852-cf93682f167b",
+      "slug": "matematica-olimpica-realizador-64-funcoes-funcionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6075726b-105d-4af0-a412-11ea6c15c919",
+      "slug": "matematica-olimpica-realizador-65-analitica-espacial",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "634e787d-1582-4ff8-86f2-7c62002ff06b",
+      "slug": "matematica-olimpica-realizador-66-espaco-volumes",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "18696272-61ba-4550-b3d8-e1fc87abad7c",
+      "slug": "matematica-olimpica-realizador-67-repeticao-combinatoria",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "509fbc1e-6666-4510-9301-6cc5c899fb75",
+      "slug": "matematica-olimpica-realizador-68-radicais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    }
+  ],
+  "materials": {
+    "courseId": "399d70d8-31f7-4c59-a0fa-d56b49d91d8b",
+    "lessonId": "a9cc0558-8dfb-4730-85d7-55ccb9c6ff4b",
+    "attachments": [
+      {
+        "id": "c07d7362-4773-4d11-8535-ee9ba816c667",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 11933728,
+        "private": true
+      },
+      {
+        "id": "a0fd0409-27fa-4630-af2c-24e99681c55d",
+        "label": "Apostila editável do curso",
+        "bytes": 1632964,
+        "private": true
+      },
+      {
+        "id": "c0e514ff-54ed-464f-8333-76044a3dcd26",
+        "label": "Atividades: apoio opcional para imprimir",
+        "bytes": 3914877,
+        "private": true
+      },
+      {
+        "id": "aa2390d6-ed6d-4d5a-b53d-9c6f04975a78",
+        "label": "Atividades: apoio opcional editável",
+        "bytes": 810926,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/realizador/7801311d556cb76b4940bafab84b991a3749ce893de80c9e505fe4076e0665d0/capa.png",
+      "sha256": "7801311d556cb76b4940bafab84b991a3749ce893de80c9e505fe4076e0665d0",
+      "bytes": 734158
+    }
+  },
+  "pending": [
+    "Escolher o avatar docente.",
+    "Produzir os vídeos finais e associar às partes planejadas.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão editorial por outra pessoa antes de publicar para alunos."
+  ]
+}

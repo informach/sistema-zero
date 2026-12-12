@@ -1,0 +1,415 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "state": "registered-draft-for-team-testing",
+  "courseId": "2b29fa49-4477-4396-94f8-dacf8d5f9828",
+  "courseSlug": "matematica-olimpica-inventor",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/2b29fa49-4477-4396-94f8-dacf8d5f9828",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "inventor",
+  "trackId": "e1ba18ff-d01f-492d-a666-14d69009f202",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/e1ba18ff-d01f-492d-a666-14d69009f202",
+  "modules": [
+    {
+      "id": "facbe5c7-0442-4047-bf66-3c120702ba02",
+      "title": "Contar, comparar e transformar quantidades",
+      "lessons": 4
+    },
+    {
+      "id": "71fe2c98-0ba0-4f50-9b6f-85935e650bbc",
+      "title": "Divisibilidade e o que sobra",
+      "lessons": 4
+    },
+    {
+      "id": "e19e453e-027d-478d-a212-a3b29cba35bb",
+      "title": "Do desenho à generalização",
+      "lessons": 4
+    },
+    {
+      "id": "b39edabc-79ef-42d4-ae30-14f732ee548a",
+      "title": "Construções, vistas, planificações e volume",
+      "lessons": 4
+    },
+    {
+      "id": "c4f40221-bc39-446a-86fc-1af1884c2232",
+      "title": "Pistas, certezas e contraexemplos",
+      "lessons": 4
+    },
+    {
+      "id": "63c052cd-c447-4ff6-be2e-a55473c1b093",
+      "title": "Sinais, frações e operações com significado",
+      "lessons": 4
+    },
+    {
+      "id": "0fe0d030-74b4-40f3-9fb9-6832cc90dca7",
+      "title": "Dividir em etapas e interpretar o resto",
+      "lessons": 4
+    },
+    {
+      "id": "bad96133-0be5-4526-9e5f-63a37cad3ad7",
+      "title": "Escolher e conferir as quatro operações",
+      "lessons": 4
+    }
+  ],
+  "lessons": [
+    {
+      "id": "789b4f06-f352-4722-80b6-1ba7ec25ff45",
+      "slug": "matematica-olimpica-inventor-01-contar-e-comparar",
+      "published": false,
+      "sections": 9,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": [
+        {
+          "id": "053d871a-6f1e-4af6-a462-70e3e5c282f3",
+          "label": "Apostila ilustrada do curso",
+          "fileType": "application/pdf",
+          "sizeBytes": 8751796,
+          "private": true
+        },
+        {
+          "id": "a1b73a36-a431-4a6e-abd1-f0d494544b5d",
+          "label": "Apostila editável do curso",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1432201,
+          "private": true
+        },
+        {
+          "id": "44c73cc7-950f-4a14-bb4f-aaf4a72f8a11",
+          "label": "Atividades: apoio opcional para imprimir",
+          "fileType": "application/pdf",
+          "sizeBytes": 8729568,
+          "private": true
+        },
+        {
+          "id": "e239484b-d95e-475d-a6b3-10620eeeed41",
+          "label": "Atividades: apoio opcional editável",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 781268,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "5867f022-e4fe-4b0e-b910-a3317eacc6e5",
+      "slug": "matematica-olimpica-inventor-02-fracoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "cf99e0f3-982f-4b41-86dc-d1054a8feab1",
+      "slug": "matematica-olimpica-inventor-03-porcentagem",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "5d8d01df-1f6a-4129-9f23-6dd333159744",
+      "slug": "matematica-olimpica-inventor-04-proporcao",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "17c75440-ddae-422c-9c06-5c26d41dc42c",
+      "slug": "matematica-olimpica-inventor-05-restos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "0fa9a94e-849a-43cc-8f81-0cce7fc18a41",
+      "slug": "matematica-olimpica-inventor-06-paridade",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "fbb3d426-4984-4747-a566-f9292e7887d6",
+      "slug": "matematica-olimpica-inventor-07-estruturas-numericas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "004bb874-c642-42ea-a774-895bb43c2a3a",
+      "slug": "matematica-olimpica-inventor-08-equacoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "c12285de-430d-42f9-bf0b-fd43a03313e5",
+      "slug": "matematica-olimpica-inventor-09-padroes",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "0d26f392-ba8c-4663-9e18-fac0f6dc525e",
+      "slug": "matematica-olimpica-inventor-10-coordenadas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "ad1257ad-9a26-4f4d-83e6-e74b93da6182",
+      "slug": "matematica-olimpica-inventor-11-geometria-plana",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "2c25e033-c435-41d3-b001-eae8db294bc4",
+      "slug": "matematica-olimpica-inventor-12-medidas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "ec6f7553-b410-4917-8049-47fc61020b54",
+      "slug": "matematica-olimpica-inventor-13-espaco",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "f9ece960-af46-481c-84c6-b771440360ee",
+      "slug": "matematica-olimpica-inventor-14-contagem-casos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b6811b4c-5912-4655-8673-003792820ee7",
+      "slug": "matematica-olimpica-inventor-15-gavetas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "c0518f7e-3f4b-4976-912e-885340426f96",
+      "slug": "matematica-olimpica-inventor-16-probabilidade",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "67929358-2ab0-4d0d-815d-2f184dc80073",
+      "slug": "matematica-olimpica-inventor-17-logica",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "7177ede9-8b38-4ec4-8866-8f03125c96b8",
+      "slug": "matematica-olimpica-inventor-18-invariantes",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8009eb57-a8c6-4ffc-b043-445a9a51482d",
+      "slug": "matematica-olimpica-inventor-19-codigos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "4eed155e-bc82-4740-9d6a-eb567b66e8c1",
+      "slug": "matematica-olimpica-inventor-20-estatistica",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "9b6bf4c2-93bb-456b-b736-ee6ca7e9385b",
+      "slug": "matematica-olimpica-inventor-21-inteiros-racionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "4439df81-603c-4550-a048-a82951aa889d",
+      "slug": "matematica-olimpica-inventor-22-conjuntos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "58218488-1ba5-4347-abf5-2a75d7390ef8",
+      "slug": "matematica-olimpica-inventor-23-trocas-posicionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "d856553f-1e90-4120-86ac-065a10ccbb55",
+      "slug": "matematica-olimpica-inventor-24-multiplicar-decompor",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8899815c-db1c-45f7-8159-a2b5718f8643",
+      "slug": "matematica-olimpica-inventor-25-divisao-euclidiana",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "52a2146c-5be6-4315-9a46-6ba5c7f56253",
+      "slug": "matematica-olimpica-inventor-26-poligonos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "12e6ba0d-8537-413b-8a5a-3b5e25a9242a",
+      "slug": "matematica-olimpica-inventor-27-quadrados-magicos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "21f64010-4c08-460b-9b32-821348e0a773",
+      "slug": "matematica-olimpica-inventor-28-algoritmos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "10cb96dc-43ea-4455-a3ba-6d19987f1e4c",
+      "slug": "matematica-olimpica-inventor-29-operacoes",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "42475591-edcc-4bad-ae5a-53cc0512ca8a",
+      "slug": "matematica-olimpica-inventor-30-medidas-unidades",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "0ef184de-63b0-46f8-a939-6e72362956e0",
+      "slug": "matematica-olimpica-inventor-31-calendario",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "5cf2ad15-c834-46cc-8bff-482bd8475113",
+      "slug": "matematica-olimpica-inventor-32-extremos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    }
+  ],
+  "materials": {
+    "courseId": "2b29fa49-4477-4396-94f8-dacf8d5f9828",
+    "lessonId": "789b4f06-f352-4722-80b6-1ba7ec25ff45",
+    "attachments": [
+      {
+        "id": "053d871a-6f1e-4af6-a462-70e3e5c282f3",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 8751796,
+        "private": true
+      },
+      {
+        "id": "a1b73a36-a431-4a6e-abd1-f0d494544b5d",
+        "label": "Apostila editável do curso",
+        "bytes": 1432201,
+        "private": true
+      },
+      {
+        "id": "44c73cc7-950f-4a14-bb4f-aaf4a72f8a11",
+        "label": "Atividades: apoio opcional para imprimir",
+        "bytes": 8729568,
+        "private": true
+      },
+      {
+        "id": "e239484b-d95e-475d-a6b3-10620eeeed41",
+        "label": "Atividades: apoio opcional editável",
+        "bytes": 781268,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/inventor/d88954fea07403d7ceb6e3955d9740cf8b584bbeb58193a90a3c1fa3877dbaf0/capa.png",
+      "sha256": "d88954fea07403d7ceb6e3955d9740cf8b584bbeb58193a90a3c1fa3877dbaf0",
+      "bytes": 712657
+    }
+  },
+  "pending": [
+    "Escolher o avatar docente.",
+    "Produzir os vídeos finais e associar às partes planejadas.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão editorial por outra pessoa antes de publicar para alunos."
+  ]
+}

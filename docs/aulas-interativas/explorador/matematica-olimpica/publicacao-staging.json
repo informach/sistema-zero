@@ -1,0 +1,274 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "state": "registered-draft-for-team-testing",
+  "courseId": "302488e0-c46c-4be5-861c-d6233734da4b",
+  "courseSlug": "matematica-olimpica-explorador",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/302488e0-c46c-4be5-861c-d6233734da4b",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "explorador",
+  "trackId": "002cbc39-be52-4c73-8860-5cd159a3a668",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/002cbc39-be52-4c73-8860-5cd159a3a668",
+  "modules": [
+    {
+      "id": "7af7526a-27c7-41e9-b58f-8a384054d5eb",
+      "title": "Contar, comparar e transformar quantidades",
+      "lessons": 4
+    },
+    {
+      "id": "42422965-f90f-4bc9-bab1-b199171badfc",
+      "title": "O que uma medida realmente conta",
+      "lessons": 4
+    },
+    {
+      "id": "367b272e-d89c-4b93-89af-090175e5b9e4",
+      "title": "Igualdades que se mantêm",
+      "lessons": 4
+    },
+    {
+      "id": "59f8b9bc-7e8d-40f5-a5f0-447071945385",
+      "title": "Garantir exige olhar o pior caso",
+      "lessons": 4
+    },
+    {
+      "id": "7d7a5d7a-6a3b-4384-ab72-7f5933e33465",
+      "title": "Semanas, meses e intervalos de tempo",
+      "lessons": 2
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ab566830-cf05-4600-aa21-1993d79f7fa8",
+      "slug": "matematica-olimpica-explorador-01-contar-e-comparar",
+      "published": false,
+      "sections": 9,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": [
+        {
+          "id": "7aeaae48-18fc-41ae-8bd7-afd91234296d",
+          "label": "Apostila ilustrada do curso",
+          "fileType": "application/pdf",
+          "sizeBytes": 6999898,
+          "private": true
+        },
+        {
+          "id": "6739bff3-b5d1-45cd-9f4c-893d05f9a37e",
+          "label": "Apostila editável do curso",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1331702,
+          "private": true
+        },
+        {
+          "id": "a0b84000-7999-47c4-a2ba-f40fbaed26fa",
+          "label": "Atividades: apoio opcional para imprimir",
+          "fileType": "application/pdf",
+          "sizeBytes": 6392202,
+          "private": true
+        },
+        {
+          "id": "3750b55f-9ae2-45dd-95c2-be2174fa0b3b",
+          "label": "Atividades: apoio opcional editável",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 851237,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "1cdaf8ec-d1b2-4cab-ae24-0db5ca1833d0",
+      "slug": "matematica-olimpica-explorador-02-sequencias-iniciais",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "7ebb93b9-a90c-472b-9ccf-763741a12eeb",
+      "slug": "matematica-olimpica-explorador-03-formas-e-posicoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "57abad64-560b-4c4a-929b-50bd886fecc4",
+      "slug": "matematica-olimpica-explorador-04-problemas-com-desenho",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "66ad2d22-b1c9-455d-bb25-f5c0a46130a7",
+      "slug": "matematica-olimpica-explorador-05-medir-e-comparar",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "1ad4665d-c751-4156-b7b0-3d60bfc17750",
+      "slug": "matematica-olimpica-explorador-06-orientacao-espacial",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8af86f9c-060f-4639-906e-c45a16f350f7",
+      "slug": "matematica-olimpica-explorador-07-contagem-inicial",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8233c1d8-376c-403c-93f3-45b4899aa33f",
+      "slug": "matematica-olimpica-explorador-08-tabelas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "34437591-961b-4371-8234-48fbd766ad33",
+      "slug": "matematica-olimpica-explorador-09-balancas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b23f4345-f281-4929-ab26-a3c31d1962d4",
+      "slug": "matematica-olimpica-explorador-10-caminhos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "5c418639-051c-4c31-97b6-f9f1f74678f9",
+      "slug": "matematica-olimpica-explorador-11-composicao-de-figuras",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "d53c7be9-c7dd-4bed-8168-a1bf9d890321",
+      "slug": "matematica-olimpica-explorador-12-padroes-iniciais",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "0eb123dc-190a-4a9d-b078-b1216ed2b10e",
+      "slug": "matematica-olimpica-explorador-13-gavetas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "90ebb214-8834-492b-b78e-b8c910892d8e",
+      "slug": "matematica-olimpica-explorador-14-codigos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b652069f-e27b-4b8d-a291-7155417c91c9",
+      "slug": "matematica-olimpica-explorador-15-operacoes",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "69b17458-af3c-461d-86ce-c602f6e74295",
+      "slug": "matematica-olimpica-explorador-16-medidas-unidades",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8f234ea5-e711-462d-a2d5-5f70900cf186",
+      "slug": "matematica-olimpica-explorador-17-calendario",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "8c482f80-1002-4d58-b5b3-2681a2247da5",
+      "slug": "matematica-olimpica-explorador-18-extremos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    }
+  ],
+  "materials": {
+    "courseId": "302488e0-c46c-4be5-861c-d6233734da4b",
+    "lessonId": "ab566830-cf05-4600-aa21-1993d79f7fa8",
+    "attachments": [
+      {
+        "id": "7aeaae48-18fc-41ae-8bd7-afd91234296d",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 6999898,
+        "private": true
+      },
+      {
+        "id": "6739bff3-b5d1-45cd-9f4c-893d05f9a37e",
+        "label": "Apostila editável do curso",
+        "bytes": 1331702,
+        "private": true
+      },
+      {
+        "id": "a0b84000-7999-47c4-a2ba-f40fbaed26fa",
+        "label": "Atividades: apoio opcional para imprimir",
+        "bytes": 6392202,
+        "private": true
+      },
+      {
+        "id": "3750b55f-9ae2-45dd-95c2-be2174fa0b3b",
+        "label": "Atividades: apoio opcional editável",
+        "bytes": 851237,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/explorador/9f97ab1a8f6afcbb3c8f80215fc2c3d455ab4b0d695ff995d4d9f12e43eae104/capa.png",
+      "sha256": "9f97ab1a8f6afcbb3c8f80215fc2c3d455ab4b0d695ff995d4d9f12e43eae104",
+      "bytes": 789456
+    }
+  },
+  "pending": [
+    "Escolher o avatar docente.",
+    "Produzir os vídeos finais e associar às partes planejadas.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão editorial por outra pessoa antes de publicar para alunos."
+  ]
+}

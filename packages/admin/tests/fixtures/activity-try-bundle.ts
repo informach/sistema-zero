@@ -16,3 +16,5 @@ const forbidden = inputs.filter((p) =>
 if (forbidden.length)
   throw Error('A conferência privada entrou no cliente: ' + forbidden.join(', '))
 console.log('Cliente compilado sem conferência privada: ' + inputs.length + ' módulos.')
+
+export {}

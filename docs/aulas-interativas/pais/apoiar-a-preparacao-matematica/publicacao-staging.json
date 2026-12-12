@@ -1,0 +1,143 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "state": "registered-draft-for-team-testing",
+  "courseId": "343c1b56-8923-4138-9353-c31387294f9f",
+  "courseSlug": "apoiar-a-preparacao-matematica",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/343c1b56-8923-4138-9353-c31387294f9f",
+  "audience": "kids",
+  "learner": "parents",
+  "profile": "pais",
+  "trackId": "b6c9a951-c863-4fcc-8dc1-d40beecaad61",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/b6c9a951-c863-4fcc-8dc1-d40beecaad61",
+  "modules": [
+    {
+      "id": "4f0bbe07-9fae-49b3-9de6-4d1487c40dc4",
+      "title": "Preparar sem transformar a casa em uma prova",
+      "lessons": 4
+    },
+    {
+      "id": "da50fb7d-332f-4ea0-b1d6-b93a794d287d",
+      "title": "Organizar uma rotina que pode ser retomada",
+      "lessons": 4
+    }
+  ],
+  "lessons": [
+    {
+      "id": "1018bebe-6c07-4137-a4f9-ba1642b239a2",
+      "slug": "apoiar-a-preparacao-matematica-01-preparar-sem-transformar-a-casa-em-uma-prova",
+      "published": false,
+      "sections": 4,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": [
+        {
+          "id": "3a91b33d-63e1-4213-9f87-0a0ee8950e6b",
+          "label": "Apostila ilustrada do curso",
+          "fileType": "application/pdf",
+          "sizeBytes": 6337032,
+          "private": true
+        },
+        {
+          "id": "4eb0c3f2-e963-4898-84e0-805e068909ce",
+          "label": "Apostila editável do curso",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1101881,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "ffbbf220-28bd-476a-9348-16c2eb600082",
+      "slug": "apoiar-a-preparacao-matematica-02-perguntas-que-ajudam-sem-entregar-a-resposta",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "679c0b69-21fb-41ae-8697-7e23b1ab004b",
+      "slug": "apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b806ae95-132f-48a3-9323-c067e3ac46dd",
+      "slug": "apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "898efb64-fa32-4dd7-8a2e-8c5c440a9bfe",
+      "slug": "apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "87716ffc-c6f0-4ac6-9708-8d695138b9aa",
+      "slug": "apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b4de5363-cc45-402d-864e-b3922a3f7d1f",
+      "slug": "apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "e1ae7408-21e1-4c93-9c8c-cd30c4ce000b",
+      "slug": "apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 3,
+      "readyVideos": 0,
+      "attachments": []
+    }
+  ],
+  "materials": {
+    "courseId": "343c1b56-8923-4138-9353-c31387294f9f",
+    "lessonId": "1018bebe-6c07-4137-a4f9-ba1642b239a2",
+    "attachments": [
+      {
+        "id": "3a91b33d-63e1-4213-9f87-0a0ee8950e6b",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 6337032,
+        "private": true
+      },
+      {
+        "id": "4eb0c3f2-e963-4898-84e0-805e068909ce",
+        "label": "Apostila editável do curso",
+        "bytes": 1101881,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/pais/2a87054c9f5cb74a92b3b7110335e53e562a83f5d1469699880d025f4f46c64e/capa.png",
+      "sha256": "2a87054c9f5cb74a92b3b7110335e53e562a83f5d1469699880d025f4f46c64e",
+      "bytes": 738648
+    }
+  },
+  "pending": [
+    "Escolher o avatar docente.",
+    "Produzir os vídeos finais e associar às partes planejadas.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão editorial por outra pessoa antes de publicar para alunos."
+  ]
+}

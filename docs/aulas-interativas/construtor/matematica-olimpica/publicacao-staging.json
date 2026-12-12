@@ -1,0 +1,347 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "state": "registered-draft-for-team-testing",
+  "courseId": "fb95f0d8-9f94-469f-afb3-a19f02a06900",
+  "courseSlug": "matematica-olimpica-construtor",
+  "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/fb95f0d8-9f94-469f-afb3-a19f02a06900",
+  "audience": "kids",
+  "learner": "child",
+  "profile": "construtor",
+  "trackId": "59497e28-667a-431b-b101-56876b25aba6",
+  "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/59497e28-667a-431b-b101-56876b25aba6",
+  "modules": [
+    {
+      "id": "f2dd30ca-02bc-4b89-a748-09450ef66c8b",
+      "title": "Contar, comparar e transformar quantidades",
+      "lessons": 4
+    },
+    {
+      "id": "680d47b1-ef10-4586-9f4f-5d63c19d88eb",
+      "title": "Igualdades que se mantêm",
+      "lessons": 4
+    },
+    {
+      "id": "33cd92f5-4765-47a3-875d-53676cc4fafd",
+      "title": "Listar, separar e contar pelo complementar",
+      "lessons": 4
+    },
+    {
+      "id": "63c3444c-0796-47e4-bc0c-cf9952b0af52",
+      "title": "A porcentagem precisa de uma base",
+      "lessons": 4
+    },
+    {
+      "id": "656794e4-150e-40b7-9007-d48eaf378105",
+      "title": "Códigos e números escondidos",
+      "lessons": 4
+    },
+    {
+      "id": "725db5ce-ac49-4895-b731-9d9fad982e80",
+      "title": "Dividir em etapas e interpretar o resto",
+      "lessons": 4
+    },
+    {
+      "id": "c3c0ede2-afdc-487a-a950-eed529048ff2",
+      "title": "Lados, cantos e decomposições de polígonos",
+      "lessons": 1
+    }
+  ],
+  "lessons": [
+    {
+      "id": "215b70e5-43d9-4279-8f3f-99d289161849",
+      "slug": "matematica-olimpica-construtor-01-contar-e-comparar",
+      "published": false,
+      "sections": 9,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": [
+        {
+          "id": "4cf5cc7f-ce39-45a9-a956-f484f4d32a1a",
+          "label": "Apostila ilustrada do curso",
+          "fileType": "application/pdf",
+          "sizeBytes": 7936291,
+          "private": true
+        },
+        {
+          "id": "c95e3888-d58c-4d14-81cd-8de75e043782",
+          "label": "Apostila editável do curso",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 1431644,
+          "private": true
+        },
+        {
+          "id": "cfde7b96-6e27-4e48-92ea-429ecc2953d6",
+          "label": "Atividades: apoio opcional para imprimir",
+          "fileType": "application/pdf",
+          "sizeBytes": 7689246,
+          "private": true
+        },
+        {
+          "id": "3605b27e-4c63-4974-b255-b001c895d8da",
+          "label": "Atividades: apoio opcional editável",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "sizeBytes": 855389,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "7c4eb428-a3f6-4502-8bf7-b7cb9139181a",
+      "slug": "matematica-olimpica-construtor-02-tempo-e-medidas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "a4a7c8ff-b63b-4eb2-8de4-838c887b8b83",
+      "slug": "matematica-olimpica-construtor-03-padroes-iniciais",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "550c5783-1706-46fe-8263-688cb8f5d985",
+      "slug": "matematica-olimpica-construtor-04-fracoes",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "e1f04393-83d3-42ff-a568-585579800626",
+      "slug": "matematica-olimpica-construtor-05-balancas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "4a7b556f-7626-491d-8288-d6401f879db0",
+      "slug": "matematica-olimpica-construtor-06-composicao-de-figuras",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "b69ac454-c14a-4f83-b5fe-1941fd361c6b",
+      "slug": "matematica-olimpica-construtor-07-simetria",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "0bd7270a-0ecf-4edf-a8b0-5d3d77a57168",
+      "slug": "matematica-olimpica-construtor-08-medidas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "49a4112c-2140-4e83-bbce-48988e4dc0df",
+      "slug": "matematica-olimpica-construtor-09-contagem",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "e786b68f-6b32-471b-bca5-7be896785b09",
+      "slug": "matematica-olimpica-construtor-10-caminhos",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "4eb4e10e-e897-49f7-8a08-44b53e63b102",
+      "slug": "matematica-olimpica-construtor-11-tabelas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "413b210d-9b13-4d3d-a5c0-dee6819f13f0",
+      "slug": "matematica-olimpica-construtor-12-logica",
+      "published": false,
+      "sections": 7,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "91b14fed-fbc3-4848-885d-cee8a3694bf2",
+      "slug": "matematica-olimpica-construtor-13-porcentagem",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "11edad76-20b8-4f06-aaa3-7b6145f326b6",
+      "slug": "matematica-olimpica-construtor-14-proporcao",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "5abf926b-941b-4eda-bc83-00674dec4496",
+      "slug": "matematica-olimpica-construtor-15-gavetas",
+      "published": false,
+      "sections": 8,
+      "plannedVideos": 7,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "348a1b72-4576-444f-af6a-3832acd3c83e",
+      "slug": "matematica-olimpica-construtor-16-conjuntos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "1e9537b7-0e0a-4b99-a725-4ed56ef1d8ff",
+      "slug": "matematica-olimpica-construtor-17-codigos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6bfc75d2-3a22-4818-b639-10d2e74d28da",
+      "slug": "matematica-olimpica-construtor-18-operacoes",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "dccac14c-fcd4-4ffa-bd60-b84a15d32078",
+      "slug": "matematica-olimpica-construtor-19-trocas-posicionais",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "3469fbc4-867b-4428-8826-fc669b2d418e",
+      "slug": "matematica-olimpica-construtor-20-multiplicar-decompor",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "7939583b-04ff-44d9-bd56-962ef68d56b3",
+      "slug": "matematica-olimpica-construtor-21-divisao-euclidiana",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "6ff06257-37af-4554-bc00-94d947b97da6",
+      "slug": "matematica-olimpica-construtor-22-medidas-unidades",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "af445d6a-aa81-4811-a7e5-8c1ef75eb0ea",
+      "slug": "matematica-olimpica-construtor-23-calendario",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "813b362f-4fbd-4c0c-bf9f-ebc557eb0969",
+      "slug": "matematica-olimpica-construtor-24-extremos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    },
+    {
+      "id": "32acfd98-8ef7-4da3-8589-aae18a202e7d",
+      "slug": "matematica-olimpica-construtor-25-poligonos",
+      "published": false,
+      "sections": 3,
+      "plannedVideos": 2,
+      "readyVideos": 0,
+      "attachments": []
+    }
+  ],
+  "materials": {
+    "courseId": "fb95f0d8-9f94-469f-afb3-a19f02a06900",
+    "lessonId": "215b70e5-43d9-4279-8f3f-99d289161849",
+    "attachments": [
+      {
+        "id": "4cf5cc7f-ce39-45a9-a956-f484f4d32a1a",
+        "label": "Apostila ilustrada do curso",
+        "bytes": 7936291,
+        "private": true
+      },
+      {
+        "id": "c95e3888-d58c-4d14-81cd-8de75e043782",
+        "label": "Apostila editável do curso",
+        "bytes": 1431644,
+        "private": true
+      },
+      {
+        "id": "cfde7b96-6e27-4e48-92ea-429ecc2953d6",
+        "label": "Atividades: apoio opcional para imprimir",
+        "bytes": 7689246,
+        "private": true
+      },
+      {
+        "id": "3605b27e-4c63-4974-b255-b001c895d8da",
+        "label": "Atividades: apoio opcional editável",
+        "bytes": 855389,
+        "private": true
+      }
+    ],
+    "cover": {
+      "url": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/cursos/matematica-olimpica/staging/construtor/44d9aca5117a462f37de541ef2df66d4d067545210a02947071148c98fc75f70/capa.png",
+      "sha256": "44d9aca5117a462f37de541ef2df66d4d067545210a02947071148c98fc75f70",
+      "bytes": 791654
+    }
+  },
+  "pending": [
+    "Escolher o avatar docente.",
+    "Produzir os vídeos finais e associar às partes planejadas.",
+    "Produzir e revisar a voz definitiva do Zappy.",
+    "Revisão editorial por outra pessoa antes de publicar para alunos."
+  ]
+}
