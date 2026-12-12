@@ -68,7 +68,7 @@ export function createPensaClient(
     pensaBoardRequest(path: string, opts: CallOpts = {}) {
       return gw.gatewayFetch<unknown>(
         `/members/${audience === 'adult' ? 'adult/' : ''}pensa/boards${path}`,
-        opts,
+        { ...opts, learningScope: 'current_subject' },
       )
     },
     pensaListProjects(status: 'active' | 'archived' = 'active') {

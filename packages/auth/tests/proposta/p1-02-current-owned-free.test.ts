@@ -11,6 +11,11 @@ import {
   LearningDeliveryActorSchema,
   OWNED_LEARNING_PROFILE_HEADER,
 } from '@sistemazero/core/learning-identity'
+import {
+  emptyPensaBoard,
+  PensaBoardSaveResultSchema,
+  PensaBoardViewSchema,
+} from '@sistemazero/core/pensa'
 import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { z } from 'zod'
@@ -51,7 +56,7 @@ describe.skipIf(!configured)('titular adulto nas criações livres canônicas re
       profileId,
     })
     const db = drizzle(s.membersSql, { schema })
-    async function grant(userId: string) {
+    async function grant(userId: string, ref = 'adult-molda') {
       const id = randomUUID(),
         productId = randomUUID(),
         at = new Date()
@@ -61,7 +66,7 @@ describe.skipIf(!configured)('titular adulto nas criações livres canônicas re
         productId,
         productKind: 'content',
         accessType: 'community',
-        courseRef: 'adult-molda',
+        courseRef: ref,
         sourceKind: 'manual',
         sourceId: id,
         idempotencyKey: id,
@@ -72,11 +77,11 @@ describe.skipIf(!configured)('titular adulto nas criações livres canônicas re
           offerId: id,
           offerSlug: 'synthetic-owned-free',
           productId,
-          sku: 'adult-molda',
-          name: 'Molda sintético',
+          sku: ref,
+          name: 'Ferramenta sintética',
           kind: 'content',
           accessType: 'community',
-          courseRef: 'adult-molda',
+          courseRef: ref,
           fulfillment: null,
           resolvedAt: at.toISOString(),
         },
@@ -102,19 +107,20 @@ describe.skipIf(!configured)('titular adulto nas criações livres canônicas re
       return raw
     }
     const selection = { tool: 'molda' as const, catalogAudience: 'adult' as const }
+    const documentHeaders = {
+      'x-auth-user-id': owner.actor.accountId,
+      'x-auth-account-id': owner.actor.accountId,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      [REGULAR_SESSION_HEADER]: owner.actor.sessionId,
+      [SESSION_EXPIRATION_HEADER]: owner.actor.sessionExpiresAt,
+      [OWNED_LEARNING_PROFILE_HEADER]: profileId,
+    }
     const pageAccess = async (selected = profileId, status = 200) => {
       const response = await s.membersRequest(
         '/members/access?audience=adult&refs=estudio-completo,pinta,molda,pensa,other',
         {
-          headers: {
-            'x-auth-user-id': owner.actor.accountId,
-            'x-auth-account-id': owner.actor.accountId,
-            'x-auth-user-role': 'admin',
-            'x-auth-user-status': 'active',
-            [REGULAR_SESSION_HEADER]: owner.actor.sessionId,
-            [SESSION_EXPIRATION_HEADER]: owner.actor.sessionExpiresAt,
-            [OWNED_LEARNING_PROFILE_HEADER]: selected,
-          },
+          headers: { ...documentHeaders, [OWNED_LEARNING_PROFILE_HEADER]: selected },
         },
       )
       const body: unknown = await response.json()
@@ -151,6 +157,36 @@ describe.skipIf(!configured)('titular adulto nas criações livres canônicas re
       })
       expect(page.freeTools).toHaveLength(4)
       await pageAccess(randomUUID(), 403)
+      const pensaLicense = await grant(owner.actor.accountId, 'adult-pensa')
+      const boardId = randomUUID(),
+        boardPath = `/members/adult/pensa/boards/${boardId}`
+      const boardInput = { requestId: randomUUID(), baseRevision: 0, document: emptyPensaBoard() }
+      const savedBoard = await s.membersRequest(boardPath, {
+        method: 'PUT',
+        headers: documentHeaders,
+        body: boardInput,
+      })
+      const savedBody: unknown = await savedBoard.json()
+      expect(savedBoard.status, JSON.stringify(savedBody)).toBe(200)
+      expect(PensaBoardSaveResultSchema.parse(savedBody)).toMatchObject({
+        conflict: false,
+        board: { id: boardId, revision: 1 },
+      })
+      expect([
+        ...(await s.membersSql`select subject_kind,subject_id from members.pensa_boards where id=${boardId}`),
+      ]).toEqual([{ subject_kind: 'learner_profile', subject_id: profileId }])
+      await s.membersSql`update members.entitlements set status='revoked',revoked_at=now(),updated_at=now() where id=${pensaLicense}`
+      const readBoard = await s.membersRequest(boardPath, { headers: documentHeaders })
+      expect(readBoard.status).toBe(200)
+      expect(PensaBoardViewSchema.parse(await readBoard.json()).document).toEqual(
+        boardInput.document,
+      )
+      const deniedBoard = await s.membersRequest(boardPath, {
+        method: 'PUT',
+        headers: documentHeaders,
+        body: { ...boardInput, requestId: randomUUID(), baseRevision: 1 },
+      })
+      expect(deniedBoard.status, await deniedBoard.text()).toBe(403)
       const command = {
         ...selection,
         itemId: randomUUID(),

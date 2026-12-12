@@ -32,6 +32,7 @@ test('a finalidade de histórico é explícita em produtores nativos, separada d
     () => members.checkCreativeToolsAccessReadonly(),
     () => members.getStudioUnlocksReadonly(),
     () => members.getStudioUnlocksReadonly({ source: 'course' }),
+    () => members.pensaBoardRequest(''),
   ])
     await expect(operation()).rejects.toBe(stopped)
   expect(calls.map((call) => call.scope)).toEqual([
@@ -39,6 +40,7 @@ test('a finalidade de histórico é explícita em produtores nativos, separada d
     'account',
     'account',
     'account',
+    'current_subject',
     'current_subject',
     'current_subject',
     'current_subject',

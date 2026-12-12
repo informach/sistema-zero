@@ -17,7 +17,7 @@ export class PensaBoardService {
     audience: 'kids' | 'adult',
     operation: 'read_own' | 'reserve' | 'remove_own',
   ) {
-    if ((actor.kind === 'adult_account') !== (audience === 'adult'))
+    if ((actor.kind === 'learner_profile') !== (audience === 'kids'))
       throw new AccessDeniedError('Abra o Pensa no seu perfil.')
     const qualified = await this.deps.access.authorize({
       purpose: 'free_tool_access_v1',
