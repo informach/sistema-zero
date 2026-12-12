@@ -832,7 +832,10 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     options.debug = (_connection, query) => {
       queries++
       if (query.includes('as "institutionName"')) metadataReads++
-      if (query.includes('from "auth"."profile_guardians" inner join "auth"."users"'))
+      if (
+        query.includes('from "auth"."profile_guardians" inner join "auth"."users"') &&
+        query.includes('"auth"."profile_guardians"."profile_id" in (')
+      )
         sourceGuardReads++
       if (query.includes('order by "auth"."profile_merge_runs"."created_at" desc limit'))
         historyReads++

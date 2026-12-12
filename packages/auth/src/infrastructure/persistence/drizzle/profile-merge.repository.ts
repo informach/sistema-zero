@@ -942,7 +942,8 @@ export class DrizzleProfileMergeRepository {
         learner: entry.learner,
       })
     // (b) Os perfis assumidos da escola na mesma conta, com o mesmo nascimento (ou sem ele).
-    if (self.accountUserId && self.status === 'active') {
+    const accountUserId = self.accountUserId
+    if (accountUserId && self.status === 'active') {
       const taken = await read(() =>
         this.db
           .select({ learner: learners, source: profiles })
@@ -952,7 +953,7 @@ export class DrizzleProfileMergeRepository {
             and(
               eq(learners.linkMode, 'take_provisional'),
               eq(profiles.status, 'active'),
-              eq(profiles.accountUserId, self.accountUserId),
+              eq(profiles.accountUserId, accountUserId),
             ),
           )
           .limit(10),
@@ -977,7 +978,7 @@ export class DrizzleProfileMergeRepository {
             .from(profiles)
             .where(
               and(
-                eq(profiles.accountUserId, self.accountUserId),
+                eq(profiles.accountUserId, accountUserId),
                 eq(profiles.status, 'active'),
                 eq(profiles.admissionState, 'ready'),
                 ne(profiles.id, profileId),

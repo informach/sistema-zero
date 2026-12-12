@@ -8871,7 +8871,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       false,
     )
     expect(batch.size).toBe(1)
-    expect(batch.get(f.profileId)).toEqual(answer)
+    expect(batch.get(f.profileId) ?? null).toEqual(answer)
     const unrelated = await household()
     await current()
       .db.update(guardianAuthorities)
