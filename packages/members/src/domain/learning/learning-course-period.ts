@@ -1,6 +1,6 @@
 import type { AccessDecision } from '@sistemazero/core/access-rights'
 import { AccessDecisionSchema } from '@sistemazero/core/access-rights'
-import { licenseCoverage } from '../access-rights/access-decision'
+import { type LicenseCoverage, licenseCoverage } from '../access-rights/access-decision'
 import type { AccessSelection, GrantEvidence } from '../access-rights/access-facts'
 import { LearningIdentityUnavailableError } from './learning-identity.errors'
 
@@ -36,6 +36,14 @@ export function learningCoursePeriod(
     coverage.sourceGrantIds.some((id) => !decision.sourceGrantIds.includes(id))
   )
     throw new LearningIdentityUnavailableError()
+  return learningCoursePeriodForCoverage(coverage)
+}
+
+/** Commercial projection after license qualification; never uses the short factual lease. */
+export function learningCoursePeriodForCoverage(
+  coverage: Extract<LicenseCoverage, { state: 'covered' }>,
+): LearningCoursePeriod {
+  if (!coverage.grants.length) throw new LearningIdentityUnavailableError()
   // Todas as fontes usadas cobrem agora; seus intervalos se intersectam neste instante.
   // A união não pode incorporar concessões futuras separadas por uma lacuna não paga.
   const intervals = coverage.grants.map((item) => ({
@@ -46,6 +54,9 @@ export function learningCoursePeriod(
     end: Math.min(
       item.grant.endsAt === null ? Infinity : Date.parse(item.grant.endsAt),
       item.allocation?.endsAt ? Date.parse(item.allocation.endsAt) : Infinity,
+      item.grant.source.kind !== 'work_continuity' && item.familyDependency?.state === 'known'
+        ? Date.parse(item.familyDependency.dependentUntil)
+        : Infinity,
     ),
   }))
   const start = Math.min(...intervals.map((item) => item.start)),
