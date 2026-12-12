@@ -108,7 +108,7 @@ export async function createApplication(
 
   // Destinos por (serviço:grupo) + alvos de probe + ids.
   const targetsByGroup = new Map<string, UpstreamTarget[]>()
-  const probeTargets: ProbeTarget[] = []
+  const probeTargets: (ProbeTarget & { serviceId: string })[] = []
   const allTargetIds: string[] = []
   for (const [serviceName, service] of Object.entries(config.services)) {
     for (const [group, upstreams] of Object.entries(service.upstreamGroups)) {
@@ -119,7 +119,12 @@ export async function createApplication(
       targetsByGroup.set(`${serviceName}:${group}`, targets)
       upstreams.forEach((u, i) => {
         const id = u.id ?? `${serviceName}:${group}#${i}`
-        probeTargets.push({ id, baseUrl: u.url, healthCheckPath: u.healthCheckPath })
+        probeTargets.push({
+          id,
+          baseUrl: u.url,
+          healthCheckPath: u.healthCheckPath,
+          serviceId: serviceName,
+        })
         allTargetIds.push(id)
       })
     }
@@ -302,6 +307,8 @@ export async function createApplication(
     store,
     metrics,
     targetIds: allTargetIds,
+    circuits: () =>
+      Promise.all(probeTargets.map((target) => breaker.inspect(target.serviceId, target.id))),
     getDraining: () => lifecycle.draining,
     maxUpstreamTimeoutMs,
     sockets: { routes: config.sockets, transport: socketTransport },
