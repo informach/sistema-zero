@@ -17,6 +17,7 @@ import {
   BAND_TRACK_MAX_GOALS,
   BAND_TRACK_MESSAGES,
   type BandTrackAudience,
+  type BandTrackChest,
   type BandTrackItemInput,
   type BandTrackItemView,
   type BandTrackPatch,
@@ -389,6 +390,8 @@ export interface TrackForm {
   nextTrackId: string | null
   goalsText: string
   items: TrackFormItem[]
+  /** O prêmio do baú do fim (Marco B); `null` ou ausente = o padrão da faixa. */
+  chest?: BandTrackChest | null
 }
 
 export function trackForm(track: BandTrackView): TrackForm {
@@ -400,6 +403,7 @@ export function trackForm(track: BandTrackView): TrackForm {
     ageBand: track.ageBand,
     nextTrackId: track.nextTrackId,
     goalsText: track.goals.join('\n'),
+    chest: track.chest ?? null,
     items: [...track.items]
       .sort((a, b) => a.position - b.position)
       .map(({ kind, id, title, state, ageBand, allAges, challenge, libraryActivities }) => ({
@@ -488,6 +492,7 @@ export function trackCreateBody(form: TrackForm) {
     nextTrackId: form.nextTrackId,
     goals: goalsFromText(form.goalsText),
     items: itemInputs(form.items),
+    ...(form.chest ? { chest: form.chest } : {}),
   }
 }
 
@@ -518,6 +523,8 @@ export function trackPatchBody(
       return other && itemKey(item) === itemKey(other) && item.challenge === other.challenge
     })
   if (!sameItems) patch.items = itemInputs(form.items)
+  const chest = form.chest ?? null
+  if (JSON.stringify(chest) !== JSON.stringify(before.chest ?? null)) patch.chest = chest
   if (extra.status !== undefined && extra.status !== track.status) patch.status = extra.status
   if (extra.archived !== undefined && extra.archived !== track.archived)
     patch.archived = extra.archived

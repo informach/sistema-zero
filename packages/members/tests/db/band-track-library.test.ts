@@ -160,4 +160,31 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
       false,
     )
   })
+  test('Marco B (B4): o prêmio do baú do fim gravado na trilha e as leituras dos baús', async () => {
+    const tracks = new DrizzleBandTrackRepository(h.db)
+    const reader = new DrizzleLearnerTrackReader(h.db)
+    const created = await tracks.create(
+      'kids',
+      {
+        name: 'Trilha com baú',
+        objective: 'Conferir o baú do fim da trilha.',
+        areaSlug: null,
+        ageBand: null,
+        nextTrackId: null,
+        goals: [],
+        items: [{ kind: 'library', id: libraryId, challenge: false }],
+        status: 'published',
+        featured: false,
+        archived: false,
+        chest: { xp: 120, coins: 70 },
+      },
+      randomUUID(),
+      new Date(),
+    )
+    expect(created.chest).toEqual({ xp: 120, coins: 70 })
+    expect((await reader.byIds([created.id], 'kids'))[0]?.chest).toEqual({ xp: 120, coins: 70 })
+    const quem = randomUUID()
+    expect([...(await reader.openedTrackChests(quem, 'kids', [created.id]))]).toEqual([])
+    expect((await reader.courseUnitChests(quem, 'kids', [randomUUID()])).size).toBe(0)
+  })
 })

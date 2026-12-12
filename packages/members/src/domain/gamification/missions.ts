@@ -87,7 +87,11 @@ export const LIVE_ACCESS_REF = 'oficina-ao-vivo'
  * item de trilha conta o curso concluído e a atividade concluída.
  */
 export function missionSourceTypes(goalType: MissionGoalType): AwardXpSourceType[] {
-  return goalType === 'track_item' ? ['course_complete', 'activity_complete'] : [goalType]
+  if (goalType === 'track_item') return ['course_complete', 'activity_complete']
+  // Marco B (B4): "Abra 1 baú" conta também o baú do fim da trilha (o da etapa abre os baús das
+  // unidades, que já são `unit_complete`).
+  if (goalType === 'unit_complete') return ['unit_complete', 'track_chest']
+  return [goalType]
 }
 
 export const DAILY_MISSIONS: readonly MissionDef[] = [

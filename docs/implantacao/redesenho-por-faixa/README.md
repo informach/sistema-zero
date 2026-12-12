@@ -195,3 +195,38 @@ XX-3 Trilha com biblioteca, XX-7 Baú aberto, ADM-1 e ADM-2.
 - **Decisões para a dona:** a atividade da escola que pode ser feita em casa abre pela ficha da
   biblioteca (atividade) ou pela aula do curso quando a criança tem o curso; sem o curso na conta,
   o cartão diz para abrir pela escola. As sugestões vêm da primeira página (até 20).
+
+### B4: o baú na trilha
+
+- **Core** (`band-tracks`): `BAND_TRACK_CHEST_DEFAULTS` (Faísca 40 XP/25 moedas … Realizador
+  100/55; trilha livre 50/30), `BandTrackChestSchema` (até 500 XP e 300 moedas),
+  `bandTrackChestPrize`, `chest` na criação/mudança e na visão da trilha (o da equipe; `null` =
+  padrão da faixa); `LearnerTrackChestView` (`fechado`/`pronto`/`aberto`, XP e moedas) no item de
+  curso (o baú da etapa) e na trilha (o baú do fim); `TrackChestClaimSchema`.
+- **Members**: migration gerada `0329_bored_tana_nile` (`editorial_tracks.chest_xp`/`chest_coins`
+  com CHECK e o valor `track_chest` nos enums de XP e de moedas). O baú da etapa
+  (`POST /members/courses/:slug/chest/claim`) abre de uma vez os baús das unidades terminadas do
+  curso, com as mesmas conferências do baú da unidade (a mesma transação, `unitChestEvents` por
+  unidade: idempotente pelo ledger) e devolve a soma. O baú do fim
+  (`POST /members/band-tracks/:id/chest/claim`) só para a criança: a trilha precisa aparecer para
+  ela e estar inteira feita; paga `track_chest` (sourceId = trilha, um por trilha e perfil pelo
+  índice único do ledger; moedas no teto do dia). A missão "Abra 1 baú" (`unit_complete`) conta
+  também o `track_chest`. A leitura de quem aprende traz o estado dos baús (só no Kids).
+- **Gateway**: `members-course-chest-claim` e `members-band-track-chest-claim` (JWT ativo; a
+  política do Kids já libera `/members/*` à criança e recusa a escrita do suporte).
+- **Member-shell/Kids**: BFF `courseChestClaim`/`trackChestClaim` e as rotas
+  `/api/members/courses/[slug]/chest/claim` e `/api/members/band-tracks/[id]/chest/claim`.
+  `TrackChest` (fechado, pronto com "Abrir", aberto; o diálogo de baú aberto; no Realizador, sóbrio:
+  "Etapa concluída"/"Trilha concluída" com XP e moedas, sem mascote nem festa) nas trilhas das 7
+  faixas: no caminho e na lista da Faísca ao Inventor (uma parada depois de cada curso e a grande no
+  fim) e numa lista "Baús da trilha" no Arquiteto e no Visionário/Realizador (`TrackChestList`).
+  A página do curso ficou sem baú em todas as faixas (`course-trail.tsx` e `course-list.tsx`); os
+  baús das unidades ainda não abertos continuam pagáveis pela trilha (o baú da etapa).
+- **Admin**: no editor da trilha, "Baú do fim da trilha" com "Usar o padrão da faixa" e o prêmio
+  próprio (XP e moedas).
+- **Dados de criança:** nenhuma tabela nova; os baús entram no `xp_events`/`coin_events`, que já
+  estão na remoção, na junção e no inventário do sujeito.
+- **Decisões para a dona:** (1) o baú da etapa existe só depois de CURSO (é a soma dos baús das
+  unidades); a etapa biblioteca não tem baú, porque as atividades já pagam ao concluir e não há
+  prêmio guardado para abrir; (2) as moedas dos baús da trilha entram no teto do dia, como as da
+  trilha completa; (3) os valores padrão por faixa acima são uma proposta e mudam no core.

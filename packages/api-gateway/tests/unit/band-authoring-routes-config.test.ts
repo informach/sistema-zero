@@ -59,3 +59,30 @@ test('as faixas para as telas: qualquer conta ativa, também a criança; a autor
   }
   expect(kidsMayAccess(student, '/members/admin/age-bands', 'GET', ID)).toBe(false)
 })
+
+test('Marco B (B4): os baús da trilha (da etapa e do fim) são da criança, só POST', () => {
+  const student = {
+    kind: 'student',
+    sessionId: ID,
+    deviceId: ID,
+    grantId: ID,
+  } as const
+  const support = { kind: 'support', sessionId: ID } as const
+  for (const [path, id] of [
+    ['/members/courses/a-chave-do-farol/chest/claim', 'members-course-chest-claim'],
+    [`/members/band-tracks/${ID}/chest/claim`, 'members-band-track-chest-claim'],
+  ] as const) {
+    const route = registry.resolve('POST', path, 'v1')?.route
+    expect([path, route?.id, route?.service]).toEqual([path, id, 'members'])
+    expect(route?.authorize).toEqual({ statuses: ['active'] })
+    expect(registry.resolve('GET', path, 'v1')).toBeUndefined()
+    expect(kidsMayAccess(student, path, 'POST', ID)).toBe(true)
+    // O suporte na área da criança só lê.
+    expect(kidsMayAccess(support, path, 'POST', ID)).toBe(false)
+  }
+  // O baú da etapa não engole o baú da unidade nem o progresso do curso.
+  expect(
+    registry.resolve('POST', `/members/courses/a-chave-do-farol/units/${ID}/chest/claim`, 'v1')
+      ?.route.id,
+  ).toBe('members-unit-chest-claim')
+})

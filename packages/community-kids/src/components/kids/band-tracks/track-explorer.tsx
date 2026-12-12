@@ -10,6 +10,7 @@ import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
 import { PedagogicalDifficultyBadges } from '../pedagogical-difficulty-badges'
+import { TrackChestList } from './track-chest'
 
 export function TrackExplorer({
   track,
@@ -137,6 +138,8 @@ export function TrackExplorer({
           Ver mais etapas ({track.items.length - items.length})
         </button>
       ) : null}
+      {/* Marco B (B4): os baús da trilha (no Realizador, sóbrios: "Recompensa"). */}
+      <TrackChestList track={track} sober={band === 'realizador'} readOnly={readOnly} />
       {track.total > 0 && track.done >= track.total ? (
         <p className="rounded-2xl bg-(--band-menta) p-4 font-bold">
           Percurso concluído. Reveja suas escolhas ou escolha outra experiência em Aprender.

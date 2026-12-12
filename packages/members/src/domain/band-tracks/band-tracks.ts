@@ -2,6 +2,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { BandCoverageFact } from '@sistemazero/core/band-authoring'
 import type {
   BandTrackAudience,
+  BandTrackChest,
   BandTrackItemInput,
   BandTrackItemKind,
   BandTrackLooseActivity,
@@ -87,6 +88,8 @@ export interface BandTrackRecord {
   readonly status: BandTrackStatus
   readonly featured: boolean
   readonly archived: boolean
+  /** O prêmio do baú do fim (Marco B); `null` = o padrão da faixa. */
+  readonly chest?: BandTrackChest | null
 }
 
 export interface BandTrackRepository {
@@ -165,6 +168,8 @@ export interface OpenableTrackItem {
 }
 
 export interface PublishedBandTrack {
+  /** O prêmio do baú do fim que a equipe pôs (Marco B); `null` ou ausente = o padrão da faixa. */
+  readonly chest?: BandTrackChest | null
   readonly id: string
   readonly name: string
   readonly objective: string
@@ -191,6 +196,21 @@ export interface LearnerTrackReader {
     userId: string,
     audience: BandTrackAudience,
     courseIds: readonly string[],
+  ): Promise<Set<string>>
+  /**
+   * Marco B (B4): de cada curso pedido, quantas unidades têm baú (módulo no ar com aula no ar) e
+   * quantos desses baús a pessoa já abriu (o `unit_complete` no ledger do público dela).
+   */
+  courseUnitChests?(
+    userId: string,
+    audience: BandTrackAudience,
+    courseIds: readonly string[],
+  ): Promise<Map<string, { units: number; opened: number }>>
+  /** Marco B (B4): das trilhas pedidas, as que a pessoa já abriu o baú do fim. */
+  openedTrackChests?(
+    userId: string,
+    audience: BandTrackAudience,
+    trackIds: readonly string[],
   ): Promise<Set<string>>
   /** Das atividades pedidas, as que a criança concluiu (uma tentativa concluída). */
   completedActivities(profileId: string, activityIds: readonly string[]): Promise<Set<string>>

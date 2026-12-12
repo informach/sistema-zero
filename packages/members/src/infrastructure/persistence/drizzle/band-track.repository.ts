@@ -155,6 +155,10 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       version: row.version,
       updatedAt: row.updatedAt.toISOString(),
       items,
+      chest:
+        row.chestXp === null || row.chestCoins === null
+          ? null
+          : { xp: row.chestXp, coins: row.chestCoins },
     }
   }
 
@@ -504,6 +508,8 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       featured: record.featured,
       archivedAt: record.archived ? now : null,
       updatedAt: now,
+      chestXp: record.chest?.xp ?? null,
+      chestCoins: record.chest?.coins ?? null,
     }
   }
 

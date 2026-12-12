@@ -1892,6 +1892,9 @@ export const xpSourceTypeEnum = members.enum('xp_source_type', [
   // O complemento do desafio (G2): o que o item feito como desafio rende DEPOIS da conclusão (o baú
   // da última unidade, um quiz ou projeto aprovado depois) conta de novo. sourceId = a fonte.
   'challenge_extra',
+  // Marco B (B4, 12/12/2026): o baú do fim da trilha que a criança abre (sourceId = trilha; um
+  // por trilha e perfil, pelo índice único do ledger). Conta na missão "Abra 1 baú".
+  'track_chest',
 ])
 
 // Origem de um evento de moeda Zappy (carteira, fatia 06/2026). Faucets (ganho)
@@ -1928,6 +1931,8 @@ export const coinSourceTypeEnum = members.enum('coin_source_type', [
   'challenge_bonus',
   'challenge_extra',
   'band_gift',
+  // Marco B (B4): as moedas do baú do fim da trilha (no teto diário, como as da trilha completa).
+  'track_chest',
 ])
 
 // Perfil agregado (1 linha por aluno POR VITRINE — XP/streak kids e adult são
@@ -8192,6 +8197,10 @@ export const editorialTracks = members.table(
     }),
     goals: jsonb('goals').$type<string[]>().notNull().default([]),
     status: text('status').$type<BandTrackStatus>().notNull().default('published'),
+    // O baú do fim da trilha (Marco B, B4): o prêmio que a equipe pôs; os dois nulos = o padrão da
+    // faixa (`BAND_TRACK_CHEST_DEFAULTS` do core).
+    chestXp: integer('chest_xp'),
+    chestCoins: integer('chest_coins'),
   },
   (t) => [
     check('editorial_tracks_audience_check', sql`${t.audience} in ('kids','adult')`),
@@ -8205,6 +8214,10 @@ export const editorialTracks = members.table(
       sql`jsonb_typeof(${t.goals}) = 'array' and jsonb_array_length(${t.goals}) <= 8`,
     ),
     check('editorial_tracks_next_check', sql`${t.nextTrackId} is distinct from ${t.id}`),
+    check(
+      'editorial_tracks_chest_check',
+      sql`(${t.chestXp} is null and ${t.chestCoins} is null) or (${t.chestXp} between 0 and 500 and ${t.chestCoins} between 0 and 300)`,
+    ),
     index('editorial_tracks_band_idx').on(t.audience, t.ageBand, t.status),
     check('editorial_tracks_name_check', sql`char_length(${t.name}) between 3 and 120`),
     check('editorial_tracks_objective_check', sql`char_length(${t.objective}) between 10 and 500`),

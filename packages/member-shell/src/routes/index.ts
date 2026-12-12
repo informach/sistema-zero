@@ -1397,6 +1397,30 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   }
 
   /**
+   * Marco B (B4): os baús da trilha. O da etapa abre os baús das unidades terminadas do curso de
+   * uma vez; o do fim, o prêmio da trilha inteira feita. Escrita: a sessão em leitura é recusada.
+   */
+  const courseChestClaim = {
+    POST: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const { status, body } = await members.claimCourseChest(slug)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+  const trackChestClaim = {
+    POST: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      const { status, body } = await members.claimTrackChest(id)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
+  /**
    * Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco da missão
    * gated por estudio-completo (retenção pós-cursos). Best-effort do cliente kids
    * (o toast do remix não espera); os guards anti-farm (posse + playId real no hub
@@ -2216,6 +2240,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     missionsGet,
     missionClaim,
     unitChestClaim,
+    courseChestClaim,
+    trackChestClaim,
     studioRemix,
     studioActivityDay,
     vacationSet,

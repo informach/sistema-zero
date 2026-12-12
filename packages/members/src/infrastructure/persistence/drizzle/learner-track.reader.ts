@@ -107,8 +107,11 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       age_band: AgeBand | null
       next_track_id: string | null
       goals: string[]
+      chest_xp: number | null
+      chest_coins: number | null
     }>(sql`
-      select t.id, t.name, t.objective, t.area_slug, t.age_band, t.next_track_id, t.goals
+      select t.id, t.name, t.objective, t.area_slug, t.age_band, t.next_track_id, t.goals,
+        t.chest_xp, t.chest_coins
       from members.editorial_tracks t
       where t.status = 'published' and t.archived_at is null and ${where}
       order by t.featured desc, t.sort_order, t.name, t.id`)
@@ -148,6 +151,10 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       ageBand: track.age_band,
       nextTrackId: track.next_track_id,
       goals: track.goals,
+      chest:
+        track.chest_xp === null || track.chest_coins === null
+          ? null
+          : { xp: Number(track.chest_xp), coins: Number(track.chest_coins) },
       items: [...items]
         .filter((row) => row.track_id === track.id)
         .flatMap((row): OpenableTrackItem[] => {
@@ -280,6 +287,49 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
         and m.archived_at is null
       group by l.course_id`)
     return new Map([...rows].map((row) => [row.id, { done: row.done, total: row.total }]))
+  }
+
+  async courseUnitChests(
+    userId: string,
+    audience: BandTrackAudience,
+    courseIds: readonly string[],
+  ): Promise<Map<string, { units: number; opened: number }>> {
+    if (courseIds.length === 0) return new Map()
+    const ids = sql.join(
+      courseIds.map((id) => sql`${id}::uuid`),
+      sql`, `,
+    )
+    // A unidade com baú: o módulo no ar com alguma aula no ar (a mesma régua do baú da unidade).
+    const rows = await this.db.execute<{ id: string; units: number; opened: number }>(sql`
+      select m.course_id as id, count(*)::int as units,
+        count(x.source_id)::int as opened
+      from members.modules m
+      left join members.xp_events x on x.user_id = ${userId}::uuid and x.audience = ${audience}
+        and x.source_type = 'unit_complete' and x.source_id = m.id
+      where m.course_id in (${ids}) and m.archived_at is null
+        and exists (select 1 from members.lessons l where l.module_id = m.id
+          and l.is_published and l.archived_at is null)
+      group by m.course_id`)
+    return new Map(
+      [...rows].map((row) => [row.id, { units: Number(row.units), opened: Number(row.opened) }]),
+    )
+  }
+
+  async openedTrackChests(
+    userId: string,
+    audience: BandTrackAudience,
+    trackIds: readonly string[],
+  ): Promise<Set<string>> {
+    if (trackIds.length === 0) return new Set()
+    const rows = await this.db.execute<{ id: string }>(sql`
+      select x.source_id::text as id from members.xp_events x
+      where x.user_id = ${userId}::uuid and x.audience = ${audience}
+        and x.source_type = 'track_chest'
+        and x.source_id in (${sql.join(
+          trackIds.map((id) => sql`${id}::uuid`),
+          sql`, `,
+        )})`)
+    return new Set([...rows].map((row) => row.id.toLowerCase()))
   }
 
   async completedActivities(

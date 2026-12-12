@@ -978,6 +978,18 @@ export function createMembersClient(
       )
     },
     /**
+     * Marco B (B4): o baú da etapa do curso na trilha (os baús das unidades terminadas de uma vez;
+     * o members revalida e o ledger dedupa) e o baú do fim da trilha (só a criança, trilha feita).
+     */
+    claimCourseChest(courseSlug: string): Promise<GatewayResponse<GamificationDelta | null>> {
+      return gw.gatewayFetch(`/members/courses/${enc(courseSlug)}/chest/claim`, { method: 'POST' })
+    },
+    claimTrackChest(trackId: string): Promise<GatewayResponse<GamificationDelta | null>> {
+      return gw.gatewayFetch(`/members/band-tracks/${enc(trackId)}/chest/claim`, {
+        method: 'POST',
+      })
+    },
+    /**
      * Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco da missão
      * gated por estudio-completo. O members valida posse + playId no hub + não-self.
      */

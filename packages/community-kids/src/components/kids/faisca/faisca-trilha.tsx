@@ -12,6 +12,7 @@ import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
+import { TrackChest } from '../band-tracks/track-chest'
 import { KidsMascot } from '../mascot'
 import { figura } from './cena-art'
 import { corDa, FaiscaEstrelas } from './faisca-parts'
@@ -154,9 +155,15 @@ export function FaiscaTrilha({
               Ainda não há etapas nesta trilha. Peça ajuda a um adulto.
             </p>
           ) : view === 'path' ? (
-            <Caminho track={track} atual={atual} compacta={compacta} inventor={inventor} />
+            <Caminho
+              track={track}
+              atual={atual}
+              compacta={compacta}
+              inventor={inventor}
+              readOnly={readOnly}
+            />
           ) : (
-            <Lista track={track} atual={atual} />
+            <Lista track={track} atual={atual} readOnly={readOnly} />
           )}
         </div>
         {lado ? (
@@ -243,25 +250,51 @@ function VerComo({
 /** O roxo da faixa Inventor (`AGE_BANDS.inventor.defaultColor`) no banner da trilha. */
 const ROXO = { '--fx-cor': '#6b3fd1', '--fx-degrau': '#4a2a9c' } as CSSProperties
 
+/**
+ * As paradas do caminho: cada etapa e, depois do curso com baú, o baú da etapa (Marco B, B4); no
+ * fim, o baú da trilha (o grande). Sem a leitura do baú (o adulto, o membro antigo), só as etapas
+ * e, no Inventor, o desenho do baú de antes.
+ */
+type Parada =
+  | { readonly tipo: 'etapa'; readonly item: LearnerTrackItemView; readonly indice: number }
+  | { readonly tipo: 'bau-etapa'; readonly item: LearnerTrackItemView }
+  | { readonly tipo: 'bau-fim' }
+  | { readonly tipo: 'bau-desenho' }
+
+export function paradasDoCaminho(track: LearnerTrackView, inventor: boolean): Parada[] {
+  const etapas = track.items.flatMap((item, indice): Parada[] => [
+    { tipo: 'etapa', item, indice },
+    ...(item.chest ? [{ tipo: 'bau-etapa' as const, item }] : []),
+  ])
+  if (track.chest) return [...etapas, { tipo: 'bau-fim' }]
+  return inventor ? [...etapas, { tipo: 'bau-desenho' }] : etapas
+}
+
 function Caminho({
   track,
   atual,
   compacta = false,
   inventor = false,
+  readOnly = false,
 }: {
   track: LearnerTrackView
   atual: LearnerTrackItemView | null
   compacta?: boolean
   inventor?: boolean
+  readOnly?: boolean
 }) {
   const linha = compacta ? LINHA_EX : LINHA
-  // O Inventor ganha uma parada a mais no fim do caminho: o baú da trilha.
-  const paradas = track.items.length + (inventor ? 1 : 0)
-  const pontos = Array.from({ length: paradas }, (_, index) => ({
-    x: LARGURA / 2 + desvioDaEtapa(index) * PASSO,
-    y: linha / 2 + index * linha,
-  }))
-  const altura = paradas * linha
+  const paradas = paradasDoCaminho(track, inventor)
+  // O baú da etapa ocupa meia linha: fica perto do curso que ele fecha.
+  const alturas = paradas.map((parada) => (parada.tipo === 'bau-etapa' ? linha * 0.6 : linha))
+  const pontos = paradas.map((_, index) => {
+    const antes = alturas.slice(0, index).reduce((soma, altura) => soma + altura, 0)
+    return {
+      x: LARGURA / 2 + desvioDaEtapa(index) * PASSO,
+      y: antes + (alturas[index] ?? linha) / 2,
+    }
+  })
+  const altura = alturas.reduce((soma, valor) => soma + valor, 0)
   const curva = pontos
     .map((p, index) => {
       if (index === 0) return `M${p.x} ${p.y}`
@@ -271,6 +304,10 @@ function Caminho({
     })
     .join(' ')
   const indiceAtual = atual ? track.items.indexOf(atual) : -1
+  const paradaDo = (indice: number) =>
+    paradas.findIndex((parada) => parada.tipo === 'etapa' && parada.indice === indice)
+  const pontoAtual = indiceAtual >= 0 ? paradaDo(indiceAtual) : -1
+  const pontoDoGato = paradaDo(2)
   return (
     <div className="relative mx-auto" style={{ width: '100%', maxWidth: LARGURA, height: altura }}>
       <svg
@@ -289,67 +326,85 @@ function Caminho({
           strokeLinecap="round"
         />
       </svg>
-      {indiceAtual >= 0 && !compacta ? (
+      {pontoAtual >= 0 && !compacta ? (
         <div
           aria-hidden
           className="pointer-events-none absolute hidden sm:block"
           style={{
-            left: `${(((pontos[indiceAtual]?.x ?? 0) + (desvioDaEtapa(indiceAtual) > 0 ? -210 : 150)) / LARGURA) * 100}%`,
-            top: (pontos[indiceAtual]?.y ?? 0) - 70,
+            left: `${(((pontos[pontoAtual]?.x ?? 0) + (desvioDaEtapa(pontoAtual) > 0 ? -210 : 150)) / LARGURA) * 100}%`,
+            top: (pontos[pontoAtual]?.y ?? 0) - 70,
           }}
         >
           <KidsMascot expression="happy" className="size-32" />
         </div>
       ) : null}
-      {track.items.length > 2 && !compacta ? (
+      {track.items.length > 2 && !compacta && pontoDoGato >= 0 ? (
         <div
           aria-hidden
           className="pointer-events-none absolute hidden opacity-90 sm:block"
           style={{
-            left: `${(((pontos[2]?.x ?? 0) + 120) / LARGURA) * 100}%`,
-            top: (pontos[2]?.y ?? 0) - 60,
+            left: `${(((pontos[pontoDoGato]?.x ?? 0) + 120) / LARGURA) * 100}%`,
+            top: (pontos[pontoDoGato]?.y ?? 0) - 60,
           }}
         >
           <img src={figura('gato')} alt="" width={110} height={110} />
         </div>
       ) : null}
       <ol aria-label="Etapas da trilha" className="absolute inset-0 m-0 list-none p-0">
-        {track.items.map((item, index) => {
+        {paradas.map((parada, index) => {
           const ponto = pontos[index] ?? { x: LARGURA / 2, y: 0 }
-          return (
-            <li
-              key={`${item.kind}:${item.id}`}
-              className="absolute"
-              style={{
-                left: `${(ponto.x / LARGURA) * 100}%`,
-                top: ponto.y,
-                transform: 'translate(-50%, -50%)',
-              }}
-            >
-              <Etapa
-                item={item}
-                href={itemHref(item, fromTrack(track.id))}
-                agora={index === indiceAtual}
-                numero={index + 1}
-                compacta={compacta}
-                inventor={inventor}
-                nomeAEsquerda={desvioDaEtapa(index) > 0}
-              />
-            </li>
-          )
+          const lugar = {
+            left: `${(ponto.x / LARGURA) * 100}%`,
+            top: ponto.y,
+            transform: 'translate(-50%, -50%)',
+          }
+          if (parada.tipo === 'etapa')
+            return (
+              <li key={`${parada.item.kind}:${parada.item.id}`} className="absolute" style={lugar}>
+                <Etapa
+                  item={parada.item}
+                  href={itemHref(parada.item, fromTrack(track.id))}
+                  agora={parada.indice === indiceAtual}
+                  numero={parada.indice + 1}
+                  compacta={compacta}
+                  inventor={inventor}
+                  nomeAEsquerda={desvioDaEtapa(index) > 0}
+                />
+              </li>
+            )
+          if (parada.tipo === 'bau-etapa' && parada.item.chest && parada.item.slug)
+            return (
+              <li key={`bau:${parada.item.id}`} className="absolute w-max" style={lugar}>
+                <TrackChest
+                  target={{
+                    kind: 'etapa',
+                    courseSlug: parada.item.slug,
+                    stepName: parada.item.title,
+                  }}
+                  chest={parada.item.chest}
+                  readOnly={readOnly}
+                />
+              </li>
+            )
+          if (parada.tipo === 'bau-fim' && track.chest)
+            return (
+              <li key="bau-da-trilha" className="absolute w-max" style={lugar}>
+                <TrackChest
+                  target={{ kind: 'fim', trackId: track.id, trackName: track.name }}
+                  chest={track.chest}
+                  big
+                  readOnly={readOnly}
+                />
+              </li>
+            )
+          if (parada.tipo === 'bau-desenho')
+            return (
+              <li key="bau-da-trilha" className="absolute" style={lugar}>
+                <BauDaTrilha aberto={track.total > 0 && track.done >= track.total} />
+              </li>
+            )
+          return null
         })}
-        {inventor ? (
-          <li
-            className="absolute"
-            style={{
-              left: `${((pontos[track.items.length]?.x ?? LARGURA / 2) / LARGURA) * 100}%`,
-              top: pontos[track.items.length]?.y ?? 0,
-              transform: 'translate(-50%, -50%)',
-            }}
-          >
-            <BauDaTrilha aberto={track.total > 0 && track.done >= track.total} />
-          </li>
-        ) : null}
       </ol>
     </div>
   )
@@ -585,14 +640,32 @@ function BauDaTrilha({ aberto }: { aberto: boolean }) {
   )
 }
 
-function Lista({ track, atual }: { track: LearnerTrackView; atual: LearnerTrackItemView | null }) {
+function Lista({
+  track,
+  atual,
+  readOnly = false,
+}: {
+  track: LearnerTrackView
+  atual: LearnerTrackItemView | null
+  readOnly?: boolean
+}) {
   return (
     <ol aria-label="Etapas da trilha" className="m-0 flex list-none flex-col gap-4 p-0">
-      {track.items.map((item, index) => {
+      {track.items.flatMap((item, index) => {
         const status = itemStatus(item)
         const href = itemHref(item, fromTrack(track.id))
         const agora = atual === item
-        return (
+        const bau =
+          item.chest && item.slug ? (
+            <li key={`bau:${item.id}`} className="ml-6 flex items-center gap-5 px-4">
+              <TrackChest
+                target={{ kind: 'etapa', courseSlug: item.slug, stepName: item.title }}
+                chest={item.chest}
+                readOnly={readOnly}
+              />
+            </li>
+          ) : null
+        return [
           <li key={`${item.kind}:${item.id}`} className="kids-carta flex items-center gap-5 p-4">
             <span
               aria-hidden
@@ -621,9 +694,20 @@ function Lista({ track, atual }: { track: LearnerTrackView; atual: LearnerTrackI
                 {status.action}
               </Link>
             ) : null}
-          </li>
-        )
+          </li>,
+          ...(bau ? [bau] : []),
+        ]
       })}
+      {track.chest ? (
+        <li className="kids-carta flex items-center gap-5 p-4">
+          <TrackChest
+            target={{ kind: 'fim', trackId: track.id, trackName: track.name }}
+            chest={track.chest}
+            big
+            readOnly={readOnly}
+          />
+        </li>
+      ) : null}
     </ol>
   )
 }

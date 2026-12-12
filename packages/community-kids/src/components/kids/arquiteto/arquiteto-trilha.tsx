@@ -8,6 +8,7 @@ import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
 import { fromTrack } from '@/lib/course-return'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
+import { TrackChestList } from '../band-tracks/track-chest'
 
 type Vista = 'path' | 'list'
 
@@ -86,6 +87,8 @@ export function ArquitetoTrilha({
         ) : (
           <Mapa track={track} agora={agora} />
         )}
+        {/* Marco B (B4): os baús da trilha, depois do mapa ou da lista. */}
+        <TrackChestList track={track} readOnly={readOnly} className="aq-carta p-5" />
       </div>
       <aside aria-label="Sobre a trilha" className="flex flex-col gap-5">
         {vista === 'path' && agora ? (

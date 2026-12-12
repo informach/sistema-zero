@@ -708,3 +708,17 @@ describe('Biblioteca inteira e atividades fora de trilha (Marco B)', () => {
     await act(async () => root.unmount())
   })
 })
+
+describe('o baú do fim da trilha (Marco B, B4)', () => {
+  test('padrão da faixa ligado; desligar põe o prêmio próprio no PATCH', async () => {
+    const root = await mount(<TrackEditor trackId={TRACK} currentRole="admin" />)
+    expect(text()).toContain('Baú do fim da trilha')
+    expect(text()).toContain('Usar o padrão da faixa (60 XP e 35 moedas)')
+    const xp = input('#trilha-bau-xp')
+    expect(xp?.disabled).toBe(true)
+    await click(document.querySelector('#trilha-bau-padrao'))
+    expect(input('#trilha-bau-xp')?.disabled).toBe(false)
+    expect(button('Publicar alterações')?.disabled).toBe(false)
+    await act(async () => root.unmount())
+  })
+})

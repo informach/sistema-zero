@@ -1,4 +1,5 @@
 import type { AccessShadowService } from './application/access-rights/access-shadow.service'
+import type { LearnerTracksService } from './application/band-tracks/learner-tracks.service'
 import type { ToolAccessService } from './application/creator-tools/tool-access.service'
 import type { CurrentRankingService } from './application/gamification/current-ranking.service'
 import { NativeOwnGamificationService } from './application/gamification/native-own-gamification.service'
@@ -20,6 +21,8 @@ export function createNativeOwnGamification(input: {
   bands: Pick<LearnerBandService, 'readingOf'>
   tools: Pick<ToolAccessService, 'forSession'>
   ranking?: Pick<CurrentRankingService, 'monthly'>
+  /** Marco B (B4): a leitura das trilhas para o baú do fim. */
+  tracks?: Pick<LearnerTracksService, 'track'>
 }) {
   return new NativeOwnGamificationService({
     actors: createCurrentLearningActorHttpGateway({
@@ -35,5 +38,6 @@ export function createNativeOwnGamification(input: {
     tools: input.tools,
     clock: input.clock,
     ranking: input.ranking,
+    tracks: input.tracks,
   })
 }

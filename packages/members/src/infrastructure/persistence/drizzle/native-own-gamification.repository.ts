@@ -21,7 +21,7 @@ import {
   MissionNotFoundError,
   UnitNotCompletedError,
 } from '../../../domain/gamification/gamification.errors'
-import { unitChestEvents } from '../../../domain/gamification/learning-awards'
+import { trackChestEvents, unitChestEvents } from '../../../domain/gamification/learning-awards'
 import { MISSIONS_BY_SLUG } from '../../../domain/gamification/missions'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
 import {
@@ -397,6 +397,57 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     authorized: AuthorizedLearningCourse,
     moduleId: string,
   ) {
+    return this.claimUnitChests(context, authorized, { moduleId })
+  }
+
+  /**
+   * Marco B (B4): o baú da etapa do curso na trilha. Abre de uma vez os baús das unidades
+   * terminadas que ainda não foram abertos (as mesmas conferências do baú da unidade; o ledger é
+   * idempotente por unidade) e devolve a soma. Sem unidade terminada, 409 como o da unidade.
+   */
+  courseChest(context: LearningCreationContext, authorized: AuthorizedLearningCourse) {
+    return this.claimUnitChests(context, authorized, { moduleId: null })
+  }
+
+  /**
+   * Marco B (B4): o baú do fim da trilha (`track_chest`, sourceId = trilha). Quem chama já
+   * conferiu que a trilha aparece para a criança e está inteira feita; o ledger garante um só.
+   */
+  trackChest(
+    context: LearningCreationContext,
+    trackId: string,
+    prize: { xp: number; coins: number },
+  ) {
+    return this.run(context, true, async (tx, budget) => {
+      const owner = learningSubjectCoordinates(context.identity),
+        audience = learningAudience(context.identity.kind),
+        now = new Date(context.assertCurrent())
+      const result = await new DrizzleGamificationRepository(
+        this.db,
+        this.clock,
+      ).awardForSubjectInTransaction(
+        tx,
+        context.identity,
+        {
+          userId: owner.userId,
+          accountId: owner.accountId,
+          audience,
+          events: trackChestEvents(trackId, prize),
+          now,
+          today: localDateSaoPaulo(now),
+          privileged: false,
+        },
+        budget,
+      )
+      return toGamificationDeltaView(result)
+    })
+  }
+
+  private claimUnitChests(
+    context: LearningCreationContext,
+    authorized: AuthorizedLearningCourse,
+    pick: { moduleId: string | null },
+  ) {
     if (authorized.mode !== 'study') throw new AccessDeniedError()
     return this.run(context, true, async (tx, budget) => {
       authorized.assertCurrent()
@@ -419,15 +470,17 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
           [authorized.course.id],
           { publishedOnly: true },
         ),
-        module = outline.get(authorized.course.id)?.find((entry) => entry.id === moduleId)
-      if (!module) throw new ContentNotFoundError('Unidade não encontrada neste curso')
+        modules = (outline.get(authorized.course.id) ?? []).filter(
+          (entry) => pick.moduleId === null || entry.id === pick.moduleId,
+        )
+      if (!modules.length) throw new ContentNotFoundError('Unidade não encontrada neste curso')
       if (authorized.course.modality === 'live') {
         if (authorized.liveLessonIds === null) throw new AccessDeniedError()
         await assertNativeLiveCourseRewardOn(
           tx,
           context,
           authorized.course.id,
-          module.lessons.map((lesson) => lesson.id),
+          modules.flatMap((module) => module.lessons.map((lesson) => lesson.id)),
           budget,
         )
       } else if (context.requiresProfileAllocation) {
@@ -461,10 +514,13 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         authorized.course.id,
         budget,
       )
-      if (
-        !module.lessons.length ||
-        !module.lessons.every((lesson) => progress.completedLessonIds.includes(lesson.id))
+      // A unidade terminada: com aula no ar e todas concluídas (unidade vazia nunca paga).
+      const finished = modules.filter(
+        (module) =>
+          module.lessons.length > 0 &&
+          module.lessons.every((lesson) => progress.completedLessonIds.includes(lesson.id)),
       )
+      if (!finished.length || (pick.moduleId !== null && finished.length !== modules.length))
         throw new UnitNotCompletedError()
       if (isParentsCourse(progress.course)) return null
       // Trilhas por faixa (T7): o acesso ao curso já foi conferido (`authorized` e a fonte comercial
@@ -480,7 +536,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
             userId: owner.userId,
             accountId: owner.accountId,
             audience,
-            events: unitChestEvents(moduleId),
+            events: finished.flatMap((module) => unitChestEvents(module.id)),
             now,
             today: localDateSaoPaulo(now),
             privileged: false,

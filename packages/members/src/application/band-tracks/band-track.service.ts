@@ -152,6 +152,7 @@ export class BandTrackService {
       status: 'draft',
       featured: false,
       archived: false,
+      chest: track.chest,
     }
     await this.assertRecord(null, track.audience, record, ALL_CHANGED)
     return this.deps.tracks.create(track.audience, record, actor.userId, this.now())
@@ -176,6 +177,7 @@ export class BandTrackService {
       status: patch.status ?? current.status,
       featured: patch.featured ?? current.featured,
       archived: patch.archived ?? current.archived,
+      chest: patch.chest === undefined ? (current.chest ?? null) : patch.chest,
     }
     await this.assertRecord(id, current.audience, record, {
       band: record.ageBand !== current.ageBand,

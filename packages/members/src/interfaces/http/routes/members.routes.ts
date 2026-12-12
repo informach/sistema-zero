@@ -104,6 +104,7 @@ import {
   AvatarsBatchQuery,
   CertificateParams,
   ChildrenStatsQuery,
+  CourseChestParams,
   CourseListQuery,
   CourseRatingBody,
   EbookResolveParams,
@@ -134,6 +135,7 @@ import {
   StudioSubmissionBody,
   StudioSubmissionParams,
   splitRequestedRefs,
+  TrackChestParams,
   UnitChestParams,
   UsageHeartbeatBody,
   VacationBody,
@@ -860,6 +862,29 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           )
         },
         { params: UnitChestParams },
+      )
+      // Marco B (B4): o baú da etapa do curso na trilha (abre de uma vez os baús das unidades
+      // terminadas que faltam; idempotente pelo ledger; 409 sem unidade terminada).
+      .post(
+        '/courses/:slug/chest/claim',
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().courseChest(gamificationActor(headers), params.slug)
+        },
+        { params: CourseChestParams },
+      )
+      // Marco B (B4): o baú do fim da trilha (só a criança; a trilha inteira feita; um só).
+      .post(
+        '/band-tracks/:id/chest/claim',
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return ownGamification().trackChest(
+            gamificationActor(headers, 'kids'),
+            resolveCourseSession(headers),
+            params.id,
+          )
+        },
+        { params: TrackChestParams },
       )
       // Registra o REMIX de um jogo do Mural ("Fazer a minha versão") — marco de missão
       // gated por estudio-completo. O service valida posse + playId no hub + não-self.

@@ -28,7 +28,7 @@ import {
   MissionNotFoundError,
   UnitNotCompletedError,
 } from '../../src/domain/gamification/gamification.errors'
-import { unitChestEvents } from '../../src/domain/gamification/learning-awards'
+import { trackChestEvents, unitChestEvents } from '../../src/domain/gamification/learning-awards'
 import { MISSIONS_BY_SLUG } from '../../src/domain/gamification/missions'
 import {
   ADULT_LEARNER_BAND_READING,
@@ -194,6 +194,44 @@ export function nativeOwnGamificationFixture(input: {
           accountId: s.accountId,
           audience: s.audience,
           events: unitChestEvents(moduleId),
+          now: input.clock(),
+          today: localDateSaoPaulo(input.clock()),
+          privileged: false,
+        }),
+      )
+    },
+    // Marco B (B4): o baú da etapa (as unidades terminadas de uma vez) e o baú do fim da trilha.
+    courseChest: async (context, authorized) => {
+      if (authorized.mode !== 'study') throw new AccessDeniedError()
+      const s = own(context),
+        progress = await input.progress.read(context.storage, authorized.course.id),
+        finished = progress.modules.filter(
+          (module) =>
+            module.lessons.length > 0 &&
+            module.lessons.every((lesson) => progress.completedLessonIds.includes(lesson.id)),
+        )
+      if (!finished.length) throw new UnitNotCompletedError()
+      if (isParentsCourse(progress.course)) return null
+      return toGamificationDeltaView(
+        await input.gamification.awardForSubject(context.storage, {
+          userId: s.userId,
+          accountId: s.accountId,
+          audience: s.audience,
+          events: finished.flatMap((module) => unitChestEvents(module.id)),
+          now: input.clock(),
+          today: localDateSaoPaulo(input.clock()),
+          privileged: false,
+        }),
+      )
+    },
+    trackChest: async (context, trackId, prize) => {
+      const s = own(context)
+      return toGamificationDeltaView(
+        await input.gamification.awardForSubject(context.storage, {
+          userId: s.userId,
+          accountId: s.accountId,
+          audience: s.audience,
+          events: trackChestEvents(trackId, prize),
           now: input.clock(),
           today: localDateSaoPaulo(input.clock()),
           privileged: false,

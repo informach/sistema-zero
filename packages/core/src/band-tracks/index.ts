@@ -114,6 +114,66 @@ export function bandTrackChallengeIssue(
   return null
 }
 
+// ── O baú do fim da trilha (Marco B, B4) ───────────────────────────────────────────────────────
+
+/** O teto do prêmio que a equipe pode pôr no baú do fim de uma trilha. */
+export const BAND_TRACK_CHEST_MAX = { xp: 500, coins: 300 } as const
+
+/** O prêmio do baú do fim da trilha (XP e moedas), quando a equipe muda o padrão da faixa. */
+export const BandTrackChestSchema = z.strictObject({
+  xp: z.number().int().min(0).max(BAND_TRACK_CHEST_MAX.xp),
+  coins: z.number().int().min(0).max(BAND_TRACK_CHEST_MAX.coins),
+})
+export type BandTrackChest = z.infer<typeof BandTrackChestSchema>
+
+/**
+ * O padrão por faixa do baú do fim da trilha (cresce com a faixa, como o resto da gamificação). A
+ * trilha livre (sem faixa) usa `BAND_TRACK_FREE_CHEST`.
+ */
+export const BAND_TRACK_CHEST_DEFAULTS: Readonly<Record<AgeBand, BandTrackChest>> = {
+  faisca: { xp: 40, coins: 25 },
+  explorador: { xp: 50, coins: 30 },
+  construtor: { xp: 60, coins: 35 },
+  inventor: { xp: 70, coins: 40 },
+  arquiteto: { xp: 80, coins: 45 },
+  visionario: { xp: 90, coins: 50 },
+  realizador: { xp: 100, coins: 55 },
+}
+export const BAND_TRACK_FREE_CHEST: BandTrackChest = { xp: 50, coins: 30 }
+
+/** O prêmio do baú do fim da trilha: o que a equipe pôs ou, sem isso, o padrão da faixa. */
+export function bandTrackChestPrize(
+  band: AgeBand | null,
+  chest: BandTrackChest | null | undefined,
+): BandTrackChest {
+  if (chest) return chest
+  return band ? BAND_TRACK_CHEST_DEFAULTS[band] : BAND_TRACK_FREE_CHEST
+}
+
+/** O baú como a criança vê: fechado (falta terminar), pronto para abrir ou já aberto. */
+export const LEARNER_CHEST_STATES = ['fechado', 'pronto', 'aberto'] as const
+export type LearnerChestState = (typeof LEARNER_CHEST_STATES)[number]
+
+export interface LearnerTrackChestView {
+  readonly state: LearnerChestState
+  /** O que o baú dá (ou deu, quando aberto). */
+  readonly xp: number
+  readonly coins: number
+}
+
+const LearnerTrackChestViewSchema = z.strictObject({
+  state: z.enum(LEARNER_CHEST_STATES),
+  xp: z.number().int().min(0),
+  coins: z.number().int().min(0),
+})
+
+/** A resposta de abrir um baú da trilha (o da etapa ou o do fim): o que entrou AGORA. */
+export const TrackChestClaimSchema = z.strictObject({
+  xpAwarded: z.number().int().min(0),
+  coinsAwarded: z.number().int().min(0),
+})
+export type TrackChestClaim = z.infer<typeof TrackChestClaimSchema>
+
 export const BandTrackCreateSchema = z
   .strictObject({
     name: TrackNameSchema,
@@ -124,6 +184,8 @@ export const BandTrackCreateSchema = z
     nextTrackId: IdentityUuidSchema.nullable().default(null),
     goals: BandTrackGoalsSchema.default([]),
     items: BandTrackItemsSchema.default([]),
+    /** O prêmio do baú do fim; `null` = o padrão da faixa. */
+    chest: BandTrackChestSchema.nullable().default(null),
   })
   .superRefine((track, ctx) => {
     const audience = bandTrackAudienceIssue(track.audience, track.ageBand)
@@ -143,6 +205,7 @@ export const BandTrackPatchSchema = z.strictObject({
   nextTrackId: IdentityUuidSchema.nullable().optional(),
   goals: BandTrackGoalsSchema.optional(),
   items: BandTrackItemsSchema.optional(),
+  chest: BandTrackChestSchema.nullable().optional(),
   status: z.enum(BAND_TRACK_STATUSES).optional(),
   featured: z.boolean().optional(),
   archived: z.boolean().optional(),
@@ -182,6 +245,8 @@ export interface BandTrackView {
   readonly version: number
   readonly updatedAt: string
   readonly items: readonly BandTrackItemView[]
+  /** O prêmio do baú do fim que a equipe pôs (Marco B); `null` ou ausente = o padrão da faixa. */
+  readonly chest?: BandTrackChest | null
 }
 
 /** Uma trilha na matriz: quantos itens e quantos valem como desafio para a faixa anterior. */
@@ -329,6 +394,11 @@ export interface LearnerTrackItemView {
    * Ausente ou `null` nas outras etapas. A etapa está feita quando todas estão feitas.
    */
   readonly library?: LearnerTrackLibraryView | null
+  /**
+   * O baú da etapa (Marco B, só no curso com unidades, só no Kids): a soma dos baús das unidades
+   * do curso. Pronto quando o curso termina e ainda há baú de unidade por abrir.
+   */
+  readonly chest?: LearnerTrackChestView | null
 }
 
 /** Uma atividade dentro da etapa biblioteca. */
@@ -357,6 +427,8 @@ export interface LearnerTrackView {
   readonly items: readonly LearnerTrackItemView[]
   readonly done: number
   readonly total: number
+  /** O baú do fim da trilha (Marco B, só no Kids): pronto quando a trilha inteira está feita. */
+  readonly chest?: LearnerTrackChestView
 }
 
 export interface LearnerChallengeItemView extends LearnerTrackItemView {
@@ -415,6 +487,7 @@ const LearnerTrackItemViewSchema = z.strictObject({
     })
     .nullable()
     .optional(),
+  chest: LearnerTrackChestViewSchema.nullable().optional(),
 })
 
 export const LearnerTrackViewSchema = z.strictObject({
@@ -427,6 +500,7 @@ export const LearnerTrackViewSchema = z.strictObject({
   items: z.array(LearnerTrackItemViewSchema),
   done: z.number().int().min(0),
   total: z.number().int().min(0),
+  chest: LearnerTrackChestViewSchema.optional(),
 })
 
 export const LearnerTracksViewSchema = z.strictObject({

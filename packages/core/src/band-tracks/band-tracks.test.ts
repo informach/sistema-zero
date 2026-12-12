@@ -7,6 +7,7 @@ import {
   BandTrackStartStatsSchema,
   bandTrackAudienceIssue,
   bandTrackChallengeIssue,
+  bandTrackChestPrize,
   bandTrackCourseAudience,
   bandTrackLibraryProgress,
   bandTrackStartStats,
@@ -231,5 +232,21 @@ describe('a biblioteca inteira como etapa (Marco B)', () => {
         items: [{ ...item, library: { ...item.library, extra: 1 } }],
       }).success,
     ).toBe(false)
+  })
+})
+
+describe('o baú do fim da trilha (Marco B, B4)', () => {
+  test('o padrão cresce com a faixa; a equipe muda dentro do teto', () => {
+    expect(bandTrackChestPrize('faisca', null)).toEqual({ xp: 40, coins: 25 })
+    expect(bandTrackChestPrize('realizador', undefined)).toEqual({ xp: 100, coins: 55 })
+    expect(bandTrackChestPrize(null, null)).toEqual({ xp: 50, coins: 30 })
+    expect(bandTrackChestPrize('construtor', { xp: 120, coins: 0 })).toEqual({ xp: 120, coins: 0 })
+    expect(BandTrackCreateSchema.parse(base).chest).toBeNull()
+    expect(
+      BandTrackCreateSchema.safeParse({ ...base, chest: { xp: 501, coins: 10 } }).success,
+    ).toBe(false)
+    expect(
+      BandTrackPatchSchema.safeParse({ version: 1, chest: { xp: 80, coins: 40 } }).success,
+    ).toBe(true)
   })
 })

@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## Os baús da trilha (12/12/2026, Marco B, B4, migration 0329)
+
+- `editorial_tracks.chest_xp`/`chest_coins` (os dois nulos = o padrão da faixa do core,
+  `bandTrackChestPrize`) e `track_chest` nos enums de XP e de moedas (`COIN_TYPE_FOR_XP`: no teto).
+- Baú da etapa: `POST /members/courses/:slug/chest/claim` → `NativeOwnGamificationService.courseChest`
+  → `claimUnitChests` do repositório (o mesmo corpo do baú da unidade, com todas as unidades
+  terminadas; 409 sem nenhuma). Baú do fim: `POST /members/band-tracks/:id/chest/claim` →
+  `trackChest` (só `learner_profile`; confere pela `LearnerTracksService.track` que o baú está
+  `pronto` ou `aberto`; paga `trackChestEvents`). Missão `unit_complete` = `unit_complete` +
+  `track_chest`. A leitura das trilhas traz `chest` (curso: `courseUnitChests`; trilha:
+  `openedTrackChests`) só para a criança. Testes: `tests/unit/track-chests.test.ts` e o caso B4 de
+  `tests/db/band-track-library.test.ts` (opt-in).
+
 ## A biblioteca inteira como etapa da trilha (12/12/2026, Marco B, migration 0328)
 
 - `editorial_track_items.library_id` (kind `library`, CHECK dos três tipos, único por trilha). A

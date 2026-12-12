@@ -123,3 +123,22 @@ export function unitChestEvents(moduleId: string): AwardXpEventInput[] {
     },
   ]
 }
+
+/**
+ * Marco B (B4): o baú do fim da trilha, aberto pela criança. O prêmio é o da trilha (o que a
+ * equipe pôs ou o padrão da faixa, `bandTrackChestPrize` do core); um por trilha e perfil (o
+ * índice único do ledger).
+ */
+export function trackChestEvents(
+  trackId: string,
+  prize: { xp: number; coins: number },
+): AwardXpEventInput[] {
+  return [
+    {
+      sourceType: 'track_chest',
+      sourceId: trackId,
+      amount: prize.xp,
+      coins: prize.coins,
+    },
+  ]
+}

@@ -6,13 +6,16 @@ import {
   LearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
 import type { CourseAudience } from '../../domain/course/course'
+import type { CourseSession } from '../../domain/course/course-distribution'
 import { LearningCreationContext } from '../../domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { currentRankingSubjectKey } from '../../domain/gamification/current-ranking'
+import { UnitNotCompletedError } from '../../domain/gamification/gamification.errors'
 import { NativeOwnGamificationUnavailableError } from '../../domain/gamification/native-own-gamification.errors'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { HubGateway } from '../../domain/ports/hub-gateway.port'
+import type { LearnerTracksService } from '../band-tracks/learner-tracks.service'
 import type { ToolAccessService } from '../creator-tools/tool-access.service'
 import type { LearnerBandService } from '../learner-band/learner-band.service'
 import type {
@@ -46,6 +49,17 @@ export interface NativeOwnGamificationStore {
     authorized: AuthorizedLearningCourse,
     moduleId: string,
   ): Promise<GamificationDeltaView | null>
+  /** Marco B (B4): os baús das unidades terminadas do curso, de uma vez (o baú da etapa). */
+  courseChest(
+    context: LearningCreationContext,
+    authorized: AuthorizedLearningCourse,
+  ): Promise<GamificationDeltaView | null>
+  /** Marco B (B4): o baú do fim da trilha (um por trilha e perfil, pelo ledger). */
+  trackChest(
+    context: LearningCreationContext,
+    trackId: string,
+    prize: { xp: number; coins: number },
+  ): Promise<GamificationDeltaView>
   /**
    * Trilhas por faixa (G2): reconhece a faixa nova do retrato (com o presente de aniversário) e
    * devolve a última celebração, com as moedas que entraram agora. Só a criança.
@@ -71,6 +85,8 @@ export class NativeOwnGamificationService {
       /** Trilhas por faixa (T8): as ferramentas de quem está na sessão. */
       tools: Pick<ToolAccessService, 'forSession'>
       ranking?: Pick<CurrentRankingService, 'monthly'>
+      /** Marco B (B4): a trilha como a criança vê, para o baú do fim. */
+      tracks?: Pick<LearnerTracksService, 'track'>
       clock: () => Date
     },
   ) {}
@@ -248,6 +264,38 @@ export class NativeOwnGamificationService {
     return this.deps.store.claimMission(context, community, slug)
   }
   async unitChest(input: LearningDeliveryActor, courseSlug: string, moduleId: string) {
+    const { context, authorized } = await this.chestCourse(input, courseSlug)
+    return this.deps.store.unitChest(context, authorized, moduleId)
+  }
+
+  /**
+   * Marco B (B4): o baú da etapa do curso na trilha (abre os baús das unidades terminadas que
+   * faltam, com as conferências do baú da unidade) e devolve a soma.
+   */
+  async courseChest(input: LearningDeliveryActor, courseSlug: string) {
+    const { context, authorized } = await this.chestCourse(input, courseSlug)
+    return this.deps.store.courseChest(context, authorized)
+  }
+
+  /**
+   * Marco B (B4): o baú do fim da trilha. Só a criança (a sessão do próprio perfil); a trilha
+   * precisa aparecer para ela e estar inteira feita (a leitura das trilhas, a mesma da tela).
+   */
+  async trackChest(input: LearningDeliveryActor, session: CourseSession, trackId: string) {
+    const actor = LearningDeliveryActorSchema.parse(input),
+      context = await this.current(actor, 'kids')
+    if (context.identity.kind !== 'learner_profile' || !this.deps.tracks)
+      throw new AccessDeniedError('Só a criança abre o baú da trilha.')
+    const track = await this.deps.tracks.track(actor, session, trackId)
+    context.assertCurrent()
+    if (!track.chest || track.chest.state === 'fechado') throw new UnitNotCompletedError()
+    return this.deps.store.trackChest(context, track.id, {
+      xp: track.chest.xp,
+      coins: track.chest.coins,
+    })
+  }
+
+  private async chestCourse(input: LearningDeliveryActor, courseSlug: string) {
     const actor = LearningDeliveryActorSchema.parse(input),
       context = await this.current(actor),
       request: LearningCourseRequest = {
@@ -283,6 +331,6 @@ export class NativeOwnGamificationService {
     const accepted = captureLearningStorageWindow(authorized.context, this.deps.clock)
     if (JSON.stringify(accepted.identity) !== JSON.stringify(context.identity))
       throw new NativeOwnGamificationUnavailableError()
-    return this.deps.store.unitChest(context, authorized, moduleId)
+    return { context, authorized }
   }
 }

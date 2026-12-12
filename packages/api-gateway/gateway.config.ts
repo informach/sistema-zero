@@ -3409,6 +3409,31 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 1024,
     },
+    // Marco B (B4): o baú da etapa do curso na trilha (abre de uma vez os baús das unidades
+    // terminadas; 4 segmentos com os literais `chest/claim`, não colide com `/courses/:slug/progress`)
+    // e o baú do fim da trilha (só a criança; o Members confere a trilha e o ledger, um só).
+    {
+      id: 'members-course-chest-claim',
+      methods: ['POST'],
+      pathPattern: '/members/courses/:slug/chest/claim',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
+    {
+      id: 'members-band-track-chest-claim',
+      methods: ['POST'],
+      pathPattern: '/members/band-tracks/:id/chest/claim',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
     {
       id: 'members-course-progress',
       methods: ['GET'],

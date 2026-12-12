@@ -2,12 +2,15 @@
 
 import { AGE_BANDS, type AgeBand, isAgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
 import type { AgeBandSettingsView, LearningAreaView } from '@sistemazero/core/band-authoring'
-import type {
-  BandTrackMatrixView,
-  BandTrackStartStats,
-  BandTrackStatus,
-  BandTrackSummary,
-  BandTrackView,
+import {
+  BAND_TRACK_CHEST_MAX,
+  type BandTrackChest,
+  type BandTrackMatrixView,
+  type BandTrackStartStats,
+  type BandTrackStatus,
+  type BandTrackSummary,
+  type BandTrackView,
+  bandTrackChestPrize,
 } from '@sistemazero/core/band-tracks'
 import { Button, buttonVariants } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
@@ -638,6 +641,14 @@ export function TrackEditor({
               </section>
             ) : null}
           </Panel>
+          {form.audience === 'kids' ? (
+            <ChestPanel
+              chest={form.chest ?? null}
+              band={form.ageBand}
+              editable={editable}
+              onChange={(chest) => set({ chest })}
+            />
+          ) : null}
           {issue && editable ? (
             <p role="status" className="text-sm text-destructive">
               {issue}
@@ -877,5 +888,75 @@ function PreviousCard({
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * O baú do fim da trilha (Marco B, B4): a criança abre quando faz todas as etapas. O padrão vem da
+ * faixa (`BAND_TRACK_CHEST_DEFAULTS` do core); a equipe pode pôr outro prêmio nesta trilha.
+ */
+function ChestPanel({
+  chest,
+  band,
+  editable,
+  onChange,
+}: {
+  chest: BandTrackChest | null
+  band: AgeBand | null
+  editable: boolean
+  onChange: (chest: BandTrackChest | null) => void
+}) {
+  const standard = bandTrackChestPrize(band, null)
+  const value = chest ?? standard
+  const number = (raw: string, max: number) =>
+    Math.max(0, Math.min(max, Math.trunc(Number(raw) || 0)))
+  return (
+    <Panel title="Baú do fim da trilha" titleId="trilha-bau">
+      <label className="flex items-center gap-3 text-sm font-bold">
+        <Switch
+          id="trilha-bau-padrao"
+          checked={chest === null}
+          disabled={!editable}
+          onCheckedChange={(on) => onChange(on ? null : { ...standard })}
+        />
+        Usar o padrão da faixa ({standard.xp} XP e {standard.coins} moedas)
+      </label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="XP" htmlFor="trilha-bau-xp" hint={`De 0 a ${BAND_TRACK_CHEST_MAX.xp}.`}>
+          <Input
+            id="trilha-bau-xp"
+            type="number"
+            min={0}
+            max={BAND_TRACK_CHEST_MAX.xp}
+            value={value.xp}
+            disabled={!editable || chest === null}
+            onChange={(event) =>
+              onChange({ ...value, xp: number(event.target.value, BAND_TRACK_CHEST_MAX.xp) })
+            }
+          />
+        </Field>
+        <Field
+          label="Moedas"
+          htmlFor="trilha-bau-moedas"
+          hint={`De 0 a ${BAND_TRACK_CHEST_MAX.coins}.`}
+        >
+          <Input
+            id="trilha-bau-moedas"
+            type="number"
+            min={0}
+            max={BAND_TRACK_CHEST_MAX.coins}
+            value={value.coins}
+            disabled={!editable || chest === null}
+            onChange={(event) =>
+              onChange({ ...value, coins: number(event.target.value, BAND_TRACK_CHEST_MAX.coins) })
+            }
+          />
+        </Field>
+      </div>
+      <p className="text-xs text-muted-foreground">
+        A criança abre o baú quando faz todas as etapas da trilha, uma vez só. As moedas entram no
+        teto do dia, como as da trilha completa.
+      </p>
+    </Panel>
   )
 }

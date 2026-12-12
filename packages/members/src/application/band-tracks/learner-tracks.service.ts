@@ -6,7 +6,9 @@ import {
 } from '@sistemazero/core/age-bands'
 import {
   type BandTrackAudience,
+  bandTrackChestPrize,
   type LearnerChallengeItemView,
+  type LearnerTrackChestView,
   type LearnerTrackItemView,
   type LearnerTrackLibraryView,
   type LearnerTracksView,
@@ -23,6 +25,8 @@ import {
   type PublishedBandTrack,
 } from '../../domain/band-tracks/band-tracks'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
+import { COIN_VALUES } from '../../domain/gamification/coins'
+import { XP_VALUES } from '../../domain/gamification/gamification'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import { canonicalJson } from '../../domain/shared/stable-json'
@@ -54,6 +58,38 @@ function libraryView(
     activities,
     done: activities.filter((activity) => activity.done).length,
     total: activities.length,
+  }
+}
+
+/**
+ * O baú da etapa (Marco B, B4): a soma dos baús das unidades do curso. Aberto com todos abertos;
+ * pronto quando o curso terminou e falta abrir algum; senão fechado. O valor é o dos que faltam
+ * (ou o de todos, quando já está aberto).
+ */
+export function courseChestView(
+  units: { units: number; opened: number },
+  finished: boolean,
+): LearnerTrackChestView {
+  const pending = Math.max(0, units.units - units.opened)
+  const count = pending === 0 ? units.units : pending
+  return {
+    state: pending === 0 ? 'aberto' : finished ? 'pronto' : 'fechado',
+    xp: count * XP_VALUES.UNIT_COMPLETE,
+    coins: count * COIN_VALUES.UNIT_COMPLETE,
+  }
+}
+
+/** O baú do fim da trilha: pronto quando todas as etapas estão feitas. */
+export function trackChestView(
+  track: Pick<PublishedBandTrack, 'ageBand' | 'chest'>,
+  opened: boolean,
+  done: number,
+  total: number,
+): LearnerTrackChestView {
+  const prize = bandTrackChestPrize(track.ageBand, track.chest)
+  return {
+    state: opened ? 'aberto' : total > 0 && done >= total ? 'pronto' : 'fechado',
+    ...prize,
   }
 }
 
@@ -135,12 +171,17 @@ export class LearnerTracksService {
       ),
     ]
     const userId = learner.kind === 'learner_profile' ? learner.profileId : learner.accountId
-    const [courses, activities, lessons] = await Promise.all([
+    const kids = learner.kind === 'learner_profile'
+    const [courses, activities, lessons, chests] = await Promise.all([
       this.deps.reader.completedCourses(userId, audience, courseIds),
       learner.kind === 'learner_profile'
         ? this.deps.reader.completedActivities(learner.profileId, activityIds)
         : Promise.resolve(new Set<string>()),
       this.deps.reader.courseLessons(userId, audience, courseIds),
+      // Marco B (B4): os baús das unidades dos cursos (só no Kids).
+      kids && this.deps.reader.courseUnitChests
+        ? this.deps.reader.courseUnitChests(userId, audience, courseIds)
+        : Promise.resolve(new Map<string, { units: number; opened: number }>()),
     ])
     return {
       isDone: (item: OpenableTrackItem) =>
@@ -150,6 +191,16 @@ export class LearnerTracksService {
             ? libraryDone(item, activities)
             : activities.has(item.id),
       activityDone: (activityId: string) => activities.has(activityId),
+      chestOf: (item: OpenableTrackItem): LearnerTrackChestView | null => {
+        if (item.kind !== 'course') return null
+        const units = chests.get(item.id)
+        if (!units || units.units === 0) return null
+        const lesson = lessons.get(item.id)
+        const finished =
+          courses.has(item.id) ||
+          (lesson !== undefined && lesson.total > 0 && lesson.done >= lesson.total)
+        return courseChestView(units, finished)
+      },
       lessonsOf: (item: OpenableTrackItem) =>
         item.kind === 'course' ? (lessons.get(item.id) ?? { done: 0, total: 0 }) : null,
     }
@@ -216,7 +267,7 @@ export class LearnerTracksService {
       [...official, ...free, ...review].flatMap((track) => track.items.map((item) => item.id)),
     )
     const allAges = allAgesRaw.filter((course) => serves(course) && !shown.has(course.id))
-    const { isDone, activityDone, lessonsOf } = await this.done(learner, audience, [
+    const { isDone, activityDone, lessonsOf, chestOf } = await this.done(learner, audience, [
       ...[...official, ...free, ...review].flatMap((track) => track.items),
       ...challengeItems.map(({ item }) => item),
       ...allAges,
@@ -242,11 +293,29 @@ export class LearnerTracksService {
         ...(item.kind === 'library' && item.library
           ? { library: libraryView(item.library, activityDone) }
           : {}),
+        ...(() => {
+          const chest = chestOf(item)
+          return chest ? { chest } : {}
+        })(),
       }
     }
+    // Marco B (B4): o baú do fim de cada trilha que a criança vê (aberto pelo ledger).
+    const opened =
+      learner.kind === 'learner_profile' && this.deps.reader.openedTrackChests
+        ? await this.deps.reader.openedTrackChests(
+            learner.profileId,
+            audience,
+            [...official, ...free, ...review].map((track) => track.id),
+          )
+        : null
+    assertCurrent()
     const trackView = (track: PublishedBandTrack): LearnerTrackView => {
       const items = track.items.map(itemView)
+      const done = items.filter((item) => item.done).length
       return {
+        ...(opened
+          ? { chest: trackChestView(track, opened.has(track.id), done, items.length) }
+          : {}),
         id: track.id,
         name: track.name,
         objective: track.objective,
@@ -254,7 +323,7 @@ export class LearnerTracksService {
         ageBand: track.ageBand,
         goals: track.goals,
         items,
-        done: items.filter((item) => item.done).length,
+        done,
         total: items.length,
       }
     }
