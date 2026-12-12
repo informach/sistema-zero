@@ -123,6 +123,7 @@ export async function pythonObjectiveTransportFixture(
   }
   const calls: string[] = [],
     uploads = new Map<string, Uint8Array>()
+  const sourceRetired = Promise.withResolvers<void>()
   let allowed = true,
     currentReferences = true
   let open: Awaited<ReturnType<typeof verifyStudioPythonSourceOpen>> | undefined
@@ -232,8 +233,10 @@ export async function pythonObjectiveTransportFixture(
         })
         return Response.json({ ok: true, sdk, receipt: sdkJob.receipt })
       }
-      if (path.endsWith('/remove'))
+      if (path.endsWith('/remove')) {
+        if (!sourceCleanupFails) sourceRetired.resolve()
         return Response.json({ ok: true, retired: true, cleanupConfirmed: !sourceCleanupFails })
+      }
       if (path === '/v1/python/source-inputs') {
         open = await verifyStudioPythonSourceOpen(await request.json())
         reference = await verifyStudioPythonSourceReferenceForFixture(open)
@@ -325,6 +328,7 @@ export async function pythonObjectiveTransportFixture(
     makeReferences,
     calls,
     uploads,
+    sourceRetired: sourceRetired.promise,
     selection,
     runtime,
     current,

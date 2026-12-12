@@ -403,12 +403,16 @@ async function setup(
       ).status,
     ).toBe(200)
   }
-  const verify = (override: unknown = project, liveContext?: SectionProjectLiveContext) =>
-    request(`sections/${section.id}/project-check`, {
-      revision,
-      project: override,
-      ...(liveContext ? { liveContext } : {}),
-    })
+  const verify = (
+    override: unknown = project,
+    liveContext?: SectionProjectLiveContext,
+    signal?: AbortSignal,
+  ) =>
+    request(
+      `sections/${section.id}/project-check`,
+      { revision, project: override, ...(liveContext ? { liveContext } : {}) },
+      signal,
+    )
   const saved = () =>
     env.learningRepository.getSectionProgress(
       { userId, subjectKind: 'learner_profile' as const, accountId },
@@ -561,6 +565,22 @@ test('changing private lesson publication during execution refuses its result an
   expect(response.status).toBe(409)
   expect(await env.saved()).toEqual([])
   expect(env.inspected()).toBe(1)
+  expect(env.privateTransport.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(1)
+})
+
+test('cancelled private source analysis cannot execute or save a late lesson result', async () => {
+  const env = await setup()
+  associatePrivateSolution(env)
+  const controller = new AbortController()
+  env.privateTransport.setBeforeAnalyze(() => controller.abort())
+  const accepted = await env.verify(undefined, undefined, controller.signal).then(
+    (response) => response.ok,
+    () => false,
+  )
+  expect(accepted).toBe(false)
+  await awaitWithSignal(() => env.privateTransport.sourceRetired, AbortSignal.timeout(1500))
+  expect(await env.saved()).toEqual([])
+  expect(env.inspected()).toBe(0)
   expect(env.privateTransport.calls.filter((path) => path.endsWith('/remove'))).toHaveLength(1)
 })
 
