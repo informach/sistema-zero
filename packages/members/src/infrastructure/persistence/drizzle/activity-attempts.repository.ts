@@ -418,10 +418,7 @@ export class DrizzleActivityAttemptRepository {
   /** Guardian purpose and coverage remain adult capabilities; no synthetic learner context. */
   private guardianBudget(tx: Tx, guardian: CurrentActivityGuardian) {
     return async () => {
-      const remaining = Math.max(
-        1,
-        Math.floor(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
-      )
+      const remaining = guardian.remainingMs
       await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
         set_config('lock_timeout', ${`${remaining}ms`}, true)`)
       guardian.assertCurrent()

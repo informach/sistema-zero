@@ -148,6 +148,7 @@ jobs:
           packages/members/tests/unit/family-dependency-license.test.ts
           packages/members/tests/unit/family-commerce-current-dependency.test.ts
           packages/members/tests/unit/activity-operation-context.test.ts
+          packages/members/tests/unit/activity-guardian-context.test.ts
           packages/members/tests/unit/original-work-start.test.ts
           packages/members/tests/unit/learning-creation-dependency.test.ts
           packages/core/tests/current-learning-actor-window.test.ts
@@ -175,6 +176,8 @@ jobs:
           tests/db/learner-removal-creations.test.ts
           tests/db/learning-preferences.test.ts
           tests/db/learning-storage-budget.test.ts
+          tests/db/activity-catalogue-guardian.test.ts tests/db/activity-guardian-demos.test.ts
+          tests/db/activity-demo-continuity.test.ts
       - name: Medir consultas financeiras com volume representativo
         working-directory: packages/members
         env:

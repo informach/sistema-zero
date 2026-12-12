@@ -31,6 +31,17 @@ function fixture() {
 }
 
 describe('guardian activity purpose', () => {
+  test('a frozen civil clock cannot extend the original physical session budget', async () => {
+    const at = Date.parse('2026-12-04T12:00:00Z')
+    const current = new CurrentActivityGuardian(
+      { userId: randomUUID(), sessionId: randomUUID() },
+      new Date(at + 60).toISOString(),
+      () => new Date(at),
+    )
+    await Bun.sleep(80)
+    expect(() => current.assertCurrent()).toThrow()
+  })
+
   test('later child proof never renews the first original authorization window', () => {
     const f = fixture()
     f.current.admit(f.proof())

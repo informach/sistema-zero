@@ -45,6 +45,28 @@ prioridade e resultados são preservados. Mesmo teste deve ficar verde e os
 127 SQL funcionais precisam continuar passando. Sem novo índice/migration ou
 forçar plano de execução. Score: impacto4 × confiança5 / esforço1 =20.
 
+### Verificação 55cfbaf62a (QA48907409790 / Members150413919998 SUCCESS)
+
+O teste de planos agora passou: profile_allocations_profile_idx na prioridade
+e profile_allocations_dependency_probe_idx no complemento, tanto custom como
+generic. Custom lê1+19 linhas; dois SQL/20 resultados idênticos nas10 repetições.
+As139 provas focadas e127 SQL funcionais continuam passando. Amostras sequenciais
+p50=5,01/p95=7,10ms: não demonstram ganho de latência frente ao baseline; a
+melhoria comprovada é a disponibilidade do índice no plano genérico, sem forçá-lo.
+O restante da rodada foi cancelado automaticamente pelo merge posterior3763dd6706;
+isso não significa que o SHA55 passou a bateria completa de13 jobs.
+
+### Relógio real da autoridade dos responsáveis
+
+A investigação das demonstrações revelou CurrentActivityGuardian com controle
+apenas civil, duplicado do relógio Core. RED reproduzido: relógio civil fixo,
+sessão com60ms restantes, espera real80ms e assertCurrent ainda aceito. Agora usa
+o MESMO AuthorityWindowClock durante toda a operação; guarda sessão/SID/permissão,
+encurtamento e falha permanente continuam. O SQL usa remainingMs dessa instância,
+incluindo tempo real já gasto, sem reconstruir orçamento pela data civil.
+10 testes/20 asserts focados passam; acrescentadas provas SQL nativas das demos
+e catálogo do responsável à rodada cloud para verificar a composição real.
+
 efc760cc89/QA48903988517: os12 outros jobs passaram; Members falhou apenas nos
 dois novos SQL da inbox. Causa exata: o Drizzle emite SET TRANSACTION vazio quando
 recebe config{}. O ramo de escrita agora omite o argumento (undefined), mantendo
