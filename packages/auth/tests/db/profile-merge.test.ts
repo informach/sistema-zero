@@ -12,7 +12,7 @@ import {
   type PrepareProfileMergeStaffCase,
   profileMergeChoicesHash,
 } from '@sistemazero/core/profile-merge'
-import { eq } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { ProfileMergeService } from '../../src/application/profile-merge/profile-merge.service'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
