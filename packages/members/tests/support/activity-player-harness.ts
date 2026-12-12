@@ -4,6 +4,11 @@ import {
   AccessIdentityScopeSchema,
 } from '@sistemazero/core/access-rights'
 import {
+  FAMILY_DEPENDENCY_FACTS_PATH,
+  FamilyDependencyFactsRequestSchema,
+  FamilyDependencyFactsSchema,
+} from '@sistemazero/core/family-continuity'
+import {
   GuardianAuthorizationDecisionSchema,
   GuardianAuthorizationRequestSchema,
   LearnerProfileActorSchema,
@@ -20,6 +25,7 @@ import { ResolveLearnerExecutionService } from '../../src/application/learning/r
 import { ParentControlsService } from '../../src/application/parent-controls/parent-controls.service'
 import { UsageTimeService } from '../../src/application/usage-time/usage-time.service'
 import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
+import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
 import { createGuardianAuthorizationHttpGateway } from '../../src/infrastructure/gateways/guardian-authorization-http.gateway'
 import { createLearnerStorageHttpGateway } from '../../src/infrastructure/gateways/learner-storage-http.gateway'
 import { DrizzleActivityDemoPrivateRepository } from '../../src/infrastructure/persistence/drizzle/activity-demo-private.repository'
@@ -85,6 +91,7 @@ export async function openActivityPlayerHarness(
     authorizationVersion: 1,
     storageReads: 0,
     families: new Map<string, string>(),
+    familyDependency: new Map<string, { dependentUntil: string; profileAgeVersion: number }>(),
     guardians: new Map<string, Set<string>>(),
   }
   const auth = Bun.serve({
@@ -95,6 +102,24 @@ export async function openActivityPlayerHarness(
       if (state.authDown) return new Response(null, { status: 503 })
       const url = new URL(request.url)
       const at = clock().getTime()
+      if (url.pathname === FAMILY_DEPENDENCY_FACTS_PATH) {
+        const input = FamilyDependencyFactsRequestSchema.parse(await request.json())
+        return Response.json(
+          FamilyDependencyFactsSchema.parse({
+            source: 'auth-family-dependency-facts-v1',
+            request: input,
+            checkedAt: input.window.checkedAt,
+            validUntil: input.window.validUntil,
+            records: input.profileIds.map((profileId) => {
+              const fact = state.familyDependency.get(profileId)
+              const familyId = state.families.get(profileId)
+              return fact && familyId
+                ? { state: 'known', profileId, familyId, ...fact }
+                : { state: 'unknown', profileId }
+            }),
+          }),
+        )
+      }
       if (url.pathname === '/auth/internal/learner-storage') {
         state.storageReads++
         const actor = LearnerProfileActorSchema.parse(await request.json())
@@ -325,6 +350,50 @@ export async function openActivityPlayerHarness(
   }
 
   /** Criança de uma família (a sessão de estudo atesta a família). */
+  async function grantFamilyLibrary(kid: Child, dependentUntil: string) {
+    const familyId = state.families.get(kid.profileId)
+    if (!familyId) throw new Error('Missing fixture family')
+    state.familyDependency.set(kid.profileId, { dependentUntil, profileAgeVersion: 1 })
+    const source = { kind: 'purchase' as const, id: randomUUID(), version: 1 }
+    const beneficiary = { kind: 'family' as const, familyId }
+    await accessRights.rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        beneficiary,
+        profileCapacity: 2,
+        state: 'confirmed',
+        grants: [
+          {
+            id: randomUUID(),
+            source,
+            beneficiary,
+            resource: { kind: 'digital_catalog', audience: 'family' },
+            actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
+            startsAt: new Date(clock().getTime() - 60_000).toISOString(),
+            endsAt: new Date(clock().getTime() + 365 * DAY).toISOString(),
+            policyVersion: PURCHASE_FULFILLMENT_POLICY,
+            status: 'active',
+          },
+        ],
+      },
+      clock(),
+    )
+    const allocationId = randomUUID()
+    await accessRights.internalRoutes.rights.allocate(
+      {
+        operationId: randomUUID(),
+        allocationId,
+        source,
+        profileId: kid.profileId,
+      },
+      clock(),
+    )
+    return { source, allocationId }
+  }
+
+  /** Criança de uma família (a sessão de estudo atesta a família). */
   function child(familyId: string = randomUUID()): Child {
     const kid = {
       profileId: randomUUID(),
@@ -429,6 +498,7 @@ export async function openActivityPlayerHarness(
     },
     now: clock,
     grantLibrary,
+    grantFamilyLibrary,
     child,
     parentOf,
     studentHeaders,

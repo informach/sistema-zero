@@ -54,6 +54,44 @@ describe.skipIf(!accessRightsDatabaseUrl)('adult demo original source continuity
       project,
     }
   }
+  for (const correctedDays of [10, 80]) {
+    test(`native adult demo uses current financial cutoff at day${correctedDays} before reconciliation`, async () => {
+      const started = h.now().getTime()
+      const published = await h.authoring.publishedLibrary()
+      const kid = h.child(),
+        parent = h.parentOf(kid)
+      await h.grantFamilyLibrary(kid, new Date(started + 40 * DAY).toISOString())
+      const base = `/members/parents/children/${kid.profileId}/activity-demos`
+      const opened = await h.call(h.parentHeaders(parent), 'POST', base, {
+        operationId: randomUUID(),
+        revisionId: published.activity.revision.id,
+      })
+      expect(opened.status).toBe(200)
+      const demo = GuardianActivityDemoSchema.parse(opened.body)
+      h.state.familyDependency.set(kid.profileId, {
+        profileAgeVersion: 2,
+        dependentUntil: new Date(started + correctedDays * DAY).toISOString(),
+      })
+      h.setNow(new Date(started + 50 * DAY))
+      const read = await h.call(h.parentHeaders(parent), 'GET', `${base}/${demo.demoId}`)
+      expect(read.status).toBe(200)
+      expect(GuardianActivityDemoSchema.parse(read.body).capabilities).toMatchObject(
+        correctedDays === 10
+          ? {
+              state: 'continuity',
+              canEdit: false,
+              canRead: true,
+              readUntil: new Date(started + 100 * DAY).toISOString(),
+            }
+          : {
+              state: 'active',
+              canEdit: true,
+              canRead: true,
+              lastCoverageEnd: null,
+            },
+      )
+    })
+  }
   test('same work edits until day30, reads until day90, and never starts a new demo after end', async () => {
     const f = await fixture()
     h.setNow(new Date(f.ended + 30 * DAY - 60_000))
