@@ -47,6 +47,7 @@ jobs:
           SOURCE=docs/aulas-interativas/educacao-financeira/_producao/fontes-editoriais
           python "$SOURCE/construir.py" preparar
           python "$SOURCE/construir.py" derivados
+          python "$SOURCE/qa_coerencia_visual.py"
           python "$SOURCE/renderizar_visual.py"
           python "$SOURCE/construir.py" documentos
           mkdir -p "$SZ_FINANCE_BUILD_DIR/autoria/word-render"

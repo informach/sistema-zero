@@ -1,0 +1,242 @@
+{
+  "checks": 59,
+  "errors": [],
+  "details": [
+    {
+      "name": "explorador/pagamentos/fonte-falada",
+      "passed": true
+    },
+    {
+      "name": "explorador/pagamentos/initial",
+      "passed": true
+    },
+    {
+      "name": "explorador/pagamentos/spent",
+      "passed": true
+    },
+    {
+      "name": "explorador/pagamentos/remaining",
+      "passed": true
+    },
+    {
+      "name": "explorador/orcamento/fonte-falada",
+      "passed": true
+    },
+    {
+      "name": "explorador/orcamento/initial",
+      "passed": true
+    },
+    {
+      "name": "explorador/orcamento/spent",
+      "passed": true
+    },
+    {
+      "name": "explorador/orcamento/remaining",
+      "passed": true
+    },
+    {
+      "name": "explorador/precos/fonte-falada",
+      "passed": true
+    },
+    {
+      "name": "explorador/precos/price-a",
+      "passed": true
+    },
+    {
+      "name": "explorador/precos/price-b",
+      "passed": true
+    },
+    {
+      "name": "explorador/mesmo-suco-em-duas-lojas",
+      "passed": true
+    },
+    {
+      "name": "explorador/poupar/fonte-falada",
+      "passed": true
+    },
+    {
+      "name": "explorador/poupar/initial",
+      "passed": true
+    },
+    {
+      "name": "explorador/poupar/addition",
+      "passed": true
+    },
+    {
+      "name": "explorador/aporte-gera-cinco",
+      "passed": true
+    },
+    {
+      "name": "explorador/necessidade-na-chuva",
+      "passed": true
+    },
+    {
+      "name": "explorador/metade-do-preco-de-dez",
+      "passed": true
+    },
+    {
+      "name": "explorador/poder-de-compra-fonte",
+      "passed": true
+    },
+    {
+      "name": "explorador/poder-de-compra/Antes",
+      "passed": true
+    },
+    {
+      "name": "explorador/poder-de-compra/Depois",
+      "passed": true
+    },
+    {
+      "name": "explorador/troca-exemplo-identificado",
+      "passed": true
+    },
+    {
+      "name": "construtor/pagamentos/fonte-falada",
+      "passed": true
+    },
+    {
+      "name": "construtor/pagamentos/initial",
+      "passed": true
+    },
+    {
+      "name": "construtor/pagamentos/spent",
+      "passed": true
+    },
+    {
+      "name": "construtor/pagamentos/remaining",
+      "passed": true
+    },
+    {
+      "name": "construtor/orcamento/fonte-falada",
+      "passed": true
+    },
+    {
+      "name": "construtor/orcamento/initial",
+      "passed": true
+    },
+    {
+      "name": "construtor/orcamento/spent",
+      "passed": true
+    },
+    {
+      "name": "construtor/orcamento/remaining",
+      "passed": true
+    },
+    {
+      "name": "construtor/precos/fonte-falada",
+      "passed": true
+    },
+    {
+      "name": "construtor/precos/price-a",
+      "passed": true
+    },
+    {
+      "name": "construtor/precos/price-b",
+      "passed": true
+    },
+    {
+      "name": "construtor/mesmo-suco-em-duas-lojas",
+      "passed": true
+    },
+    {
+      "name": "construtor/poupar/fonte-falada",
+      "passed": true
+    },
+    {
+      "name": "construtor/poupar/initial",
+      "passed": true
+    },
+    {
+      "name": "construtor/poupar/addition",
+      "passed": true
+    },
+    {
+      "name": "construtor/aporte-gera-cinco",
+      "passed": true
+    },
+    {
+      "name": "construtor/necessidade-na-chuva",
+      "passed": true
+    },
+    {
+      "name": "construtor/metade-do-preco-de-dez",
+      "passed": true
+    },
+    {
+      "name": "construtor/poder-de-compra-fonte",
+      "passed": true
+    },
+    {
+      "name": "construtor/poder-de-compra/Antes",
+      "passed": true
+    },
+    {
+      "name": "construtor/poder-de-compra/Depois",
+      "passed": true
+    },
+    {
+      "name": "construtor/troca-exemplo-identificado",
+      "passed": true
+    },
+    {
+      "name": "explorador/crescimento/0/0",
+      "passed": true
+    },
+    {
+      "name": "explorador/crescimento/0/1",
+      "passed": true
+    },
+    {
+      "name": "explorador/crescimento/0/2",
+      "passed": true
+    },
+    {
+      "name": "explorador/crescimento/1/0",
+      "passed": true
+    },
+    {
+      "name": "explorador/crescimento/1/1",
+      "passed": true
+    },
+    {
+      "name": "explorador/crescimento/1/2",
+      "passed": true
+    },
+    {
+      "name": "explorador/crescimento-sem-porcentagem",
+      "passed": true
+    },
+    {
+      "name": "inventor/desconto-vinte-por-cento",
+      "passed": true
+    },
+    {
+      "name": "inventor/preco-final-oitenta",
+      "passed": true
+    },
+    {
+      "name": "arquiteto/desconto-vinte-por-cento",
+      "passed": true
+    },
+    {
+      "name": "arquiteto/preco-final-oitenta",
+      "passed": true
+    },
+    {
+      "name": "visionario/desconto-vinte-por-cento",
+      "passed": true
+    },
+    {
+      "name": "visionario/preco-final-oitenta",
+      "passed": true
+    },
+    {
+      "name": "realizador/desconto-vinte-por-cento",
+      "passed": true
+    },
+    {
+      "name": "realizador/preco-final-oitenta",
+      "passed": true
+    }
+  ]
+}

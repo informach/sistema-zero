@@ -3279,7 +3279,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O plano atingia uma meta de 8 com 2 iniciais e depósitos de 2. O preço aumentou 2, e os depósitos ficaram iguais. O que o plano exige?",
+                    "prompt": "O plano atingia uma meta de 8 com 2 iniciais e depósitos de 2. O preço aumentou 2, e os depósitos ficaram iguais. O que o plano exige?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -3390,31 +3390,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "Tratar o aumento de preço como juro recebido."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Manter a conclusão anterior porque a vontade não mudou."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.",
-                        "opcao-2": "Isso. A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.",
-                        "opcao-3": "Reveja esta relação: A meta mudou; a soma dos recursos precisa ser comparada ao novo valor."
-                      }
+                      "sampleResponse": "Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar. A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "A meta mudou; a soma dos recursos precisa ser comparada ao novo valor."
                     }
                   }
                 },
@@ -3619,7 +3607,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O plano atingia uma meta de 8 com 2 iniciais e depósitos de 2. O preço aumentou 2, e os depósitos ficaram iguais. O que o plano exige?",
+                    "prompt": "O plano atingia uma meta de 8 com 2 iniciais e depósitos de 2. O preço aumentou 2, e os depósitos ficaram iguais. O que o plano exige?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -3730,31 +3718,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "Tratar o aumento de preço como juro recebido."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Manter a conclusão anterior porque a vontade não mudou."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.",
-                        "opcao-2": "Isso. A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.",
-                        "opcao-3": "Reveja esta relação: A meta mudou; a soma dos recursos precisa ser comparada ao novo valor."
-                      }
+                      "sampleResponse": "Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar. A meta mudou; a soma dos recursos precisa ser comparada ao novo valor.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "A meta mudou; a soma dos recursos precisa ser comparada ao novo valor."
                     }
                   }
                 },
@@ -4775,7 +4751,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mudou?",
+                    "prompt": "Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mudou?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -4808,31 +4784,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A compra final custa 2."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Na primeira mudança saíram 2; na segunda entraram 2."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Na primeira mudança saíram 8; na segunda entraram 10."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
-                        "opcao-2": "Isso. Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
-                        "opcao-3": "Reveja esta relação: Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final."
-                      }
+                      "sampleResponse": "Na primeira mudança saíram 2; na segunda entraram 2. Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final."
                     }
                   }
                 },
@@ -4959,7 +4923,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mudou?",
+                    "prompt": "Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mudou?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -4992,31 +4956,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A compra final custa 2."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Na primeira mudança saíram 2; na segunda entraram 2."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Na primeira mudança saíram 8; na segunda entraram 10."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
-                        "opcao-2": "Isso. Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
-                        "opcao-3": "Reveja esta relação: Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final."
-                      }
+                      "sampleResponse": "Na primeira mudança saíram 2; na segunda entraram 2. Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final."
                     }
                   }
                 },
@@ -5158,35 +5110,170 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "No combinado de brincadeira, a regra acrescenta sempre 2 fichas por rodada, sem novos depósitos. A tabela mostra 3→5→7. O que ficou igual?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                      "description": "No combinado de brincadeira, a regra acrescenta sempre 2 fichas por rodada, sem novos depósitos. A tabela mostra 3→5→7. O que ficou igual?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 135],
+                          "text": "Grupo",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 85],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [160, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [208, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [151, 175],
+                          "text": "3",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 85],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 175],
+                          "text": "5",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 85],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 175],
+                          "text": "7",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -5196,25 +5283,25 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As duas usaram sempre a mesma base."
+                          "label": "Entraram 2 fichas em cada rodada."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
+                          "label": "O total de fichas ficou parado."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
+                          "label": "O segundo acréscimo dobrou em relação ao primeiro."
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "answerId": "opcao-1",
+                      "explanation": "Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
+                        "opcao-1": "Isso. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
+                        "opcao-2": "Compare os movimentos. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
+                        "opcao-3": "Compare os movimentos. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta."
                       }
                     }
                   }
@@ -5237,12 +5324,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "Agora comece com 4 fichas e acrescente sempre 3 por rodada. Mostre duas rodadas e conte o que permaneceu igual.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                      "description": "Agora comece com 4 fichas e acrescente sempre 3 por rodada. Mostre duas rodadas e conte o que permaneceu igual.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5270,31 +5357,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "As duas usaram sempre a mesma base."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "4→7→10. Entram 3 em cada rodada; o total cresce, mas o acréscimo permanece igual.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "A regra fixa o tamanho do acréscimo; comparar os dois movimentos permite conferir."
                     }
                   }
                 },
@@ -5342,35 +5417,170 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "No combinado de brincadeira, a regra acrescenta sempre 2 fichas por rodada, sem novos depósitos. A tabela mostra 3→5→7. O que ficou igual?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                      "description": "No combinado de brincadeira, a regra acrescenta sempre 2 fichas por rodada, sem novos depósitos. A tabela mostra 3→5→7. O que ficou igual?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 135],
+                          "text": "Grupo",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 85],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [160, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [208, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [151, 175],
+                          "text": "3",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 85],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 175],
+                          "text": "5",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 85],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 175],
+                          "text": "7",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -5380,25 +5590,25 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As duas usaram sempre a mesma base."
+                          "label": "Entraram 2 fichas em cada rodada."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
+                          "label": "O total de fichas ficou parado."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
+                          "label": "O segundo acréscimo dobrou em relação ao primeiro."
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "answerId": "opcao-1",
+                      "explanation": "Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
+                        "opcao-1": "Isso. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
+                        "opcao-2": "Compare os movimentos. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
+                        "opcao-3": "Compare os movimentos. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta."
                       }
                     }
                   }
@@ -5421,12 +5631,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "Agora comece com 4 fichas e acrescente sempre 3 por rodada. Mostre duas rodadas e conte o que permaneceu igual.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                      "description": "Agora comece com 4 fichas e acrescente sempre 3 por rodada. Mostre duas rodadas e conte o que permaneceu igual.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5454,31 +5664,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "As duas usaram sempre a mesma base."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "4→7→10. Entram 3 em cada rodada; o total cresce, mas o acréscimo permanece igual.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "A regra fixa o tamanho do acréscimo; comparar os dois movimentos permite conferir."
                     }
                   }
                 },
@@ -5620,35 +5818,212 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "O grupo segue a regra de dobrar: 3→6→12, sem novos depósitos. Uma pessoa diz que entrou a mesma quantidade nas duas mudanças. Como conferir?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                      "description": "O grupo segue a regra de dobrar: 3→6→12, sem novos depósitos. Uma pessoa diz que entrou a mesma quantidade nas duas mudanças. Como conferir?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 135],
+                          "text": "Grupo",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 85],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [160, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [208, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [151, 175],
+                          "text": "3",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 85],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 175],
+                          "text": "6",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 85],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 150],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 150],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 150],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 150],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 175],
+                          "text": "12",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -5658,25 +6033,25 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
+                          "label": "Entraram 3 na primeira e 6 na segunda; o acréscimo mudou."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "As duas usaram sempre a mesma base."
+                          "label": "O total mudou, mas entraram sempre 3."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
+                          "label": "A mudança só pode ser explicada por alguém colocar fichas de fora."
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "explanation": "A regra usa o novo grupo: dobrar 6 acrescenta 6. Não foi informado aporte de fora.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
+                        "opcao-1": "Isso. A regra usa o novo grupo: dobrar 6 acrescenta 6. Não foi informado aporte de fora.",
+                        "opcao-2": "Compare os movimentos. A regra usa o novo grupo: dobrar 6 acrescenta 6. Não foi informado aporte de fora.",
+                        "opcao-3": "Compare os movimentos. A regra usa o novo grupo: dobrar 6 acrescenta 6. Não foi informado aporte de fora."
                       }
                     }
                   }
@@ -5699,12 +6074,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "Em outro modelo, comece com 1 ficha e dobre o grupo a cada rodada. Mostre duas rodadas. Compare com colocar apenas 1 ficha em cada rodada.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                      "description": "Em outro modelo, comece com 1 ficha e dobre o grupo a cada rodada. Mostre duas rodadas. Compare com colocar apenas 1 ficha em cada rodada.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5732,31 +6107,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "As duas usaram sempre a mesma base."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "Dobrando: 1→2→4. Colocando 1 por rodada: 1→2→3. O segundo movimento é diferente.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Dobrar o grupo de 2 acrescenta outras 2. Acrescentar sempre 1 mantém o tamanho do acréscimo."
                     }
                   }
                 },
@@ -5804,35 +6167,212 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "O grupo segue a regra de dobrar: 3→6→12, sem novos depósitos. Uma pessoa diz que entrou a mesma quantidade nas duas mudanças. Como conferir?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                      "description": "O grupo segue a regra de dobrar: 3→6→12, sem novos depósitos. Uma pessoa diz que entrou a mesma quantidade nas duas mudanças. Como conferir?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 135],
+                          "text": "Grupo",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 85],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [160, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [208, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [151, 175],
+                          "text": "3",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 85],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 175],
+                          "text": "6",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 85],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 110],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 130],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 150],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 150],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 150],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 150],
+                          "radius": 7,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 175],
+                          "text": "12",
+                          "size": 18,
                           "color": "ink"
                         }
                       ]
@@ -5842,25 +6382,25 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
+                          "label": "Entraram 3 na primeira e 6 na segunda; o acréscimo mudou."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "As duas usaram sempre a mesma base."
+                          "label": "O total mudou, mas entraram sempre 3."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
+                          "label": "A mudança só pode ser explicada por alguém colocar fichas de fora."
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "explanation": "A regra usa o novo grupo: dobrar 6 acrescenta 6. Não foi informado aporte de fora.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
+                        "opcao-1": "Isso. A regra usa o novo grupo: dobrar 6 acrescenta 6. Não foi informado aporte de fora.",
+                        "opcao-2": "Compare os movimentos. A regra usa o novo grupo: dobrar 6 acrescenta 6. Não foi informado aporte de fora.",
+                        "opcao-3": "Compare os movimentos. A regra usa o novo grupo: dobrar 6 acrescenta 6. Não foi informado aporte de fora."
                       }
                     }
                   }
@@ -5883,12 +6423,12 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "Em outro modelo, comece com 1 ficha e dobre o grupo a cada rodada. Mostre duas rodadas. Compare com colocar apenas 1 ficha em cada rodada.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                      "description": "Em outro modelo, comece com 1 ficha e dobre o grupo a cada rodada. Mostre duas rodadas. Compare com colocar apenas 1 ficha em cada rodada.",
                       "width": 600,
                       "height": 280,
                       "elements": [
@@ -5916,31 +6456,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "As duas usaram sempre a mesma base."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "Dobrando: 1→2→4. Colocando 1 por rodada: 1→2→3. O segundo movimento é diferente.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Dobrar o grupo de 2 acrescenta outras 2. Acrescentar sempre 1 mantém o tamanho do acréscimo."
                     }
                   }
                 },
@@ -6183,7 +6711,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -6244,11 +6772,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas.",
+                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta."
                     }
@@ -6399,7 +6927,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -6460,11 +6988,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas.",
+                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta."
                     }
@@ -6709,7 +7237,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
+                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -6764,31 +7292,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A quantidade de fichas aumentou."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "O poder de compra das 10 fichas diminuiu."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A cesta ficou necessariamente mais barata."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "As mesmas fichas compram menos itens equivalentes.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-2": "Isso. As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-3": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes."
-                      }
+                      "sampleResponse": "O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "As mesmas fichas compram menos itens equivalentes."
                     }
                   }
                 },
@@ -6937,7 +7453,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
+                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -6992,31 +7508,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A quantidade de fichas aumentou."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "O poder de compra das 10 fichas diminuiu."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A cesta ficou necessariamente mais barata."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "As mesmas fichas compram menos itens equivalentes.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-2": "Isso. As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-3": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes."
-                      }
+                      "sampleResponse": "O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "As mesmas fichas compram menos itens equivalentes."
                     }
                   }
                 },
@@ -12202,7 +12706,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual frase respeita as duas possibilidades?",
+                    "prompt": "O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual frase respeita as duas possibilidades?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -12312,31 +12816,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "É impossível que uma participação perca valor."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "O valor pode diminuir ou aumentar."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Na próxima vez sempre será maior."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
-                        "opcao-2": "Isso. As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
-                        "opcao-3": "Reveja esta relação: As duas trajetórias são possíveis; nenhuma promete o próximo resultado."
-                      }
+                      "sampleResponse": "O valor pode diminuir ou aumentar. As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "As duas trajetórias são possíveis; nenhuma promete o próximo resultado."
                     }
                   }
                 },
@@ -12540,7 +13032,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual frase respeita as duas possibilidades?",
+                    "prompt": "O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual frase respeita as duas possibilidades?\n\nNa situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -12650,31 +13142,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "É impossível que uma participação perca valor."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "O valor pode diminuir ou aumentar."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Na próxima vez sempre será maior."
-                        }
-                      ]
+                      "answerLabel": "Conte ou mostre. Um adulto pode registrar o que você disser.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
-                        "opcao-2": "Isso. As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
-                        "opcao-3": "Reveja esta relação: As duas trajetórias são possíveis; nenhuma promete o próximo resultado."
-                      }
+                      "sampleResponse": "O valor pode diminuir ou aumentar. As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "As duas trajetórias são possíveis; nenhuma promete o próximo resultado."
                     }
                   }
                 },

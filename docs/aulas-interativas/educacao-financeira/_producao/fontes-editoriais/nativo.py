@@ -37,11 +37,22 @@ def figure(topic,prompt,case=None,family=''):
             else:label(x+10,145,str(value),30)
     def arrow():elements.append(dict(shape='line',points=[[260,145],[325,145],[311,133],[325,145],[311,157]],color='teal',dashed=False))
     numbers=[int(n) for n in re.findall(r'(?<![\d,])\b\d{1,3}\b(?![\d,])',prompt)]
+    progressions=[list(map(int,m)) for m in re.findall(r'(\d+)\s*→\s*(\d+)\s*→\s*(\d+)',prompt)]
     if family.startswith('concreto-') and family.endswith('-avancado-explicar'):
         words={'uma':'1','um':'1','duas':'2','dois':'2','três':'3','quatro':'4','cinco':'5','seis':'6','sete':'7','oito':'8'}
         normalized=re.sub(r'\b('+'|'.join(words)+r')\b',lambda m:words[m[0].lower()],prompt,flags=re.I)
         numbers=[int(n) for n in re.findall(r'\b\d+\b',normalized)]
-    if not case and family=='saldo-movimentos' and len(numbers)>=3:
+    if not case and topic in ['juros-simples','juros-compostos'] and progressions:
+        for row,values in enumerate(progressions[:2]):
+            y=15+row*140 if len(progressions)>1 else 85
+            label(20,y+50,'Tabela '+('A' if row==0 else 'B') if len(progressions)>1 else 'Grupo',18)
+            for col,value in enumerate(values):
+                x=135+col*150;box(x,y,135,100)
+                if value<=12:
+                    for j in range(value):elements.append(dict(shape='circle',center=[x+25+(j%4)*24,y+25+(j//4)*20],radius=7,color='amber',outline=False))
+                    label(x+16,y+90,str(value),18)
+                else:label(x+16,y+65,str(value),28)
+    elif not case and family=='saldo-movimentos' and len(numbers)>=3:
         facts([('Entraram',numbers[0]),('Saíram',numbers[1]),('Entrou depois',numbers[2])])
     elif not case and family=='concreto-orcamento-avancado-explicar' and len(numbers)>=3:
         facts([('Começo',numbers[0]),('Saem primeiro',numbers[1]),('Saem depois',numbers[2])])

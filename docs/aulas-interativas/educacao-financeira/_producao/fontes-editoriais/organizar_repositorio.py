@@ -49,7 +49,7 @@ def generate():
     for f in (BASE/'documentos').glob('Equipe-*.docx'):add(f,COMMON/'orientacoes'/f.name)
     for f in (BASE/'autoria').glob('*.py'):add(f,COMMON/'_producao/fontes-editoriais'/f.name)
     for f in (BASE/'autoria').glob('*.ps1'):add(f,COMMON/'_producao/fontes-editoriais'/f.name)
-    for name in ['design-repositorio.json','cursos-compilados.json','cursos-realizador-papeis.json','verificacao-final.json','contratos-didaticos.json','qa-documentos.json','qa-html-direto.json']:
+    for name in ['design-repositorio.json','cursos-compilados.json','cursos-realizador-papeis.json','verificacao-final.json','contratos-didaticos.json','qa-documentos.json','qa-html-direto.json','qa-coerencia-visual.json']:
         add(BASE/'autoria'/name,COMMON/'_producao'/name)
     for f in (BASE/'autoria/fontes').glob('*.txt'):add(f,COMMON/'_producao/fontes'/f.name)
     for f in (BASE/'autoria/fontes').glob('*.ttf'):add(f,COMMON/'_producao/fontes'/f.name)
