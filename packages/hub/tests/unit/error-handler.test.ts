@@ -1,5 +1,5 @@
 import { expect, mock, test } from 'bun:test'
-import { createLogger } from '@sistemazero/core/logging'
+import { createLogger, type Logger } from '@sistemazero/core/logging'
 import {
   HubActorIdentityDeniedError,
   HubActorIdentityUnavailableError,
@@ -8,7 +8,7 @@ import { HubGeneralStorageUnavailableError } from '../../src/domain/identity/hub
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 
 test('falhas de disponibilidade registram somente status e código público', () => {
-  const warn = mock(() => {})
+  const warn = mock<Logger['warn']>(() => {})
   const logger = { ...createLogger(), warn }
   for (const error of [
     new HubActorIdentityUnavailableError(),
@@ -28,7 +28,7 @@ test('falhas de disponibilidade registram somente status e código público', ()
 })
 
 test('recusas de autorização esperadas não viram incidentes de disponibilidade', () => {
-  const warn = mock(() => {})
+  const warn = mock<Logger['warn']>(() => {})
   const response = buildErrorResponse({
     code: 'UNKNOWN',
     error: new HubActorIdentityDeniedError(),
