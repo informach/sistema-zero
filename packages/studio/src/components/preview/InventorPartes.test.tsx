@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createEmptyProject } from '#core'
 import { generateProjectFilesWithMap } from '#generators'
 import type { SZIRV2 } from '#ir'
@@ -82,24 +82,25 @@ describe('as partes do projeto do Inventor', () => {
     expect(lerPartes(window.localStorage.getItem(chaveDasPartes(ID)))).toEqual([])
   })
 
-  it('a parte com pilhas testa sozinha na prévia e volta ao jogo inteiro', () => {
+  it('a parte com pilhas testa sozinha na prévia e volta ao jogo inteiro', async () => {
     window.localStorage.setItem(
       chaveDasPartes(ID),
       JSON.stringify([{ nome: 'Drones', estado: 'todo', pilhas: ['pilha-drone'] }]),
     )
     const stores = palco(true, projetoComPilhas())
     fireEvent.click(screen.getByRole('button', { name: 'Testar só Drones' }))
+    await waitFor(() => expect(stores.ui.getState().trialRun !== null).toBe(true))
     expect(stores.ui.getState().trialRun).toEqual({
       projectId: ID,
       parte: 'Drones',
       rootIds: ['pilha-drone'],
     })
-    expect(screen.getByText(/Testando só: Drones/)).toBeTruthy()
+    expect(await screen.findByText(/Testando só: Drones/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Voltar ao jogo inteiro' }))
     expect(stores.ui.getState().trialRun).toBe(null)
     // Sem bloco escolhido na bancada, o + explica o que fazer.
     fireEvent.click(screen.getByRole('button', { name: 'Pôr a pilha escolhida na parte Drones' }))
-    expect(screen.getByText(/Escolha um bloco de uma pilha/)).toBeTruthy()
+    expect(await screen.findByText(/Escolha um bloco de uma pilha/)).toBeTruthy()
   })
 
   it('o Construtor não vê as partes', () => {

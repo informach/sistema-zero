@@ -55,7 +55,6 @@ import {
 } from '../../official-extensions/cena-viva/stageRequests'
 import { loadGameUiFont } from '../../official-extensions/gameUiFont'
 import { resolveGameUiFontId } from '../../official-extensions/gameUiFonts/resolve'
-import { scriptDoTeste } from '../../preview/trialRun'
 import {
   buildJavaScriptClassicDocument,
   resolveJavaScriptClassicExtensions,
@@ -496,14 +495,26 @@ export function PreviewIframe(): JSX.Element {
   const sourceIdentity = `${projectId}:${sourceVersion}`
   const debouncedHtml = useDebounced(html, 800, sourceIdentity)
   const debouncedCss = useDebounced(css, 800, sourceIdentity)
+  // O teste da parte é baixado só quando a criança testa (fora da abertura do modo Blocos).
+  const [trialJs, setTrialJs] = useState<string | null>(null)
   // biome-ignore lint/correctness/useExhaustiveDependencies: `js` muda quando os blocos mudam: o teste é refeito
-  const trialJs = useMemo(() => {
-    if (!trialRun || trialRun.projectId !== projectId) return null
-    const teste = scriptDoTeste(
-      javaScriptProject(projectStore.getState().project),
-      trialRun.rootIds,
-    )
-    return 'js' in teste ? teste.js : null
+  useEffect(() => {
+    if (!trialRun || trialRun.projectId !== projectId) {
+      setTrialJs(null)
+      return
+    }
+    let vivo = true
+    void import('../../preview/trialRun').then(({ scriptDoTeste }) => {
+      if (!vivo) return
+      const teste = scriptDoTeste(
+        javaScriptProject(projectStore.getState().project),
+        trialRun.rootIds,
+      )
+      setTrialJs('js' in teste ? teste.js : null)
+    })
+    return () => {
+      vivo = false
+    }
   }, [trialRun, projectId, projectStore, js])
   const debouncedJs = useDebounced(trialJs ?? js, 800, sourceIdentity)
   const debouncedIds = useDebounced(installedIds, 800, sourceIdentity)

@@ -1,7 +1,5 @@
-import { type JSX, useEffect, useId, useState } from 'react'
-import { acenderPilhas, pilhaEscolhida } from '../../blockly/pilhaDaParte'
+import { type JSX, useEffect, useId, useRef, useState } from 'react'
 import { javaScriptProject } from '../../core/editableProject'
-import { scriptDoTeste } from '../../preview/trialRun'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
@@ -89,9 +87,14 @@ function PartesDoInventor(): JSX.Element | null {
   const ui = useUIStoreApi()
   const trialRun = useUIStore((s) => s.trialRun)
   const [aviso, setAviso] = useState<string | null>(null)
+  const acendeu = useRef(false)
   // As pilhas da parte em teste ficam acesas na bancada (só aparência).
   useEffect(() => {
-    acenderPilhas(trialRun && trialRun.projectId === projectId ? trialRun.rootIds : [])
+    const ids = trialRun && trialRun.projectId === projectId ? trialRun.rootIds : []
+    // Baixado só quando há o que acender (o Blockly das pilhas fica fora da abertura).
+    if (!ids.length && !acendeu.current) return
+    acendeu.current = ids.length > 0
+    void import('../../blockly/pilhaDaParte').then(({ acenderPilhas }) => acenderPilhas(ids))
   }, [trialRun, projectId])
   // Sair do Estúdio (ou trocar de projeto) volta ao jogo inteiro.
   useEffect(
@@ -129,7 +132,8 @@ function PartesDoInventor(): JSX.Element | null {
   }
   const feitas = partes.filter((parte) => parte.estado === 'done').length
   const emTeste = trialRun && trialRun.projectId === projectId ? trialRun : null
-  const porPilha = (index: number) => {
+  const porPilha = async (index: number) => {
+    const { pilhaEscolhida } = await import('../../blockly/pilhaDaParte')
     const pilha = pilhaEscolhida()
     if (!pilha) return setAviso(C.semPilha)
     const parte = partes[index]
@@ -141,7 +145,8 @@ function PartesDoInventor(): JSX.Element | null {
       ),
     )
   }
-  const testar = (parte: ParteDoProjeto) => {
+  const testar = async (parte: ParteDoProjeto) => {
+    const { scriptDoTeste } = await import('../../preview/trialRun')
     const teste = scriptDoTeste(javaScriptProject(projetos.getState().project), parte.pilhas)
     if ('motivo' in teste) return setAviso(C.semTeste[teste.motivo])
     setAviso(null)
@@ -178,7 +183,7 @@ function PartesDoInventor(): JSX.Element | null {
               className="sz-pro-btn sz-pro-btn--sm"
               aria-label={C.porPilha(parte.nome)}
               title={C.porPilha(parte.nome)}
-              onClick={() => porPilha(index)}
+              onClick={() => void porPilha(index)}
             >
               +{parte.pilhas.length ? ` ${parte.pilhas.length}` : ''}
             </button>
@@ -187,7 +192,7 @@ function PartesDoInventor(): JSX.Element | null {
                 type="button"
                 className="sz-pro-btn sz-pro-btn--sm"
                 aria-pressed={emTeste?.parte === parte.nome}
-                onClick={() => testar(parte)}
+                onClick={() => void testar(parte)}
               >
                 {C.testar(parte.nome)}
               </button>
