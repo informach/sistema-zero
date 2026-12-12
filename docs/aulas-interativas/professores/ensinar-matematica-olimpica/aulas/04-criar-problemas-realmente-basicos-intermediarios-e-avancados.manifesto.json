@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-04-criar-problemas-realmente-basicos-intermediarios-e-avancados",
+  "title": "Criar problemas realmente básicos, intermediários e avançados",
+  "blocks": [
+    {
+      "key": "video-4-ideia",
+      "plannedVideo": "Título: Criar problemas realmente básicos, intermediários e avançados\n\nFala integral e direção visual no roteiro 04-criar-problemas-realmente-basicos-intermediarios-e-avancados.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-4-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 04-criar-problemas-realmente-basicos-intermediarios-e-avancados.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-4-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 04-criar-problemas-realmente-basicos-intermediarios-e-avancados.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Criar problemas realmente básicos, intermediários e avançados",
+      "objective": "O avanço muda a decisão matemática e não apenas a extensão da conta.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "O avanço muda a decisão matemática e não apenas a extensão da conta.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "O avanço muda a decisão matemática e não apenas a extensão da conta.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-aplicar"]
+      }
+    }
+  ]
+}

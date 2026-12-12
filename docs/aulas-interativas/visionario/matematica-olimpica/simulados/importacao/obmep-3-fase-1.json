@@ -1,0 +1,1634 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-obmep-3-fase-1",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-obmep-3-fase-1",
+    "title": "Avaliação reservada · OBMEP 3 · 1ª fase",
+    "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.obmep-3-fase-1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · OBMEP 3 · 1ª fase",
+        "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Tempo de referência: 150 minutos. Responda às questões nesta tentativa. Nas objetivas, você pode marcar Deixar esta questão em branco. A correção aparece somente depois de encerrar o simulado inteiro. O tempo é uma orientação de aplicação; não há encerramento automático pelo relógio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "OBMEP 3 · 1ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 150,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Se f(x)=2x+6, quanto vale f(5)?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "17"
+                        },
+                        {
+                          "id": "b",
+                          "label": "16"
+                        },
+                        {
+                          "id": "c",
+                          "label": "14"
+                        },
+                        {
+                          "id": "d",
+                          "label": "15"
+                        },
+                        {
+                          "id": "e",
+                          "label": "18"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Substituindo x=5: 2×5+6=16.",
+                        "b": "Substituindo x=5: 2×5+6=16.",
+                        "c": "Substituindo x=5: 2×5+6=16.",
+                        "d": "Substituindo x=5: 2×5+6=16.",
+                        "e": "Substituindo x=5: 2×5+6=16.",
+                        "blank": "Questão deixada em branco: zero ponto. Substituindo x=5: 2×5+6=16."
+                      },
+                      "explanation": "Substituindo x=5: 2×5+6=16."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "funcao",
+                  "problemFamilyKey": "mo:funcao:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "P(x)=x²−2x+6. Calcule P(1).",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "P(1)=1−2+6=5.",
+                        "b": "P(1)=1−2+6=5.",
+                        "c": "P(1)=1−2+6=5.",
+                        "d": "P(1)=1−2+6=5.",
+                        "e": "P(1)=1−2+6=5.",
+                        "blank": "Questão deixada em branco: zero ponto. P(1)=1−2+6=5."
+                      },
+                      "explanation": "P(1)=1−2+6=5."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "polinomio",
+                  "problemFamilyKey": "mo:polinomio:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a11?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3071"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3070"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3069"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3073"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3072"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=11, vale 3071.",
+                        "b": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=11, vale 3071.",
+                        "c": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=11, vale 3071.",
+                        "d": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=11, vale 3071.",
+                        "e": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=11, vale 3071.",
+                        "blank": "Questão deixada em branco: zero ponto. Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=11, vale 3071."
+                      },
+                      "explanation": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=11, vale 3071."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "recorrencia",
+                  "problemFamilyKey": "mo:recorrencia:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Entre 15 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "442"
+                        },
+                        {
+                          "id": "b",
+                          "label": "440"
+                        },
+                        {
+                          "id": "c",
+                          "label": "444"
+                        },
+                        {
+                          "id": "d",
+                          "label": "443"
+                        },
+                        {
+                          "id": "e",
+                          "label": "441"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Total C(15,3)=455. Proibidas: as duas fixas e uma das outras 13. Restam 442.",
+                        "b": "Total C(15,3)=455. Proibidas: as duas fixas e uma das outras 13. Restam 442.",
+                        "c": "Total C(15,3)=455. Proibidas: as duas fixas e uma das outras 13. Restam 442.",
+                        "d": "Total C(15,3)=455. Proibidas: as duas fixas e uma das outras 13. Restam 442.",
+                        "e": "Total C(15,3)=455. Proibidas: as duas fixas e uma das outras 13. Restam 442.",
+                        "blank": "Questão deixada em branco: zero ponto. Total C(15,3)=455. Proibidas: as duas fixas e uma das outras 13. Restam 442."
+                      },
+                      "explanation": "Total C(15,3)=455. Proibidas: as duas fixas e uma das outras 13. Restam 442."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "combinatoria",
+                  "problemFamilyKey": "mo:combinatoria:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 2 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2/5"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24/35"
+                        },
+                        {
+                          "id": "c",
+                          "label": "19/35"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4/35"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9/35"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Casos favoráveis=2; possíveis=5; chance=2/5.",
+                        "b": "Casos favoráveis=2; possíveis=5; chance=2/5.",
+                        "c": "Casos favoráveis=2; possíveis=5; chance=2/5.",
+                        "d": "Casos favoráveis=2; possíveis=5; chance=2/5.",
+                        "e": "Casos favoráveis=2; possíveis=5; chance=2/5.",
+                        "blank": "Questão deixada em branco: zero ponto. Casos favoráveis=2; possíveis=5; chance=2/5."
+                      },
+                      "explanation": "Casos favoráveis=2; possíveis=5; chance=2/5."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 11 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "490/1599"
+                        },
+                        {
+                          "id": "b",
+                          "label": "412/1599"
+                        },
+                        {
+                          "id": "c",
+                          "label": "373/1599"
+                        },
+                        {
+                          "id": "d",
+                          "label": "529/1599"
+                        },
+                        {
+                          "id": "e",
+                          "label": "11/39"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "AB tem chance 11/13×2/12; BA tem a mesma chance. Some os casos disjuntos.",
+                        "b": "AB tem chance 11/13×2/12; BA tem a mesma chance. Some os casos disjuntos.",
+                        "c": "AB tem chance 11/13×2/12; BA tem a mesma chance. Some os casos disjuntos.",
+                        "d": "AB tem chance 11/13×2/12; BA tem a mesma chance. Some os casos disjuntos.",
+                        "e": "AB tem chance 11/13×2/12; BA tem a mesma chance. Some os casos disjuntos.",
+                        "blank": "Questão deixada em branco: zero ponto. AB tem chance 11/13×2/12; BA tem a mesma chance. Some os casos disjuntos."
+                      },
+                      "explanation": "AB tem chance 11/13×2/12; BA tem a mesma chance. Some os casos disjuntos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "condicional",
+                  "problemFamilyKey": "mo:condicional:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um triângulo tem lados 4 e 6 formando ângulo de 30°. Qual é a área?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "A=ab·senθ/2; aqui (4)×(6)×(1/2)/2=6.",
+                        "b": "A=ab·senθ/2; aqui (4)×(6)×(1/2)/2=6.",
+                        "c": "A=ab·senθ/2; aqui (4)×(6)×(1/2)/2=6.",
+                        "d": "A=ab·senθ/2; aqui (4)×(6)×(1/2)/2=6.",
+                        "e": "A=ab·senθ/2; aqui (4)×(6)×(1/2)/2=6.",
+                        "blank": "Questão deixada em branco: zero ponto. A=ab·senθ/2; aqui (4)×(6)×(1/2)/2=6."
+                      },
+                      "explanation": "A=ab·senθ/2; aqui (4)×(6)×(1/2)/2=6."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "trigonometria",
+                  "problemFamilyKey": "mo:trigonometria:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 16×16×16 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "166"
+                        },
+                        {
+                          "id": "b",
+                          "label": "169"
+                        },
+                        {
+                          "id": "c",
+                          "label": "168"
+                        },
+                        {
+                          "id": "d",
+                          "label": "170"
+                        },
+                        {
+                          "id": "e",
+                          "label": "167"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 14 posições cada. Total 168.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 14 posições cada. Total 168.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 14 posições cada. Total 168.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 14 posições cada. Total 168.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 14 posições cada. Total 168.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 14 posições cada. Total 168."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 14 posições cada. Total 168."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "espacial",
+                  "problemFamilyKey": "mo:espacial:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 131 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "11"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna contém 14 peças A, 16 peças B e 18 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "37"
+                        },
+                        {
+                          "id": "b",
+                          "label": "35"
+                        },
+                        {
+                          "id": "c",
+                          "label": "33"
+                        },
+                        {
+                          "id": "d",
+                          "label": "36"
+                        },
+                        {
+                          "id": "e",
+                          "label": "34"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Para evitar A, podem sair todas as B e C: 34. A retirada seguinte garante A e, por consequência, os três tipos. Com 34, ainda é possível faltar A.",
+                        "b": "Para evitar A, podem sair todas as B e C: 34. A retirada seguinte garante A e, por consequência, os três tipos. Com 34, ainda é possível faltar A.",
+                        "c": "Para evitar A, podem sair todas as B e C: 34. A retirada seguinte garante A e, por consequência, os três tipos. Com 34, ainda é possível faltar A.",
+                        "d": "Para evitar A, podem sair todas as B e C: 34. A retirada seguinte garante A e, por consequência, os três tipos. Com 34, ainda é possível faltar A.",
+                        "e": "Para evitar A, podem sair todas as B e C: 34. A retirada seguinte garante A e, por consequência, os três tipos. Com 34, ainda é possível faltar A.",
+                        "blank": "Questão deixada em branco: zero ponto. Para evitar A, podem sair todas as B e C: 34. A retirada seguinte garante A e, por consequência, os três tipos. Com 34, ainda é possível faltar A."
+                      },
+                      "explanation": "Para evitar A, podem sair todas as B e C: 34. A retirada seguinte garante A e, por consequência, os três tipos. Com 34, ainda é possível faltar A."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As regras f(x)=2x+4 e g(x)=x+10 têm a mesma saída para qual x?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "2x+4=x+10; x=6.",
+                        "b": "2x+4=x+10; x=6.",
+                        "c": "2x+4=x+10; x=6.",
+                        "d": "2x+4=x+10; x=6.",
+                        "e": "2x+4=x+10; x=6.",
+                        "blank": "Questão deixada em branco: zero ponto. 2x+4=x+10; x=6."
+                      },
+                      "explanation": "2x+4=x+10; x=6."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "funcao",
+                  "problemFamilyKey": "mo:funcao:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o resto de x³+4x+6 na divisão por x−2?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "24"
+                        },
+                        {
+                          "id": "b",
+                          "label": "23"
+                        },
+                        {
+                          "id": "c",
+                          "label": "22"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20"
+                        },
+                        {
+                          "id": "e",
+                          "label": "21"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Pelo teorema do resto, P(2)=8+8+6=22.",
+                        "b": "Pelo teorema do resto, P(2)=8+8+6=22.",
+                        "c": "Pelo teorema do resto, P(2)=8+8+6=22.",
+                        "d": "Pelo teorema do resto, P(2)=8+8+6=22.",
+                        "e": "Pelo teorema do resto, P(2)=8+8+6=22.",
+                        "blank": "Questão deixada em branco: zero ponto. Pelo teorema do resto, P(2)=8+8+6=22."
+                      },
+                      "explanation": "Pelo teorema do resto, P(2)=8+8+6=22."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "polinomio",
+                  "problemFamilyKey": "mo:polinomio:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a12?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6145"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6142"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6144"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6141"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6143"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=12, vale 6143.",
+                        "b": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=12, vale 6143.",
+                        "c": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=12, vale 6143.",
+                        "d": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=12, vale 6143.",
+                        "e": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=12, vale 6143.",
+                        "blank": "Questão deixada em branco: zero ponto. Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=12, vale 6143."
+                      },
+                      "explanation": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=12, vale 6143."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "recorrencia",
+                  "problemFamilyKey": "mo:recorrencia:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Entre 9 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "79"
+                        },
+                        {
+                          "id": "b",
+                          "label": "76"
+                        },
+                        {
+                          "id": "c",
+                          "label": "77"
+                        },
+                        {
+                          "id": "d",
+                          "label": "78"
+                        },
+                        {
+                          "id": "e",
+                          "label": "75"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Total C(9,3)=84. Proibidas: as duas fixas e uma das outras 7. Restam 77.",
+                        "b": "Total C(9,3)=84. Proibidas: as duas fixas e uma das outras 7. Restam 77.",
+                        "c": "Total C(9,3)=84. Proibidas: as duas fixas e uma das outras 7. Restam 77.",
+                        "d": "Total C(9,3)=84. Proibidas: as duas fixas e uma das outras 7. Restam 77.",
+                        "e": "Total C(9,3)=84. Proibidas: as duas fixas e uma das outras 7. Restam 77.",
+                        "blank": "Questão deixada em branco: zero ponto. Total C(9,3)=84. Proibidas: as duas fixas e uma das outras 7. Restam 77."
+                      },
+                      "explanation": "Total C(9,3)=84. Proibidas: as duas fixas e uma das outras 7. Restam 77."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "combinatoria",
+                  "problemFamilyKey": "mo:combinatoria:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 12 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2050/8463"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2323/8463"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2414/8463"
+                        },
+                        {
+                          "id": "d",
+                          "label": "24/91"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2141/8463"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "AB tem chance 12/14×2/13; BA tem a mesma chance. Some os casos disjuntos.",
+                        "b": "AB tem chance 12/14×2/13; BA tem a mesma chance. Some os casos disjuntos.",
+                        "c": "AB tem chance 12/14×2/13; BA tem a mesma chance. Some os casos disjuntos.",
+                        "d": "AB tem chance 12/14×2/13; BA tem a mesma chance. Some os casos disjuntos.",
+                        "e": "AB tem chance 12/14×2/13; BA tem a mesma chance. Some os casos disjuntos.",
+                        "blank": "Questão deixada em branco: zero ponto. AB tem chance 12/14×2/13; BA tem a mesma chance. Some os casos disjuntos."
+                      },
+                      "explanation": "AB tem chance 12/14×2/13; BA tem a mesma chance. Some os casos disjuntos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 13 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2572/11235"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2992/11235"
+                        },
+                        {
+                          "id": "c",
+                          "label": "26/105"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2887/11235"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2677/11235"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "AB tem chance 13/15×2/14; BA tem a mesma chance. Some os casos disjuntos.",
+                        "b": "AB tem chance 13/15×2/14; BA tem a mesma chance. Some os casos disjuntos.",
+                        "c": "AB tem chance 13/15×2/14; BA tem a mesma chance. Some os casos disjuntos.",
+                        "d": "AB tem chance 13/15×2/14; BA tem a mesma chance. Some os casos disjuntos.",
+                        "e": "AB tem chance 13/15×2/14; BA tem a mesma chance. Some os casos disjuntos.",
+                        "blank": "Questão deixada em branco: zero ponto. AB tem chance 13/15×2/14; BA tem a mesma chance. Some os casos disjuntos."
+                      },
+                      "explanation": "AB tem chance 13/15×2/14; BA tem a mesma chance. Some os casos disjuntos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "condicional",
+                  "problemFamilyKey": "mo:condicional:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois lados de um triângulo medem 8 e 4 e formam ângulo de 30°. Um triângulo semelhante tem lados correspondentes três vezes maiores. Qual é a área do maior?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "70"
+                        },
+                        {
+                          "id": "b",
+                          "label": "71"
+                        },
+                        {
+                          "id": "c",
+                          "label": "74"
+                        },
+                        {
+                          "id": "d",
+                          "label": "73"
+                        },
+                        {
+                          "id": "e",
+                          "label": "72"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Área menor=(8)(4)sen30°/2=8. Fator de área=3²=9; área maior=72.",
+                        "b": "Área menor=(8)(4)sen30°/2=8. Fator de área=3²=9; área maior=72.",
+                        "c": "Área menor=(8)(4)sen30°/2=8. Fator de área=3²=9; área maior=72.",
+                        "d": "Área menor=(8)(4)sen30°/2=8. Fator de área=3²=9; área maior=72.",
+                        "e": "Área menor=(8)(4)sen30°/2=8. Fator de área=3²=9; área maior=72.",
+                        "blank": "Questão deixada em branco: zero ponto. Área menor=(8)(4)sen30°/2=8. Fator de área=3²=9; área maior=72."
+                      },
+                      "explanation": "Área menor=(8)(4)sen30°/2=8. Fator de área=3²=9; área maior=72."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "trigonometria",
+                  "problemFamilyKey": "mo:trigonometria:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 17×17×17 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "178"
+                        },
+                        {
+                          "id": "b",
+                          "label": "182"
+                        },
+                        {
+                          "id": "c",
+                          "label": "179"
+                        },
+                        {
+                          "id": "d",
+                          "label": "181"
+                        },
+                        {
+                          "id": "e",
+                          "label": "180"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 15 posições cada. Total 180.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 15 posições cada. Total 180.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 15 posições cada. Total 180.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 15 posições cada. Total 180.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 15 posições cada. Total 180.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 15 posições cada. Total 180."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 15 posições cada. Total 180."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "espacial",
+                  "problemFamilyKey": "mo:espacial:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 132 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "11"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna contém 15 peças A, 17 peças B e 19 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "36"
+                        },
+                        {
+                          "id": "b",
+                          "label": "37"
+                        },
+                        {
+                          "id": "c",
+                          "label": "38"
+                        },
+                        {
+                          "id": "d",
+                          "label": "39"
+                        },
+                        {
+                          "id": "e",
+                          "label": "35"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Para evitar A, podem sair todas as B e C: 36. A retirada seguinte garante A e, por consequência, os três tipos. Com 36, ainda é possível faltar A.",
+                        "b": "Para evitar A, podem sair todas as B e C: 36. A retirada seguinte garante A e, por consequência, os três tipos. Com 36, ainda é possível faltar A.",
+                        "c": "Para evitar A, podem sair todas as B e C: 36. A retirada seguinte garante A e, por consequência, os três tipos. Com 36, ainda é possível faltar A.",
+                        "d": "Para evitar A, podem sair todas as B e C: 36. A retirada seguinte garante A e, por consequência, os três tipos. Com 36, ainda é possível faltar A.",
+                        "e": "Para evitar A, podem sair todas as B e C: 36. A retirada seguinte garante A e, por consequência, os três tipos. Com 36, ainda é possível faltar A.",
+                        "blank": "Questão deixada em branco: zero ponto. Para evitar A, podem sair todas as B e C: 36. A retirada seguinte garante A e, por consequência, os três tipos. Com 36, ainda é possível faltar A."
+                      },
+                      "explanation": "Para evitar A, podem sair todas as B e C: 36. A retirada seguinte garante A e, por consequência, os três tipos. Com 36, ainda é possível faltar A."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-1.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funcao",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.obmep-3-fase-1",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "funcao",
+            "polinomio",
+            "recorrencia",
+            "combinatoria",
+            "probabilidade",
+            "condicional",
+            "trigonometria",
+            "espacial",
+            "divisibilidade",
+            "gavetas"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,524 @@
+[
+  {
+    "id": "abertura",
+    "title": "Seu percurso nesta formação",
+    "kicker": "ANTES DE COMEÇAR",
+    "opening": true,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila-abertura.png",
+        "height": 245
+      },
+      {
+        "kind": "support",
+        "text": "Compreender\n\nAcompanhe as explicações e os exemplos nos vídeos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Analisar\n\nExamine os casos e as decisões de mediação.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Aplicar\n\nPlaneje uma ação e reveja com os critérios do curso.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Consulte quando precisar. Faça pausas e retome os fundamentos necessários.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0001",
+    "title": "O percurso da formação",
+    "kicker": "Apostila do curso",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "01. Preparar sem transformar a casa em uma prova\n\n02. Perguntas que ajudam sem entregar a resposta\n\n03. Usar a tecnologia para enxergar e depois dispensar o apoio\n\n04. Erro como informação para o próximo ensino\n\n05. Organizar uma rotina que pode ser retomada\n\n06. Acompanhar frustração, comparação e pedido de ajuda\n\n07. Preparar uma tentativa de prova\n\n08. Ler o resultado e escolher a próxima etapa",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nCasos comentados, perguntas de reflexão e planos de ação.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0002",
+    "title": "Preparar sem transformar a casa em uma prova",
+    "kicker": "Aula 1 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/01-preparar-sem-transformar-a-casa-em-uma-prova.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "A meta é ampliar repertório, autonomia e capacidade de lidar com problemas novos. Medalhas dependem também da prova e do contexto. Comece pelo que a pessoa já consegue mostrar, e ensine os pré-requisitos que faltam. Ano escolar define o nível da competição; a faixa do Sistema Zero orienta linguagem e apoios. Separe esses dois mapas. Um diagnóstico serve para escolher o ponto de entrada, não para rotular a capacidade. Convide seu filho a explicar por desenho, objetos ou fala antes de concluir que não sabe matemática. Combine um objetivo concreto, como organizar os casos de um problema, e observe a estratégia, não só a quantidade de acertos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0003",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 1 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Seu filho resolve um problema quando você lê, mas erra quando precisa ler sozinho. Isso sugere investigar o acesso ao enunciado antes de reduzir o desafio matemático.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/01-preparar-sem-transformar-a-casa-em-uma-prova.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0004",
+    "title": "Perguntas que ajudam sem entregar a resposta",
+    "kicker": "Aula 2 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/02-perguntas-que-ajudam-sem-entregar-a-resposta.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma boa intervenção devolve uma decisão ao estudante. Pergunte o que a questão pede, quais dados importam, se ele pode desenhar ou qual caso menor consegue testar. Dê tempo para pensar; preencher cada silêncio com uma pista retira a tentativa. Ofereça uma ajuda de cada vez, começando por acesso, depois representação e só então uma relação matemática. Quando precisar demonstrar, resolva outro exemplo e devolva um caso novo. Evite perguntar de um jeito que já sinaliza a alternativa certa. Também não use sempre pense melhor: diga o que pode ser conferido. A ajuda foi útil se, depois dela, a pessoa consegue tomar uma decisão e reaplicar a ideia.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0005",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 2 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Ao confundir área e perímetro, em vez de dizer multiplica, pergunte se a pergunta quer a borda ou a superfície e mostre as duas no desenho.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: As perguntas preservam a escolha do método e não contêm o cálculo final.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/02-perguntas-que-ajudam-sem-entregar-a-resposta.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0006",
+    "title": "Usar a tecnologia para enxergar e depois dispensar o apoio",
+    "kicker": "Aula 3 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma ferramenta tem valor quando torna uma relação visível e permite testar uma previsão. Em cubos, vistas diferentes ajudam a reconhecer partes escondidas; em frações, barras ajudam a manter o inteiro de referência; em contagem, uma árvore pode revelar casos esquecidos. Peça a previsão antes de acionar a ferramenta. Depois compare o resultado e pergunte o que explica a diferença. Não transforme a atividade numa sequência de cliques ditada pelo adulto. Termine com outro problema, em desenho estático ou no papel, para observar transferência. O aluno precisa aprender a estratégia, e não depender de ver a resposta surgir na tela. Apoios de toque e teclado podem continuar disponíveis conforme a necessidade.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0007",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 3 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Depois de girar uma torre, o estudante acerta a contagem. Mostre outra torre estática e peça que indique como organizaria a contagem sem girá-la.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0008",
+    "title": "Erro como informação para o próximo ensino",
+    "kicker": "Aula 4 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/04-erro-como-informacao-para-o-proximo-ensino.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "O mesmo resultado errado pode nascer de leitura, representação, cálculo, escolha do método ou falta de conferência. Peça que a pessoa mostre o caminho antes de corrigir. Um exemplo: somar denominadores pode indicar que ela ainda não vê frações como unidades de tamanhos diferentes. Retome essa unidade com barras e volte à conta. Faça um registro curto do erro, da ideia que precisa mudar e de um caso novo para testar. Repetir imediatamente o mesmo item pode medir memória da resposta. Uma retomada posterior, com outra aparência, mostra mais sobre a aprendizagem. Evite transformar a correção em uma explicação longa de vários assuntos que não eram o problema.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0009",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 4 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "O aluno marca 1 dividido por 2 mais 1 dividido por 3 é igual a 2 dividido por 5. Construa sextos, mostre 3 dividido por 6 mais 2 dividido por 6 e peça depois 1 dividido por 2 mais 1 dividido por 4, com outra barra.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Escolha um erro e planeje uma retomada com mudança de representação.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/04-erro-como-informacao-para-o-proximo-ensino.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0010",
+    "title": "Organizar uma rotina que pode ser retomada",
+    "kicker": "Aula 5 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/05-organizar-uma-rotina-que-pode-ser-retomada.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "A trilha oferece curso, prática básica, intermediária, avançada e simulado. Essa ordem orienta, mas não precisa aprisionar o aluno. Um estudante pode voltar a uma aula sobre frações enquanto resolve contagem avançada. Distribua encontros possíveis para a família e combine uma tarefa pequena com começo e fim. Alterne assuntos já compreendidos com um desafio novo; retome ideias em dias diferentes. Faça pausas e conserve o registro para continuar. O tempo sugerido é uma decisão de planejamento, não uma regra de atenção por idade. Antes da avaliação, reserve uma prova que o aluno ainda não viu. Concluir atividades não deve ser confundido com resolver de forma independente.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0011",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 5 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Em vez de resolver vinte questões seguidas de um modelo, o estudante faz poucas, explica uma e reencontra a ideia em outro dia e contexto.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/05-organizar-uma-rotina-que-pode-ser-retomada.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0012",
+    "title": "Acompanhar frustração, comparação e pedido de ajuda",
+    "kicker": "Aula 6 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma dificuldade matemática não define valor pessoal. Descreva o que aconteceu: esta tentativa contou um caso duas vezes, em vez de você é distraído. Reconheça uma estratégia observável, como organizar por linhas ou procurar um contraexemplo. Permita pedir pausa, ajuda ou outra forma de responder. Não compare velocidade ou medalhas entre irmãos. Se houver desconforto, reduza demandas simultâneas e conserve uma decisão significativa. Depois da pausa, retome por um caso acessível e volte ao objetivo. Incentivar não é prometer que tudo será fácil; é mostrar um próximo passo que a pessoa pode experimentar. O relato do estudante também ajuda a ajustar a atividade.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0013",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 6 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Depois de uma tentativa longa, o aluno quer desistir. Registrem a pista descoberta e combinem voltar a partir dela, sem reiniciar toda a tarefa.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Troque três frases de julgamento por descrições de ação e próximos passos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0014",
+    "title": "Preparar uma tentativa de prova",
+    "kicker": "Aula 7 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/07-preparar-uma-tentativa-de-prova.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Confira o regulamento da edição, a matrícula e o nível. Canguru usa múltipla escolha e penaliza respostas erradas; OBMEP regular tem fase objetiva e discursiva; Mirim tem duas fases objetivas. Ensine essas diferenças com calma e com o material atual. Antes de cronometrar, verifique se o aluno já conhece o formato e consegue registrar respostas. Treine deixar uma questão e voltar, estimar se uma alternativa faz sentido e conferir o cartão. Na segunda fase da OBMEP, uma resposta precisa explicitar o raciocínio. Condições de acessibilidade e atendimento precisam ser conferidas pela escola conforme as regras; a mediação de estudo em casa não autoriza a mesma ajuda durante a prova.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0015",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 7 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Um simulado primeiro sem tempo mostra dificuldades de estratégia; uma tentativa posterior, inédita, pode trabalhar gestão do tempo sem misturar as duas observações.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/07-preparar-uma-tentativa-de-prova.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0016",
+    "title": "Ler o resultado e escolher a próxima etapa",
+    "kicker": "Aula 8 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/08-ler-o-resultado-e-escolher-a-proxima-etapa.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Depois do simulado, olhe para cada tipo de problema. Um total pode esconder um assunto muito bem compreendido e outro ainda frágil. Separe acerto independente, acerto com pista, erro e questão não tentada. Leia as justificativas e procure padrões: houve problemas de unidade, casos esquecidos ou inferências sem prova? Escolha uma prioridade, retome a explicação correspondente e faça prática nova. Inclua uma conferência posterior. Não converta um único teste em previsão de medalha ou em diagnóstico de capacidade. Concluir o percurso registra participação; o domínio precisa reaparecer em contextos diferentes. Combine o próximo passo com o estudante e preserve também as descobertas que ele já consegue explicar.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0017",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 8 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Dois alunos acertam o mesmo total. Um precisa retomar geometria; o outro, leitura de condições. Eles precisam de próximos passos diferentes.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/ilustracoes/08-ler-o-resultado-e-escolher-a-proxima-etapa.png",
+        "height": 266.65625
+      }
+    ]
+  }
+]

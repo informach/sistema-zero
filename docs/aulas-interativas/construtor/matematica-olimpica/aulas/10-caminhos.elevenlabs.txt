@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Antes de procurar uma rota, defina quais movimentos são permitidos, onde começa e onde termina. Caminho mais curto pode significar menor distância, menos arestas ou menos tempo; essas medidas nem sempre coincidem. Em uma malha sem obstáculos, andar apenas para a direita e para cima impede voltas desnecessárias. Para contar esses caminhos, coloque um no ponto inicial e, em cada encontro, some as contagens das entradas possíveis. Com obstáculos, zere os pontos proibidos. Visitar cada sala uma vez é diferente de passar por cada porta uma vez. Marque salas já visitadas e explique por que uma decisão cria um beco sem saída. Se mudar uma regra, refaça a análise: uma rota válida antes pode deixar de ser permitida.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 4 mais 2 é igual a 6. Confira a unidade e ligue cada passo à situação. Compare outro caso: De casa até a praça há 2 ruas. Da praça até a escola há 3 ruas. Quantos caminhos diferentes há de casa até a escola passando pela praça? Pause para tentar. Ao continuar, confira: Para cada uma das 2 ruas até a praça há 3 opções depois: 2 vezes 3 é igual a 6.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Marque partida, destino e movimentos permitidos antes de contar. Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 2 mais 2 é igual a 4. Mostre onde as duas condições foram respeitadas. Compare outro caso: De casa à padaria há dois caminhos: pela rua A são 300 metros e depois 200; pela rua B são 150 metros, 150 e 250. Quantos metros tem o caminho mais curto? Pause para tentar. Ao continuar, confira: A: 300 mais 200 é igual a 500. B: 150 mais 150 mais 250 é igual a 550. O mais curto tem 500.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Marque partida, destino e movimentos permitidos antes de contar. Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Escolha as 2 posições dos passos para cima entre 5: C(5,2) é igual a 10. Compare o passo completado e explique a relação usada. Compare outro caso: Numa malha de 2 por 2 casas há 6 caminhos do canto inferior esquerdo ao superior direito andando só para a direita e para cima. Quantos deles passam pelo centro da malha? Pause para tentar. Ao continuar, confira: Até o centro há 2 caminhos (DC e CD) e do centro ao fim há 2: 2 vezes 2 é igual a 4.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Marque partida, destino e movimentos permitidos antes de contar. Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Escolha as 2 posições dos passos para cima entre 6: C(6,2) é igual a 15. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Num labirinto, na primeira bifurcação a esquerda leva a um beco e a direita segue. Na segunda bifurcação, a esquerda leva à saída. Qual sequência de escolhas sai do labirinto? Pause para tentar. Ao continuar, confira: Primeiro direita (a esquerda é beco), depois esquerda (é a saída).
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Marque partida, destino e movimentos permitidos antes de contar. Numa malha sem obstáculos, quantos caminhos usam exatamente 2 passos para a direita e 2 para cima, em qualquer ordem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Escolha as 2 posições dos passos para cima entre 4: C(4,2) é igual a 6. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso. Compare outro caso: Dois caminhos até a escola: o A tem 600 metros e leva 10 minutos; o B tem 500 metros, mas tem um semáforo que faz levar 12 minutos. Qual é o mais rápido? Pause para tentar. Ao continuar, confira: Mais curto não é o mesmo que mais rápido: 10 < 12.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Confundir distância com número de curvas ou usar uma fórmula para rotas que têm obstáculos ignorados. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

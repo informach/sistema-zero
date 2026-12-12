@@ -1,0 +1,167 @@
+[
+  {
+    "course": "faisca",
+    "book": "apostila",
+    "pages": 26
+  },
+  {
+    "course": "faisca",
+    "book": "atividades",
+    "pages": 59
+  },
+  {
+    "course": "faisca",
+    "book": "resolucoes",
+    "pages": 59
+  },
+  {
+    "course": "explorador",
+    "book": "apostila",
+    "pages": 91
+  },
+  {
+    "course": "explorador",
+    "book": "atividades",
+    "pages": 117
+  },
+  {
+    "course": "explorador",
+    "book": "resolucoes",
+    "pages": 114
+  },
+  {
+    "course": "explorador",
+    "book": "cadernos-de-prova",
+    "pages": 19
+  },
+  {
+    "course": "explorador",
+    "book": "correcao-comentada",
+    "pages": 33
+  },
+  {
+    "course": "construtor",
+    "book": "apostila",
+    "pages": 111
+  },
+  {
+    "course": "construtor",
+    "book": "atividades",
+    "pages": 177
+  },
+  {
+    "course": "construtor",
+    "book": "resolucoes",
+    "pages": 168
+  },
+  {
+    "course": "construtor",
+    "book": "cadernos-de-prova",
+    "pages": 32
+  },
+  {
+    "course": "construtor",
+    "book": "correcao-comentada",
+    "pages": 58
+  },
+  {
+    "course": "inventor",
+    "book": "apostila",
+    "pages": 135
+  },
+  {
+    "course": "inventor",
+    "book": "atividades",
+    "pages": 234
+  },
+  {
+    "course": "inventor",
+    "book": "resolucoes",
+    "pages": 218
+  },
+  {
+    "course": "inventor",
+    "book": "cadernos-de-prova",
+    "pages": 32
+  },
+  {
+    "course": "inventor",
+    "book": "correcao-comentada",
+    "pages": 54
+  },
+  {
+    "course": "arquiteto",
+    "book": "apostila",
+    "pages": 161
+  },
+  {
+    "course": "arquiteto",
+    "book": "atividades",
+    "pages": 267
+  },
+  {
+    "course": "arquiteto",
+    "book": "resolucoes",
+    "pages": 248
+  },
+  {
+    "course": "arquiteto",
+    "book": "cadernos-de-prova",
+    "pages": 51
+  },
+  {
+    "course": "arquiteto",
+    "book": "correcao-comentada",
+    "pages": 90
+  },
+  {
+    "course": "visionario",
+    "book": "apostila",
+    "pages": 197
+  },
+  {
+    "course": "visionario",
+    "book": "atividades",
+    "pages": 291
+  },
+  {
+    "course": "visionario",
+    "book": "resolucoes",
+    "pages": 265
+  },
+  {
+    "course": "visionario",
+    "book": "cadernos-de-prova",
+    "pages": 51
+  },
+  {
+    "course": "visionario",
+    "book": "correcao-comentada",
+    "pages": 87
+  },
+  {
+    "course": "realizador",
+    "book": "apostila",
+    "pages": 294
+  },
+  {
+    "course": "realizador",
+    "book": "atividades",
+    "pages": 276
+  },
+  {
+    "course": "realizador",
+    "book": "resolucoes",
+    "pages": 291
+  },
+  {
+    "course": "pais",
+    "book": "apostila",
+    "pages": 19
+  },
+  {
+    "course": "professores",
+    "book": "apostila",
+    "pages": 23
+  }
+]

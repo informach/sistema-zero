@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-construtor",
+  "lessonSlug": "matematica-olimpica-construtor-04-fracoes",
+  "title": "Frações com um inteiro de referência",
+  "blocks": [
+    {
+      "key": "video-4-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 04-fracoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-4-ideia-1",
+      "plannedVideo": "Título: O tamanho de uma parte\n\nFala integral e direção visual no roteiro 04-fracoes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-4-ideia-2",
+      "plannedVideo": "Título: Inteiros diferentes\n\nFala integral e direção visual no roteiro 04-fracoes.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-4-ideia-3",
+      "plannedVideo": "Título: Quatro jeitos de mostrar uma ideia\n\nFala integral e direção visual no roteiro 04-fracoes.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-4-ideia-4",
+      "plannedVideo": "Título: Frações em relações\n\nFala integral e direção visual no roteiro 04-fracoes.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-4-ideia-5",
+      "plannedVideo": "Título: Frações em várias etapas\n\nFala integral e direção visual no roteiro 04-fracoes.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-4-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-fracoes.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "12.0"
+              },
+              {
+                "id": "b",
+                "label": "8.0"
+              },
+              {
+                "id": "c",
+                "label": "9.0"
+              },
+              {
+                "id": "d",
+                "label": "10.0"
+              },
+              {
+                "id": "e",
+                "label": "11.0"
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Após usar metade, restam 12. Um terço dessas é 4; sobram 8."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O tamanho de uma parte",
+      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Inteiros diferentes",
+      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Quatro jeitos de mostrar uma ideia",
+      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Frações em relações",
+      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Frações em várias etapas",
+      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Para pais
 
+O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](apoiar-a-preparacao-matematica/README.md).
+
 Cursos feitos para os responsáveis, na área dos pais do Kids (**Cursos para pais**). No Admin, o curso tem audiência Kids e **Para quem: Pais**: fica fora da Jornada e do catálogo da criança, não dá XP nem moedas, é só gravado e não usa Estúdio nem Pinta (vídeo, texto, quiz, materiais e certificado funcionam).
 
 | Curso | Aulas | Materiais e roteiros | Apostila |

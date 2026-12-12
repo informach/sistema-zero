@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Para reconhecer uma regra, compare o que permanece com o que muda. Uma sequência pode repetir um bloco, acrescentar uma quantidade ou construir uma figura com novas bordas. Registre posição e quantidade em colunas diferentes. A passagem de um termo para o seguinte permite continuar a sequência; uma regra ligada à posição permite calcular um termo distante sem desenhar todos os anteriores. Em ciclos, descubra o tamanho do bloco e distribua as posições em grupos completos, observando a sobra. Se a sobra for zero, a posição cai no último elemento do bloco. Explique o significado de cada parcela de uma conta. Ao propor uma regra, confira-a em todas as figuras dadas; exemplos confirmam a compatibilidade, mas uma demonstração exige explicar a construção.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Vou mostrar como uma informação do enunciado aparece na representação. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 5 mais 3 vezes 3 é igual a 14. Confira a unidade e ligue cada passo à situação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma condição de cada vez. Depois vamos usá-las juntas. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 6 mais 3 vezes 3 é igual a 15. Mostre onde as duas condições foram respeitadas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Complete um registro parcial antes de conferir a resolução. Marque o bloco declarado e relacione a posição ao lugar dentro dele. Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 23? Explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo. Compare o passo completado e explique a relação usada. Compare outro caso: As luzes de uma árvore acendem na ordem vermelha, amarela, verde, azul, e recomeçam. Qual é a cor da 14ª luz? Pause para tentar. Ao continuar, confira: O ciclo tem 4 cores. 14 é igual a 3 ciclos completos (12) e mais 2: a 2ª cor, amarela.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Neste caso, escolha uma representação. Faça uma previsão antes da conta. Marque o bloco declarado e relacione a posição ao lugar dentro dele. Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 24? Explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo. Confira o resultado por outra leitura do modelo ou pela operação inversa. Compare outro caso: Em um quadro, cada linha tem 5 números seguidos: a 1ª linha é 1 a 5, a 2ª é 6 a 10, e assim por diante. Qual é o primeiro número da 6ª linha? Pause para tentar. Ao continuar, confira: Cada linha começa 5 depois da anterior: 1, 6, 11, 16, 21, 26.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva com uma etapa a menos de apoio. As convenções podem continuar visíveis. Marque o bloco declarado e relacione a posição ao lugar dentro dele. Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 25? Explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo. Diga o que você precisou retomar e mostre como usaria a ideia em outro caso.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Contar n saltos do primeiro ao enésimo termo, quando existem n menos 1, ou usar resto zero como primeira posição. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

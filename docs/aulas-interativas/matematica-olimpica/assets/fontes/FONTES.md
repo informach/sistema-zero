@@ -1,0 +1,1 @@
+Fontes canônicas do Sistema Zero, extraídas dos assets versionados. Baloo 2 e Nunito: SIL Open Font License; licenças em packages/studio/src/official-extensions/fonts/. Bricolage e Atkinson: assets do catálogo visual. Nenhuma fonte foi substituída por uma recomendação genérica.

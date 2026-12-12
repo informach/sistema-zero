@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-38-combinacoes",
+  "title": "Ordem, repetição e restrições",
+  "blocks": [
+    {
+      "key": "video-38-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-38-ideia-1",
+      "plannedVideo": "Título: Multiplicar escolhas\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-38-ideia-2",
+      "plannedVideo": "Título: Ordem importa ou não?\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-38-ideia-3",
+      "plannedVideo": "Título: Contar pelo complementar\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-38-ideia-4",
+      "plannedVideo": "Título: Repetições e arrumações\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-38-ideia-5",
+      "plannedVideo": "Título: Contar com estratégia\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-38-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Distribua 4 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "18.0"
+              },
+              {
+                "id": "b",
+                "label": "19.0"
+              },
+              {
+                "id": "c",
+                "label": "15.0"
+              },
+              {
+                "id": "d",
+                "label": "16.0"
+              },
+              {
+                "id": "e",
+                "label": "17.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "Objetos e dois separadores: escolher duas posições em 6, total 15."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Multiplicar escolhas",
+      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Ordem importa ou não?",
+      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Contar pelo complementar",
+      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Repetições e arrumações",
+      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Contar com estratégia",
+      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-38-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-38-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

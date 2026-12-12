@@ -1,0 +1,640 @@
+[
+  {
+    "id": "abertura",
+    "title": "Seu percurso nesta formação",
+    "kicker": "ANTES DE COMEÇAR",
+    "opening": true,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila-abertura.png",
+        "height": 245
+      },
+      {
+        "kind": "support",
+        "text": "Compreender\n\nAcompanhe as explicações e os exemplos nos vídeos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Analisar\n\nExamine os casos e as decisões de mediação.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Aplicar\n\nPlaneje uma ação e reveja com os critérios do curso.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Consulte quando precisar. Faça pausas e retome os fundamentos necessários.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0001",
+    "title": "O percurso da formação",
+    "kicker": "Apostila do curso",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "01. Mapear currículo, nível e ponto de entrada\n\n02. Planejar a explicação: concreto, representação e símbolo\n\n03. Desenhar uma experiência que ensina\n\n04. Criar problemas realmente básicos, intermediários e avançados\n\n05. Dar pistas graduais e diagnosticar sem adivinhar\n\n06. Ensinar argumentação antes da segunda fase\n\n07. Organizar retomada, variação e avaliação reservada\n\n08. Acessibilidade e acompanhamento por perfil\n\n09. Revisar matemática, tecnologia e aparência\n\n10. Planejar e conduzir uma unidade completa",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nCasos comentados, perguntas de reflexão e planos de ação.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0002",
+    "title": "Mapear currículo, nível e ponto de entrada",
+    "kicker": "Aula 1 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/01-mapear-curriculo-nivel-e-ponto-de-entrada.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Planeje com três referências distintas: o guia de perfis, o ano de matrícula e as evidências do estudante. O guia orienta condições de ensino; o regulamento define a prova; a observação mostra o que precisa ser ensinado. Construa uma matriz de conceitos, representações e estratégias, em vez de apenas uma lista de títulos. Um tópico só está coberto quando há ensino, exemplo, prática e avaliação coerentes. Pré-requisitos podem precisar de retomada em qualquer faixa. Diferencie cobertura editorial de currículo, participação em uma aula e domínio demonstrado. Use um diagnóstico curto e diversificado para decidir o percurso inicial, registrando o apoio de leitura e operação separadamente da pista matemática.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0003",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 1 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Uma turma de 8º ano pode ter bom raciocínio espacial e dificuldades com frações. Preserve o desafio espacial e planeje a retomada numérica necessária.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Mapeie uma unidade: pré-requisito, conceito, exemplo, prática e evidência de transferência.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: Todas as decisões têm uma evidência observável e um objetivo matemático explícito.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/01-mapear-curriculo-nivel-e-ponto-de-entrada.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0004",
+    "title": "Planejar a explicação: concreto, representação e símbolo",
+    "kicker": "Aula 2 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/02-planejar-a-explicacao-concreto-representacao-e-simbolo.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Escolha uma relação central e uma situação que a torne necessária. Apresente o significado antes da notação, conecte objeto ou desenho à expressão e mostre um exemplo resolvido completo. Não suponha que o aluno transfere sozinho entre representações. Nomeie o que cada parte do esquema representa e retire elementos decorativos que competem com a informação. Depois do modelo, reduza o apoio progressivamente e ofereça um problema novo. Para os menores, a manipulação é parte do raciocínio; para adolescentes e adultos ela também pode revelar uma estrutura difícil. A escolha depende da tarefa, não de uma oposição entre concreto infantil e abstrato adulto.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0005",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 2 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Na soma de frações, explique a unidade comum numa barra antes de apresentar a regra algébrica.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Escreva uma explicação com representação, símbolo, exemplo e pergunta de previsão.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: A passagem de representação para expressão é ensinada e pode ser conferida.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/02-planejar-a-explicacao-concreto-representacao-e-simbolo.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0006",
+    "title": "Desenhar uma experiência que ensina",
+    "kicker": "Aula 3 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/03-desenhar-uma-experiencia-que-ensina.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Comece pela pergunta matemática, não pelo efeito visual. Defina o que o aluno prevê, qual variável pode alterar, o que observará e qual explicação será solicitada. Mude um aspecto por vez na primeira investigação. Preserve estados para comparação e permita repetição. O sistema pode conferir uma montagem ou um número, mas não deve atribuir compreensão por cliques ou tamanho de texto. Uma experiência termina com outro caso que retire parte do apoio. Recursos tridimensionais precisam de vistas fixas, controles por botões e alternativas ao arrasto. Explique as condições do modelo: apoio obrigatório de cubos, ausência de sobreposição, unidade de medida e movimentos permitidos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0007",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 3 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Uma torre giratória sem pergunta pode virar brinquedo exploratório. Com previsão de cubos ocultos, comparação de vistas e novo caso estático, trabalha uma estratégia observável.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Especifique previsão, manipulação, observação, explicação e transferência de uma experiência.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: Cada interação tem função no objetivo e há alternativa de acesso.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/03-desenhar-uma-experiencia-que-ensina.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0008",
+    "title": "Criar problemas realmente básicos, intermediários e avançados",
+    "kicker": "Aula 4 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/04-criar-problemas-realmente-basicos-intermediarios-e-avancados.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Dificuldade depende da demanda, do repertório ensinado e das restrições. Básico pode aplicar uma relação explícita; intermediário pode combinar relações e organizar casos; avançado pode exigir escolha estratégica, generalização, prova ou construção de um limite. Não classifique pelo tamanho dos números, pela quantidade de peças ou pelo uso de 3D. Uma questão de indução que só substitui n em uma fórmula não avalia indução. Preserve um conjunto de casos variados e explique o critério de progressão. Variações paramétricas consolidam um procedimento, mas não equivalem a novas estratégias. Inclua problemas de aparência diferente que usem a mesma relação e problemas parecidos que exijam métodos diferentes.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0009",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 4 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Na contagem: aplicar 3 vezes 4 é básico; contar com uma combinação proibida é intermediário; provar um limite e construir o caso que o atinge pode ser avançado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Crie três problemas do mesmo tema com demandas distintas e justifique a diferença.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: O avanço muda a decisão matemática e não apenas a extensão da conta.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/04-criar-problemas-realmente-basicos-intermediarios-e-avancados.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0010",
+    "title": "Dar pistas graduais e diagnosticar sem adivinhar",
+    "kicker": "Aula 5 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/05-dar-pistas-graduais-e-diagnosticar-sem-adivinhar.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Use primeiro uma pergunta sobre a tarefa, depois uma representação e só depois uma relação ou subobjetivo. A resolução completa deve aparecer após uma tentativa encerrada ou como estudo de outro exemplo. Registre que ajuda foi usada e ofereça um novo caso. O sistema pode reconhecer erros numéricos específicos, mas uma resposta isolada não identifica com certeza sua causa. Peça o raciocínio quando necessário. Diferencie apoio de acesso de pista de solução. A recomendação de retomada é uma hipótese pedagógica verificável e precisa poder ser ajustada pelo educador. Evite devolutivas genéricas que repetem tente novamente sem oferecer informação útil.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0011",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 5 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "A resposta 7 para um total de quatro dezenas e três unidades sugere soma de 4 mais 3; confirme a interpretação com uma pergunta antes de concluir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Escreva três pistas para um item e um caso de transferência que não repita sua resposta.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: As pistas têm gradação real e a recomendação não rotula a pessoa.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/05-dar-pistas-graduais-e-diagnosticar-sem-adivinhar.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0012",
+    "title": "Ensinar argumentação antes da segunda fase",
+    "kicker": "Aula 6 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/06-ensinar-argumentacao-antes-da-segunda-fase.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma justificativa precisa tornar as relações verificáveis. Comece com fala, desenho ou manipulação e avance para registros escritos. Peça que o estudante explique por que os casos cobrem todas as possibilidades, por que uma propriedade é conservada ou por que um limite não pode ser ultrapassado. Use rubricas por evidência, não por extensão. Compare uma resposta numérica correta sem justificativa com uma solução que explicita o caminho. Em problemas de máximo ou mínimo, exija limite e construção. Em impossibilidade, exija uma propriedade geral. Um exemplo resolvido pode modelar a escrita, mas a avaliação precisa de outro problema.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0013",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 6 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Uma soma máxima foi encontrada por tentativa. A justificativa precisa mostrar por que nenhuma distribuição permitida pode superá-la.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Prepare uma rubrica com três evidências e exemplos de atendimento parcial.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: A rubrica aceita métodos alternativos corretos e identifica a passagem decisiva.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/06-ensinar-argumentacao-antes-da-segunda-fase.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0014",
+    "title": "Organizar retomada, variação e avaliação reservada",
+    "kicker": "Aula 7 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/07-organizar-retomada-variacao-e-avaliacao-reservada.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Intercale conteúdos e faça retomadas espaçadas conforme as evidências. Uma questão repetida imediatamente verifica memória e familiaridade; não deve produzir uma nova primeira resposta independente. Reserve avaliações antes de iniciar a prática e impeça que gabaritos apareçam durante a tentativa. O histórico deve distinguir apoio, pista, revisão e primeira exposição. Agrupe atividades por faixa e dificuldade, mantendo os assuntos e a rota de retorno à aula. O aluno pode retornar aos fundamentos sem perder o acesso ao desafio. Uma decisão de avanço pode usar acertos inéditos e explicação, mas o limiar é uma regra editorial, não uma garantia científica de domínio.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0015",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 7 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Depois de aprender contagem por casos, o aluno reencontra a estratégia em caminhos, roupas e números, antes de um simulado inédito.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Monte uma sequência com ensino, prática variada, retomada posterior e avaliação reservada.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: Nenhum item reservado foi usado para ensinar e há registro das ajudas.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/07-organizar-retomada-variacao-e-avaliacao-reservada.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0016",
+    "title": "Acessibilidade e acompanhamento por perfil",
+    "kicker": "Aula 8 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/08-acessibilidade-e-acompanhamento-por-perfil.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Separe leitura, comunicação, motricidade, notação e relação matemática. Ofereça enunciado oral quando o objetivo não for leitura, controle por teclado ou botões quando o arrasto não for o objetivo e registro por fala ou desenho quando a escrita impedir mostrar o raciocínio. Não use cor como único portador de informação. Ajuste densidade e tamanho dos elementos, preserve foco visível e reduza movimento quando solicitado. Apoiar acesso não reduz automaticamente a demanda matemática. Planeje com o estudante e com os recursos de comunicação que ele já utiliza. As condições de estudo não substituem as regras de atendimento da prova oficial.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0017",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 8 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Um aluno decide corretamente onde girar a peça, mas precisa de ajuda para executar. Registre autoria da decisão e ajuda motora em separado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Revise uma experiência em relação a visão, audição, leitura, motricidade e comunicação.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: As alternativas mantêm uma decisão matemática significativa.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/08-acessibilidade-e-acompanhamento-por-perfil.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0018",
+    "title": "Revisar matemática, tecnologia e aparência",
+    "kicker": "Aula 9 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/09-revisar-matematica-tecnologia-e-aparencia.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma revisão editorial precisa conferir enunciado, hipótese, unidade, resposta, solução, alternativas e condição de unicidade. Em geometria, teste representações que parecem válidas numa vista e falham em outra. Em probabilidade, explicite o espaço amostral. Em sequências, declare a regra ou aceite hipóteses compatíveis. Verifique se o recurso começa sem estar resolvido, aceita soluções alternativas corretas e conserva o histórico. Inspecione também a apresentação real em celular, tablet e desktop: legibilidade, controles, contraste e feedback. Testes automatizados conferem propriedades do programa; não demonstram que a explicação ensina. Faça ensaio com iniciantes e registre o que precisou ser explicado fora da atividade.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0019",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 9 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Uma montagem passou no teste de volume, mas as peças se sobrepõem. A correção precisa verificar contenção e interseção, além do total.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Use a lista de revisão em um problema fechado, um aberto e uma montagem.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/09-revisar-matematica-tecnologia-e-aparencia.png",
+        "height": 266.65625
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0020",
+    "title": "Planejar e conduzir uma unidade completa",
+    "kicker": "Aula 10 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/10-planejar-e-conduzir-uma-unidade-completa.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Escolha uma habilidade e um grupo real. Faça um diagnóstico de entrada, explique uma relação, modele um exemplo e ofereça tentativa com apoio graduado. Use uma experiência somente quando ela ajudar a observar uma estrutura. Proponha um novo caso sem o mesmo apoio e registre a evidência. Reúna os erros por ideia, faça a retomada e reavalie depois. Comunique às famílias o que foi observado e o próximo passo, sem previsões de medalha. No final da unidade, revise o próprio planejamento: qual explicação precisou de outra representação, qual pista entregou demais e qual recurso visual distraiu? Uma boa unidade inclui a aprendizagem do estudante e informações para melhorar o ensino.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nFaça uma previsão. Compare. Explique o que descobriu.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0021",
+    "title": "Um caso para analisar",
+    "kicker": "Aula 10 · Aplicação",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "O grupo prevê uma contagem, explora uma árvore, explica uma restrição e resolve outro problema no computador. O registro mostra em qual transição ainda precisa de apoio.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Para fazer: Produza e execute um plano com diagnóstico, aula, prática, transferência, rubrica e retomada.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Critério para rever sua proposta: O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/ilustracoes/10-planejar-e-conduzir-uma-unidade-completa.png",
+        "height": 266.65625
+      }
+    ]
+  }
+]

@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-40-polinomios",
+  "title": "Estrutura algébrica para economizar contas",
+  "blocks": [
+    {
+      "key": "video-40-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-40-ideia-1",
+      "plannedVideo": "Título: Grau, coeficientes e valor\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-40-ideia-2",
+      "plannedVideo": "Título: Raízes e fatoração\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-40-ideia-3",
+      "plannedVideo": "Título: Dividir e achar o resto\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-40-ideia-4",
+      "plannedVideo": "Título: Coeficientes e raízes\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-40-ideia-5",
+      "plannedVideo": "Título: Identidades para resolver\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-40-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 40-polinomios.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Qual é o resto de x³+4x+4 na divisão por x−2?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "20.0"
+              },
+              {
+                "id": "b",
+                "label": "21.0"
+              },
+              {
+                "id": "c",
+                "label": "22.0"
+              },
+              {
+                "id": "d",
+                "label": "23.0"
+              },
+              {
+                "id": "e",
+                "label": "24.0"
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "Pelo teorema do resto, P(2)=8+8+4=20."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Grau, coeficientes e valor",
+      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Raízes e fatoração",
+      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Dividir e achar o resto",
+      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Coeficientes e raízes",
+      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Identidades para resolver",
+      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-40-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-40-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Com 0, 3 e 4, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.

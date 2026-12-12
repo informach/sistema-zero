@@ -1,0 +1,4880 @@
+{
+  "version": 1,
+  "stem": "atividades",
+  "title": "Caderno de desafios",
+  "subtitle": "Construtor · Básico · Intermediário · Avançado",
+  "band": "construtor",
+  "booktype": "Bibliotecas de matemática",
+  "pages": [
+    {
+      "title": "A prática principal é interativa",
+      "kicker": "Apoio opcional · Consulte ou imprima",
+      "blocks": [
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/ilustracoes/01-contar-e-comparar.png",
+          "height": 260,
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "text": "Abra a biblioteca da sua faixa no computador e escolha o desafio identificado neste caderno. As atividades digitais oferecem os recursos de exploração e resposta. Este PDF é um apoio opcional: você pode consultar ou imprimir para uma prática adicional.",
+          "size": 13
+        },
+        {
+          "type": "text",
+          "text": "Consulte as resoluções depois de tentar. A resposta comentada ajuda a rever o raciocínio; as justificativas abertas precisam de leitura da rubrica.",
+          "size": 11
+        }
+      ],
+      "id": "atividades-p0001"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 1 a 3 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 01",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um número tem 2 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 02",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um número tem 3 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 03",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um número tem 4 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0002"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 4 a 6 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 04",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um número tem 5 centenas, 5 dezenas e 2 unidades. Qual é ele?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 05",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "2+□=8. Qual é o número escondido?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 06",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "3+□=6. Qual é o número escondido?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0003"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 7 a 9 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 07",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "4+□=8. Qual é o número escondido?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 08",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "5+□=10. Qual é o número escondido?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 09",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0004"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 10 a 12 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 10",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 11",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 12",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0005"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 13 a 15 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 13",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 14",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 13 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 15",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 14 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0006"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 16 a 18 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 16",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 15 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 17",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tarefa começa às 9h e dura 20 minutos. Quantos minutos depois das 9h ela termina?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 18",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0007"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 19 a 21 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 19",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tarefa começa às 9h e dura 30 minutos. Quantos minutos depois das 9h ela termina?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 20",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 21",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita começa na marca 2 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0008"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 22 a 24 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 22",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita começa na marca 3 e termina na marca 6 de uma régua em centímetros. Quanto mede?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 23",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita começa na marca 4 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 24",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita começa na marca 5 e termina na marca 10 de uma régua em centímetros. Quanto mede?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0009"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 25 a 27 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 25",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 26",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 27",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita de 24 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0010"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 28 a 30 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 28",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 29",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Quanto é 25% de 40?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 30",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Quanto é 25% de 60?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0011"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 31 a 33 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 31",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Quanto é 25% de 80?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 32",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Quanto é 25% de 100?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 33",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Para cada 2 peças claras há 6 escuras. Se há 4 claras, quantas escuras mantêm a razão?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0012"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 34 a 36 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 34",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Para cada 3 peças claras há 3 escuras. Se há 6 claras, quantas escuras mantêm a razão?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 35",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Para cada 4 peças claras há 4 escuras. Se há 8 claras, quantas escuras mantêm a razão?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 36",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Para cada 5 peças claras há 5 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0013"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 37 a 39 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 37",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem lados 2 cm e 6 cm. Qual é o perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 38",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem lados 3 cm e 3 cm. Qual é o perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 39",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem lados 4 cm e 4 cm. Qual é o perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0014"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 40 a 42 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 40",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem lados 5 cm e 5 cm. Qual é o perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 41",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem 2 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 42",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem 3 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0015"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 43 a 45 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 43",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem 4 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 44",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo tem 5 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 45",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0016"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 46 a 48 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 46",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 47",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 48",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0017"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 49 a 51 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 49",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 50",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um grupo tem 8 participantes; 2 usam somente A e os demais somente B. Quantos usam B?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 51",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um grupo tem 6 participantes; 3 usam somente A e os demais somente B. Quantos usam B?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0018"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 52 a 54 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 52",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um grupo tem 8 participantes; 4 usam somente A e os demais somente B. Quantos usam B?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 53",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um grupo tem 10 participantes; 5 usam somente A e os demais somente B. Quantos usam B?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 54",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 2 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0019"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 55 a 57 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 55",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 3 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 56",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 4 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 57",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 5 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0020"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 58 a 60 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 58",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 59",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 60",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0021"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 61 a 63 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 61",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 62",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tabela tem frequências 2, 6 e 3 em categorias exclusivas. Qual é o total?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 63",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tabela tem frequências 3, 3 e 3 em categorias exclusivas. Qual é o total?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0022"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 64 a 66 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 64",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tabela tem frequências 4, 4 e 3 em categorias exclusivas. Qual é o total?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 65",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma tabela tem frequências 5, 5 e 3 em categorias exclusivas. Qual é o total?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 66",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 2 caixas com 6 peças em cada. Quantas peças há ao todo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0023"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 67 a 69 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 67",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 3 caixas com 3 peças em cada. Quantas peças há ao todo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 68",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 4 caixas com 4 peças em cada. Quantas peças há ao todo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 69",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 5 caixas com 5 peças em cada. Quantas peças há ao todo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0024"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 70 a 72 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 70",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 1227+2368, mostrando as trocas entre ordens.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 71",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 1237+2338, mostrando as trocas entre ordens.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 72",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 1247+2348, mostrando as trocas entre ordens.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0025"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 73 a 75 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 73",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 1257+2358, mostrando as trocas entre ordens.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 74",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 22×16 decompondo o segundo fator em 10+6.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 75",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 23×13 decompondo o segundo fator em 10+3.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0026"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 76 a 78 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 76",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 24×14 decompondo o segundo fator em 10+4.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 77",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 25×15 decompondo o segundo fator em 10+5.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 78",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o quociente inteiro de 1046 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0027"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 79 a 81 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 79",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o quociente inteiro de 1063 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 80",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o quociente inteiro de 1084 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 81",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o quociente inteiro de 1105 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0028"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 82 a 84 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 82",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "2 metros correspondem a quantos centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 83",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "3 metros correspondem a quantos centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 84",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "4 metros correspondem a quantos centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0029"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 85 a 87 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 85",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "5 metros correspondem a quantos centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 86",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 87",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0030"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 88 a 90 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 88",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 89",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 90",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0031"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 91 a 93 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 91",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 92",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 93",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0032"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 94 a 96 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 94",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 95",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um polígono convexo tem 6 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 96",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um polígono convexo tem 7 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0033"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 97 a 99 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 97",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um polígono convexo tem 8 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 98",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 99",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0034"
+    },
+    {
+      "title": "Básico · Uma solução sua",
+      "kicker": "Construtor · Questões 100 a 101 · basic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Básico · Desafio 100",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Básico · Desafio 101",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0035"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 1 a 3 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 01",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 2, 3.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 02",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 03",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0036"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 4 a 6 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 04",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme o maior número de três algarismos usando uma vez cada um: 0, 5, 6.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 05",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas peças iguais e mais 2 unidades somam 14. Quanto vale cada peça?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 06",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas peças iguais e mais 3 unidades somam 9. Quanto vale cada peça?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0037"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 7 a 9 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 07",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 08",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas peças iguais e mais 5 unidades somam 15. Quanto vale cada peça?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 09",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 28? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0038"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 10 a 12 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 10",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 29? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 11",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 12",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 31? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0039"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 13 a 15 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 13",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 14",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa fila de 13 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 15",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa fila de 14 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0040"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 16 a 18 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 16",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa fila de 15 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 17",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma sessão começa às 8h20 e termina às 10h10. Quantos minutos dura?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 18",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma sessão começa às 8h25 e termina às 10h10. Quantos minutos dura?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0041"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 19 a 21 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 19",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma sessão começa às 8h30 e termina às 10h10. Quantos minutos dura?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 20",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma sessão começa às 8h35 e termina às 10h10. Quantos minutos dura?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 21",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita mede 2 metros e outra mede 235 centímetros. Qual é a diferença, em centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0042"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 22 a 24 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 22",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita mede 3 metros e outra mede 335 centímetros. Qual é a diferença, em centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 23",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 24",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita mede 5 metros e outra mede 535 centímetros. Qual é a diferença, em centímetros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0043"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 25 a 27 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 25",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 26",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 27",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0044"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 28 a 30 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 28",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem 30 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 29",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 30",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade de 300 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0045"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 31 a 33 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 31",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 32",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade de 500 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 33",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0046"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 34 a 36 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 34",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 35",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 36",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um mapa tem escala 1:5000. Um segmento de 3 cm representa quantos metros?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0047"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 37 a 39 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 37",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois quadrados de lado 2 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 38",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 39",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois quadrados de lado 4 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0048"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 40 a 42 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 40",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois quadrados de lado 5 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 41",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De um retângulo 5 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 42",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De um retângulo 6 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0049"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 43 a 45 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 43",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 44",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De um retângulo 8 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 45",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0050"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 46 a 48 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 46",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 47",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 48",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0051"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 49 a 51 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 49",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma roda avança um quarto de volta horário a cada passo. Após 12 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 50",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma roda avança um quarto de volta horário a cada passo. Após 13 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 51",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma roda avança um quarto de volta horário a cada passo. Após 14 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0052"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 52 a 54 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 52",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma roda avança um quarto de volta horário a cada passo. Após 15 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 53",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "9 pessoas usam A, 12 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 54",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "10 pessoas usam A, 9 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0053"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 55 a 57 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 55",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "11 pessoas usam A, 10 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 56",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "12 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 57",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 2 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0054"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 58 a 60 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 58",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 3 símbolos e 3 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 59",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 60",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 5 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0055"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 61 a 63 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 61",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 2 passos para a direita e 2 para cima, em qualquer ordem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 62",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 63",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0056"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 64 a 66 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 64",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 65",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 2, 4 e 9. Qual é a mediana?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 66",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 3, 5 e 10. Qual é a mediana?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0057"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 67 a 69 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 67",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 4, 6 e 11. Qual é a mediana?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 68",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 5, 7 e 12. Qual é a mediana?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 69",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Guarde 13 peças em caixas que comportam no máximo 6. Qual é a menor quantidade de caixas para guardar todas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0058"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 70 a 72 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 70",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Guarde 10 peças em caixas que comportam no máximo 3. Qual é a menor quantidade de caixas para guardar todas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 71",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Guarde 17 peças em caixas que comportam no máximo 4. Qual é a menor quantidade de caixas para guardar todas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 72",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Guarde 26 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0059"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 73 a 75 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 73",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 4002−1766 e confira pela operação inversa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 74",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 4003−1736 e confira pela operação inversa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 75",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 4004−1746 e confira pela operação inversa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0060"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 76 a 78 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 76",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Calcule 4005−1756 e confira pela operação inversa.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 77",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo mede 22 por 16. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 78",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo mede 23 por 13. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0061"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 79 a 81 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 79",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo mede 24 por 14. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 80",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um retângulo mede 25 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 81",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o resto de 1046 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0062"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 82 a 84 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 82",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o resto de 1063 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 83",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o resto de 1084 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 84",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é o resto de 1105 dividido por 7?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0063"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 85 a 87 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 85",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma caixa suporta 2 kg. Já contém 1650 g. Quantos gramas ainda pode receber?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 86",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma caixa suporta 3 kg. Já contém 2650 g. Quantos gramas ainda pode receber?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 87",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma caixa suporta 4 kg. Já contém 3650 g. Quantos gramas ainda pode receber?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0064"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 88 a 90 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 88",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma caixa suporta 5 kg. Já contém 4650 g. Quantos gramas ainda pode receber?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 89",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um evento começa às 9h45 e dura 70 minutos. Em quantos minutos passa das 10h?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 90",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um evento começa às 9h45 e dura 75 minutos. Em quantos minutos passa das 10h?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0065"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 91 a 93 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 91",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um evento começa às 9h45 e dura 80 minutos. Em quantos minutos passa das 10h?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 92",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um evento começa às 9h45 e dura 85 minutos. Em quantos minutos passa das 10h?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 93",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0066"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 94 a 96 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 94",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a soma dos ângulos internos de um polígono convexo com 5 lados?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 95",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a soma dos ângulos internos de um polígono convexo com 6 lados?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 96",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a soma dos ângulos internos de um polígono convexo com 7 lados?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0067"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 97 a 99 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 97",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a soma dos ângulos internos de um polígono convexo com 8 lados?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 98",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 99",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0068"
+    },
+    {
+      "title": "Intermediário · Uma solução sua",
+      "kicker": "Construtor · Questões 100 a 101 · intermediate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 100",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Intermediário · Desafio 101",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 5 caixas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0069"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 1 a 3 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 01",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 0, 2 e 3, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 02",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 0, 3 e 4, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 03",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 0, 4 e 5, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0070"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 4 a 6 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 04",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Com 0, 5 e 6, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 05",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 06",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem o triplo de outra. Ao transferir 3 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0071"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 7 a 9 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 07",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 08",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 09",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A posição 28 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 28, 29, 30, 31, 32, 33 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0072"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 10 a 12 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 10",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A posição 29 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 29, 30, 31, 32, 33, 34 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 11",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A posição 30 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 30, 31, 32, 33, 34, 35 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 12",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A posição 31 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 31, 32, 33, 34, 35, 36 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0073"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 13 a 15 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 13",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 14",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um sinal toca 4 vezes, com intervalos iguais de 6 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 15",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um sinal toca 5 vezes, com intervalos iguais de 3 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0074"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 16 a 18 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 16",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um sinal toca 6 vezes, com intervalos iguais de 4 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 17",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um sinal toca 7 vezes, com intervalos iguais de 5 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 18",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Dois colegas medem a mesma mesa. Um usa uma peça de 10 cm e conta 12; outro usa uma de 15 cm e conta 8. Sem espaços nem sobreposição, as duas medidas podem estar corretas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0075"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 19 a 21 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 19",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 20",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas pessoas usam uma coleção de 36 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 21",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0076"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 22 a 24 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 22",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 23",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 24",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0077"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 25 a 27 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 25",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 26",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Usando 6 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 27",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Usando 8 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0078"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 28 a 30 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 28",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 29",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 30",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0079"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 31 a 33 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 31",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Girar uma peça e depois refleti-la no mesmo espelho sempre dá o mesmo resultado que refletir primeiro e depois girar? Mostre um contraexemplo com uma marca assimétrica.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 32",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Em um grupo de 20, 9 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 33",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Em um grupo de 18, 10 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0080"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 34 a 36 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 34",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Em um grupo de 20, 11 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 35",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Em um grupo de 22, 12 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 36",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0081"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 37 a 39 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 37",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 38",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 39",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0082"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 40 a 42 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 40",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 41",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Na malha sem obstáculos, parta de (0,0) e chegue a (3,2), só para a direita ou para cima. Quantos caminhos passam por (2,1)? Quantos evitam esse ponto? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 42",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0083"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 43 a 45 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 43",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 44",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 2, 4 e 9. Acrescenta-se 102. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 45",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0084"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 46 a 48 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 46",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 47",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 48",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0085"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 49 a 51 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 49",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 50",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 51",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0086"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 52 a 54 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 52",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Ao trocar uma centena por dez dezenas durante uma subtração, o número muda de valor? Justifique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 53",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Explique por que 26×14 pode ser calculado como 26×10+26×4. Use grupos ou um desenho.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 54",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0087"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 55 a 57 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 55",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 56",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 57",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0088"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 58 a 60 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 58",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Um hexágono tem soma dos ângulos internos igual a 720°. Isso garante que cada ângulo mede 120°? Explique.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 59",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 60",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0089"
+    },
+    {
+      "title": "Avançado · Uma solução sua",
+      "kicker": "Construtor · Questões 61 a 62 · advanced",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 61",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        },
+        {
+          "type": "text",
+          "text": "Avançado · Desafio 62",
+          "size": 12,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+          "size": 11.5
+        },
+        {
+          "type": "text",
+          "text": "Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "atividades-p0090"
+    }
+  ]
+}
