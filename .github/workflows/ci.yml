@@ -3,7 +3,7 @@
 # alcança mais de dez pacotes e exige a bateria completa antes da integração).
 # O passo global roda sem a variável dos bancos descartáveis, então os tests/db
 # usam passos explícitos no Postgres dedicado para provar invariantes críticas.
-# O Studio executa a suíte Chromium completa em três shards contra build de
+# O Studio executa a suíte Chromium completa em quatro shards contra build de
 # produção, prova CSP/SRI também no Firefox e a gravação de saída (recarregar
 # ou esconder a aba logo depois de uma mudança) no WebKit, o motor do iPad.
 # Sem `.env` aqui — testes não podem depender de env local (handlers recebem tudo por deps).

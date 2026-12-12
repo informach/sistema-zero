@@ -1,0 +1,1 @@
+CREATE INDEX "profile_merge_runs_pair_history_idx" ON "auth"."profile_merge_runs" USING btree ("source_profile_id","target_profile_id","created_at" DESC NULLS FIRST);

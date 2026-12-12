@@ -907,6 +907,7 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
         nodes.some((node) => node.relation === 'profile_merge_runs' && node.type === 'Seq Scan'),
       ).toBe(false)
       expect(nodes.some((node) => node.index === 'profile_merge_runs_pair_history_idx')).toBe(true)
+      expect(nodes.some((node) => node.type === 'Sort')).toBe(false)
     } finally {
       options.debug = previous
       await conn.db

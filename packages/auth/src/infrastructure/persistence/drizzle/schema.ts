@@ -3046,6 +3046,11 @@ export const profileMergeRuns = auth.table(
       .on(t.nextAttemptAt, t.id)
       .where(sql`${t.state} in ('consented','running','reverting')`),
     index('profile_merge_runs_learner_idx').on(t.institutionId, t.registrationId),
+    index('profile_merge_runs_pair_history_idx').on(
+      t.sourceProfileId,
+      t.targetProfileId,
+      t.createdAt.desc().nullsFirst(),
+    ),
     check(
       'profile_merge_runs_state_ck',
       sql`${t.state} in ('previewing','preview','unavailable','expired','consented','running','done','reverting','reverted','failed')`,

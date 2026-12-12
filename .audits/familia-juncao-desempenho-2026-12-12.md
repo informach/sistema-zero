@@ -47,3 +47,21 @@ Próxima prova: capturar a consulta real da última junção e executar seu EXPL
 históricos sintéticos alheios. O schema atual tem índices parciais para junções vivas e não
 tem índice completo do par ordenado por criação; o teste de crescimento exige que essa
 consulta não varra a tabela inteira. Uma eventual correção exige migração gerada oficialmente.
+
+O RED em b8bae87f80/QA48977442740 foi factual: PostgreSQL18/job150642144140 mostrou
+`Limit → Sort → Seq Scan(profile_merge_runs)` no EXPLAIN da consulta capturada do serviço.
+Os outros22 casos do arquivo passaram; o único erro foi a exigência de não varrer a tabela.
+O log operacional é `merge-history-red-b8bae87f80-pg18.log`.
+
+A correção de crescimento adiciona o índice completo não único
+`(source_profile_id, target_profile_id, created_at DESC NULLS FIRST)`, correspondente à ordem
+já usada pela consulta. A migração0069 foi gerada pelo comando oficial; nenhuma consulta,
+escolha de candidato, desempate ou mutação de histórico mudou. O teste agora exige também
+ausência de Sort. Snapshot e journal foram conferidos: somente esse índice entrou no schema,
+com os ids de encadeamento esperados. SHA256 do SQL:
+`2c325cb5589d8859f70610954e1cd6360c629182e843e58931279e0b0324b07f`.
+
+Leitura de staging às13:15UTC, source65d760e07c: zero junções, zero junções vivas/falhas,
+49.152bytes na relação e índice ainda ausente. Recibo read-only:
+`staging-merge-history-size-20261212.json`. O índice não foi aplicado por esta revisão.
+A prova PostgreSQL após a correção e os testes da árvore integrada ainda aguardam o CI.
