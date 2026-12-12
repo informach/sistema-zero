@@ -1,9 +1,22 @@
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
 import type { SessionUser } from './types'
 
 /** Nenhum SID é criado nesta ponte: só claims do documento verificado seguem ao Auth de novo. */
-export function learningDeliveryActor(user: SessionUser) {
+export function learningDeliveryActor(user: SessionUser, selectedProfileId: string | null = null) {
   if (user.act || user.status !== 'active' || !user.sessionExpiresAt) return null
+  if (selectedProfileId !== null) {
+    if (user.kids || user.activeProfile || !IdentityUuidSchema.safeParse(selectedProfileId).success)
+      return null
+    const selected = LearningDeliveryActorSchema.safeParse({
+      kind: 'owned_learner_profile',
+      accountId: user.id,
+      profileId: selectedProfileId,
+      sessionId: user.regularSessionId,
+      sessionExpiresAt: user.sessionExpiresAt,
+    })
+    return selected.success ? selected.data : null
+  }
   const input =
     user.kids?.kind === 'student' && user.activeProfile
       ? {

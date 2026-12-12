@@ -72,6 +72,7 @@ jobs:
           packages/member-shell/tests/guardian-review-route.test.ts
           packages/member-shell/tests/creation-exports.test.ts
           packages/member-shell/tests/hub-redact.test.ts
+          packages/member-shell/tests/owned-learning-selection.test.ts
           packages/api-gateway/tests/unit/family-identity-config.test.ts
           packages/api-gateway/tests/unit/guardian-review-config.test.ts
           packages/core/tests/guardian-review.test.ts

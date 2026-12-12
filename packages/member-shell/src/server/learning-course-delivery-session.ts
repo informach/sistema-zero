@@ -1,5 +1,8 @@
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
-import type { LearningCourseDeliveryActor } from '@sistemazero/core/learning-identity'
+import {
+  type LearningCourseDeliveryActor,
+  learningDeliveryAccountActor,
+} from '@sistemazero/core/learning-identity'
 import type { SessionApp } from '@sistemazero/core/security'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import { SessionUnavailableError } from '../lib/session-errors'
@@ -7,9 +10,12 @@ import type { SessionUser } from '../lib/types'
 import type { GatewayModule } from './gateway'
 import type { SessionModule } from './session'
 
-function actorOf(user: SessionUser): LearningCourseDeliveryActor | null {
+function actorOf(
+  user: SessionUser,
+  selectedProfileId: string | null,
+): LearningCourseDeliveryActor | null {
   if (user.act || user.status !== 'active') return null
-  return learningDeliveryActor(user)
+  return learningDeliveryActor(user, selectedProfileId)
 }
 /**
  * Revisão da A4: o app e os vínculos (claim `inst`) do token verificado. O registro do download de
@@ -42,6 +48,7 @@ export type LearningCourseDeliverySession =
 export async function readLearningCourseDeliverySession(
   session: Pick<SessionModule, 'getSession' | 'verifyAccessToken'>,
   gateway: Pick<GatewayModule, 'refreshSession'>,
+  selectedProfileId: string | null = null,
 ): Promise<LearningCourseDeliverySession> {
   const denied = (status: number, code: string, message: string): Denied => ({
     state: 'denied',
@@ -64,8 +71,9 @@ export async function readLearningCourseDeliverySession(
   if (!user) return denied(401, 'UNAUTHORIZED', 'Entre novamente para baixar o material.')
   if (user.act || user.status !== 'active')
     return denied(403, 'FORBIDDEN', 'Esta sessão não registra progresso de estudo.')
-  let actor = actorOf(user)
+  let actor = actorOf(user, selectedProfileId)
   if (!actor || Date.parse(actor.sessionExpiresAt) <= Date.now()) {
+    const previousActor = actor
     const renewed = await gateway.refreshSession()
     if (renewed.state === 'unavailable')
       return denied(
@@ -89,7 +97,14 @@ export async function readLearningCourseDeliverySession(
     )
       return denied(409, 'VIEWER_CHANGED', 'A sessão mudou. Abra o material novamente.')
     user = verdict.user
-    actor = actorOf(user)
+    actor = actorOf(user, selectedProfileId)
+    if (
+      previousActor &&
+      actor &&
+      learningDeliveryAccountActor(previousActor).sessionId !==
+        learningDeliveryAccountActor(actor).sessionId
+    )
+      return denied(409, 'VIEWER_CHANGED', 'A sessão mudou. Abra o material novamente.')
   }
   if (!actor || Date.parse(actor.sessionExpiresAt) <= Date.now())
     return denied(401, 'UNAUTHORIZED', 'Entre novamente para baixar o material.')

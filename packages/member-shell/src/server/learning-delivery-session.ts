@@ -1,4 +1,7 @@
-import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import {
+  type LearningDeliveryActor,
+  learningDeliveryAccountActor,
+} from '@sistemazero/core/learning-identity'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import { SessionUnavailableError } from '../lib/session-errors'
 import type { SessionUser } from '../lib/types'
@@ -13,6 +16,7 @@ export type LearningDeliverySession =
 export async function readLearningDeliverySession(
   session: Pick<SessionModule, 'getSession' | 'verifyAccessToken'>,
   gateway: Pick<GatewayModule, 'refreshSession'>,
+  selectedProfileId: string | null = null,
 ): Promise<LearningDeliverySession> {
   let user: SessionUser | null
   try {
@@ -36,8 +40,9 @@ export async function readLearningDeliverySession(
       code: 'FORBIDDEN',
       message: 'Não é possível enviar nesta sessão.',
     }
-  let actor = learningDeliveryActor(user)
+  let actor = learningDeliveryActor(user, selectedProfileId)
   if (!actor || Date.parse(actor.sessionExpiresAt) <= Date.now()) {
+    const previousActor = actor
     const renewed = await gateway.refreshSession()
     if (renewed.state === 'unavailable')
       return {
@@ -72,7 +77,19 @@ export async function readLearningDeliverySession(
         message: 'O perfil mudou. Abra esta página de novo.',
       }
     user = verdict.user
-    actor = learningDeliveryActor(user)
+    actor = learningDeliveryActor(user, selectedProfileId)
+    if (
+      previousActor &&
+      actor &&
+      learningDeliveryAccountActor(previousActor).sessionId !==
+        learningDeliveryAccountActor(actor).sessionId
+    )
+      return {
+        state: 'denied',
+        status: 409,
+        code: 'VIEWER_CHANGED',
+        message: 'A sessão mudou. Abra esta página de novo.',
+      }
   }
   if (!actor || Date.parse(actor.sessionExpiresAt) <= Date.now())
     return {
