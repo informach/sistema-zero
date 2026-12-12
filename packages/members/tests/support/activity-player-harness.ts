@@ -225,7 +225,11 @@ export async function openActivityPlayerHarness(
   const journeyCourses = new Map<string, string[]>()
   const player = createActivityPlayer({
     db,
-    env: { INTERNAL_API_TOKEN: P111_INTERNAL_TOKEN },
+    env: {
+      INTERNAL_API_TOKEN: P111_INTERNAL_TOKEN,
+      AUTH_BASE_URL: authUrl,
+      AUTH_INTERNAL_TOKEN: AUTH_TOKEN,
+    },
     clock,
     logger,
     access: accessRights.learner,

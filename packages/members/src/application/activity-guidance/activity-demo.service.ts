@@ -22,6 +22,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import type { ParentProfileActor } from '@sistemazero/core/family-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { licenseCoverage } from '../../domain/access-rights/access-decision'
+import { FamilyDependencySnapshot } from '../../domain/access-rights/family-dependency-snapshot'
 import { CurrentActivityGuardian } from '../../domain/activity-attempts/activity-guardian-context'
 import { requestHashOf, revisionRowIdFor } from '../../domain/activity-attempts/attempt'
 import {
@@ -38,6 +39,7 @@ import {
 } from '../../domain/activity-library/errors'
 import type { ActivityDemoPrivateObjects } from '../../domain/ports/activity-demo-private.port'
 import type { ActivityDemoStore } from '../../domain/ports/activity-demos.port'
+import type { CurrentDemoDependencyReader } from '../../domain/ports/current-demo-dependency.port'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
 import type { DrizzleActivityAttemptRepository } from '../../infrastructure/persistence/drizzle/activity-attempts.repository'
 import { lockDemoWorkSources } from '../../infrastructure/persistence/drizzle/activity-demo-continuity'
@@ -78,6 +80,7 @@ export class ActivityDemoService {
       library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
       guardian: GuardianAuthorizationAuthority | undefined
       coverage: GuardianCoverageSource
+      dependency?: CurrentDemoDependencyReader
       continuity?: Pick<WorkContinuityService, 'prepareStart'>
       privateObjects: ActivityDemoPrivateObjects<Tx>
       clock: () => Date
@@ -141,9 +144,10 @@ export class ActivityDemoService {
     )
     if (replay) {
       const owned = await this.mustOwn(current, context.profileId, replay)
-      const capabilities = await this.capabilities(current, context.profileId, owned)
+      const dependency = await this.prepareDependency(current, context.profileId, owned)
+      const capabilities = await this.capabilities(current, context.profileId, owned, dependency)
       this.assertCapability(capabilities, 'read', current)
-      const view = await this.view(current, context.profileId, owned, capabilities)
+      const view = await this.view(current, context.profileId, owned, dependency)
       current.assertCurrent()
       return view
     }
@@ -167,6 +171,7 @@ export class ActivityDemoService {
     if (existing) {
       if (existing.accountId !== actor.userId) throw demoNotFound()
       const owned = await this.mustOwn(current, context.profileId, existing.id)
+      const dependency = await this.prepareDependency(current, context.profileId, owned)
       const canAssociate = await this.deps.repository.inGuardianRead(
         current,
         context.profileId,
@@ -176,7 +181,7 @@ export class ActivityDemoService {
         current,
         context.profileId,
         (tx, beforeSql) =>
-          this.deps.demos.evidence(tx, context.profileId, owned.libraryId, beforeSql),
+          this.deps.demos.evidence(tx, context.profileId, owned.libraryId, beforeSql, dependency),
       )
       const covered = licenseCoverage(
         {
@@ -208,6 +213,7 @@ export class ActivityDemoService {
               this.deps.clock(),
               undefined,
               { evidence: async () => facts },
+              current.authorityWindow,
             )
           : null
       await this.deps.repository.inGuardianOperation(
@@ -230,14 +236,15 @@ export class ActivityDemoService {
             context.profileId,
             this.deps.clock(),
             beforeSql,
+            dependency,
           )
           this.assertCapability(capabilities, 'read', current)
           return { demoId: owned.id }
         },
       )
-      const capabilities = await this.capabilities(current, context.profileId, owned)
+      const capabilities = await this.capabilities(current, context.profileId, owned, dependency)
       this.assertCapability(capabilities, 'read', current)
-      const view = await this.view(current, context.profileId, owned, capabilities)
+      const view = await this.view(current, context.profileId, owned, dependency)
       current.assertCurrent()
       return view
     }
@@ -263,6 +270,7 @@ export class ActivityDemoService {
     }
     if (!this.deps.continuity)
       throw new ActivityAccessUnavailableError('Continuidade temporariamente indisponível.')
+    const dependency = await this.prepareDependency(current, context.profileId, demo)
     const original = await this.deps.continuity.prepareStart(
       {
         profileId: context.profileId,
@@ -279,9 +287,10 @@ export class ActivityDemoService {
       {
         evidence: () =>
           this.deps.repository.inGuardianRead(current, context.profileId, (tx, beforeSql) =>
-            this.deps.demos.evidence(tx, context.profileId, demo.libraryId, beforeSql),
+            this.deps.demos.evidence(tx, context.profileId, demo.libraryId, beforeSql, dependency),
           ),
       },
+      current.authorityWindow,
     )
     current.assertCurrent()
     const { response } = await this.deps.repository.inGuardianOperation(
@@ -308,15 +317,14 @@ export class ActivityDemoService {
       },
     )
     const owned = await this.mustOwn(current, context.profileId, String(response.demoId))
-    const capabilities = await this.capabilities(current, context.profileId, owned)
-    const view = await this.view(current, context.profileId, owned, capabilities)
+    const view = await this.view(current, context.profileId, owned, dependency)
     current.assertCurrent()
     return view
   }
 
   async get(context: Context, demoId: string): Promise<GuardianActivityDemo> {
-    const { current, demo, capabilities } = await this.admitted(context, demoId, 'read')
-    const view = await this.view(current, context.profileId, demo, capabilities)
+    const { current, demo, dependency } = await this.admitted(context, demoId, 'read')
+    const view = await this.view(current, context.profileId, demo, dependency)
     current.assertCurrent()
     return view
   }
@@ -342,7 +350,7 @@ export class ActivityDemoService {
 
   /** Chave onde o BFF grava os bytes antes da confirmação (a mesma que o Members confirma). */
   async projectKey(context: Context, demoId: string, stepId: string, sha256: string) {
-    const { current, demo } = await this.admitted(context, demoId, 'edit')
+    const { current, demo, dependency } = await this.admitted(context, demoId, 'edit')
     projectStepOf(
       this.policy(await this.executable(current, context.profileId, demo), demo).steps,
       stepId,
@@ -370,6 +378,7 @@ export class ActivityDemoService {
             context.profileId,
             this.deps.clock(),
             beforeSql,
+            dependency,
           ),
           'edit',
           current,
@@ -386,6 +395,7 @@ export class ActivityDemoService {
             context.profileId,
             this.deps.clock(),
             beforeSql,
+            dependency,
           ),
           'edit',
           current,
@@ -404,7 +414,7 @@ export class ActivityDemoService {
       .safeParse(raw)
     if (!parsed.success) throw new ValidationError('Projeto inválido. Abra a atividade de novo.')
     const command = parsed.data
-    const { current, demo } = await this.admitted(context, demoId, 'edit')
+    const { current, demo, dependency } = await this.admitted(context, demoId, 'edit')
     projectStepOf(
       this.policy(await this.executable(current, context.profileId, demo), demo).steps,
       stepId,
@@ -430,6 +440,7 @@ export class ActivityDemoService {
             context.profileId,
             this.deps.clock(),
             beforeSql,
+            dependency,
           ),
           'edit',
           current,
@@ -465,6 +476,7 @@ export class ActivityDemoService {
             context.profileId,
             this.deps.clock(),
             beforeSql,
+            dependency,
           ),
           'edit',
           current,
@@ -505,13 +517,14 @@ export class ActivityDemoService {
     const current = this.current(context)
     await this.access.organize(current, context.profileId)
     const demo = await this.mustOwn(current, context.profileId, demoId)
-    const capabilities = await this.capabilities(current, context.profileId, demo)
+    const dependency = await this.prepareDependency(current, context.profileId, demo)
+    const capabilities = await this.capabilities(current, context.profileId, demo, dependency)
     if (capabilities.state === 'active') {
       const facts = await this.deps.repository.inGuardianRead(
         current,
         context.profileId,
         (tx, beforeSql) =>
-          this.deps.demos.evidence(tx, context.profileId, demo.libraryId, beforeSql),
+          this.deps.demos.evidence(tx, context.profileId, demo.libraryId, beforeSql, dependency),
       )
       const local = licenseCoverage(
         {
@@ -531,7 +544,7 @@ export class ActivityDemoService {
       await this.mustOwn(current, context.profileId, demo.id)
     }
     this.assertCapability(capabilities, action, current)
-    return { current, demo, capabilities }
+    return { current, demo, capabilities, dependency }
   }
 
   private assertCapability(
@@ -553,10 +566,24 @@ export class ActivityDemoService {
     current: CurrentActivityGuardian,
     profileId: string,
     demo: ActivityDemoRecord,
+    dependency: FamilyDependencySnapshot,
   ) {
     return this.deps.repository.inGuardianRead(current, profileId, (tx, beforeSql) =>
-      this.deps.demos.capabilities(tx, demo, profileId, this.deps.clock(), beforeSql),
+      this.deps.demos.capabilities(tx, demo, profileId, this.deps.clock(), beforeSql, dependency),
     )
+  }
+
+  private prepareDependency(
+    current: CurrentActivityGuardian,
+    profileId: string,
+    demo: ActivityDemoRecord,
+  ) {
+    return this.deps.dependency
+      ? this.deps.dependency.prepare(demo.id, current.authorityWindow, {
+          accountId: current.actor.userId,
+          profileId,
+        })
+      : Promise.resolve(new FamilyDependencySnapshot(current.authorityWindow, null))
   }
 
   private mustOwn(current: CurrentActivityGuardian, profileId: string, demoId: string) {
@@ -596,13 +623,13 @@ export class ActivityDemoService {
     current: CurrentActivityGuardian,
     profileId: string,
     demo: ActivityDemoRecord,
-    capabilities: ActivityDemoCapabilities,
+    dependency: FamilyDependencySnapshot,
   ): Promise<GuardianActivityDemo> {
     const pinned = await this.executable(current, profileId, demo)
     const content = toLearnerActivityContent(pinned.content, demo.variantId)
     if (!content) throw new ActivityAccessDeniedError()
     const revisions = await this.revisions(current, profileId, demo.id)
-    capabilities = await this.capabilities(current, profileId, demo)
+    const capabilities = await this.capabilities(current, profileId, demo, dependency)
     this.assertCapability(capabilities, 'read', current)
     return GuardianActivityDemoSchema.parse({
       demoId: demo.id,

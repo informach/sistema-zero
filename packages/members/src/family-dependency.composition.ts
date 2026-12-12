@@ -5,6 +5,7 @@ import { FamilyDependencyAdmission } from './application/profile-admission/famil
 import { createFamilyDependencyChangesHttpGateway } from './infrastructure/gateways/family-dependency-changes-http.gateway'
 import { createFamilyDependencyFactsHttpGateway } from './infrastructure/gateways/family-dependency-facts-http.gateway'
 import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleCurrentDemoDependencyReader } from './infrastructure/persistence/drizzle/current-demo-dependency.reader'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyDependencyChangesInbox } from './infrastructure/persistence/drizzle/family-dependency-changes.inbox'
 import { DrizzleFamilyDependencyReconciliationRepository } from './infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
@@ -23,6 +24,9 @@ function dependencyFacts(input: DependencyInput) {
 }
 export function createCurrentFamilyDependency(input: DependencyInput) {
   return new CurrentFamilyDependencyService({ facts: dependencyFacts(input), clock: input.clock })
+}
+export function createCurrentDemoDependency(input: DependencyInput & { db: Database }) {
+  return new DrizzleCurrentDemoDependencyReader(input.db, createCurrentFamilyDependency(input))
 }
 /** Apenas composição com Database principal; transações chamam a projeção On sem RPC. */
 export function createCurrentAccessRights(input: DependencyInput & { db: Database }) {

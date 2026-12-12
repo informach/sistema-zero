@@ -2,6 +2,8 @@ import type { ActivityDemoCapabilities } from '@sistemazero/core/activity-guidan
 import { and, eq, sql } from 'drizzle-orm'
 import { projectWorkContinuity } from '../../../application/access-rights/work-continuity.service'
 import { licenseCoverage } from '../../../domain/access-rights/access-decision'
+import type { GrantEvidence } from '../../../domain/access-rights/access-facts'
+import type { FamilyDependencySnapshot } from '../../../domain/access-rights/family-dependency-snapshot'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
 import type { OriginalWorkStart } from '../../../domain/access-rights/work-start'
 import type { ActivityDemoRecord } from '../../../domain/activity-demos/demo'
@@ -10,7 +12,11 @@ import {
   ActivityAccessDeniedError,
   ActivityAccessUnavailableError,
 } from '../../../domain/activity-library/errors'
-import { readAccessGrantEvidence } from './access-rights.repository'
+import {
+  ACCESS_EVIDENCE_PROFILE_BATCH_MAX,
+  readAccessGrantEvidence,
+  readProfileGrantEvidenceBatchOn,
+} from './access-rights.repository'
 import {
   DrizzleAccessRightsOperationsRepository,
   insertWorkStartsInTransaction,
@@ -184,6 +190,7 @@ async function coverageOn(
   beforeSql: () => Promise<void>,
   now: Date,
   profileId?: string,
+  dependency?: FamilyDependencySnapshot,
 ) {
   const resource = demoWork(demo)
   await beforeSql()
@@ -201,6 +208,7 @@ async function coverageOn(
     tx,
     { work: resource, limit: 1001 },
     beforeSql,
+    dependency,
   )
   let uncertain =
     !starts.length ||
@@ -208,31 +216,36 @@ async function coverageOn(
     starts.length > 1000 ||
     segments.length > 1000 ||
     starts.some((start) => !segments.some((segment) => segment.workStartId === start.id))
-  const active = new Map<string, Awaited<ReturnType<typeof readAccessGrantEvidence>>>()
-  for (const id of [
+  const active = new Map<string, GrantEvidence[]>()
+  let financialUncertain = false
+  const ids = [
     ...new Set([...starts.map((start) => start.profileId), ...(profileId ? [profileId] : [])]),
-  ].sort()) {
-    const facts = await readAccessGrantEvidence(
+  ].sort()
+  for (let i = 0; i < ids.length; i += ACCESS_EVIDENCE_PROFILE_BATCH_MAX) {
+    const batch = await readProfileGrantEvidenceBatchOn(
       tx,
-      {
-        profileId: id,
-        resource: {
-          kind: 'activity_library',
-          libraryId: demo.libraryId,
-          catalogAudience: 'family',
-        },
-        action: 'read',
-      },
+      ids.slice(i, i + ACCESS_EVIDENCE_PROFILE_BATCH_MAX),
       beforeSql,
+      dependency,
+      { kind: 'activity_library', libraryId: demo.libraryId, catalogAudience: 'family' },
     )
-    if (
-      facts.length > 1000 ||
-      facts.some((fact) => ['unknown', 'unavailable'].includes(fact.source.state))
-    )
-      uncertain = true
-    active.set(id, facts)
+    for (const [id, facts] of batch) {
+      if (facts.some((fact) => ['unknown', 'unavailable'].includes(fact.source.state)))
+        uncertain = true
+      if (
+        facts.some(
+          (fact) =>
+            fact.familyDependency?.state === 'unavailable' &&
+            fact.source.state === 'confirmed' &&
+            fact.grant.status === 'active' &&
+            fact.allocation?.state === 'active',
+        )
+      )
+        financialUncertain = true
+      active.set(id, facts)
+    }
   }
-  return { starts, segments, active, uncertain, now }
+  return { starts, segments, active, uncertain, financialUncertain, now }
 }
 
 function retentionOf(
@@ -268,6 +281,7 @@ function retentionOf(
     }
     if (licenseCoverage(selection, facts, data.now).state === 'covered') return result('active')
   }
+  if (data.financialUncertain) return result('unqualified')
   // A recorded source with a future/current funded segment also prevents premature retirement.
   if (data.segments.some((segment) => segment.segmentEndMs > data.now.getTime()))
     return result('active')
@@ -281,6 +295,7 @@ export async function readActivityDemoRetentionFactsOn(
   demoId: string,
   beforeSql: () => Promise<void>,
   now: Date = new Date(),
+  dependency?: FamilyDependencySnapshot,
 ): Promise<ActivityDemoRetentionFacts | null> {
   await beforeSql()
   const [demo] = await tx
@@ -291,7 +306,7 @@ export async function readActivityDemoRetentionFactsOn(
   if (!demo) return null
   return withNotice(
     tx,
-    retentionOf(demo, await coverageOn(tx, demo, beforeSql, now)),
+    retentionOf(demo, await coverageOn(tx, demo, beforeSql, now, undefined, dependency)),
     beforeSql,
     now,
   )
@@ -360,25 +375,39 @@ export async function readActivityDemoCapabilitiesOn(
   profileId: string,
   now: Date,
   beforeSql: () => Promise<void>,
+  dependency?: FamilyDependencySnapshot,
 ): Promise<ActivityDemoCapabilities> {
-  const data = await coverageOn(tx, demo, beforeSql, now, profileId)
+  const data = await coverageOn(tx, demo, beforeSql, now, profileId, dependency)
   const retention = await withNotice(tx, retentionOf(demo, data), beforeSql, now)
   const resource = {
     kind: 'activity_library' as const,
     libraryId: demo.libraryId,
     catalogAudience: 'family' as const,
   }
-  const continuities = data.uncertain
-    ? []
-    : data.segments
-        .filter((segment) => segment.segmentEndMs <= now.getTime())
-        .flatMap((segment) => projectWorkContinuity(segment, now).grants)
+  const continuities =
+    data.uncertain || data.financialUncertain
+      ? []
+      : data.segments
+          .filter((segment) => segment.segmentEndMs <= now.getTime())
+          .flatMap((segment) => projectWorkContinuity(segment, now).grants)
   const currentEnds = (action: 'read' | 'edit' | 'execute' | 'export') => {
     const ends: number[] = []
     for (const [id, facts] of data.active)
       for (const fact of facts) {
         const coverage = licenseCoverage({ profileId: id, resource, action }, [fact], now)
-        if (coverage.state === 'covered') ends.push(coverage.validUntil ?? Infinity)
+        if (coverage.state === 'covered')
+          // The factual lease bounds this operation; the UI displays the funded period.
+          ends.push(
+            Math.min(
+              ...[
+                fact.grant.endsAt,
+                fact.allocation?.endsAt ?? null,
+                fact.familyDependency?.state === 'known'
+                  ? fact.familyDependency.dependentUntil
+                  : null,
+              ].map((end) => (end === null ? Infinity : Date.parse(end))),
+            ),
+          )
       }
     return ends
   }
@@ -391,7 +420,9 @@ export async function readActivityDemoCapabilitiesOn(
         .map((grant) => (grant.endsAt === null ? Infinity : Date.parse(grant.endsAt))),
     )
   const allowed = (action: 'read' | 'edit' | 'execute' | 'export') =>
-    retention.state !== 'security' && !data.uncertain && endFor(action) > now.getTime()
+    retention.state !== 'security' &&
+    !data.uncertain &&
+    (currentEnds(action).length > 0 || (!data.financialUncertain && endFor(action) > now.getTime()))
   const endString = (action: 'read' | 'edit') =>
     Number.isFinite(endFor(action)) ? new Date(endFor(action)).toISOString() : null
   return {
@@ -402,9 +433,11 @@ export async function readActivityDemoCapabilitiesOn(
           ? 'legacy_unqualified'
           : currentEnds('read').length
             ? 'active'
-            : allowed('read')
-              ? 'continuity'
-              : 'expired',
+            : data.financialUncertain
+              ? 'legacy_unqualified'
+              : allowed('read')
+                ? 'continuity'
+                : 'expired',
     canEdit: allowed('edit'),
     canExecute: allowed('execute'),
     canRead: allowed('read'),

@@ -32,3 +32,25 @@ antes de uma correção posterior do nascimento (identidade e vigência dos
 direitos derivados); medir descoberta e projeção com volume e verificar
 progresso dos lotes com dados desconhecidos. Esta alteração isolada não encerra
 o item F08 nem a revisão integral.
+
+O teste nativo de demonstração em `c17e912344`, job `150460719876`, falhou
+nos dois casos já na abertura (403): a verificação comercial externa conhecia
+a base familiar, mas a persistência nativa não recebia seus fatos financeiros.
+As outras provas SQL desse job, incluindo a nova limpeza da fila de idade,
+passaram. A cadeia completa continuou vermelha pelas duas regressões novas.
+
+O leitor de dependência da demonstração agora inventaria seus perfis nativos
+em uma transação de leitura fechada. Consulta apenas os perfis com alocação
+financeira ativa, em lotes Auth de até 100, sob o mesmo relógio físico do
+responsável. Todos os RPCs terminam antes da próxima transação, inclusive em
+falha parcial. A abertura, associação de outro contexto, leitura, emissão de
+chave e commit recebem o mesmo snapshot. Não há cache por conta, perfil ou aba.
+O SQL de cobertura também lê os perfis em lotes, filtrados pela biblioteca.
+
+Os prazos apresentados pela demonstração usam o período comercial, separado
+do prazo de execução de dois segundos. A prova com correção para o dia 80
+exige esse dia como limite de leitura/edição; a correção para o dia 10 exige
+consulta até o dia 100 e edição já encerrada no dia 50. A janela física
+continua limitando toda a operação. Os fluxos de avisos e GC ainda precisam
+receber o leitor preparado, e os casos de recibo anterior à correção continuam
+em aberto antes de qualquer promoção.

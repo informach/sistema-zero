@@ -420,15 +420,18 @@ export async function readAccessGrantEvidence(
 }
 
 /** Consulta em lote, com a mesma régua/decodificação de fontes, sem um SELECT por perfil. */
+export const ACCESS_EVIDENCE_PROFILE_BATCH_MAX = 200
 export async function readProfileGrantEvidenceBatchOn(
   executor: Database | AccessSourceTransaction,
   profileIds: readonly string[],
   beforeSql: () => Promise<void>,
   dependency?: FamilyDependencySnapshot,
+  resource: AccessSelection['resource'] | null = null,
 ) {
   const ids = [...new Set(profileIds.map((id) => IdentityUuidSchema.parse(id)))]
-  if (ids.length > 200) throw new Error('Lote de concessões excedido.')
-  const rows = await readGrantEvidenceBatchRows(executor, ids, null, beforeSql, dependency)
+  if (ids.length > ACCESS_EVIDENCE_PROFILE_BATCH_MAX)
+    throw new Error('Lote de concessões excedido.')
+  const rows = await readGrantEvidenceBatchRows(executor, ids, resource, beforeSql, dependency)
   const result = new Map(
     ids.map((id) => [
       id,

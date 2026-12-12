@@ -4,6 +4,7 @@ import type {
 } from '@sistemazero/core/activity-demos-list'
 import type { ActivityDemoCapabilities } from '@sistemazero/core/activity-guidance'
 import type { GrantEvidence } from '../access-rights/access-facts'
+import type { FamilyDependencySnapshot } from '../access-rights/family-dependency-snapshot'
 import type { OriginalWorkStart } from '../access-rights/work-start'
 import type { ActivityDemoRecord, ActivityDemoRevisionRecord } from '../activity-demos/demo'
 
@@ -42,6 +43,7 @@ export interface ActivityDemoStore<Tx = unknown> {
     profileId: string,
     libraryId: string,
     beforeSql: () => Promise<void>,
+    dependency?: FamilyDependencySnapshot,
   ): Promise<readonly GrantEvidence[]>
   recordStart(
     tx: Tx,
@@ -55,6 +57,7 @@ export interface ActivityDemoStore<Tx = unknown> {
     profileId: string,
     now: Date,
     beforeSql: () => Promise<void>,
+    dependency?: FamilyDependencySnapshot,
   ): Promise<ActivityDemoCapabilities>
   /** Idempotente: a demonstração da mesma conta, revisão e variante devolve a que já existe. */
   open(

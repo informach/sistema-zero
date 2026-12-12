@@ -4,6 +4,7 @@ import {
   OwnedActivityDemoPageSchema,
 } from '@sistemazero/core/activity-demos-list'
 import { and, asc, desc, eq, sql } from 'drizzle-orm'
+import type { FamilyDependencySnapshot } from '../../../domain/access-rights/family-dependency-snapshot'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
 import type {
   ActivityDemoRecord,
@@ -145,7 +146,13 @@ export class DrizzleActivityDemoRepository implements ActivityDemoStore<Tx> {
       .limit(1)
     return row ?? null
   }
-  async evidence(tx: Tx, profileId: string, libraryId: string, beforeSql: () => Promise<void>) {
+  async evidence(
+    tx: Tx,
+    profileId: string,
+    libraryId: string,
+    beforeSql: () => Promise<void>,
+    dependency?: FamilyDependencySnapshot,
+  ) {
     return readAccessGrantEvidence(
       tx,
       {
@@ -154,6 +161,7 @@ export class DrizzleActivityDemoRepository implements ActivityDemoStore<Tx> {
         action: 'start',
       },
       beforeSql,
+      dependency,
     )
   }
   recordStart: ActivityDemoStore<Tx>['recordStart'] = insertDemoWorkStart

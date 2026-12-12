@@ -66,7 +66,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('adult demo original source continuity
         operationId: randomUUID(),
         revisionId: published.activity.revision.id,
       })
-      expect(opened.status).toBe(200)
+      expect(opened.status, JSON.stringify(opened.body)).toBe(200)
       const demo = GuardianActivityDemoSchema.parse(opened.body)
       h.state.familyDependency.set(kid.profileId, {
         profileAgeVersion: 2,
@@ -74,7 +74,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('adult demo original source continuity
       })
       h.setNow(new Date(started + 50 * DAY))
       const read = await h.call(h.parentHeaders(parent), 'GET', `${base}/${demo.demoId}`)
-      expect(read.status).toBe(200)
+      expect(read.status, JSON.stringify(read.body)).toBe(200)
       expect(GuardianActivityDemoSchema.parse(read.body).capabilities).toMatchObject(
         correctedDays === 10
           ? {
@@ -88,6 +88,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('adult demo original source continuity
               canEdit: true,
               canRead: true,
               lastCoverageEnd: null,
+              editUntil: new Date(started + 80 * DAY).toISOString(),
+              readUntil: new Date(started + 80 * DAY).toISOString(),
             },
       )
     })

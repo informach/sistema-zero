@@ -50,6 +50,10 @@ export class CurrentActivityGuardian {
     this.assertCurrent()
     return this.#window.remainingMs()
   }
+  get authorityWindow() {
+    this.assertCurrent()
+    return this.#window
+  }
 
   assertCurrent = () => {
     if (this.#closed) throw new ParentAuthorityUnavailableError()

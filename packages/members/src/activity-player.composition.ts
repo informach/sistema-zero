@@ -28,6 +28,7 @@ import { SharedLearningService } from './application/shared-learning/shared-lear
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-authorization.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
+import { createCurrentDemoDependency } from './family-dependency.composition'
 import { createActivityDemoNoticeHttpGateway } from './infrastructure/gateways/activity-demo-notice-http.gateway'
 import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
@@ -58,6 +59,8 @@ export function createActivityPlayer(input: {
     GATEWAY_URL?: string
     MEMBERS_HMAC_SECRET?: string
     COMMUNITY_URL?: string
+    AUTH_BASE_URL?: string
+    AUTH_INTERNAL_TOKEN?: string
   }>
   clock: () => Date
   logger: Logger
@@ -150,6 +153,7 @@ export function createActivityPlayer(input: {
   })
   // "Experimentar como adulto": agregado próprio, sem tentativa, evidência nem conclusão.
   const demos = new ActivityDemoService({
+    dependency: createCurrentDemoDependency(input),
     privateObjects,
     continuity: input.continuity,
     demos: new DrizzleActivityDemoRepository(),
