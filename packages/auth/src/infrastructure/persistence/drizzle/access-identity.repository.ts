@@ -160,8 +160,8 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
         ['manage', 'mediate'].includes(request.action)
       )
         return result()
-      // A mesma fonte RR e limitada do armazenamento confirma estudo por aparelho ou
-      // titularidade na sessão regular. Nenhum contexto Kids ou guarda é fabricado.
+      // Esta finalidade legada aceita somente estudo por aparelho. A sessão regular do titular
+      // usa a fonte owned_learning_profile; não pode ser reapresentada como autorização Kids.
       const scope = await this.learners.read({
         userId: actor.actorId,
         profileId: request.profileId,

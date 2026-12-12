@@ -2088,7 +2088,7 @@ describe.skipIf(!url)(
       })
     })
 
-    test('escopo de recurso reconhece o titular regular após25 sem usar guarda ou liberar outra identidade', async () => {
+    test('escopo legado de estudo recusa sessão regular; a fonte própria preserva identidade após25', async () => {
       const s = await setup()
       await s.repository.claim(s.owner, s.claim)
       const db = fixture.connection.db
@@ -2098,8 +2098,7 @@ describe.skipIf(!url)(
         profileId: s.profile.id,
         sessionId: s.owner.sessionId,
       }
-      const scope = await storage.read(carrier)
-      if (scope.state !== 'resolved') throw new Error('Identidade própria ausente.')
+      expect(await storage.read(carrier)).toMatchObject({ state: 'denied' })
       const [profile] = await db.select().from(profiles).where(eq(profiles.id, s.profile.id))
       if (!profile?.familyId) throw new Error('Família sintética ausente.')
       await db
@@ -2112,18 +2111,30 @@ describe.skipIf(!url)(
         .set({ birthDate: `${Number(today.slice(0, 4)) - 25}${today.slice(4)}` })
         .where(eq(profiles.id, s.profile.id))
       const access = new DrizzleAccessIdentityRepository(db, storage)
+      const ownership = await new DrizzleOwnedLearningProfileRepository(db, () => new Date()).read({
+        purpose: 'own_learning_profile',
+        actor: carrier,
+      })
+      if (ownership.state !== 'resolved') throw new Error('Titularidade própria ausente.')
       const request = {
-        actor: scope.verifiedActor,
+        // Coordenadas declaradas não transformam a sessão regular em autorização Kids.
+        actor: {
+          kind: 'learner' as const,
+          actorId: carrier.userId,
+          sessionId: carrier.sessionId,
+          effectiveProfileId: carrier.profileId,
+          familyId: profile.familyId,
+          supportCaseId: null,
+          authorizationVersion: ownership.ownershipVersion,
+        },
         profileId: s.profile.id,
         action: 'read' as const,
       }
       expect(await access.scope(request, new Date())).toMatchObject({
-        actorAllowed: true,
-        admission: 'ready',
-        authorizationVersion: 1,
+        actorAllowed: false,
       })
       expect(await access.scope({ ...request, action: 'edit' }, new Date())).toMatchObject({
-        actorAllowed: true,
+        actorAllowed: false,
       })
       for (const action of ['manage', 'mediate'] as const)
         expect(await access.scope({ ...request, action }, new Date())).toMatchObject({
@@ -2399,7 +2410,9 @@ describe.skipIf(!url)(
           ageVersion: profile.ageVersion + 1,
         })
         .where(eq(profiles.id, s.profile.id))
-      expect(await ownProfile.read(regularActor)).toBeNull()
+      expect(await rejectionOf(() => ownProfile.read(regularActor))).toMatchObject({
+        code: 'STUDY_ACCESS_REQUIRED',
+      })
       expect(
         await new DrizzleOwnedLearningProfileRepository(
           fixture.connection.db,

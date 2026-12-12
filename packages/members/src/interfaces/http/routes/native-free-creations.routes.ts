@@ -47,7 +47,7 @@ function decode<T extends { actor: LearningDeliveryActor }>(
 ): T {
   const parsed = schema.safeParse(body)
   if (!parsed.success) throw new ValidationError('Comando privado de criação inválido.')
-  if (parsed.data.actor.kind !== (kind === 'learner' ? 'learner_profile' : 'adult_account'))
+  if ((parsed.data.actor.kind === 'learner_profile') !== (kind === 'learner'))
     throw new ValidationError('O ator não corresponde ao caminho da criação.')
   return parsed.data
 }

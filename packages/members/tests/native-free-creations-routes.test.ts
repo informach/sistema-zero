@@ -58,6 +58,34 @@ function fixture(realServer = false) {
 }
 const selection = { tool: 'studio', catalogAudience: 'kids' }
 
+test('a rota adulta aceita o perfil próprio e devolve o mesmo sujeito histórico; a rota Kids o recusa', async () => {
+  const f = fixture(),
+    actor = {
+      kind: 'owned_learner_profile',
+      accountId: NATIVE_FREE_ID,
+      profileId: '22222222-2222-4222-8222-222222222222',
+      sessionId: '33333333-3333-4333-8333-333333333333',
+      sessionExpiresAt: '2026-12-03T13:00:00.000Z',
+    },
+    body = {
+      actor,
+      input: {
+        resource: { kind: 'free_tool', tool: 'studio' },
+        operation: 'inspect',
+        catalogAudience: 'adult',
+      },
+    }
+  const response = await f.send('inspect', body, 'adult')
+  expect(response.status).toBe(200)
+  expect(await response.json()).toMatchObject({
+    readReceipt: {
+      request: { actor },
+      identity: { kind: 'learner_profile', profileId: actor.profileId },
+    },
+  })
+  expect((await f.send('inspect', body, 'learner')).status).toBe(400)
+})
+
 test('private controller dispatches every operation in both exact namespaces and converts the metadata date', async () => {
   const f = fixture()
   const cases: [string, unknown][] = [

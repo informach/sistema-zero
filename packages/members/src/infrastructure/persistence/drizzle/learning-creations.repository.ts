@@ -57,7 +57,7 @@ class QualifiedLearningCreationsRepository<Context>
       owner: learningSubjectCoordinates(window.identity),
       audience: learningAudience(window.identity.kind),
       at: window.started,
-      namespace: context.kind,
+      namespace: window.identity.kind,
     }
   }
   list(

@@ -127,10 +127,13 @@ export function nativeFreeTransportFixture() {
       ...receipt,
       request,
       identity:
-        request.actor.kind === 'learner_profile'
+        request.actor.kind !== 'adult_account'
           ? {
               kind: 'learner_profile',
-              profileId: request.actor.actor.profileId,
+              profileId:
+                request.actor.kind === 'learner_profile'
+                  ? request.actor.actor.profileId
+                  : request.actor.profileId,
               creatorAccountSnapshotId: OTHER_ID,
             }
           : { kind: 'adult_account', accountId: request.actor.accountId },
