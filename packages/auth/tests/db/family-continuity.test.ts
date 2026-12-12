@@ -249,8 +249,10 @@ describe.skipIf(!url)(
       expect(proof.identity).toEqual({
         kind: 'learner_profile',
         profileId: s.profile.id,
-        creatorAccountSnapshotId: s.parent.userId,
+        creatorAccountSnapshotId: s.profile.creator.id,
       })
+      expect(proof.identity.creatorAccountSnapshotId).not.toBe(s.owner.userId)
+      expect(proof.identity.creatorAccountSnapshotId).not.toBe(s.parent.userId)
       expect(proof.session.accountId).toBe(s.owner.userId)
       expect(proof.profileAgeVersion).toBe(8)
       expect(proof.ownershipVersion).toBe(1)
