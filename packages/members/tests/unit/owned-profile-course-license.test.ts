@@ -4,7 +4,10 @@ import { randomUUID } from 'node:crypto'
 import type { ResourceRef } from '@sistemazero/core/access-rights'
 import type { GrantEvidence } from '../../src/domain/access-rights/access-facts'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
-import { ownedProfileCourseLicenseCoverage } from '../../src/domain/learning/owned-profile-course-license'
+import {
+  OwnedProfileCourseLicenseSnapshot,
+  ownedProfileCourseLicenseCoverage,
+} from '../../src/domain/learning/owned-profile-course-license'
 
 const profileId = randomUUID(),
   familyId = randomUUID(),
@@ -136,4 +139,44 @@ test('fonte independente positiva conserva acesso quando a dependência está in
   expect(
     ownedProfileCourseLicenseCoverage(profileId, course, [unknown, direct(resource)], at).state,
   ).toBe('covered')
+})
+
+test('catálogo do perfil projeta muitos cursos, preserva a compra direta arquivada e respeita o corte', () => {
+  const archived = { ...course, status: 'archived' as const },
+    snapshot = OwnedProfileCourseLicenseSnapshot.capture(profileId, [
+      allocated(),
+      direct({ kind: 'course', courseId: archived.id }),
+    ]),
+    published = Array.from({ length: 10_000 }, () => ({ ...course, id: randomUUID() }))
+  if (!snapshot) throw new Error('Inventário declarado inválido.')
+  const projection = snapshot.projectCourses(
+    [
+      ...published,
+      archived,
+      { ...course, id: randomUUID(), modality: 'live' },
+      { ...course, id: randomUUID(), destination: 'escola' },
+    ],
+    at,
+  )
+  expect([...projection.values()].filter((item) => item.state === 'covered')).toHaveLength(10_001)
+  expect(projection.get(published[0]?.id ?? '')).toMatchObject({
+    state: 'covered',
+    period: { endsAt: cutoff },
+  })
+  expect(
+    snapshot.projectCourses(published.slice(0, 1), new Date(cutoff)).get(published[0]?.id ?? '')
+      ?.state,
+  ).toBe('unavailable')
+})
+
+test('catálogo não publica uma fonte incerta e mantém a licença independente positiva', () => {
+  const unknown: GrantEvidence = { ...allocated(), familyDependency: { state: 'unavailable' } },
+    snapshot = OwnedProfileCourseLicenseSnapshot.capture(profileId, [unknown, direct(resource)])
+  expect(snapshot?.projectCourses([course], at).get(course.id)?.state).toBe('covered')
+  expect(
+    OwnedProfileCourseLicenseSnapshot.capture(profileId, [unknown])
+      ?.projectCourses([course], at)
+      .get(course.id)?.state,
+  ).toBe('unavailable')
+  expect(OwnedProfileCourseLicenseSnapshot.capture(profileId, [unknown, unknown])).toBeNull()
 })

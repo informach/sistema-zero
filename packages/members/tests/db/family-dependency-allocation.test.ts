@@ -1160,6 +1160,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         { userId: profileId, accountId: owner, regularSessionId: sessionId, privileged: false },
         currentCatalog.context,
         currentCatalog,
+        currentCatalog,
       )
       expect(catalog?.project([course]).courses.has(courseId)).toBe(true)
       const reward = () => {

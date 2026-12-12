@@ -160,7 +160,12 @@ export class LearnerCoursesService {
     assertCurrent()
     const family =
       !child && !commercialExempt && this.deps.adultFamily
-        ? await this.deps.adultFamily.catalog(request.actor, own.context, { assertCurrent })
+        ? await this.deps.adultFamily.catalog(
+            request.actor,
+            own.context,
+            { assertCurrent },
+            own.captured,
+          )
         : null
     assertCurrent()
     const profileLicense = recorded?.profileLicense

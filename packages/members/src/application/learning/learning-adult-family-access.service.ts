@@ -4,6 +4,7 @@ import type { AccountSessionLearningStorageContext } from '@sistemazero/core/lea
 import type { FamilyAdultLicenseSelection } from '../../domain/access-rights/family-adult-license'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
 import { courseServesSession, isSchoolCourse } from '../../domain/course/course-distribution'
+import type { LearningCourseLicenseCoverage } from '../../domain/learning/learning-course-period'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { FamilyAdultLicenseReader } from '../../domain/ports/family-adult-license-reader.port'
 import type { CapturedLearningStorage } from '../../domain/ports/learning-storage-provider.port'
@@ -133,15 +134,30 @@ export class LearningAdultFamilyAccessService {
     actor: LearningExecutionActor,
     context: AccountSessionLearningStorageContext,
     original: { assertCurrent(): number },
+    captured?: CapturedLearningStorage,
   ) {
+    if (context.kind === 'owned_learner_profile' && this.deps.profiles && !captured)
+      throw new LearningIdentityUnavailableError()
+    const profile =
+      context.kind === 'owned_learner_profile' && captured && this.deps.profiles
+        ? await this.deps.profiles.capture(captured)
+        : null
     const current = await this.current(actor, context, original)
     if (!current) return null
     const snapshot = await this.deps.licenses.capture(current.membership, current.at)
-    current.at()
+    const at = () => {
+      original.assertCurrent()
+      profile?.assertCurrent()
+      return current.at()
+    }
+    at()
     return {
-      directCourseIds: snapshot.directCourseIds,
-      hasCatalogResource: snapshot.hasCatalogResource,
-      assertCurrent: current.at,
+      directCourseIds: [
+        ...new Set([...snapshot.directCourseIds, ...(profile?.snapshot.directCourseIds ?? [])]),
+      ],
+      hasCatalogResource:
+        snapshot.hasCatalogResource || !!profile?.snapshot.includesPublishedCourses,
+      assertCurrent: at,
       project: (courses: readonly Course[]) => {
         const eligible = courses.filter(
             (course) =>
@@ -150,13 +166,31 @@ export class LearningAdultFamilyAccessService {
               !isSchoolCourse(course) &&
               (!actor.session || courseServesSession(course, actor.session)),
           ),
-          projection = snapshot.projectCourses(current.accountId, eligible, new Date(current.at()))
+          instant = new Date(at()),
+          owned = profile?.snapshot.projectCourses(eligible, instant),
+          projection = snapshot.projectCourses(
+            current.accountId,
+            eligible.filter((course) => owned?.get(course.id)?.state !== 'covered'),
+            instant,
+          )
         if (projection.state === 'unavailable') throw new LearningIdentityUnavailableError()
-        let end = Date.parse(current.membership.window.validUntil)
-        for (const coverage of projection.courses.values())
+        const result = new Map<
+          string,
+          Extract<LearningCourseLicenseCoverage, { state: 'covered' }>
+        >(projection.courses)
+        for (const [id, coverage] of owned ?? []) {
+          if (coverage.state === 'covered') result.set(id, coverage)
+          else if (coverage.state === 'unavailable' && !result.has(id))
+            throw new LearningIdentityUnavailableError()
+        }
+        let end = Math.min(
+          Date.parse(current.membership.window.validUntil),
+          profile?.validUntil ?? Infinity,
+        )
+        for (const coverage of result.values())
           if (coverage.validUntil !== null) end = Math.min(end, coverage.validUntil)
-        if (current.at() >= end) throw new LearningIdentityUnavailableError()
-        return { courses: projection.courses, validUntil: end }
+        if (at() >= end) throw new LearningIdentityUnavailableError()
+        return { courses: result, validUntil: end }
       },
     }
   }
