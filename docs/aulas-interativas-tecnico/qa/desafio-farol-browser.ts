@@ -74,6 +74,7 @@ writeFileSync(
     html: p.files['index.html'],
     css: p.files['style.css'],
     js: instrumentCheckScript(js, scope),
+    checkScope: scope,
     extensionScripts: [gameTwoDRuntime],
     assets: Object.fromEntries(assets.map((a) => [a.name, a.dataUrl])),
     assetsMeta: assetMetaManifest(assets),

@@ -1,3 +1,5 @@
+import { isJavaScriptIdentifier } from '@sistemazero/core/studio/javascript-identifiers'
+
 /**
  * Normalização de identificadores JS — compartilhada entre o gerador de código
  * (`expr.ts`/`js.ts`) e a camada de blocos (`paramsMutator.ts`), para que o
@@ -62,13 +64,11 @@ const JS_RESERVED_WORDS = new Set([
  * cada caractere fora de `[A-Za-z0-9_$]` por `_` (que mutilava o nome a cada
  * geração Blocos→Código).
  */
-const VALID_JS_IDENTIFIER = /^[\p{ID_Start}$_][\p{ID_Continue}$]*$/u
-
 export function normalizeIdentifier(name: string): string {
   // Nome já é um identificador JS válido (mesmo com letras acentuadas): mantém
   // como está, só evita colidir com palavra reservada. Sem este atalho, um nome
   // pt-BR perfeitamente legal como `número` virava `n_mero`.
-  if (VALID_JS_IDENTIFIER.test(name)) {
+  if (isJavaScriptIdentifier(name)) {
     return JS_RESERVED_WORDS.has(name) ? `${name}_` : name
   }
   // Nome genuinamente inválido: colapsa caracteres ilegais, prefixa dígito

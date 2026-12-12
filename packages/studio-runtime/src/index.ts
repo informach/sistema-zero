@@ -93,6 +93,17 @@ import {
   handlePythonRequest,
   isPythonInternalPath,
 } from './python-requests'
+import {
+  handlePythonSdkRequest,
+  isPythonSdkPath,
+  type PythonSdkJobNamespace,
+} from './python-sdk-requests'
+import {
+  handlePythonSourceRequest,
+  isPythonSourcePath,
+  type PythonSourceJobNamespace,
+} from './python-source-requests'
+import { fetchWithRuntimeTokens, isRuntimeAuthorized, runtimeTokens } from './runtime-auth'
 
 export class ProBuildSandbox extends Sandbox {
   enableInternet = false
@@ -127,6 +138,8 @@ export interface Env {
   ThreeDCheckSandbox?: DurableObjectNamespace<ThreeDCheckSandbox>
   BUILD_RATE_LIMITER: RateLimitBinding
   INTERNAL_TOKEN: string
+  /** Temporary second key; remove after all callers retire their previous deployment. */
+  INTERNAL_TOKEN_NEXT?: string
   PRO_ARTIFACTS: PublicationBucket
   PUBLICATION_AUTHORIZATION_URL?: string
   PUBLICATION_AUTHORIZATION_ADULT_URL?: string
@@ -139,6 +152,8 @@ export interface Env {
   PYTHON_UPLOAD_RATE_LIMITER?: RateLimitBinding
   /** Separate coordinator; its persistent cancellation/alarm never overrides Sandbox lifecycle. */
   PythonInspectionJobs?: PythonInspectionJobNamespace
+  PythonSourceAnalysisJobs?: PythonSourceJobNamespace
+  PythonSdkCurationJobs?: PythonSdkJobNamespace
   /** Trusted fixed launcher is served from an origin distinct from every embedding application. */
   STUDIO_PYTHON_PREVIEW_ORIGIN?: string
   /** Origens do editor que podem embutir a casca da prévia do Clássico; vazio = rota desligada. */
@@ -155,7 +170,12 @@ export function createStudioRuntimeHandler(
 ): ExportedHandler<Env> {
   const pythonRegistry = createPythonRuntimeConfigurationLoader()
   let authorization:
-    | { endpointsKey: string; token: string; check: (playId: string) => Promise<boolean> }
+    | {
+        endpointsKey: string
+        token: string
+        nextToken?: string
+        check: (playId: string) => Promise<boolean>
+      }
     | undefined
   return {
     async scheduled(_event, env, ctx) {
@@ -174,13 +194,17 @@ export function createStudioRuntimeHandler(
       for (const cleanupURL of [env.PUBLICATION_CLEANUP_URL, env.PUBLICATION_CLEANUP_ADULT_URL]) {
         if (!cleanupURL || !env.INTERNAL_TOKEN) continue
         ctx.waitUntil(
-          fetch(cleanupURL, {
-            method: 'POST',
-            // Never follow a redirect carrying the service credential; Workers supports manual.
-            redirect: 'manual',
-            headers: { Authorization: `Bearer ${env.INTERNAL_TOKEN}` },
-            signal: AbortSignal.timeout(60_000),
-          }).then(async (response) => {
+          fetchWithRuntimeTokens(
+            cleanupURL,
+            {
+              method: 'POST',
+              // Never follow a redirect carrying the service credential; Workers supports manual.
+              redirect: 'manual',
+              headers: { Authorization: `Bearer ${env.INTERNAL_TOKEN}` },
+              signal: AbortSignal.timeout(60_000),
+            },
+            runtimeTokens(env.INTERNAL_TOKEN, env.INTERNAL_TOKEN_NEXT),
+          ).then(async (response) => {
             await response.body?.cancel()
             if (!response.ok)
               throw new Error(`Publication cleanup pending (${response.status}): ${cleanupURL}`)
@@ -193,7 +217,7 @@ export function createStudioRuntimeHandler(
         }),
       )
     },
-    async fetch(request: Request, env: Env): Promise<Response> {
+    async fetch(request: Request, env: Env, context?: ExecutionContext): Promise<Response> {
       const url = new URL(request.url)
       const classicShell = serveClassicShell(request, env.STUDIO_CLASSIC_SHELL_PARENT_ORIGINS)
       if (classicShell) return classicShell
@@ -282,8 +306,80 @@ export function createStudioRuntimeHandler(
       }
       if (isPythonInternalPath(url.pathname)) {
         // Authentication precedes reading either JSON metadata or learner binary streams.
-        if (!isAuthorized(request, env.INTERNAL_TOKEN))
+        if (!isRuntimeAuthorized(request, env.INTERNAL_TOKEN, env.INTERNAL_TOKEN_NEXT))
           return json({ ok: false, code: 'INVALID_REQUEST', message: 'Não autorizado.' }, 401)
+        if (isPythonSdkPath(url.pathname)) {
+          const jobs = env.PythonSdkCurationJobs,
+            upload = env.PYTHON_UPLOAD_RATE_LIMITER,
+            limit = env.BUILD_RATE_LIMITER,
+            token = env.INTERNAL_TOKEN,
+            configuration = env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256,
+            bucket = env.PRO_ARTIFACTS
+          if (!jobs || !upload || !context)
+            return Response.json(
+              { ok: false, code: 'PYTHON_SDK_CURATION_UNAVAILABLE' },
+              {
+                status: 503,
+                headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+              },
+            )
+          return handlePythonSdkRequest(request, {
+            jobs,
+            assertCurrent() {
+              if (
+                env.PythonSdkCurationJobs !== jobs ||
+                env.PYTHON_UPLOAD_RATE_LIMITER !== upload ||
+                env.BUILD_RATE_LIMITER !== limit ||
+                env.INTERNAL_TOKEN !== token ||
+                env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256 !== configuration ||
+                env.PRO_ARTIFACTS !== bucket
+              )
+                throw new Error('Configuração da curadoria mudou.')
+            },
+            async limit(owner, kind) {
+              return (
+                await (kind === 'job' ? limit : upload).limit({
+                  key: `python-sdk-${kind}-${owner}`,
+                })
+              ).success
+            },
+            waitUntil: (work) => context.waitUntil(work),
+          })
+        }
+        if (isPythonSourcePath(url.pathname)) {
+          const sourceJobs = env.PythonSourceAnalysisJobs,
+            uploadLimiter = env.PYTHON_UPLOAD_RATE_LIMITER,
+            jobLimiter = env.BUILD_RATE_LIMITER,
+            token = env.INTERNAL_TOKEN
+          if (!sourceJobs || !uploadLimiter || !context)
+            return Response.json(
+              { ok: false, code: 'PYTHON_SOURCE_ANALYSIS_UNAVAILABLE' },
+              {
+                status: 503,
+                headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+              },
+            )
+          return handlePythonSourceRequest(request, {
+            jobs: sourceJobs,
+            assertCurrent() {
+              if (
+                env.INTERNAL_TOKEN !== token ||
+                env.PythonSourceAnalysisJobs !== sourceJobs ||
+                env.PYTHON_UPLOAD_RATE_LIMITER !== uploadLimiter ||
+                env.BUILD_RATE_LIMITER !== jobLimiter
+              )
+                throw new Error('O proprietário da análise mudou.')
+            },
+            async limit(owner, kind) {
+              return (
+                await (kind === 'job' ? jobLimiter : uploadLimiter).limit({
+                  key: `python-source-${kind}-${owner}`,
+                })
+              ).success
+            },
+            waitUntil: (pending) => context.waitUntil(pending),
+          })
+        }
         const configuration = env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256
         const bucket = env.PYTHON_INPUTS
         const uploadLimiter = env.PYTHON_UPLOAD_RATE_LIMITER
@@ -452,12 +548,19 @@ export function createStudioRuntimeHandler(
         if (
           !authorization ||
           authorization.endpointsKey !== endpointsKey ||
-          authorization.token !== env.INTERNAL_TOKEN
+          authorization.token !== env.INTERNAL_TOKEN ||
+          authorization.nextToken !== env.INTERNAL_TOKEN_NEXT
         ) {
           authorization = {
             endpointsKey,
             token: env.INTERNAL_TOKEN,
-            check: createPublicationAuthorizer(authorizationEndpoints, env.INTERNAL_TOKEN),
+            nextToken: env.INTERNAL_TOKEN_NEXT,
+            check: createPublicationAuthorizer(
+              authorizationEndpoints,
+              env.INTERNAL_TOKEN,
+              fetch,
+              env.INTERNAL_TOKEN_NEXT,
+            ),
           }
         }
         try {
@@ -484,7 +587,7 @@ export function createStudioRuntimeHandler(
       ) {
         return json({ ok: false, code: 'INVALID_REQUEST', message: 'Rota não encontrada.' }, 404)
       }
-      if (!isAuthorized(request, env.INTERNAL_TOKEN)) {
+      if (!isRuntimeAuthorized(request, env.INTERNAL_TOKEN, env.INTERNAL_TOKEN_NEXT)) {
         return json({ ok: false, code: 'INVALID_REQUEST', message: 'Não autorizado.' }, 401)
       }
 
@@ -1197,18 +1300,6 @@ function checkJson(body: ProjectCheckResponse, status = 200): Response {
 function capOutput(output: string): string {
   const limit = 20_000
   return output.length <= limit ? output : `${output.slice(0, limit)}\n… saída reduzida`
-}
-
-function isAuthorized(request: Request, expected: string): boolean {
-  if (!expected) return false
-  const header = request.headers.get('authorization') ?? ''
-  const provided = header.startsWith('Bearer ') ? header.slice(7) : ''
-  if (provided.length !== expected.length) return false
-  let different = 0
-  for (let index = 0; index < expected.length; index += 1) {
-    different |= provided.charCodeAt(index) ^ expected.charCodeAt(index)
-  }
-  return different === 0
 }
 
 function json(

@@ -1,0 +1,42 @@
+name: Objetivos — conciliação isolada da staging
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - .github/workflows/objectives-integration.yml
+      - scripts/ci/objectives-integration-preflight.py
+      - scripts/ci/objectives-integration-preflight.test.py
+  workflow_dispatch:
+    inputs:
+      staging_sha:
+        description: 'Commit completo da staging a revisar; nunca publica nem altera branches'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: objectives-integration-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      STAGING_SHA: ${{ inputs.staging_sha || 'a395dd944bf2a063a5173c517fce477043789251' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Conferir o relatório contra merges Git reais descartáveis
+        run: python -I -B scripts/ci/objectives-integration-preflight.test.py
+      - name: Diagnosticar os commits fixados sem mudar índice, arquivos ou branches
+        run: python -I -B scripts/ci/objectives-integration-preflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-integration-${{ github.sha }}
+          path: output/objectives-integration-preflight/
+          if-no-files-found: warn
+          retention-days: 3

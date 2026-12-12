@@ -8,9 +8,12 @@ import {
 } from '@sistemazero/core/learning'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import {
+  bindPythonMissionRequest,
   pythonMissionRecipe,
   pythonMissionRequest,
+  verifyPythonMissionRequest,
 } from '@sistemazero/core/studio/python-mission-execution'
+import { verifyPythonMissionSelection } from '@sistemazero/core/studio/python-mission-selection'
 import { verifyStudioPythonPlaytestReport } from '@sistemazero/core/studio/python-playtest'
 import { studioPythonLogicalFiles } from '@sistemazero/core/studio/python-runtime-distribution'
 import { pythonFrameContentSecurityPolicy } from '@sistemazero/core/studio/python-runtime-policy'
@@ -86,6 +89,7 @@ const release = await createStudioRuntimeRelease({
   extensions: [
     { id: 'python-turtle', versions: ['1.0.0'] },
     { id: 'python-pgzero', versions: ['1.0.0'] },
+    { id: 'python-pygame', versions: ['1.0.0'] },
     { id: 'python-raylib-2d', versions: ['1.0.0'] },
     { id: 'python-raylib-3d', versions: ['1.0.0'] },
   ],
@@ -118,6 +122,7 @@ const cases: {
   extension?: string
   asset?: boolean
   extraFiles?: Record<string, string>
+  resolved?: { name: string; module?: string; file?: string }
 }[] = [
   {
     name: 'function-input',
@@ -344,6 +349,162 @@ const cases: {
     asset: true,
   })),
 ]
+// The same canonical runner/judge must accept renamed selectors and still reject wrong logic.
+for (const correct of [true, false]) {
+  cases.push({
+    name: `resolved-value-${correct}`,
+    source: `minhas_moedas = ${correct ? 10 : 9}\n`,
+    objective: {
+      id: 'value',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: {
+          target: { kind: 'value', path: 'pontos_professor' },
+          compare: 'equals',
+          value: 10,
+        },
+      },
+    },
+    expected: correct,
+    resolved: { name: 'minhas_moedas' },
+  })
+  cases.push({
+    name: `resolved-function-${correct}`,
+    source: `def minha_conta(n):\n    return n ${correct ? '*' : '+'} 2\n`,
+    objective: {
+      id: 'function',
+      rule: {
+        type: 'functionReturns',
+        name: 'funcao_professor',
+        cases: [
+          { args: [3], expected: 6 },
+          { args: [-2], expected: -4 },
+        ],
+      },
+    },
+    expected: correct,
+    resolved: { name: 'minha_conta' },
+  })
+}
+cases.push(
+  {
+    name: 'resolved-function-missing',
+    source: 'minha_conta = 7\n',
+    objective: {
+      id: 'function',
+      rule: {
+        type: 'functionReturns',
+        name: 'funcao_professor',
+        cases: [{ args: [3], expected: 6 }],
+      },
+    },
+    expected: false,
+    resolved: { name: 'minha_conta' },
+  },
+  {
+    name: 'resolved-loaded-module',
+    source: 'import meus_calculos as jogo\n',
+    extraFiles: {
+      'meus_calculos.py':
+        'print("modulo carregado uma vez")\ndef minha_conta(n):\n    return n * 2\n',
+    },
+    objective: {
+      id: 'function',
+      rule: {
+        type: 'functionReturns',
+        name: 'funcao_professor',
+        module: 'professor.py',
+        cases: [
+          { args: [3], expected: 6 },
+          { args: [5], expected: 10 },
+        ],
+      },
+    },
+    expected: true,
+    resolved: { name: 'minha_conta', module: 'meus_calculos', file: 'meus_calculos.py' },
+  },
+  {
+    name: 'resolved-program-error',
+    source: 'raise ValueError("erro real do programa")\n',
+    objective: {
+      id: 'value',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: {
+          target: { kind: 'value', path: 'pontos_professor' },
+          compare: 'equals',
+          value: 10,
+        },
+      },
+    },
+    expected: false,
+    resolved: { name: 'minhas_moedas' },
+  },
+  {
+    name: 'resolved-unresponsive',
+    source: 'while True:\n    pass\n',
+    objective: {
+      id: 'value',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: {
+          target: { kind: 'value', path: 'pontos_professor' },
+          compare: 'equals',
+          value: 10,
+        },
+      },
+    },
+    expected: false,
+    resolved: { name: 'minhas_moedas' },
+  },
+)
+for (const original of cases.filter((item) =>
+  ['turtle-3', 'turtle--3', 'turtle-autonomous', 'pgzero--3', 'pgzero-3'].includes(item.name),
+)) {
+  cases.push({
+    ...original,
+    name: `resolved-${original.name}`,
+    source: original.source.replaceAll('heroi', 'meu_personagem'),
+    resolved: { name: 'meu_personagem' },
+  })
+}
+for (const speed of [3, -3])
+  cases.push({
+    name: `resolved-pygame-${speed}`,
+    source: `import pygame\npygame.init()\ntela = pygame.display.set_mode((320,240))\nrelogio = pygame.time.Clock()\nmeu_personagem = pygame.sprite.Sprite()\nmeu_personagem.image = pygame.Surface((8,8))\nmeu_personagem.image.fill("red")\nmeu_personagem.rect = meu_personagem.image.get_rect(center=(100,100))\ngrupo = pygame.sprite.Group(meu_personagem)\nwhile True:\n    for evento in pygame.event.get():\n        pass\n    if pygame.key.get_pressed()[pygame.K_UP]:\n        meu_personagem.rect.y += ${speed}\n    tela.fill("black")\n    grupo.draw(tela)\n    pygame.display.flip()\n    relogio.tick(60)\n`,
+    objective: { id: 'move', rule: motion },
+    expected: speed > 0,
+    extension: 'python-pygame',
+    resolved: { name: 'meu_personagem' },
+  })
+for (const original of cases.filter((item) =>
+  ['function-input', 'async-function'].includes(item.name),
+)) {
+  const oldName = original.name === 'function-input' ? 'ler' : 'dobro'
+  cases.push({
+    ...original,
+    name: `resolved-${original.name}`,
+    source: original.source.replaceAll(oldName, 'meu_calculo'),
+    resolved: { name: 'meu_calculo' },
+  })
+}
+cases.push({
+  name: 'resolved-function-exception',
+  source: 'def meu_calculo(n):\n    raise ValueError("erro da funcao")\n',
+  objective: {
+    id: 'function',
+    rule: {
+      type: 'functionReturns',
+      name: 'funcao_professor',
+      cases: [{ args: [3], expected: 6 }],
+    },
+  },
+  expected: false,
+  resolved: { name: 'meu_calculo' },
+})
 const selected = process.argv.find((arg) => arg.startsWith('--case='))?.slice(7)
 const group = process.argv.find((arg) => arg.startsWith('--group='))?.slice(8)
 assert.ok(!(selected && group), 'Select one case or one group')
@@ -426,7 +587,37 @@ for (const item of cases.filter(
     },
     [item.objective],
   )
-  const mission = pythonMissionRequest(plan)
+  const moduleFile = item.resolved?.file ?? 'main.py'
+  const selectedFile = projectFiles.find((file) => file.path === moduleFile)
+  assert.ok(selectedFile)
+  const address = {
+    path: [item.resolved?.name ?? 'unused'],
+    modules: [
+      { name: item.resolved?.module ?? '__main__', file: moduleFile, sha256: selectedFile.sha256 },
+    ],
+  }
+  const rule = item.objective.rule
+  const mission = item.resolved
+    ? bindPythonMissionRequest(plan, [
+        {
+          id: item.objective.id,
+          probe:
+            rule.type === 'functionReturns'
+              ? {
+                  type: 'projectFunctionReturns',
+                  id: item.objective.id,
+                  address,
+                  args: rule.cases.map((entry) => entry.args),
+                }
+              : {
+                  type:
+                    rule.expect.target.kind === 'spritePosition' ? 'projectSprite' : 'projectValue',
+                  address,
+                },
+        },
+      ])
+    : pythonMissionRequest(plan)
+  await verifyPythonMissionRequest(mission, snapshot)
   await writeFile(path.join(directory, 'project/main.py'), bytes)
   await writeFile(
     path.join(directory, 'python-mission-options.json'),
@@ -450,7 +641,7 @@ for (const item of cases.filter(
   const command = [
     'docker',
     'run',
-    '--rm',
+    // The host owns retirement in finally, after collecting UID1000 diagnostics.
     '--name',
     container,
     '--network',
@@ -497,6 +688,26 @@ for (const item of cases.filter(
       path.join(directory, 'process.json'),
       JSON.stringify({ command, exitCode, stdout, stderr }),
     )
+    // The phase journal belongs to production UID1000 with mode0600. Retrieve it
+    // through the sandbox byte boundary; keep the learner image's permissions intact.
+    const phaseCopy = Bun.spawn(
+      [
+        'docker',
+        'cp',
+        `${container}:/workspace/mission/python-mission-phase.json`,
+        path.join(directory, 'diagnostic-phase.json'),
+      ],
+      { windowsHide: true, stdout: 'pipe', stderr: 'pipe' },
+    )
+    const [phaseExit, phaseOutput, phaseError] = await Promise.all([
+      phaseCopy.exited,
+      new Response(phaseCopy.stdout).text(),
+      new Response(phaseCopy.stderr).text(),
+    ])
+    await writeFile(
+      path.join(directory, 'phase-copy.json'),
+      JSON.stringify({ copied: phaseExit === 0, stdout: phaseOutput, stderr: phaseError }),
+    )
     assert.equal(exitCode, 0, stdout + stderr)
     const raw = JSON.parse(
       await readFile(path.join(directory, 'python-mission-result.json'), 'utf8'),
@@ -510,9 +721,34 @@ for (const item of cases.filter(
       pythonMissionRecipe(mission.probes[0]!),
     )
     assert.equal(report.stopped, true)
+    verifyPythonMissionSelection(
+      mission.probes[0]!,
+      raw.executions[0].selection,
+      raw.mission.observations[0],
+      report,
+    )
+    if (item.name === 'resolved-loaded-module')
+      assert.equal(report.stdout.trim(), 'modulo carregado uma vez')
     await writeFile(
       path.join(directory, 'judge.json'),
       JSON.stringify({ expected: item.expected, results }),
+    )
+    await writeFile(
+      path.join(directory, 'receipt.json'),
+      JSON.stringify({
+        version: 1,
+        name: item.name,
+        image,
+        sdk: build.hash,
+        projectId: snapshot.projectId,
+        revision: snapshot.revision,
+        runId: report.runId,
+        expected: item.expected,
+        passed: results[0]?.passed,
+        stopped: report.stopped,
+        selected: Boolean(item.resolved),
+        proof: Boolean(raw.executions[0].selection),
+      }),
     )
     console.log(
       JSON.stringify({ name: item.name, expected: item.expected, results, evidence: directory }),

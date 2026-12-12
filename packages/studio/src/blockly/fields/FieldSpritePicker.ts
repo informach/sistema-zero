@@ -1,6 +1,7 @@
 import * as Blockly from 'blockly/core'
 import type { ProjectAsset } from '#core'
 import { SPRITE_DECL_BLOCKS } from './declaringBlocks'
+import { SPRITE_LOOP_BINDERS } from './symbolBindingContracts'
 
 /**
  * Campo Blockly de SPRITE: mostra o NOME do sprite (string) e, ao clicar, abre um
@@ -51,18 +52,6 @@ export function collectSprites(workspace: Blockly.Workspace | null | undefined):
  * campo está dentro dele (escopo por ancestral). Campos que aqui DECLARAM o nome
  * seguem `field_input` — só os consumidores viram seletor.
  */
-const SPRITE_LOOP_BINDERS: Record<string, string[]> = {
-  sz_g2d_for_each_in_group: ['ITEM'],
-  sz_g2d_on_group_click: ['ITEM'],
-  sz_g2d_on_touch_group: ['ITEM'],
-  sz_g2d_prune_offscreen: ['ITEM'],
-  sz_g2d_on_group_overlap: ['ANAME', 'BNAME'],
-  sz_g2d_on_sprite_group_overlap: ['ANAME'],
-  sz_g2d_on_enemy_defeated: ['ANAME'],
-  sz_g2d_on_enemy_shot_hit: ['ANAME'],
-  sz_g2d_on_enemy_hurt: ['ANAME'],
-  sz_g2d_on_enemy_beam_hit: ['ANAME'],
-}
 
 /**
  * Nomes de sprite LOCAIS em escopo no ponto do campo: sobe pelos blocos que

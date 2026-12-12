@@ -5,14 +5,20 @@ import { dirname, join, resolve, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import {
+  PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_PINTA_SCENE_MODULE_PATHS,
+  PYTHON_PUBLIC_NAMESPACE_FEATURE,
+  PYTHON_SOURCE_ANALYSIS_FEATURE,
   type StudioPythonRuntimeFeature,
 } from '@sistemazero/core/studio/python-runtime-features'
 import {
   createStudioRuntimeRelease,
   StudioRuntimeReleaseSchema,
 } from '@sistemazero/core/studio/runtime-catalog'
+import { StudioRuntimeSubjectSchema } from '@sistemazero/core/studio/runtime-subject'
+import { createStudioProjectPolicy } from '../../members/src/domain/studio/project-policy'
 import {
   prepareStudioAuthoringOptions,
   studioAuthoringChoices,
@@ -62,6 +68,7 @@ async function fixture(
     standalone: true,
     boot: true,
     playtest: true,
+    sourceAnalysis: features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE),
   })
   const directory = await mkdtemp(join(tmpdir(), 'sz-python-promotion-'))
   directories.push(directory)
@@ -134,6 +141,121 @@ async function fixture(
   }
   return { input, distribution, directory, storage }
 }
+
+const analysisFeatures = [
+  PYTHON_SOURCE_ANALYSIS_FEATURE,
+  PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+  PYTHON_PUBLIC_NAMESPACE_FEATURE,
+] as const
+
+test('private compiler promotion preserves the learner SDK and exposes no authoring choice', async () => {
+  const original = await fixture()
+  const browser = await preparePythonPromotion(original.input)
+  const compiler = await fixture('staging', analysisFeatures)
+  const plan = await preparePythonPromotion({
+    ...compiler.input,
+    purpose: 'source-analysis',
+    target: original.input.target,
+    release: {
+      profileId: 'python-objective-compiler',
+      releaseId: '2026-12-12-1',
+      capabilities: ['execute'],
+    },
+    baseline: browser.configuration,
+  })
+  expect(plan.configuration.worker.deployments[0]).toEqual(
+    browser.configuration.worker.deployments[0],
+  )
+  expect(plan.configuration.members.catalog.releases[0]).toEqual(browser.deployment.release)
+  expect(plan.configuration.members.releases[0]).toEqual(browser.configuration.members.releases[0])
+  expect(plan.configuration.members.releases[1]).toEqual({
+    runtime: {
+      profileId: plan.deployment.release.profileId,
+      releaseId: plan.deployment.release.releaseId,
+      manifestSha256: plan.deployment.release.manifestSha256,
+    },
+    status: 'active',
+    purpose: 'source-analysis',
+    proTemplateIds: [],
+    blockIds: [],
+    categoryIds: [],
+  })
+  const options = await prepareStudioAuthoringOptions({
+    legacyJavaScript: true,
+    catalog: plan.configuration.members,
+  })
+  const baseline = await prepareStudioAuthoringOptions({
+    legacyJavaScript: true,
+    catalog: browser.configuration.members,
+  })
+  for (const kind of ['classic', 'pro'] as const)
+    expect(studioAuthoringChoices(options, kind)).toEqual(studioAuthoringChoices(baseline, kind))
+  expect(plan.deployment.release.manifest.capabilities).toEqual(['execute'])
+  const serverPolicy = await createStudioProjectPolicy(plan.configuration.members)
+  const compilerRuntime = plan.configuration.members.releases[1]!.runtime
+  const forged = StudioRuntimeSubjectSchema.parse({
+    formatVersion: 3,
+    id: crypto.randomUUID(),
+    kind: 'classic',
+    mode: 'blocks',
+    programmingLanguage: 'python',
+    runtime: compilerRuntime,
+    installedExtensions: [],
+    requirements: '',
+    python: {
+      entrypoint: 'main.py',
+      dependencyLock: {
+        lockVersion: 1,
+        target: 'browser',
+        pythonVersion: '3.14.2',
+        runtimeManifestSha256: compilerRuntime.manifestSha256,
+        requirementsSha256: await sha256Hex(''),
+        packages: [],
+      },
+    },
+  })
+  expect(() =>
+    serverPolicy.resolve(forged, {
+      hostOperations: ['execute'],
+      grantedCapabilities: ['execute'],
+      curation: {},
+    }),
+  ).toThrow('compilador privado')
+})
+
+test('private compiler refuses authoring rights and incomplete analysis features', async () => {
+  const f = await fixture('staging', analysisFeatures)
+  const input = {
+    ...f.input,
+    purpose: 'source-analysis',
+    release: { ...f.input.release, profileId: 'python-objective-compiler' },
+  }
+  await expect(preparePythonPromotion(input)).rejects.toThrow()
+  const missing = await fixture()
+  await expect(
+    preparePythonPromotion({
+      ...input,
+      distribution: missing.input.distribution,
+      release: { ...input.release, capabilities: ['execute'] },
+    }),
+  ).rejects.toThrow()
+})
+
+test('private compiler cannot replace an existing public authoring profile', async () => {
+  const original = await fixture()
+  const browser = await preparePythonPromotion(original.input)
+  const compiler = await fixture('staging', analysisFeatures)
+  await expect(
+    preparePythonPromotion({
+      ...compiler.input,
+      purpose: 'source-analysis',
+      target: original.input.target,
+      release: { ...original.input.release, releaseId: '2026-12-12-1', capabilities: ['execute'] },
+      baseline: browser.configuration,
+    }),
+  ).rejects.toThrow()
+})
 
 test('offline plan is deterministic, binds distinct hashes and registers real Python categories', async () => {
   const f = await fixture()

@@ -39,6 +39,27 @@ const IGNORED_FILE =
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
+const AST_METADATA = new Set([
+  'loc',
+  'start',
+  'end',
+  'extra',
+  'comments',
+  'leadingComments',
+  'trailingComments',
+  'innerComments',
+  'errors',
+  'tokens',
+])
+
+/** Native parser AST children only; comments and source-location metadata never
+ * become executable syntax. Shared by literal concepts and scoped private roles. */
+export function javaScriptAstChildren(node: Readonly<Record<string, unknown>>) {
+  return Object.entries(node).filter(
+    ([key, child]) => !AST_METADATA.has(key) && (record(child) || Array.isArray(child)),
+  )
+}
+
 function pluginsFor(name: string): ParserPlugin[] {
   if (/\.tsx$/i.test(name)) return ['typescript', 'jsx']
   if (/\.[mc]?ts$/i.test(name)) return ['typescript']
@@ -219,23 +240,7 @@ export function collectCodeIdeas(files: readonly { name: string; code: string }[
           if (name === 'forEach' && member && !viaCall) loops++
         }
       }
-      for (const key in node) {
-        if (
-          key === 'loc' ||
-          key === 'start' ||
-          key === 'end' ||
-          key === 'extra' ||
-          key === 'comments' ||
-          key === 'leadingComments' ||
-          key === 'trailingComments' ||
-          key === 'innerComments' ||
-          key === 'errors' ||
-          key === 'tokens'
-        )
-          continue
-        const child = node[key]
-        if (record(child) || Array.isArray(child)) stack.push(child)
-      }
+      for (const [, child] of javaScriptAstChildren(node)) stack.push(child)
     }
   }
   return { loops, variables, functions, calls }

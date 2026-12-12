@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { waitForContainerImage } from './container-rollout.ts'
+import { runtimeBindingPlan, verifyRuntimeBindings } from './runtime-release-bindings.mjs'
 
 // Operational entry point: only the main-only GitHub workflow supplies credentials.
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -116,6 +117,9 @@ try {
   const expectedVars = target === 'staging' ? config.env.staging.vars : config.vars
   assert.equal(await latest(target), previous, 'Worker changed before deployment')
   const before = await version(target, previous)
+  const selected = target === 'staging' ? config.env.staging : config
+  const bindingPlan = runtimeBindingPlan(before.resources.bindings, selected, config.migrations)
+  receipt.plannedBindingAdditions = bindingPlan.additions
   assert(
     canonical(variables(before)) === canonical(expectedVars),
     'Active runtime configuration differs from reviewed source',
@@ -144,7 +148,6 @@ try {
   if (target === 'production') await applications('staging', imageRef, false)
   assert.equal(await latest(target), previous, 'Worker changed during the image push')
   if (target === 'production') assert.equal(await latest('staging'), previousStage)
-  const selected = target === 'staging' ? config.env.staging : config
   for (const container of selected.containers) container.image = imageRef
   config.keep_vars = true
   const temporary = `${root}.runtime-release.wrangler.jsonc`
@@ -162,10 +165,7 @@ try {
   await applications(target, imageRef, true)
   const after = await version(target, receipt.workerVersion)
   assert(canonical(variables(after)) === canonical(expectedVars), 'Runtime variables changed')
-  assert.deepEqual(
-    after.resources.bindings.toSorted((a, b) => a.name.localeCompare(b.name)),
-    before.resources.bindings.toSorted((a, b) => a.name.localeCompare(b.name)),
-  )
+  receipt.bindingAdditions = verifyRuntimeBindings(bindingPlan, after.resources.bindings)
   const url =
     target === 'staging'
       ? 'https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'

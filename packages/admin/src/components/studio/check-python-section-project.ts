@@ -10,7 +10,7 @@ import type { StudioAuthoringRuntimeScope } from './use-studio-authoring-runtime
 /** Same server checker as the learner gate. The Admin browser never decides correctness. */
 export async function checkPythonSectionProject(input: {
   project: unknown
-  referenceProject?: unknown
+  sectionId: string
   checks: readonly SectionPythonProjectCheck[]
   scope: StudioAuthoringRuntimeScope
   signal: AbortSignal
@@ -21,8 +21,7 @@ export async function checkPythonSectionProject(input: {
   const scope = structuredClone(input.scope),
     checks = structuredClone(input.checks)
   const project = copyStudioProjectJson(input.project)
-  const referenceProject =
-    input.referenceProject === undefined ? undefined : copyStudioProjectJson(input.referenceProject)
+  const sectionId = input.sectionId
   const assertOwnerCurrent = input.assertCurrent
   const assertCurrent = () => {
     signal.throwIfAborted()
@@ -37,7 +36,7 @@ export async function checkPythonSectionProject(input: {
           'POST',
           {
             project,
-            ...(referenceProject === undefined ? {} : { referenceProject }),
+            sectionId,
             checks,
             context: scope.context,
           },

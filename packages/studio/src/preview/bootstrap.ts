@@ -1,5 +1,7 @@
+import { parse } from '@babel/parser'
 import { isReservedProjectFileName, normalizeExtraFileName } from '#core'
 import type { ExtensionPermission } from '#extensions'
+import { buildCheckScopeBootstrap } from '../check/checkScopeBootstrap'
 import { escapeScriptContent, escapeStyleContent } from '../generators/escape'
 import { gameUiFontBootstrapScript, gameUiFontIdOrDefault } from '../official-extensions/gameUiFont'
 import { buildAssetsRuntime } from './assetsBridge'
@@ -34,6 +36,8 @@ export interface BuildPreviewDocInput {
   extensionScripts?: string[]
   /** Trusted opt-in diagnostics; initialized before extensions and any student HTML. */
   runtimeInspection?: boolean
+  /** Private host-owned observer nonce; never read from project metadata. */
+  checkScope?: string
   /** Arquivos extras criados pelo aluno (Fase 3). */
   extraFiles?: PreviewExtraFile[]
   /**
@@ -248,7 +252,7 @@ ${needsModules ? "Object.defineProperty(window.__SZSTUDIO_RUNTIME_INSPECTORS, 'g
   // continuam capturados pelo interceptor global. A detecção de module usa o JS
   // ORIGINAL (a guarda de loop não adiciona import/export); o conteúdo executado
   // é o instrumentado.
-  const jsNeedsModule = /^\s*(?:import|export)\b/m.test(input.js)
+  const jsNeedsModule = javaScriptNeedsModule(input.js)
   const instrumentedJs = instrumentLoops(input.js)
   // ⚠️ Em TODOS os caminhos o JS do aluno é emitido como script EXTERNO via
   // `data:text/javascript;base64,…`, NÃO inline. Motivo: inline o conteúdo
@@ -303,6 +307,9 @@ ${needsModules ? "Object.defineProperty(window.__SZSTUDIO_RUNTIME_INSPECTORS, 'g
     fetchAllowedOrigins: input.fetchAllowedOrigins,
   })
   const permissionGuardTag = permissionGuard ? trustedScriptTag(permissionGuard) : ''
+  const checkScopeTag = input.checkScope
+    ? trustedScriptTag(buildCheckScopeBootstrap(input.checkScope))
+    : ''
   const loopGuardTag = trustedScriptTag(buildLoopGuardRuntime(input.loopBudgetMs))
   // Guarda de modais (1st-party): limita a taxa de alert/confirm/prompt para uma
   // enxurrada não travar a aba — sem REMOVER a permissão (`alert` é bloco ensinado,
@@ -400,7 +407,7 @@ ${storageBridgeTag}
 ${snapshotBridgeTag}
 ${assetsBridgeTag}
 ${gameUiFontTag}
-${runtimeInspectorsTag}
+${runtimeInspectorsTag}${checkScopeTag ? `\n${checkScopeTag}` : ''}
 ${importmapTag}
 ${extScripts}
 ${styleTag}
@@ -583,4 +590,23 @@ function base64Encode(s: string): string {
   // biome-ignore lint/suspicious/noExplicitAny: API Node opcional
   const Buf = (globalThis as any).Buffer
   return Buf ? Buf.from(s, 'utf-8').toString('base64') : s
+}
+
+/** The native parser distinguishes static ESM syntax from strings/comments,
+ * including same-line exports and import.meta. Invalid code keeps its original
+ * syntax diagnostic; module selection never repairs or rewrites the program.
+ */
+export function javaScriptNeedsModule(source: string): boolean {
+  if (!/\b(?:import|export|await)\b/.test(source)) return false
+  try {
+    return (
+      parse(source, {
+        sourceType: 'unambiguous',
+        allowReturnOutsideFunction: true,
+        errorRecovery: true,
+      }).program.sourceType === 'module'
+    )
+  } catch {
+    return /^\s*(?:import|export)\b/m.test(source)
+  }
 }

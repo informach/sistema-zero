@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { createHash } from 'node:crypto'
-import { buildPreviewDoc, extensionImportUrls } from '../bootstrap'
+import { buildPreviewDoc, extensionImportUrls, javaScriptNeedsModule } from '../bootstrap'
 import { PREVIEW_INTERCEPTOR_SCRIPT } from '../interceptors'
 
 describe('buildPreviewDoc', () => {
@@ -613,4 +613,49 @@ describe('extensionImportUrls', () => {
       }),
     ).toEqual(['https://esm.sh/pacote', 'https://cdn.example.com/pacote@1.0.0/index.js'])
   })
+})
+
+it('initializes the private observer before student HTML and authorizes its exact hash', () => {
+  const scope = '__sz0123456789abcdef01234567'
+  const doc = buildPreviewDoc({
+    html: '<head><script>window.studentHeadStarted=true</script></head>',
+    css: '',
+    js: 'let Object=1',
+    checkScope: scope,
+  })
+  const bootstrap = [...doc.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].find((match) =>
+    match[2]?.includes(scope),
+  )
+  expect(bootstrap).toBeDefined()
+  const code = bootstrap?.[2] ?? ''
+  const learnerHead = [
+    ...doc.matchAll(/<script\b[^>]*\bsrc="data:text\/javascript;base64,([^"]+)"[^>]*><\/script>/g),
+  ].find((match) =>
+    Buffer.from(match[1] ?? '', 'base64')
+      .toString('utf8')
+      .includes('window.studentHeadStarted'),
+  )
+  expect(learnerHead).toBeDefined()
+  expect(doc.indexOf(code)).toBeLessThan(learnerHead?.index ?? -1)
+  const hash = createHash('sha256').update(code).digest('base64')
+  expect(doc.match(/script-src[^;]*/)?.[0]).toContain(`'sha256-${hash}'`)
+  expect(doc.match(/script-src[^;]*/)?.[0]).not.toContain("'unsafe-eval'")
+  expect(() => buildPreviewDoc({ html: '', css: '', js: '', checkScope: 'window' })).toThrow()
+})
+
+it.each([
+  ['const a = 1; export {a};', true],
+  ['/* comentario */ export const a = 1;', true],
+  ['const x = import.meta.url;', true],
+  ['const x = "export const a = 1";', false],
+  ['// export const a = 1\nlet a = 1;', false],
+  ['const x = import("./extra.js");', false],
+])('native module selection: %s', (source, expected) => {
+  expect(javaScriptNeedsModule(source)).toBe(expected)
+  const doc = buildPreviewDoc({ html: '', css: '', js: source })
+  const encoded = [
+    ...doc.matchAll(/<script([^>]*\bsrc="data:text\/javascript;base64,([^"]+)"[^>]*)><\/script>/g),
+  ].find((match) => Buffer.from(match[2] ?? '', 'base64').toString('utf8') === source)
+  expect(encoded).toBeDefined()
+  expect(encoded?.[1]?.includes('type="module"')).toBe(expected)
 })

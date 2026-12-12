@@ -302,7 +302,9 @@ export class ServicoDosDesafios {
     jogador: Jogador,
     id: string,
     pedido: VerificarDesafio,
+    signal?: AbortSignal,
   ): Promise<ResultadoDaVerificacao> {
+    signal?.throwIfAborted()
     this.exigirLigado(jogador)
     const lido = await this.deps.repo.lerPublicacao(id, pedido.revisao)
     if (!lido || lido.desafio.metadados.publico !== jogador.publico)
@@ -320,17 +322,37 @@ export class ServicoDosDesafios {
 
     let conferencia: Awaited<ReturnType<PortaDosMembros['verificarObjetivos']>>
     try {
-      conferencia = await this.deps.membros.verificarObjetivos({
-        requester: jogador.id,
-        audience: publicoDosMembros(jogador),
-        objetivos: conteudo.objetivos,
-        projetoInicial: conteudo.projetoInicial,
-        projeto: pedido.projeto,
-      })
+      conferencia = await this.deps.membros.verificarObjetivos(
+        {
+          requester: jogador.id,
+          accountId: jogador.publico === 'adulto' ? jogador.id : jogador.contaId,
+          mission: { id, revision: pedido.revisao },
+          audience: publicoDosMembros(jogador),
+          objetivos: conteudo.objetivos,
+          projetoInicial: conteudo.projetoInicial,
+          gabarito: conteudo.gabarito,
+          projeto: pedido.projeto,
+        },
+        signal,
+      )
     } catch (erro) {
       if (erro instanceof MembrosIndisponiveisError) throw new PlataformaIndisponivelError(erro)
       throw erro
     }
+    signal?.throwIfAborted()
+    // The pinned published revision remains playable after a newer publication.
+    // Archival, withdrawal or lost availability during grading cannot earn progress.
+    this.exigirLigado(jogador)
+    const atual = await this.deps.repo.lerPublicacao(id, pedido.revisao)
+    if (
+      !atual ||
+      atual.desafio.metadados.publico !== jogador.publico ||
+      atual.desafio.situacao !== 'publicado'
+    )
+      throw new DesafioMudouError()
+    if (!(await this.feito(jogador, id)))
+      await this.exigirDisponivel(jogador, atual.desafio.metadados.ilha, atual.publicacao, true)
+    signal?.throwIfAborted()
     const resultados = conferencia.resultados
     const passou = passouNosObrigatorios(conteudo.objetivos, resultados)
     if (jogador.somenteLeitura)
@@ -439,8 +461,10 @@ export class ServicoDosDesafios {
    * posto real, e o desafio de hoje caía numa ilha sem ponte. Para conferir desafios de outras
    * ilhas, a equipe usa o Admin (seção Jogo) ou um perfil mais adiantado.
    */
-  private async regua(jogador: Jogador): Promise<Regua> {
-    const dados = await this.deps.leituras.jogador(jogador)
+  private async regua(jogador: Jogador, atual = false): Promise<Regua> {
+    const dados = await (atual
+      ? this.deps.leituras.jogadorAtual(jogador)
+      : this.deps.leituras.jogador(jogador))
     return {
       posicao: dados.posicao,
       blocos: new Set(dados.blocos),
@@ -458,8 +482,9 @@ export class ServicoDosDesafios {
     jogador: Jogador,
     ilha: IlhaId,
     publicacao: { blocosExigidos: string[]; conteudo?: unknown },
+    atual = false,
   ): Promise<void> {
-    const regua = await this.regua(jogador)
+    const regua = await this.regua(jogador, atual)
     const { situacao } = situacaoDoDesafio({
       concluido: false,
       ilhaAberta: ilhaAberta(ilha, regua.posicao),

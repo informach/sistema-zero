@@ -398,6 +398,7 @@ class _StudioExecution:
         self._after_main = None
         self._mission = None
         self._root = None
+        self._modules = None
 
     def prepare(self, root, entrypoint, request_line):
         if self._main is not None:
@@ -423,6 +424,19 @@ class _StudioExecution:
         if self._mission is not None:
             self._mission.checkpoint()
 
+    def install_module_registry(self, source, paths):
+        if self._main is None or self._modules is not None:
+            raise RuntimeError('O registro de módulos não pode ser preparado nesta execução.')
+        namespace = {'__name__': '_sz_module_registry'}
+        exec(compile(source, '<registro de módulos>', 'exec', dont_inherit=True), namespace)
+        entrypoint = str(Path(self._entrypoint).relative_to(self._root)).replace(os.sep, '/')
+        self._modules = namespace['_StudioModuleRegistry'](
+            self._root, self._main, entrypoint, json.loads(paths))
+
+    def close_module_registry(self):
+        if self._modules is not None:
+            self._modules.close()
+
     def install_mission(self, source, requested, publish):
         if self._main is None or self._mission is not None:
             raise RuntimeError('O observador não pode ser preparado nesta execução.')
@@ -430,7 +444,8 @@ class _StudioExecution:
         exec(compile(source, '<observador de missão>', 'exec', dont_inherit=True), namespace)
         self._mission = namespace['_StudioMissionObserver'](
             self._main.__dict__, self._mission_module, run_sync,
-            requested, publish, self._mission_sprite)
+            requested, publish, self._mission_sprite,
+            self._modules.resolve if self._modules is not None else None)
 
     def _mission_module(self, path):
         from importlib import import_module
@@ -599,6 +614,8 @@ class _StudioExecution:
     def execute(self):
         try:
             source = Path(self._entrypoint).read_bytes()
+            if self._modules is not None:
+                self._modules.record_main(source)
             exec(compile(source, self._entrypoint, "exec", dont_inherit=True), self._main.__dict__)
             if self._after_main is not None:
                 self._after_main()

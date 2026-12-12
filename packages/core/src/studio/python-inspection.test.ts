@@ -57,7 +57,16 @@ async function fixture() {
 test('structure requires complete exact-revision evidence for every Python module, including empty files', async () => {
   const { snapshot, report } = await fixture()
   const structure: StudioPythonStructureFacts = {
-    version: 1,
+    version: 2,
+    bindings: {
+      version: 2 as const,
+      status: 'complete' as const,
+      issues: [],
+      imports: [],
+      scopes: [{ id: 's0', parent: null, kind: 'module' as const, name: 'top', line: 0 }],
+      symbols: [],
+      calls: [],
+    },
     nodesVisited: 1,
     usesLoop: false,
     usesConditional: false,
@@ -84,7 +93,16 @@ test('Python activity rules bind complete evidence and distinguish syntax, file 
   const { snapshot, report } = await fixture()
   for (const file of report.files) {
     file.structure = {
-      version: 1,
+      version: 2,
+      bindings: {
+        version: 2 as const,
+        status: 'complete' as const,
+        issues: [],
+        imports: [],
+        scopes: [{ id: 's0', parent: null, kind: 'module' as const, name: 'top', line: 0 }],
+        symbols: [],
+        calls: [],
+      },
       nodesVisited: 1,
       usesLoop: file.path === 'main.py',
       usesConditional: file.path === 'main.py',

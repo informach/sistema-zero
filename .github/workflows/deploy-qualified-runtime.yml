@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       expected_sha:
-        description: SHA completo de main com CI aprovado
+        description: SHA completo da ref interna com CI aprovado (produção exige main)
         required: true
       qualification_run:
         description: Run aprovado da imagem e dos cenários de desempenho
@@ -11,6 +11,9 @@ on:
       qualification_sha:
         description: SHA completo que produziu a imagem imutável
         required: true
+      gameplay_run:
+        description: Matriz completa na imagem nativa preservada (vazio para a qualificação legada)
+        required: false
       target:
         type: choice
         options: [staging, production]
@@ -30,7 +33,7 @@ permissions:
   pull-requests: read
 jobs:
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || inputs.target == 'staging'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -38,22 +41,30 @@ jobs:
       QUALIFICATION_RUN: ${{ inputs.qualification_run }}
       QUALIFICATION_SHA: ${{ inputs.qualification_sha }}
       RUNTIME_TARGET: ${{ inputs.target }}
-      RUNTIME_IMAGE_DIRECTORY: ${{ github.workspace }}/.cache/runtime-image
+      RUNTIME_IMAGE_DIRECTORY: ${{ github.workspace }}/${{ inputs.gameplay_run != '' && '.cache/studio-runtime-image' || '.cache/runtime-image' }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.ref }}
+          fetch-depth: 0
       - name: Conferir main, PR, CI e plano aprovados
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/production-release.mjs source "$EXPECTED_SHA"
+      - name: Conferir candidata interna, staging atual e a mesma tentativa completa de CI
+        if: github.ref != 'refs/heads/main' && inputs.target == 'staging'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/staging-runtime-source.mjs
       - name: Conferir origem da qualificação sem acessar provedores
         env:
           GH_TOKEN: ${{ github.token }}
+          GAMEPLAY_RUN: ${{ inputs.gameplay_run }}
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
-          const {EXPECTED_SHA,QUALIFICATION_RUN,QUALIFICATION_SHA,GITHUB_REPOSITORY,GH_TOKEN}=process.env
+          const {EXPECTED_SHA,QUALIFICATION_RUN,QUALIFICATION_SHA,GITHUB_REPOSITORY,GH_TOKEN,GAMEPLAY_RUN}=process.env
           assert(/^[a-f0-9]{40}$/.test(EXPECTED_SHA))
           assert(/^[a-f0-9]{40}$/.test(QUALIFICATION_SHA))
           assert(/^[0-9]+$/.test(QUALIFICATION_RUN))
@@ -63,7 +74,19 @@ jobs:
           }
           const run=await api(`actions/runs/${QUALIFICATION_RUN}`)
           assert(run.status==='completed'&&run.conclusion==='success')
-          assert(run.head_sha===QUALIFICATION_SHA&&run.path==='.github/workflows/runtime-desempenho-20261205.yml')
+          const native = GAMEPLAY_RUN !== ''
+          assert(run.head_sha===QUALIFICATION_SHA&&run.path===(native ? '.github/workflows/studio-runtime-image.yml' : '.github/workflows/runtime-desempenho-20261205.yml'))
+          if(native){
+            assert(/^[0-9]+$/.test(GAMEPLAY_RUN))
+            const gameplay=await api(`actions/runs/${GAMEPLAY_RUN}`)
+            assert(gameplay.status==='completed'&&gameplay.conclusion==='success'&&gameplay.path==='.github/workflows/objectives-gameplay-diagnostics.yml')
+            const jobs=await api(`actions/runs/${GAMEPLAY_RUN}/attempts/${gameplay.run_attempt}/jobs?per_page=100`)
+            assert(jobs.total_count===5&&jobs.jobs.length===5)
+            for(const name of ['gameplay (correto, 20)','gameplay (renomeada, 3)','gameplay (sem-memoria, 3)','gameplay (sem-decisao, 3)','gameplay (sem-movimento, 3)'])
+              assert(jobs.jobs.filter(job=>job.name===name&&job.status==='completed'&&job.conclusion==='success').length===1)
+            const included=await api(`compare/${gameplay.head_sha}...${EXPECTED_SHA}`)
+            assert(['ahead','identical'].includes(included.status),'Gameplay source must be included')
+          }
           const comparison=await api(`compare/${QUALIFICATION_SHA}...${EXPECTED_SHA}`)
           assert(['ahead','identical'].includes(comparison.status),'Qualified source must be included in main')
           JS
@@ -73,20 +96,47 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: node --test packages/studio-runtime/scripts/runtime-release-bindings.test.mjs
       - run: bun install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
-          name: runtime-performance-image-${{ inputs.qualification_sha }}
+          name: ${{ inputs.gameplay_run != '' && 'studio-runtime-image' || 'runtime-performance-image' }}-${{ inputs.qualification_sha }}
           run-id: ${{ inputs.qualification_run }}
           github-token: ${{ github.token }}
-          path: .cache/runtime-image
+          path: ${{ env.RUNTIME_IMAGE_DIRECTORY }}
+      - uses: actions/download-artifact@v4
+        if: inputs.gameplay_run != ''
+        with:
+          pattern: gameplay-diagnostic-*
+          merge-multiple: true
+          run-id: ${{ inputs.gameplay_run }}
+          github-token: ${{ github.token }}
+          path: .cache/runtime-gameplay
+      - name: Vincular cada amostra à mesma imagem imutável, sem aceitar só o nome do job
+        if: inputs.gameplay_run != ''
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {readFileSync} from 'node:fs'
+          const image=readFileSync(`${process.env.RUNTIME_IMAGE_DIRECTORY}/image-id.txt`,'utf8').trim()
+          for(const [scenario,count] of [['correto',20],['renomeada',3],['sem-memoria',3],['sem-decisao',3],['sem-movimento',3]]){
+            const samples=JSON.parse(readFileSync(`.cache/runtime-gameplay/${scenario}.json`,'utf8'))
+            assert.equal(samples.length,count)
+            for(const [index,sample] of samples.entries()){
+              assert(sample.image===image&&sample.scenario===scenario&&sample.sample===index&&sample.policy==='candidate')
+              assert(Array.isArray(sample.verdicts)&&sample.verdicts.length===5)
+            }
+          }
+          JS
       - name: Conferir e carregar somente a imagem qualificada
         run: |
           set -euo pipefail
-          test "$(cat .cache/runtime-image/source-sha.txt)" = "$QUALIFICATION_SHA"
-          sha256sum --check .cache/runtime-image/SHA256SUMS
-          gzip -dc .cache/runtime-image/image.tar.gz | docker image load
-          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat .cache/runtime-image/image-id.txt)"
+          test "$(cat "$RUNTIME_IMAGE_DIRECTORY/source-sha.txt")" = "$QUALIFICATION_SHA"
+          sha256sum --check "$RUNTIME_IMAGE_DIRECTORY/SHA256SUMS"
+          archive=image.tar.gz
+          if [ -f "$RUNTIME_IMAGE_DIRECTORY/runtime-image.tar.gz" ]; then archive=runtime-image.tar.gz; fi
+          gzip -dc "$RUNTIME_IMAGE_DIRECTORY/$archive" | docker image load
+          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat "$RUNTIME_IMAGE_DIRECTORY/image-id.txt")"
           bun run --cwd packages/studio-runtime check:validation-profile
       - name: Publicar sem reconstruir; preservar configuração e conferir rollout
         env:
@@ -99,5 +149,5 @@ jobs:
         if: always()
         with:
           name: runtime-release-${{ inputs.target }}-${{ github.run_id }}
-          path: .cache/runtime-image/release-*.json
+          path: ${{ env.RUNTIME_IMAGE_DIRECTORY }}/release-*.json
           if-no-files-found: ignore
