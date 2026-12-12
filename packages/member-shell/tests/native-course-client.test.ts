@@ -34,7 +34,7 @@ test('a finalidade de histórico é explícita em produtores nativos, separada d
   ])
     await expect(operation()).rejects.toBe(stopped)
   expect(calls.map((call) => call.scope)).toEqual([
-    ...Array.from({ length: 10 }, () => 'current_subject'),
+    ...Array.from({ length: 10 }, (): CallOpts['learningScope'] => 'current_subject'),
     'account',
     'account',
     'account',

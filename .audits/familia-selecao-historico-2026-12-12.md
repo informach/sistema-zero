@@ -258,3 +258,11 @@ RED comprovou as finalidades ausentes; GREEN5casos/36asserções no SDK e10casos
 de gateway/seleção/proxy. Os acessos antigos de ferramentas e unlocks continuam sem finalidade
 e recusam uma seleção. O catálogo geral, outras escritas, ranking e Arquipélago ainda precisam
 do inventário/integração corretos antes de ligar a interface. Tipos desta alteração aguardam CI.
+
+A prova PostgreSQL/Auth/HTTP atual foi ampliada: depois do convite real do responsável,
+OTP e aceite do titular de26anos, percorre as rotas gerais de detalhe/aula/progresso e posição
+de um curso adulto próprio. Deve persistir learner_profile/P, nunca adult_account/D;
+perfil alheio e SID revogado devem recusar leitura/escrita, sem alterar a posição aceita.
+A etapa HMAC do Gateway continua declarada, não instanciada nesse stack; não há R2 nem navegador.
+Resultado desta ampliação ainda pendente. O CI anterior apontou somente inferência string da
+lista esperada no teste SDK; callback passou a declarar o próprio tipo learningScope, sem cast.

@@ -7,7 +7,12 @@ import {
   currentOwnedLessonReplySchema,
 } from '@sistemazero/core/creations/current-owned-lesson'
 import { FAMILY_CONTINUITY_POLICY_VERSION } from '@sistemazero/core/family-continuity'
-import { sha256Hex } from '@sistemazero/core/security'
+import { OWNED_LEARNING_PROFILE_HEADER } from '@sistemazero/core/learning-identity'
+import {
+  REGULAR_SESSION_HEADER,
+  SESSION_EXPIRATION_HEADER,
+  sha256Hex,
+} from '@sistemazero/core/security'
 import { eq } from 'drizzle-orm'
 import { decodeJwt } from 'jose'
 import { LoginService } from '../../src/application/login/login.service'
@@ -76,7 +81,7 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
     })
     return { actor, tokens, issuer, email: user.email }
   }
-  async function course(accountId: string) {
+  async function course(accountId: string, audience: 'kids' | 'adult' = 'kids') {
     const s = real(),
       courseId = randomUUID(),
       moduleId = randomUUID(),
@@ -101,7 +106,7 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
       }
     // Admission also composes Drizzle on this client; its JSON serializers accept encoded text.
     // Explicit jsonb casts preserve the same raw-SQL fixture before and after that composition.
-    await s.membersSql`insert into members.courses(id,slug,title,status,audience,learner,version,created_at,updated_at) values(${courseId},${slug},'Curso parental sintético','published','kids','parents',1,${at},${at})`
+    await s.membersSql`insert into members.courses(id,slug,title,status,audience,learner,version,created_at,updated_at) values(${courseId},${slug},'Curso sintético','published',${audience},${audience === 'adult' ? 'child' : 'parents'},1,${at},${at})`
     await s.membersSql`insert into members.modules(id,course_id,title,created_at,updated_at) values(${moduleId},${courseId},'Módulo',${at},${at})`
     await s.membersSql`insert into members.lessons(id,course_id,module_id,slug,title,is_published,created_at,updated_at) values(${lessonId},${courseId},${moduleId},'aula','Modelo',true,${at},${at})`
     await s.membersSql`insert into members.lesson_blocks(id,lesson_id,kind,content_revision,content) values(${itemId},${lessonId},'molda','v1',${JSON.stringify({ kind: 'molda', start: { kind: 'empty' }, modelName: 'peca' })}::text::jsonb)`
@@ -300,9 +305,70 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
       (await post('remove', actor, { tool: input.tool, itemId: input.itemId, baseRevision: 1 }))
         .status,
     ).toBe(200)
+    // The regular public course/lesson routes must resolve the same physical profile too.
+    // Trusted Gateway headers are the declared boundary of this stack, not a fabricated Kids JWT.
+    const adultCourse = await course(f.actor.accountId, 'adult'),
+      [native] = await s.membersSql<{ slug: string; lesson_id: string }[]>`
+        select c.slug,l.id as lesson_id from members.lesson_blocks b
+        join members.lessons l on l.id=b.lesson_id join members.courses c on c.id=l.course_id
+        where b.id=${adultCourse.itemId}`
+    if (!native) throw new Error('Native course fixture absent.')
+    const headers = {
+        'x-auth-user-id': f.actor.accountId,
+        'x-auth-account-id': f.actor.accountId,
+        'x-auth-user-role': 'customer',
+        'x-auth-user-status': 'active',
+        'x-auth-app': 'familia',
+        [REGULAR_SESSION_HEADER]: f.actor.sessionId,
+        [SESSION_EXPIRATION_HEADER]: f.actor.sessionExpiresAt,
+        [OWNED_LEARNING_PROFILE_HEADER]: profileId,
+      },
+      coursePath = `/members/courses/${native.slug}`,
+      lessonPath = `${coursePath}/lessons/${native.lesson_id}`
+    for (const path of [
+      `${coursePath}?audience=adult`,
+      `${lessonPath}?audience=adult`,
+      `${coursePath}/progress`,
+    ]) {
+      const reply = await s.membersRequest(path, { headers })
+      expect({ path, status: reply.status, body: await reply.json() }).toMatchObject({
+        status: 200,
+      })
+    }
+    const positioned = await s.membersRequest(`${lessonPath}/position`, {
+      method: 'PUT',
+      headers,
+      body: { positionSeconds: 12 },
+    })
+    expect({ status: positioned.status, body: await positioned.json() }).toMatchObject({
+      status: 200,
+    })
+    expect([
+      ...(await s.membersSql`select user_id,subject_kind,position_seconds from members.lesson_progress where lesson_id=${native.lesson_id}`),
+    ]).toEqual([{ user_id: profileId, subject_kind: 'learner_profile', position_seconds: 12 }])
+    expect(
+      (
+        await s.membersRequest(lessonPath, {
+          headers: { ...headers, [OWNED_LEARNING_PROFILE_HEADER]: randomUUID() },
+        })
+      ).status,
+    ).toBe(403)
     await s.sql`update auth.refresh_token_families set revoked_at=now() where id=${f.actor.sessionId}`
     expect((await post('list', actor, { tool: input.tool })).status).toBe(403)
     expect((await post('reserve', actor, input)).status).toBe(403)
+    expect((await s.membersRequest(lessonPath, { headers })).status).toBe(403)
+    expect(
+      (
+        await s.membersRequest(`${lessonPath}/position`, {
+          method: 'PUT',
+          headers,
+          body: { positionSeconds: 24 },
+        })
+      ).status,
+    ).toBe(403)
+    expect([
+      ...(await s.membersSql`select user_id,subject_kind,position_seconds from members.lesson_progress where lesson_id=${native.lesson_id}`),
+    ]).toEqual([{ user_id: profileId, subject_kind: 'learner_profile', position_seconds: 12 }])
   })
   test('actual Auth outage fails closed without falling back to a signed JWT or legacy write', async () => {
     const f = await owner(),
