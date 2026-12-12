@@ -95,3 +95,29 @@ oficial e continua exigindo o plano real sem Seq Scan ou Sort.
 Verificação local: cinco testes de segurança/arquivo e13 de investigações passaram.
 O SQL operacional e os tipos ainda aguardam nova execução no CI. O CI d0 continua sendo
 uma referência com falhas, não uma qualificação final da integração.
+
+Resultado do índice online em457ace45a6: QA48981746386 aprovou os19 grupos. Na prova
+PostgreSQL18 o plano capturado foi Limit→Index Scan(profile_merge_runs_pair_history_idx),
+sem Sort/Seq Scan, sobre20mil históricos alheios. A listagem ainda fez43 consultas;
+mediana82,37ms e p9587,27ms nessa máquina de CI. Continua sem ser medição de staging.
+
+## Próximo ajuste isolado: última junção por lote limitado
+Impacto4 × confiança5 ÷ esforço3 =6,67. O perfil capturado confirma dez leituras de última
+junção por listagem de dez pares. O índice resolveu a busca com crescimento, mas não as
+idas individuais ao banco. A alteração em preparação usa VALUES dos pares já autorizados
+(limite estrutural30), com LEFT JOIN LATERAL, uma busca indexada ORDER BY created_at DESC
+LIMIT1 por par dentro da mesma instrução. Não varre/rankeia históricos globais.
+
+- A ordem dos candidatos continua o laço original em memória, com correlação por índice.
+- A escolha da última linha e seu desempate permanecem a mesma ordem SQL, sem novo critério.
+- As guardas extras da origem são preservadas e antecedem a consulta de metadados.
+- Sem linha continua null; done continua omitido; id de outro iniciador continua oculto.
+- Leituras antes podiam observar snapshots separados; o lote observa um snapshot da instrução.
+- A fixture mede novamente3 aquecimentos/10 amostras e compara a projeção integral em cada uma.
+- A prova agora inclui históricos antigos/novos, iniciador próprio/terceiro e pares sem histórico,
+  exigindo uma única ida SQL para esses históricos. A prova real de crescimento continua ativa.
+- A implementação está local, ainda sem commit nem qualificação PostgreSQL. Não declarar ganho.
+Metadados institucionais, guarda extra da origem e hasWork ainda têm N+1 e ficam pendentes.
+O teste unitário do serviço permanece verde em18casos/60asserções; a verificação SQL e os
+novos custos só serão conhecidos no executor de CI. A mudança de desempenho será um commit
+separado do conserto de tipos da fixture de titularidade, preservando atribuição do resultado.

@@ -745,9 +745,26 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       samples: number[] = [],
       counts: number[] = [],
       statements = new Map<string, number>()
-    let queries = 0
+    const [first, second] = sources
+    if (!first || !second) throw new Error('Expected distinct historical pairs')
+    const previousRun = await rawRun(first, target, 'expired'),
+      latestRun = await rawRun(first, target, 'expired'),
+      ownRun = await rawRun(second, target, 'expired'),
+      otherActor = await fixture.session()
+    await conn.db
+      .update(profileMergeRuns)
+      .set({ createdAt: new Date(Date.now() - 60000) })
+      .where(eq(profileMergeRuns.id, previousRun))
+    await conn.db
+      .update(profileMergeRuns)
+      .set({ startedBy: otherActor.userId })
+      .where(eq(profileMergeRuns.id, latestRun))
+    let queries = 0,
+      historyReads = 0
     options.debug = (_connection, query) => {
       queries++
+      if (query.includes('order by "auth"."profile_merge_runs"."created_at" desc limit'))
+        historyReads++
       const fingerprint = createHash('sha256').update(query).digest('hex').slice(0, 12)
       statements.set(fingerprint, (statements.get(fingerprint) ?? 0) + 1)
     }
@@ -757,12 +774,23 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       expect(golden.every((candidate) => candidate.institutionName === 'Escola Ipê Amarelo')).toBe(
         true,
       )
+      expect(golden.find((candidate) => candidate.source.profileId === first)).toMatchObject({
+        state: 'expired',
+        runId: null,
+      })
+      expect(golden.find((candidate) => candidate.source.profileId === second)).toMatchObject({
+        state: 'expired',
+        runId: ownRun,
+      })
+      expect(golden.filter((candidate) => candidate.state === null)).toHaveLength(8)
       for (let index = 0; index < 13; index++) {
         queries = 0
+        historyReads = 0
         const started = performance.now()
         const result = await service.candidates(actor(), target)
         const elapsed = performance.now() - started
         expect(result).toEqual(golden)
+        expect(historyReads).toBe(1)
         if (index >= 3) {
           samples.push(elapsed)
           counts.push(queries)

@@ -948,7 +948,7 @@ export class DrizzleProfileMergeRepository {
     const organized = await deps.organizes([
       ...new Set(pairs.flatMap((pair) => [pair.source.id, pair.target.id])),
     ])
-    const out: ProfileMergeCandidate[] = []
+    const eligible: Pair[] = []
     for (const pair of pairs) {
       if (!organized.has(pair.target.id)) continue
       if (
@@ -957,14 +957,34 @@ export class DrizzleProfileMergeRepository {
           !(await canManageSource(this.db, actor.actorId, pair.source, this.clock())))
       )
         continue
-      const [last] = await this.db
-        .select({ id: runs.id, state: runs.state, startedBy: runs.startedBy })
-        .from(runs)
-        .where(
-          and(eq(runs.sourceProfileId, pair.source.id), eq(runs.targetProfileId, pair.target.id)),
-        )
-        .orderBy(desc(runs.createdAt))
-        .limit(1)
+      eligible.push(pair)
+    }
+    if (!eligible.length) return []
+    // Each bounded pair retains its exact latest-row lookup and index order. One statement
+    // replaces the per-pair round-trips without scanning or ranking unrelated histories.
+    const requestedPairs = sql.join(
+      eligible.map(
+        (pair, index) => sql`(${index}::integer, ${pair.source.id}::uuid, ${pair.target.id}::uuid)`,
+      ),
+      sql`, `,
+    )
+    const histories = await this.db.execute<{
+      pairIndex: number
+      id: string | null
+      state: ProfileMergeState | null
+      startedBy: string | null
+    }>(sql`select requested.position as "pairIndex", latest.id, latest.state,
+      latest.started_by as "startedBy"
+      from (values ${requestedPairs}) as requested(position, source_id, target_id)
+      left join lateral (
+        select ${runs.id}, ${runs.state}, ${runs.startedBy} from ${runs}
+        where ${runs.sourceProfileId}=requested.source_id and ${runs.targetProfileId}=requested.target_id
+        order by ${runs.createdAt} desc limit 1
+      ) latest on true`)
+    const historyByPair = new Map(histories.map((history) => [history.pairIndex, history]))
+    const out: ProfileMergeCandidate[] = []
+    for (const [index, pair] of eligible.entries()) {
+      const last = historyByPair.get(index)
       if (last?.state === 'done') continue
       if (pair.origin === 'linked_archived' && !(await deps.hasWork(pair.source.id))) continue
       out.push({
@@ -976,7 +996,7 @@ export class DrizzleProfileMergeRepository {
           pair.learner.institutionId,
           pair.learner.registrationId,
         ),
-        runId: last && last.startedBy === actor.actorId ? last.id : null,
+        runId: last?.startedBy === actor.actorId ? last.id : null,
         state: last?.state ?? null,
       })
     }
