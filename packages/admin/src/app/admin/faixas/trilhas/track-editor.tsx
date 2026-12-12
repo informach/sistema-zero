@@ -790,7 +790,6 @@ export function TrackEditor({
                           unit={unit}
                           band={form.ageBand}
                           editable={editable}
-                          last={groupIndex === groups.length - 1}
                           onChange={(chest) =>
                             setUnits(
                               units.map((other) =>
@@ -1086,19 +1085,18 @@ function PreviousCard({
 /**
  * O baú no fim da unidade (Marco B, B5): o padrão é a soma dos baús dos módulos dos cursos da
  * unidade (e, na unidade sem curso, o padrão da faixa do core); a equipe pode pôr um prêmio próprio,
- * que vale no lugar do padrão da faixa e soma aos baús dos módulos. O da última é o baú da trilha.
+ * que vale no lugar do padrão da faixa e soma aos baús dos módulos. Todo baú é o da unidade,
+ * também o da última (decisão da dona, 12/12).
  */
 function UnitChestControls({
   unit,
   band,
   editable,
-  last,
   onChange,
 }: {
   unit: TrackFormUnit
   band: AgeBand | null
   editable: boolean
-  last: boolean
   onChange: (chest: BandTrackChest | null) => void
 }) {
   const standard = bandTrackChestPrize(band, null)
@@ -1107,9 +1105,7 @@ function UnitChestControls({
     Math.max(0, Math.min(max, Math.trunc(Number(raw) || 0)))
   return (
     <div className="space-y-3 rounded-xl bg-muted px-4 py-3">
-      <p className="text-sm font-bold">
-        {last ? 'Baú da trilha (fim da última unidade)' : 'Baú da unidade'}
-      </p>
+      <p className="text-sm font-bold">Baú da unidade</p>
       <label className="flex items-center gap-3 text-sm">
         <Switch
           id={`bau-padrao-${unit.id}`}
