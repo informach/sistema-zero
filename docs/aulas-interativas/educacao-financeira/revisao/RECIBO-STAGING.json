@@ -688,9 +688,7 @@
       }
     ],
     "scope": "Admin autenticado: estrutura dos nove cursos, contagem de aulas e apresentação em 1440 e 390 pixels. Não publica conteúdo nem simula progressão de aluno.",
-    "pending": [
-      "Conferir as bibliotecas e trilhas depois da atualização do members."
-    ],
+    "pending": ["Conferir as bibliotecas e trilhas depois da atualização do members."],
     "passed": true,
     "lessonPreviews": {
       "checkedAt": "2026-12-12T17:49:16.057241+00:00",
@@ -1114,10 +1112,7 @@
           "tier": "basico",
           "activityKey": "olitef-faisca-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": [
-            "choice",
-            "justification"
-          ],
+          "stepsTested": ["choice", "justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1128,10 +1123,7 @@
           "tier": "basico",
           "activityKey": "olitef-explorador-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": [
-            "choice",
-            "justification"
-          ],
+          "stepsTested": ["choice", "justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1142,10 +1134,7 @@
           "tier": "basico",
           "activityKey": "olitef-explorador-basico-experiencia-juros",
           "version": 3,
-          "stepsTested": [
-            "choice",
-            "choice"
-          ],
+          "stepsTested": ["choice", "choice"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1156,10 +1145,7 @@
           "tier": "intermediario",
           "activityKey": "olitef-explorador-intermediario-experiencia-juros",
           "version": 3,
-          "stepsTested": [
-            "choice",
-            "choice"
-          ],
+          "stepsTested": ["choice", "choice"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1170,10 +1156,7 @@
           "tier": "avancado",
           "activityKey": "olitef-explorador-avancado-experiencia-juros",
           "version": 3,
-          "stepsTested": [
-            "choice",
-            "choice"
-          ],
+          "stepsTested": ["choice", "choice"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1184,10 +1167,7 @@
           "tier": "basico",
           "activityKey": "olitef-construtor-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": [
-            "choice",
-            "justification"
-          ],
+          "stepsTested": ["choice", "justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1198,10 +1178,7 @@
           "tier": "basico",
           "activityKey": "olitef-inventor-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": [
-            "choice",
-            "justification"
-          ],
+          "stepsTested": ["choice", "justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1212,10 +1189,7 @@
           "tier": "basico",
           "activityKey": "olitef-arquiteto-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": [
-            "choice",
-            "justification"
-          ],
+          "stepsTested": ["choice", "justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1226,10 +1200,7 @@
           "tier": "basico",
           "activityKey": "olitef-visionario-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": [
-            "choice",
-            "justification"
-          ],
+          "stepsTested": ["choice", "justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1240,10 +1211,7 @@
           "tier": "basico",
           "activityKey": "olitef-realizador-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": [
-            "choice",
-            "justification"
-          ],
+          "stepsTested": ["choice", "justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1254,9 +1222,7 @@
           "tier": "basico",
           "activityKey": "realizador-responsaveis-basico-01",
           "version": 1,
-          "stepsTested": [
-            "justification"
-          ],
+          "stepsTested": ["justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1267,9 +1233,7 @@
           "tier": "basico",
           "activityKey": "realizador-educadores-basico-01",
           "version": 1,
-          "stepsTested": [
-            "justification"
-          ],
+          "stepsTested": ["justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1280,10 +1244,7 @@
           "tier": "intermediario",
           "activityKey": "olitef-inventor-intermediario-regra-poupanca",
           "version": 1,
-          "stepsTested": [
-            "numeric",
-            "justification"
-          ],
+          "stepsTested": ["numeric", "justification"],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
