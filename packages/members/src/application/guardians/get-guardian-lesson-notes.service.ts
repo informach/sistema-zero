@@ -113,7 +113,7 @@ export class GetGuardianLessonNotesService {
       profileId,
       permission: 'read_progress',
     })
-    const current = captureGuardianActionWindow(authorization, 'read_progress', this.deps.clock)
+    const current = captureGuardianActionWindow(authorization, 'read_progress')
     const rows = await this.deps.investigations.recentForGuardian(
       current.authorization.profileId,
       PARENT_LESSON_INVESTIGATIONS_LIMIT,
