@@ -278,3 +278,21 @@ posição12 persistiu somente learner_profile/P; perfil alheio403; após revoga�
 posição24 recusadas e posição12 preservada. Login app=familia, SID e convite/aceite reais.
 Log qa-3ebb2dcc97-historical18.log. Isso prova um curso adulto adquirido pelo titular nessa
 rota; não comprova ainda catálogo completo de cursos históricos arquivados nem a interface.
+
+## Repertório conquistado nos cursos — produtor nativo em qualificação
+A leitura source=course de studio/unlocks ainda resolvia somente o id do header e não a
+autoridade nominal atual. RED reproduziu200 mesmo quando a fonte atual negava o Study403.
+Ela passa pelo NativeOwnGamificationService e armazenamento factual do mesmo sujeito,
+com orçamento SQL e conferência original até a resposta. O produtor comum de união dos
+blocos de curso (atuais+congelados) é reutilizado, sem duplicar SQL nem conceder novos blocos.
+Esta finalidade não incorpora concessões silenciosas de faixa e não reconcilia/grava grants.
+O SDK declara current_subject exclusivamente com source=course; a paleta completa padrão
+permanece sem liberação de seleção até receber sua integração nominal própria.
+
+GREEN44casos/133asserções de rotas/serviço, incluindo403 e503 atuais sem fallback;
+SDK5casos/37asserções. A prova real após o aceite do titular agora semeia conquistaP/kids,
+sentinelaD/adult e concessão de faixaP/kids, exigindo somente a primeira e403 após revogação.
+Esta ampliação SQL e os tipos aguardam CI. Nenhuma migração ou liberação visual foi feita.
+
+QA75eb364eaf/48998608268 terminou todos19grupos com sucesso antes desta ampliação.
+FULL48998630753 dessa árvore já está em execução; ainda não inclui o produtor novo de repertório.

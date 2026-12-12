@@ -15,6 +15,20 @@ export interface StudioUnlocksView {
   blocks: string[]
 }
 
+/** Current and frozen course repertoire only; reading never grants or reconciles anything. */
+export async function readCourseStudioUnlocks(
+  gamification: Pick<GamificationRepository, 'listStudioUnlocksByCourse'>,
+  unlocks: Pick<StudioUnlockRepository, 'listGrants'>,
+  userId: string,
+  audience: CourseAudience,
+): Promise<StudioUnlocksView> {
+  const [live, frozen] = await Promise.all([
+    gamification.listStudioUnlocksByCourse(userId, audience),
+    unlocks.listGrants(userId, audience),
+  ])
+  return { blocks: [...new Set([...frozen, ...live].flatMap((grant) => grant.blocks))] }
+}
+
 /**
  * A paleta do Estúdio livre, montada pelo CURRÍCULO (08/2026).
  *
@@ -91,15 +105,12 @@ export class GetStudioUnlocksService {
     audience: CourseAudience,
     options?: { source: 'course' },
   ): Promise<StudioUnlocksView> {
-    const [live, frozen, essential] = await Promise.all([
-      this.gamification.listStudioUnlocksByCourse(userId, audience),
-      this.unlocks.listGrants(userId, audience),
+    const [courses, essential] = await Promise.all([
+      readCourseStudioUnlocks(this.gamification, this.unlocks, userId, audience),
       // Course celebrations must not include silent grants, even at the next course revision.
       options?.source === 'course' ? [] : this.bandRepertoire(userId, audience),
     ])
-    const blocks = new Set<string>(essential)
-    for (const list of [...frozen, ...live]) for (const type of list.blocks) blocks.add(type)
-    return { blocks: [...blocks] }
+    return { blocks: [...new Set([...essential, ...courses.blocks])] }
   }
 
   async execute(

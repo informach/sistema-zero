@@ -13,6 +13,7 @@ import type { NativeOwnGamificationStore } from '../../../application/gamificati
 import { SetVacationService } from '../../../application/gamification/set-vacation.service'
 import type { AuthorizedLearningCourse } from '../../../application/learning/learning-course-authorization'
 import { toGamificationDeltaView } from '../../../application/mappers/views'
+import { readCourseStudioUnlocks } from '../../../application/studio-unlocks/get-studio-unlocks.service'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
@@ -61,6 +62,7 @@ import { readNativeOwnMissionFacts } from './native-own-mission-facts'
 import { readParentControls } from './parent-controls.repository'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { courses } from './schema'
+import { DrizzleStudioUnlockRepository } from './studio-unlock.repository'
 import { requireSubjectDomainOriginOn } from './subject-domain-origin'
 import { recentTrackRewards, trackCompletionReconcile } from './track-rewards.reader'
 
@@ -177,6 +179,24 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     )
     context.assertCurrent()
     return result
+  }
+  courseUnlocks(context: LearningCreationContext) {
+    return this.run(context, false, async (tx, budget) => {
+      const owner = learningSubjectCoordinates(context.identity),
+        audience = learningAudience(context.identity.kind),
+        unlocks = new DrizzleStudioUnlockRepository(tx)
+      return readCourseStudioUnlocks(
+        new DrizzleGamificationRepository(tx, this.clock, budget),
+        {
+          listGrants: async (userId, requestedAudience) => {
+            await budget()
+            return unlocks.listGrants(userId, requestedAudience)
+          },
+        },
+        owner.userId,
+        audience,
+      )
+    })
   }
   me(context: LearningCreationContext) {
     // Só leitura, sem posto da Jornada (lotes FA e FK); nada é gravado aqui.

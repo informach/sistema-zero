@@ -211,6 +211,9 @@ jobs:
           packages/members/tests/unit/lesson-creation-access.test.ts
           packages/members/tests/unit/learning-course-authorization.test.ts
           packages/members/tests/unit/learning-delivery-actor.test.ts
+          packages/members/tests/unit/studio-unlocks.test.ts
+          packages/members/tests/integration/studio-unlocks-route.test.ts
+          packages/members/tests/integration/native-own-gamification.test.ts
           packages/members/tests/native-free-creations-routes.test.ts
           packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts
           packages/helpdesk/tests/unit/protected-hub-target-client.test.ts

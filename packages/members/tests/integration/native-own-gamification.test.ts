@@ -137,7 +137,7 @@ test('sessão parental, suporte e SID ausente são recusados; falta de identidad
   expect((await app.handle(new Request(path))).status).toBe(401)
 })
 
-test('negação e queda atuais propagam aos cinco caminhos, sem fallback legado', async () => {
+test('negação e queda atuais propagam aos caminhos nativos, sem fallback legado', async () => {
   for (const [error, status] of [
     [new AccessDeniedError(), 403],
     [new LearningIdentityUnavailableError(), 503],
@@ -151,6 +151,7 @@ test('negação e queda atuais propagam aos cinco caminhos, sem fallback legado'
     })
     for (const [method, path, body] of [
       ['GET', '/gamification/me', undefined],
+      ['GET', '/studio/unlocks?source=course', undefined],
       ['GET', '/gamification/missions/me', undefined],
       ['POST', '/gamification/missions/daily-aula/claim', undefined],
       ['PUT', '/gamification/vacation', { from: null, to: null }],
@@ -286,6 +287,9 @@ test('disponibilidade Hub usa a janela original: false preserva regra; null/erro
         },
       },
       store: {
+        courseUnlocks: async () => {
+          throw new Error('Não deve ler conquistas.')
+        },
         me: async () => {
           throw new Error('Não deve ler perfil.')
         },

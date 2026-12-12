@@ -756,9 +756,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         '/studio/unlocks',
         async ({ headers, query }) =>
           query.source === 'course'
-            ? deps.getStudioUnlocks.read(resolveUserId(headers), query.audience ?? 'kids', {
-                source: 'course',
-              })
+            ? ownGamification().courseUnlocks(
+                gamificationActor(headers, query.audience, 'read'),
+                query.audience,
+              )
             : deps.getStudioUnlocks.execute(
                 resolveUserId(headers),
                 query.audience ?? 'kids',

@@ -561,6 +561,7 @@ export function createMembersClient(
     (source?: 'course'): Promise<GatewayResponse<StudioUnlocksView>> =>
       gw.gatewayFetchReadonly('/members/studio/unlocks', {
         ...homeReadOptions,
+        learningScope: source === 'course' ? 'current_subject' : undefined,
         query: { audience, ...(source ? { source } : {}) },
       }),
   )

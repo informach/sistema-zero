@@ -139,6 +139,11 @@ export function nativeOwnGamificationFixture(input: {
     return { ...s, hasAccess, today, view }
   }
   const store: NativeOwnGamificationStore = {
+    courseUnlocks: async (context) => {
+      const s = own(context)
+      const grants = await input.gamification.listStudioUnlocksByCourse(s.userId, s.audience)
+      return { blocks: [...new Set(grants.flatMap((grant) => grant.blocks))] }
+    },
     me: (context) => {
       const s = own(context)
       return new GetGamificationService(

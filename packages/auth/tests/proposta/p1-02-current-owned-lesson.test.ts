@@ -308,8 +308,8 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
     // The regular public course/lesson routes must resolve the same physical profile too.
     // Trusted Gateway headers are the declared boundary of this stack, not a fabricated Kids JWT.
     const adultCourse = await course(f.actor.accountId, 'adult'),
-      [native] = await s.membersSql<{ slug: string; lesson_id: string }[]>`
-        select c.slug,l.id as lesson_id from members.lesson_blocks b
+      [native] = await s.membersSql<{ slug: string; course_id: string; lesson_id: string }[]>`
+        select c.id as course_id,c.slug,l.id as lesson_id from members.lesson_blocks b
         join members.lessons l on l.id=b.lesson_id join members.courses c on c.id=l.course_id
         where b.id=${adultCourse.itemId}`
     if (!native) throw new Error('Native course fixture absent.')
@@ -346,6 +346,18 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
     expect([
       ...(await s.membersSql`select user_id,subject_kind,position_seconds from members.lesson_progress where lesson_id=${native.lesson_id}`),
     ]).toEqual([{ user_id: profileId, subject_kind: 'learner_profile', position_seconds: 12 }])
+    // Physical course grants stay with P/kids; neither D/adult nor a band gift is a course gain.
+    await s.membersSql`insert into members.studio_block_grants(id,user_id,audience,course_id,blocks,granted_at)
+      values(${randomUUID()},${profileId},'kids',${native.course_id},${JSON.stringify(['sz_g2d_create_ship'])}::text::jsonb,now()),
+      (${randomUUID()},${f.actor.accountId},'adult',${native.course_id},${JSON.stringify(['other-account-block'])}::text::jsonb,now())`
+    await s.membersSql`insert into members.studio_block_grants(id,user_id,audience,source_band,blocks,granted_at)
+      values(${randomUUID()},${profileId},'kids','faisca',${JSON.stringify(['band-only-block'])}::text::jsonb,now())`
+    const unlocksPath = '/members/studio/unlocks?audience=adult&source=course',
+      unlocks = await s.membersRequest(unlocksPath, { headers })
+    expect({ status: unlocks.status, body: await unlocks.json() }).toEqual({
+      status: 200,
+      body: { blocks: ['sz_g2d_create_ship'] },
+    })
     expect(
       (
         await s.membersRequest(lessonPath, {
@@ -357,6 +369,7 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
     expect((await post('list', actor, { tool: input.tool })).status).toBe(403)
     expect((await post('reserve', actor, input)).status).toBe(403)
     expect((await s.membersRequest(lessonPath, { headers })).status).toBe(403)
+    expect((await s.membersRequest(unlocksPath, { headers })).status).toBe(403)
     expect(
       (
         await s.membersRequest(`${lessonPath}/position`, {

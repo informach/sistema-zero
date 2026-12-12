@@ -31,9 +31,11 @@ import type {
   MissionClaimView,
   MissionsMeView,
 } from '../mappers/views'
+import type { StudioUnlocksView } from '../studio-unlocks/get-studio-unlocks.service'
 import type { CurrentRankingService } from './current-ranking.service'
 
 export interface NativeOwnGamificationStore {
+  courseUnlocks(context: LearningCreationContext): Promise<StudioUnlocksView>
   me(context: LearningCreationContext): Promise<GamificationMeView>
   vacation(
     context: LearningCreationContext,
@@ -92,6 +94,13 @@ export class NativeOwnGamificationService {
       clock: () => Date
     },
   ) {}
+
+  async courseUnlocks(actor: LearningDeliveryActor, presentation?: CourseAudience) {
+    const context = await this.current(actor, presentation)
+    const result = await this.deps.store.courseUnlocks(context)
+    context.assertCurrent()
+    return result
+  }
 
   private async current(
     input: LearningDeliveryActor,
