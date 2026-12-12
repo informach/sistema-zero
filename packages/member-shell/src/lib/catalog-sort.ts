@@ -13,8 +13,11 @@ export type CatalogSort = 'antigos' | 'recentes' | 'az' | 'za'
  * curso sem `createdAt` (members antigo) fica onde o servidor o mandou (sort
  * estável + chave vazia agrupa no início do `antigos`/fim do `recentes`).
  */
-export function applyCatalogSort<T extends CatalogCourseView>(list: T[], ordem: CatalogSort): T[] {
-  const created = (c: CatalogCourseView) => c.createdAt ?? ''
+export function applyCatalogSort<T extends Pick<CatalogCourseView, 'title' | 'createdAt'>>(
+  list: T[],
+  ordem: CatalogSort,
+): T[] {
+  const created = (c: Pick<CatalogCourseView, 'createdAt'>) => c.createdAt ?? ''
   switch (ordem) {
     case 'antigos':
       return [...list].sort((a, b) => created(a).localeCompare(created(b)))

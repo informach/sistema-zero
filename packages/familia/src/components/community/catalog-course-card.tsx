@@ -7,7 +7,17 @@ import type { CatalogCourseView, CourseProgress } from '@/lib/types'
 import { CourseCover, ProgressBar } from './courses/course-cover'
 
 interface CatalogCourseCardProps {
-  course: CatalogCourseView & { continueLessonId?: string | null }
+  course: Pick<
+    CatalogCourseView,
+    | 'courseSlug'
+    | 'title'
+    | 'coverImageUrl'
+    | 'hasAccess'
+    | 'accessReason'
+    | 'milestones'
+    | 'track'
+    | 'level'
+  > & { continueLessonId?: string | null }
   /** Progresso de Meus cursos (aulas feitas); `null` quando o curso não é da pessoa. */
   progress: CourseProgress | null
   /** O botão de curso bloqueado (`lockedCourseLink`: o cadeado que mostra valor). */

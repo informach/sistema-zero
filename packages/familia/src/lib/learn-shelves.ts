@@ -35,7 +35,7 @@ export interface LearnCourseStudy {
  * `forParents` marca os cursos para pais do catálogo Kids.
  */
 export function learnCoursesOf(
-  catalog: readonly CatalogCourseView[],
+  catalog: readonly Omit<LearnCourse, 'progress'>[],
   mine: readonly LearnCourseStudy[],
   options: { forParents?: boolean } = {},
 ): LearnCourse[] {
