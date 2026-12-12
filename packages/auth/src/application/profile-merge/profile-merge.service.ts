@@ -21,7 +21,11 @@ import {
   type ProfileMergeView,
   profileMergeChoicesOf,
 } from '@sistemazero/core/profile-merge'
-import type { GuardianAuthorizationRepository } from '../../domain/ports/guardian-authorization-repository.port'
+import { FamilyAuthorityUnavailableError } from '../../domain/family/family.errors'
+import {
+  GUARDIAN_AUTHORIZATION_BATCH_MAX,
+  type GuardianAuthorizationRepository,
+} from '../../domain/ports/guardian-authorization-repository.port'
 import type { ProfileAllowanceGateway } from '../../domain/ports/profile-allowance-gateway.port'
 import type { ProfileMergePeerClient } from '../../domain/ports/profile-merge-peer.port'
 import type { SchoolProvisionalWorkReader } from '../../domain/ports/school-provisional-work.port'
@@ -252,8 +256,36 @@ export class ProfileMergeService {
   candidates(actor: ProfileMergeActor, profileId: string): Promise<ProfileMergeCandidate[]> {
     return this.deps.repository.candidates(actor, profileId, {
       organizes: async (ids) => {
+        const now = this.clock(),
+          requests = [...new Set(ids)].map((profileId) =>
+            GuardianAuthorizationRequestSchema.parse({
+              actor: { userId: actor.actorId, sessionId: actor.sessionId },
+              profileId,
+              permission: 'organize_activities',
+            }),
+          ),
+          authorize = this.deps.guardianAuthority.authorizeBatch
+        if (requests.length > GUARDIAN_AUTHORIZATION_BATCH_MAX || !authorize)
+          throw new FamilyAuthorityUnavailableError()
+        const answers = await authorize.call(this.deps.guardianAuthority, requests, now)
+        if (!Array.isArray(answers) || answers.length !== requests.length)
+          throw new FamilyAuthorityUnavailableError()
         const allowed = new Set<string>()
-        for (const id of ids) if (await this.organizes(actor, id)) allowed.add(id)
+        for (const [index, raw] of answers.entries()) {
+          const answer = GuardianAuthorizationDecisionSchema.parse(raw),
+            request = requests[index],
+            deadline = Date.parse(answer.validUntil)
+          if (
+            !request ||
+            answer.actor.userId !== request.actor.userId ||
+            answer.actor.sessionId !== request.actor.sessionId ||
+            answer.profileId !== request.profileId ||
+            answer.permission !== request.permission ||
+            deadline > now.getTime() + 2000
+          )
+            throw new FamilyAuthorityUnavailableError()
+          if (answer.allowed && deadline > this.clock().getTime()) allowed.add(answer.profileId)
+        }
         return allowed
       },
       hasWork: (id) => this.deps.provisionalWork.hasWork(id),

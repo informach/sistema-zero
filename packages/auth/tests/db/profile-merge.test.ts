@@ -781,6 +781,63 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     }
   }, 30_000)
 
+  test('a guarda em lote conserva cada decisão, nega perfil ausente e faz uma consulta SQL', async () => {
+    const first = await familyChild(),
+      second = await familyChild(),
+      missing = randomUUID(),
+      authority = new DrizzleGuardianAuthorizationRepository(conn.db),
+      at = new Date(),
+      request = (profileId: string) => ({
+        actor: { userId: adult.id, sessionId: adultSessionId },
+        profileId,
+        permission: 'organize_activities' as const,
+      }),
+      requests = [second, missing, first].map(request),
+      expected = await Promise.all(requests.map((entry) => authority.authorize(entry, at))),
+      options = conn.sql.options,
+      previous = options.debug
+    let reads = 0
+    options.debug = () => {
+      reads++
+    }
+    try {
+      const batch = await authority.authorizeBatch(requests, at)
+      expect(batch).toEqual(expected)
+      expect(batch.map((entry) => [entry.profileId, entry.allowed])).toEqual([
+        [second, true],
+        [missing, false],
+        [first, true],
+      ])
+      expect(reads).toBe(1)
+      reads = 0
+      expect(await authority.authorizeBatch([], at)).toEqual([])
+      await expect(
+        authority.authorizeBatch(
+          Array.from({ length: 51 }, () => request(first)),
+          at,
+        ),
+      ).rejects.toBeInstanceOf(Error)
+      await expect(
+        authority.authorizeBatch(
+          [
+            request(first),
+            { ...request(second), actor: { userId: randomUUID(), sessionId: adultSessionId } },
+          ],
+          at,
+        ),
+      ).rejects.toBeInstanceOf(Error)
+      await expect(
+        authority.authorizeBatch(
+          [request(first), { ...request(second), permission: 'read_progress' }],
+          at,
+        ),
+      ).rejects.toBeInstanceOf(Error)
+      expect(reads).toBe(0)
+    } finally {
+      options.debug = previous
+    }
+  })
+
   test('H1: a coorte b só junta perfis da mesma conta, pelo dono de S', async () => {
     const { student, target } = await takenPair()
     // F de outra conta (um responsável companheiro com o próprio perfil) não serve.

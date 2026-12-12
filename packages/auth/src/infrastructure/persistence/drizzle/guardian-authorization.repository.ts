@@ -3,8 +3,12 @@ import {
   type GuardianAuthorizationRequest,
   GuardianAuthorizationRequestSchema,
 } from '@sistemazero/core/family-identity'
-import { and, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
-import type { GuardianAuthorizationRepository } from '../../../domain/ports/guardian-authorization-repository.port'
+import { and, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
+import { z } from 'zod'
+import {
+  GUARDIAN_AUTHORIZATION_BATCH_MAX,
+  type GuardianAuthorizationRepository,
+} from '../../../domain/ports/guardian-authorization-repository.port'
 import type { Database } from './db'
 import { guardianParentalAgeDeadline, guardianParentalAgePredicate } from './guardian-age-state'
 import {
@@ -26,14 +30,32 @@ import {
 export class DrizzleGuardianAuthorizationRepository implements GuardianAuthorizationRepository {
   constructor(private readonly db: Pick<Database, 'select'>) {}
   async authorize(input: GuardianAuthorizationRequest, now: Date) {
-    const request = GuardianAuthorizationRequestSchema.parse(input)
+    const [decision] = await this.authorizeBatch([input], now)
+    if (!decision) throw new Error('Autorização solicitada ausente.')
+    return decision
+  }
+  async authorizeBatch(input: readonly GuardianAuthorizationRequest[], now: Date) {
+    const requests = z
+      .array(GuardianAuthorizationRequestSchema)
+      .max(GUARDIAN_AUTHORIZATION_BATCH_MAX)
+      .parse(input)
     if (!Number.isFinite(now.getTime())) throw new Error('Relógio de autorização inválido.')
-    let until = now.getTime() + 2_000
-    let version: number | null = null
+    const request = requests[0]
+    if (!request) return []
+    if (
+      requests.some(
+        (entry) =>
+          entry.actor.userId !== request.actor.userId ||
+          entry.actor.sessionId !== request.actor.sessionId ||
+          entry.permission !== request.permission,
+      )
+    )
+      throw new Error('O lote exige o mesmo ator, sessão e permissão.')
     // Portador único da sessão do responsável (Kids adulto ou regular própria), no MESMO SQL.
     const carrier = guardianSessionState(this.db, now)
-    const [row] = await this.db
+    const rows = await this.db
       .select({
+        profileId: profiles.id,
         session: carrier.columns,
         userVersion: users.version,
         hasGuardianHistory: profileHasGuardianHistory(),
@@ -54,7 +76,16 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
       })
       .from(refreshTokenFamilies)
       .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
-      .innerJoin(profiles, and(eq(profiles.id, request.profileId), eq(profiles.status, 'active')))
+      .innerJoin(
+        profiles,
+        and(
+          inArray(
+            profiles.id,
+            requests.map((entry) => entry.profileId),
+          ),
+          eq(profiles.status, 'active'),
+        ),
+      )
       .leftJoin(
         profileAdultDelegations,
         and(
@@ -95,44 +126,51 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
           }),
         ),
       )
-      .limit(1)
-    if (row) {
-      const session = verifyGuardianSessionRow(row.session)
-      if (
-        session &&
-        session.sessionId === request.actor.sessionId &&
-        session.authenticatedAt <= Math.floor(now.getTime() / 1_000)
-      ) {
-        until = Math.min(until, session.expiresAt.getTime())
-        const ageUntil = guardianParentalAgeDeadline(
-          row.profile.birthDate,
-          now,
-          row.delegation?.expiresAt ?? null,
-        )
-        if (ageUntil) until = Math.min(until, ageUntil.getTime())
+      .limit(requests.length)
+    const indexed = new Map(rows.map((row) => [row.profileId, row]))
+    if (indexed.size !== rows.length) throw new Error('Autorização de perfil ambígua.')
+    return requests.map((request) => {
+      const row = indexed.get(request.profileId)
+      let until = now.getTime() + 2_000
+      let version: number | null = null
+      if (row) {
+        const session = verifyGuardianSessionRow(row.session)
         if (
-          ['family_account', 'recovery_pending'].includes(row.profile.custodyKind ?? '') &&
-          row.guardian &&
-          row.authority
+          session &&
+          session.sessionId === request.actor.sessionId &&
+          session.authenticatedAt <= Math.floor(now.getTime() / 1_000)
         ) {
-          version = row.guardian.authorizationVersion + (row.delegation?.version ?? 0)
-          if (row.guardian.endsAt) until = Math.min(until, row.guardian.endsAt.getTime())
-          if (row.authority.expiresAt) until = Math.min(until, row.authority.expiresAt.getTime())
-        } else if (
-          !row.hasGuardianHistory &&
-          row.profile.custodyKind === null &&
-          row.profile.accountUserId === request.actor.userId
-        ) {
-          // Ponte somente para perfis ainda não migrados. Custódia explícita nunca volta ao antigo dono.
-          version = row.userVersion + 1 + (row.delegation?.version ?? 0)
+          until = Math.min(until, session.expiresAt.getTime())
+          const ageUntil = guardianParentalAgeDeadline(
+            row.profile.birthDate,
+            now,
+            row.delegation?.expiresAt ?? null,
+          )
+          if (ageUntil) until = Math.min(until, ageUntil.getTime())
+          if (
+            ['family_account', 'recovery_pending'].includes(row.profile.custodyKind ?? '') &&
+            row.guardian &&
+            row.authority
+          ) {
+            version = row.guardian.authorizationVersion + (row.delegation?.version ?? 0)
+            if (row.guardian.endsAt) until = Math.min(until, row.guardian.endsAt.getTime())
+            if (row.authority.expiresAt) until = Math.min(until, row.authority.expiresAt.getTime())
+          } else if (
+            !row.hasGuardianHistory &&
+            row.profile.custodyKind === null &&
+            row.profile.accountUserId === request.actor.userId
+          ) {
+            // Ponte somente para perfis ainda não migrados. Custódia explícita nunca volta ao antigo dono.
+            version = row.userVersion + 1 + (row.delegation?.version ?? 0)
+          }
         }
       }
-    }
-    return GuardianAuthorizationDecisionSchema.parse({
-      ...request,
-      allowed: version !== null,
-      authorizationVersion: version,
-      validUntil: new Date(until).toISOString(),
+      return GuardianAuthorizationDecisionSchema.parse({
+        ...request,
+        allowed: version !== null,
+        authorizationVersion: version,
+        validUntil: new Date(until).toISOString(),
+      })
     })
   }
 }

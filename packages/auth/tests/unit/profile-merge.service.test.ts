@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import type {
+  ProfileMergeCandidate,
   ProfileMergePeer,
   ProfileMergePeerPreview,
   ProfileMergePeerReceipt,
@@ -8,7 +9,11 @@ import type {
   ProfileMergeView,
 } from '@sistemazero/core/profile-merge'
 import { profileMergePeerReceiptHash } from '@sistemazero/core/profile-merge'
-import { ProfileMergeService } from '../../src/application/profile-merge/profile-merge.service'
+import {
+  ProfileMergeService,
+  type ProfileMergeServiceDeps,
+} from '../../src/application/profile-merge/profile-merge.service'
+import { FamilyAuthorityUnavailableError } from '../../src/domain/family/family.errors'
 import type { GuardianAuthorizationRepository } from '../../src/domain/ports/guardian-authorization-repository.port'
 import type { ProfileMergePeerClient } from '../../src/domain/ports/profile-merge-peer.port'
 import {
@@ -188,7 +193,11 @@ function fakeRepository(log: string[]) {
       }
     },
     read: async () => view(),
-    candidates: async () => [],
+    candidates: async (
+      _actor: Parameters<ProfileMergeServiceDeps['repository']['candidates']>[0],
+      _profileId: string,
+      _deps: Parameters<ProfileMergeServiceDeps['repository']['candidates']>[2],
+    ): Promise<ProfileMergeCandidate[]> => [],
     consent: async (
       _actor: unknown,
       _id: string,
@@ -341,6 +350,45 @@ function service(
 }
 
 describe('o passo seguinte', () => {
+  test('a listagem confere toda a guarda em um lote, sem uma autorização por perfil', async () => {
+    let single = 0,
+      batches = 0
+    const guardianAuthority = {
+      authorize: async (
+        request: Parameters<GuardianAuthorizationRepository['authorize']>[0],
+        at: Date,
+      ) => {
+        single++
+        return {
+          ...request,
+          allowed: true,
+          authorizationVersion: 1,
+          validUntil: new Date(at.getTime() + 1500).toISOString(),
+        }
+      },
+      authorizeBatch: async (
+        requests: readonly Parameters<GuardianAuthorizationRepository['authorize']>[0][],
+        at: Date,
+      ) => {
+        batches++
+        return requests.map((request) => ({
+          ...request,
+          allowed: true,
+          authorizationVersion: 1,
+          validUntil: new Date(at.getTime() + 1500).toISOString(),
+        }))
+      },
+    }
+    const { merges, repository } = service([], {}, () => true, { guardianAuthority })
+    repository.candidates = async (_actor, _profileId, deps) => {
+      expect(await deps.organizes([S, F, S])).toEqual(new Set([S, F]))
+      return []
+    }
+    await merges.candidates(ACTOR, F)
+    expect(single).toBe(0)
+    expect(batches).toBe(1)
+  })
+
   test('a decisão de outra sessão da mesma conta não autoriza iniciar uma junção', async () => {
     const { merges, repository } = service([], {}, () => true, {
       guardianAuthority: {
@@ -356,6 +404,45 @@ describe('o passo seguinte', () => {
     })
     await expect(merges.start(ACTOR, pair)).rejects.toBeInstanceOf(ProfileMergeNotAllowedError)
     expect(repository.state.run).toBeNull()
+  })
+
+  test('um lote incompleto, de outro escopo ou sem produtor não vira lista parcial nem leitura individual', async () => {
+    for (const mode of ['sid', 'profile', 'permission', 'window', 'missing', 'unsupported']) {
+      let singles = 0
+      const guardianAuthority: GuardianAuthorizationRepository = {
+        authorize: async () => {
+          singles++
+          throw new Error('A missing batch cannot fall back to individual authority')
+        },
+        authorizeBatch:
+          mode === 'unsupported'
+            ? undefined
+            : async (requests, at) =>
+                requests
+                  .map((request) => ({
+                    ...request,
+                    actor: mode === 'sid' ? { ...request.actor, sessionId: RUN } : request.actor,
+                    profileId: mode === 'profile' ? F : request.profileId,
+                    permission:
+                      mode === 'permission' ? ('read_progress' as const) : request.permission,
+                    allowed: true,
+                    authorizationVersion: 1,
+                    validUntil: new Date(
+                      at.getTime() + (mode === 'window' ? 3000 : 1500),
+                    ).toISOString(),
+                  }))
+                  .slice(0, mode === 'missing' ? 1 : requests.length),
+      }
+      const { merges, repository } = service([], {}, () => true, { guardianAuthority })
+      repository.candidates = async (_actor, _profileId, deps) => {
+        await deps.organizes([S, F])
+        return []
+      }
+      await expect(merges.candidates(ACTOR, F)).rejects.toBeInstanceOf(
+        FamilyAuthorityUnavailableError,
+      )
+      expect(singles).toBe(0)
+    }
   })
 
   test('na aplicação, o primeiro não feito; na volta, o último feito', () => {
