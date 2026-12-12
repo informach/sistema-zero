@@ -60,11 +60,13 @@ import { DrizzleFamilyProfileRequestRepository } from '../../src/infrastructure/
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
 import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
+import { readLearnerProfileLifecycleFacts } from '../../src/infrastructure/persistence/drizzle/learner-profile-lifecycle'
 import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from '../../src/infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleProfileAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/profile-admission.repository'
 import { DrizzleProfileCreationTermsRepository } from '../../src/infrastructure/persistence/drizzle/profile-creation-terms.repository'
+import { DrizzleRankingCohortFactsRepository } from '../../src/infrastructure/persistence/drizzle/ranking-cohort-facts.repository'
 import {
   assuranceEvidence,
   auditLogs,
@@ -84,6 +86,7 @@ import {
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
+import { readSubjectFinancialFactsOn } from '../../src/infrastructure/persistence/drizzle/subject-financial-facts.reader'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { familyProfilesRoutes } from '../../src/interfaces/http/routes/family-profiles.routes'
 import { learnerStorageRoutes } from '../../src/interfaces/http/routes/learner-storage.routes'
@@ -1198,6 +1201,41 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
           .where(eq(profileAdmissions.profileId, a.prepared.profileId)),
       ),
     ).toBe('23503')
+  })
+
+  test('perfil familiar nativo não anuncia pagador legado e publica alocação para a coorte', async () => {
+    const h = await storageStudent()
+    const stored = await h.storageRepository.read(h.storageActor)
+    if (stored.state !== 'resolved') throw new Error('Scope real não resolvido.')
+    const [lifecycle] = await readLearnerProfileLifecycleFacts(db().db, [h.prepared.profileId])
+    if (!lifecycle?.profile) throw new Error('Perfil real ausente.')
+    const target = { identity: stored.identity, generationCreatedAt: lifecycle.profile.createdAt }
+    const legacy = await db().db.transaction((tx) =>
+      readSubjectFinancialFactsOn(tx, target, async () => {}),
+    )
+    expect(legacy).toMatchObject({
+      state: 'observed',
+      financialOrigin: { state: 'unqualified', reason: 'financial_source_unproven' },
+    })
+    const answer = await new DrizzleRankingCohortFactsRepository(db().db, h.clock).read({
+      purpose: 'ranking_cohort_facts_v1',
+      operationId: randomUUID(),
+      targets: [target],
+      window: {
+        checkedAt: h.clock().toISOString(),
+        validUntil: new Date(h.clock().getTime() + 2000).toISOString(),
+      },
+    })
+    expect(answer.records[0]?.result).toMatchObject({
+      state: 'observed',
+      lifecycle: { profile: { creatorAccountSnapshotId: h.actor.actorId } },
+      financialOrigin: {
+        state: 'known',
+        kind: 'profile_allocation',
+        accountId: null,
+        familyId: h.command.familyId,
+      },
+    })
   })
 
   test.each([
