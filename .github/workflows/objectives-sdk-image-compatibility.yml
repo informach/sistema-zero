@@ -1,6 +1,9 @@
 name: Objetivos — compatibilidade do SDK com a imagem integral de staging
 on:
   workflow_dispatch:
+  push:
+    branches: [ops/objectives-sdk-stage-compat-20261212]
+    paths: [.github/workflows/objectives-sdk-image-compatibility.yml]
 permissions:
   contents: read
   actions: read
