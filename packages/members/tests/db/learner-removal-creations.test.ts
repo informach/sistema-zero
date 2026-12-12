@@ -1,11 +1,13 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import {
   type LearningStorageContext,
   ResolvedLearnerStorageScopeSchema,
 } from '@sistemazero/core/learning-identity'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { DrizzleCreationExportRepository } from '../../src/infrastructure/persistence/drizzle/creation-export.repository'
+import { DrizzleFamilyDependencyChangesInbox } from '../../src/infrastructure/persistence/drizzle/family-dependency-changes.inbox'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -90,6 +92,36 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
 
     // Repetir a mesma operação devolve o mesmo recibo.
     expect(await purge(account, profile, operationId)).toEqual(receipt)
+  }, 120_000)
+
+  test('exclusão retira dicas de idade e um consumidor atrasado não recria a fila do perfil', async () => {
+    const { account, profile } = await seed()
+    const other = randomUUID()
+    const inbox = new DrizzleFamilyDependencyChangesInbox(database.connection.db)
+    const record = (profileId: string, version: number) =>
+      inbox.record(
+        [
+          {
+            profileId,
+            profileAgeVersion: version,
+            claimId: randomUUID(),
+            leaseUntil: new Date(at.getTime() + 60_000).toISOString(),
+          },
+        ],
+        createAuthorityWindow({ clock: () => at, unavailable: () => new Error('EXPIRED') }),
+      )
+    try {
+      await record(profile, 7)
+      await record(other, 7)
+      const receipt = await purge(account, profile)
+      expect(receipt.deleted.family_dependency_dirty_profiles).toBe(1)
+      expect(await rows('family_dependency_dirty_profiles', 'profile_id', profile)).toBe(0)
+      expect(await rows('family_dependency_dirty_profiles', 'profile_id', other)).toBe(1)
+      await record(profile, 8)
+      expect(await rows('family_dependency_dirty_profiles', 'profile_id', profile)).toBe(0)
+    } finally {
+      await sql()`delete from members.family_dependency_dirty_profiles where profile_id=${other}`
+    }
   }, 120_000)
 
   test('recibo da exclusão apaga os marcadores de exportação e bloqueia uma gravação atrasada', async () => {
