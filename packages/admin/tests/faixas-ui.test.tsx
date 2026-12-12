@@ -728,8 +728,9 @@ describe('as unidades da trilha (Marco B, B5)', () => {
       mover.dispatchEvent(new Event('change', { bubbles: true }))
     })
     await settle()
-    // O baú da última unidade é o baú da trilha; prêmio próprio.
-    expect(text()).toContain('Baú da trilha (fim da última unidade)')
+    // Todo baú é o da unidade, também o da última (decisão da dona, 12/12); prêmio próprio.
+    expect(text().includes('Baú da trilha')).toBe(false)
+    expect(text()).toContain('Baú da unidade')
     await click(document.querySelector(`#bau-padrao-${segunda}`))
     expect(input(`#bau-xp-${segunda}`)?.value).toBe('60')
     calls.length = 0

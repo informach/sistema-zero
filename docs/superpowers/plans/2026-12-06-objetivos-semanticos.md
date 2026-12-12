@@ -15,7 +15,84 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 12/12, consumidores completos e qualificação da integração
+## Estado atual — 12/12, integração e implantação em staging concluídas
+
+- Código funcional `0c71fe7ff64049d02a7958e8dfd61db7965ac56e` integrado à staging local e
+  remota, incluindo integralmente a revisão anterior `65d760e07c` e o código de
+  produção `16a89d7913`. Sem alteração no trabalho aberto de outras frentes.
+- CI geral [48979370807](https://github.com/informach/sistema-zero/actions/runs/48979370807)
+  aprovado: 32 jobs, nenhuma falha. Qualificação focal
+  [48979284710](https://github.com/informach/sistema-zero/actions/runs/48979284710)
+  aprovada nos três jobs, incluindo os quatro fluxos de arte e os quatro testes
+  reais de investigação/pausa/avanço de quadro/desempenho.
+- Executor publicado e rollout verificado em
+  [48982725074](https://github.com/informach/sistema-zero/actions/runs/48982725074).
+  Worker `02f4eead-c82b-4dff-b0d4-656966a6cb3e`, com 100% do tráfego. Imagem
+  nativa qualificada `sha256:9b797e74d945357078196bc2dcd7ef000a9c224a2803d13e8d8df27272ea7661`,
+  digest imutável no registro
+  `sha256:01fe9f4814cf42e7ab52ea213749063872bf506085b97934da542dfe2710f8d9`.
+  As sete variáveis e todos os componentes existentes foram preservados;
+  adicionados somente os dois namespaces privados previstos.
+- Os dois coordenadores responderam no Cloudflare real: 401 antes de ler
+  metadados sem autenticação e 200 com retirada/limpeza confirmadas de escopos
+  sintéticos expirados. Nenhum projeto executado ou dado de aluno utilizado.
+  A credencial temporária do GitHub foi removida após o rollout.
+- Pipeline de staging
+  [48983563076](https://github.com/informach/sistema-zero/actions/runs/48983563076),
+  **concluído com sucesso: 32 jobs de qualificação e o job de implantação**.
+  Os 23 serviços selecionados estão `SUCCESS` na mesma revisão funcional,
+  os 23 predecessores registrados estão `REMOVED` e não há operação pendente
+  no Railway. A ordem gateway → produtor Arquipélago → Members/Auth → serviços
+  comerciais → aplicativos foi preservada. Produção não foi alterada.
+- Kids, área adulta e Admin responderam com HTTP 200/`status: ok` em seus
+  endpoints públicos de saúde após a ativação. Esta conferência é de liveness;
+  os fluxos autenticados reais são cobertos pela qualificação remota, sem
+  alegar novo aceite manual no Edge ou na conta de uma criança neste fechamento.
+- Backfill privado confirmado às 15:02 UTC: oito blocos, oito rascunhos e 80
+  associações. Conferência posterior confirmou os documentos esperados e a
+  preservação do conteúdo/revisão públicos. Auditoria geral de staging:
+  110 partes/658 critérios ativos e 110 partes/658 critérios em rascunhos,
+  **zero partes ou critérios sem referência privada em ambos os conjuntos**.
+  Nenhum dado de aluno lido ou alterado. Recibos de aplicação, conferência e
+  auditoria preservados junto ao backup anterior à operação. Auditoria repetida
+  após a implantação, às 15:29 UTC, confirmou novamente zero referências faltantes.
+- Limite de desempenho: a série nativa de 20 amostras corretas mediu mediana
+  de aproximadamente 30 s para os cinco objetivos 3D. O alvo de 15 s ainda não
+  foi atingido; não há alegação de latência hospedada ou Edge real qualificados.
+
+Recibos operacionais e backups sem credenciais em
+`D:/sistema-zero-backups/objectives-20261212`. O histórico abaixo registra as
+etapas anteriores; os estados deste quadro prevalecem sobre suas pendências.
+
+Recibos principais: `runtime-release-staging.json`,
+`backend-epoch-receipt.json`, `private-backfill-apply-receipt.json`,
+`private-backfill-verify-receipt.json`, `catalogue-reference-final.json`,
+`railway-completed-wave.json` e `interfaces-liveness.json`. O último reúne a
+resposta das três interfaces; o recibo Railway liga cada serviço ao deployment,
+à revisão funcional e à retirada do predecessor. A documentação final pode ter
+commit posterior, sem mudança dos artefatos funcionais qualificados.
+
+### Alcance e critérios de uso
+
+- O mecanismo compartilhado atende aulas, missões, bibliotecas e autoria,
+  Kids/adulto, em JavaScript e Python nos ambientes admitidos. Não contém uma
+  lista de nomes de cursos que limite a avaliação. Os manifestos, geradores e
+  validação de publicação preparam o mesmo contrato para conteúdo futuro.
+- A autoria continua definindo o comportamento e o conceito que deseja ensinar,
+  com exemplos privados associados à parte. O motor resolve os nomes escolhidos
+  pelo aluno por vínculo e papel. Contratos explícitos de APIs, mensagens e
+  recursos conservam seus valores; nomes de variáveis não viram contratos ocultos.
+- Ambiguidade, limite de análise, revisão alterada ou executor indisponível têm
+  resultado técnico identificável. Não contam como erro pedagógico nem autorizam
+  uma aprovação presumida. A ausência comprovada de uma peça obrigatória pode
+  produzir objetivo incompleto sem pagar uma execução desnecessária.
+- A auditoria editorial anterior à aplicação encontrou 110 partes e 658 critérios
+  nos blocos ativos, e a mesma quantidade nos rascunhos. Faltavam referências em
+  40 partes/152 critérios de cada conjunto. O plano de oito blocos/oito rascunhos
+  acrescenta as 80 associações de partes necessárias, sem republicar cursos.
+- Permanecem limites explícitos: a mediana nativa 3D de aproximadamente 30 s não
+  atinge a meta de 15 s; os ensaios não representam o Edge no computador da criança.
+  Esta entrega não constitui comprovação de equivalência de qualquer programa.
 
 ### Proteções e provas acrescentadas na conciliação final
 
@@ -25,8 +102,9 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
   HTTP Kids/Adultos recusam a avaliação anterior, sem gravação ou recompensa.
 - **Catálogo real:** leitura somente de conteúdo editorial: staging 304 cursos,
   produção 297. Nenhum gabarito global legado nos blocos consultados. Produção tem
-  506 critérios com associação; staging tem 658, dos quais 152 ainda sem associação
-  nas edições cadastradas de Nave/Corre, Dino. Não se republica a edição reautorada
+  506 critérios com associação; staging tinha 658, dos quais 152 sem associação
+  nas edições cadastradas de Nave/Corre, Dino, antes do backfill de 12/12.
+  Após a aplicação, os 658 têm referência. Não se republica a edição reautorada
   por cima delas. O plano privado cobre oito blocos e oito rascunhos, 80 associações;
   backup, versão da tupla, revisão da estrutura e hash do documento impedem
   sobrescrita concorrente. Publicação, mídia, critérios, iniciais e progresso ficam
@@ -55,7 +133,7 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
   main/PR/plano. Não há reconstrução de imagem nem atualização de variáveis no
   deploy. Antes de publicar, conferir novamente a versão ativa do Worker e a
   ausência de deriva de outras frentes.
-- **Migração do Worker:** a versão ativa ainda não tem os namespaces
+- **Migração do Worker:** a publicação 48982725074 acrescentou os namespaces
   `PythonSourceAnalysisJobs` e `PythonSdkCurationJobs`. O plano operacional aceita
   somente essas duas adições, com as migrações SQLite v5/v6 declaradas. Confere
   namespace novo distinto e preservação exata de cada componente existente;
@@ -74,7 +152,8 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
   com identidade léxica e demais papéis já resolvidos, selecionam o grupo usado.
   Não usam posição da declaração, grafia, corpo do callback ou valor esperado
   como prova de resultado. O caso sintético foi capturado do navegador em
-  48972928517; testes incluem a renomeação dos dois grupos. Qualificação pendente.
+  48972928517; testes incluem a renomeação dos dois grupos. Qualificação aprovada
+  em 48979284710 e no CI geral 48979370807.
 - **Integração concorrente:** a candidata inclui a staging `65d760e07c`, com os
   Marcos B/C das faixas. O único conflito dessa conciliação foi documental em
   `packages/members/CLAUDE.md`; os dois registros foram preservados. A staging
@@ -93,13 +172,13 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
   ao construtor do documento. O bootstrap confiável existente passa a ser
   inicializado antes do jogo também nesse consumidor. Não se restaura o leitor
   anterior. Os quatro cenários reais de pausa, avanço, valores e desempenho
-  entram na qualificação focal, além da suíte geral.
+  passaram na qualificação focal 48979284710 e na suíte geral 48979370807.
 - **Credencial operacional:** secret temporário do GitHub configurado a partir
   do acesso OAuth já autenticado, sem refresh token ou segredo no repositório.
-  Remover `SZ_RUNTIME_EPHEMERAL_TOKEN` ao encerrar a operação. Nenhum deploy
-  desta candidata ou backfill confirmado até este registro. Ensaio transacional
-  48973236300 repetido com ROLLBACK: oito blocos e oito rascunhos, sem alteração
-  pública/dados de alunos. Backup preservado em
+  `SZ_RUNTIME_EPHEMERAL_TOKEN` removido após o rollout; ausência conferida no
+  GitHub. Ensaio transacional 48973236300 repetido com ROLLBACK antes da
+  aplicação real de 12/12, 15:02 UTC: oito blocos e oito rascunhos, sem alteração
+  pública/dados de alunos. Backup e recibos preservados em
   `D:/sistema-zero-backups/objectives-20261212`.
 
 Todos os testes, builds, geração Blockly e execuções de navegadores/containers
@@ -107,13 +186,19 @@ continuam no GitHub. Nesta máquina ficam operações leves de Git, leitura de
 metadados, formatação pontual e transporte operacional; imagens de runtime não
 são baixadas nem executadas localmente.
 
+## Histórico das etapas anteriores — consultar o estado atual no início
+
+As descrições de pendências e próximos passos nesta seção registram a situação
+de cada revisão passada. Não substituem o quadro atual nem indicam trabalho
+aberto na candidata publicada.
+
 **Integração e deploy de staging autorizados até concluir, sem parada entre lotes.**
 Branch `feat/objectives-complete-20261206`, worktree `D:/sz-jornada-hotfix-20261206`.
 A candidata já inclui a staging `407bd1de5b`; a publicação depende da qualificação
 final e da ordem executor → produtor de missões → Members/Auth → aplicativos.
 Nenhuma autorização para sobrescrever o trabalho de outra frente é inferida disso.
 
-**Resumo vigente:** aulas, autoria, missões e bibliotecas usam referências privadas
+**Resumo da revisão anterior:** aulas, autoria, missões e bibliotecas usam referências privadas
 fixadas ao contexto autorizado. O grader Python nominal foi removido: há um único
 caminho público. Matriz 48964433760 APROVADA nos nove jobs, incluindo a proteção
 contra mudança privada sem alterar a revisão pública. Imagem conciliada
@@ -121,7 +206,7 @@ contra mudança privada sem alterar a revisão pública. Imagem conciliada
 e retirada real. Perfil atual `dcca23be27aad602412be2564433337f5b76604a6a9bb80a7f11341653428ca3`.
 Os registros antigos abaixo permanecem como histórico de evidência de cada fonte.
 
-**Fechamento em execução:** qualificar o conserto de reconhecimento de objetos após
+**Fechamento previsto naquela revisão:** qualificar o conserto de reconhecimento de objetos após
 troca de material/round trip do Blockly, aplicar a migração privada com backup/CAS,
 concluir a matriz geral do monorepo e implantar/verificar o conjunto. O CI completo
 48965436921 encontrou esse caso real no Pinta → Estúdio e fixtures antigas do Admin

@@ -487,7 +487,7 @@ XX-3 Trilha com biblioteca, XX-7 Baú aberto, ADM-1 e ADM-2.
   mover item entre unidades, subir/descer item dentro da unidade, etapa nova entra na última
   unidade, e o baú de cada unidade com "Usar o padrão" ou prêmio próprio.
 - **Kids (7 faixas):** o caminho e a lista da Faísca ao Inventor mostram o título de cada unidade
-  ("Unidade 2 de 4 · 1 de 3") e o baú no fim dela (o da última é o grande, "Baú da trilha"); o
+  ("Unidade 2 de 4 · 1 de 3") e o baú no fim dela (todos "Baú da unidade", do mesmo tamanho; decisão da dona, 12/12); o
   Arquiteto e o Visionário/Realizador mostram o título da unidade antes dos itens e a lista
   "Unidades e baús". Estados fechado/pronto/aberto, o diálogo de baú aberto, o Realizador sóbrio
   ("Unidade concluída"/"Trilha concluída"). A página do curso continua sem baú.

@@ -54,15 +54,15 @@ const unidade = {
 const ultima = { ...unidade, unitId: U2, unitTitle: 'Regras de jogo', last: true } as const
 
 describe('os baús das unidades da trilha', () => {
-  test('as palavras de cada estado; o da última é o da trilha; no Realizador, "Recompensa"', () => {
+  test('as palavras de cada estado; o da última também é o da unidade; no Realizador, "Recompensa"', () => {
     expect(chestPrizeLine({ xp: 80, coins: 15 })).toBe('+80 XP e 15 moedas')
     expect(chestLabels(unidade, { state: 'fechado', xp: 80, coins: 15 }, false)).toEqual({
       title: 'Baú da unidade',
       line: 'Abre quando a unidade terminar',
     })
     expect(chestLabels(ultima, { state: 'fechado', xp: 60, coins: 35 }, false)).toEqual({
-      title: 'Baú da trilha',
-      line: 'Abre no fim da trilha',
+      title: 'Baú da unidade',
+      line: 'Abre quando a unidade terminar',
     })
     expect(chestLabels(unidade, { state: 'aberto', xp: 60, coins: 12 }, false)).toEqual({
       title: 'Baú aberto',
@@ -84,7 +84,7 @@ describe('os baús das unidades da trilha', () => {
 
   test('o da última unidade no Realizador: "Trilha concluída", sóbrio', async () => {
     resposta = { xpAwarded: 100, coinsAwarded: 55 }
-    render(<TrackChest target={ultima} chest={{ state: 'pronto', xp: 100, coins: 55 }} sober big />)
+    render(<TrackChest target={ultima} chest={{ state: 'pronto', xp: 100, coins: 55 }} sober />)
     fireEvent.click(screen.getByRole('button', { name: /Abrir/ }))
     await waitFor(() => expect(screen.getByRole('dialog')).toBeTruthy())
     expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('Trilha concluída')
@@ -148,7 +148,7 @@ describe('os baús das unidades da trilha', () => {
         },
       ],
     }
-    expect(paradasDoCaminho(track, false).map((parada) => parada.tipo)).toEqual([
+    expect(paradasDoCaminho(track).map((parada) => parada.tipo)).toEqual([
       'unidade',
       'etapa',
       'etapa',
@@ -158,17 +158,17 @@ describe('os baús das unidades da trilha', () => {
       'bau-unidade',
     ])
     const semUnidades = { ...track, units: undefined }
-    expect(paradasDoCaminho(semUnidades, true).map((parada) => parada.tipo)).toEqual([
+    expect(paradasDoCaminho(semUnidades).map((parada) => parada.tipo)).toEqual([
       'etapa',
       'etapa',
       'etapa',
-      'bau-desenho',
     ])
     expect(unitStartingAt(track, 2)?.unit.title).toBe('Regras de jogo')
     expect(unitStartingAt(track, 1)).toBeNull()
     const lista = render(<TrackChestList track={track} />)
     expect(lista.getByText('Unidades e baús')).toBeTruthy()
     expect(lista.getByText('Unidade 2 de 2 · 0 de 1 feitos')).toBeTruthy()
-    expect(lista.getByText('Abre no fim da trilha')).toBeTruthy()
+    expect(lista.getAllByText('Abre quando a unidade terminar')).toHaveLength(2)
+    expect(lista.queryByText(/da trilha/) === null).toBe(true)
   })
 })
