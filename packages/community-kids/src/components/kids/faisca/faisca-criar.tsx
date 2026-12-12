@@ -2,7 +2,6 @@ import type { CreativeToolId } from '@sistemazero/core/journey'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { ToolArt } from '../tool-art'
-import { figura } from './cena-art'
 import { FAISCA_COR, FaiscaBloco, type FaiscaParte } from './faisca-parts'
 
 const COR_DA_FERRAMENTA: Record<CreativeToolId, FaiscaParte> = {
@@ -12,39 +11,18 @@ const COR_DA_FERRAMENTA: Record<CreativeToolId, FaiscaParte> = {
   pensa: 'pensa',
 }
 
-/** O desenho de cada ferramenta no bloco do Criar (proposta visual de 11/12/2026, prancha P7). */
-function desenho(id: CreativeToolId): ReactNode {
-  // Marco C (C7): a imagem aprovada da ferramenta no ladrilho branco.
-  const peca = (icone: ReactNode) => (
-    <span className="fx-peca size-28 rounded-[1.9rem]">{icone}</span>
-  )
-  if (id === 'pinta')
-    return (
-      <span className="flex items-center gap-4">
-        {peca(<ToolArt tool="pinta" className="size-[4.5rem]" />)}
-        <span className="grid grid-cols-2 gap-2.5">
-          {['#ff5a4e', '#ffc02e', '#2fbf71', '#4fc3f7'].map((c) => (
-            <i
-              key={c}
-              className="size-9 rounded-full shadow-[0_0_0_4px_#fff]"
-              style={{ background: c }}
-            />
-          ))}
-        </span>
-      </span>
-    )
-  if (id === 'molda') return peca(<ToolArt tool="molda" className="size-[4.5rem]" />)
-  if (id === 'estudio-completo')
-    return (
-      <span className="flex items-center gap-3">
-        {peca(<ToolArt tool="estudio-completo" className="size-[4.5rem]" />)}
-        <img src={figura('gato')} alt="" width={84} height={84} />
-      </span>
-    )
-  return (
-    <span className="flex items-center gap-3">
-      {peca(<ToolArt tool="pensa" className="size-[4.5rem]" />)}
-      <img src={figura('estrela')} alt="" width={76} height={76} />
+/**
+ * O desenho de cada ferramenta no bloco do Criar: só a imagem aprovada da ferramenta, num ladrilho
+ * branco sem relevo (é desenho, não botão), sem enfeites ao lado (decisão da dona, 12/12).
+ */
+function desenho(id: CreativeToolId, pequeno = false): ReactNode {
+  return pequeno ? (
+    <span className="fx-peca fx-peca--plana h-32 w-[7.5rem] rounded-[1.75rem]">
+      <ToolArt tool={id} className="size-24" />
+    </span>
+  ) : (
+    <span className="fx-peca fx-peca--plana h-40 w-36 rounded-[2rem]">
+      <ToolArt tool={id} className="size-28" />
     </span>
   )
 }
@@ -72,7 +50,7 @@ export function FaiscaFerramentas({
                 className="grid h-40 place-items-center [zoom:0.72]"
                 style={{ background: `color-mix(in oklab, ${cor} 16%, white)` }}
               >
-                {desenho(ferramenta.id)}
+                {desenho(ferramenta.id, true)}
               </span>
               <span className="flex flex-col gap-1.5 p-5">
                 <span className="sz-display text-3xl">{ferramenta.nome}</span>

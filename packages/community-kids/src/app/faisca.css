@@ -71,6 +71,10 @@
     background: #fff;
     box-shadow: 0 6px 0 rgb(0 0 0 / 0.22);
   }
+  /* O ladrilho da imagem da ferramenta: é desenho dentro do cartão, não botão, então sem relevo. */
+  .fx-peca--plana {
+    box-shadow: none;
+  }
 
   /* Balão de fala do Zappy, com a ponta virada para ele. */
   .fx-balao {
