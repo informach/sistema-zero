@@ -1,6 +1,13 @@
 import { type SQLWrapper, sql } from 'drizzle-orm'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../../domain/commerce/purchase-delivery'
-import { accessGrantSources, accessGrants } from './schema'
+import { accessGrantSources, accessGrants, profileAllocations } from './schema'
+
+/** Static invariants must remain visible to PostgreSQL when it plans bound queries generically. */
+export function activeFamilyDependentAllocationPredicate() {
+  return sql<boolean>`${profileAllocations.state} = 'active'
+    and ${profileAllocations.sourceKind} = 'purchase'
+    and ${profileAllocations.beneficiaryKind} = 'family'`
+}
 
 /** Mesma classificação factual para leituras, capacidade e reconciliação; sem inferência por SKU. */
 export function familyDependentSourcePredicate(

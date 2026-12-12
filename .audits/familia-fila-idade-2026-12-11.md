@@ -27,6 +27,24 @@ e nomes de índices, nunca SQL, parâmetros, identificadores ou datas pessoais.
 Não há limiar temporal frágil nem alegação de carga/p95 de produção; são medições
 sequenciais para identificar o plano antes de qualquer otimização.
 
+### Baseline de desempenho 9dd007b7eb (QA48906949600)
+
+139 provas focadas e127 SQL funcionais passaram. A nova medição ficou RED:
+o plano customizado usa profile_allocations_dependency_probe_idx, lê19 linhas
+no complemento e executa em0,078ms. O plano genérico escolhe varrer20.001
+alocações e ordenar20mil: a condição state='active' era parâmetro, ocultando a
+condição do índice parcial. A prioridade usa profile_allocations_profile_idx
+nos dois planos e retorna o alvo. Duas consultas,20 candidatos;10 amostras
+sequenciais do leitor: p50=4,65ms/p95=6,65ms (sem alegação de carga real).
+Artefato familia-financial-plans-9dd007b7ebe75b7be33a6d1cdb6769b1bbcbfed3.
+
+Uma alteração proposta: tornar literais SQL os invariantes estáticos active,
+purchase/family da consulta, já implicados pelos joins e pela classificação.
+Nenhum valor do usuário é interpolado; ordem/probe/UUID, empates, limites,
+prioridade e resultados são preservados. Mesmo teste deve ficar verde e os
+127 SQL funcionais precisam continuar passando. Sem novo índice/migration ou
+forçar plano de execução. Score: impacto4 × confiança5 / esforço1 =20.
+
 efc760cc89/QA48903988517: os12 outros jobs passaram; Members falhou apenas nos
 dois novos SQL da inbox. Causa exata: o Drizzle emite SET TRANSACTION vazio quando
 recebe config{}. O ramo de escrita agora omite o argumento (undefined), mantendo

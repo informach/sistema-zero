@@ -8,7 +8,10 @@ import type {
 import { sourceKey } from './access-source-ledger'
 import { setAccessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
-import { familyDependentSourcePredicate } from './family-dependency-state'
+import {
+  activeFamilyDependentAllocationPredicate,
+  familyDependentSourcePredicate,
+} from './family-dependency-state'
 import { accessGrantSources, familyDependencyDirtyProfiles, profileAllocations } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
@@ -79,7 +82,7 @@ export class DrizzleFamilyDependencySourceReader implements FamilyDependencySour
               .where(
                 and(
                   sourceKey(source),
-                  eq(profileAllocations.state, 'active'),
+                  activeFamilyDependentAllocationPredicate(),
                   familyDependentSourcePredicate(),
                   filter,
                 ),
