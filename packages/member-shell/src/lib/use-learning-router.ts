@@ -23,7 +23,8 @@ export function useLearningRouter(): ReturnType<typeof useRouter> {
       } else {
         const perform = router[method]
         if (!perform) throw new TypeError('Navegação indisponível neste roteador.')
-        perform.call(router, target.href, options)
+        if (options === undefined) perform.call(router, target.href)
+        else perform.call(router, target.href, options)
       }
     }
     const gesture: ReturnType<typeof useRouter>['experimental_gesturePush'] =
@@ -42,8 +43,10 @@ export function useLearningRouter(): ReturnType<typeof useRouter> {
       ...(gesture ? { experimental_gesturePush: gesture } : {}),
       prefetch: (href, options) => {
         const target = learningNavigationTarget(href, profileId, pathname)
-        if (!target.documentNavigation && typeof target.href === 'string')
-          router.prefetch(target.href, options)
+        if (!target.documentNavigation && typeof target.href === 'string') {
+          if (options === undefined) router.prefetch(target.href)
+          else router.prefetch(target.href, options)
+        }
       },
     }
   }, [router, profileId, pathname])

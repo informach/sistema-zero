@@ -50,6 +50,13 @@ Next Link instalado. A seleção no layout principal permanece desligada.
 As páginas reais de coleção, curso e aula passaram nas fixtures SSR. A fixture de conclusão
 foi atualizada para fornecer o pathname na borda Next, agora consumida pelo roteador contextual;
 seus quatro cenários de ciclo de vida voltaram a passar no processo isolado.
+FULL49006539005/53ea encontrou regressão no contrato do roteador nos editores Kids: o
+adaptador acrescentava um segundo argumento undefined onde a chamada original o omitia.
+A delegação foi corrigida, mantendo também as opções explícitas. A prova mínima compara
+o número real de argumentos (toEqual tolera undefined final no Bun), com RED/GREEN.
+Pinta7casos/38asserts e hostChrome/Pensa21casos/64asserts passaram; a execução local isolada
+do Molda não resolveu um export do workspaceUI, portanto sua qualificação fica no CI remoto.
+O QA49007113870/fbff6bf003 passou todos os19grupos, já incluindo o provedor da sessão no layout.
 F08 ainda depende de concluir layout/navegação, acesso e editores livres, catálogo histórico
 e prova visual autenticada. F17 caiu de53 para16consultas na amostra factual de dez históricos,
 com projeção igual; medição em staging, RPCs restantes e budgetSQL ainda pendentes.

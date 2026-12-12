@@ -221,3 +221,33 @@ test('router push, replace, prefetch and gesture preserve the profile and bypass
     { method: 'forward' },
   ])
 })
+
+test('router delegation preserves omitted options and explicit options exactly', async () => {
+  const push = spyOn(router, 'push'),
+    replaceRoute = spyOn(router, 'replace'),
+    prefetch = spyOn(router, 'prefetch')
+  try {
+    await mount({ href: '/aprender' })
+    const current = observed?.router
+    if (!current) throw new Error('Contextual router absent.')
+    const href = `/aprender?perfilDeEstudo=${scope.profileId}`,
+      options = { scroll: false }
+    current.push('/aprender')
+    current.push('/aprender', options)
+    current.replace('/aprender')
+    current.replace('/aprender', options)
+    current.prefetch('/aprender')
+    expect(push.mock.calls[0]).toHaveLength(1)
+    expect(push.mock.calls[1]).toHaveLength(2)
+    expect(push.mock.calls[1]?.[1]).toBe(options)
+    expect(replaceRoute.mock.calls[0]).toHaveLength(1)
+    expect(prefetch.mock.calls[0]).toHaveLength(1)
+    expect(push.mock.calls).toEqual([[href], [href, options]])
+    expect(replaceRoute.mock.calls).toEqual([[href], [href, options]])
+    expect(prefetch.mock.calls).toEqual([[href]])
+  } finally {
+    push.mockRestore()
+    replaceRoute.mockRestore()
+    prefetch.mockRestore()
+  }
+})
