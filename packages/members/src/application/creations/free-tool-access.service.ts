@@ -61,8 +61,8 @@ export class FreeToolAccessService {
     clock()
     if (canonicalJson(source.actor) !== canonicalJson(request.actor))
       throw new FreeToolAccessUnavailableError()
-    const team = source.kind === 'adult_account' && isTeamRole(source.currentRole)
-    if (source.kind === 'adult_account' && !team && request.selection.catalogAudience !== 'adult')
+    const team = source.kind !== 'learner_profile' && isTeamRole(source.currentRole)
+    if (source.kind !== 'learner_profile' && !team && request.selection.catalogAudience !== 'adult')
       throw new AccessDeniedError('Use a ferramenta da sua conta adulta.')
     const window = {
       validUntil: new Date(Math.min(started + 2000, Date.parse(source.validUntil))).toISOString(),

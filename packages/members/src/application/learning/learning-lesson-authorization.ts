@@ -92,7 +92,9 @@ export class LearningLessonAuthorization {
       window = captureLearningStorageWindow(context, this.deps.clock)
     const commercialExempt = own.role !== null && isTeamRole(own.role)
     actor.privileged =
-      commercialExempt && isStaffLearningPreviewActor({ ...actor, privileged: true })
+      context.kind === 'adult_account' &&
+      commercialExempt &&
+      isStaffLearningPreviewActor({ ...actor, privileged: true })
     own.assertCurrent()
     const subjectId =
       context.kind === 'adult_account' ? context.accountId : context.scope.identity.profileId
@@ -105,8 +107,10 @@ export class LearningLessonAuthorization {
     // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe).
     if (!actor.privileged && actor.session && !courseServesSession(course, actor.session))
       throw new AccessDeniedError()
-    if (context.kind === 'adult_account') {
-      if (actor.accountId !== context.accountId) throw new AccessDeniedError()
+    if (context.kind !== 'learner_profile') {
+      const accountId =
+        context.kind === 'adult_account' ? context.accountId : context.scope.session.accountId
+      if (actor.accountId !== accountId) throw new AccessDeniedError()
       // Staff sees content only. Preview creates no fictional enrollment or learner license.
       if (!actor.privileged) {
         if (course.modality === 'live') throw new AccessDeniedError()
@@ -119,10 +123,10 @@ export class LearningLessonAuthorization {
           throw new AccessDeniedError()
         if (!commercialExempt) {
           const { entitlement, course: currentCourse } = await this.deps.legacy.requireById(
-            context.accountId,
+            accountId,
             course.id,
             actor.privileged,
-            subjectId,
+            accountId,
             { lessonId },
             actor.session,
           )

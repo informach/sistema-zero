@@ -46,6 +46,9 @@ export class DrizzleSupportPintaCausalReader {
   ): Promise<{ result: T; readReceipt: FreeToolAccessReadReceipt }> {
     const started = this.clock().getTime(),
       actor = LearningDeliveryActorSchema.parse(input)
+    // This legacy support boundary carries no current regular-profile ownership proof.
+    if (actor.kind === 'owned_learner_profile')
+      throw new AccessDeniedError('Use a autorização própria deste perfil.')
     const kind = actor.kind,
       subjectId = actor.kind === 'learner_profile' ? actor.actor.profileId : actor.accountId
     if ((kind === 'learner_profile') !== (catalogAudience === 'kids'))

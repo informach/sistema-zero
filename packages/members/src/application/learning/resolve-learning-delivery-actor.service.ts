@@ -6,7 +6,12 @@ import {
   type AccountSessionLearningStorageContext as LearningStorageContext,
   AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
+import {
+  type CurrentLearningActorContext,
+  currentLearningStorageContext,
+} from '@sistemazero/core/learning-identity/current-actor'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
 import type { LearningExecutionRequest } from './learning-execution.service'
 import type { ResolveLearnerExecutionService } from './resolve-learner-execution.service'
@@ -17,6 +22,8 @@ export class ResolveLearningDeliveryActorService {
     private readonly deps: {
       learner: Pick<ResolveLearnerExecutionService, 'resolve'>
       regular: OwnRegularSessionAuthority
+      /** The regular ownership protocol fails closed when its producer is not configured. */
+      currentActors?: CurrentLearningActorAuthority
       clock: () => Date
     },
   ) {}
@@ -24,6 +31,7 @@ export class ResolveLearningDeliveryActorService {
     const actor = LearningDeliveryActorSchema.parse(input),
       expiry = Date.parse(actor.sessionExpiresAt)
     let cached: LearningStorageContext | null = null,
+      ownedCurrent: CurrentLearningActorContext | null = null,
       key: string | null = null,
       lastTime = -Infinity,
       privileged = false
@@ -37,10 +45,44 @@ export class ResolveLearningDeliveryActorService {
     const storage = {
       resolve: async (): Promise<LearningStorageContext> => {
         const started = time()
-        if (cached?.executionWindow && Date.parse(cached.executionWindow.validUntil) > started)
-          return cached
+        if (cached?.executionWindow && Date.parse(cached.executionWindow.validUntil) > started) {
+          if (!ownedCurrent) return cached
+          try {
+            ownedCurrent.assertCurrent()
+            return cached
+          } catch {
+            cached = null
+            ownedCurrent = null
+          }
+        }
         let next: LearningStorageContext, fingerprint: string
-        if (actor.kind === 'learner_profile') {
+        if (actor.kind === 'owned_learner_profile') {
+          if (!this.deps.currentActors) throw new LearningIdentityUnavailableError()
+          const current = await this.deps.currentActors.resolve(actor)
+          if (
+            current.kind !== 'owned_learner_profile' ||
+            current.frames.kind !== 'owned_learner_profile'
+          )
+            throw new LearningIdentityUnavailableError()
+          current.assertCurrent()
+          const scope = current.frames.ownership
+          if (
+            scope.request.actor.userId !== actor.accountId ||
+            scope.request.actor.sessionId !== actor.sessionId ||
+            scope.identity.profileId !== actor.profileId
+          )
+            throw new LearningIdentityUnavailableError()
+          fingerprint = JSON.stringify({
+            identity: current.identity,
+            owner: current.authorizerAccountId,
+            ownerVersion: current.authorizationVersion,
+            userVersion: current.currentUserVersion,
+            profileAgeVersion: current.profileAgeVersion,
+            generation: current.generationCreatedAt,
+          })
+          next = currentLearningStorageContext(current)
+          ownedCurrent = current
+        } else if (actor.kind === 'learner_profile') {
           const scope = await this.deps.learner.resolve(actor.actor)
           if (
             scope.actor.userId !== actor.actor.userId ||
@@ -115,7 +157,7 @@ export class ResolveLearningDeliveryActorService {
               sessionExpiresAt: actor.sessionExpiresAt,
             }
           : {
-              userId: actor.accountId,
+              userId: actor.kind === 'owned_learner_profile' ? actor.profileId : actor.accountId,
               accountId: actor.accountId,
               privileged,
               regularSessionId: actor.sessionId,

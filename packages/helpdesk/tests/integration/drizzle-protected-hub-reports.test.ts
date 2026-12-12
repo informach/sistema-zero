@@ -1,6 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  learningDeliverySubject,
+  OWNED_LEARNING_PROFILE_HEADER,
+} from '@sistemazero/core/learning-identity'
+import {
   type ProtectedHubTargetRequest,
   ProtectedHubTargetSourceSchema,
 } from '@sistemazero/helpdesk-contracts/protected-reports'
@@ -39,11 +43,9 @@ describe.skipIf(!helpdeskTestDatabaseUrl)('denúncia Hub no canal protegido', ()
     const now = clock().getTime(),
       checkedAt = new Date(now).toISOString(),
       validUntil = now + 2000
-    const kind = request.actor.kind,
-      id =
-        request.actor.kind === 'adult_account'
-          ? request.actor.accountId
-          : request.actor.actor.profileId
+    const reporter = learningDeliverySubject(request.actor),
+      kind = reporter.kind,
+      id = reporter.kind === 'adult_account' ? reporter.accountId : reporter.profileId
     const snapshot = (subjectKind: 'adult_account' | 'learner_profile', subjectId: string) => ({
       subjectKind,
       subjectId,
@@ -109,6 +111,38 @@ describe.skipIf(!helpdeskTestDatabaseUrl)('denúncia Hub no canal protegido', ()
   }, 120000)
   afterAll(async () => {
     await app?.close()
+  })
+  test('o relato do perfil próprio usa contato e portal adultos, preserva o perfil histórico e repete sem nova fonte', async () => {
+    const command = body(),
+      ownHeaders = { ...headers(), [OWNED_LEARNING_PROFILE_HEADER]: child }
+    expect(await report(command, ownHeaders)).toEqual({ status: 201, body: { received: true } })
+    const [record] = await app.db
+      .select()
+      .from(protectedHubReports)
+      .where(eq(protectedHubReports.operationId, command.operationId))
+    if (!record) throw new Error('Relato próprio sintético ausente.')
+    const [ticket] = await app.db.select().from(tickets).where(eq(tickets.id, record.ticketId))
+    expect(ticket).toMatchObject({
+      portal: 'adult',
+      requesterKind: 'adult_account',
+      requesterAccountId: adult,
+      requesterProfileId: null,
+      requesterEmail: 'qa@example.com',
+      protection: 'protected',
+      aiStatus: 'skipped',
+    })
+    expect(record.evidence).toMatchObject({
+      reporter: { subjectKind: 'learner_profile', subjectId: child },
+    })
+    const reads = calls
+    sourceDown = true
+    try {
+      expect(await report(command, ownHeaders)).toEqual({ status: 201, body: { received: true } })
+    } finally {
+      sourceDown = false
+    }
+    expect(calls).toBe(reads)
+    expect((await report(command, headers())).status).toBe(409)
   })
   test('primeiro commit já afasta autor adulto de lista, detalhe, IA, notas e estatísticas', async () => {
     const command = body(),

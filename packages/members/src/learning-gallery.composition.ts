@@ -13,6 +13,7 @@ import type { ResolveLearnerExecutionService } from './application/learning/reso
 import { ResolveLearningDeliveryActorService } from './application/learning/resolve-learning-delivery-actor.service'
 import type { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import type { CourseRepository } from './domain/ports/course-repository.port'
+import type { CurrentLearningActorAuthority } from './domain/ports/current-learning-actor-authority.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
 import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
 import type { Database } from './infrastructure/persistence/drizzle/db'
@@ -33,6 +34,7 @@ export function createLearningGalleryExecution(input: {
   sections: LearnerSectionProgressionService
   learner: Pick<ResolveLearnerExecutionService, 'resolve'>
   regular: OwnRegularSessionAuthority
+  currentActors?: CurrentLearningActorAuthority
   studioSource: Pick<StudioGallerySourceService, 'load'>
   pintaSource: Pick<PintaLessonSourceService, 'load'>
 }): { gallery: LearningGalleryExecution; pintaDelivery: LearningPintaDeliveryExecution } {
@@ -42,6 +44,7 @@ export function createLearningGalleryExecution(input: {
     resolver = new ResolveLearningDeliveryActorService({
       learner: input.learner,
       regular: input.regular,
+      currentActors: input.currentActors,
       clock,
     }),
     service = new LearnerGalleryDeliveryService({

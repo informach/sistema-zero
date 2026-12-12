@@ -83,7 +83,7 @@ export async function readFreeToolAccessFactsOn(
     }
   }
   let dailyLimitReached = false
-  if (context.identity.kind === 'learner_profile') {
+  if (context.identity.kind === 'learner_profile' && context.usesParentalControls) {
     await budget()
     const controls =
       (await readParentControls(tx, context.identity.profileId)) ?? DEFAULT_PARENT_CONTROLS
@@ -99,14 +99,15 @@ export async function readFreeToolAccessFactsOn(
   // o que a Jornada adulta já tinha dado), lida na própria transação. O nome do campo fica (é o do
   // contrato e o da observação); o valor não depende mais da Jornada.
   const journeyAllowed =
-    context.identity.kind !== 'adult_account' || !licenseOwned || tool === 'pensa'
+    context.adultSelfAccountId === null || !licenseOwned || tool === 'pensa'
       ? true
       : (
           await learnerToolCapabilitiesOn(
             tx,
-            { kind: 'adult_account', accountId: context.identity.accountId },
+            context.identity,
             false,
             budget,
+            context.adultSelfAccountId,
           )
         ).includes(tool)
   window.assertCurrent()

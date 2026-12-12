@@ -10,13 +10,14 @@ export const LearningOwnReadAuthoritySchema = z
       z.strictObject({ kind: z.literal('adult_account'), accountId: IdentityUuidSchema }),
       z.strictObject({ kind: z.literal('learner_profile'), profileId: IdentityUuidSchema }),
     ]),
-    sessionKind: z.enum(['regular', 'study']),
+    sessionKind: z.enum(['regular', 'study', 'regular_profile']),
     jwtExpiresAt: InstantSchema,
   })
   .superRefine((value, ctx) => {
     if (
-      (value.sessionKind === 'study') !== (value.subject.kind === 'learner_profile') ||
-      (value.subject.kind === 'adult_account' && value.subject.accountId !== value.actor.userId)
+      (value.subject.kind === 'learner_profile' && value.sessionKind === 'regular') ||
+      (value.subject.kind === 'adult_account' &&
+        (value.sessionKind !== 'regular' || value.subject.accountId !== value.actor.userId))
     )
       ctx.addIssue({ code: 'custom', message: 'Sujeito ou sessão própria divergentes.' })
   })

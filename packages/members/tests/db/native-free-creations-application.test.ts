@@ -11,6 +11,9 @@ import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastru
 import {
   entitlements,
   learningCreations,
+  parentControls,
+  profileAllocations,
+  usageTimeDays,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 import { enterCanonicalCreationSource } from '../support/creation-source-mode-fixture'
@@ -32,10 +35,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('aplicação nativa de criações livr
   afterAll(async () => {
     await database?.close()
   })
-  async function grant(owner: string, expiresAt: Date | null = null) {
+  async function grant(
+    owner: string,
+    expiresAt: Date | null = null,
+    ref = 'molda',
+    at = new Date(base),
+  ) {
     const id = randomUUID(),
-      productId = randomUUID(),
-      at = new Date(base)
+      productId = randomUUID()
     await db()
       .insert(entitlements)
       .values({
@@ -44,7 +51,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('aplicação nativa de criações livr
         productId,
         productKind: 'content',
         accessType: 'community',
-        courseRef: 'molda',
+        courseRef: ref,
         sourceKind: 'manual',
         sourceId: id,
         idempotencyKey: id,
@@ -52,11 +59,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('aplicação nativa de criações livr
           offerId: id,
           offerSlug: 'fixture',
           productId,
-          sku: 'molda',
+          sku: ref,
           name: 'Ferramenta QA',
           kind: 'content',
           accessType: 'community',
-          courseRef: 'molda',
+          courseRef: ref,
           fulfillment: null,
           resolvedAt: at.toISOString(),
         },
@@ -93,6 +100,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('aplicação nativa de criações livr
       })
     return {
       app,
+      access,
       revoke: () => {
         revoked = true
       },
@@ -119,6 +127,120 @@ describe.skipIf(!accessRightsDatabaseUrl)('aplicação nativa de criações livr
       numberedIntent: numberedAcceptanceFixture([{ hash: 'a'.repeat(64) }]),
     }
   }
+  test('titular adulto lê e continua o mesmo acervo sem herdar licença ou limites dos pais nem criar vaga infantil', async () => {
+    const oldAt = Date.parse('2024-04-01T12:00:00.000Z'),
+      oldClock = () => new Date(oldAt),
+      clock = () => new Date(base),
+      profileId = randomUUID(),
+      creator = randomUUID(),
+      sponsor = randomUUID(),
+      owner = randomUUID(),
+      familyId = randomUUID()
+    const old = freeToolActorFixture({
+      clock: oldClock,
+      subjectId: profileId,
+      creator,
+      payer: sponsor,
+      familyId,
+      dependency: { profileAgeVersion: 1, dependentUntil: '2025-01-01T03:00:00.000Z' },
+    })
+    await grant(sponsor, null, 'molda', oldClock())
+    const previous = create(old, oldClock).app
+    const command = {
+      ...input(),
+      itemUpdatedAt: oldClock(),
+      parts: [],
+      numberedIntent: numberedAcceptanceFixture(),
+    }
+    const reserved = await previous.reserve(old.actor, command)
+    await previous.confirm(old.actor, {
+      ...command,
+      revision: reserved.result.revision,
+      numberedProof: numberedProofFixture(reserved.result),
+    })
+    await db()
+      .insert(parentControls)
+      .values({ userId: profileId, dailyLimitMinutes: 15, updatedBy: creator, updatedAt: clock() })
+    await db().insert(usageTimeDays).values({
+      userId: profileId,
+      accountId: creator,
+      day: '2027-04-01',
+      seconds: 86400,
+      updatedAt: clock(),
+    })
+    const current = freeToolActorFixture({
+      clock,
+      kind: 'owned_learner_profile',
+      subjectId: profileId,
+      creator,
+      authorizer: owner,
+      familyId,
+      dependency: { profileAgeVersion: 1, dependentUntil: '2025-01-01T03:00:00.000Z' },
+    })
+    const next = create(current, clock)
+    const adult = { ...command, catalogAudience: 'adult' as const }
+    const page = await next.app.list(current.actor, adult)
+    expect(page.result.items.map((item) => item.itemId)).toEqual([command.itemId])
+    expect(page.readReceipt.identity).toEqual({
+      kind: 'learner_profile',
+      profileId,
+      creatorAccountSnapshotId: creator,
+    })
+    expect((await next.app.download(current.actor, adult)).result.storageKey).toBe(
+      reserved.result.storageKey,
+    )
+    const query = {
+      purpose: 'free_tool_access_v1',
+      actor: current.actor,
+      selection: {
+        resource: { kind: 'free_tool', tool: 'molda' },
+        operation: 'inspect',
+        catalogAudience: 'adult',
+      },
+    }
+    expect((await next.access.inspect(query)).view).toMatchObject({
+      canReserve: false,
+      blockedBy: 'license',
+    })
+    await grant(owner, null, 'adult-molda')
+    expect((await next.access.inspect(query)).view).toMatchObject({
+      canReserve: true,
+      blockedBy: null,
+    })
+    const fresh = {
+      ...adult,
+      itemId: randomUUID(),
+      itemUpdatedAt: clock(),
+      numberedIntent: numberedAcceptanceFixture(),
+    }
+    const ownReservation = await next.app.reserve(current.actor, fresh)
+    expect(ownReservation.result.storageKey).toContain('subject-creations/v1/learner_profile/')
+    await next.app.confirm(current.actor, {
+      ...fresh,
+      revision: ownReservation.result.revision,
+      numberedProof: numberedProofFixture(ownReservation.result),
+    })
+    const rows = await db()
+      .select()
+      .from(learningCreations)
+      .where(eq(learningCreations.userId, profileId))
+    expect(rows).toHaveLength(2)
+    expect(
+      rows.every(
+        (row) =>
+          row.subjectKind === 'learner_profile' &&
+          row.accountId === creator &&
+          row.audience === 'kids',
+      ),
+    ).toBe(true)
+    expect(
+      await db()
+        .select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.profileId, profileId)),
+    ).toHaveLength(0)
+  })
+
   test('reserva normaliza, confirmação aceita não pede compra nova; download/lápide e sessão continuam próprios', async () => {
     let time = base
     const clock = () => new Date(time),

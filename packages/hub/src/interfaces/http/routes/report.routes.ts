@@ -1,5 +1,9 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { parseInstitutionLinksHeader } from '@sistemazero/core/institutions'
+import {
+  learningDeliveryAccountActor,
+  learningDeliverySubject,
+} from '@sistemazero/core/learning-identity'
 import { ProtectedHubTargetRequestSchema } from '@sistemazero/helpdesk-contracts/protected-reports'
 import { Elysia } from 'elysia'
 import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
@@ -50,11 +54,13 @@ export function reportRoutes(deps: ReportRoutesDeps) {
             throw new UnauthorizedError('Use a fonte privada do canal protegido.')
           const input = ProtectedHubTargetRequestSchema.parse(body),
             a = input.actor
+          const subject = learningDeliverySubject(a),
+            principal = learningDeliveryAccountActor(a)
           const actor = await deps.actors.resolve({
             learningActor: a,
             kidsContext: a.kind === 'learner_profile',
-            userId: a.kind === 'adult_account' ? a.accountId : a.actor.profileId,
-            accountId: a.kind === 'adult_account' ? a.accountId : a.actor.userId,
+            userId: subject.kind === 'adult_account' ? subject.accountId : subject.profileId,
+            accountId: principal.userId,
             displayName: '',
             profilePublic: false,
             role: undefined,

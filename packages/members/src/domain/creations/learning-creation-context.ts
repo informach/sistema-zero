@@ -116,6 +116,17 @@ export class LearningCreationContext {
   get identity() {
     return this.#source.identity
   }
+  get adultSelfAccountId() {
+    this.assertCurrent()
+    return this.#source instanceof SchoolLearningContext || this.#source.kind === 'learner_profile'
+      ? null
+      : this.#source.authorizerAccountId
+  }
+  /** A historical profile namespace does not turn its regular owner into a child. */
+  get usesParentalControls() {
+    this.assertCurrent()
+    return this.identity.kind === 'learner_profile' && this.adultSelfAccountId === null
+  }
   get authCreatedAtUTC6() {
     return this.#source.generationCreatedAt
   }

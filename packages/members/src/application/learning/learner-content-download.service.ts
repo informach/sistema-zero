@@ -126,13 +126,21 @@ export class LearnerContentDownloadService {
               kind: 'learner_profile',
               sessionKind: 'study',
             }
-          : {
-              userId: original.accountId,
-              sessionId: actor.regularSessionId,
-              subject: original.accountId,
-              kind: 'adult_account',
-              sessionKind: 'regular',
-            },
+          : original.kind === 'owned_learner_profile'
+            ? {
+                userId: original.scope.session.accountId,
+                sessionId: original.scope.request.actor.sessionId,
+                subject: original.scope.identity.profileId,
+                kind: 'learner_profile',
+                sessionKind: 'regular_profile',
+              }
+            : {
+                userId: original.accountId,
+                sessionId: actor.regularSessionId,
+                subject: original.accountId,
+                kind: 'adult_account',
+                sessionKind: 'regular',
+              },
       subject =
         receipt.authority.subject.kind === 'learner_profile'
           ? receipt.authority.subject.profileId

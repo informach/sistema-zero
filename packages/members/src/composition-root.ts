@@ -1719,11 +1719,17 @@ export async function createApplication(env: Env): Promise<Application> {
     storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
     allowLoopbackHttp: env.NODE_ENV !== 'production',
   })
+  const ownProfileActors = createCurrentLearningActorHttpGateway({
+    baseUrl: env.AUTH_BASE_URL,
+    internalToken: env.AUTH_INTERNAL_TOKEN,
+    clock,
+  })
   const learningDeliveries = createLearningGalleryExecution({
     db,
     clock,
     courses,
     execution: learningExecution,
+    currentActors: ownProfileActors,
     sections: learnerSections,
     learner,
     regular: createOwnRegularSessionHttpGateway({
@@ -1786,6 +1792,7 @@ export async function createApplication(env: Env): Promise<Application> {
   }).httpDeps
   const learningDeliveryActors = new ResolveLearningDeliveryActorService({
     learner,
+    currentActors: ownProfileActors,
     regular: createOwnRegularSessionHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
@@ -1795,6 +1802,7 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   const courseExecution = createLearningCourseExecution({
     schoolSeats,
+    currentActors: ownProfileActors,
     db,
     clock,
     courses,

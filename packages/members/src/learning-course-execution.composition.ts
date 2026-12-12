@@ -17,6 +17,7 @@ import { ResolveLearningCourseDeliveryActorService } from './application/learnin
 import { SchoolLessonAuthorization } from './application/school-access/school-lesson-authorization'
 import type { AccessRightsRepository } from './domain/ports/access-rights-repository.port'
 import type { CourseRepository } from './domain/ports/course-repository.port'
+import type { CurrentLearningActorAuthority } from './domain/ports/current-learning-actor-authority.port'
 import type { EntitlementRepository } from './domain/ports/entitlement-repository.port'
 import type { LearnerCertificateIdentityAuthority } from './domain/ports/learner-certificate-identity-authority.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
@@ -48,6 +49,7 @@ export function createLearningCourseExecution(input: {
   kidsRegistry: KidsProfileRegistry
   preview: StaffLearningPreviewAuthority
   regular: OwnRegularSessionAuthority
+  currentActors?: CurrentLearningActorAuthority
   certificateIdentity: LearnerCertificateIdentityAuthority
   learner: Pick<ResolveLearnerExecutionService, 'resolve'>
   sections: LearnerSectionProgressionService
@@ -83,6 +85,7 @@ export function createLearningCourseExecution(input: {
     materialActors: new ResolveLearningCourseDeliveryActorService({
       own,
       learner: input.learner,
+      currentActors: input.currentActors,
       clock,
     }),
     courses: new LearnerCourseService({

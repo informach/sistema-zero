@@ -11,6 +11,8 @@ on:
       - packages/familia/**
       - packages/ui/**
       - packages/members/**
+      - packages/hub/**
+      - packages/helpdesk/**
       - .github/workflows/qa-guardian-chain.yml
 permissions:
   contents: read
@@ -149,6 +151,9 @@ jobs:
       - name: Dependência e chaves do Multiplayer na mesma árvore
         run: >-
           bun --no-env-file test packages/members/tests/unit/family-profile-allocations.test.ts
+          packages/members/tests/unit/owned-learning-actor.test.ts
+          packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts
+          packages/helpdesk/tests/unit/protected-hub-target-client.test.ts
           packages/members/tests/unit/family-dependency-facts-gateway.test.ts
           packages/members/tests/unit/family-dependency-admission.test.ts
           packages/members/tests/unit/family-dependency-license.test.ts
@@ -194,6 +199,7 @@ jobs:
           tests/db/activity-demo-notice.test.ts tests/db/activity-demo-private.test.ts
           tests/db/activity-work-continuity-atomic.test.ts tests/db/access-rights-p103.test.ts
           tests/db/legacy-entitlement-migration.test.ts
+          tests/db/free-tool-access.test.ts tests/db/native-free-creations-application.test.ts
       - name: Autoridade parental original em leituras e conversas SQL
         working-directory: packages/members
         env:
@@ -222,13 +228,39 @@ jobs:
           path: packages/members/.cache/familia-demo*-plans.json
           include-hidden-files: true
           if-no-files-found: warn
+  helpdesk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: helpdesk_test
+        ports: [55433:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Relatos protegidos com contato adulto e origem histórica no PostgreSQL
+        working-directory: packages/helpdesk
+        env:
+          HELPDESK_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55433/helpdesk_test
+          HELPDESK_TEST_REQUIRED: '1'
+        run: bun --no-env-file test tests/integration/drizzle-protected-hub-reports.test.ts
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        package: [core, auth, api-gateway, member-shell, familia, admin, ui, members, community-kids]
+        package: [core, auth, api-gateway, member-shell, familia, admin, ui, members, community-kids, hub, helpdesk]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:

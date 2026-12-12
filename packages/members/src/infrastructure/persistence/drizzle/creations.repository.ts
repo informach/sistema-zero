@@ -43,6 +43,7 @@ import {
   type LearningStorageContext,
   LearningStorageContextSchema,
   type LearningStorageIdentity,
+  learningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio'
 import { and, desc, eq, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
@@ -2769,7 +2770,7 @@ export function learningCreationStore(
 > {
   const context = LearningStorageContextSchema.parse(input)
   assertLearningCreationWindow(context)
-  return new CreationSqlStore(db, learningAudience(context.kind), {
+  return new CreationSqlStore(db, learningAudience(learningStorageIdentity(context).kind), {
     kind: 'subject',
     context,
     clock,
@@ -2810,7 +2811,7 @@ export function canonicalLearningCreationStore(
   input.assertCurrent()
   const context = input.storage
   assertLearningCreationWindow(context)
-  return new CreationSqlStore(db, learningAudience(context.kind), {
+  return new CreationSqlStore(db, learningAudience(input.identity.kind), {
     kind: 'subject',
     context,
     clock,
@@ -2835,7 +2836,7 @@ export function canonicalLessonCreationStore(
   const origin = new LessonCreationStoreOrigin(input, protocol),
     qualified = input.creationContext(input.selection.operation),
     context = qualified.storage
-  return new CreationSqlStore(db, learningAudience(context.kind), {
+  return new CreationSqlStore(db, learningAudience(qualified.identity.kind), {
     kind: 'subject',
     context,
     clock,

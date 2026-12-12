@@ -1,6 +1,10 @@
 import { z } from 'zod'
 import { InstantSchema, Sha256Schema } from '../contracts'
-import { LearningDeliveryActorSchema, LearningStorageIdentitySchema } from '../learning-identity'
+import {
+  LearningDeliveryActorSchema,
+  LearningStorageIdentitySchema,
+  learningDeliverySubject,
+} from '../learning-identity'
 
 export const FreeToolSchema = z.enum(['studio', 'pinta', 'molda', 'pensa'])
 export const FreeToolSelectionSchema = z
@@ -72,15 +76,16 @@ export const FreeToolAccessReadReceiptSchema = z
   .superRefine((receipt, ctx) => {
     const actor = receipt.request.actor,
       identity = receipt.identity,
+      subject = learningDeliverySubject(actor),
       start = Date.parse(receipt.checkedAt),
       end = Date.parse(receipt.validUntil)
     if (
       end <= start ||
       end > start + 2000 ||
       end > Date.parse(actor.sessionExpiresAt) ||
-      (actor.kind === 'learner_profile'
-        ? identity.kind !== 'learner_profile' || actor.actor.profileId !== identity.profileId
-        : identity.kind !== 'adult_account' || actor.accountId !== identity.accountId)
+      (subject.kind === 'learner_profile'
+        ? identity.kind !== 'learner_profile' || subject.profileId !== identity.profileId
+        : identity.kind !== 'adult_account' || subject.accountId !== identity.accountId)
     )
       ctx.addIssue({ code: 'custom', message: 'Identidade ou janela da ferramenta divergentes.' })
   })

@@ -30,6 +30,8 @@ export function protocolActorContext(
   members: FakeMembersGateway,
   clock: () => Date,
 ) {
+  // These legacy fixtures declare no current ownership records; they cannot mint that authority.
+  if (input.kind === 'owned_learner_profile') throw new HubActorIdentityUnavailableError()
   const capture = beginHubActorIdentity(input, clock, randomUUID()),
     at = clock().getTime(),
     checkedAt = new Date(at).toISOString(),

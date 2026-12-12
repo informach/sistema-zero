@@ -80,6 +80,7 @@
     "./learning-identity/legacy-access-origin": "./src/learning-identity/legacy-access-origin.ts",
     "./learning-identity/legacy-access-origin-v2": "./src/learning-identity/legacy-access-origin-v2.ts",
     "./learning-identity/current-actor": "./src/learning-identity/current-actor.ts",
+    "./learning-identity/current-actor-http": "./src/learning-identity/current-actor-http.ts",
     "./learning-identity/certificate": "./src/learning-identity/certificate-identity.ts",
     "./profile-admission": "./src/profile-admission/index.ts",
     "./profile-admission/requests": "./src/profile-admission/requests.ts",

@@ -326,7 +326,7 @@ describe.skipIf(!url)(
       expect((await reader.read(request)).state).toBe('denied')
     })
 
-    test('a autoridade do perfil próprio exige consumidor Members e origem privada', async () => {
+    test('a autoridade do perfil próprio exige consumidor de identidade e origem privada', async () => {
       const s = await setup()
       await s.repository.claim(s.owner, s.claim)
       const reader = new DrizzleOwnedLearningProfileRepository(
@@ -364,6 +364,7 @@ describe.skipIf(!url)(
       expect(response.status).toBe(200)
       expect(response.headers.get('cache-control')).toBe('private, no-store')
       expect(OwnedLearningProfileScopeSchema.parse(await response.json()).state).toBe('resolved')
+      expect((await send({ ...valid, 'x-consumer-id': 'hub' })).status).toBe(200)
       for (const headers of [
         {},
         { ...valid, 'x-consumer-id': 'familia' },

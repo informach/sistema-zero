@@ -99,19 +99,28 @@ export class LearnerCoursesService {
       }
     }
     const commercialExempt =
-      own.context.kind === 'adult_account' && own.role !== null && isTeamRole(own.role)
+      own.context.kind !== 'learner_profile' && own.role !== null && isTeamRole(own.role)
     const child = own.context.kind === 'learner_profile',
       parents = learner === 'parents'
     if (parents && audience !== 'kids') return { viewMode: 'study', courses: [] }
     if (child && (audience !== 'kids' || parents)) return { viewMode: 'study', courses: [] }
     if (!child && audience === 'kids' && !parents) throw new AccessDeniedError()
     const readOwnActive = (at: Date) => {
-      if (own.context.kind !== 'adult_account') throw new LearningIdentityUnavailableError()
-      return this.deps.entitlements.listActiveByUser(own.context.accountId, at)
+      if (own.context.kind === 'learner_profile') throw new LearningIdentityUnavailableError()
+      const accountId =
+        own.context.kind === 'adult_account'
+          ? own.context.accountId
+          : own.context.scope.session.accountId
+      return this.deps.entitlements.listActiveByUser(accountId, at)
     }
     const recorded = child ? await this.deps.recorded.collection(own.context) : null,
       context = recorded?.context ?? own.context,
-      ownAccountId = own.context.kind === 'adult_account' ? own.context.accountId : null,
+      ownAccountId =
+        own.context.kind === 'adult_account'
+          ? own.context.accountId
+          : own.context.kind === 'owned_learner_profile'
+            ? own.context.scope.session.accountId
+            : null,
       window = captureLearningStorageWindow(context, this.deps.clock),
       active = recorded ? recorded.active : await readOwnActive(new Date(own.assertCurrent())),
       expected = new Map(active.map((item) => [item.id, item.toSnapshot()])),

@@ -1,7 +1,10 @@
 import { DomainError } from '@sistemazero/core/errors'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { INSTITUTION_LINKS_HEADER } from '@sistemazero/core/institutions'
-import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import {
+  LearningDeliveryActorSchema,
+  OWNED_LEARNING_PROFILE_HEADER,
+} from '@sistemazero/core/learning-identity'
 import {
   KIDS_IDENTITY_HEADERS,
   REGULAR_SESSION_HEADER,
@@ -24,6 +27,9 @@ function caller(headers: Record<string, string | undefined>): ProtectedHubCaller
   const context = headers[KIDS_IDENTITY_HEADERS.context],
     expires = headers[SESSION_EXPIRATION_HEADER]
   const institutionClaims = headers[INSTITUTION_LINKS_HEADER] ?? ''
+  const selected = headers[OWNED_LEARNING_PROFILE_HEADER]
+  if (context && selected !== undefined)
+    throw new ForbiddenError('Selecione o perfil na sua sessão regular própria.')
   if (context === 'student') {
     const r = resolveLearner(headers),
       actor = LearningDeliveryActorSchema.parse({
@@ -41,8 +47,9 @@ function caller(headers: Record<string, string | undefined>): ProtectedHubCaller
     throw new ForbiddenError('Use o canal protegido da área dos responsáveis para um relato geral.')
   const r = resolveCustomer(headers),
     actor = LearningDeliveryActorSchema.parse({
-      kind: 'adult_account',
+      kind: selected === undefined ? 'adult_account' : 'owned_learner_profile',
       accountId: r.accountId,
+      ...(selected === undefined ? {} : { profileId: selected }),
       sessionId: headers[REGULAR_SESSION_HEADER],
       sessionExpiresAt: expires,
     })

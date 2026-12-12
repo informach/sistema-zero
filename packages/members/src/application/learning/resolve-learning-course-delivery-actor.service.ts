@@ -4,8 +4,10 @@ import {
   LearningCourseDeliveryActorSchema,
   type LearningStorageContext,
 } from '@sistemazero/core/learning-identity'
+import { currentLearningStorageContext } from '@sistemazero/core/learning-identity/current-actor'
 import type { CourseSession } from '../../domain/course/course-distribution'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { LearningCourseRequest } from './learning-course-authorization'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
 import type { ResolveLearnerExecutionService } from './resolve-learner-execution.service'
@@ -20,6 +22,7 @@ export class ResolveLearningCourseDeliveryActorService {
     private readonly deps: {
       own: Pick<LearningOwnIdentityService, 'resolve'>
       learner: Pick<ResolveLearnerExecutionService, 'resolve'>
+      currentActors?: CurrentLearningActorAuthority
       clock: () => Date
     },
   ) {}
@@ -37,12 +40,17 @@ export class ResolveLearningCourseDeliveryActorService {
       actor.kind === 'learner_profile'
         ? { userId: actor.actor.profileId, accountId: actor.actor.userId, privileged: false }
         : {
-            userId: actor.accountId,
+            userId: actor.kind === 'owned_learner_profile' ? actor.profileId : actor.accountId,
             accountId: actor.accountId,
             privileged: false,
             regularSessionId: actor.sessionId,
           }
-    if (actor.kind === 'learner_profile') {
+    if (actor.kind === 'owned_learner_profile') {
+      if (!this.deps.currentActors) throw new LearningIdentityUnavailableError()
+      const current = await this.deps.currentActors.resolve(actor)
+      if (current.kind !== 'owned_learner_profile') throw new LearningIdentityUnavailableError()
+      context = currentLearningStorageContext(current)
+    } else if (actor.kind === 'learner_profile') {
       const scope = await this.deps.learner.resolve(actor.actor)
       if (
         scope.actor.userId !== actor.actor.userId ||

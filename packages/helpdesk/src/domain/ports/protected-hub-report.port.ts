@@ -1,4 +1,4 @@
-import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import type { LearningDeliveryActor, LearningSubject } from '@sistemazero/core/learning-identity'
 import type {
   ProtectedHubReportCommand,
   ProtectedHubStoredEvidence,
@@ -30,9 +30,11 @@ export interface ProtectedHubReportRepository {
     requester: ProtectedRequester,
     command: ProtectedHubReportCommand,
     hash: string,
+    reporter: LearningSubject,
   ): Promise<boolean>
   create(input: {
     requester: ProtectedRequester
+    reporter: LearningSubject
     command: ProtectedHubReportCommand
     commandHash: string
     ticket: Ticket

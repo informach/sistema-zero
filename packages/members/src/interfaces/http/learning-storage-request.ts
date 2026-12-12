@@ -4,10 +4,12 @@ import {
   type AccountSessionLearningStorageContext,
   AccountSessionLearningStorageContextSchema,
   LearnerStorageScopeRequestSchema,
+  OWNED_LEARNING_PROFILE_HEADER,
 } from '@sistemazero/core/learning-identity'
 import type { LearningStorageProvider } from '../../application/learning/learning-storage-provider'
 import type { ResolveLearnerExecutionService } from '../../application/learning/resolve-learner-execution.service'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import { learningStoragePrincipalKey } from '../../domain/learning/learning-storage-principal'
 import { assertInternalCaller, resolveAccountId, resolveUserId } from './auth'
 
 /** Per-request memoization of fresh proof, with fixed actor and storage provenance. No global cache. */
@@ -40,6 +42,10 @@ export function createLearningStorageRequest(options: {
   async function read(): Promise<AccountSessionLearningStorageContext> {
     if (!token?.trim()) throw new UnauthorizedError('Origem interna não configurada.')
     assertInternalCaller(headers['x-internal-token'], token)
+    // This JWT/header protocol supports the original account and Kids authorities only.
+    // The owned profile requires its explicit native actor and current ownership producer.
+    if (headers[OWNED_LEARNING_PROFILE_HEADER] !== undefined)
+      throw new ForbiddenError('Reabra o acesso próprio deste perfil na área Família.')
     if (headers['x-auth-user-status'] !== 'active') throw new ForbiddenError('Conta inativa.')
     const kind = headers['x-auth-kids-context']
     // Suporte na área da criança (08/12/2026): a única sessão de suporte aceita é a `kids.support`,
@@ -102,11 +108,7 @@ export function createLearningStorageRequest(options: {
         Date.parse(result.scope.validUntil) <= completed)
     )
       throw new LearningIdentityUnavailableError()
-    const nextKey = JSON.stringify(
-      result.kind === 'adult_account'
-        ? { kind: result.kind, accountId: result.accountId }
-        : { identity: result.scope.identity, custodyFamilyId: result.scope.verifiedActor.familyId },
-    )
+    const nextKey = learningStoragePrincipalKey(result)
     if (identityKey !== null && nextKey !== identityKey)
       throw new LearningIdentityUnavailableError()
     identityKey = nextKey

@@ -15,7 +15,7 @@ export function ownedLearningProfileRoutes(deps: {
     OWNED_LEARNING_PROFILE_PATH,
     ({ body, headers, set }) => {
       requireInternalFactSource(headers, deps.internalToken)
-      if (headers['x-consumer-id'] !== 'members')
+      if (!['members', 'hub'].includes(headers['x-consumer-id'] ?? ''))
         throw new UnauthorizedError('Origem interna inválida.')
       set.headers['cache-control'] = 'private, no-store'
       return deps.reader.read(body)

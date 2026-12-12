@@ -47,7 +47,7 @@ export class LearningOwnIdentityService {
       context = AccountSessionLearningStorageContextSchema.parse(original.context)
     deadline = Math.min(deadline, original.deadline)
     assertCurrent()
-    let sessionKind: 'regular' | 'study',
+    let sessionKind: 'regular' | 'study' | 'regular_profile',
       role: UserRole | null = null
     if (context.kind === 'learner_profile') {
       if (
@@ -56,6 +56,18 @@ export class LearningOwnIdentityService {
       )
         throw new AccessDeniedError()
       sessionKind = 'study'
+    } else if (context.kind === 'owned_learner_profile') {
+      const scope = context.scope
+      if (
+        actor.userId !== scope.identity.profileId ||
+        actor.accountId !== scope.session.accountId ||
+        actor.regularSessionId !== scope.request.actor.sessionId ||
+        Date.parse(scope.checkedAt) > assertCurrent()
+      )
+        throw new AccessDeniedError()
+      deadline = Math.min(deadline, Date.parse(scope.validUntil))
+      sessionKind = 'regular_profile'
+      role = scope.session.role
     } else {
       if (actor.userId !== context.accountId || actor.accountId !== context.accountId)
         throw new AccessDeniedError()
@@ -90,12 +102,17 @@ export class LearningOwnIdentityService {
             actor:
               context.kind === 'learner_profile'
                 ? { userId: context.scope.actor.userId, sessionId: context.scope.actor.sessionId }
-                : {
-                    userId: context.accountId,
-                    sessionId: IdentityUuidSchema.parse(actor.regularSessionId),
-                  },
+                : context.kind === 'owned_learner_profile'
+                  ? {
+                      userId: context.scope.session.accountId,
+                      sessionId: context.scope.request.actor.sessionId,
+                    }
+                  : {
+                      userId: context.accountId,
+                      sessionId: IdentityUuidSchema.parse(actor.regularSessionId),
+                    },
             subject:
-              context.kind === 'learner_profile'
+              context.kind !== 'adult_account'
                 ? { kind: 'learner_profile', profileId: context.scope.identity.profileId }
                 : { kind: 'adult_account', accountId: context.accountId },
             sessionKind,

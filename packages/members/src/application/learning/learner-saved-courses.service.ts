@@ -47,7 +47,9 @@ export class LearnerSavedCoursesService {
       isTeamRole(own.role)
     )
       throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
-    const viewer: SavedCourseViewer = { kind: own.context.kind }
+    const viewer: SavedCourseViewer = {
+      kind: own.context.kind === 'learner_profile' ? 'learner_profile' : 'adult_account',
+    }
     return { own, viewer }
   }
 

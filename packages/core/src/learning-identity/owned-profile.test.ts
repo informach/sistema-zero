@@ -33,7 +33,7 @@ const fixture = () => ({
     checkedAt: '2026-12-12T12:00:00.000Z',
     validUntil: '2026-12-12T12:00:01.000Z',
   },
-  identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: creatorId },
+  identity: { kind: 'learner_profile' as const, profileId, creatorAccountSnapshotId: creatorId },
   ownershipVersion: 2,
   profileAgeVersion: 3,
   familyDependency: { state: 'unknown', profileId },

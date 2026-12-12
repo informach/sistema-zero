@@ -1,3 +1,4 @@
+import { learningDeliverySubject } from '@sistemazero/core/learning-identity'
 import {
   ProtectedHubReportCommandSchema,
   ProtectedHubStoredEvidenceSchema,
@@ -9,6 +10,10 @@ import type {
 } from '../../domain/ports/protected-hub-report.port'
 import { ProtectedHubReportUnavailableError } from '../../domain/protected-report-errors'
 import { commandHash } from '../../domain/ticket/automation'
+import {
+  protectedReporterMatchesSubject,
+  protectedRequesterMatchesActor,
+} from '../../domain/ticket/protected-report-subject'
 import { protectedTicketDraft } from './protected-ticket-draft'
 
 /** O Helpdesk é o único dono do relato; o Hub recebe somente a referência do alvo. */
@@ -22,9 +27,8 @@ export class ProtectedHubReportService {
   async create(caller: ProtectedHubCaller, input: unknown): Promise<{ received: true }> {
     const command = ProtectedHubReportCommandSchema.parse(input),
       r = caller.requester
-    const actorId =
-      caller.actor.kind === 'adult_account' ? caller.actor.accountId : caller.actor.actor.profileId
-    if (caller.actor.kind !== r.kind || actorId !== r.id)
+    const reporter = learningDeliverySubject(caller.actor)
+    if (!protectedRequesterMatchesActor(r, caller.actor))
       throw new ProtectedHubReportUnavailableError()
     const hash = commandHash([
       'protected-hub-report-v1',
@@ -33,8 +37,11 @@ export class ProtectedHubReportService {
       command.target.kind,
       command.target.id,
       command.reason,
+      ...(caller.actor.kind === 'owned_learner_profile'
+        ? ['owned_learner_profile', caller.actor.profileId]
+        : []),
     ])
-    if (await this.reports.replay(r, command, hash)) return { received: true }
+    if (await this.reports.replay(r, command, hash, reporter)) return { received: true }
     const window = await this.targets.read({
       purpose: 'protected_hub_report_target_v1',
       operationId: command.operationId,
@@ -43,7 +50,7 @@ export class ProtectedHubReportService {
       institutionClaims: caller.institutionClaims,
     })
     window.assertCurrent()
-    if (window.source.reporter.subjectKind !== r.kind || window.source.reporter.subjectId !== r.id)
+    if (!protectedReporterMatchesSubject(window.source.reporter, reporter))
       throw new ProtectedHubReportUnavailableError()
     const evidence = ProtectedHubStoredEvidenceSchema.parse({
       source: window.source.source,
@@ -65,6 +72,7 @@ export class ProtectedHubReportService {
     await this.reports.create({
       requester: r,
       command,
+      reporter,
       commandHash: hash,
       ...draft,
       evidence,

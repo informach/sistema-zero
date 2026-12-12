@@ -176,10 +176,13 @@ export class LearningCourseAuthorization {
       commerceAccessSource: CommerceAccessSource | null = null,
       accessReason: CourseAccessReason | undefined,
       liveLessonIds: ReadonlySet<string> | null = null
-    if (context.kind === 'adult_account') {
+    if (context.kind !== 'learner_profile') {
+      const accountId =
+        context.kind === 'adult_account' ? context.accountId : context.scope.session.accountId
       if (
-        context.accountId !== actor.accountId ||
-        actor.userId !== context.accountId ||
+        accountId !== actor.accountId ||
+        actor.userId !==
+          (context.kind === 'adult_account' ? accountId : context.scope.identity.profileId) ||
         course.modality === 'live'
       )
         throw new AccessDeniedError()
@@ -199,7 +202,7 @@ export class LearningCourseAuthorization {
             actor.accountId,
             course.id,
             false,
-            actor.userId,
+            accountId,
             'course',
             actor.session,
           ),
@@ -207,7 +210,7 @@ export class LearningCourseAuthorization {
         if (legacy.course.id !== course.id || legacy.course.version !== course.version)
           throw new LearningIdentityUnavailableError()
         if (
-          state.userId !== actor.userId ||
+          state.userId !== accountId ||
           state.status !== 'active' ||
           state.revokedAt ||
           !legacy.entitlement.isActiveAt(new Date(assertCurrent()))

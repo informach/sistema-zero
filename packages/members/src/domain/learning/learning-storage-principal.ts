@@ -9,6 +9,16 @@ export function learningStoragePrincipalKey(input: LearningStorageContext) {
   const context = LearningStorageContextSchema.parse(input)
   if (context.kind === 'adult_account')
     return canonicalJson({ kind: context.kind, accountId: context.accountId })
+  if (context.kind === 'owned_learner_profile')
+    return canonicalJson({
+      kind: context.kind,
+      identity: context.scope.identity,
+      actor: context.scope.request.actor,
+      ownershipVersion: context.scope.ownershipVersion,
+      userVersion: context.scope.session.userVersion,
+      profileAgeVersion: context.scope.profileAgeVersion,
+      generationCreatedAt: context.scope.authCreatedAtUTC6,
+    })
   const scope = context.scope
   return 'principal' in scope
     ? canonicalJson({

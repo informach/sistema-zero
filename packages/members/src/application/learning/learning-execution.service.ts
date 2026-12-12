@@ -11,6 +11,8 @@ import {
   LearningShowcaseRequestSchema,
   type LearningShowcaseSource,
   LearningShowcaseSourceSchema,
+  learningPresentationAudience,
+  learningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import {
@@ -238,9 +240,14 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       (actor.kind === 'learner_profile'
         ? context.kind !== 'learner_profile' ||
           canonicalJson(actor.actor) !== canonicalJson(context.scope.actor)
-        : context.kind !== 'adult_account' ||
-          actor.accountId !== context.accountId ||
-          actor.sessionId !== request.actor.regularSessionId)
+        : actor.kind === 'owned_learner_profile'
+          ? context.kind !== 'owned_learner_profile' ||
+            actor.accountId !== context.scope.session.accountId ||
+            actor.profileId !== context.scope.identity.profileId ||
+            actor.sessionId !== context.scope.request.actor.sessionId
+          : context.kind !== 'adult_account' ||
+            actor.accountId !== context.accountId ||
+            actor.sessionId !== request.actor.regularSessionId)
     )
       throw new LearningIdentityUnavailableError()
     let deadline = Math.min(Date.parse(window.validUntil), Date.parse(actor.sessionExpiresAt))
@@ -261,7 +268,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       ),
       record = lifecycle.facts.records[0]
     let learnerProfileCreatedAt: string | null = null
-    if (context.kind === 'learner_profile') {
+    if (context.kind !== 'adult_account') {
       if (
         record?.kind !== 'learner_profile' ||
         !record.profile ||
@@ -270,9 +277,12 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
           context.scope.identity.creatorAccountSnapshotId ||
         record.profile.status !== 'active' ||
         record.profile.admissionState !== 'ready' ||
-        (record.profile.custody?.kind === 'family_account'
-          ? record.profile.custody.familyId
-          : null) !== context.scope.verifiedActor.familyId
+        (context.kind === 'owned_learner_profile' &&
+          record.profile.createdAt !== context.scope.authCreatedAtUTC6) ||
+        (context.kind === 'learner_profile' &&
+          (record.profile.custody?.kind === 'family_account'
+            ? record.profile.custody.familyId
+            : null) !== context.scope.verifiedActor.familyId)
       )
         throw new LearningIdentityUnavailableError()
       learnerProfileCreatedAt = record.profile.createdAt
@@ -356,7 +366,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     // dos pais); o público vem do tipo do sujeito da sessão.
     if (
       !courseServesAudience(scope.course, audience) ||
-      lessonFactAudience(scope.context.kind) !== audience
+      learningPresentationAudience(scope.context) !== audience
     )
       throw new LessonNotFoundError()
     const baseline = await this.deps.bindings.open(scope.context, scope.lesson, blockId),
@@ -366,7 +376,12 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
         () => this.deps.clock().getTime(),
       ),
       result = await runtime.execute(
-        { ...request.actor, subjectKind: scope.context.kind, audience, readOnly: false },
+        {
+          ...request.actor,
+          subjectKind: learningStorageIdentity(scope.context).kind,
+          audience,
+          readOnly: false,
+        },
         { lessonId: scope.lesson.id, blockId },
         command,
       )
@@ -433,7 +448,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       (scope.privileged
         ? !courseMatchesAudience(scope.course, audience)
         : !courseServesAudience(scope.course, audience) ||
-          lessonFactAudience(scope.context.kind) !== audience) ||
+          learningPresentationAudience(scope.context) !== audience) ||
       block?.content.kind !== 'studio'
     )
       throw new LessonNotFoundError()

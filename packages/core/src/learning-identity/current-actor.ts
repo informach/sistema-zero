@@ -15,6 +15,7 @@ import {
   LearningEventDeliveryLifecycleRequestSchema,
   LearningEventDeliveryLifecycleSchema,
   type LearningStorageIdentity,
+  learningDeliverySubject,
 } from './index'
 import {
   type LearnerLegacyAccessOriginV2Scope,
@@ -212,14 +213,7 @@ export function beginCurrentLearningActor(
     LearningEventDeliveryLifecycleRequestSchema.parse({
       purpose: 'learning_event_delivery_lifecycle' as const,
       operationId,
-      subjects: [
-        actor.kind === 'adult_account'
-          ? { kind: 'adult_account' as const, accountId: actor.accountId }
-          : {
-              kind: 'learner_profile' as const,
-              profileId: actor.kind === 'learner_profile' ? actor.actor.profileId : actor.profileId,
-            },
-      ],
+      subjects: [learningDeliverySubject(actor)],
     }),
   )
   assertCurrent()

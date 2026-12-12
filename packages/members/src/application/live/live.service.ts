@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import type { CohortCourseSource } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import { TEACHING_ROLES, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
+import { learningDeliveryAccountActor } from '@sistemazero/core/learning-identity'
 import {
   addCalendarDays,
   isLiveDeliveryMode,
@@ -3641,6 +3642,8 @@ export class LiveService {
     // CurrentLearningActor.checkedAt is the local capture timestamp. Use the actual
     // Auth frames for remote-clock duration accounting and the private admission echo.
     if (current.frames.kind === 'adult_account') window.narrow(current.frames.session)
+    else if (current.frames.kind === 'owned_learner_profile')
+      window.narrow(current.frames.ownership)
     else {
       window.narrow(current.frames.study)
       window.narrow(current.frames.origin)
@@ -3660,12 +3663,11 @@ export class LiveService {
     const aggregate = await this.repository.findRoom({ sessionId }, window)
     if (!aggregate) throw new LiveNotFoundError()
     let context: LiveContext
-    if (current.kind === 'learner_profile') {
+    if (current.identity.kind === 'learner_profile') {
       if (
         current.identity.profileId !== actor.id ||
-        current.actor.kind !== 'learner_profile' ||
-        current.actor.actor.userId !== actor.accountId ||
-        aggregate.cohort.course?.audience !== 'kids'
+        learningDeliveryAccountActor(current.actor).userId !== actor.accountId ||
+        (current.kind === 'learner_profile' && aggregate.cohort.course?.audience !== 'kids')
       )
         throw new LiveNotFoundError()
       const profileId = current.identity.profileId
@@ -3725,10 +3727,7 @@ export class LiveService {
         ),
       ).toISOString(),
       retentionExpiresAt: recording.policySnapshot.retainUntil,
-      actorSessionId:
-        current.actor.kind === 'adult_account'
-          ? current.actor.sessionId
-          : current.actor.actor.sessionId,
+      actorSessionId: learningDeliveryAccountActor(current.actor).sessionId,
       admissionUntil: window.validUntil,
       admissionCheckedAt: window.checkedAt,
     }

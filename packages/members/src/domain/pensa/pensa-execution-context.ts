@@ -1,4 +1,5 @@
 import type { FreeToolSelection } from '@sistemazero/core/creations/free-tool-access'
+import { learningDeliveryAccountActor } from '@sistemazero/core/learning-identity'
 import {
   type PensaExecutionAction,
   PensaExecutionActionSchema,
@@ -89,7 +90,7 @@ export class PensaExecutionContext {
   get authorizerAccountId() {
     this.assertCurrent()
     const actor = this.#free.privateReadReceipt().request.actor
-    return actor.kind === 'adult_account' ? actor.accountId : actor.actor.userId
+    return learningDeliveryAccountActor(actor).userId
   }
   get validUntil() {
     this.assertCurrent()

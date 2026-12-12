@@ -10,7 +10,7 @@ import { sha256Hex } from '@sistemazero/core/security'
 
 export function freeToolActorFixture(input: {
   clock: () => Date
-  kind?: 'learner_profile' | 'adult_account'
+  kind?: 'learner_profile' | 'adult_account' | 'owned_learner_profile'
   subjectId?: string
   creator?: string
   authorizer?: string
@@ -43,11 +43,19 @@ export function freeToolActorFixture(input: {
             sessionId,
             sessionExpiresAt: new Date(now + 60000).toISOString(),
           }
-        : {
-            kind: 'learner_profile',
-            actor: { userId: authorizer, profileId: id, sessionId },
-            sessionExpiresAt: new Date(now + 60000).toISOString(),
-          },
+        : input.kind === 'owned_learner_profile'
+          ? {
+              kind: 'owned_learner_profile',
+              accountId: authorizer,
+              profileId: id,
+              sessionId,
+              sessionExpiresAt: new Date(now + 60000).toISOString(),
+            }
+          : {
+              kind: 'learner_profile',
+              actor: { userId: authorizer, profileId: id, sessionId },
+              sessionExpiresAt: new Date(now + 60000).toISOString(),
+            },
     ),
     capture = beginCurrentLearningActor(
       actor,
@@ -101,6 +109,41 @@ export function freeToolActorFixture(input: {
           accountId: id,
           role: input.role ?? 'customer',
           userVersion: 1,
+          checkedAt,
+          validUntil,
+        },
+      },
+      recapture,
+    )
+  if (actor.kind === 'owned_learner_profile')
+    return capture.accept(
+      {
+        kind: 'owned_learner_profile',
+        lifecycle,
+        ownership: {
+          source: 'auth-owned-learning-profile-v1',
+          state: 'resolved',
+          request: {
+            purpose: 'own_learning_profile',
+            actor: { userId: authorizer, profileId: id, sessionId },
+          },
+          session: {
+            state: 'resolved',
+            request: { purpose: 'own_regular_session', actor: { userId: authorizer, sessionId } },
+            accountId: authorizer,
+            role: input.role ?? 'customer',
+            userVersion: 1,
+            checkedAt,
+            validUntil,
+          },
+          identity: { kind: 'learner_profile', profileId: id, creatorAccountSnapshotId: creator },
+          ownershipVersion: 1,
+          profileAgeVersion: input.dependency?.profileAgeVersion ?? 1,
+          familyDependency: input.dependency
+            ? { state: 'known', profileId: id, familyId, ...input.dependency }
+            : { state: 'unknown', profileId: id },
+          adultSince: '2018-01-01T03:00:00.000Z',
+          authCreatedAtUTC6: createdAt,
           checkedAt,
           validUntil,
         },

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { IdentityUuidSchema } from '../identity'
+import type { LearningStorageContext } from './index'
 import { InstitutionalLearnerStorageIdentitySchema } from './institutional-provenance'
 
 export const AccountCreatedLearnerStorageIdentitySchema = z
@@ -20,6 +21,20 @@ export const LearningStorageIdentitySchema = z
   ])
   .readonly()
 export type LearningStorageIdentity = z.infer<typeof LearningStorageIdentitySchema>
+
+/** Original storage coordinates; does not decide presentation, permissions or license. */
+export function learningStorageIdentity(context: LearningStorageContext): LearningStorageIdentity {
+  return context.kind === 'adult_account'
+    ? { kind: 'adult_account', accountId: context.accountId }
+    : context.scope.identity
+}
+
+/** Presentation follows the current authenticated experience, while storage retains its origin. */
+export function learningPresentationAudience(
+  context: Pick<LearningStorageContext, 'kind'>,
+): 'kids' | 'adult' {
+  return context.kind === 'learner_profile' ? 'kids' : 'adult'
+}
 
 /** Same subject and immutable origin. Equal NULL creator fields do not prove equal school origins. */
 export function sameLearningStorageIdentity(

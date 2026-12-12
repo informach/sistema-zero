@@ -12,6 +12,8 @@ import {
   LearningDeliveryActorSchema,
   LearningEventDeliveryLifecycleRequestSchema,
   LearningEventDeliveryLifecycleSchema,
+  OWNED_LEARNING_PROFILE_SOURCE,
+  OwnedLearningProfileRequestSchema,
 } from '@sistemazero/core/learning-identity'
 import {
   LearnerLegacyAccessOriginV2RequestSchema,
@@ -87,6 +89,45 @@ function fixture() {
                 validUntil: until(),
               },
         )
+      } else if (path.endsWith('/owned-learning-profile')) {
+        const request = OwnedLearningProfileRequestSchema.parse(body)
+        reply = denied
+          ? { source: OWNED_LEARNING_PROFILE_SOURCE, state: 'denied', request }
+          : {
+              source: OWNED_LEARNING_PROFILE_SOURCE,
+              state: 'resolved',
+              request,
+              session: {
+                state: 'resolved',
+                request: {
+                  purpose: 'own_regular_session',
+                  actor: { userId: ids.adult, sessionId: ids.sid },
+                },
+                accountId: ids.adult,
+                role,
+                userVersion: version,
+                checkedAt: instant(),
+                validUntil: until(),
+              },
+              identity: {
+                kind: 'learner_profile',
+                profileId: ids.profile,
+                creatorAccountSnapshotId: ids.creator,
+              },
+              ownershipVersion: version,
+              profileAgeVersion: version,
+              familyDependency: {
+                state: 'known',
+                profileId: ids.profile,
+                familyId: ids.family,
+                profileAgeVersion: version,
+                dependentUntil: '2025-01-01T03:00:00.000Z',
+              },
+              adultSince: '2018-01-01T03:00:00.000Z',
+              authCreatedAtUTC6: generation,
+              checkedAt: instant(),
+              validUntil: until(),
+            }
       } else if (path.endsWith('/learner-storage')) {
         const actor = LearnerStorageScopeRequestSchema.parse(body)
         reply = LearnerStorageScopeSchema.parse(
@@ -225,6 +266,36 @@ function fixture() {
     release: () => gate.resolve(),
   }
 }
+
+test('titular regular mantém o perfil histórico e seu papel adulto, sem herdar a família anterior', async () => {
+  const f = fixture()
+  f.setRole('customer')
+  const actor = LearningDeliveryActorSchema.parse({
+    kind: 'owned_learner_profile',
+    accountId: f.ids.adult,
+    profileId: f.ids.profile,
+    sessionId: f.ids.sid,
+    sessionExpiresAt: new Date(base + 60_000).toISOString(),
+  })
+  const current = await f.source.resolve(actor)
+  expect(current.kind).toBe('owned_learner_profile')
+  expect(current.identity).toEqual({
+    kind: 'learner_profile',
+    profileId: f.ids.profile,
+    creatorAccountSnapshotId: f.ids.creator,
+  })
+  expect(current.authorizerAccountId).toBe(f.ids.adult)
+  expect(current.currentRole).toBe('customer')
+  expect(current.custody).toBeNull()
+  expect(current.financialOrigin).toEqual({
+    state: 'known',
+    accountId: f.ids.adult,
+    familyId: null,
+  })
+  expect(f.calls).toHaveLength(2)
+  for (const call of f.calls)
+    expect(new Headers(call.init.headers).get('x-consumer-id')).toBe('hub')
+})
 
 test('adulto: sessão própria atual e ciclo factual, sem papel do header nem Bearer', async () => {
   const f = fixture(),
