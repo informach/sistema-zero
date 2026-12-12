@@ -73,7 +73,8 @@ test('autoria: criar 32 camadas, desfazer/refazer, salvar e reabrir', async ({
   ).toBeVisible()
   const before = mapOf(await backup(page))
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  // A galeria voltou (C3: na Faísca o único começo é o "Desenhar"; o título é o marco).
+  await expect(page.getByRole('heading', { name: 'Meus desenhos', exact: true })).toBeVisible()
   await page.reload()
   await open.click()
   expect(mapOf(await backup(page)).layers).toEqual(before.layers)
@@ -129,7 +130,8 @@ test('Vila: importar, editar, desfazer, refazer, reabrir e testar o mapa real', 
   expect(after.schema).toBe(5)
   expect(after.layers.find((l) => l.name === 'Sombras')?.offsetX).toBe(2.5)
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Criar novo', exact: true })).toBeVisible()
+  // A galeria voltou (C3: na Faísca o único começo é o "Desenhar"; o título é o marco).
+  await expect(page.getByRole('heading', { name: 'Meus desenhos', exact: true })).toBeVisible()
   await page.reload()
   await open.click()
   expect(mapOf(await backup(page, 5)).layers).toEqual(after.layers)

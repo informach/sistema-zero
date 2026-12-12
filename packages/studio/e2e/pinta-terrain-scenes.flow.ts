@@ -308,8 +308,12 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  await page.goto(`/?faixa=faisca&namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
-  await page.getByRole('button', { name: 'Criar novo', exact: true }).click()
+  // C3 (12/12/2026): na Faísca o único começo é o "Desenhar" (um desenho em branco na hora, sem o
+  // diálogo); os modelos prontos chegam pelo diálogo de criar, o "Novo desenho" do Explorador.
+  await page.goto(
+    `/?faixa=explorador&namespace=prepared-terrain-${info.project.name}-${Date.now()}`,
+  )
+  await page.getByRole('button', { name: 'Novo desenho', exact: true }).click()
   await page.getByRole('button', { name: /Modelos prontos/ }).click()
   await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
   await page.getByRole('textbox', { name: 'Qual o nome?', exact: true }).fill('bosque-iniciante')
@@ -374,7 +378,7 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   expect(sheets).toHaveLength(3)
   expect(sheets.every((s) => s.terrains?.length === 1)).toBe(true)
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
-  const gallery = page.getByRole('button', { name: 'Criar novo', exact: true })
+  const gallery = page.getByRole('heading', { name: 'Meus desenhos', exact: true })
   const closeConfirmedImmediately = await gallery.isVisible()
   // Voltar só fecha depois do flush; aguardar essa confirmação antes de recarregar.
   await expect(gallery).toBeVisible()
