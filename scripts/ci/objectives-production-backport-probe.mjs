@@ -58,8 +58,13 @@ const generatedOutputs = new Set([
   ].map((name) => `packages/studio-runtime/runtime/${name}`),
   'packages/studio/src/three/scene3dProRuntime.generated.ts',
   'packages/studio/src/three/scene3dRuntime.generated.ts',
+  'packages/pinta/src/export/phaser/regionPlayer.generated.ts',
 ])
+// Historical integration notes must be rewritten for the actual production package,
+// retaining the production certificate/migration notes rather than unrelated Family chapters.
+const documentationOutputs = new Set(['packages/members/CLAUDE.md'])
 const deferredGenerated = []
+const deferredDocumentation = []
 let conflict
 let currentCommit
 const output = 'output/objectives-production-backport'
@@ -103,7 +108,7 @@ for (const commit of commits) {
     .filter(Boolean)
   if (result.status !== 1 || !files.length)
     throw new Error(`Backport probe Git failure ${result.status}, not a content conflict`)
-  if (files.every((file) => generatedOutputs.has(file))) {
+  if (files.every((file) => generatedOutputs.has(file) || documentationOutputs.has(file))) {
     for (const file of files) {
       const source = git(['show', `:2:${file}`], directory)
       const destination = join(directory, file)
@@ -112,7 +117,10 @@ for (const commit of commits) {
       git(['add', '--sparse', '--', file], directory)
     }
     git(['cherry-pick', '--quit'], directory)
-    deferredGenerated.push({ commit, files })
+    const generated = files.filter((file) => generatedOutputs.has(file))
+    const documentation = files.filter((file) => documentationOutputs.has(file))
+    if (generated.length) deferredGenerated.push({ commit, files: generated })
+    if (documentation.length) deferredDocumentation.push({ commit, files: documentation })
     applied.push(commit)
     continue
   }
@@ -183,7 +191,9 @@ const report = {
   unreviewedConflictSideChosen: false,
   reviewedResolutions: resolved,
   deferredGenerated,
+  deferredDocumentation,
   requiresRemoteGenerationBeforeQualification: true,
+  requiresDocumentationReconciliationBeforeRelease: true,
   production: inventory.production,
   candidate: inventory.candidate,
   featureBase: inventory.featureBase,
