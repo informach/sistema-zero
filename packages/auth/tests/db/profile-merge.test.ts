@@ -726,6 +726,68 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     ).toEqual([])
   })
 
+  test('nomes em lote mantêm cada matrícula e a precedência bilhete, crachá e ausência', async () => {
+    const first = await learnerWithTicket(),
+      second = await learnerWithTicket()
+    const issued = await school().issueBadges({
+      institutionId: SCHOOL,
+      institutionName: 'Nome do crachá',
+      issuedBy: STAFF,
+      validThrough: '2099-12-20',
+      items: [
+        {
+          registrationId: first.registrationId,
+          className: '5º ano B',
+          fullName: 'Theo Almeida Costa',
+        },
+      ],
+    })
+    expect(issued.badges[0]?.outcome).toBe('issued')
+    for (const student of [first, second]) {
+      await school().redeemTicket(claimsOf(), {
+        code: student.code,
+        birthDate: '2016-03-14',
+        mode: 'take_provisional',
+      })
+      await nominateGuardian(student.provisionalId)
+    }
+    await conn.db
+      .update(institutionAccessTickets)
+      .set({ institutionName: 'Nome do bilhete' })
+      .where(eq(institutionAccessTickets.registrationId, first.registrationId))
+    await conn.db
+      .update(institutionAccessTickets)
+      .set({ institutionName: 'Outra matrícula' })
+      .where(eq(institutionAccessTickets.registrationId, second.registrationId))
+    const target = await familyChild(),
+      service = candidateService(),
+      names = async () =>
+        Object.fromEntries(
+          (await service.candidates(actor(), target)).map((candidate) => [
+            candidate.source.profileId,
+            candidate.institutionName,
+          ]),
+        )
+    expect(await names()).toEqual({
+      [first.provisionalId]: 'Nome do bilhete',
+      [second.provisionalId]: 'Outra matrícula',
+    })
+    await conn.db
+      .delete(institutionAccessTickets)
+      .where(eq(institutionAccessTickets.registrationId, first.registrationId))
+    expect(await names()).toEqual({
+      [first.provisionalId]: 'Nome do crachá',
+      [second.provisionalId]: 'Outra matrícula',
+    })
+    await conn.db
+      .delete(institutionBadges)
+      .where(eq(institutionBadges.registrationId, first.registrationId))
+    expect(await names()).toEqual({
+      [first.provisionalId]: null,
+      [second.provisionalId]: 'Outra matrícula',
+    })
+  })
+
   test('custo SQL e resultado factual dos candidatos com dez históricos escolares', async () => {
     const sources: string[] = []
     for (let index = 0; index < 10; index++) {
@@ -760,9 +822,11 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       .set({ startedBy: otherActor.userId })
       .where(eq(profileMergeRuns.id, latestRun))
     let queries = 0,
-      historyReads = 0
+      historyReads = 0,
+      metadataReads = 0
     options.debug = (_connection, query) => {
       queries++
+      if (query.includes('as "institutionName"')) metadataReads++
       if (query.includes('order by "auth"."profile_merge_runs"."created_at" desc limit'))
         historyReads++
       const fingerprint = createHash('sha256').update(query).digest('hex').slice(0, 12)
@@ -786,11 +850,13 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       for (let index = 0; index < 13; index++) {
         queries = 0
         historyReads = 0
+        metadataReads = 0
         const started = performance.now()
         const result = await service.candidates(actor(), target)
         const elapsed = performance.now() - started
         expect(result).toEqual(golden)
         expect(historyReads).toBe(1)
+        expect(metadataReads).toBe(1)
         if (index >= 3) {
           samples.push(elapsed)
           counts.push(queries)

@@ -131,3 +131,21 @@ do par, sem Sort/Seq Scan. Log bruto: qa-7e14a85d14-chain18.log no diretório op
 Tempos de executores diferentes continuam sem estabelecer ganho de latência em staging;
 a redução determinística de consultas e o comportamento factual foram conferidos.
 Ainda não encerra F17: restam metadados, guarda adicional e consulta de trabalho por perfil.
+
+## Metadados institucionais por lote (em qualificação)
+Próxima alavanca isolada: as dez leituras repetidas do nome da escola aparecem entre os dois
+fingerprints mais frequentes da amostra de34consultas. Impacto4×confiança5/esforço3=6,67.
+Uma leitura limitada aos vínculos visíveis substitui essas idas. O helper individual usa o
+mesmo produtor de lote com uma entrada, removendo o SQL duplicado.
+
+O lote deduplica instituição/matrícula (máximo30), conserva o bilhete mais novo pela mesma
+ordem e só consulta o crachá se não houver bilhete. A CASE verifica presença da linha,
+sem criar um fallback diferente. Campos de nome são NOTNULL no schema atual; ausência de
+ambas as fontes continua null. Não há modificação do schema, de guardas ou das fontes de estudo.
+Históricos done e arquivos sem trabalho permanecem filtrados antes da leitura dos nomes.
+Ordem da resposta, ocultação do run de outro adulto e desempates anteriores são preservados.
+
+A prova real adiciona duas matrículas com nomes diferentes: bilhete prevalece sobre crachá,
+remoção do bilhete permite o crachá e remoção das duas fontes conserva null, sem misturar a
+outra matrícula. A medição permanece3 aquecimentos/10amostras e projeção integral igual;
+exige uma ida SQL para os nomes, além da única leitura dos históricos. Resultados pendentes.

@@ -35,7 +35,7 @@ import {
   profileMergeConsentScopeHash,
   profileMergePreviewHash,
 } from '@sistemazero/core/profile-merge'
-import { and, asc, desc, eq, inArray, isNull, lte, ne, or, type SQL, sql } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNull, lte, ne, or, type SQL, sql } from 'drizzle-orm'
 import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import {
   ProfileMergeBirthDateMismatchError,
@@ -369,6 +369,47 @@ function cohortOf(
   return null
 }
 
+type SchoolCoordinates = Pick<LearnerRow, 'institutionId' | 'registrationId'>
+const schoolCoordinatesKey = (value: SchoolCoordinates) =>
+  `${value.institutionId}:${value.registrationId}`
+
+/** Same latest-ticket precedence, including a NULL name; badge only when no ticket exists. */
+async function institutionNamesOf(
+  db: Reader,
+  registrations: readonly SchoolCoordinates[],
+  beforeSql: () => Promise<void> = async () => {},
+): Promise<Map<string, string | null>> {
+  const unique = [
+    ...new Map(registrations.map((entry) => [schoolCoordinatesKey(entry), entry])).values(),
+  ]
+  if (!unique.length) return new Map()
+  if (unique.length > 30) throw new ProfileMergeConflictError()
+  const requested = sql.join(
+    unique.map((entry) => sql`(${entry.institutionId}::uuid, ${entry.registrationId}::uuid)`),
+    sql`, `,
+  )
+  await beforeSql()
+  const rows = await db.execute<{
+    institutionId: string
+    registrationId: string
+    institutionName: string | null
+  }>(sql`
+    select requested.institution_id as "institutionId", requested.registration_id as "registrationId",
+      case when latest_ticket.id is null then fallback_badge.name else latest_ticket.name end as "institutionName"
+    from (values ${requested}) as requested(institution_id, registration_id)
+    left join lateral (
+      select ${tickets.id} as id, ${tickets.institutionName} as name from ${tickets}
+      where ${tickets.institutionId}=requested.institution_id and ${tickets.registrationId}=requested.registration_id
+      order by ${tickets.createdAt} desc limit 1
+    ) latest_ticket on true
+    left join lateral (
+      select ${badges.institutionName} as name from ${badges}
+      where latest_ticket.id is null and ${badges.institutionId}=requested.institution_id
+        and ${badges.registrationId}=requested.registration_id limit 1
+    ) fallback_badge on true`)
+  return new Map(rows.map((entry) => [schoolCoordinatesKey(entry), entry.institutionName]))
+}
+
 /** O nome da escola do vínculo: o do bilhete mais novo ou, sem bilhete, o do crachá. */
 async function institutionNameOf(
   db: Reader,
@@ -376,23 +417,11 @@ async function institutionNameOf(
   registrationId: string,
   beforeSql: () => Promise<void> = async () => {},
 ): Promise<string | null> {
-  await beforeSql()
-  const [ticket] = await db
-    .select({ name: tickets.institutionName })
-    .from(tickets)
-    .where(
-      and(eq(tickets.institutionId, institutionId), eq(tickets.registrationId, registrationId)),
-    )
-    .orderBy(desc(tickets.createdAt))
-    .limit(1)
-  if (ticket) return ticket.name
-  await beforeSql()
-  const [badge] = await db
-    .select({ name: badges.institutionName })
-    .from(badges)
-    .where(and(eq(badges.institutionId, institutionId), eq(badges.registrationId, registrationId)))
-    .limit(1)
-  return badge?.name ?? null
+  const coordinate = { institutionId, registrationId }
+  return (
+    (await institutionNamesOf(db, [coordinate], beforeSql)).get(schoolCoordinatesKey(coordinate)) ??
+    null
+  )
 }
 
 function stepsOf(row: Pick<Row, 'steps'>): ProfileMergeSteps {
@@ -982,25 +1011,25 @@ export class DrizzleProfileMergeRepository {
         order by ${runs.createdAt} desc limit 1
       ) latest on true`)
     const historyByPair = new Map(histories.map((history) => [history.pairIndex, history]))
-    const out: ProfileMergeCandidate[] = []
+    const visible: { pair: Pair; last: (typeof histories)[number] | undefined }[] = []
     for (const [index, pair] of eligible.entries()) {
       const last = historyByPair.get(index)
       if (last?.state === 'done') continue
       if (pair.origin === 'linked_archived' && !(await deps.hasWork(pair.source.id))) continue
-      out.push({
-        origin: pair.origin,
-        source: { profileId: pair.source.id, name: pair.source.name },
-        target: { profileId: pair.target.id, name: pair.target.name },
-        institutionName: await institutionNameOf(
-          this.db,
-          pair.learner.institutionId,
-          pair.learner.registrationId,
-        ),
-        runId: last?.startedBy === actor.actorId ? last.id : null,
-        state: last?.state ?? null,
-      })
+      visible.push({ pair, last })
     }
-    return out
+    const names = await institutionNamesOf(
+      this.db,
+      visible.map((entry) => entry.pair.learner),
+    )
+    return visible.map(({ pair, last }) => ({
+      origin: pair.origin,
+      source: { profileId: pair.source.id, name: pair.source.name },
+      target: { profileId: pair.target.id, name: pair.target.name },
+      institutionName: names.get(schoolCoordinatesKey(pair.learner)) ?? null,
+      runId: last?.startedBy === actor.actorId ? last.id : null,
+      state: last?.state ?? null,
+    }))
   }
 
   // ── O consentimento ───────────────────────────────────────────────────────────────────────
