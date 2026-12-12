@@ -254,6 +254,23 @@ describe.skipIf(!url)(
       expect(proof.identity.creatorAccountSnapshotId).not.toBe(s.owner.userId)
       expect(proof.identity.creatorAccountSnapshotId).not.toBe(s.parent.userId)
       expect(proof.session.accountId).toBe(s.owner.userId)
+      expect(proof.session).not.toHaveProperty('familyMembership')
+      const financial = await reader.read({ ...request, includeFamilyMembership: true })
+      expect(financial).toMatchObject({
+        state: 'resolved',
+        session: {
+          familyMembership: {
+            source: 'auth-family-adult-membership-v1',
+            accountId: s.owner.userId,
+          },
+        },
+      })
+      if (financial.state !== 'resolved' || !financial.session.familyMembership)
+        throw new Error('Fato financeiro próprio ausente.')
+      if (proof.familyDependency.state === 'known')
+        expect(
+          financial.session.familyMembership.memberships.map((member) => member.familyId),
+        ).not.toContain(proof.familyDependency.familyId)
       expect(proof.profileAgeVersion).toBe(8)
       expect(proof.ownershipVersion).toBe(1)
       expect(proof.session.validUntil).toBe(proof.validUntil)

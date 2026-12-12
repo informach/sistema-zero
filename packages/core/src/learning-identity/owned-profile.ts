@@ -12,6 +12,7 @@ export const OWNED_LEARNING_PROFILE_SOURCE = 'auth-owned-learning-profile-v1'
 export const OwnedLearningProfileRequestSchema = z
   .strictObject({
     purpose: z.literal('own_learning_profile'),
+    includeFamilyMembership: z.literal(true).optional(),
     actor: z
       .strictObject({
         userId: IdentityUuidSchema,
@@ -44,6 +45,7 @@ export const ResolvedOwnedLearningProfileSchema = z
       !AuthorityWindowSchema.safeParse({ checkedAt: scope.checkedAt, validUntil: scope.validUntil })
         .success ||
       scope.request.actor.userId !== scope.session.accountId ||
+      scope.request.includeFamilyMembership !== scope.session.request.includeFamilyMembership ||
       scope.request.actor.sessionId !== scope.session.request.actor.sessionId ||
       scope.identity.profileId !== scope.request.actor.profileId ||
       scope.familyDependency.profileId !== scope.identity.profileId ||

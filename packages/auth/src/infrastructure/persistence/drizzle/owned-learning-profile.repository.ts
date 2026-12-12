@@ -15,6 +15,7 @@ import { OwnRegularSessionUnavailableError } from '../../../domain/account-sessi
 import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import type { OwnedLearningProfileReader } from '../../../domain/ports/owned-learning-profile.port'
 import { StudyAuthorityUnavailableError } from '../../../domain/study-access/errors'
+import { readAccountFamilyMembership } from './account-family-membership-state'
 import { readAuthSnapshot } from './auth-read-snapshot'
 import type { Database } from './db'
 import { familyDependencyFact } from './family-dependency-fact'
@@ -81,6 +82,9 @@ export class DrizzleOwnedLearningProfileRepository implements OwnedLearningProfi
           row.intentCreator ?? row.profile.accountUserId,
           window.budget,
         )
+        const familyMembership = request.includeFamilyMembership
+          ? await readAccountFamilyMembership(tx, request.actor.userId, window)
+          : undefined
         const checkedAt = window.now.toISOString(),
           validUntil = window.validUntil()
         return OwnedLearningProfileScopeSchema.parse({
@@ -91,11 +95,13 @@ export class DrizzleOwnedLearningProfileRepository implements OwnedLearningProfi
             state: 'resolved',
             request: {
               purpose: 'own_regular_session',
+              ...(request.includeFamilyMembership ? { includeFamilyMembership: true } : {}),
               actor: { userId: request.actor.userId, sessionId: request.actor.sessionId },
             },
             accountId: request.actor.userId,
             role: session.role,
             userVersion: session.version,
+            ...(familyMembership ? { familyMembership } : {}),
             checkedAt,
             validUntil,
           },

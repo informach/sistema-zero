@@ -11,6 +11,7 @@ export type CurrentLearningActorHttpOptions = {
   clock: () => Date
   includeTeamAccess?: true
   includeAdultSelf?: true
+  includeFamilyMembership?: true
   errors?: { denied: new () => DomainError; unavailable: new () => DomainError }
   fetchImpl?: (url: URL, init: RequestInit) => Promise<Response>
 }
@@ -25,7 +26,10 @@ export function createCurrentLearningActorHttpSource(options: CurrentLearningAct
           crypto.randomUUID(),
           options.errors,
           undefined,
-          { includeTeamAccess: options.includeTeamAccess },
+          {
+            includeTeamAccess: options.includeTeamAccess,
+            includeFamilyMembership: options.includeFamilyMembership,
+          },
         ),
         actor = capture.actor
       const aborted = new AbortController()
@@ -81,6 +85,7 @@ export function createCurrentLearningActorHttpSource(options: CurrentLearningAct
           const [ownership, lifecycle] = await Promise.all([
             post('ownership', OWNED_LEARNING_PROFILE_PATH, {
               purpose: 'own_learning_profile',
+              ...(options.includeFamilyMembership ? { includeFamilyMembership: true } : {}),
               actor: {
                 userId: actor.accountId,
                 profileId: actor.profileId,
@@ -99,6 +104,7 @@ export function createCurrentLearningActorHttpSource(options: CurrentLearningAct
           const [session, lifecycle] = await Promise.all([
             post('session', '/auth/internal/own-regular-session', {
               purpose: 'own_regular_session',
+              ...(options.includeFamilyMembership ? { includeFamilyMembership: true } : {}),
               actor: { userId: actor.accountId, sessionId: actor.sessionId },
             }),
             post(

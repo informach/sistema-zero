@@ -56,7 +56,11 @@ export type CurrentLearningActorAcceptedFrames =
       origin: Extract<LearnerLegacyAccessOriginV2Scope, { state: 'resolved' }>
       lifecycle: LearningEventDeliveryLifecycle
     }>
-type CommonProjection = Readonly<{ generationCreatedAt: string; authorizerAccountId: string }>
+type CommonProjection = Readonly<{
+  generationCreatedAt: string
+  authorizerAccountId: string
+  familyMembership?: NonNullable<ResolvedOwnRegularSession['familyMembership']>
+}>
 type Projection = CommonProjection &
   (
     | Readonly<{
@@ -149,7 +153,7 @@ export function beginCurrentLearningActor(
     unavailable: CurrentLearningActorUnavailableError,
   },
   monotonic: () => number = () => performance.now(),
-  permissions: { includeTeamAccess?: true } = {},
+  permissions: { includeTeamAccess?: true; includeFamilyMembership?: true } = {},
 ) {
   const actor = freeze(LearningDeliveryActorSchema.parse(input)),
     started = clock().getTime(),
@@ -224,6 +228,7 @@ export function beginCurrentLearningActor(
       expected = {
         purpose: 'own_regular_session',
         actor: { userId: actor.accountId, sessionId: actor.sessionId },
+        ...(permissions.includeFamilyMembership ? { includeFamilyMembership: true } : {}),
       }
     if (canonicalJson(session.request) !== canonicalJson(expected)) return fail()
     if (session.state !== 'resolved') return fail(true)
@@ -243,6 +248,7 @@ export function beginCurrentLearningActor(
     const ownership = OwnedLearningProfileScopeSchema.parse(input)
     const expected = {
       purpose: 'own_learning_profile',
+      ...(permissions.includeFamilyMembership ? { includeFamilyMembership: true } : {}),
       actor: { userId: actor.accountId, profileId: actor.profileId, sessionId: actor.sessionId },
     }
     if (canonicalJson(ownership.request) !== canonicalJson(expected)) return fail()
@@ -327,6 +333,7 @@ export function beginCurrentLearningActor(
           generationCreatedAt: record.account.createdAt,
           authorizerAccountId: actor.accountId,
           currentRole: session.role,
+          ...(session.familyMembership ? { familyMembership: session.familyMembership } : {}),
           financialOrigin: { state: 'known', accountId: actor.accountId, familyId: null },
           authorizationVersion: null,
           currentUserVersion: session.userVersion,
@@ -356,6 +363,9 @@ export function beginCurrentLearningActor(
           generationCreatedAt: profile.createdAt,
           authorizerAccountId: actor.accountId,
           currentRole: ownership.session.role,
+          ...(ownership.session.familyMembership
+            ? { familyMembership: ownership.session.familyMembership }
+            : {}),
           financialOrigin: { state: 'known', accountId: actor.accountId, familyId: null },
           authorizationVersion: ownership.ownershipVersion,
           currentUserVersion: ownership.session.userVersion,

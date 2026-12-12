@@ -1,6 +1,9 @@
 import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema, USER_ROLES } from '../identity'
+import { AccountFamilyMembershipSchema } from './family-membership'
+
+export * from './family-membership'
 
 /** Enviar não confirma: cooldown conserva sent:false, sem inventar uma emissão. */
 export const SessionStepUpCodeReceiptSchema = z.strictObject({
@@ -16,6 +19,7 @@ export const OwnRegularSessionRequestSchema = z
     actor: z.strictObject({ userId: IdentityUuidSchema, sessionId: IdentityUuidSchema }).readonly(),
     /** Fatos adicionais somente no protocolo solicitado; não altera respostas de leitores antigos. */
     includeAuthentication: z.literal(true).optional(),
+    includeFamilyMembership: z.literal(true).optional(),
   })
   .readonly()
 export type OwnRegularSessionRequest = z.infer<typeof OwnRegularSessionRequestSchema>
@@ -26,6 +30,7 @@ export const ResolvedOwnRegularSessionSchema = z
     accountId: IdentityUuidSchema,
     role: z.enum(USER_ROLES),
     userVersion: z.number().int().min(0).max(2147483647),
+    familyMembership: AccountFamilyMembershipSchema.optional(),
     authentication: z
       .strictObject({
         authenticatedAt: InstantSchema.nullable(),
@@ -53,6 +58,20 @@ export const ResolvedOwnRegularSessionSchema = z
       ctx.addIssue({
         code: 'custom',
         message: 'Fatos de autenticação fora do pedido ou do instante conferido.',
+      })
+    if (
+      (proof.request.includeFamilyMembership === true) !== (proof.familyMembership !== undefined) ||
+      (proof.familyMembership !== undefined &&
+        (proof.familyMembership.accountId !== proof.accountId ||
+          proof.familyMembership.memberships.some(
+            (member) =>
+              Date.parse(member.startsAt) > start ||
+              (member.endsAt !== null && until > Date.parse(member.endsAt)),
+          )))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Vínculo financeiro fora da conta, pedido ou janela.',
       })
   })
 export const OwnRegularSessionScopeSchema = z

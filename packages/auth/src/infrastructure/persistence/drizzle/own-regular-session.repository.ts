@@ -7,6 +7,7 @@ import {
 import { OwnRegularSessionUnavailableError } from '../../../domain/account-session/errors'
 import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import type { OwnRegularSessionRepository } from '../../../domain/ports/own-regular-session.port'
+import { readAccountFamilyMembership } from './account-family-membership-state'
 import { readAuthSnapshot } from './auth-read-snapshot'
 import type { Database } from './db'
 import { readCurrentRegularSession } from './regular-session-state'
@@ -31,12 +32,16 @@ export class DrizzleOwnRegularSessionRepository implements OwnRegularSessionRepo
         )
           return OwnRegularSessionScopeSchema.parse({ state: 'denied', request })
         window.narrow(row.expiresAt)
+        const familyMembership = request.includeFamilyMembership
+          ? await readAccountFamilyMembership(tx, request.actor.userId, window)
+          : undefined
         return OwnRegularSessionScopeSchema.parse({
           state: 'resolved',
           request,
           accountId: request.actor.userId,
           role: row.role,
           userVersion: row.version,
+          ...(familyMembership ? { familyMembership } : {}),
           checkedAt: window.now.toISOString(),
           validUntil: window.validUntil(),
           ...(request.includeAuthentication

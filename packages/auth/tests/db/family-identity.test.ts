@@ -5464,6 +5464,145 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toBe(400)
   })
 
+  test('os dois adultos têm vínculo financeiro factual sem guarda, convite pendente ou licença implícita', async () => {
+    const f = await staffConversationFixture(),
+      companion = await staffConversationFixture(),
+      outsider = await staffConversationFixture(),
+      db = current().db,
+      repository = new DrizzleOwnRegularSessionRepository(db, () => now),
+      familyId = randomUUID(),
+      startsAt = new Date(now.getTime() - 86400000)
+    await db.insert(familyAccounts).values({
+      id: familyId,
+      version: 2,
+      state: 'active',
+      principalUserId: f.actor.userId,
+      createdAt: startsAt,
+      updatedAt: now,
+    })
+    await db.insert(familyMembers).values(
+      [f, companion].map((member): typeof familyMembers.$inferInsert => ({
+        familyId,
+        userId: member.actor.userId,
+        permissions: ['manage_family'],
+        startsAt,
+        version: 3,
+      })),
+    )
+    for (const member of [f, companion]) {
+      const request = { purpose: 'own_regular_session' as const, actor: member.actor }
+      expect(await repository.read(request)).not.toHaveProperty('familyMembership')
+      expect(await repository.read({ ...request, includeFamilyMembership: true })).toMatchObject({
+        state: 'resolved',
+        familyMembership: {
+          source: 'auth-family-adult-membership-v1',
+          accountId: member.actor.userId,
+          memberships: [
+            {
+              familyId,
+              familyVersion: 2,
+              membershipVersion: 3,
+              startsAt: startsAt.toISOString(),
+              endsAt: null,
+            },
+          ],
+        },
+      })
+    }
+    expect(
+      await repository.read({
+        purpose: 'own_regular_session',
+        actor: outsider.actor,
+        includeFamilyMembership: true,
+      }),
+    ).toMatchObject({ state: 'resolved', familyMembership: { memberships: [] } })
+    await db
+      .update(familyMembers)
+      .set({ startsAt: new Date(now.getTime() + 86400000) })
+      .where(
+        and(eq(familyMembers.familyId, familyId), eq(familyMembers.userId, companion.actor.userId)),
+      )
+    expect(
+      await repository.read({
+        purpose: 'own_regular_session',
+        actor: companion.actor,
+        includeFamilyMembership: true,
+      }),
+    ).toMatchObject({ state: 'resolved', familyMembership: { memberships: [] } })
+    await db
+      .update(familyMembers)
+      .set({ startsAt, endsAt: now, version: 4 })
+      .where(
+        and(eq(familyMembers.familyId, familyId), eq(familyMembers.userId, companion.actor.userId)),
+      )
+    expect(
+      await repository.read({
+        purpose: 'own_regular_session',
+        actor: companion.actor,
+        includeFamilyMembership: true,
+      }),
+    ).toMatchObject({ state: 'resolved', familyMembership: { memberships: [] } })
+    await db
+      .update(familyAccounts)
+      .set({ state: 'closed', principalUserId: null, version: 3 })
+      .where(eq(familyAccounts.id, familyId))
+    expect(
+      await repository.read({
+        purpose: 'own_regular_session',
+        actor: f.actor,
+        includeFamilyMembership: true,
+      }),
+    ).toMatchObject({ state: 'resolved', familyMembership: { memberships: [] } })
+  })
+
+  test('o prazo do vínculo limita a fonte; três adultos não viram duas vagas escolhidas arbitrariamente', async () => {
+    const f = await staffConversationFixture(),
+      db = current().db,
+      familyId = randomUUID(),
+      other = await newUser(),
+      third = await newUser(),
+      startsAt = new Date(now.getTime() - 10000),
+      endsAt = new Date(now.getTime() + 1500),
+      repository = new DrizzleOwnRegularSessionRepository(db, () => now),
+      request = {
+        purpose: 'own_regular_session' as const,
+        actor: f.actor,
+        includeFamilyMembership: true as const,
+      }
+    await db.insert(familyAccounts).values({
+      id: familyId,
+      state: 'active',
+      principalUserId: f.actor.userId,
+      createdAt: startsAt,
+      updatedAt: now,
+    })
+    await db.insert(familyMembers).values({
+      familyId,
+      userId: f.actor.userId,
+      permissions: ['manage_family'],
+      startsAt,
+      endsAt,
+    })
+    const proof = await repository.read(request)
+    if (proof.state !== 'resolved') throw new Error('Sessão factual ausente.')
+    expect(Date.parse(proof.validUntil)).toBeLessThanOrEqual(endsAt.getTime())
+    await db.insert(familyMembers).values(
+      [other, third].map((userId): typeof familyMembers.$inferInsert => ({
+        familyId,
+        userId,
+        permissions: ['manage_family'],
+        startsAt,
+      })),
+    )
+    expect(await rejectionOf(() => repository.read(request))).toMatchObject({
+      code: 'OWN_REGULAR_SESSION_UNAVAILABLE',
+    })
+    // A inconsistência comercial não impede a fonte de identidade quando o fato não foi pedido.
+    expect(await repository.read({ purpose: 'own_regular_session', actor: f.actor })).toMatchObject(
+      { state: 'resolved' },
+    )
+  })
+
   test('sessão regular própria atesta cliente atual sem promover identidade a equipe ou licença', async () => {
     const f = await staffConversationFixture(),
       other = await staffConversationFixture(),
