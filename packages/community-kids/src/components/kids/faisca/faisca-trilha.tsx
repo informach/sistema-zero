@@ -512,10 +512,13 @@ function Etapa({
       <Check className="size-14" strokeWidth={3.5} aria-hidden />
     </span>
   ) : agora ? (
-    <span className="relative grid size-36 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_9px_0_var(--sz-action-step),0_0_0_12px_rgb(27_92_243/0.18)]">
-      <Play className="size-16" fill="currentColor" aria-hidden />
-      <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
-        {status.action}
+    <span className="relative grid">
+      <AnelDoAtual degrau={9} folga={12} />
+      <span className="relative grid size-36 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_9px_0_var(--sz-action-step)]">
+        <Play className="size-16" fill="currentColor" aria-hidden />
+        <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
+          {status.action}
+        </span>
       </span>
     </span>
   ) : (
@@ -525,7 +528,8 @@ function Etapa({
   )
   const nome = (
     <span
-      className={`mt-4 block max-w-56 rounded-full px-4 py-1.5 text-center font-black text-lg leading-tight ${item.done || agora ? 'bg-white text-(--sz-ink)' : 'text-[#5f6d89]'}`}
+      // Abaixo do anel da etapa atual, o nome não encosta nele (o anel desce 21px abaixo do círculo).
+      className={`${agora ? 'mt-10' : 'mt-4'} block max-w-56 rounded-full px-4 py-1.5 text-center font-black text-lg leading-tight ${item.done || agora ? 'bg-white text-(--sz-ink)' : 'text-[#5f6d89]'}`}
     >
       {item.title}
       <LinhaDaBiblioteca item={item} />
@@ -555,6 +559,40 @@ function Etapa({
   )
 }
 
+/**
+ * Marco C (C2c): o anel azul-claro da etapa atual ENVOLVE O BOTÃO INTEIRO, o círculo e o degrau de
+ * baixo, centrado no conjunto (antes era a sombra do círculo, e o botão parecia "caído" dentro
+ * dele). É um círculo: a mesma folga em cima e embaixo do conjunto (círculo + degrau) e a folga mais
+ * meio degrau dos lados. Fica atrás do botão (vem antes, os dois posicionados).
+ */
+export function anelDoAtual(degrau: number, folga: number) {
+  return {
+    top: -folga,
+    bottom: -(folga + degrau),
+    left: -(folga + degrau / 2),
+    right: -(folga + degrau / 2),
+  }
+}
+
+function AnelDoAtual({
+  degrau,
+  folga,
+  cor = 'rgb(27 92 243 / 0.18)',
+}: {
+  degrau: number
+  folga: number
+  cor?: string
+}) {
+  return (
+    <span
+      aria-hidden
+      data-anel-atual
+      className="pointer-events-none absolute rounded-full"
+      style={{ ...anelDoAtual(degrau, folga), background: cor }}
+    />
+  )
+}
+
 /** A etapa do Explorador: o nó menor e o nome ao lado (do lado de fora da curva). */
 function EtapaCompacta({
   item,
@@ -580,10 +618,13 @@ function EtapaCompacta({
       <Check className="size-11" strokeWidth={3.5} aria-hidden />
     </span>
   ) : agora ? (
-    <span className="relative grid size-28 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_8px_0_var(--sz-action-step),0_0_0_10px_rgb(27_92_243/0.18)]">
-      <Play className="size-12" fill="currentColor" aria-hidden />
-      <span className="absolute bottom-[calc(100%+1rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
-        {status.action}
+    <span className="relative grid">
+      <AnelDoAtual degrau={8} folga={10} />
+      <span className="relative grid size-28 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_8px_0_var(--sz-action-step)]">
+        <Play className="size-12" fill="currentColor" aria-hidden />
+        <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
+          {status.action}
+        </span>
       </span>
     </span>
   ) : (
@@ -593,7 +634,15 @@ function EtapaCompacta({
   )
   const nome = (
     <span
-      className={`absolute top-1/2 w-max max-w-52 -translate-y-1/2 font-black text-lg leading-tight ${nomeAEsquerda ? 'right-[calc(100%+1rem)] text-right' : 'left-[calc(100%+1rem)]'} ${item.done || agora ? 'text-(--sz-ink)' : 'text-[#5f6d89]'}`}
+      className={`absolute top-1/2 w-max max-w-52 -translate-y-1/2 font-black text-lg leading-tight ${
+        agora
+          ? nomeAEsquerda
+            ? 'right-[calc(100%+2rem)] text-right'
+            : 'left-[calc(100%+2rem)]'
+          : nomeAEsquerda
+            ? 'right-[calc(100%+1rem)] text-right'
+            : 'left-[calc(100%+1rem)]'
+      } ${item.done || agora ? 'text-(--sz-ink)' : 'text-[#5f6d89]'}`}
     >
       {numero}. {item.title}
       <LinhaDaBiblioteca item={item} />
@@ -642,11 +691,14 @@ function EtapaAgoraDoInventor({
 }) {
   const conteudo = (
     <span className="relative flex items-center">
-      <span className="grid size-24 place-items-center rounded-full bg-[#6b3fd1] text-white shadow-[0_8px_0_#4a2a9c,0_0_0_10px_rgb(107_63_209/0.18)]">
-        <Play className="size-11" fill="currentColor" aria-hidden />
+      <span className="relative grid">
+        <AnelDoAtual degrau={8} folga={10} cor="rgb(107 63 209 / 0.18)" />
+        <span className="relative grid size-24 place-items-center rounded-full bg-[#6b3fd1] text-white shadow-[0_8px_0_#4a2a9c]">
+          <Play className="size-11" fill="currentColor" aria-hidden />
+        </span>
       </span>
       <span
-        className={`absolute top-1/2 flex w-max max-w-72 -translate-y-1/2 items-center gap-4 rounded-3xl bg-white px-5 py-3.5 shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] ${nomeAEsquerda ? 'right-[calc(100%+1.25rem)]' : 'left-[calc(100%+1.25rem)]'}`}
+        className={`absolute top-1/2 flex w-max max-w-72 -translate-y-1/2 items-center gap-4 rounded-3xl bg-white px-5 py-3.5 shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] ${nomeAEsquerda ? 'right-[calc(100%+2rem)]' : 'left-[calc(100%+2rem)]'}`}
       >
         <span className="flex min-w-0 flex-col">
           <span className="font-black text-[#4b2a9a] text-xs uppercase tracking-[0.06em]">
