@@ -4,7 +4,7 @@ import type { PublishedCourseMetadata } from '@sistemazero/core/course/published
 import { studyCatalogCourses } from '../src/lib/learn-shelves'
 import type { MyCourseView } from '../src/lib/types'
 
-function metadata(id = randomUUID()): PublishedCourseMetadata {
+function metadata(id: string = randomUUID()): PublishedCourseMetadata {
   return {
     courseId: id,
     courseSlug: 'curso',
@@ -20,7 +20,7 @@ function metadata(id = randomUUID()): PublishedCourseMetadata {
     createdAt: '2026-12-01T00:00:00.000Z',
   }
 }
-function study(id = randomUUID()): MyCourseView {
+function study(id: string = randomUUID()): MyCourseView {
   return {
     courseId: id,
     courseSlug: 'curso',

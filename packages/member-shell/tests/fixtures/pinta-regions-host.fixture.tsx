@@ -22,6 +22,7 @@ const router = { push: () => {}, replace: () => {} }
 const search = new URLSearchParams()
 
 mock.module('next/navigation', () => ({
+  usePathname: () => '/criar/pinta',
   useRouter: () => router,
   useSearchParams: () => search,
 }))

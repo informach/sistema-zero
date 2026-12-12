@@ -9,7 +9,9 @@ import type { CatalogCourseView, CourseProgress, MyCourseView } from '@/lib/type
  * As prateleiras do Aprender (proposta Família 1.8, 04/12/2026), puras: quem decide acesso,
  * progresso e o que está salvo é o servidor (Members); aqui só se escolhe o que vai em cada uma.
  */
-export type LearnCourse = CatalogCourseView & {
+export type LearnCourse = Omit<CatalogCourseView, 'salesPageUrl'> & {
+  /** A coleção própria preservada não fornece os dados comerciais da vitrine. */
+  salesPageUrl?: CatalogCourseView['salesPageUrl']
   progress: CourseProgress | null
   /** Última aula efetivamente acessada, vinda de Meus cursos; o catálogo não inventa início. */
   continueLessonId?: string | null

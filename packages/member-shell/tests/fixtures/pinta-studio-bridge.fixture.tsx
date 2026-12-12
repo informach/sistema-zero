@@ -43,6 +43,7 @@ const search = new URLSearchParams()
 // Only external UI/cloud/storage boundaries are replaced. The tested callbacks
 // are the real PintaClient adapter, including its await/captured namespace.
 mock.module('next/navigation', () => ({
+  usePathname: () => '/criar/pinta',
   useRouter: () => router,
   useSearchParams: () => search,
 }))
