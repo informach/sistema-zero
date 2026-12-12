@@ -195,6 +195,25 @@ export function bindInitialProjectSymbolNames(
   const originalByOrigin = new Map<string, Set<Declaration>>()
   const matches = new Map<Declaration, Declaration>()
   const claimed = new Set<Declaration>()
+  const currentByNode = new Map<Declaration['node'], Declaration[]>()
+  for (const item of current) {
+    const nodes = currentByNode.get(item.node) ?? []
+    nodes.push(item)
+    currentByNode.set(item.node, nodes)
+  }
+  // Reviewing the exact same immutable author snapshot needs no inference by
+  // initializer or spelling. A shared declaration node is actual provenance.
+  for (const source of original) {
+    const exact = new Set<Declaration>()
+    for (const definition of sourceDefinitions.get(source) ?? []) {
+      if (definition.project !== project) continue
+      for (const candidate of currentByNode.get(definition.node) ?? []) exact.add(candidate)
+    }
+    const candidate = exact.size === 1 ? exact.values().next().value : undefined
+    if (!candidate || claimed.has(candidate)) continue
+    matches.set(source, candidate)
+    claimed.add(candidate)
+  }
   const originKey = (item: Declaration) =>
     JSON.stringify([item.scope, item.kind, item.type, item.id])
   for (const alias of aliases) {
@@ -233,6 +252,7 @@ export function bindInitialProjectSymbolNames(
     originCandidates.set(alias.declaration, available)
   }
   for (const [source, candidates] of originCandidates) {
+    if (matches.has(source)) continue
     const candidate = candidates.size === 1 ? candidates.values().next().value : undefined
     if (!candidate || claimed.has(candidate)) continue
     matches.set(source, candidate)
