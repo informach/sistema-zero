@@ -355,6 +355,7 @@ export default async function ProfilePage() {
                 href={href}
                 titulo={titulo}
                 parte={parte}
+                baixo
                 icone={
                   <Icone
                     className={visual === 'faisca' ? 'size-10' : 'size-6'}

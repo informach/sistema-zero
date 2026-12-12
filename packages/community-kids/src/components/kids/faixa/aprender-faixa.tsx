@@ -66,6 +66,7 @@ export function FaixaCartao({
   capa = null,
   feitos = null,
   feito = false,
+  baixo = false,
 }: {
   visual: BandVisual
   href: string | null
@@ -79,6 +80,8 @@ export function FaixaCartao({
   capa?: string | null
   feitos?: { done: number; total: number } | null
   feito?: boolean
+  /** Sem a altura mínima, na altura do conteúdo (os atalhos do Meu espaço, 12/12). */
+  baixo?: boolean
 }) {
   const estilo = parte ? corDa(parte) : cor(tom ?? '#1b5cf3')
   const barra = feitos ? (
@@ -161,7 +164,7 @@ export function FaixaCartao({
   const tinta = parte === 'ajuda' ? ' text-(--sz-ink)!' : ''
   const classe =
     visual === 'faisca'
-      ? `fx-bloco relative min-h-56 gap-3 p-6${tinta}`
+      ? `fx-bloco relative ${baixo ? '' : 'min-h-56 '}gap-3 p-6${tinta}`
       : 'fx-carta relative flex items-center gap-4 p-4 md:p-5'
   return href ? (
     <Link

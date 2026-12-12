@@ -273,7 +273,7 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
                     <img
                       src={creation.coverImageUrl}
                       alt=""
-                      className="size-full object-contain"
+                      className="size-full object-cover"
                       data-miniatura="imagem"
                     />
                   ) : (
