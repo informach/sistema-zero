@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { emptyPensaBoard, pensaBoardNode } from '@sistemazero/core/pensa'
 import { and, asc, eq, sql } from 'drizzle-orm'
+import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { backfillPensaPedagogicalEvents } from '../../src/infrastructure/persistence/drizzle/backfill-pedagogical-events'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzlePensaBoardRepository } from '../../src/infrastructure/persistence/drizzle/pensa-board.repository'
@@ -8,7 +9,10 @@ import {
   canonicalLearnerProfiles,
   learnerBandSnapshots,
   pedagogicalCreationEvents,
+  pensaBoards,
+  pensaBoardVersions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -48,6 +52,77 @@ describe.skipIf(!url)('Pensa livre: SQL privado, revisões e concorrência', () 
   afterAll(async () => {
     await database?.close()
   }, 15_000)
+  test('a sessão própria lê o mesmo quadro e versões de P sem copiar nem abrir o namespace D de mesmo UUID', async () => {
+    // Auth receipts are synthetic; the repository, migrations and persisted revisions are real.
+    const profileId = crypto.randomUUID(),
+      creator = crypto.randomUUID(),
+      id = crypto.randomUUID(),
+      adultId = crypto.randomUUID()
+    const child = () =>
+      LearningCreationContext.capture(
+        freeToolActorFixture({ clock, subjectId: profileId, creator, authorizer: creator }),
+        clock,
+      )
+    const own = () =>
+      LearningCreationContext.capture(
+        freeToolActorFixture({
+          clock,
+          kind: 'owned_learner_profile',
+          adultSelf: true,
+          subjectId: profileId,
+          creator,
+          authorizer: profileId,
+        }),
+        clock,
+      )
+    const original = { ...emptyPensaBoard(), title: 'Ideia de P' }
+    await repo.save(child(), id, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: original,
+    })
+    await repo.save(child(), id, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 1,
+      document: { ...original, title: 'Ideia de P retomada' },
+    })
+    const adult = () => context(profileId, '2020-01-01T00:00:00.123456Z')
+    await repo.save(adult(), adultId, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: { ...original, title: 'Outro namespace' },
+    })
+    const before = await connection.db
+      .select()
+      .from(pensaBoards)
+      .where(eq(pensaBoards.subjectId, profileId))
+      .orderBy(asc(pensaBoards.id))
+    const versionsBefore = await connection.db
+      .select()
+      .from(pensaBoardVersions)
+      .where(eq(pensaBoardVersions.boardId, id))
+      .orderBy(asc(pensaBoardVersions.revision))
+    expect((await repo.list(own())).map((board) => board.id)).toEqual([id])
+    expect((await repo.get(own(), id)).document.title).toBe('Ideia de P retomada')
+    expect((await repo.history(own(), id)).map((version) => version.revision)).toEqual([2, 1])
+    expect((await repo.version(own(), id, 1)).document).toEqual(original)
+    await refusal(() => repo.get(own(), adultId))
+    await refusal(() => repo.get(adult(), id))
+    expect(
+      await connection.db
+        .select()
+        .from(pensaBoards)
+        .where(eq(pensaBoards.subjectId, profileId))
+        .orderBy(asc(pensaBoards.id)),
+    ).toEqual(before)
+    expect(
+      await connection.db
+        .select()
+        .from(pensaBoardVersions)
+        .where(eq(pensaBoardVersions.boardId, id))
+        .orderBy(asc(pensaBoardVersions.revision)),
+    ).toEqual(versionsBefore)
+  })
   test('migração real: grava, repete intenção e rejeita alteração do mesmo pedido', async () => {
     const id = crypto.randomUUID(),
       input = { requestId: crypto.randomUUID(), baseRevision: 0, document: emptyPensaBoard() }

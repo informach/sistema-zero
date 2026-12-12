@@ -74,6 +74,13 @@ describe('toolLockReason (a régua do /criar e das páginas)', () => {
 })
 
 describe('toolLock (o que o ToolNotice recebe)', () => {
+  test('o Pensa fechado conserva o acesso aos quadros guardados', () => {
+    const html = renderToStaticMarkup(
+      <ToolNotice tool="pensa" lock={{ reason: 'plan', earned: true }} />,
+    )
+    expect(html).toContain('href="/criar/acervo/pensa"')
+    expect(html).toContain('Ver criações guardadas')
+  })
   test('plano com a ferramenta na faixa: volta a abrir', () => {
     expect(toolLock('estudio', state({ access: {} }))).toEqual({ reason: 'plan', earned: true })
     expect(toolInBand('pensa', tools([]))).toBe(true)

@@ -17,6 +17,11 @@ catálogo. `/members/catalog` continua sendo a leitura comercial dos consumidore
 
 ## Consulta do acervo sem edição (revisão Família, 12/12/2026)
 
+`creator/pensa-board-library` reutiliza o leitor, versões e exportação de documentos do Pensa
+em modo de visualização. O transporte só aceita GET de quadros, fixa D/SID/P do documento e
+não consulta a licença de edição nem monta IA ou o planejador de jogos legado. Não apresentar
+essa superfície como exportação de todos os planos do Pensa: estes têm armazenamento distinto.
+
 `creator/own-creation-library` usa somente lista e download do transporte existente, sem montar
 editor ou reconciliar rascunhos locais. A conta e SID vêm do documento regular; o P selecionado
 vem do `LearningDocumentProvider`. Cada chamada continua dependendo da autoridade atual no BFF.

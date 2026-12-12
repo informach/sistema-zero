@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Quadros guardados do Pensa (revisão, 12/12/2026)
+
+`/criar/acervo/pensa` permanece alcançável pela ferramenta fechada, sem depender da licença de
+edição. O componente compartilhado lê os quadros e suas versões com o sujeito selecionado e
+exporta o documento original; não é uma sessão de suporte e não monta geração por IA.
+
 ## O catálogo acompanha o sujeito do estudo (revisão, 12/12/2026)
 
 Início, Aprender e a trilha leem `listPublishedCatalogMetadataReadonly` para a descrição e usam

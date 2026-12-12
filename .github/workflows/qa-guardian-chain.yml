@@ -288,6 +288,7 @@ jobs:
           tests/db/current-owned-lesson.test.ts
           tests/db/learning-certificate-namespace.test.ts
           tests/db/learning-certificate-issuance.test.ts
+          tests/db/pensa-board.repository.test.ts
       - name: Seleção do titular, provas privadas e arquivos na BFF
         working-directory: packages/member-shell
         run: >-
@@ -311,6 +312,7 @@ jobs:
           ./tests/owned-lesson-draft-cloud.test.ts
           ./tests/creation-library-pages.test.ts
           ./tests/own-creation-library.test.ts
+          ./tests/pensa-board-library.test.ts
       - name: Catálogo nativo e páginas SSR de estudo
         working-directory: packages/familia
         run: >-

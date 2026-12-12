@@ -74,7 +74,7 @@ export function ToolNotice({
                 : lockedCopy(name, lock)}
           </p>
           <div className="flex flex-wrap gap-3">
-            {!readOnly && tool !== 'pensa' ? (
+            {!readOnly ? (
               <Link
                 href={`/criar/acervo/${tool === 'estudio' || tool === 'estudio-pro' ? 'studio' : tool}`}
                 prefetch={false}

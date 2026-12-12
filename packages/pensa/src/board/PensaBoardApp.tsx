@@ -433,9 +433,7 @@ function BoardWorkspace({
         <p className="pz-muted">{presentation.help}</p>
         {adapter.readOnly ? (
           <p role="status" className="pz-note">
-            {lesson
-              ? 'Este quadro está em modo de visualização.'
-              : 'A sessão de suporte permite somente consultar.'}
+            Este quadro está em modo de visualização.
           </p>
         ) : null}
         {state.error ? (
