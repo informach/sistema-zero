@@ -335,20 +335,27 @@ export class SectionProgressionService {
     referenceProjects?: readonly unknown[]
     requester: string
     screenshots: boolean
+    signal?: AbortSignal
   }) {
+    input.signal?.throwIfAborted()
     const prepared = prepareStudioSectionObjectives(
       input.checks,
       input.project,
       input.initialProject,
       input.referenceProjects,
     )
-    const executed = await this.runExecution(
-      prepared.executionChecks,
-      input.project,
-      input.initialProject,
-      input.requester,
-      input.screenshots,
-    )
+    const run = () =>
+      this.runExecution(
+        prepared.executionChecks,
+        input.project,
+        input.initialProject,
+        input.requester,
+        input.screenshots,
+      )
+    // Shared executor requests may have other live callers. Cancel this waiter;
+    // the shared bounded request retains its existing ownership and cache lifetime.
+    const executed = await (input.signal ? awaitWithSignal(run, input.signal) : run())
+    input.signal?.throwIfAborted()
     const evaluation = prepared.finish(
       executed ? new Map(executed.results.map((r) => [r.id, r.passed])) : undefined,
     )

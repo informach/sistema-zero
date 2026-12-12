@@ -443,6 +443,7 @@ export class ArquipelagoObjectivesService {
               project: projeto,
               initialProject: inicial,
               referenceProjects: [inicial, gabarito],
+              signal: authority.signal,
               requester: REQUISITANTE_DA_ANALISE,
               screenshots: false,
             })
@@ -635,6 +636,7 @@ export class ArquipelagoObjectivesService {
       project: projeto,
       initialProject: inicial,
       referenceProjects: [inicial, gabarito],
+      signal: authority.signal,
       requester,
       screenshots: false,
     })

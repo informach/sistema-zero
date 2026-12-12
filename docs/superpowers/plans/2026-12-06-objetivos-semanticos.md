@@ -102,6 +102,19 @@ campos internos novos antes de ativar o consumidor Members que os exige. A API
 pública e o navegador não recebem gabarito nem novos campos de autoridade. O teto
 privado S2S acomoda três projetos UTF-8; o teto público do aluno é preservado.
 
+**Bibliotecas em implementação:** a tentativa continua presa à revisão editorial e
+à variante publicadas. Ler os dois objetos privados por hash e audiência, conferir
+bytes/SHA-256 e encaminhar as referências ao mesmo avaliador JavaScript. Não ampliar
+a admissão da biblioteca para Python, que ainda não faz parte do seu contrato.
+Conferir todos os critérios da etapa em um lote, com resultados por critério, em vez
+de repetir a preparação/execução para cada critério. Preservar o controle de revisão
+do projeto salvo, a requalificação de sessão/acesso e a transação antes da evidência.
+Versão da evidência: `members-semantic-section-objectives-v2`. Leitor R2 usa as
+credenciais privadas já previstas; sem configuração ou material íntegro não há
+aprovação nominal. Cobrir nomes coerentes, um conceito ausente, material corrompido,
+retirada e autoridade no PostgreSQL remoto; nenhuma medição de teste simulado será
+apresentada como ganho real de latência pública.
+
 **Incremento qualificado — identidades de acessos/métodos por escopo:** a análise Core única
 passa a atender chamadas, acessos e bindings. Preserva o último lookup real de
 dicionário de módulo e recusa herdar uma identidade de prefixos opacos do SDK.

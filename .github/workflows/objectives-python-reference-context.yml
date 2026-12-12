@@ -5,6 +5,16 @@ on:
     paths:
       - packages/members/src/application/studio/python-objective-*
       - packages/members/src/application/studio/python-authoring-objective-references.ts
+      - packages/members/src/activity-player.composition.ts
+      - packages/members/src/application/activity-attempts/activity-attempt.service.ts
+      - packages/members/src/application/activity-attempts/studio-objective-rules.ts
+      - packages/members/src/domain/ports/activity-objective-materials.port.ts
+      - packages/members/src/infrastructure/gateways/r2-activity-objective-materials.ts
+      - packages/members/src/interfaces/http/routes/activity-player.routes.ts
+      - packages/members/tests/unit/activity-studio-objective-rules.test.ts
+      - packages/members/tests/db/activity-semantic-objectives.test.ts
+      - packages/members/tests/support/activity-library-fixture.ts
+      - packages/members/tests/support/activity-player-harness.ts
       - packages/core/src/learning/python-project-checks.ts
       - packages/members/src/domain/ports/lesson-draft-repository.port.ts
       - packages/members/src/infrastructure/persistence/drizzle/lesson-draft.repository.ts
@@ -55,6 +65,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts tests/unit/python-authoring-objective-references.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/integration/python-section-project.test.ts tests/integration/python-project-check-authoring.test.ts
       - run: bun --no-env-file test --cwd packages/admin tests/python-objective-authoring-request.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/activity-studio-objective-rules.test.ts
       - run: bun --no-env-file packages/members/tests/fixtures/python-objective-source-fence.ts
   types:
     runs-on: ubuntu-24.04
@@ -103,4 +114,4 @@ jobs:
       - env:
           ACCESS_RIGHTS_TEST_REQUIRED: '1'
           ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/sistemazero
-        run: bun --no-env-file test --cwd packages/members tests/db/lesson-objective-references.test.ts
+        run: bun --no-env-file test --cwd packages/members tests/db/lesson-objective-references.test.ts tests/db/activity-semantic-objectives.test.ts tests/db/activity-attempts.test.ts tests/db/activity-attempt-authorization.test.ts
