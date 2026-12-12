@@ -11,6 +11,10 @@ else GlobalRegistrator.register({ url: 'https://community.test/' })
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 const { createRoot } = await import('react-dom/client')
 const { SubscriptionsSection } = await import('../../src/app/(app)/conta/compras/purchases-client')
+const { FamilyRenewalSection } = await import(
+  '../../src/components/familia/account/family-renewal-section'
+)
+const { fireEvent } = await import('@testing-library/react')
 const nativeFetch = globalThis.fetch
 let dispose: (() => Promise<void>) | undefined
 afterEach(async () => {
@@ -77,56 +81,64 @@ test('adulto distingue leitura indisponível, lista com pagamento incerto e atua
 })
 
 // Proposta Família, "Pausa mensal": cancelar a próxima renovação e lembrete em 30 ou 60 dias.
-test('a família pausa o mensal com o lembrete escolhido e vê a data do lembrete', async () => {
+test('a família interrompe a renovação mensal com lembrete em 60 dias e preserva o período pago', async () => {
   const calls: { url: string; method: string; body: unknown }[] = []
-  let paused = false
-  const base = {
-    id: 'qa-family-monthly',
-    status: 'ACTIVE',
-    amountInCents: '29700',
-    currency: 'BRL',
-    card: { brand: 'visa', last4: '4242' },
-    intervalMonths: 1,
-    repeats: null,
-    cyclesCompleted: 1,
-    lastChargeAt: null,
-    description: 'Sistema Zero Família',
-    createdAt: '2026-11-20T12:00:00.000Z',
-    canceledAt: null,
-    pendingOperation: null,
-    billing: { nextExecution: null, scheduleObservedAt: null, paidPeriod: null },
+  const viewerId = '22222222-aaaa-4222-8222-222222222222'
+  const familyId = '44444444-aaaa-4444-8444-444444444444'
+  const target = {
+    orderId: '66666666-aaaa-4666-8666-666666666666',
+    chargeId: '77777777-aaaa-4777-8777-777777777777',
+    subscriptionId: '88888888-aaaa-4888-8888-888888888888',
   }
   globalThis.fetch = Object.assign(
     async (input: RequestInfo | URL, init?: RequestInit) => {
       const method = init?.method ?? 'GET'
+      const url = String(input)
+      const body = init?.body ? JSON.parse(String(init.body)) : null
       calls.push({
-        url: String(input),
+        url,
         method,
-        body: init?.body ? JSON.parse(String(init.body)) : null,
+        body,
       })
-      if (method === 'POST') {
-        paused = true
+      expect(method).toBe('POST')
+      expect(new Headers(init?.headers).get('x-sz-viewer')).toBe(viewerId)
+      if (url.endsWith('/familias'))
         return Response.json({
-          subscription: base,
-          reminder: { days: 60, remindAt: '2027-02-18T03:00:00.000Z' },
+          families: [
+            {
+              familyId,
+              createdAt: '2026-12-01T12:00:00.000Z',
+              adults: [{ nickname: 'Você', isViewer: true }],
+            },
+          ],
+          nextCursor: null,
+        })
+      if (url.endsWith('/contratos'))
+        return Response.json({
+          familyId,
+          items: [
+            {
+              target,
+              label: 'Sistema Zero Família mensal',
+              paidUntil: '2027-01-01T12:00:00.000Z',
+              status: 'renewing',
+              pauseAvailable: true,
+            },
+          ],
+          nextCursor: null,
+        })
+      if (url === '/api/familia/conta/renovacao/cancelar') {
+        return Response.json({
+          operationId: body.operationId,
+          familyId,
+          target,
+          state: 'requested',
+          requestedAt: '2026-12-11T12:00:00.000Z',
+          completedAt: null,
+          reminderDays: body.reminderDays,
         })
       }
-      return Response.json({
-        items: [
-          paused
-            ? {
-                ...base,
-                status: 'CANCELED',
-                canceledAt: '2026-12-04T15:00:00.000Z',
-                cancelRequestedAt: '2026-12-04T15:00:00.000Z',
-                pause: {
-                  available: false,
-                  reminder: { days: 60, remindAt: '2027-02-18T03:00:00.000Z' },
-                },
-              }
-            : { ...base, cancelRequestedAt: null, pause: { available: true, reminder: null } },
-        ],
-      })
+      throw new Error(`Unexpected family renewal request: ${url}`)
     },
     { preconnect: nativeFetch.preconnect },
   )
@@ -137,34 +149,41 @@ test('a família pausa o mensal com o lembrete escolhido e vê a data do lembret
     await act(async () => root.unmount())
     host.remove()
   }
-  await act(async () => root.render(<SubscriptionsSection />))
+  await act(async () => root.render(<FamilyRenewalSection viewerId={viewerId} />))
   const buttons = () => [...document.querySelectorAll('button')]
-  const open = buttons().find((b) => b.textContent === 'Pausar')
-  if (!open) throw new Error('Missing pause action')
+  const reminder = host.querySelector<HTMLSelectElement>('select[id*="88888888"]')
+  if (!reminder) throw new Error('Missing family reminder selection')
+  await act(async () => fireEvent.change(reminder, { target: { value: '60' } }))
+  const open = buttons().find((b) => b.textContent === 'Interromper renovação')
+  if (!open) throw new Error('Missing family renewal action')
   await act(async () => open.click())
-  expect(document.body.textContent).toContain(
-    'acesso da família continua até o fim do período já pago',
-  )
-  expect(document.body.textContent).toContain('Nada volta a cobrar sozinho')
-  const sixty = [...document.querySelectorAll<HTMLInputElement>('input[name=pause-days]')].find(
-    (input) => input.value === '60',
-  )
-  if (!sixty) throw new Error('Missing 60 days option')
-  await act(async () => sixty.click())
-  const confirm = buttons()
-    .filter((b) => b.textContent === 'Pausar')
-    .at(-1)
+  expect(document.body.textContent).toContain('O acesso já pago continua até')
+  expect(document.body.textContent).toContain('60 dias após o período pago')
+  expect(document.body.textContent).toContain('Nada volta a cobrar sem uma nova contratação')
+  const confirm = buttons().find((b) => b.textContent === 'Confirmar interrupção')
   if (!confirm) throw new Error('Missing confirm action')
+  expect(confirm.disabled).toBe(true)
+  const consent = document.querySelector<HTMLInputElement>('input[type="checkbox"]')
+  if (!consent) throw new Error('Missing explicit family renewal confirmation')
+  await act(async () => fireEvent.click(consent))
   await act(async () => confirm.click())
-  expect(calls.filter((call) => call.method === 'POST')).toEqual([
+  expect(calls.filter((call) => call.url.endsWith('/cancelar'))).toEqual([
     {
-      url: '/api/payments/my/subscriptions/qa-family-monthly/pause',
+      url: '/api/familia/conta/renovacao/cancelar',
       method: 'POST',
-      body: { reminderDays: 60 },
+      body: {
+        operationId: expect.any(String),
+        familyId,
+        target,
+        confirmed: true,
+        reminderDays: 60,
+      },
     },
   ])
-  expect(host.textContent).toContain('Lembrete por e-mail em 18/02/2027')
-  expect(buttons().some((b) => b.textContent === 'Pausar')).toBe(false)
+  expect(host.textContent).toContain('Pedido registrado. Acompanhe aqui a confirmação')
+  expect(host.textContent).toContain('Interrupção em confirmação')
+  expect(host.textContent).toContain('Período pago até')
+  expect(buttons().some((b) => b.textContent === 'Interromper renovação')).toBe(false)
 })
 
 test('sem a pausa disponível (anual ou payments antigo), o botão não aparece', async () => {

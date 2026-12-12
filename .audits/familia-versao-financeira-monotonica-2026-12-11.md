@@ -49,3 +49,12 @@ O PostgreSQL real de staging foi relido:18.7, server_version_num180007,
 Authb3 em12/12 às02:11:38UTC. A bateria Members já executava PostgreSQL18.
 A cadeia Auth agora também roda em matriz16/18, incluindo o migrador online.
 O relatório de desempenho passa a registrar a versão observada no próprio banco.
+
+Qualificação de `dc9c96dfc6`: workflow `48918244816` concluído com sucesso nos
+14 jobs. As cadeias Auth em PostgreSQL 16 e 18 passaram, assim como Members,
+tipos e interface. O artefato financeiro registra PostgreSQL 18.7 e 20.101
+alocações (20.001 ativas e 100 históricas no perfil alvo). Em 10 amostras
+sequenciais, a seleção de candidatos teve p50 de 3,14 ms e p95 de 4,79 ms;
+a cobertura teve p50 de 7,68 ms e p95 de 9,05 ms, com duas consultas em cada
+operação. São medidas do banco da prova, com Auth sintético, sem rede externa.
+Não demonstram ganho comparativo nem latência final em staging sob carga.
