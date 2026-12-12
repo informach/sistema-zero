@@ -163,7 +163,7 @@ test('safety withdrawal refuses private reads; other current publications are ir
 test('reference associations and rules are detached before object storage awaits', async () => {
   const f = fixture()
   f.change(() => {
-    f.pinned.content.variants[0]!.studioObjectives[0]!.rule = { ...rule, name: 'changed' }
+    f.pinned.content.variants[0]!.studioObjectives = []
     f.request.criteria[0]!.ruleRef = 'changed'
   })
   const resolved = await f.source.resolve(f.request, f.signal)

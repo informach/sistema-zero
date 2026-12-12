@@ -191,6 +191,7 @@ export async function openActivityPlayerHarness(
         input.checks,
         input.project,
         input.initialProject,
+        undefined,
         input.referenceProjects,
       )
       return {

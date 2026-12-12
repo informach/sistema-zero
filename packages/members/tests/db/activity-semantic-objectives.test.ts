@@ -35,6 +35,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               input.checks,
               input.project,
               input.initialProject,
+              undefined,
               input.referenceProjects,
             )
             return {
