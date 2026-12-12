@@ -43,8 +43,11 @@ test('two equal empty groups can be renamed according to their actual uses in th
       .replaceAll('tiros', 'meusLasers')
       .replaceAll('asteroides', 'minhasPedras'),
   )
+  const checks = (completion.projectChecks ?? []).filter(
+    (check): check is SectionJavaScriptProjectCheck => check.programmingLanguage !== 'python',
+  )
   const prepared = prepareStudioSectionObjectives(
-    completion.projectChecks ?? [],
+    checks,
     renamed,
     naveFixture.initial,
     naveFixture.references,
