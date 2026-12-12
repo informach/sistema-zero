@@ -217,7 +217,7 @@ test('private compiler promotion preserves the learner SDK and exposes no author
   })
   expect(() =>
     serverPolicy.resolve(forged, {
-      hostOperations: ['execute'],
+      hostOperations: [{ capability: 'execute', state: 'available' }],
       grantedCapabilities: ['execute'],
       curation: {},
     }),

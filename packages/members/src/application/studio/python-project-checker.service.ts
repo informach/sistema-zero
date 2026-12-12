@@ -57,7 +57,7 @@ export class PythonProjectCheckerService {
 
   async grade(input: {
     userId: string
-    accountId: string
+    accountId: string | null
     project: unknown
     checks: readonly SectionPythonProjectCheck[]
     /** Required private server context, never taken from a learner request. */
