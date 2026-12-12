@@ -26,6 +26,9 @@ on:
       - packages/studio/src/core/authoringOptions.ts
       - scripts/release/prepare-objectives-python-compilers.ts
       - scripts/release/objectives-python-compiler-baselines/**
+      - scripts/release/objectives-python-compiler-production.json
+      - scripts/release/objectives-python-compiler-staging.json
+      - packages/studio-runtime/scripts/publish-objectives-python-compiler.ts
       - .github/workflows/objectives-production-preflight.yml
   workflow_dispatch:
 permissions:
@@ -87,6 +90,17 @@ jobs:
           NODE
       - name: Preparar planos privados imutáveis sem ativar catálogo ou acessar credenciais
         run: bun --no-env-file scripts/release/prepare-objectives-python-compilers.ts
+      - name: Provar reconstrução da promoção a partir de metadados e catálogos fixados
+        run: |
+          bun --no-env-file -e '
+          import {readFile,writeFile} from "node:fs/promises";
+          import {canonicalJson} from "./packages/core/src/creations/content-fingerprint";
+          for(const environment of ["production","staging"]){
+            const baseline=JSON.parse(await readFile(`scripts/release/objectives-python-compiler-baselines/${environment}.json`,"utf8"));
+            await writeFile(`qualified/${environment}-before.json`,canonicalJson(baseline.worker));
+          }'
+          bun --no-env-file packages/studio-runtime/scripts/publish-objectives-python-compiler.ts production prepare
+          bun --no-env-file packages/studio-runtime/scripts/publish-objectives-python-compiler.ts staging prepare
       - uses: actions/upload-artifact@v4
         with:
           name: objectives-compiler-metadata-${{ github.sha }}

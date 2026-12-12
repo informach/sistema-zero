@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "environment": "production",
+  "beforeSha256": "c961f52cc4f1930156871b9f52506f18f297af2360c5e698ae09159e9f97d1f5",
+  "afterSha256": "9fc74f69eb8d5baa6e36c23bb0026d26858f9853292823898d44e91417f74c03",
+  "compilerManifestSha256": "37cfafc9dd2752b7d6344f74d7b83542dae8f29fc7c0d6f2296977965c7468da",
+  "distributionSha256": "a85f29329ddcabbfe707fc0c1374801cedd82db0d0692263b9d44d934491a92c",
+  "markerSha256": "dc6f2664d4b042899b23855b63c26e8d7f5ac08d8a1383833d39698b96a20fbf",
+  "publicRuntimeSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e",
+  "beforePolicySha256": "1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d",
+  "afterPolicySha256": "639278c0c07d605122dd113598bb92acdaf3c016384f9ef2b72d1f62f025d3c9",
+  "planSha256": "14e474c79876ee3eea7f7378169c0e02e9822f264a6469429c359507c2ae4580",
+  "qualifiedSource": "be7ad3dde5f43765872c8f7f471306738123b82b",
+  "qualificationRun": 48962284911,
+  "target": {
+    "accountId": "bcc0f2d44140e05b69152cba326132f8",
+    "bucketName": "sistemazero-studio-artifacts",
+    "parentOrigins": [
+      "https://admin.sistemazero.com.br",
+      "https://comunidade.sistemazero.com.br",
+      "https://kids.sistemazero.com.br"
+    ],
+    "runtimeOrigin": "https://sistemazero-studio-runtime.helena-bcc.workers.dev"
+  },
+  "hosts": [
+    {
+      "origin": "https://sistemazero-studio-runtime.helena-bcc.workers.dev",
+      "runtime": {
+        "manifestSha256": "bc5710a137facb82e4f1a24df6e370406217f5fc4707c64861adf381d10d3e80",
+        "profileId": "python-browser",
+        "releaseId": "2026-10-22-visual-games-3"
+      }
+    },
+    {
+      "origin": "https://sistemazero-studio-runtime.helena-bcc.workers.dev",
+      "runtime": {
+        "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
+        "profileId": "python-browser",
+        "releaseId": "2026-10-25-integrated-games-2"
+      }
+    },
+    {
+      "origin": "https://sistemazero-studio-runtime.helena-bcc.workers.dev",
+      "runtime": {
+        "manifestSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e",
+        "profileId": "python-browser",
+        "releaseId": "2026-11-28-cenarios-1"
+      }
+    }
+  ],
+  "frameOrigins": {
+    "admin": [
+      "https://sistemazero-studio-runtime.helena-bcc.workers.dev"
+    ],
+    "community": [
+      "https://sistemazero-studio-runtime.helena-bcc.workers.dev"
+    ],
+    "community-kids": [
+      "https://sistemazero-studio-runtime.helena-bcc.workers.dev"
+    ]
+  }
+}

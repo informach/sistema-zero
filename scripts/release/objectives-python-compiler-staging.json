@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "environment": "staging",
+  "beforeSha256": "791b5c533b7722660ef08566beb1966050fe31ed2270f258b5bdf25701738463",
+  "afterSha256": "7fbff9d9eafcd9dd8ee21b2544fa31ac4bc98d0167f32ad9dc176d9b6bcca156",
+  "compilerManifestSha256": "37cfafc9dd2752b7d6344f74d7b83542dae8f29fc7c0d6f2296977965c7468da",
+  "distributionSha256": "a85f29329ddcabbfe707fc0c1374801cedd82db0d0692263b9d44d934491a92c",
+  "markerSha256": "dc6f2664d4b042899b23855b63c26e8d7f5ac08d8a1383833d39698b96a20fbf",
+  "publicRuntimeSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e",
+  "beforePolicySha256": "293ffdef232ef5f3239d5ccf1ec918e79c386cd42ffbf181651d034ffc6e14ec",
+  "afterPolicySha256": "0fb664b010858ee797cd161dea35b997957f0302a7221db3a1d25bd932e5b4db",
+  "planSha256": "1f49a901d84bf56d0469b9569b76b60b4ef7a158bf9c60a06a742c6f2803c2e3",
+  "qualifiedSource": "be7ad3dde5f43765872c8f7f471306738123b82b",
+  "qualificationRun": 48962284911,
+  "target": {
+    "accountId": "bcc0f2d44140e05b69152cba326132f8",
+    "bucketName": "sistemazero-studio-artifacts-staging",
+    "parentOrigins": [
+      "https://admin-staging-f8fe.up.railway.app",
+      "https://community-staging-66f2.up.railway.app",
+      "https://community-kids-staging.up.railway.app"
+    ],
+    "runtimeOrigin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"
+  },
+  "hosts": [
+    {
+      "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+      "runtime": {
+        "manifestSha256": "bc5710a137facb82e4f1a24df6e370406217f5fc4707c64861adf381d10d3e80",
+        "profileId": "python-browser",
+        "releaseId": "2026-10-22-visual-games-3"
+      }
+    },
+    {
+      "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+      "runtime": {
+        "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
+        "profileId": "python-browser",
+        "releaseId": "2026-10-25-integrated-games-2"
+      }
+    },
+    {
+      "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+      "runtime": {
+        "manifestSha256": "cf021c32b386662fac7477b06e917bb88c0ff33cbb7c88bb1f6058f8b670e4a0",
+        "profileId": "python-browser",
+        "releaseId": "2026-11-20-pinta-cenarios-6"
+      }
+    },
+    {
+      "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+      "runtime": {
+        "manifestSha256": "c74c1500a32ee8fa58999937bceb685daf6c54f556a331ff95b9fc0ef9b2ec47",
+        "profileId": "python-browser",
+        "releaseId": "2026-11-22-areas-1"
+      }
+    },
+    {
+      "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+      "runtime": {
+        "manifestSha256": "efc1ad5e9a62442321853e023db793b7bc59329ddbe5a92c89f4330fb6636b1e",
+        "profileId": "python-browser",
+        "releaseId": "2026-11-23-pinta-regioes-1"
+      }
+    },
+    {
+      "origin": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+      "runtime": {
+        "manifestSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e",
+        "profileId": "python-browser",
+        "releaseId": "2026-11-28-cenarios-1"
+      }
+    }
+  ],
+  "frameOrigins": {
+    "admin": [
+      "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"
+    ],
+    "community": [
+      "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"
+    ],
+    "community-kids": [
+      "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"
+    ]
+  }
+}
