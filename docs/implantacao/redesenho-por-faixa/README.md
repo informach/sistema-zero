@@ -241,3 +241,51 @@ pasta). Atividades e trilhas ficam com a outra frente (backend de atividades, tr
   esconde o que existe).
 - Conferência no app logado, nas 7 faixas, das pranchas XX-5-Perfil e XX-6-Apoios, e dos editores
   da Faísca e do Explorador com o `--sz-tool-hit` no toque da faixa (68px e 58px).
+
+## Marco C3: as galerias das 4 ferramentas nas 7 faixas (12/12/2026)
+
+Branch `qa/faixas-7-visual-20261212`. Desenho: as fotos `ES-*`, `PE-*`, `PI-*`, `MO-*` da proposta
+(galeria, vazio) e o CSS de protótipo (`estudio-pensa.css` seção 7, `pinta-molda.css` seção 9),
+levados para as receitas e os componentes.
+
+- **Faixa nas 7:** `creatorGalleryLook` (`core/creator-tools/band-visual.ts`) responde o
+  `creatorBandVisual` até o Inventor e `arquiteto`/`visionario`/`realizador` depois (`null` sem
+  faixa). `creatorBandVisual` não mudou (o `prediction-quiz` e as aberturas dependem dele). Na ui:
+  `useCreatorGalleryLook`, `creatorGalleryLayout` (bloco, linha, cartão), `creatorGalleryListClass`
+  (blocos, tabela, `sz-tool-grid--portfolio`, `sz-tool-table--tipo`) e `creatorGalleryHasNewCard`.
+- **Um só botão de começar:** o cartão "Novo" da grade fica só SEM faixa (playgrounds, Família).
+  Até o Inventor o começo é o botão grande da abertura; do Arquiteto em diante, o do cabeçalho. No
+  Pinta saíram o "Desenhar" e o "Criar novo" duplicados do cabeçalho; no Pensa, do Arquiteto em
+  diante, o cartão "Nova ideia" virou o "+ Nova ideia" (a ação), com o "Abrir cópia" ao lado.
+- **Estado vazio** (`CreatorGalleryEmpty`, frases em `CREATOR_GALLERY_EMPTY`): o Zappy falando até
+  o Inventor (o da abertura da Faísca sai, `zappy={false}` no `CreatorGalleryBandIntro`) e só texto
+  do Arquiteto em diante, citando o único começo da faixa.
+- **"Ordenar"** = `CreatorGalleryOrderChoice` (a `Escolha`, três botões; o `CreatorGalleryOrderSelect`
+  saiu). No Estúdio, com faixa, a ordem de sempre (2 opções) também é a `Escolha`; sem faixa segue a
+  lista de sempre. Vale nas tabelas (Construtor, Inventor e Realizador).
+- **Ações dos cartões** no Pinta e no Molda: `sz-tool-act` (ícone com o nome embaixo, o secundário da
+  faixa); do Visionário em diante e nas linhas da tabela, só o ícone (o nome segue no nome
+  acessível). No Estúdio o "⋯" virou o secundário redondo e o "Abrir" deixou de ser azul nas faixas
+  (a única cor da galeria é o começar).
+- **Visionário:** portfólio (`sz-tool-grid--portfolio`, miniatura larga). **Realizador:** tabela com a
+  coluna Tipo (`CreatorGalleryTable tipo` / `CreatorGalleryTableHead tipo`, colunas fixas) e os
+  filtros, a busca e a ordem numa linha. Versões e "Publicado" (`CreatorGalleryMeta`) SÓ com dado: o
+  Estúdio mostra `blockVersionCount` (novo no `ProjectSummary`, lido do `blockVersions` do meta) e o
+  Pensa a revisão guardada do quadro (`revision` da lista). Pinta e Molda não guardam versão nem
+  publicação: nada aparece. Nenhuma ferramenta tem a publicação na lista, então "Publicado" não
+  aparece em lugar nenhum por enquanto.
+- **CSS** (`ui/src/styles/tool-chrome.css`, na camada `components`, escopado por `[data-band]`):
+  `--fx-letra` por faixa; cartões, blocos e linhas com `--fx-contorno`/`--fx-relevo`/`--fx-raio`; o
+  secundário das galerias pelo contorno `--sz-3d-contorno` na mesma regra do 3D; filtro marcado em
+  tinta clara; rótulos sem caixa-alta (versalete no VI/RE); títulos de 34/30px no VI/RE. Estúdio
+  (`studio.css`): portfólio, tabela com Tipo e o "⋯". Pensa (`pensa.css`): a casca `sz-tool-bands`
+  na galeria, cartões e botões da faixa, portfólio.
+- Testes: `core/.../pedagogical-presentation.test.ts`, `ui/tests/creator-gallery-band.test.tsx`,
+  `ui/tests/tool-chrome.test.ts`, `studio/.../ProjectList.hostChrome.cases.tsx` (pelo
+  `ProjectList.hostChrome.test.tsx`), `studio/src/state/projectSummary.test.ts`,
+  `pinta/.../galleryHeaderUi.test.tsx` e `AssetCard.test.tsx`, `molda/.../MoldaApp.test.tsx`,
+  `pensa/src/board/PensaBoardApp.gallery.test.tsx`.
+- ⚠️ `studio/src/projects/__tests__/initialBundleBudget.test.ts` JÁ reprovava antes do C3 (medido
+  no `a1ad6d25b7`: 411.869 bytes crus / 136.114 gzip, tetos de 380.000 / 120.000; o Marco A pôs
+  `band-controls` e `apoios-menu` na lista inicial). Com o C3: 419.921 / 138.014 (+8.052 crus). Fica
+  para decidir: subir o teto ou carregar os controles sob demanda.

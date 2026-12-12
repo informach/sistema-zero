@@ -1,8 +1,16 @@
 import { StudioCreationRefusedError } from '@sistemazero/core/studio/creation-refusal'
+import { Escolha } from '@sistemazero/ui/band-controls'
 import {
   CreatorGalleryBandIntro,
+  CreatorGalleryEmpty,
+  CreatorGalleryTableHead,
+  creatorGalleryHasNewCard,
+  creatorGalleryLayout,
+  creatorGalleryListClass,
   useCreatorGalleryBand,
+  useCreatorGalleryLook,
 } from '@sistemazero/ui/creator-gallery-band'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import type { JSX } from 'react'
 import {
@@ -247,14 +255,16 @@ export function ProjectList({
   // ("Jogo 2D"). `null` (sem faixa, Inventor em diante) = a galeria de sempre. O botão grande é o
   // MESMO "Novo projeto" (a Cena Viva na Faísca e no Explorador, a janela de sempre no resto).
   const bandVisual = useCreatorGalleryBand()
-  const cardLayout =
-    bandVisual === 'faisca' ? 'block' : bandVisual === 'construtor' ? 'row' : 'card'
-  const gridClass =
-    bandVisual === 'faisca'
-      ? 'sz-tool-grid sz-tool-grid--blocks'
-      : bandVisual === 'construtor'
-        ? 'sz-tool-table'
-        : 'sz-tool-grid'
+  // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante a galeria de sempre com um só começo (o
+  // "+ Novo projeto" do cabeçalho; o cartão da grade sai), o portfólio do Visionário e a tabela do
+  // Realizador. O cartão "Novo projeto" da grade fica só sem faixa (playgrounds, Família).
+  const look = useCreatorGalleryLook()
+  const band = useCreatorPresentation()?.band
+  const cardLayout = creatorGalleryLayout(look)
+  const gridClass = creatorGalleryListClass(look)
+  const hasNewCard = creatorGalleryHasNewCard(look)
+  /** As versões e a publicação aparecem no portfólio e na tabela (só quando o dado existe). */
+  const showMeta = look === 'visionario' || look === 'realizador'
   const [projects, setProjects] = useState<ProjectSummary[] | null>(null)
   const [search, setSearch] = useState('')
   // Filtro de modo (Blocos × Código): junto da busca, é o que mantém a lista navegável
@@ -770,19 +780,35 @@ export function ProjectList({
             className="sz-tool-search"
           />
         </label>
-        <span className="sz-tool-select-wrap">
-          <select
-            name="project-sort"
-            aria-label={t('projects.sort')}
-            value={projectSort}
-            onChange={(e) => void setProjectSort(e.target.value as ProjectSortOrder)}
-            className="sz-tool-select"
-          >
-            <option value="recent">{t('projects.sortRecent')}</option>
-            <option value="name">{t('projects.sortName')}</option>
-          </select>
-          <IconChevronDown />
-        </span>
+        {look ? (
+          // Nas faixas, a Escolha (sem lista nativa): dois botões lado a lado.
+          <Escolha
+            className="sz-tool-order"
+            rotulo={t('projects.sort')}
+            rotuloOculto
+            opcoes={[
+              { valor: 'recent', rotulo: t('projects.sortRecent') },
+              { valor: 'name', rotulo: t('projects.sortName') },
+            ]}
+            valor={projectSort}
+            onMudar={(value) => void setProjectSort(value as ProjectSortOrder)}
+            faixa={band}
+          />
+        ) : (
+          <span className="sz-tool-select-wrap">
+            <select
+              name="project-sort"
+              aria-label={t('projects.sort')}
+              value={projectSort}
+              onChange={(e) => void setProjectSort(e.target.value as ProjectSortOrder)}
+              className="sz-tool-select"
+            >
+              <option value="recent">{t('projects.sortRecent')}</option>
+              <option value="name">{t('projects.sortName')}</option>
+            </select>
+            <IconChevronDown />
+          </span>
+        )}
       </div>
     </div>
   )
@@ -850,6 +876,7 @@ export function ProjectList({
                     tool="estudio"
                     visual={bandVisual}
                     onStart={openCreation}
+                    zappy={projects?.length !== 0}
                   />
                 ) : null}
 
@@ -926,7 +953,13 @@ export function ProjectList({
                   // Primeiro uso: o recado, os jogos prontos (só onde os exemplos estão
                   // liberados, o playground) e o cartão "Novo projeto" sozinho na grade.
                   <div className="flex flex-col gap-6">
-                    <p className="font-semibold text-base text-sz-fg-soft">{t('projects.empty')}</p>
+                    {look ? (
+                      <CreatorGalleryEmpty tool="estudio" look={look} />
+                    ) : (
+                      <p className="font-semibold text-base text-sz-fg-soft">
+                        {t('projects.empty')}
+                      </p>
+                    )}
                     {showExamples ? (
                       <div className="sz-tool-card p-5">
                         <Suspense
@@ -955,8 +988,9 @@ export function ProjectList({
                         </Suspense>
                       </div>
                     ) : null}
-                    {/* Nas faixas o convite é o botão grande da abertura. */}
-                    {bandVisual ? null : <div className="sz-tool-grid">{newCard}</div>}
+                    {/* Nas faixas o convite é o ÚNICO botão de começar (a abertura até o Inventor, o
+                        do cabeçalho depois), e o recado é o estado vazio da faixa. */}
+                    {hasNewCard ? <div className="sz-tool-grid">{newCard}</div> : null}
                   </div>
                 ) : filtered.length === 0 ? (
                   <div className="flex flex-col items-start gap-3">
@@ -975,18 +1009,13 @@ export function ProjectList({
                   <>
                     {/* A grade principal: os projetos sem seção (com o "Novo projeto" na frente
                         quando não há filtro). Com filtro e nenhum projeto aqui, ela some. */}
-                    {bandVisual === 'construtor' && grouped?.main.length ? (
+                    {cardLayout === 'row' && grouped?.main.length ? (
                       // A cabeça da tabela de projetos (decorativa: cada linha diz tudo).
-                      <div className="sz-tool-table__head" aria-hidden="true">
-                        <span />
-                        <span>Nome</span>
-                        <span>Mudou</span>
-                        <span />
-                      </div>
+                      <CreatorGalleryTableHead tipo={look === 'realizador'} />
                     ) : null}
-                    {(!filtering && !bandVisual) || grouped?.main.length ? (
+                    {(!filtering && hasNewCard) || grouped?.main.length ? (
                       <div className={gridClass}>
-                        {filtering || bandVisual ? null : newCard}
+                        {filtering || !hasNewCard ? null : newCard}
                         {grouped?.main.map((summary) => (
                           <ProjectCard
                             key={summary.id}
@@ -1000,6 +1029,7 @@ export function ProjectList({
                             onChanged={refreshProject}
                             onOpen={onOpenProject}
                             layout={cardLayout}
+                            meta={showMeta}
                           />
                         ))}
                       </div>
@@ -1038,6 +1068,7 @@ export function ProjectList({
                               onChanged={refreshProject}
                               onOpen={onOpenProject}
                               layout={cardLayout}
+                              meta={showMeta}
                             />
                           ))}
                         </div>

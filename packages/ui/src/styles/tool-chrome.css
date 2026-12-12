@@ -1605,7 +1605,10 @@
        Visionário, nenhum no Realizador. Sem faixa, os 4px de sempre. */
     --sz-3d-altura: var(--fx-relevo, 4px);
     --sz-3d-degrau: var(--sz-tool-degrau);
-    box-shadow: 0 var(--sz-3d-altura) 0 var(--sz-3d-degrau);
+    /* O contorno do secundário nas faixas (C3, 12/12/2026): zero sem faixa e no botão principal. */
+    box-shadow:
+      inset 0 0 0 var(--sz-3d-contorno, 0px) var(--sz-tool-line),
+      0 var(--sz-3d-altura) 0 var(--sz-3d-degrau);
     transition:
       background-color 0.12s ease,
       border-color 0.12s ease,
@@ -2080,6 +2083,358 @@
     }
     .sz-tool-row__actions {
       justify-content: flex-start;
+    }
+  }
+  /* ── AS GALERIAS NAS 7 FAIXAS (C3, 12/12/2026) ───────────────────────────────────────
+     A proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas" levada às receitas: tudo
+     escopado pelo `data-band` que a plataforma põe no <html>, lendo os tokens do Marco A
+     (`--fx-toque`, `--fx-toque-g`, `--fx-raio`, `--fx-relevo`, `--fx-contorno`). Sem host com
+     faixa, nada daqui vale. `--fx-letra` é a letra dos botões da faixa (só das ferramentas, por
+     isso mora aqui e não no `faixa-tokens.css`).
+     - Cartões, blocos e linhas com o contorno e o degrau da faixa, no raio da carta.
+     - Um padrão de botão: o secundário é a superfície com o contorno da faixa, no toque da faixa
+       e com o degrau (nas galerias); a única cor é o botão de começar.
+     - Filtro marcado em tinta clara com o contorno da ação (não o botão cheio).
+     - Rótulos sem caixa-alta até o Arquiteto; versalete discreto no Visionário e no Realizador.
+     - Visionário: portfólio (miniatura larga, 3 colunas a 1440). Realizador: tabela com o Tipo
+       e os filtros numa linha só. */
+  [data-band="faisca"] {
+    --fx-letra: 1.25rem;
+  }
+  [data-band="explorador"] {
+    --fx-letra: 1.125rem;
+  }
+  [data-band="construtor"] {
+    --fx-letra: 1.0625rem;
+  }
+  [data-band="inventor"] {
+    --fx-letra: 1rem;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) {
+    --fx-letra: 0.9375rem;
+  }
+
+  [data-band]
+    .sz-tool-bands
+    :is(.sz-tool-card:not(.sz-tool-card--new), .sz-tool-block, .sz-tool-row) {
+    border-color: transparent;
+    border-radius: var(--fx-raio);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-tool-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-tool-degrau);
+  }
+  [data-band="realizador"]
+    .sz-tool-bands
+    :is(.sz-tool-card:not(.sz-tool-card--new), .sz-tool-block) {
+    box-shadow:
+      0 0 0 1px var(--sz-tool-line),
+      0 1px 2px color-mix(in oklab, var(--sz-tool-ink) 8%, transparent);
+  }
+  [data-band] .sz-tool-bands .sz-tool-cover {
+    border-radius: max(0.375rem, calc(var(--fx-raio) - 0.375rem));
+  }
+
+  /* O secundário: superfície, contorno e o degrau da faixa (o `--sz-3d-*` das galerias). */
+  [data-band]
+    .sz-tool-bands
+    :is(
+      .sz-tool-pill:not(.sz-tool-pill--primary),
+      .sz-tool-back,
+      .sz-tool-btn-menu,
+      .sz-tool-icon-btn,
+      .sz-tool-band-more,
+      .sz-tool-act
+    ) {
+    min-height: var(--fx-toque);
+    border-color: transparent;
+    background: var(--sz-tool-surface);
+    color: var(--sz-tool-ink);
+    --sz-3d-contorno: var(--fx-contorno);
+    font-size: var(--fx-letra);
+  }
+  [data-band] .sz-tool-bands :is(.sz-tool-btn-menu, .sz-tool-icon-btn, .sz-tool-band-more) {
+    min-width: var(--fx-toque);
+  }
+  [data-band] .sz-tool-band-more {
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    border-radius: var(--sz-tool-radius-pill);
+  }
+  [data-band] .sz-tool-bands :is(.sz-tool-band-more, .sz-tool-act) {
+    box-shadow:
+      inset 0 0 0 var(--fx-contorno) var(--sz-tool-line),
+      0 var(--fx-relevo) 0 var(--sz-tool-degrau);
+  }
+  /* A busca e o filtro: o mesmo contorno e a mesma altura. */
+  [data-band] .sz-tool-bands :is(.sz-tool-search, .sz-tool-select) {
+    min-height: var(--fx-toque);
+    border-color: transparent;
+    background-color: var(--sz-tool-surface);
+    box-shadow: inset 0 0 0 var(--fx-contorno) var(--sz-tool-line);
+    font-size: var(--fx-letra);
+  }
+  [data-band] .sz-tool-bands .sz-tool-chip {
+    min-height: var(--fx-toque);
+    border-color: transparent;
+    background: var(--sz-tool-surface);
+    box-shadow: inset 0 0 0 var(--fx-contorno) var(--sz-tool-line);
+    font-size: var(--fx-letra);
+  }
+  [data-band] .sz-tool-bands .sz-tool-chip[aria-pressed="true"],
+  [data-band] .sz-tool-bands .sz-tool-chip[aria-pressed="true"]:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--sz-tool-accent-tint);
+    color: var(--sz-tool-ink);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-tool-accent);
+  }
+  /* O começar: o botão grande da faixa, com o relevo da ação (a única cor da galeria). O do
+     cabeçalho (Arquiteto em diante) já desce no degrau da ação pela regra do 3D. */
+  [data-band] .sz-tool-band-start {
+    min-height: var(--fx-toque-g);
+    border-radius: var(--sz-tool-radius-pill);
+    box-shadow: 0 var(--fx-relevo) 0 var(--sz-tool-cta-degrau);
+  }
+  [data-band] .sz-tool-bands .sz-tool-header .sz-tool-pill--primary {
+    min-height: var(--fx-toque-g);
+  }
+  [data-band="realizador"] .sz-tool-band-start {
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--sz-tool-ink) 18%, transparent);
+  }
+
+  /* As ações do cartão (Renomear, Duplicar, Apagar): o ícone com o nome embaixo, no secundário
+     da faixa. Do Visionário em diante só o ícone (o nome segue no nome acessível). */
+  .sz-tool-act {
+    display: inline-flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: var(--sz-tool-hit);
+    min-height: var(--sz-tool-hit);
+    padding: 0.375rem 0.5rem;
+    border: 0;
+    border-radius: var(--sz-tool-radius-control);
+    background: transparent;
+    color: var(--sz-tool-ink);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.8125rem;
+    line-height: 1.1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-tool-act > svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .sz-tool-act--perigo {
+    color: var(--sz-tool-danger);
+  }
+  .sz-tool-act:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .sz-tool-act:focus-visible {
+    outline: 2px solid var(--sz-tool-accent);
+    outline-offset: 2px;
+  }
+  [data-band] .sz-tool-bands .sz-tool-act {
+    font-size: calc(var(--fx-letra) - 0.25rem);
+  }
+  :is([data-band="visionario"], [data-band="realizador"]) .sz-tool-act {
+    flex: none;
+    width: var(--fx-toque);
+    padding: 0;
+    border-radius: var(--sz-tool-radius-pill);
+  }
+  :is([data-band="visionario"], [data-band="realizador"]) .sz-tool-act__nome,
+  .sz-tool-row .sz-tool-act__nome {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sz-tool-row .sz-tool-act {
+    flex: none;
+    width: var(--sz-tool-hit);
+  }
+
+  /* Rótulos dos filtros: sem caixa-alta até o Arquiteto; versalete discreto no VI e no RE. */
+  [data-band] .sz-tool-chips > legend {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: calc(var(--fx-letra) - 0.125rem);
+  }
+  :is([data-band="visionario"], [data-band="realizador"]) .sz-tool-chips > legend {
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.04em;
+  }
+
+  /* O "Ordenar" como Escolha: o rótulo ao lado dos botões, na altura da busca. */
+  .sz-tool-order {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .sz-tool-order .sz-escolha__rotulo {
+    color: var(--sz-tool-muted);
+    font-weight: 800;
+    font-size: 0.875rem;
+  }
+  .sz-tool-order .sz-escolha {
+    flex-wrap: nowrap;
+    gap: 0.375rem;
+  }
+  .sz-tool-order .sz-escolha__opcao {
+    flex: none;
+    min-height: var(--sz-tool-hit);
+    padding-inline: 0.875rem;
+    border-radius: var(--sz-tool-radius-pill);
+    white-space: nowrap;
+  }
+
+  /* O estado vazio: o Zappy falando até o Inventor; do Arquiteto em diante, só o texto. */
+  .sz-tool-empty {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--fx-raio, var(--sz-tool-radius-card-md));
+    background: var(--sz-tool-surface);
+    color: var(--sz-tool-ink);
+    box-shadow:
+      0 0 0 var(--fx-contorno, 1px) var(--sz-tool-line),
+      0 var(--fx-relevo, 4px) 0 var(--fx-contorno, 1px) var(--sz-tool-degrau);
+  }
+  .sz-tool-empty > img {
+    flex: none;
+    width: 8.25rem;
+    height: 8.25rem;
+    object-fit: contain;
+  }
+  .sz-tool-empty__fala {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    font-weight: 700;
+    font-size: var(--fx-letra, 1rem);
+    line-height: 1.35;
+  }
+  .sz-tool-empty__fala > b {
+    font-family: var(--sz-tool-font-display);
+    font-weight: 800;
+    font-size: calc(var(--fx-letra, 1rem) + 0.375rem);
+  }
+  .sz-tool-empty--zappy .sz-tool-empty__fala {
+    padding: 0.875rem 1.125rem;
+    border-radius: 1.25rem;
+    background: var(--sz-tool-surface-2);
+  }
+
+  /* As versões e a publicação, só quando o dado existe (`CreatorGalleryMeta`). */
+  .sz-tool-meta {
+    position: relative;
+    z-index: 10;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    pointer-events: none;
+  }
+  .sz-tool-selo {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--sz-tool-radius-pill);
+    background: var(--sz-tool-surface-2);
+    color: var(--sz-tool-ink);
+    font-weight: 800;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .sz-tool-selo--publicado {
+    background: var(--sz-tool-sig-ok-tint);
+    color: var(--sz-tool-sig-ok-ink);
+  }
+
+  /* Visionário: o portfólio (miniatura larga, 3 colunas a 1440 com o menu aberto). */
+  .sz-tool-grid--portfolio {
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  }
+  .sz-tool-grid--portfolio .sz-tool-cover {
+    min-height: 11rem;
+  }
+
+  /* Realizador: a tabela com o Tipo, em colunas fixas para a cabeça casar com as linhas. */
+  .sz-tool-table--tipo,
+  .sz-tool-table__head--tipo {
+    --sz-tabela-tipo: 11rem;
+    --sz-tabela-mudou: 9rem;
+  }
+  .sz-tool-table--tipo {
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--fx-raio, var(--sz-tool-radius-card-md));
+    background: var(--sz-tool-surface);
+    box-shadow: 0 0 0 1px var(--sz-tool-line);
+  }
+  .sz-tool-table__head--tipo,
+  .sz-tool-table--tipo .sz-tool-row {
+    grid-template-columns: 3.5rem minmax(0, 1fr) var(--sz-tabela-mudou) 9rem;
+  }
+  .sz-tool-table--tipo .sz-tool-row {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  [data-band] .sz-tool-bands .sz-tool-table--tipo .sz-tool-row {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .sz-tool-table--tipo .sz-tool-row + .sz-tool-row {
+    border-top: 1px solid var(--sz-tool-line);
+  }
+  .sz-tool-table--tipo .sz-tool-row__thumb {
+    width: 3.5rem;
+    height: 2.5rem;
+    border-radius: 0.375rem;
+  }
+  .sz-tool-table__head-main,
+  .sz-tool-table--tipo .sz-tool-row__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--sz-tabela-tipo);
+    align-items: center;
+    gap: 1rem;
+  }
+  .sz-tool-table--tipo .sz-tool-row__name {
+    font-family: var(--sz-tool-font-sans);
+    font-size: 0.9375rem;
+  }
+  .sz-tool-table--tipo .sz-tool-row__actions {
+    flex-wrap: nowrap;
+  }
+
+  /* Os títulos das galerias do Visionário e do Realizador (o h1 de 34px e o de 30px). */
+  [data-band="visionario"] .sz-tool-title {
+    font-size: 2.125rem;
+    letter-spacing: -0.01em;
+  }
+  [data-band="realizador"] .sz-tool-title {
+    font-family: var(--sz-tool-font-sans);
+    font-size: 1.875rem;
+    letter-spacing: -0.015em;
+  }
+  /* Realizador: os filtros, a busca e a ordem numa linha só (a tabela já mostra o resto). */
+  @media (min-width: 64rem) {
+    [data-band="realizador"] .sz-tool-bands .sz-tool-toolbar,
+    [data-band="realizador"] .sz-tool-bands .sz-tool-toolbar__end {
+      flex-wrap: nowrap;
     }
   }
 }

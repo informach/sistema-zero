@@ -1,9 +1,15 @@
 import {
   CreatorGalleryBandIntro,
+  CreatorGalleryEmpty,
   type CreatorGalleryOrder,
-  CreatorGalleryOrderSelect,
+  CreatorGalleryOrderChoice,
+  CreatorGalleryTableHead,
+  creatorGalleryHasNewCard,
+  creatorGalleryLayout,
+  creatorGalleryListClass,
   sortCreatorGallery,
   useCreatorGalleryBand,
+  useCreatorGalleryLook,
 } from '@sistemazero/ui/creator-gallery-band'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
@@ -93,6 +99,12 @@ const GALLERY_GRID_CLASS = 'sz-tool-grid'
 export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX.Element {
   const { adapter, gallery, persistence, scene } = useMoldaApp()
   const bandVisual = useCreatorGalleryBand()
+  // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
+  // cabeçalho; sai o cartão "Nova criação" da grade), o portfólio do Visionário e a tabela do
+  // Realizador. Sem faixa, a galeria de sempre.
+  const look = useCreatorGalleryLook()
+  const cardLayout = creatorGalleryLayout(look)
+  const hasNewCard = creatorGalleryHasNewCard(look)
   const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
   const hostChrome = useMoldaHostChrome()
   const assets = useGallery((state) => state.assets)
@@ -127,11 +139,12 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
 
   const visible = useMemo(() => {
     const found = filterGalleryAssets(assets, filters)
-    // O "Ordenar" é da tabela do Construtor; nas outras faixas a lista segue como chega.
-    return bandVisual === 'construtor' && order !== 'recentes'
+    // O "Ordenar" é das tabelas (Construtor, Inventor e Realizador); nas outras faixas a lista
+    // segue como chega.
+    return cardLayout === 'row' && order !== 'recentes'
       ? sortCreatorGallery(found, order, (asset) => asset)
       : found
-  }, [assets, filters, bandVisual, order])
+  }, [assets, filters, cardLayout, order])
   const page = visible.slice(0, visibleLimit)
   const filtered = hasActiveGalleryFilters(filters)
 
@@ -364,8 +377,8 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
         </fieldset>
       </div>
       <div className="sz-tool-toolbar__end">
-        {bandVisual === 'construtor' ? (
-          <CreatorGalleryOrderSelect value={order} onChange={setOrder} />
+        {cardLayout === 'row' ? (
+          <CreatorGalleryOrderChoice value={order} onChange={setOrder} />
         ) : null}
         <label className="sz-tool-search-wrap">
           <Search aria-hidden="true" />
@@ -487,6 +500,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                   tool="molda"
                   visual={bandVisual}
                   onStart={() => setNewOpen(true)}
+                  zappy={!empty}
                 />
               ) : null}
               {ready && assets.length > 0 ? (
@@ -530,9 +544,14 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                 // Primeiro uso: o recado e o cartão "Nova criação" sozinho na grade (o convite
                 // que antes era um botão grande no meio da tela).
                 <div className="flex flex-col gap-6">
-                  <p className="font-semibold text-base text-mld-muted">{COPY.gallery.empty}</p>
-                  {/* Nas faixas o convite é o botão grande da abertura. */}
-                  {bandVisual ? null : <div className={GALLERY_GRID_CLASS}>{newCard}</div>}
+                  {/* Nas faixas o estado vazio cita o ÚNICO botão de começar (a abertura até o
+                      Inventor, o "Criar novo" do cabeçalho depois); sem faixa, o cartão novo. */}
+                  {look ? (
+                    <CreatorGalleryEmpty tool="molda" look={look} />
+                  ) : (
+                    <p className="font-semibold text-base text-mld-muted">{COPY.gallery.empty}</p>
+                  )}
+                  {hasNewCard ? <div className={GALLERY_GRID_CLASS}>{newCard}</div> : null}
                 </div>
               ) : loaded && visible.length === 0 && filtered ? (
                 <div className="flex flex-col items-start gap-3">
@@ -549,30 +568,19 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                 </div>
               ) : ready ? (
                 <>
-                  {bandVisual === 'construtor' ? (
+                  {cardLayout === 'row' ? (
                     // A cabeça da tabela de projetos (decorativa: cada linha diz tudo no nome).
-                    <div className="sz-tool-table__head" aria-hidden="true">
-                      <span />
-                      <span>Nome</span>
-                      <span>Mudou</span>
-                      <span />
-                    </div>
+                    <CreatorGalleryTableHead tipo={look === 'realizador'} />
                   ) : null}
                   <ul
                     id="molda-gallery-grid"
                     aria-label={COPY.a11y.galleryGrid}
-                    className={
-                      bandVisual === 'construtor'
-                        ? 'sz-tool-table'
-                        : bandVisual === 'faisca'
-                          ? `${GALLERY_GRID_CLASS} sz-tool-grid--blocks`
-                          : GALLERY_GRID_CLASS
-                    }
+                    className={look ? creatorGalleryListClass(look) : GALLERY_GRID_CLASS}
                   >
                     {/* O cartão novo é o PRIMEIRO item da grade, como na imagem-modelo; os testes
                         o separam das criações por este marcador. Nas faixas o convite é o botão
                         grande da abertura. */}
-                    {filtered || bandVisual ? null : (
+                    {filtered || !hasNewCard ? null : (
                       <li data-mld-new-card="" className="flex">
                         {newCard}
                       </li>
@@ -586,13 +594,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                         onRename={setRenameTarget}
                         onDuplicate={(item) => void duplicate(item)}
                         onRemove={setRemoveTarget}
-                        layout={
-                          bandVisual === 'faisca'
-                            ? 'block'
-                            : bandVisual === 'construtor'
-                              ? 'row'
-                              : 'card'
-                        }
+                        layout={cardLayout}
                       />
                     ))}
                   </ul>
