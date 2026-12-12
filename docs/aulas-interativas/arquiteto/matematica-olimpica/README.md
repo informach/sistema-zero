@@ -1,5 +1,9 @@
 # A arquitetura de uma boa solução
 
+<!-- matematica-staging:start -->
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/30a351fc-d608-4b3b-8824-2cadc8274a1c) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/3d58726d-348b-4726-afbc-7e63090221e9) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+<!-- matematica-staging:end -->
+
 Arquiteto · 13–14 anos
 
 OBMEP 2; Canguru B no 8º ano e C no 9º ano.

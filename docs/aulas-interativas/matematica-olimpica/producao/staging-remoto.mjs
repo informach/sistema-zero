@@ -59,6 +59,20 @@ export async function runUsingAdmin(p, call) {
 
 async function perform(p, call) {
   const uuid = () => crypto.randomUUID()
+  if (p.action === 'native-audit') {
+    const result = []
+    for (const id of p.libraryIds) {
+      const library = await call('/activity-libraries/' + id)
+      if (!p.ownedLibrarySlugs.includes(library.slug)) throw Error('Biblioteca fora do escopo')
+      result.push({
+        id: library.id,
+        slug: library.slug,
+        version: library.version,
+        state: library.state,
+      })
+    }
+    return result
+  }
   const ownCourse = async (id) => {
     const c = await call('/courses/' + id)
     if (!p.ownedCourseSlugs.includes(c.slug) || c.status !== 'draft')

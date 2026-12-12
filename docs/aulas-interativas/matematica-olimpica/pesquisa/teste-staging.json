@@ -1,0 +1,110 @@
+{
+  "checkedAt": "2026-12-12T18:47:01.144636+00:00",
+  "environment": "staging",
+  "checks": [
+    {
+      "flow": "matrix",
+      "studentTracks": 7,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz"
+    },
+    {
+      "flow": "course",
+      "profile": "faisca",
+      "lessons": 12,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/48c71547-8572-463f-a22e-f02e856d232d"
+    },
+    {
+      "flow": "course",
+      "profile": "explorador",
+      "lessons": 18,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/302488e0-c46c-4be5-861c-d6233734da4b"
+    },
+    {
+      "flow": "course",
+      "profile": "construtor",
+      "lessons": 25,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/fb95f0d8-9f94-469f-afb3-a19f02a06900"
+    },
+    {
+      "flow": "course",
+      "profile": "inventor",
+      "lessons": 32,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/2b29fa49-4477-4396-94f8-dacf8d5f9828"
+    },
+    {
+      "flow": "course",
+      "profile": "arquiteto",
+      "lessons": 38,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/3d58726d-348b-4726-afbc-7e63090221e9"
+    },
+    {
+      "flow": "course",
+      "profile": "visionario",
+      "lessons": 42,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/8e945645-046c-4a8e-957a-cf3567edcd22"
+    },
+    {
+      "flow": "course",
+      "profile": "realizador",
+      "lessons": 68,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/399d70d8-31f7-4c59-a0fa-d56b49d91d8b"
+    },
+    {
+      "flow": "course",
+      "profile": "pais",
+      "lessons": 8,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/343c1b56-8923-4138-9353-c31387294f9f"
+    },
+    {
+      "flow": "course",
+      "profile": "professores",
+      "lessons": 10,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/67339587-ff45-4a14-bce8-a5c3a5491144"
+    },
+    {
+      "flow": "track-to-library",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/fda490ac-6249-5dcd-bdbb-7949e62a3c0d/testar"
+    },
+    {
+      "flow": "numeric-wrong-and-correct",
+      "readyMs": 1197,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/7f40ebe4-f033-505a-8f0e-b3342e7f8dbd"
+    },
+    {
+      "flow": "choice",
+      "readyMs": 1169,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/9391f124-42a7-5d56-b0bd-88cc3b21845e"
+    },
+    {
+      "flow": "justification-recorded",
+      "readyMs": 687,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/f67019aa-fd2e-597b-833d-eb9accf1b72f"
+    },
+    {
+      "flow": "reset-pieces-after-reload",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/f67019aa-fd2e-597b-833d-eb9accf1b72f"
+    },
+    {
+      "flow": "five-pieces-one-row",
+      "readyMs": 711,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/f67019aa-fd2e-597b-833d-eb9accf1b72f"
+    },
+    {
+      "flow": "lab-controls",
+      "readyMs": 1197,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/0af999dc-7e23-57aa-a01c-810e26740c15"
+    },
+    {
+      "flow": "assessment-all-steps",
+      "steps": 15,
+      "readyMs": 706,
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/testar/3a3d0069-1730-52bd-ac8a-7de396e54444"
+    },
+    {
+      "flow": "anonymous-denied",
+      "status": 401
+    }
+  ],
+  "pageErrors": [],
+  "limits": "Teste da equipe, sem publicar conteÃºdo ou gravar tentativa/progresso. Tempos sÃ£o observaÃ§Ãµes em navegador autenticado, sem limitaÃ§Ã£o artificial de CPU/rede."
+}

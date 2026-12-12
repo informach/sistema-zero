@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 import hashlib
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[4]
 COMMON = ROOT / 'docs/aulas-interativas/matematica-olimpica'
@@ -48,6 +49,12 @@ def main():
         assert track['status'] == 'draft' and len(track['items']) == len(next(t for t in catalog['tracks'] if t['key'] == course['slug'])['items'])
         record = {'environment': 'staging', 'checkedAt': now, 'state': 'registered-draft-for-team-testing', 'courseId': remote['id'], 'courseSlug': course['slug'], 'courseUrl': 'https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/' + remote['id'], 'audience': remote['audience'], 'learner': remote['learner'], 'profile': course['profile'], 'trackId': track['id'], 'trackUrl': 'https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/' + track['id'], 'modules': remote['modules'], 'lessons': remote['lessons'], 'materials': read(CACHE / f"materials/{course['slug']}.json"), 'pending': ['Escolher o avatar docente.', 'Produzir os vídeos finais e associar às partes planejadas.', 'Produzir e revisar a voz definitiva do Zappy.', 'Revisão editorial por outra pessoa antes de publicar para alunos.']}
         save(ROOT / course['folder'] / 'publicacao-staging.json', record)
+        index = ROOT / course['folder'] / 'README.md'
+        text = index.read_text(encoding='utf-8')
+        text = re.sub(r'\n<!-- matematica-staging:start -->.*?<!-- matematica-staging:end -->\n', '', text, flags=re.S)
+        head, rest = text.split('\n', 1)
+        links = f"\n<!-- matematica-staging:start -->\n**Staging:** [Abrir trilha]({record['trackUrl']}) · [Curso e aulas]({record['courseUrl']}) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.\n<!-- matematica-staging:end -->\n"
+        index.write_text(head + '\n' + links + rest, encoding='utf-8', newline='\n')
         owned_libraries = [l for l in libraries if l['profile'] == course['profile']]
         if owned_libraries:
             save(ROOT / course['folder'] / 'bibliotecas/cadastro-staging.json', {'environment': 'staging', 'checkedAt': now, 'libraries': owned_libraries})

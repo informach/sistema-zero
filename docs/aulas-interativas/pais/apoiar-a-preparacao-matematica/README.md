@@ -1,5 +1,9 @@
 # Como acompanhar a preparação matemática
 
+<!-- matematica-staging:start -->
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/b6c9a951-c863-4fcc-8dc1-d40beecaad61) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/343c1b56-8923-4138-9353-c31387294f9f) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+<!-- matematica-staging:end -->
+
 Pais e responsáveis · Formação adulta
 
 Acompanhamento da preparação; não é curso de aluno.
