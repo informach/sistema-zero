@@ -1,4 +1,4 @@
-/** Auth/Study atuais e Members HTTP/SQL reais; não qualifica coorte de ranking nem implantação. */
+/** Auth/Study atuais e Members HTTP/SQL reais; qualifica este histórico, não a implantação. */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
@@ -294,24 +294,30 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
     const me = await s.membersRequest(`${own}/me?audience=kids`, { headers })
     expect(me.status).toBe(200)
     expect(me.headers.get('cache-control')).toBe('private, no-store')
-    // O ranking aguarda a conferência da coorte (9a71512242): a Jornada qualificada continua, sem
-    // posição inventada, marcada `rankingUnavailable` (antes era 503).
+    // A revisão real classificou este histórico. O perfil físico P integra a coorte financiada
+    // por C; nem o antigo responsável A nem uma conta adulta com o UUID de P viram participantes.
     const ranked = await s.membersRequest(`${own}/me?audience=kids&ranking=true`, { headers })
     expect(ranked.status).toBe(200)
     const rankedBody = z
       .object({
         rankingUnavailable: z.boolean().optional(),
         rankingNotInPlan: z.boolean().optional(),
-        ranking: z.unknown().optional(),
+        ranking: z
+          .strictObject({
+            position: z.number().int().positive(),
+            totalStudents: z.number().int().positive(),
+          })
+          .optional(),
       })
       .parse(await ranked.json())
-    expect(rankedBody).toEqual({ rankingUnavailable: true })
+    expect(rankedBody).toEqual({ ranking: { position: 1, totalStudents: 1 } })
     await s.db
       .update(refreshTokenFamilies)
       .set({ revokedAt: new Date() })
       .where(eq(refreshTokenFamilies.id, study.sessionId))
     for (const [method, path, body] of [
       ['GET', `${own}/me?audience=kids`, undefined],
+      ['GET', `${own}/me?audience=kids&ranking=true`, undefined],
       ['GET', `${own}/missions/me?audience=kids`, undefined],
       ['POST', claimPath, {}],
       ['POST', chest, {}],
