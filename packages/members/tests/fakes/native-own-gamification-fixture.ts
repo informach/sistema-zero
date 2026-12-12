@@ -144,9 +144,12 @@ export function nativeOwnGamificationFixture(input: {
     studioUnlocks: (context, { pack, reconcile }) => {
       if (pack) throw new Error('Esta fixture não declara pacotes essenciais publicados.')
       const s = own(context)
-      return reconcile
-        ? input.studioUnlocks.execute(s.userId, s.audience, s.accountId)
-        : input.studioUnlocks.read(s.userId, s.audience)
+      if (!reconcile) return input.studioUnlocks.read(s.userId, s.audience)
+      if (s.accountId === null)
+        throw new Error(
+          'A fixture V1 exige criador factual; sujeitos sem conta usam o stack nativo.',
+        )
+      return input.studioUnlocks.execute(s.userId, s.audience, s.accountId)
     },
     courseUnlocks: async (context) => {
       const s = own(context)

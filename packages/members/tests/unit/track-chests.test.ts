@@ -56,6 +56,7 @@ function montar(
     coinBalance: coins,
   })
   const service = new NativeOwnGamificationService({
+    essentialPackage: () => null,
     actors: {
       resolve: async (actor) =>
         currentLearningActorFixture(
