@@ -1,0 +1,154 @@
+{
+  "kind": "illustration",
+  "title": "A parte que recomeça",
+  "description": "A regra declarada é repetir estrela, círculo, círculo. São mostrados três blocos de três posições; o terceiro contém uma posição a descobrir.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [70, 130],
+      "width": 210,
+      "height": 120,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [110.0, 167.0],
+        [115.95, 181.81],
+        [131.87, 182.89],
+        [119.62, 193.13],
+        [123.52, 208.61],
+        [110.0, 200.12],
+        [96.48, 208.61],
+        [100.38, 193.13],
+        [88.13, 182.89],
+        [104.05, 181.81]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [175, 190],
+      "radius": 23,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [240, 190],
+      "radius": 23,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [310, 130],
+      "width": 210,
+      "height": 120,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [350.0, 167.0],
+        [355.95, 181.81],
+        [371.87, 182.89],
+        [359.62, 193.13],
+        [363.52, 208.61],
+        [350.0, 200.12],
+        [336.48, 208.61],
+        [340.38, 193.13],
+        [328.13, 182.89],
+        [344.05, 181.81]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [415, 190],
+      "radius": 23,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [480, 190],
+      "radius": 23,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [550, 130],
+      "width": 210,
+      "height": 120,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "polygon",
+      "points": [
+        [590.0, 167.0],
+        [595.95, 181.81],
+        [611.87, 182.89],
+        [599.62, 193.13],
+        [603.52, 208.61],
+        [590.0, 200.12],
+        [576.48, 208.61],
+        [580.38, 193.13],
+        [568.13, 182.89],
+        [584.05, 181.81]
+      ],
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [655, 190],
+      "radius": 23,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [707, 201],
+      "text": "?",
+      "size": 38,
+      "color": "violet"
+    },
+    {
+      "shape": "text",
+      "origin": [73, 88],
+      "text": "Qual parte recomeça?",
+      "size": 25,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [80, 320],
+      "text": "1",
+      "size": 26,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [320, 320],
+      "text": "2",
+      "size": 26,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [560, 320],
+      "text": "3",
+      "size": 26,
+      "color": "ink"
+    }
+  ]
+}

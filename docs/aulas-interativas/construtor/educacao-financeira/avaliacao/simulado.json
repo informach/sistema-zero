@@ -1,0 +1,272 @@
+{
+  "key": "olitef-construtor-simulado-autoral",
+  "publicName": "Simulado de educação financeira",
+  "internalLevel": "Anos Iniciais",
+  "ageBand": "construtor",
+  "state": "autoria-local-nao-publicada",
+  "durationMinutes": 90,
+  "questions": [
+    {
+      "prompt": "Numa troca direta, uma pessoa não quer o objeto oferecido pela outra. Que uso do dinheiro pode ajudar?",
+      "options": [
+        "Garantir que todos os preços serão iguais.",
+        "Impedir qualquer comparação de preços.",
+        "Receber um valor e usá-lo para comprar o que precisa.",
+        "Fazer todos desejarem o mesmo objeto.",
+        "Criar qualquer produto desejado."
+      ],
+      "correctAnswer": "Receber um valor e usá-lo para comprar o que precisa.",
+      "explanation": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q01",
+      "family": "avaliacao-reservada-construtor-1",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma conta desenhada tem 18 reais. Um Pix de 7 reais foi enviado, sem outros movimentos. O que aconteceu?",
+      "options": [
+        "O saldo continua 18 porque foi pagamento digital.",
+        "O saldo passou a 11 reais.",
+        "O Pix criou mais 7 reais na conta de quem pagou.",
+        "A transferência foi um rendimento.",
+        "O saldo passou a 25 reais."
+      ],
+      "correctAnswer": "O saldo passou a 11 reais.",
+      "explanation": "O pagamento movimentou 7 do saldo:18−7=11.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q02",
+      "family": "avaliacao-reservada-construtor-2",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "A personagem recebeu 24 reais e usou 9 para um item e 5 para outro. Quanto ficou?",
+      "options": ["R$ 38,00", "R$ 14,00", "R$ 24,00", "R$ 10,00", "R$ 19,00"],
+      "correctAnswer": "R$ 10,00",
+      "explanation": "Some as saídas:9+5=14. Saldo:24−14=10.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q03",
+      "family": "avaliacao-reservada-construtor-3",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "A mesma cesta custava 20 reais e agora custa 25. Se a personagem continua com 20 reais, o que esta comparação mostra?",
+      "options": [
+        "O dinheiro disponível passou a 25 automaticamente.",
+        "Todos os preços da economia aumentaram exatamente igual.",
+        "O preço da cesta diminuiu.",
+        "Seu poder de compra aumentou.",
+        "Ela já não consegue comprar a mesma cesta inteira."
+      ],
+      "correctAnswer": "Ela já não consegue comprar a mesma cesta inteira.",
+      "explanation": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q04",
+      "family": "avaliacao-reservada-construtor-4",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma caixa de 3 itens custa 24 reais. O mesmo item avulso custa 9. Se a pessoa precisa dos 3, quanto economiza com a caixa?",
+      "options": ["R$ 9,00", "R$ 1,00", "R$ 6,00", "R$ 3,00", "R$ 8,00"],
+      "correctAnswer": "R$ 3,00",
+      "explanation": "Três avulsos custam 27; a caixa custa 24. A economia é 3.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q05",
+      "family": "avaliacao-reservada-construtor-5",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma sequência já calculada mostra 100→110→121, sem depósitos novos. Qual explicação corresponde à segunda passagem?",
+      "options": [
+        "O segundo acréscimo foi calculado sobre 110.",
+        "Todo saldo acima de 100 precisa resultar de um presente.",
+        "O segundo acréscimo foi necessariamente um depósito de 11.",
+        "A base continuou 100 e o acréscimo foi sempre 10.",
+        "Não houve nenhum acréscimo."
+      ],
+      "correctAnswer": "O segundo acréscimo foi calculado sobre 110.",
+      "explanation": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q06",
+      "family": "avaliacao-reservada-construtor-6",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma família fictícia tem 120 reais para três despesas de 35,40 e 50. Quanto precisa reduzir para que o total caiba sem empréstimo?",
+      "options": ["R$ 10,00", "R$ 5,00", "R$ 15,00", "R$ 0,00", "R$ 85,00"],
+      "correctAnswer": "R$ 5,00",
+      "explanation": "As despesas somam 125; o recurso é 120. A diferença é 5.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q07",
+      "family": "avaliacao-reservada-construtor-7",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "A meta era 36 reais. Já havia 12 e o plano era guardar 6 por rodada. Antes de começar, o preço foi para 42. Quantas novas rodadas serão necessárias, sem rendimento?",
+      "options": ["6 rodadas", "4 rodadas", "5 rodadas", "3 rodadas", "7 rodadas"],
+      "correctAnswer": "5 rodadas",
+      "explanation": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q08",
+      "family": "avaliacao-reservada-construtor-8",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Uma aplicação informa uma regra de pagamento ao contratar. Isso permite afirmar que nada pode dar errado?",
+      "options": [
+        "Sim; qualquer regra significa ganho sem risco.",
+        "Sim; não é necessário saber quem deve pagar.",
+        "Não; conhecer a regra não elimina todos os riscos.",
+        "Sim; renda fixa significa preço que nunca muda.",
+        "Sim; qualquer prazo atende a qualquer objetivo."
+      ],
+      "correctAnswer": "Não; conhecer a regra não elimina todos os riscos.",
+      "explanation": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q09",
+      "family": "avaliacao-reservada-construtor-9",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Num título público federal, a pessoa empresta recursos. Quem assume o compromisso?",
+      "options": [
+        "A personagem que já emprestou.",
+        "O índice de inflação.",
+        "O saldo do cartão.",
+        "O Tesouro Nacional.",
+        "O brinquedo que será comprado."
+      ],
+      "correctAnswer": "O Tesouro Nacional.",
+      "explanation": "O título é um compromisso do emissor público; não é participação societária.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q10",
+      "family": "avaliacao-reservada-construtor-10",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Um cartão descreve CDB. Outro descreve debênture. Qual ligação de emissor está correta?",
+      "options": [
+        "CDB: banco; debênture: empresa emissora.",
+        "Os dois são sempre ações.",
+        "CDB: Tesouro Nacional; debênture: banco emissor.",
+        "CDB: banco; debênture: Tesouro Nacional.",
+        "CDB: empresa não financeira; debênture: índice de preços."
+      ],
+      "correctAnswer": "CDB: banco; debênture: empresa emissora.",
+      "explanation": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q11",
+      "family": "avaliacao-reservada-construtor-11",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "O dinheiro será usado amanhã. A permite acesso nas condições necessárias; B só após 90 dias e promete mais retorno. Qual atende à necessidade de amanhã?",
+      "options": [
+        "As duas, independentemente do prazo.",
+        "Nenhuma decisão precisa considerar a data de uso.",
+        "B, porque o rendimento maior permite ignorar a data de uso.",
+        "B, porque uma taxa maior substitui o acesso.",
+        "A, porque o prazo de acesso é compatível."
+      ],
+      "correctAnswer": "A, porque o prazo de acesso é compatível.",
+      "explanation": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q12",
+      "family": "avaliacao-reservada-construtor-12",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma vitrine reúne produtos diferentes. A personagem afirma que todos têm a mesma proteção só porque estão no mesmo aplicativo. O que falta verificar?",
+      "options": [
+        "Somente a taxa de rendimento.",
+        "Somente a maior taxa anunciada.",
+        "Produto, emissor e regras de cobertura.",
+        "Nada; a proteção é sempre igual.",
+        "Somente o prazo de vencimento."
+      ],
+      "correctAnswer": "Produto, emissor e regras de cobertura.",
+      "explanation": "O canal de venda não determina a cobertura de todos os produtos.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q13",
+      "family": "avaliacao-reservada-construtor-13",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "O cartão de uma participação passou de 10 para 8 em uma trajetória e de 10 para 12 em outra. Qual conclusão respeita os exemplos?",
+      "options": [
+        "A trajetória passada garante a seguinte.",
+        "A primeira trajetória é impossível por ter diminuído.",
+        "Toda participação só aumenta.",
+        "O valor da participação pode variar para mais ou para menos.",
+        "Uma participação sempre paga juro fixo."
+      ],
+      "correctAnswer": "O valor da participação pode variar para mais ou para menos.",
+      "explanation": "Participação e resultado variável não são promessa de ganho.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q14",
+      "family": "avaliacao-reservada-construtor-14",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Qual par distingue instituição e indicador do mercado de ações brasileiro?",
+      "options": [
+        "B3: índice de ações; Ibovespa: instituição.",
+        "B3: inflação; Ibovespa: banco.",
+        "B3: instituição; Ibovespa: índice.",
+        "B3: cartão; Ibovespa: limite.",
+        "Os dois são nomes da taxa básica de juros."
+      ],
+      "correctAnswer": "B3: instituição; Ibovespa: índice.",
+      "explanation": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+      "responseType": "choice",
+      "key": "olitef-construtor-simulado-autoral-q15",
+      "family": "avaliacao-reservada-construtor-15",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    }
+  ],
+  "maximumPoints": 54
+}

@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "apoiar-a-preparacao-matematica",
+  "lessonSlug": "apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino",
+  "title": "Erro como informação para o próximo ensino",
+  "blocks": [
+    {
+      "key": "video-4-ideia",
+      "plannedVideo": "Título: Erro como informação para o próximo ensino\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-4-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-4-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-04-erro-como-informacao-para-o-proximo-ensino.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Erro como informação para o próximo ensino",
+      "objective": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+      "intent": "explanation",
+      "blockKeys": ["video-4-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-4-aplicar"]
+      }
+    }
+  ]
+}

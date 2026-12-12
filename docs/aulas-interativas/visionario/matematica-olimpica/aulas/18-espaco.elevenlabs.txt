@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Um sólido pode exigir várias representações: montagem, vista de cima, frente, lado e planificação. Cada vista perde uma informação; combinar vistas reduz ambiguidades, mas nem sempre determina uma construção única. Contar cubos exige incluir os escondidos quando o apoio é obrigatório. Volume mede o espaço ocupado: em um bloco retangular, multiplicamos as três dimensões na mesma unidade. Área total soma as superfícies expostas, retirando as faces de contato. Uma planificação de cubo precisa dobrar em seis faces distintas sem sobreposição; ter seis quadrados é necessário, mas não suficiente. Em prismas, volume é área da base vezes altura perpendicular; pirâmides de mesma base e altura têm um terço desse volume. Distinga capacidade, volume e área da embalagem.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Explicite domínio, dados e conclusão desejada antes de escolher um método. Identifique base, altura perpendicular e a grandeza pedida. Um bloco retangular tem dimensões 5, 3 e 2. Qual é seu volume? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. V é igual a 5 vezes 3 vezes 2 é igual a 30. Identifique quais transformações preservaram as condições do problema.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 12 cubos: 24. Compare com a resolução e examine o papel de cada hipótese. Compare outro caso: Qual é a área total de um cubo de aresta 5? Pause para tentar. Ao continuar, confira: 6 vezes 25 é igual a 150.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Procure uma representação alternativa ou uma maneira de conferir o resultado. Identifique base, altura perpendicular e a grandeza pedida. Uma pirâmide tem área da base 30 e altura 2. Qual é seu volume? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. V é igual a Ab vezes h/3 é igual a 30 vezes 2 dividido por 3 é igual a 20. Compare o alcance dos métodos; uma representação numérica ou gráfica não substitui toda demonstração. Compare outro caso: Qual é o volume de um cilindro de raio 2 e altura 5, em termos de pi ? Responda o coeficiente de pi . Pause para tentar. Ao continuar, confira: pi vezes 4 vezes 5 é igual a 20 pi .
+
+[long pause]
+
+[engaging, energetic, conversational voice] Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as alturas: 3 mais 4 mais 5 é igual a 12. Registre o limite da conclusão e o que precisaria ser provado para ampliá-la.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma demonstração ou uma refutação, de acordo com a pergunta. Identifique base, altura perpendicular e a grandeza pedida. Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Vnovo é igual a pi (2r) ao quadrado(h/2) é igual a 2 pi r ao quadradoh: o volume dobra. Confira o argumento completo, inclusive domínio e casos especiais, e selecione outro contexto para aplicar a ideia.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Contar faces visíveis como área total ou aceitar qualquer conjunto de seis quadrados como planificação de cubo. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

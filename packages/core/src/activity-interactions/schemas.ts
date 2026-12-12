@@ -68,6 +68,8 @@ const common = {
   hints: z.array(z.string().trim().min(1).max(500)).max(4).readonly(),
   // Sem default: as revisões publicadas antes deste campo mantêm seus bytes.
   figure: ActivityInteractionFigureSchema.optional(),
+  /** Apoio autoral opcional, sem gabarito e sem avaliação automática da representação. */
+  representationTools: z.literal('math-board').optional(),
 }
 
 export const ActivityOrderingConfigSchema = z
@@ -635,6 +637,7 @@ export function toLearnerActivityInteraction(
     hints: parsed.hints,
     config: parsed.config,
     ...(parsed.figure ? { figure: parsed.figure } : {}),
+    ...(parsed.representationTools ? { representationTools: parsed.representationTools } : {}),
   })
 }
 

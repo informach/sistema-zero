@@ -1,0 +1,92 @@
+[
+  {
+    "profile": "faisca",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/apostilas/faisca.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 18,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 194,
+    "errors": []
+  },
+  {
+    "profile": "explorador",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/apostilas/explorador.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 34,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 197,
+    "errors": []
+  },
+  {
+    "profile": "construtor",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/apostilas/construtor.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 32,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 191,
+    "errors": []
+  },
+  {
+    "profile": "inventor",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/apostilas/inventor.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 57,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 195,
+    "errors": []
+  },
+  {
+    "profile": "arquiteto",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/apostilas/arquiteto.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": []
+  },
+  {
+    "profile": "visionario",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/apostilas/visionario.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": []
+  },
+  {
+    "profile": "realizador",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/apostilas/realizador.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 60,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 105,
+    "errors": []
+  },
+  {
+    "profile": "realizador-responsaveis",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/apostilas/realizador-responsaveis.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 28,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 195,
+    "errors": []
+  },
+  {
+    "profile": "realizador-educadores",
+    "path": "/home/runner/work/sistema-zero/sistema-zero/.cache/educacao-financeira/apostilas/realizador-educadores.html",
+    "openedDirectly": true,
+    "stableAfterReload": true,
+    "pages": 28,
+    "footerSafeAreaMm": 38,
+    "minimumFooterGapPx": 173,
+    "errors": []
+  }
+]

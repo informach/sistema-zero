@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "key": "olitef-visionario-avancado",
+  "title": "Educação financeira • Visionário • Avançado",
+  "internalAlignment": "OLITEF2027",
+  "state": "proposta-editorial-sem-publicacao",
+  "ageBand": "visionario",
+  "difficultyWithinBand": "advanced",
+  "examLevelDeterminedBy": "matricula-escolar",
+  "existingActivityReferences": [
+    {
+      "key": "modelos-financeiros-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Modelar para decidir",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["modelos-financeiros"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Modelos financeiros",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Combina cálculos de crescimento com uma avaliação das premissas de longo prazo e justifica por que uma previsão depende das condições assumidas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Construir um modelo a partir de uma situação, calcular e declarar premissas e limites.",
+        "prerequisites": [
+          "Interpretar porcentagens, potências e expressões algébricas; distinguir valor inicial, taxa e período."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["modelos-financeiros-4"],
+      "band": "visionario",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "renda-variavel-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Passado não é promessa",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-variavel"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda variável, carteiras e risco",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Avalia inferências feitas a partir de recortes históricos e cria um exemplo numérico para justificar o efeito e os limites da diversificação. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Ler criticamente rentabilidades passadas, médias e comparações de desempenho.",
+        "prerequisites": [
+          "Calcular variação percentual e fatores sucessivos; interpretar valores com sinal e participações de um total."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["renda-variavel-3"],
+      "band": "visionario",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "cenarios-4",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Comparar alternativas",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["cenarios"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Análise de cenários financeiros",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Compara alternativas por custo e tempo, identifica uma premissa de renda e cria um exemplo numérico que evidencia o risco de planejar apenas pelo resultado favorável. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Comparar alternativas financeiras com vários critérios e cenários.",
+        "prerequisites": [
+          "Calcular porcentagens e operar com expressões de custo, receita e saldo; distinguir dado observado e hipótese de cálculo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["cenarios-3"],
+      "band": "visionario",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "cenarios-5",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Concluir com responsabilidade",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-03.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["cenarios"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Análise de cenários financeiros",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Relaciona resultados e condições de decisão e redige uma conclusão própria que explicita quando a projeção é válida e o que ela não assegura. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Escrever conclusões que ligam cálculo, premissas e limites, sem prometer nem recomendar para outros.",
+        "prerequisites": [
+          "Calcular porcentagens e operar com expressões de custo, receita e saldo; distinguir dado observado e hipótese de cálculo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "mission",
+      "prerequisites": ["cenarios-4"],
+      "band": "visionario",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.modelos-financeiros",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "O modelo de uma escolha da casa",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["modelos-financeiros"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Modelos financeiros",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Escolhe uma decisão real, explicita modelos para opções e justifica a conclusão sob premissas e limites próprios. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Escolha uma decisão real da família que envolva dinheiro no tempo (trocar de plano, comprar à vista ou parcelado, guardar para uma meta). Construa um modelo, calcule, declare premissas e limites e escreva uma conclusão responsável.",
+        "prerequisites": [
+          "Interpretar porcentagens, potências e expressões algébricas; distinguir valor inicial, taxa e período."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["modelos-financeiros-5"],
+      "band": "visionario",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.equivalencia-temporal",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "O anúncio sem juros",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["equivalencia-temporal"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Dinheiro em datas diferentes",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Reconstrói fluxos a partir de anúncios, determina uma taxa implícita e avalia a escolha sob condições de rendimento e pagamento. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Encontre três anúncios de parcelamento 'sem juros' ou com desconto à vista. Para cada um, calcule a taxa embutida, compare com uma taxa de aplicação realista e diga para quem o parcelamento compensa.",
+        "prerequisites": [
+          "Calcular porcentagens e potências; localizar entradas e saídas numa linha do tempo e distinguir taxa e prazo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["equivalencia-temporal-5"],
+      "band": "visionario",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.renda-fixa",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "Três aplicações, um objetivo",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-fixa"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda fixa, custos e risco",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Pesquisa fontes públicas, filtra alternativas por objetivo e prazo e constrói uma comparação de remuneração líquida com riscos e premissas declarados. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Escolha um objetivo com prazo (uma viagem em 1 ano, um curso em 2 anos) e pesquise três tipos de aplicação de renda fixa com dados públicos. Compare prazo, liquidez, risco e rendimento líquido e escreva uma análise sem indicar produto específico.",
+        "prerequisites": [
+          "Calcular porcentagens e fatores compostos; distinguir capital, rendimento, taxa, prazo e valor líquido."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["renda-fixa-5"],
+      "band": "visionario",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.renda-variavel",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "A carteira simulada de quatro semanas",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["renda-variavel"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Renda variável, carteiras e risco",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Constrói uma carteira fictícia, coleta uma série de preços e compara resultados ponderados, explicitando o alcance limitado de quatro semanas de observação. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Monte uma carteira fictícia com três ativos de setores diferentes e uma parte em renda fixa. Acompanhe, com dados públicos, a variação de preços em quatro semanas e calcule o resultado da carteira, comparando com a opção de ter tudo em renda fixa.",
+        "prerequisites": [
+          "Calcular variação percentual e fatores sucessivos; interpretar valores com sinal e participações de um total."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["renda-variavel-5"],
+      "band": "visionario",
+      "from": "advanced",
+      "to": "advanced"
+    },
+    {
+      "key": "investigacao.cenarios",
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "title": "O plano com três futuros",
+      "sourceFile": "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/bibliotecas/missao-saber-acervo-visionario-04.json",
+      "sourceLibrary": "missao-saber-acervo-visionario",
+      "skills": ["cenarios"],
+      "classification": {
+        "ageBand": "visionario",
+        "topic": "Análise de cenários financeiros",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Constrói três cenários plausíveis, varia uma hipótese para isolar seu efeito e justifica uma conclusão condicionada aos limites do modelo. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+        "objective": "Escolha um plano financeiro da família ou seu (uma viagem, um curso, uma troca de celular). Monte três cenários plausíveis, calcule o resultado de cada um, faça uma análise de sensibilidade de uma premissa e escreva uma conclusão responsável.",
+        "prerequisites": [
+          "Calcular porcentagens e operar com expressões de custo, receita e saldo; distinguir dado observado e hipótese de cálculo."
+        ],
+        "supports": [
+          "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+          "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+          "Salvar, fazer uma pausa e retomar a mesma atividade."
+        ],
+        "rubricVersion": 1
+      },
+      "sourceKind": "deep-challenge",
+      "prerequisites": ["cenarios-5"],
+      "band": "visionario",
+      "from": "advanced",
+      "to": "advanced"
+    }
+  ],
+  "coverageTopics": [
+    "dinheiro",
+    "pagamentos",
+    "necessidades",
+    "orcamento",
+    "precos",
+    "metas",
+    "porcentagem",
+    "descontos",
+    "juros-simples",
+    "juros-compostos",
+    "credito",
+    "inflacao",
+    "selic",
+    "pib",
+    "poupar",
+    "risco",
+    "renda-fixa",
+    "indexadores",
+    "poupanca",
+    "titulos-publicos",
+    "cdb",
+    "garantias",
+    "acoes",
+    "bolsa",
+    "retorno-real",
+    "valor-tempo",
+    "digital",
+    "prova"
+  ],
+  "gapsNeedAuthoring": [
+    "dinheiro e sistema financeiro",
+    "Selic e PIB",
+    "produtos e garantias em profundidade própria da faixa"
+  ],
+  "note": "A presença na curadoria não confirma disponibilidade publicada nem cobertura integral. Revisar os itens e sua relação com o curso antes de importar; fontes com soluções não são conteúdo público.",
+  "authoringState": "reaproveitamento-parcial-e-complementacao"
+}

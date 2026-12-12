@@ -151,7 +151,7 @@ function montar() {
     tracks,
     areas: { findArea: async (slug) => AREAS.get(slug) ?? null },
   })
-  const add = (ref: Ref) => {
+  const add = <T extends Ref>(ref: T): T => {
     tracks.refs.set(ref.id, ref)
     return ref
   }
@@ -178,6 +178,84 @@ const trilha = (extra: Record<string, unknown> = {}) => ({
 })
 
 describe('a autoria das trilhas por faixa (T6)', () => {
+  test('planeja biblioteca em rascunho e revalida publicação mesmo sem trocar os itens', async () => {
+    const { service, add, tracks } = montar()
+    const library = add({ kind: 'library', id: randomUUID(), published: false, liveBands: [] })
+    const draft = await service.create(
+      ADMIN,
+      trilha({
+        items: [{ kind: 'library', id: library.id, challenge: false }],
+      }),
+    )
+    expect(draft.status).toBe('draft')
+    expect(
+      await recusa(() =>
+        service.update(ADMIN, draft.id, {
+          version: draft.version,
+          status: 'published',
+        }),
+      ),
+    ).toContain('Publique a biblioteca')
+    tracks.refs.set(library.id, { ...library, published: true, liveBands: ['inventor'] })
+    expect(
+      await recusa(() =>
+        service.update(ADMIN, draft.id, {
+          version: draft.version,
+          status: 'published',
+        }),
+      ),
+    ).toContain('nesta faixa')
+    tracks.refs.set(library.id, { ...library, published: true, liveBands: ['construtor'] })
+    const published = await service.update(ADMIN, draft.id, {
+      version: draft.version,
+      status: 'published',
+    })
+    expect(published.status).toBe('published')
+  })
+
+  test('planejamento adulto não habilita execução infantil nem publicação da biblioteca no adulto', async () => {
+    const { service, add } = montar()
+    const library = add({ kind: 'library', id: randomUUID(), published: false, liveBands: [] })
+    const draft = await service.create(
+      ADMIN,
+      trilha({
+        audience: 'adult',
+        areaSlug: null,
+        ageBand: null,
+        items: [{ kind: 'library', id: library.id, challenge: false }],
+      }),
+    )
+    expect(draft.status).toBe('draft')
+    expect(
+      await recusa(() =>
+        service.update(ADMIN, draft.id, {
+          version: draft.version,
+          status: 'published',
+        }),
+      ),
+    ).toContain('não entram na trilha dos adultos')
+  })
+
+  test('o rascunho também recusa biblioteca publicada de outra faixa', async () => {
+    const { service, add } = montar()
+    const library = add({
+      kind: 'library',
+      id: randomUUID(),
+      published: true,
+      liveBands: ['inventor'],
+    })
+    expect(
+      await recusa(() =>
+        service.create(
+          ADMIN,
+          trilha({
+            items: [{ kind: 'library', id: library.id, challenge: false }],
+          }),
+        ),
+      ),
+    ).toContain('nesta faixa')
+  })
+
   test('cria em rascunho, com itens da faixa, metas e desafio; só a administração', async () => {
     const { service, add } = montar()
     const nave = add(curso('construtor'))
@@ -426,7 +504,7 @@ test('Realizador Kids conserva público, atividades e a separação da trilha se
   ).toBe(kids.id)
 })
 
-test('a biblioteca inteira como etapa (Marco B): só no Kids e, com faixa, com atividade no ar dela', async () => {
+test('a biblioteca inteira como etapa: planejamento em rascunho; publicação no Kids com atividade no ar da faixa', async () => {
   const { service, add } = montar()
   const regras = add({
     kind: 'library',
@@ -449,16 +527,20 @@ test('a biblioteca inteira como etapa (Marco B): só no Kids e, com faixa, com a
       ),
     ),
   ).toContain('não tem atividade no ar nesta faixa')
+  const adult = await service.create(
+    ADMIN,
+    trilha({
+      audience: 'adult',
+      ageBand: 'realizador',
+      items: [{ kind: 'library', id: regras.id, challenge: false }],
+    }),
+  )
   expect(
     await recusa(() =>
-      service.create(
-        ADMIN,
-        trilha({
-          audience: 'adult',
-          ageBand: 'realizador',
-          items: [{ kind: 'library', id: regras.id, challenge: false }],
-        }),
-      ),
+      service.update(ADMIN, adult.id, {
+        version: adult.version,
+        status: 'published',
+      }),
     ),
   ).toContain('não entram na trilha dos adultos')
   // A trilha livre aceita a biblioteca ainda sem atividade no ar (a criança só a vê depois).

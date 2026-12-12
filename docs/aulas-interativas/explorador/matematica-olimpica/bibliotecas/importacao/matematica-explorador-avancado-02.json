@@ -1,0 +1,2488 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-explorador-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "matematica-explorador-avancado",
+    "title": "Matemática · Explorador · Avançado",
+    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.dados.advanced.4",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 32",
+        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "hints": [
+                      "Leia categorias, unidade e escala antes de comparar números.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+                      "rubric": [
+                        "Calcula os centros antes e depois.",
+                        "Compara mudanças absolutas.",
+                        "Relaciona o efeito ao valor extremo."
+                      ],
+                      "explanation": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:dados:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.dados.advanced.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-dados-graficos",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Dados",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.dados.advanced.4",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["dados"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.operacoes.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 33",
+        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "rubric": [
+                        "Relaciona resto e divisor.",
+                        "Corrige o quociente.",
+                        "Confere a identidade da divisão."
+                      ],
+                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:operacoes:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.operacoes.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Operacoes",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.operacoes.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["operacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.operacoes.advanced.2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 34",
+        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "rubric": [
+                        "Relaciona resto e divisor.",
+                        "Corrige o quociente.",
+                        "Confere a identidade da divisão."
+                      ],
+                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:operacoes:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.operacoes.advanced.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Operacoes",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.operacoes.advanced.2",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["operacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.operacoes.advanced.3",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 35",
+        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "rubric": [
+                        "Relaciona resto e divisor.",
+                        "Corrige o quociente.",
+                        "Confere a identidade da divisão."
+                      ],
+                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:operacoes:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.operacoes.advanced.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Operacoes",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.operacoes.advanced.3",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["operacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.operacoes.advanced.4",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 36",
+        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "rubric": [
+                        "Relaciona resto e divisor.",
+                        "Corrige o quociente.",
+                        "Confere a identidade da divisão."
+                      ],
+                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:operacoes:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.operacoes.advanced.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Operacoes",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.operacoes.advanced.4",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["operacoes"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.medidas-unidades.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 37",
+        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
+                      "rubric": [
+                        "Mantém a mesma fita.",
+                        "Relaciona as duas contagens.",
+                        "Distingue grandeza e unidade."
+                      ],
+                      "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "medidas-unidades",
+                  "problemFamilyKey": "mo:medidas-unidades:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.medidas-unidades.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-medidas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas unidades",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.medidas-unidades.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["medidas-unidades"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.calendario.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 38",
+        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
+                      "rubric": [
+                        "Lista ou representa as datas.",
+                        "Distingue intervalos de pontos.",
+                        "Responde à duração solicitada."
+                      ],
+                      "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "calendario",
+                  "problemFamilyKey": "mo:calendario:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.calendario.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Calendario",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.calendario.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["calendario"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.extremos.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 39",
+        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
+                      "rubric": [
+                        "Distingue exemplo de prova do mínimo.",
+                        "Esgota os pares ou prova limite.",
+                        "Mantém o domínio de lados inteiros."
+                      ],
+                      "explanation": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "extremos",
+                  "problemFamilyKey": "mo:extremos:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.extremos.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Extremos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.extremos.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["extremos"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.area.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 40",
+        "description": "Resolver, conferir e explicar uma relação de area.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+                    "hints": [
+                      "Marque a superfície contada e explique a unidade quadrada.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
+                      "rubric": [
+                        "Usa altura perpendicular.",
+                        "Apresenta composição ou decomposição válida.",
+                        "Conclui a razão de metade."
+                      ],
+                      "explanation": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "area",
+                  "problemFamilyKey": "mo:area:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.area.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-medidas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Area",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.area.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["area"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.gavetas.advanced.1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 41",
+        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "11. Sem 3, cada caixa comporta no máximo 2, total 10. Essa distribuição é possível; acrescentar uma força o objetivo.",
+                      "rubric": [
+                        "Calcula o limite do pior caso.",
+                        "Prova a garantia.",
+                        "Constrói distribuição que falha com uma peça a menos."
+                      ],
+                      "explanation": "11. Sem 3, cada caixa comporta no máximo 2, total 10. Essa distribuição é possível; acrescentar uma força o objetivo."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.gavetas.advanced.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Gavetas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.gavetas.advanced.1",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["gavetas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.gavetas.advanced.2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 42",
+        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 6 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "19. Sem 4, cada caixa comporta no máximo 3, total 18. Essa distribuição é possível; acrescentar uma força o objetivo.",
+                      "rubric": [
+                        "Calcula o limite do pior caso.",
+                        "Prova a garantia.",
+                        "Constrói distribuição que falha com uma peça a menos."
+                      ],
+                      "explanation": "19. Sem 4, cada caixa comporta no máximo 3, total 18. Essa distribuição é possível; acrescentar uma força o objetivo."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.gavetas.advanced.2"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Gavetas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.gavetas.advanced.2",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["gavetas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.gavetas.advanced.3",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 43",
+        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "9. Sem 5, cada caixa comporta no máximo 4, total 8. Essa distribuição é possível; acrescentar uma força o objetivo.",
+                      "rubric": [
+                        "Calcula o limite do pior caso.",
+                        "Prova a garantia.",
+                        "Constrói distribuição que falha com uma peça a menos."
+                      ],
+                      "explanation": "9. Sem 5, cada caixa comporta no máximo 4, total 8. Essa distribuição é possível; acrescentar uma força o objetivo."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.gavetas.advanced.3"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Gavetas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.gavetas.advanced.3",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["gavetas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.gavetas.advanced.4",
+      "contentVersion": 1,
+      "content": {
+        "title": "Avançado · Desafio 44",
+        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 12,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "16. Sem 6, cada caixa comporta no máximo 5, total 15. Essa distribuição é possível; acrescentar uma força o objetivo.",
+                      "rubric": [
+                        "Calcula o limite do pior caso.",
+                        "Prova a garantia.",
+                        "Constrói distribuição que falha com uma peça a menos."
+                      ],
+                      "explanation": "16. Sem 6, cada caixa comporta no máximo 5, total 15. Essa distribuição é possível; acrescentar uma força o objetivo."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.gavetas.advanced.4"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Gavetas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.gavetas.advanced.4",
+          "sourceKind": "deep-challenge",
+          "skillKeys": ["gavetas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.explorador.oficina-pecas.advanced",
+      "contentVersion": 1,
+      "content": {
+        "title": "Oficina de peças · Avançado",
+        "description": "Prever, construir uma montagem própria, conferir em vistas diferentes e transferir para um caso novo.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta", "montagem", "transferir"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "montagem",
+            "statement": "Preencher o alvo com todas as peças e sem sobreposição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "transferir",
+            "statement": "Aplicar a relação em um caso diferente e justificar por fala, desenho ou escrita.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia e ajude a operar sem escolher o encaixe.",
+          "Pergunte o que a tentativa mostrou e deixe a pessoa decidir a próxima mudança."
+        ],
+        "professionalGuidance": [
+          "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+          "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+          "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+          "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+          "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 25,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Antes de montar: sua previsão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes de montar, as peças têm, respectivamente, 3, 2, 2, 1 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 8.0,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Some as células de cada peça. O alvo completo tem 2×2×2=8 unidades."
+                    },
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "As unidades de cada peça",
+                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [35, 65],
+                          "text": "Peça 1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [35, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [63, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [91, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [290, 65],
+                          "text": "Peça 2",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [318, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [545, 65],
+                          "text": "Peça 3",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [545, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [573, 85],
+                          "width": 25,
+                          "height": 25,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [35, 200],
+                          "text": "Peça 4",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [35, 220],
+                          "width": 25,
+                          "height": 25,
+                          "color": "violet",
+                          "outline": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.oficina-pecas.advanced"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              },
+              {
+                "key": "montar",
+                "title": "Construa e confira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "kind": "pieces",
+                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "hints": [
+                      "Procure os cantos e as bordas do alvo.",
+                      "Compare a peça escolhida em outra orientação.",
+                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                    ],
+                    "config": {
+                      "challenge": {
+                        "id": "mo-explorador-2",
+                        "nome": "Montagem 2×2×2",
+                        "conhecidoComo": "Oficina de peças do Sistema Zero",
+                        "faixa": "a",
+                        "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                        "tipo": "malha-espaco",
+                        "pecas": [
+                          {
+                            "id": "p1",
+                            "nome": "Peça 1",
+                            "cor": "#0b6b74",
+                            "celulas": [[0, 0, 0], [0, 0, 1], [0, 1, 1]]
+                          },
+                          {
+                            "id": "p2",
+                            "nome": "Peça 2",
+                            "cor": "#1b5cf3",
+                            "celulas": [[0, 0, 0], [0, 1, 0]]
+                          },
+                          {
+                            "id": "p3",
+                            "nome": "Peça 3",
+                            "cor": "#a34a00",
+                            "celulas": [[0, 0, 0], [1, 0, 0]]
+                          },
+                          {
+                            "id": "p4",
+                            "nome": "Peça 4",
+                            "cor": "#7036a7",
+                            "celulas": [[0, 0, 0]]
+                          }
+                        ],
+                        "alvo": [
+                          [0, 0, 0],
+                          [1, 0, 0],
+                          [0, 1, 0],
+                          [1, 1, 0],
+                          [0, 0, 1],
+                          [1, 0, 1],
+                          [0, 1, 1],
+                          [1, 1, 1]
+                        ]
+                      },
+                      "initialArrangement": {
+                        "tipo": "malha",
+                        "poses": {
+                          "p1": {
+                            "x": 0,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p2": {
+                            "x": 4,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p3": {
+                            "x": 8,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p4": {
+                            "x": 12,
+                            "y": -5,
+                            "z": 0,
+                            "o": 0
+                          }
+                        }
+                      }
+                    },
+                    "solution": {
+                      "engineVersion": "pieces-v1",
+                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "referenceArrangement": {
+                        "tipo": "malha",
+                        "poses": {
+                          "p1": {
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p2": {
+                            "x": 1,
+                            "y": 0,
+                            "z": 1,
+                            "o": 0
+                          },
+                          "p3": {
+                            "x": 0,
+                            "y": 1,
+                            "z": 0,
+                            "o": 0
+                          },
+                          "p4": {
+                            "x": 1,
+                            "y": 0,
+                            "z": 0,
+                            "o": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:pecas:explorador:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.oficina-pecas.advanced:montar"
+                },
+                "criterionKeys": ["montagem"],
+                "assets": []
+              },
+              {
+                "key": "novo-caso",
+                "title": "Use a ideia em outro caso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "hints": [
+                      "Teste um caso pequeno e registre sua estratégia.",
+                      "Explique por que a ideia funciona para todos os casos permitidos."
+                    ],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Mostre ou explique sua ideia",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "rubric": [
+                        "Constrói ou descreve dois exemplos válidos.",
+                        "Confere a mesma projeção frontal.",
+                        "Aponta uma informação que distingue os exemplos."
+                      ],
+                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:advanced",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.oficina-pecas.advanced:transferir"
+                },
+                "criterionKeys": ["transferir"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Cubos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.explorador.oficina-pecas.advanced",
+          "sourceKind": "pieces",
+          "skillKeys": ["composicao-de-figuras", "espaco"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    }
+  ]
+}

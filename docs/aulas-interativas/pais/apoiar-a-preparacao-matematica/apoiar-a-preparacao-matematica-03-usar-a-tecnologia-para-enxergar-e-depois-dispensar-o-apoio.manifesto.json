@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "apoiar-a-preparacao-matematica",
+  "lessonSlug": "apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio",
+  "title": "Usar a tecnologia para enxergar e depois dispensar o apoio",
+  "blocks": [
+    {
+      "key": "video-3-ideia",
+      "plannedVideo": "Título: Usar a tecnologia para enxergar e depois dispensar o apoio\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-3-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-3-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro apoiar-a-preparacao-matematica-03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Usar a tecnologia para enxergar e depois dispensar o apoio",
+      "objective": "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-aplicar"]
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Construtor(a)
 
+[Educação financeira](educacao-financeira/README.md): curso em vídeo para 9 a 10 anos, com relações entre imagens, tabelas e contas, três bibliotecas de prática e simulado.
+
+O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).
+
 Gênero do posto: tiro espacial. Organização conforme a [Jornada do Criador](../../jornada-do-criador.md). A trilha começa pela Nave 2D e depois transfere as regras para a Patrulha 3D.
 
 | Papel | Curso | Autoria local |

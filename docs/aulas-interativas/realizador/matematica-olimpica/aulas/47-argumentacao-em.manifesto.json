@@ -1,0 +1,136 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-47-argumentacao-em",
+  "title": "Escrever para que outra pessoa possa conferir",
+  "blocks": [
+    {
+      "key": "video-47-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-47-ideia-1",
+      "plannedVideo": "Título: Se, então\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-47-ideia-2",
+      "plannedVideo": "Título: Casos e absurdo\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-47-ideia-3",
+      "plannedVideo": "Título: Gavetas e invariantes\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-47-ideia-4",
+      "plannedVideo": "Título: Ler uma solução\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-47-ideia-5",
+      "plannedVideo": "Título: Escrever uma prova\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-47-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 7."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Se, então",
+      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Casos e absurdo",
+      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Gavetas e invariantes",
+      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Ler uma solução",
+      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Escrever uma prova",
+      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-47-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-47-conferir"]
+      }
+    }
+  ]
+}

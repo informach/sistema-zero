@@ -1,0 +1,1242 @@
+{
+  "id": "canguru-c",
+  "titulo": "Canguru C · 9º ano",
+  "band": "arquiteto",
+  "questoes": 30,
+  "minutos": 100,
+  "discursivo": false,
+  "items": [
+    {
+      "topic": "fracoes",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 33 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "396",
+      "value": 396.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+33=5N/6. A diferença é N/12=33; N=396.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "398"
+        },
+        {
+          "id": "B",
+          "label": "394"
+        },
+        {
+          "id": "C",
+          "label": "395"
+        },
+        {
+          "id": "D",
+          "label": "396"
+        },
+        {
+          "id": "E",
+          "label": "397"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-c.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "proporcao",
+      "prompt": "Para cada 5 peças claras há 4 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "10"
+        },
+        {
+          "id": "B",
+          "label": "9"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "8"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-c.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Dividindo 21 por 4, qual é o resto?",
+      "answer": "1",
+      "value": 1.0,
+      "kind": "numeric",
+      "solution": "21=4×5+1; 1 é menor que 4.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2"
+        },
+        {
+          "id": "B",
+          "label": "3"
+        },
+        {
+          "id": "C",
+          "label": "1"
+        },
+        {
+          "id": "D",
+          "label": "0"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-c.3",
+      "number": 3,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "equacao",
+      "prompt": "Resolva 3x+5=17.",
+      "answer": "4",
+      "value": 4.0,
+      "kind": "numeric",
+      "solution": "3x=12; x=4. Conferir na equação inicial.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "5"
+        },
+        {
+          "id": "B",
+          "label": "2"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "3"
+        },
+        {
+          "id": "E",
+          "label": "4"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-c.4",
+      "number": 4,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "potencias",
+      "prompt": "Quantos inteiros positivos menores que 112 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "7",
+      "value": 7.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "7"
+        },
+        {
+          "id": "B",
+          "label": "5"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "6"
+        },
+        {
+          "id": "E",
+          "label": "9"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-c.5",
+      "number": 5,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "angulos",
+      "prompt": "Um retângulo tem perímetro 58 cm. Seu comprimento é 11 cm maior que a largura. Qual é sua área?",
+      "answer": "180",
+      "value": 180.0,
+      "kind": "numeric",
+      "solution": "Soma dos lados=29. Com diferença 11, a largura é 9, o comprimento 20; área=180.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": "cm²",
+      "choices": [
+        {
+          "id": "A",
+          "label": "178"
+        },
+        {
+          "id": "B",
+          "label": "180"
+        },
+        {
+          "id": "C",
+          "label": "179"
+        },
+        {
+          "id": "D",
+          "label": "181"
+        },
+        {
+          "id": "E",
+          "label": "182"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-c.6",
+      "number": 6,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "circulo",
+      "prompt": "Um círculo tem raio 14. Retira-se dele um círculo interno de raio 7. Qual é a área restante dividida por π?",
+      "answer": "147",
+      "value": 147.0,
+      "kind": "numeric",
+      "solution": "Área restante=π(14)²−π(7)²=147π.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "147"
+        },
+        {
+          "id": "B",
+          "label": "146"
+        },
+        {
+          "id": "C",
+          "label": "149"
+        },
+        {
+          "id": "D",
+          "label": "145"
+        },
+        {
+          "id": "E",
+          "label": "148"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-c.7",
+      "number": 7,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "coordenadas",
+      "prompt": "Um retângulo tem lados 21 e 28. Uma cópia semelhante tem diagonal 70. Qual é a área da cópia?",
+      "answer": "2352",
+      "value": 2352.0,
+      "kind": "numeric",
+      "solution": "A diagonal original é 35; o fator linear é dois. Área original=588; a cópia tem área quatro vezes maior: 2352.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2352"
+        },
+        {
+          "id": "B",
+          "label": "2353"
+        },
+        {
+          "id": "C",
+          "label": "2354"
+        },
+        {
+          "id": "D",
+          "label": "2350"
+        },
+        {
+          "id": "E",
+          "label": "2351"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-c.8",
+      "number": 8,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Há 2 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+      "answer": "6",
+      "value": 6.0,
+      "kind": "numeric",
+      "solution": "Para cada símbolo há 3 molduras; 2×3=6.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "5"
+        },
+        {
+          "id": "B",
+          "label": "4"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "6"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-c.9",
+      "number": 9,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "dados",
+      "prompt": "Uma tabela tem frequências 2, 3 e 3 em categorias exclusivas. Qual é o total?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Somando as três frequências: 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "10"
+        },
+        {
+          "id": "B",
+          "label": "9"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "8"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-c.10",
+      "number": 10,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 3
+    },
+    {
+      "topic": "fracoes",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 36 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "432",
+      "value": 432.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+36=5N/6. A diferença é N/12=36; N=432.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "430"
+        },
+        {
+          "id": "B",
+          "label": "431"
+        },
+        {
+          "id": "C",
+          "label": "434"
+        },
+        {
+          "id": "D",
+          "label": "432"
+        },
+        {
+          "id": "E",
+          "label": "433"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-c.11",
+      "number": 11,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "proporcao",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 39 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "468",
+      "value": 468.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+39=5N/6. A diferença é N/12=39; N=468.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "466"
+        },
+        {
+          "id": "B",
+          "label": "467"
+        },
+        {
+          "id": "C",
+          "label": "470"
+        },
+        {
+          "id": "D",
+          "label": "469"
+        },
+        {
+          "id": "E",
+          "label": "468"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-c.12",
+      "number": 12,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 113 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "9"
+        },
+        {
+          "id": "B",
+          "label": "8"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "10"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-c.13",
+      "number": 13,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "equacao",
+      "prompt": "Para x real, qual é o menor valor de x²−16x+66?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−8)²+2. O quadrado é não negativo e zera em x=8; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "3"
+        },
+        {
+          "id": "C",
+          "label": "0"
+        },
+        {
+          "id": "D",
+          "label": "1"
+        },
+        {
+          "id": "E",
+          "label": "2"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-c.14",
+      "number": 14,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "potencias",
+      "prompt": "Quantos inteiros positivos menores que 114 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "10"
+        },
+        {
+          "id": "B",
+          "label": "9"
+        },
+        {
+          "id": "C",
+          "label": "6"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "8"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-c.15",
+      "number": 15,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "angulos",
+      "prompt": "Um retângulo tem perímetro 64 cm. Seu comprimento é 12 cm maior que a largura. Qual é sua área?",
+      "answer": "220",
+      "value": 220.0,
+      "kind": "numeric",
+      "solution": "Soma dos lados=32. Com diferença 12, a largura é 10, o comprimento 22; área=220.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": "cm²",
+      "choices": [
+        {
+          "id": "A",
+          "label": "222"
+        },
+        {
+          "id": "B",
+          "label": "219"
+        },
+        {
+          "id": "C",
+          "label": "221"
+        },
+        {
+          "id": "D",
+          "label": "220"
+        },
+        {
+          "id": "E",
+          "label": "218"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-c.16",
+      "number": 16,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "circulo",
+      "prompt": "Um círculo tem raio 16. Retira-se dele um círculo interno de raio 8. Qual é a área restante dividida por π?",
+      "answer": "192",
+      "value": 192.0,
+      "kind": "numeric",
+      "solution": "Área restante=π(16)²−π(8)²=192π.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "193"
+        },
+        {
+          "id": "B",
+          "label": "194"
+        },
+        {
+          "id": "C",
+          "label": "192"
+        },
+        {
+          "id": "D",
+          "label": "191"
+        },
+        {
+          "id": "E",
+          "label": "190"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.canguru-c.17",
+      "number": 17,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "coordenadas",
+      "prompt": "Um retângulo tem lados 24 e 32. Uma cópia semelhante tem diagonal 80. Qual é a área da cópia?",
+      "answer": "3072",
+      "value": 3072.0,
+      "kind": "numeric",
+      "solution": "A diagonal original é 40; o fator linear é dois. Área original=768; a cópia tem área quatro vezes maior: 3072.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3070"
+        },
+        {
+          "id": "B",
+          "label": "3071"
+        },
+        {
+          "id": "C",
+          "label": "3073"
+        },
+        {
+          "id": "D",
+          "label": "3072"
+        },
+        {
+          "id": "E",
+          "label": "3074"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-c.18",
+      "number": 18,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Num grupo de 38 pessoas, 20 usam A e 26 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 34. Interseção=20+26−34=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "12"
+        },
+        {
+          "id": "B",
+          "label": "13"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "14"
+        },
+        {
+          "id": "E",
+          "label": "11"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-c.19",
+      "number": 19,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "dados",
+      "prompt": "Num grupo de 39 pessoas, 20 usam A e 27 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 35. Interseção=20+27−35=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "12"
+        },
+        {
+          "id": "B",
+          "label": "11"
+        },
+        {
+          "id": "C",
+          "label": "13"
+        },
+        {
+          "id": "D",
+          "label": "14"
+        },
+        {
+          "id": "E",
+          "label": "10"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-c.20",
+      "number": 20,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 4
+    },
+    {
+      "topic": "fracoes",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 15 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "180",
+      "value": 180.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+15=5N/6. A diferença é N/12=15; N=180.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "181"
+        },
+        {
+          "id": "B",
+          "label": "182"
+        },
+        {
+          "id": "C",
+          "label": "178"
+        },
+        {
+          "id": "D",
+          "label": "179"
+        },
+        {
+          "id": "E",
+          "label": "180"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-c.21",
+      "number": 21,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "proporcao",
+      "prompt": "Uma coleção perde um quarto das peças. Depois recebe 18 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+      "answer": "216",
+      "value": 216.0,
+      "kind": "numeric",
+      "solution": "Se N é o inicial, 3N/4+18=5N/6. A diferença é N/12=18; N=216.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "214"
+        },
+        {
+          "id": "B",
+          "label": "218"
+        },
+        {
+          "id": "C",
+          "label": "217"
+        },
+        {
+          "id": "D",
+          "label": "216"
+        },
+        {
+          "id": "E",
+          "label": "215"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-c.22",
+      "number": 22,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 106 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "7",
+      "value": 7.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "6"
+        },
+        {
+          "id": "B",
+          "label": "9"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "5"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-c.23",
+      "number": 23,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "equacao",
+      "prompt": "Para x real, qual é o menor valor de x²−8x+18?",
+      "answer": "2",
+      "value": 2.0,
+      "kind": "numeric",
+      "solution": "Complete o quadrado: (x−4)²+2. O quadrado é não negativo e zera em x=4; mínimo 2.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2"
+        },
+        {
+          "id": "B",
+          "label": "4"
+        },
+        {
+          "id": "C",
+          "label": "3"
+        },
+        {
+          "id": "D",
+          "label": "0"
+        },
+        {
+          "id": "E",
+          "label": "1"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.canguru-c.24",
+      "number": 24,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "potencias",
+      "prompt": "Quantos inteiros positivos menores que 115 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "8",
+      "value": 8.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "7"
+        },
+        {
+          "id": "B",
+          "label": "6"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "9"
+        },
+        {
+          "id": "E",
+          "label": "8"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-c.25",
+      "number": 25,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "angulos",
+      "prompt": "Um retângulo tem perímetro 34 cm. Seu comprimento é 7 cm maior que a largura. Qual é sua área?",
+      "answer": "60",
+      "value": 60.0,
+      "kind": "numeric",
+      "solution": "Soma dos lados=17. Com diferença 7, a largura é 5, o comprimento 12; área=60.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": "cm²",
+      "choices": [
+        {
+          "id": "A",
+          "label": "62"
+        },
+        {
+          "id": "B",
+          "label": "59"
+        },
+        {
+          "id": "C",
+          "label": "61"
+        },
+        {
+          "id": "D",
+          "label": "60"
+        },
+        {
+          "id": "E",
+          "label": "58"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.canguru-c.26",
+      "number": 26,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "circulo",
+      "prompt": "Um círculo tem raio 6. Retira-se dele um círculo interno de raio 3. Qual é a área restante dividida por π?",
+      "answer": "27",
+      "value": 27.0,
+      "kind": "numeric",
+      "solution": "Área restante=π(6)²−π(3)²=27π.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "25"
+        },
+        {
+          "id": "B",
+          "label": "26"
+        },
+        {
+          "id": "C",
+          "label": "29"
+        },
+        {
+          "id": "D",
+          "label": "28"
+        },
+        {
+          "id": "E",
+          "label": "27"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.canguru-c.27",
+      "number": 27,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "coordenadas",
+      "prompt": "Um retângulo tem lados 9 e 12. Uma cópia semelhante tem diagonal 30. Qual é a área da cópia?",
+      "answer": "432",
+      "value": 432.0,
+      "kind": "numeric",
+      "solution": "A diagonal original é 15; o fator linear é dois. Área original=108; a cópia tem área quatro vezes maior: 432.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "431"
+        },
+        {
+          "id": "B",
+          "label": "432"
+        },
+        {
+          "id": "C",
+          "label": "434"
+        },
+        {
+          "id": "D",
+          "label": "433"
+        },
+        {
+          "id": "E",
+          "label": "430"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-c.28",
+      "number": 28,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Num grupo de 36 pessoas, 20 usam A e 24 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 32. Interseção=20+24−32=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "14"
+        },
+        {
+          "id": "B",
+          "label": "12"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "13"
+        },
+        {
+          "id": "E",
+          "label": "11"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-c.29",
+      "number": 29,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    },
+    {
+      "topic": "dados",
+      "prompt": "Num grupo de 40 pessoas, 20 usam A e 28 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+      "answer": "12",
+      "value": 12.0,
+      "kind": "numeric",
+      "solution": "A união tem 36. Interseção=20+28−36=12.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "14"
+        },
+        {
+          "id": "B",
+          "label": "12"
+        },
+        {
+          "id": "C",
+          "label": "11"
+        },
+        {
+          "id": "D",
+          "label": "10"
+        },
+        {
+          "id": "E",
+          "label": "13"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.canguru-c.30",
+      "number": 30,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 5
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais)."
+}

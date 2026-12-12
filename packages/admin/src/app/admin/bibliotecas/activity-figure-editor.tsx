@@ -133,12 +133,16 @@ export function ActivityFigureEditor({
           disabled={disabled}
           onChange={(event) => {
             const kind = event.target.value
+            if (kind === 'illustration' && value?.kind === 'illustration') return
             onChange(kind === 'graph' || kind === 'nets' ? newFigure(kind) : undefined)
           }}
         >
           <option value="none">Sem figura</option>
           <option value="graph">Gráfico de coordenadas</option>
           <option value="nets">Arranjos de quadrados</option>
+          {value?.kind === 'illustration' ? (
+            <option value="illustration">Ilustração matemática importada</option>
+          ) : null}
         </Select>
       </Field>
       {value ? (
@@ -160,7 +164,12 @@ export function ActivityFigureEditor({
               onChange={(event) => onChange({ ...value, description: event.target.value })}
             />
           </Field>
-          {value.kind === 'graph' ? (
+          {value.kind === 'illustration' ? (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              O desenho matemático usa formas e rótulos, com descrição acessível. Edite o título e a
+              descrição aqui; a geometria é preservada ao salvar e exportar.
+            </p>
+          ) : value.kind === 'graph' ? (
             <>
               {(['x', 'y'] as const).map((axis) => (
                 <div key={axis} className="grid gap-3 sm:grid-cols-4">

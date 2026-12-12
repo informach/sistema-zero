@@ -1,0 +1,2384 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-canguru-s",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-canguru-s",
+    "title": "Avaliação reservada · Canguru S · 3º EM",
+    "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.canguru-s",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · Canguru S · 3º EM",
+        "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20",
+              "questao-21",
+              "questao-22",
+              "questao-23",
+              "questao-24",
+              "questao-25",
+              "questao-26",
+              "questao-27",
+              "questao-28",
+              "questao-29",
+              "questao-30"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-21",
+            "statement": "Questão 21: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-22",
+            "statement": "Questão 22: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-23",
+            "statement": "Questão 23: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-24",
+            "statement": "Questão 24: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-25",
+            "statement": "Questão 25: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-26",
+            "statement": "Questão 26: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-27",
+            "statement": "Questão 27: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-28",
+            "statement": "Questão 28: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-29",
+            "statement": "Questão 29: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-30",
+            "statement": "Questão 30: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Tempo de referência: 100 minutos. Responda às questões nesta tentativa. Nas objetivas, você pode marcar Deixar esta questão em branco. A correção aparece somente depois de encerrar o simulado inteiro. O tempo é uma orientação de aplicação; não há encerramento automático pelo relógio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Canguru S · 3º EM",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 100,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 10×10×10 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "94"
+                        },
+                        {
+                          "id": "b",
+                          "label": "97"
+                        },
+                        {
+                          "id": "c",
+                          "label": "96"
+                        },
+                        {
+                          "id": "d",
+                          "label": "98"
+                        },
+                        {
+                          "id": "e",
+                          "label": "95"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 8 posições cada. Total 96.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 8 posições cada. Total 96.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 8 posições cada. Total 96.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 8 posições cada. Total 96.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 8 posições cada. Total 96.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 8 posições cada. Total 96."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 8 posições cada. Total 96."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "espacial",
+                  "problemFamilyKey": "mo:espacial:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 11×11×11 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "108"
+                        },
+                        {
+                          "id": "b",
+                          "label": "106"
+                        },
+                        {
+                          "id": "c",
+                          "label": "109"
+                        },
+                        {
+                          "id": "d",
+                          "label": "110"
+                        },
+                        {
+                          "id": "e",
+                          "label": "107"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 9 posições cada. Total 108.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 9 posições cada. Total 108.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 9 posições cada. Total 108.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 9 posições cada. Total 108.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 9 posições cada. Total 108.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 9 posições cada. Total 108."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 9 posições cada. Total 108."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "analitica3d",
+                  "problemFamilyKey": "mo:analitica3d:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois lados de um triângulo medem 14 e 4 e formam ângulo de 30°. Um triângulo semelhante tem lados correspondentes três vezes maiores. Qual é a área do maior?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "126"
+                        },
+                        {
+                          "id": "b",
+                          "label": "127"
+                        },
+                        {
+                          "id": "c",
+                          "label": "128"
+                        },
+                        {
+                          "id": "d",
+                          "label": "125"
+                        },
+                        {
+                          "id": "e",
+                          "label": "124"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Área menor=(14)(4)sen30°/2=14. Fator de área=3²=9; área maior=126.",
+                        "b": "Área menor=(14)(4)sen30°/2=14. Fator de área=3²=9; área maior=126.",
+                        "c": "Área menor=(14)(4)sen30°/2=14. Fator de área=3²=9; área maior=126.",
+                        "d": "Área menor=(14)(4)sen30°/2=14. Fator de área=3²=9; área maior=126.",
+                        "e": "Área menor=(14)(4)sen30°/2=14. Fator de área=3²=9; área maior=126.",
+                        "blank": "Questão deixada em branco: zero ponto. Área menor=(14)(4)sen30°/2=14. Fator de área=3²=9; área maior=126."
+                      },
+                      "explanation": "Área menor=(14)(4)sen30°/2=14. Fator de área=3²=9; área maior=126."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "trigonometria",
+                  "problemFamilyKey": "mo:trigonometria:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Entre 13 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "273"
+                        },
+                        {
+                          "id": "b",
+                          "label": "274"
+                        },
+                        {
+                          "id": "c",
+                          "label": "275"
+                        },
+                        {
+                          "id": "d",
+                          "label": "276"
+                        },
+                        {
+                          "id": "e",
+                          "label": "277"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Total C(13,3)=286. Proibidas: as duas fixas e uma das outras 11. Restam 275.",
+                        "b": "Total C(13,3)=286. Proibidas: as duas fixas e uma das outras 11. Restam 275.",
+                        "c": "Total C(13,3)=286. Proibidas: as duas fixas e uma das outras 11. Restam 275.",
+                        "d": "Total C(13,3)=286. Proibidas: as duas fixas e uma das outras 11. Restam 275.",
+                        "e": "Total C(13,3)=286. Proibidas: as duas fixas e uma das outras 11. Restam 275.",
+                        "blank": "Questão deixada em branco: zero ponto. Total C(13,3)=286. Proibidas: as duas fixas e uma das outras 11. Restam 275."
+                      },
+                      "explanation": "Total C(13,3)=286. Proibidas: as duas fixas e uma das outras 11. Restam 275."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "combinatoria",
+                  "problemFamilyKey": "mo:combinatoria:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 8 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "797/2115"
+                        },
+                        {
+                          "id": "b",
+                          "label": "707/2115"
+                        },
+                        {
+                          "id": "c",
+                          "label": "662/2115"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16/45"
+                        },
+                        {
+                          "id": "e",
+                          "label": "842/2115"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "AB tem chance 8/10×2/9; BA tem a mesma chance. Some os casos disjuntos.",
+                        "b": "AB tem chance 8/10×2/9; BA tem a mesma chance. Some os casos disjuntos.",
+                        "c": "AB tem chance 8/10×2/9; BA tem a mesma chance. Some os casos disjuntos.",
+                        "d": "AB tem chance 8/10×2/9; BA tem a mesma chance. Some os casos disjuntos.",
+                        "e": "AB tem chance 8/10×2/9; BA tem a mesma chance. Some os casos disjuntos.",
+                        "blank": "Questão deixada em branco: zero ponto. AB tem chance 8/10×2/9; BA tem a mesma chance. Some os casos disjuntos."
+                      },
+                      "explanation": "AB tem chance 8/10×2/9; BA tem a mesma chance. Some os casos disjuntos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "condicional",
+                  "problemFamilyKey": "mo:condicional:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Se f(x)=2x+5, quanto vale f(3)?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "11"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Substituindo x=3: 2×3+5=11.",
+                        "b": "Substituindo x=3: 2×3+5=11.",
+                        "c": "Substituindo x=3: 2×3+5=11.",
+                        "d": "Substituindo x=3: 2×3+5=11.",
+                        "e": "Substituindo x=3: 2×3+5=11.",
+                        "blank": "Questão deixada em branco: zero ponto. Substituindo x=3: 2×3+5=11."
+                      },
+                      "explanation": "Substituindo x=3: 2×3+5=11."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "funcao",
+                  "problemFamilyKey": "mo:funcao:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para x real, qual é o menor valor de x²−20x+102?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "0"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Complete o quadrado: (x−10)²+2. O quadrado é não negativo e zera em x=10; mínimo 2.",
+                        "b": "Complete o quadrado: (x−10)²+2. O quadrado é não negativo e zera em x=10; mínimo 2.",
+                        "c": "Complete o quadrado: (x−10)²+2. O quadrado é não negativo e zera em x=10; mínimo 2.",
+                        "d": "Complete o quadrado: (x−10)²+2. O quadrado é não negativo e zera em x=10; mínimo 2.",
+                        "e": "Complete o quadrado: (x−10)²+2. O quadrado é não negativo e zera em x=10; mínimo 2.",
+                        "blank": "Questão deixada em branco: zero ponto. Complete o quadrado: (x−10)²+2. O quadrado é não negativo e zera em x=10; mínimo 2."
+                      },
+                      "explanation": "Complete o quadrado: (x−10)²+2. O quadrado é não negativo e zera em x=10; mínimo 2."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "polinomio",
+                  "problemFamilyKey": "mo:polinomio:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a8?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "381"
+                        },
+                        {
+                          "id": "b",
+                          "label": "384"
+                        },
+                        {
+                          "id": "c",
+                          "label": "382"
+                        },
+                        {
+                          "id": "d",
+                          "label": "383"
+                        },
+                        {
+                          "id": "e",
+                          "label": "385"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=8, vale 383.",
+                        "b": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=8, vale 383.",
+                        "c": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=8, vale 383.",
+                        "d": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=8, vale 383.",
+                        "e": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=8, vale 383.",
+                        "blank": "Questão deixada em branco: zero ponto. Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=8, vale 383."
+                      },
+                      "explanation": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=8, vale 383."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "recorrencia",
+                  "problemFamilyKey": "mo:recorrencia:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna contém 11 peças A, 13 peças B e 15 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "31"
+                        },
+                        {
+                          "id": "b",
+                          "label": "27"
+                        },
+                        {
+                          "id": "c",
+                          "label": "29"
+                        },
+                        {
+                          "id": "d",
+                          "label": "28"
+                        },
+                        {
+                          "id": "e",
+                          "label": "30"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Para evitar A, podem sair todas as B e C: 28. A retirada seguinte garante A e, por consequência, os três tipos. Com 28, ainda é possível faltar A.",
+                        "b": "Para evitar A, podem sair todas as B e C: 28. A retirada seguinte garante A e, por consequência, os três tipos. Com 28, ainda é possível faltar A.",
+                        "c": "Para evitar A, podem sair todas as B e C: 28. A retirada seguinte garante A e, por consequência, os três tipos. Com 28, ainda é possível faltar A.",
+                        "d": "Para evitar A, podem sair todas as B e C: 28. A retirada seguinte garante A e, por consequência, os três tipos. Com 28, ainda é possível faltar A.",
+                        "e": "Para evitar A, podem sair todas as B e C: 28. A retirada seguinte garante A e, por consequência, os três tipos. Com 28, ainda é possível faltar A.",
+                        "blank": "Questão deixada em branco: zero ponto. Para evitar A, podem sair todas as B e C: 28. A retirada seguinte garante A e, por consequência, os três tipos. Com 28, ainda é possível faltar A."
+                      },
+                      "explanation": "Para evitar A, podem sair todas as B e C: 28. A retirada seguinte garante A e, por consequência, os três tipos. Com 28, ainda é possível faltar A."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 121 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "7"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 12×12×12 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "118"
+                        },
+                        {
+                          "id": "b",
+                          "label": "121"
+                        },
+                        {
+                          "id": "c",
+                          "label": "122"
+                        },
+                        {
+                          "id": "d",
+                          "label": "119"
+                        },
+                        {
+                          "id": "e",
+                          "label": "120"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 10 posições cada. Total 120.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 10 posições cada. Total 120.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 10 posições cada. Total 120.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 10 posições cada. Total 120.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 10 posições cada. Total 120.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 10 posições cada. Total 120."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 10 posições cada. Total 120."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "espacial",
+                  "problemFamilyKey": "mo:espacial:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 13×13×13 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "133"
+                        },
+                        {
+                          "id": "b",
+                          "label": "132"
+                        },
+                        {
+                          "id": "c",
+                          "label": "130"
+                        },
+                        {
+                          "id": "d",
+                          "label": "134"
+                        },
+                        {
+                          "id": "e",
+                          "label": "131"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 11 posições cada. Total 132.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 11 posições cada. Total 132.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 11 posições cada. Total 132.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 11 posições cada. Total 132.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 11 posições cada. Total 132.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 11 posições cada. Total 132."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 11 posições cada. Total 132."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "analitica3d",
+                  "problemFamilyKey": "mo:analitica3d:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um triângulo tem lados 4 e 12 formando ângulo de 30°. Qual é a área?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "11"
+                        },
+                        {
+                          "id": "b",
+                          "label": "14"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "13"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "A=ab·senθ/2; aqui (4)×(12)×(1/2)/2=12.",
+                        "b": "A=ab·senθ/2; aqui (4)×(12)×(1/2)/2=12.",
+                        "c": "A=ab·senθ/2; aqui (4)×(12)×(1/2)/2=12.",
+                        "d": "A=ab·senθ/2; aqui (4)×(12)×(1/2)/2=12.",
+                        "e": "A=ab·senθ/2; aqui (4)×(12)×(1/2)/2=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A=ab·senθ/2; aqui (4)×(12)×(1/2)/2=12."
+                      },
+                      "explanation": "A=ab·senθ/2; aqui (4)×(12)×(1/2)/2=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "trigonometria",
+                  "problemFamilyKey": "mo:trigonometria:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Entre 14 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "352"
+                        },
+                        {
+                          "id": "b",
+                          "label": "350"
+                        },
+                        {
+                          "id": "c",
+                          "label": "354"
+                        },
+                        {
+                          "id": "d",
+                          "label": "353"
+                        },
+                        {
+                          "id": "e",
+                          "label": "351"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Total C(14,3)=364. Proibidas: as duas fixas e uma das outras 12. Restam 352.",
+                        "b": "Total C(14,3)=364. Proibidas: as duas fixas e uma das outras 12. Restam 352.",
+                        "c": "Total C(14,3)=364. Proibidas: as duas fixas e uma das outras 12. Restam 352.",
+                        "d": "Total C(14,3)=364. Proibidas: as duas fixas e uma das outras 12. Restam 352.",
+                        "e": "Total C(14,3)=364. Proibidas: as duas fixas e uma das outras 12. Restam 352.",
+                        "blank": "Questão deixada em branco: zero ponto. Total C(14,3)=364. Proibidas: as duas fixas e uma das outras 12. Restam 352."
+                      },
+                      "explanation": "Total C(14,3)=364. Proibidas: as duas fixas e uma das outras 12. Restam 352."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "combinatoria",
+                  "problemFamilyKey": "mo:combinatoria:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 9 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1081/3135"
+                        },
+                        {
+                          "id": "b",
+                          "label": "916/3135"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1136/3135"
+                        },
+                        {
+                          "id": "d",
+                          "label": "18/55"
+                        },
+                        {
+                          "id": "e",
+                          "label": "971/3135"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "AB tem chance 9/11×2/10; BA tem a mesma chance. Some os casos disjuntos.",
+                        "b": "AB tem chance 9/11×2/10; BA tem a mesma chance. Some os casos disjuntos.",
+                        "c": "AB tem chance 9/11×2/10; BA tem a mesma chance. Some os casos disjuntos.",
+                        "d": "AB tem chance 9/11×2/10; BA tem a mesma chance. Some os casos disjuntos.",
+                        "e": "AB tem chance 9/11×2/10; BA tem a mesma chance. Some os casos disjuntos.",
+                        "blank": "Questão deixada em branco: zero ponto. AB tem chance 9/11×2/10; BA tem a mesma chance. Some os casos disjuntos."
+                      },
+                      "explanation": "AB tem chance 9/11×2/10; BA tem a mesma chance. Some os casos disjuntos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "condicional",
+                  "problemFamilyKey": "mo:condicional:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As regras f(x)=2x+2 e g(x)=x+5 têm a mesma saída para qual x?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "2x+2=x+5; x=3.",
+                        "b": "2x+2=x+5; x=3.",
+                        "c": "2x+2=x+5; x=3.",
+                        "d": "2x+2=x+5; x=3.",
+                        "e": "2x+2=x+5; x=3.",
+                        "blank": "Questão deixada em branco: zero ponto. 2x+2=x+5; x=3."
+                      },
+                      "explanation": "2x+2=x+5; x=3."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "funcao",
+                  "problemFamilyKey": "mo:funcao:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o resto de x³+3x+4 na divisão por x−2?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "17"
+                        },
+                        {
+                          "id": "b",
+                          "label": "18"
+                        },
+                        {
+                          "id": "c",
+                          "label": "16"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20"
+                        },
+                        {
+                          "id": "e",
+                          "label": "19"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Pelo teorema do resto, P(2)=8+6+4=18.",
+                        "b": "Pelo teorema do resto, P(2)=8+6+4=18.",
+                        "c": "Pelo teorema do resto, P(2)=8+6+4=18.",
+                        "d": "Pelo teorema do resto, P(2)=8+6+4=18.",
+                        "e": "Pelo teorema do resto, P(2)=8+6+4=18.",
+                        "blank": "Questão deixada em branco: zero ponto. Pelo teorema do resto, P(2)=8+6+4=18."
+                      },
+                      "explanation": "Pelo teorema do resto, P(2)=8+6+4=18."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "polinomio",
+                  "problemFamilyKey": "mo:polinomio:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a9?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "766"
+                        },
+                        {
+                          "id": "b",
+                          "label": "765"
+                        },
+                        {
+                          "id": "c",
+                          "label": "769"
+                        },
+                        {
+                          "id": "d",
+                          "label": "768"
+                        },
+                        {
+                          "id": "e",
+                          "label": "767"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=9, vale 767.",
+                        "b": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=9, vale 767.",
+                        "c": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=9, vale 767.",
+                        "d": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=9, vale 767.",
+                        "e": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=9, vale 767.",
+                        "blank": "Questão deixada em branco: zero ponto. Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=9, vale 767."
+                      },
+                      "explanation": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=9, vale 767."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "recorrencia",
+                  "problemFamilyKey": "mo:recorrencia:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna contém 12 peças A, 14 peças B e 16 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "29"
+                        },
+                        {
+                          "id": "b",
+                          "label": "33"
+                        },
+                        {
+                          "id": "c",
+                          "label": "32"
+                        },
+                        {
+                          "id": "d",
+                          "label": "30"
+                        },
+                        {
+                          "id": "e",
+                          "label": "31"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Para evitar A, podem sair todas as B e C: 30. A retirada seguinte garante A e, por consequência, os três tipos. Com 30, ainda é possível faltar A.",
+                        "b": "Para evitar A, podem sair todas as B e C: 30. A retirada seguinte garante A e, por consequência, os três tipos. Com 30, ainda é possível faltar A.",
+                        "c": "Para evitar A, podem sair todas as B e C: 30. A retirada seguinte garante A e, por consequência, os três tipos. Com 30, ainda é possível faltar A.",
+                        "d": "Para evitar A, podem sair todas as B e C: 30. A retirada seguinte garante A e, por consequência, os três tipos. Com 30, ainda é possível faltar A.",
+                        "e": "Para evitar A, podem sair todas as B e C: 30. A retirada seguinte garante A e, por consequência, os três tipos. Com 30, ainda é possível faltar A.",
+                        "blank": "Questão deixada em branco: zero ponto. Para evitar A, podem sair todas as B e C: 30. A retirada seguinte garante A e, por consequência, os três tipos. Com 30, ainda é possível faltar A."
+                      },
+                      "explanation": "Para evitar A, podem sair todas as B e C: 30. A retirada seguinte garante A e, por consequência, os três tipos. Com 30, ainda é possível faltar A."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 122 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              },
+              {
+                "key": "questao-21",
+                "title": "Questão 21",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 5×5×5 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "36"
+                        },
+                        {
+                          "id": "b",
+                          "label": "34"
+                        },
+                        {
+                          "id": "c",
+                          "label": "38"
+                        },
+                        {
+                          "id": "d",
+                          "label": "35"
+                        },
+                        {
+                          "id": "e",
+                          "label": "37"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 3 posições cada. Total 36.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 3 posições cada. Total 36.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 3 posições cada. Total 36.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 3 posições cada. Total 36.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 3 posições cada. Total 36.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 3 posições cada. Total 36."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 3 posições cada. Total 36."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "espacial",
+                  "problemFamilyKey": "mo:espacial:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.21"
+                },
+                "criterionKeys": ["questao-21"],
+                "assets": []
+              },
+              {
+                "key": "questao-22",
+                "title": "Questão 22",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo 6×6×6 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "47"
+                        },
+                        {
+                          "id": "b",
+                          "label": "49"
+                        },
+                        {
+                          "id": "c",
+                          "label": "46"
+                        },
+                        {
+                          "id": "d",
+                          "label": "50"
+                        },
+                        {
+                          "id": "e",
+                          "label": "48"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 4 posições cada. Total 48.",
+                        "b": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 4 posições cada. Total 48.",
+                        "c": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 4 posições cada. Total 48.",
+                        "d": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 4 posições cada. Total 48.",
+                        "e": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 4 posições cada. Total 48.",
+                        "blank": "Questão deixada em branco: zero ponto. Precisam estar nas arestas, excluindo vértices: 12 arestas com 4 posições cada. Total 48."
+                      },
+                      "explanation": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 4 posições cada. Total 48."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "analitica3d",
+                  "problemFamilyKey": "mo:analitica3d:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.22"
+                },
+                "criterionKeys": ["questao-22"],
+                "assets": []
+              },
+              {
+                "key": "questao-23",
+                "title": "Questão 23",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois lados de um triângulo medem 6 e 4 e formam ângulo de 30°. Um triângulo semelhante tem lados correspondentes três vezes maiores. Qual é a área do maior?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "52"
+                        },
+                        {
+                          "id": "b",
+                          "label": "53"
+                        },
+                        {
+                          "id": "c",
+                          "label": "54"
+                        },
+                        {
+                          "id": "d",
+                          "label": "56"
+                        },
+                        {
+                          "id": "e",
+                          "label": "55"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Área menor=(6)(4)sen30°/2=6. Fator de área=3²=9; área maior=54.",
+                        "b": "Área menor=(6)(4)sen30°/2=6. Fator de área=3²=9; área maior=54.",
+                        "c": "Área menor=(6)(4)sen30°/2=6. Fator de área=3²=9; área maior=54.",
+                        "d": "Área menor=(6)(4)sen30°/2=6. Fator de área=3²=9; área maior=54.",
+                        "e": "Área menor=(6)(4)sen30°/2=6. Fator de área=3²=9; área maior=54.",
+                        "blank": "Questão deixada em branco: zero ponto. Área menor=(6)(4)sen30°/2=6. Fator de área=3²=9; área maior=54."
+                      },
+                      "explanation": "Área menor=(6)(4)sen30°/2=6. Fator de área=3²=9; área maior=54."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "trigonometria",
+                  "problemFamilyKey": "mo:trigonometria:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.23"
+                },
+                "criterionKeys": ["questao-23"],
+                "assets": []
+              },
+              {
+                "key": "questao-24",
+                "title": "Questão 24",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Entre 8 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "52"
+                        },
+                        {
+                          "id": "b",
+                          "label": "48"
+                        },
+                        {
+                          "id": "c",
+                          "label": "50"
+                        },
+                        {
+                          "id": "d",
+                          "label": "49"
+                        },
+                        {
+                          "id": "e",
+                          "label": "51"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Total C(8,3)=56. Proibidas: as duas fixas e uma das outras 6. Restam 50.",
+                        "b": "Total C(8,3)=56. Proibidas: as duas fixas e uma das outras 6. Restam 50.",
+                        "c": "Total C(8,3)=56. Proibidas: as duas fixas e uma das outras 6. Restam 50.",
+                        "d": "Total C(8,3)=56. Proibidas: as duas fixas e uma das outras 6. Restam 50.",
+                        "e": "Total C(8,3)=56. Proibidas: as duas fixas e uma das outras 6. Restam 50.",
+                        "blank": "Questão deixada em branco: zero ponto. Total C(8,3)=56. Proibidas: as duas fixas e uma das outras 6. Restam 50."
+                      },
+                      "explanation": "Total C(8,3)=56. Proibidas: as duas fixas e uma das outras 6. Restam 50."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "combinatoria",
+                  "problemFamilyKey": "mo:combinatoria:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.24"
+                },
+                "criterionKeys": ["questao-24"],
+                "assets": []
+              },
+              {
+                "key": "questao-25",
+                "title": "Questão 25",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 4 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "166/255"
+                        },
+                        {
+                          "id": "b",
+                          "label": "121/255"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8/15"
+                        },
+                        {
+                          "id": "d",
+                          "label": "151/255"
+                        },
+                        {
+                          "id": "e",
+                          "label": "106/255"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "AB tem chance 4/6×2/5; BA tem a mesma chance. Some os casos disjuntos.",
+                        "b": "AB tem chance 4/6×2/5; BA tem a mesma chance. Some os casos disjuntos.",
+                        "c": "AB tem chance 4/6×2/5; BA tem a mesma chance. Some os casos disjuntos.",
+                        "d": "AB tem chance 4/6×2/5; BA tem a mesma chance. Some os casos disjuntos.",
+                        "e": "AB tem chance 4/6×2/5; BA tem a mesma chance. Some os casos disjuntos.",
+                        "blank": "Questão deixada em branco: zero ponto. AB tem chance 4/6×2/5; BA tem a mesma chance. Some os casos disjuntos."
+                      },
+                      "explanation": "AB tem chance 4/6×2/5; BA tem a mesma chance. Some os casos disjuntos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "condicional",
+                  "problemFamilyKey": "mo:condicional:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.25"
+                },
+                "criterionKeys": ["questao-25"],
+                "assets": []
+              },
+              {
+                "key": "questao-26",
+                "title": "Questão 26",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para x real, qual é o menor valor de x²−22x+123?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "0"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Complete o quadrado: (x−11)²+2. O quadrado é não negativo e zera em x=11; mínimo 2.",
+                        "b": "Complete o quadrado: (x−11)²+2. O quadrado é não negativo e zera em x=11; mínimo 2.",
+                        "c": "Complete o quadrado: (x−11)²+2. O quadrado é não negativo e zera em x=11; mínimo 2.",
+                        "d": "Complete o quadrado: (x−11)²+2. O quadrado é não negativo e zera em x=11; mínimo 2.",
+                        "e": "Complete o quadrado: (x−11)²+2. O quadrado é não negativo e zera em x=11; mínimo 2.",
+                        "blank": "Questão deixada em branco: zero ponto. Complete o quadrado: (x−11)²+2. O quadrado é não negativo e zera em x=11; mínimo 2."
+                      },
+                      "explanation": "Complete o quadrado: (x−11)²+2. O quadrado é não negativo e zera em x=11; mínimo 2."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "funcao",
+                  "problemFamilyKey": "mo:funcao:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.26"
+                },
+                "criterionKeys": ["questao-26"],
+                "assets": []
+              },
+              {
+                "key": "questao-27",
+                "title": "Questão 27",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para x real, qual é o menor valor de x²−24x+146?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "0"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Complete o quadrado: (x−12)²+2. O quadrado é não negativo e zera em x=12; mínimo 2.",
+                        "b": "Complete o quadrado: (x−12)²+2. O quadrado é não negativo e zera em x=12; mínimo 2.",
+                        "c": "Complete o quadrado: (x−12)²+2. O quadrado é não negativo e zera em x=12; mínimo 2.",
+                        "d": "Complete o quadrado: (x−12)²+2. O quadrado é não negativo e zera em x=12; mínimo 2.",
+                        "e": "Complete o quadrado: (x−12)²+2. O quadrado é não negativo e zera em x=12; mínimo 2.",
+                        "blank": "Questão deixada em branco: zero ponto. Complete o quadrado: (x−12)²+2. O quadrado é não negativo e zera em x=12; mínimo 2."
+                      },
+                      "explanation": "Complete o quadrado: (x−12)²+2. O quadrado é não negativo e zera em x=12; mínimo 2."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "polinomio",
+                  "problemFamilyKey": "mo:polinomio:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.27"
+                },
+                "criterionKeys": ["questao-27"],
+                "assets": []
+              },
+              {
+                "key": "questao-28",
+                "title": "Questão 28",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a10?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1535"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1536"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1533"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1537"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1534"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=10, vale 1535.",
+                        "b": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=10, vale 1535.",
+                        "c": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=10, vale 1535.",
+                        "d": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=10, vale 1535.",
+                        "e": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=10, vale 1535.",
+                        "blank": "Questão deixada em branco: zero ponto. Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=10, vale 1535."
+                      },
+                      "explanation": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=10, vale 1535."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "recorrencia",
+                  "problemFamilyKey": "mo:recorrencia:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.28"
+                },
+                "criterionKeys": ["questao-28"],
+                "assets": []
+              },
+              {
+                "key": "questao-29",
+                "title": "Questão 29",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna contém 5 peças A, 7 peças B e 9 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "19"
+                        },
+                        {
+                          "id": "b",
+                          "label": "16"
+                        },
+                        {
+                          "id": "c",
+                          "label": "17"
+                        },
+                        {
+                          "id": "d",
+                          "label": "18"
+                        },
+                        {
+                          "id": "e",
+                          "label": "15"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Para evitar A, podem sair todas as B e C: 16. A retirada seguinte garante A e, por consequência, os três tipos. Com 16, ainda é possível faltar A.",
+                        "b": "Para evitar A, podem sair todas as B e C: 16. A retirada seguinte garante A e, por consequência, os três tipos. Com 16, ainda é possível faltar A.",
+                        "c": "Para evitar A, podem sair todas as B e C: 16. A retirada seguinte garante A e, por consequência, os três tipos. Com 16, ainda é possível faltar A.",
+                        "d": "Para evitar A, podem sair todas as B e C: 16. A retirada seguinte garante A e, por consequência, os três tipos. Com 16, ainda é possível faltar A.",
+                        "e": "Para evitar A, podem sair todas as B e C: 16. A retirada seguinte garante A e, por consequência, os três tipos. Com 16, ainda é possível faltar A.",
+                        "blank": "Questão deixada em branco: zero ponto. Para evitar A, podem sair todas as B e C: 16. A retirada seguinte garante A e, por consequência, os três tipos. Com 16, ainda é possível faltar A."
+                      },
+                      "explanation": "Para evitar A, podem sair todas as B e C: 16. A retirada seguinte garante A e, por consequência, os três tipos. Com 16, ainda é possível faltar A."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.29"
+                },
+                "criterionKeys": ["questao-29"],
+                "assets": []
+              },
+              {
+                "key": "questao-30",
+                "title": "Questão 30",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 123 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.30"
+                },
+                "criterionKeys": ["questao-30"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Espacial",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.canguru-s",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "espacial",
+            "analitica3d",
+            "trigonometria",
+            "combinatoria",
+            "condicional",
+            "funcao",
+            "polinomio",
+            "recorrencia",
+            "gavetas",
+            "divisibilidade"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

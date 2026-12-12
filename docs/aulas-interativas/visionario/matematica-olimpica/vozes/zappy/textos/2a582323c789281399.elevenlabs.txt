@@ -1,0 +1,1 @@
+[engaging, conversational voice] Numa operação, dois inteiros a e b são trocados por a mais 1 e b menos 1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável.

@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Uma figura fornece relações, não somente uma aparência. Marque ângulos retos, lados iguais e paralelismo apenas quando forem dados ou demonstrados. Ângulos opostos pelo vértice são iguais; em um triângulo plano, a soma interna é cento e oitenta graus. Triângulos com a mesma altura têm áreas proporcionais às bases; a área é base vezes altura perpendicular dividida por dois. Ao decompor uma figura, preserve áreas e procure regiões comuns que possam ser canceladas. Em círculos, distinga raio, diâmetro, comprimento da circunferência e área. O comprimento é dois pi vezes o raio; a área é pi vezes o quadrado do raio. Setores correspondem a frações da volta completa. Antes da conta, identifique quais relações justificam a fórmula escolhida.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Explicite domínio, dados e conclusão desejada antes de escolher um método. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A soma dos dois é 90°; 180° menos 90° é igual a 90°. Identifique quais transformações preservaram as condições do problema. Compare outro caso: Num triângulo, dois ângulos medem 47° e 68°. Quanto mede o terceiro, em graus? Pause para tentar. Ao continuar, confira: 180 menos 47 menos 68 é igual a 65.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Identifique os dados, a condição e a pergunta antes de decidir. Qual é a área dividida por pi de um círculo de raio 6? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A é igual a pi r ao quadrado é igual a 36 pi . Compare com a resolução e examine o papel de cada hipótese. Compare outro caso: Dois triângulos são semelhantes com razão 3. Se a área do menor é 8, qual é a área do maior? Pause para tentar. Ao continuar, confira: Áreas escalam pelo quadrado da razão: 8 vezes 9 é igual a 72.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Procure uma representação alternativa ou uma maneira de conferir o resultado. Marque a superfície contada e explique a unidade quadrada. De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Compare o alcance dos métodos; uma representação numérica ou gráfica não substitui toda demonstração. Compare outro caso: Um triângulo tem vértices (0, 0), (6, 0) e (2, 5). Qual é a sua área? Pause para tentar. Ao continuar, confira: Base 6 sobre o eixo x, altura 5: 6 vezes 5 dividido por 2 é igual a 15.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer. Identifique os dados, a condição e a pergunta antes de decidir. Um polígono regular tem 5 lados. Quanto mede a soma dos ângulos internos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. De um vértice, dividimos em 3 triângulos: 540°. Registre o limite da conclusão e o que precisaria ser provado para ampliá-la. Compare outro caso: Um círculo tem área 36 pi . Qual é o seu raio? Pause para tentar. Ao continuar, confira: pi r ao quadrado é igual a 36 pi dá r é igual a 6.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma demonstração ou uma refutação, de acordo com a pergunta. Identifique os dados, a condição e a pergunta antes de decidir. O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Comprimento dobra: 2 pi ·2r é igual a 2(2 pi r). Área quadruplica: pi (2r) ao quadrado é igual a 4 pi r ao quadrado. Confira o argumento completo, inclusive domínio e casos especiais, e selecione outro contexto para aplicar a ideia. Compare outro caso: Para provar que os ângulos da base de um triângulo isósceles são iguais, traça-se a bissetriz do ângulo do vértice e usa-se: Pause para tentar. Ao continuar, confira: Lados iguais, ângulo bissectado igual, lado comum: LAL.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Usar um lado inclinado como altura sem verificar perpendicularidade ou concluir igualdade de medidas só pela aparência. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-03-formas-e-posicoes",
+  "title": "Reconhecer formas em qualquer posição",
+  "blocks": [
+    {
+      "key": "video-3-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-3-ideia-1",
+      "plannedVideo": "Título: Lados e cantos\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-3-ideia-2",
+      "plannedVideo": "Título: Sólidos à nossa volta\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-3-ideia-3",
+      "plannedVideo": "Título: Direita, esquerda e entre\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-3-ideia-4",
+      "plannedVideo": "Título: Caminhos na malha\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-3-ideia-5",
+      "plannedVideo": "Título: Montar e ver\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-3-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "18.0"
+              },
+              {
+                "id": "b",
+                "label": "19.0"
+              },
+              {
+                "id": "c",
+                "label": "15.0"
+              },
+              {
+                "id": "d",
+                "label": "16.0"
+              },
+              {
+                "id": "e",
+                "label": "17.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "Somando as alturas: 4+5+6=15."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Lados e cantos",
+      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Sólidos à nossa volta",
+      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Direita, esquerda e entre",
+      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Caminhos na malha",
+      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Montar e ver",
+      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-3-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-3-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

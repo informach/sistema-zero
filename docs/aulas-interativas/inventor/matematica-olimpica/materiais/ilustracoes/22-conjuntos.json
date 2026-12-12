@@ -1,0 +1,100 @@
+{
+  "kind": "illustration",
+  "title": "Contar a parte comum uma vez",
+  "description": "Dois conjuntos em aros sobrepostos. Somente A contém quatro objetos; a interseção contém dois; somente B contém três.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "circle",
+      "center": [310, 210],
+      "radius": 145,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [500, 210],
+      "radius": 145,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [230, 160],
+      "radius": 12,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [290, 160],
+      "radius": 12,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [230, 220],
+      "radius": 12,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [290, 220],
+      "radius": 12,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [400, 180],
+      "radius": 12,
+      "color": "violet",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [400, 240],
+      "radius": 12,
+      "color": "violet",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [550, 160],
+      "radius": 12,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [550, 215],
+      "radius": 12,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [550, 270],
+      "radius": 12,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [190, 65],
+      "text": "A",
+      "size": 32,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [600, 65],
+      "text": "B",
+      "size": 32,
+      "color": "ink"
+    }
+  ]
+}

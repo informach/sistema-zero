@@ -1,0 +1,62 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador-educadores",
+  "lessonSlug": "educacao-financeira-realizador-educadores-aula-13",
+  "title": "Resultados e datas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Ganhar reais e ganhar poder de compra\n\nCalcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Comparar valores em datas diferentes\n\nOrganizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a13-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Ganhar reais e ganhar poder de compra",
+      "objective": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Comparar valores em datas diferentes",
+      "objective": "Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2947 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-explorador-avaliacao",
+  "contentVersion": 2,
+  "library": {
+    "slug": "educacao-financeira-explorador-avaliacao",
+    "title": "Educação financeira • explorador • revisão final",
+    "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "educacao-financeira-explorador-avaliacao",
+      "contentVersion": 2,
+      "content": {
+        "title": "Revisão final de educação financeira",
+        "description": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+            "criterionKeys": [
+              "criterio-1",
+              "criterio-2",
+              "criterio-3",
+              "criterio-4",
+              "criterio-5",
+              "criterio-6",
+              "criterio-7",
+              "criterio-8",
+              "criterio-9",
+              "criterio-10",
+              "criterio-11",
+              "criterio-12",
+              "criterio-13",
+              "criterio-14",
+              "criterio-15"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "criterio-1",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-2",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-3",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-4",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 4.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-5",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 5.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-6",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 6.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-7",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 7.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-8",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 8.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-9",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 9.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-10",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 10.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-11",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 11.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-12",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 12.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-13",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 13.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-14",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 14.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "criterio-15",
+            "statement": "Conferir a resposta e a relação com os dados da etapa 15.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+        ],
+        "professionalGuidance": [
+          "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
+          "BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes."
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "ageBand": "explorador",
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Revisão editorial por faixa: Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+              "objective": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+              "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
+              "supports": [
+                "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+                "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "educacao-financeira-explorador-avaliacao",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos."
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-explorador"],
+          "stage": "assessment"
+        },
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Praticar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 60,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa troca direta, uma pessoa não quer o objeto oferecido pela outra. Que uso do dinheiro pode ajudar?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Numa troca direta, uma pessoa não quer o objeto oferecido pela outra. Que uso do dinheiro pode ajudar?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Criar qualquer produto desejado."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Receber um valor e usá-lo para comprar o que precisa."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Fazer todos desejarem o mesmo objeto."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Garantir que todos os preços serão iguais."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Impedir qualquer comparação de preços."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                        "opcao-2": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                        "opcao-3": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                        "opcao-4": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                        "opcao-5": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q01",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma conta desenhada tem 18 reais. Um Pix de 7 reais foi enviado, sem outros movimentos. O que aconteceu?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Uma conta desenhada tem 18 reais. Um Pix de 7 reais foi enviado, sem outros movimentos. O que aconteceu?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O saldo passou a 11 reais."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A transferência foi um rendimento."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Pix criou mais 7 reais na conta de quem pagou."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O saldo continua 18 porque foi pagamento digital."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O saldo passou a 25 reais."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "O pagamento movimentou 7 do saldo:18−7=11.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O pagamento movimentou 7 do saldo:18−7=11.",
+                        "opcao-2": "O pagamento movimentou 7 do saldo:18−7=11.",
+                        "opcao-3": "O pagamento movimentou 7 do saldo:18−7=11.",
+                        "opcao-4": "O pagamento movimentou 7 do saldo:18−7=11.",
+                        "opcao-5": "O pagamento movimentou 7 do saldo:18−7=11."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q02",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A personagem recebeu 24 reais e usou 9 para um item e 5 para outro. Quanto ficou?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A personagem recebeu 24 reais e usou 9 para um item e 5 para outro. Quanto ficou?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 24,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 14,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 10,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 19,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 38,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                        "opcao-2": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                        "opcao-3": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                        "opcao-4": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                        "opcao-5": "Some as saídas:9+5=14. Saldo:24−14=10."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q03",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A mesma cesta custava 20 reais e agora custa 25. Se a personagem continua com 20 reais, o que esta comparação mostra?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A mesma cesta custava 20 reais e agora custa 25. Se a personagem continua com 20 reais, o que esta comparação mostra?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Seu poder de compra aumentou."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Ela já não consegue comprar a mesma cesta inteira."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todos os preços da economia aumentaram exatamente igual."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O preço da cesta diminuiu."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O dinheiro disponível passou a 25 automaticamente."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                        "opcao-2": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                        "opcao-3": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                        "opcao-4": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                        "opcao-5": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q04",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois itens iguais custam 18 reais juntos na loja A. Na loja B, uma unidade custa 10 reais. Comprando os dois de que precisa, quantos reais a personagem economiza em A?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Dois itens iguais custam 18 reais juntos na loja A. Na loja B, uma unidade custa 10 reais. Comprando os dois de que precisa, quantos reais a personagem economiza em A?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 9,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 18,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 1,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 2,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 10,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                        "opcao-2": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                        "opcao-3": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                        "opcao-4": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                        "opcao-5": "Em B, os dois custam 20; em A,18. A diferença é 2."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q05",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma sequência já calculada mostra 100→110→121, sem depósitos novos. Qual explicação corresponde à segunda passagem?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Uma sequência já calculada mostra 100→110→121, sem depósitos novos. Qual explicação corresponde à segunda passagem?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O segundo acréscimo foi necessariamente um depósito de 11."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O segundo acréscimo foi calculado sobre 110."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todo saldo acima de 100 precisa resultar de um presente."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Não houve nenhum acréscimo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A base continuou 100 e o acréscimo foi sempre 10."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                        "opcao-2": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                        "opcao-3": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                        "opcao-4": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                        "opcao-5": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q06",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Situação 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 30 reais. Um compromisso já usa 12. Uma nova compra custa 20. Quanto falta para cumprir os dois sem nova entrada?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Há 30 reais. Um compromisso já usa 12. Uma nova compra custa 20. Quanto falta para cumprir os dois sem nova entrada?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 10,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 8,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 2,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 18,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 0,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                        "opcao-2": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                        "opcao-3": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                        "opcao-4": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                        "opcao-5": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-7"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q07",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Situação 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A meta era 36 reais. Já havia 12 e o plano era guardar 6 por rodada. Antes de começar, o preço foi para 42. Quantas novas rodadas serão necessárias, sem rendimento?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A meta era 36 reais. Já havia 12 e o plano era guardar 6 por rodada. Antes de começar, o preço foi para 42. Quantas novas rodadas serão necessárias, sem rendimento?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "4 rodadas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "7 rodadas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "6 rodadas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "5 rodadas"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "3 rodadas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                        "opcao-2": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                        "opcao-3": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                        "opcao-4": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                        "opcao-5": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-8"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q08",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Situação 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma aplicação informa uma regra de pagamento ao contratar. Isso permite afirmar que nada pode dar errado?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Uma aplicação informa uma regra de pagamento ao contratar. Isso permite afirmar que nada pode dar errado?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim; não é necessário saber quem deve pagar."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Sim; qualquer regra significa ganho sem risco."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Não; conhecer a regra não elimina todos os riscos."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Sim; renda fixa significa preço que nunca muda."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Sim; qualquer prazo atende a qualquer objetivo."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                        "opcao-2": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                        "opcao-3": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                        "opcao-4": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                        "opcao-5": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-9"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Situação 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num título público federal, a pessoa empresta recursos. Quem assume o compromisso?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Num título público federal, a pessoa empresta recursos. Quem assume o compromisso?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O índice de inflação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A personagem que já emprestou."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Tesouro Nacional."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O brinquedo que será comprado."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O saldo do cartão."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O título é um compromisso do emissor público; não é participação societária.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O título é um compromisso do emissor público; não é participação societária.",
+                        "opcao-2": "O título é um compromisso do emissor público; não é participação societária.",
+                        "opcao-3": "O título é um compromisso do emissor público; não é participação societária.",
+                        "opcao-4": "O título é um compromisso do emissor público; não é participação societária.",
+                        "opcao-5": "O título é um compromisso do emissor público; não é participação societária."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-10"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q10",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Situação 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cartão descreve CDB. Outro descreve debênture. Qual ligação de emissor está correta?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Um cartão descreve CDB. Outro descreve debênture. Qual ligação de emissor está correta?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Os dois são sempre ações."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "CDB: banco; debênture: Tesouro Nacional."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "CDB: empresa não financeira; debênture: índice de preços."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "CDB: banco; debênture: empresa emissora."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "CDB: Tesouro Nacional; debênture: banco emissor."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                        "opcao-2": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                        "opcao-3": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                        "opcao-4": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                        "opcao-5": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-11"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q11",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Situação 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O dinheiro será usado amanhã. A permite acesso nas condições necessárias; B só após 90 dias e promete mais retorno. Qual atende à necessidade de amanhã?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O dinheiro será usado amanhã. A permite acesso nas condições necessárias; B só após 90 dias e promete mais retorno. Qual atende à necessidade de amanhã?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As duas, independentemente do prazo."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Nenhuma decisão precisa considerar a data de uso."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "B, porque uma taxa maior substitui o acesso."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A, porque o prazo de acesso é compatível."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "B, porque o rendimento maior permite ignorar a data de uso."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                        "opcao-2": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                        "opcao-3": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                        "opcao-4": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                        "opcao-5": "A aplicação B não atende ao prazo informado; não basta olhar o retorno."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-12"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q12",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Situação 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma vitrine reúne produtos diferentes. A personagem afirma que todos têm a mesma proteção só porque estão no mesmo aplicativo. O que falta verificar?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Uma vitrine reúne produtos diferentes. A personagem afirma que todos têm a mesma proteção só porque estão no mesmo aplicativo. O que falta verificar?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Somente o prazo de vencimento."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Produto, emissor e regras de cobertura."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Nada; a proteção é sempre igual."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Somente a maior taxa anunciada."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Somente a taxa de rendimento."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O canal de venda não determina a cobertura de todos os produtos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O canal de venda não determina a cobertura de todos os produtos.",
+                        "opcao-2": "O canal de venda não determina a cobertura de todos os produtos.",
+                        "opcao-3": "O canal de venda não determina a cobertura de todos os produtos.",
+                        "opcao-4": "O canal de venda não determina a cobertura de todos os produtos.",
+                        "opcao-5": "O canal de venda não determina a cobertura de todos os produtos."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-13"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q13",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Situação 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão de uma participação passou de 10 para 8 em uma trajetória e de 10 para 12 em outra. Qual conclusão respeita os exemplos?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O cartão de uma participação passou de 10 para 8 em uma trajetória e de 10 para 12 em outra. Qual conclusão respeita os exemplos?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A trajetória passada garante a seguinte."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O valor da participação pode variar para mais ou para menos."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Uma participação sempre paga juro fixo."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Toda participação só aumenta."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A primeira trajetória é impossível por ter diminuído."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Participação e resultado variável não são promessa de ganho.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Participação e resultado variável não são promessa de ganho.",
+                        "opcao-2": "Participação e resultado variável não são promessa de ganho.",
+                        "opcao-3": "Participação e resultado variável não são promessa de ganho.",
+                        "opcao-4": "Participação e resultado variável não são promessa de ganho.",
+                        "opcao-5": "Participação e resultado variável não são promessa de ganho."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-14"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q14",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Situação 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual par distingue instituição e indicador do mercado de ações brasileiro?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Qual par distingue instituição e indicador do mercado de ações brasileiro?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "B3: inflação; Ibovespa: banco."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "B3: cartão; Ibovespa: limite."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "B3: instituição; Ibovespa: índice."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Os dois são nomes da taxa básica de juros."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "B3: índice de ações; Ibovespa: instituição."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                        "opcao-2": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                        "opcao-3": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                        "opcao-4": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                        "opcao-5": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-15"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q15",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q15"
+                }
+              }
+            ]
+          },
+          {
+            "key": "educador",
+            "title": "Praticar com mediação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 60,
+            "prerequisites": [],
+            "supports": [
+              "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
+              "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+            ],
+            "alternatives": ["Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio."],
+            "steps": [
+              {
+                "key": "etapa-1",
+                "title": "Situação 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa troca direta, uma pessoa não quer o objeto oferecido pela outra. Que uso do dinheiro pode ajudar?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Numa troca direta, uma pessoa não quer o objeto oferecido pela outra. Que uso do dinheiro pode ajudar?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Criar qualquer produto desejado."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Receber um valor e usá-lo para comprar o que precisa."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Fazer todos desejarem o mesmo objeto."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Garantir que todos os preços serão iguais."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Impedir qualquer comparação de preços."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                        "opcao-2": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                        "opcao-3": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                        "opcao-4": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.",
+                        "opcao-5": "O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-1"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q01",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q01"
+                }
+              },
+              {
+                "key": "etapa-2",
+                "title": "Situação 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma conta desenhada tem 18 reais. Um Pix de 7 reais foi enviado, sem outros movimentos. O que aconteceu?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Uma conta desenhada tem 18 reais. Um Pix de 7 reais foi enviado, sem outros movimentos. O que aconteceu?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O saldo passou a 11 reais."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A transferência foi um rendimento."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Pix criou mais 7 reais na conta de quem pagou."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O saldo continua 18 porque foi pagamento digital."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O saldo passou a 25 reais."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "explanation": "O pagamento movimentou 7 do saldo:18−7=11.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O pagamento movimentou 7 do saldo:18−7=11.",
+                        "opcao-2": "O pagamento movimentou 7 do saldo:18−7=11.",
+                        "opcao-3": "O pagamento movimentou 7 do saldo:18−7=11.",
+                        "opcao-4": "O pagamento movimentou 7 do saldo:18−7=11.",
+                        "opcao-5": "O pagamento movimentou 7 do saldo:18−7=11."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-2"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q02",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q02"
+                }
+              },
+              {
+                "key": "etapa-3",
+                "title": "Situação 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A personagem recebeu 24 reais e usou 9 para um item e 5 para outro. Quanto ficou?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A personagem recebeu 24 reais e usou 9 para um item e 5 para outro. Quanto ficou?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 24,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 14,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 10,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 19,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 38,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                        "opcao-2": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                        "opcao-3": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                        "opcao-4": "Some as saídas:9+5=14. Saldo:24−14=10.",
+                        "opcao-5": "Some as saídas:9+5=14. Saldo:24−14=10."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-3"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q03",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q03"
+                }
+              },
+              {
+                "key": "etapa-4",
+                "title": "Situação 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A mesma cesta custava 20 reais e agora custa 25. Se a personagem continua com 20 reais, o que esta comparação mostra?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A mesma cesta custava 20 reais e agora custa 25. Se a personagem continua com 20 reais, o que esta comparação mostra?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Seu poder de compra aumentou."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Ela já não consegue comprar a mesma cesta inteira."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todos os preços da economia aumentaram exatamente igual."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O preço da cesta diminuiu."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O dinheiro disponível passou a 25 automaticamente."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                        "opcao-2": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                        "opcao-3": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                        "opcao-4": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.",
+                        "opcao-5": "O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-4"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q04",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q04"
+                }
+              },
+              {
+                "key": "etapa-5",
+                "title": "Situação 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois itens iguais custam 18 reais juntos na loja A. Na loja B, uma unidade custa 10 reais. Comprando os dois de que precisa, quantos reais a personagem economiza em A?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Dois itens iguais custam 18 reais juntos na loja A. Na loja B, uma unidade custa 10 reais. Comprando os dois de que precisa, quantos reais a personagem economiza em A?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 9,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 18,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 1,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 2,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 10,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                        "opcao-2": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                        "opcao-3": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                        "opcao-4": "Em B, os dois custam 20; em A,18. A diferença é 2.",
+                        "opcao-5": "Em B, os dois custam 20; em A,18. A diferença é 2."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-5"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q05",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q05"
+                }
+              },
+              {
+                "key": "etapa-6",
+                "title": "Situação 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma sequência já calculada mostra 100→110→121, sem depósitos novos. Qual explicação corresponde à segunda passagem?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Uma sequência já calculada mostra 100→110→121, sem depósitos novos. Qual explicação corresponde à segunda passagem?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O segundo acréscimo foi necessariamente um depósito de 11."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O segundo acréscimo foi calculado sobre 110."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Todo saldo acima de 100 precisa resultar de um presente."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Não houve nenhum acréscimo."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A base continuou 100 e o acréscimo foi sempre 10."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                        "opcao-2": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                        "opcao-3": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                        "opcao-4": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto.",
+                        "opcao-5": "A atualização da base explica os 11 do segundo acréscimo, no modelo composto."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-6"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q06",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q06"
+                }
+              },
+              {
+                "key": "etapa-7",
+                "title": "Situação 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 30 reais. Um compromisso já usa 12. Uma nova compra custa 20. Quanto falta para cumprir os dois sem nova entrada?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Há 30 reais. Um compromisso já usa 12. Uma nova compra custa 20. Quanto falta para cumprir os dois sem nova entrada?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 10,00"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 8,00"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 2,00"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 18,00"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 0,00"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                        "opcao-2": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                        "opcao-3": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                        "opcao-4": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.",
+                        "opcao-5": "Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-7"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q07",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q07"
+                }
+              },
+              {
+                "key": "etapa-8",
+                "title": "Situação 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A meta era 36 reais. Já havia 12 e o plano era guardar 6 por rodada. Antes de começar, o preço foi para 42. Quantas novas rodadas serão necessárias, sem rendimento?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "A meta era 36 reais. Já havia 12 e o plano era guardar 6 por rodada. Antes de começar, o preço foi para 42. Quantas novas rodadas serão necessárias, sem rendimento?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "4 rodadas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "7 rodadas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "6 rodadas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "5 rodadas"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "3 rodadas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                        "opcao-2": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                        "opcao-3": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                        "opcao-4": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.",
+                        "opcao-5": "Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-8"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q08",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q08"
+                }
+              },
+              {
+                "key": "etapa-9",
+                "title": "Situação 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma aplicação informa uma regra de pagamento ao contratar. Isso permite afirmar que nada pode dar errado?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Uma aplicação informa uma regra de pagamento ao contratar. Isso permite afirmar que nada pode dar errado?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim; não é necessário saber quem deve pagar."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Sim; qualquer regra significa ganho sem risco."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Não; conhecer a regra não elimina todos os riscos."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Sim; renda fixa significa preço que nunca muda."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Sim; qualquer prazo atende a qualquer objetivo."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                        "opcao-2": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                        "opcao-3": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                        "opcao-4": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.",
+                        "opcao-5": "Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-9"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q09",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q09"
+                }
+              },
+              {
+                "key": "etapa-10",
+                "title": "Situação 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num título público federal, a pessoa empresta recursos. Quem assume o compromisso?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Num título público federal, a pessoa empresta recursos. Quem assume o compromisso?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O índice de inflação."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A personagem que já emprestou."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O Tesouro Nacional."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O brinquedo que será comprado."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "O saldo do cartão."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "O título é um compromisso do emissor público; não é participação societária.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O título é um compromisso do emissor público; não é participação societária.",
+                        "opcao-2": "O título é um compromisso do emissor público; não é participação societária.",
+                        "opcao-3": "O título é um compromisso do emissor público; não é participação societária.",
+                        "opcao-4": "O título é um compromisso do emissor público; não é participação societária.",
+                        "opcao-5": "O título é um compromisso do emissor público; não é participação societária."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-10"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q10",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q10"
+                }
+              },
+              {
+                "key": "etapa-11",
+                "title": "Situação 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cartão descreve CDB. Outro descreve debênture. Qual ligação de emissor está correta?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Um cartão descreve CDB. Outro descreve debênture. Qual ligação de emissor está correta?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Os dois são sempre ações."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "CDB: banco; debênture: Tesouro Nacional."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "CDB: empresa não financeira; debênture: índice de preços."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "CDB: banco; debênture: empresa emissora."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "CDB: Tesouro Nacional; debênture: banco emissor."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                        "opcao-2": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                        "opcao-3": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                        "opcao-4": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.",
+                        "opcao-5": "Identificar quem recebeu o empréstimo ajuda a distinguir os produtos."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-11"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q11",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q11"
+                }
+              },
+              {
+                "key": "etapa-12",
+                "title": "Situação 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O dinheiro será usado amanhã. A permite acesso nas condições necessárias; B só após 90 dias e promete mais retorno. Qual atende à necessidade de amanhã?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O dinheiro será usado amanhã. A permite acesso nas condições necessárias; B só após 90 dias e promete mais retorno. Qual atende à necessidade de amanhã?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As duas, independentemente do prazo."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Nenhuma decisão precisa considerar a data de uso."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "B, porque uma taxa maior substitui o acesso."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "A, porque o prazo de acesso é compatível."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "B, porque o rendimento maior permite ignorar a data de uso."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "explanation": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                        "opcao-2": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                        "opcao-3": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                        "opcao-4": "A aplicação B não atende ao prazo informado; não basta olhar o retorno.",
+                        "opcao-5": "A aplicação B não atende ao prazo informado; não basta olhar o retorno."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-12"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q12",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q12"
+                }
+              },
+              {
+                "key": "etapa-13",
+                "title": "Situação 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma vitrine reúne produtos diferentes. A personagem afirma que todos têm a mesma proteção só porque estão no mesmo aplicativo. O que falta verificar?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Uma vitrine reúne produtos diferentes. A personagem afirma que todos têm a mesma proteção só porque estão no mesmo aplicativo. O que falta verificar?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Somente o prazo de vencimento."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Produto, emissor e regras de cobertura."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Nada; a proteção é sempre igual."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Somente a maior taxa anunciada."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Somente a taxa de rendimento."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "O canal de venda não determina a cobertura de todos os produtos.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O canal de venda não determina a cobertura de todos os produtos.",
+                        "opcao-2": "O canal de venda não determina a cobertura de todos os produtos.",
+                        "opcao-3": "O canal de venda não determina a cobertura de todos os produtos.",
+                        "opcao-4": "O canal de venda não determina a cobertura de todos os produtos.",
+                        "opcao-5": "O canal de venda não determina a cobertura de todos os produtos."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-13"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q13",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q13"
+                }
+              },
+              {
+                "key": "etapa-14",
+                "title": "Situação 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão de uma participação passou de 10 para 8 em uma trajetória e de 10 para 12 em outra. Qual conclusão respeita os exemplos?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "O cartão de uma participação passou de 10 para 8 em uma trajetória e de 10 para 12 em outra. Qual conclusão respeita os exemplos?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A trajetória passada garante a seguinte."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O valor da participação pode variar para mais ou para menos."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Uma participação sempre paga juro fixo."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Toda participação só aumenta."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "A primeira trajetória é impossível por ter diminuído."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "explanation": "Participação e resultado variável não são promessa de ganho.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Participação e resultado variável não são promessa de ganho.",
+                        "opcao-2": "Participação e resultado variável não são promessa de ganho.",
+                        "opcao-3": "Participação e resultado variável não são promessa de ganho.",
+                        "opcao-4": "Participação e resultado variável não são promessa de ganho.",
+                        "opcao-5": "Participação e resultado variável não são promessa de ganho."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-14"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q14",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q14"
+                }
+              },
+              {
+                "key": "etapa-15",
+                "title": "Situação 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual par distingue instituição e indicador do mercado de ações brasileiro?",
+                    "hints": [],
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe os dados",
+                      "description": "Qual par distingue instituição e indicador do mercado de ações brasileiro?",
+                      "width": 600,
+                      "height": 280,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [25, 25],
+                          "width": 550,
+                          "height": 220,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 75],
+                          "text": "O que foi informado?",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 135],
+                          "text": "Compare a função e as condições.",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "B3: inflação; Ibovespa: banco."
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "B3: cartão; Ibovespa: limite."
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "B3: instituição; Ibovespa: índice."
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Os dois são nomes da taxa básica de juros."
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "B3: índice de ações; Ibovespa: instituição."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "explanation": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                        "opcao-2": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                        "opcao-3": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                        "opcao-4": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.",
+                        "opcao-5": "A instituição organiza ambientes; o índice acompanha uma carteira por metodologia."
+                      }
+                    }
+                  }
+                },
+                "criterionKeys": ["criterio-15"],
+                "assets": [],
+                "learning": {
+                  "skillKey": "Resolver situações novas dos três macrotemas, com dados, regras e critérios explícitos.",
+                  "problemFamilyKey": "olitef-explorador-simulado-autoral-q15",
+                  "purpose": "assessment",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-explorador-simulado-autoral-q15"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

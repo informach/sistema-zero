@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Um par ordenado funciona como endereço: primeiro a posição horizontal, depois a vertical, em relação à origem e às unidades dos eixos. Trocar as coordenadas geralmente muda o ponto. Uma translação acrescenta o mesmo deslocamento aos pontos da figura; uma reflexão no eixo horizontal troca o sinal da coordenada vertical. Distância em linha reta é diferente de comprimento de um caminho pela malha. Para distâncias horizontais ou verticais, use a diferença das coordenadas; em outros casos, se houver pré-requisito, construa um triângulo retângulo. O ponto médio usa a média de cada coordenada. Um desenho com escalas diferentes nos eixos pode distorcer ângulos e comprimentos aparentes. Leia os valores e as unidades antes de tirar conclusões geométricas.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Identifique os dados, a condição e a pergunta antes de decidir. O ponto (5,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Apenas x aumenta três: x é igual a 8. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique os dados, a condição e a pergunta antes de decidir. O ponto (6,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Apenas x aumenta três: x é igual a 9. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Identifique os dados, a condição e a pergunta antes de decidir. A é igual a (0,0) e B é igual a (12,16). Qual é a distância AB? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Pitágoras: raiz de 144 mais 256 é igual a 20. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Identifique os dados, a condição e a pergunta antes de decidir. A é igual a (0,0) e B é igual a (18,24). Qual é a distância AB? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Pitágoras: raiz de 324 mais 576 é igual a 30. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Identifique os dados, a condição e a pergunta antes de decidir. Os pontos A é igual a (0,0), B é igual a (4,0), C é igual a (4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. M é igual a (2; 1,5), onde 1,5 é a coordenada vertical. MA é igual a MC é igual a 2,5; MB também é raiz de 2 ao quadrado mais 1,5 ao quadrado é igual a 2,5. É o ponto médio da hipotenusa de um triângulo retângulo. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Trocar a ordem do par ou medir pelo desenho quando os eixos usam escalas diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

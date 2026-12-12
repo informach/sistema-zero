@@ -1,0 +1,62 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-explorador",
+  "lessonSlug": "educacao-financeira-explorador-aula-4",
+  "title": "Partes e mudanças de preço",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma parte de qual total?\n\nReconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Desconto, aumento e nova base\n\nDistinguir desconto e preço final por duas quantidades visíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a04-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma parte de qual total?",
+      "objective": "Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Desconto, aumento e nova base",
+      "objective": "Distinguir desconto e preço final por duas quantidades visíveis.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    }
+  ]
+}

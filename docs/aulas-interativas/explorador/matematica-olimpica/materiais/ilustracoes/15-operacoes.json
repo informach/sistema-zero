@@ -1,0 +1,209 @@
+{
+  "kind": "illustration",
+  "title": "Grupos iguais, duas perguntas",
+  "description": "Quatro bandejas com seis peças em cada. A mesma coleção pode ser contada por grupos ou repartida entre as quatro bandejas.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [60, 55],
+      "width": 305,
+      "height": 155,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [110, 100],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [195, 100],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [280, 100],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [110, 185],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [195, 185],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [280, 185],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [445, 55],
+      "width": 305,
+      "height": 155,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [495, 100],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [580, 100],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [665, 100],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [495, 185],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [580, 185],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [665, 185],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [60, 250],
+      "width": 305,
+      "height": 155,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [110, 295],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [195, 295],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [280, 295],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [110, 380],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [195, 380],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [280, 380],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [445, 250],
+      "width": 305,
+      "height": 155,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [495, 295],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [580, 295],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [665, 295],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [495, 380],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [580, 380],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [665, 380],
+      "radius": 19,
+      "color": "amber",
+      "outline": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Perímetro mede o contorno; área mede a superfície coberta. Em um retângulo, somamos duas larguras e duas alturas para o perímetro. Para a área, contamos linhas de quadradinhos: largura vezes altura. Cortar e rearranjar peças sem perda conserva a área, mas pode alterar o contorno. Quando duas peças se encostam por um segmento, esse segmento deixa de pertencer ao contorno externo e foi contado duas vezes na soma dos perímetros. Para figuras irregulares, decomponha em regiões conhecidas ou complete um retângulo e retire as partes que sobram. Explicite as unidades: centímetro para comprimento e centímetro quadrado para área. Uma figura pode ter a mesma área e perímetro diferente de outra; construa um exemplo para conferir.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Marque a superfície contada e explique a unidade quadrada. Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 3 é igual a 15 unidades quadradas. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Acompanhe somente o contorno externo; observe bordas compartilhadas. Um retângulo tem lados 6 cm e 4 cm. Qual é o perímetro? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 6 mais 4 mais 6 mais 4 é igual a 20 cm. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Marque a superfície contada e explique a unidade quadrada. De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Acompanhe somente o contorno externo; observe bordas compartilhadas. Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A soma dos perímetros é 24; o lado compartilhado foi contado duas vezes: 24 menos 6 é igual a 18. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Marque a superfície contada e explique a unidade quadrada. Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base vezes altura. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Somar os perímetros das peças incluindo bordas internas ou usar a fórmula da área quando se pede o contorno. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

@@ -1,0 +1,46 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-faisca",
+  "lessonSlug": "matematica-olimpica-faisca-10-pistas",
+  "title": "O que as pistas deixam escolher",
+  "blocks": [
+    {
+      "key": "video-10-ideia",
+      "plannedVideo": "Título: Uma descoberta para observar\n\nFala integral e direção visual no roteiro 10-pistas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-10-exemplo",
+      "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 10-pistas.roteiro.md, Parte 2."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Uma descoberta para observar",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia"]
+      }
+    },
+    {
+      "key": "exemplo",
+      "title": "Veja uma possibilidade",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-exemplo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-exemplo"]
+      }
+    }
+  ]
+}

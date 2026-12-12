@@ -1,0 +1,105 @@
+{
+  "kind": "illustration",
+  "title": "Primeiro, depois, por último",
+  "description": "Três etapas de uma planta: uma semente no vaso, um broto e uma planta com caule e folhas. A ordem representa o crescimento ao longo do tempo.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [90, 270],
+      "width": 140,
+      "height": 95,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [160, 300],
+      "radius": 14,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [70, 80],
+      "text": "Primeiro",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [340, 270],
+      "width": 140,
+      "height": 95,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [410, 300],
+      "radius": 14,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [320, 80],
+      "text": "Depois",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[410, 280], [410, 210]],
+      "color": "green",
+      "dashed": false
+    },
+    {
+      "shape": "polygon",
+      "points": [[410, 230], [360, 205], [380, 250]],
+      "color": "green",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [590, 270],
+      "width": 140,
+      "height": 95,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [660, 300],
+      "radius": 14,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [570, 80],
+      "text": "Por último",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[660, 280], [660, 160]],
+      "color": "green",
+      "dashed": false
+    },
+    {
+      "shape": "polygon",
+      "points": [[660, 230], [610, 205], [630, 250]],
+      "color": "green",
+      "outline": false
+    },
+    {
+      "shape": "polygon",
+      "points": [[660, 195], [715, 165], [690, 215]],
+      "color": "green",
+      "outline": false
+    }
+  ]
+}

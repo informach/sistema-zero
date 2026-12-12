@@ -1,0 +1,129 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-12T16:48:08.296Z",
+  "membersServiceSha": "0c71fe7ff64049d02a7958e8dfd61db7965ac56e",
+  "courses": [
+    {
+      "profile": "faisca",
+      "id": "576c67a0-e92c-492d-acb3-8b9ead08a91c",
+      "title": "Educação financeira • Faísca — Dinheiro nas pequenas escolhas",
+      "status": "draft",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/576c67a0-e92c-492d-acb3-8b9ead08a91c",
+      "lessons": 6,
+      "plannedVideos": 12,
+      "readyVideos": 0,
+      "hasCover": true,
+      "privateBooks": 1
+    },
+    {
+      "profile": "explorador",
+      "id": "ea44aac1-ed30-4e4c-93fb-a9beb9d53201",
+      "title": "Educação financeira • Explorador — Descobrindo o dinheiro",
+      "status": "draft",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/ea44aac1-ed30-4e4c-93fb-a9beb9d53201",
+      "lessons": 13,
+      "plannedVideos": 26,
+      "readyVideos": 0,
+      "hasCover": true,
+      "privateBooks": 1
+    },
+    {
+      "profile": "construtor",
+      "id": "a7720008-6d24-40f4-a35d-2428355590a0",
+      "title": "Educação financeira • Construtor — Planejar, comparar e cuidar",
+      "status": "draft",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/a7720008-6d24-40f4-a35d-2428355590a0",
+      "lessons": 13,
+      "plannedVideos": 26,
+      "readyVideos": 0,
+      "hasCover": true,
+      "privateBooks": 1
+    },
+    {
+      "profile": "inventor",
+      "id": "6a6be9b9-a445-4341-8e92-1e4826824812",
+      "title": "Educação financeira • Inventor — Entendendo as escolhas financeiras",
+      "status": "draft",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/6a6be9b9-a445-4341-8e92-1e4826824812",
+      "lessons": 13,
+      "plannedVideos": 26,
+      "readyVideos": 0,
+      "hasCover": true,
+      "privateBooks": 1
+    },
+    {
+      "profile": "arquiteto",
+      "id": "a5b2b98b-447e-4d40-867d-f106009c8791",
+      "title": "Educação financeira • Arquiteto — Analisando dinheiro e investimentos",
+      "status": "draft",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/a5b2b98b-447e-4d40-867d-f106009c8791",
+      "lessons": 14,
+      "plannedVideos": 28,
+      "readyVideos": 0,
+      "hasCover": true,
+      "privateBooks": 1
+    },
+    {
+      "profile": "visionario",
+      "id": "87bb5df8-9234-4b78-9789-e9ae0609f240",
+      "title": "Educação financeira • Visionário — Decidir com números e contexto",
+      "status": "draft",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/87bb5df8-9234-4b78-9789-e9ae0609f240",
+      "lessons": 14,
+      "plannedVideos": 28,
+      "readyVideos": 0,
+      "hasCover": true,
+      "privateBooks": 1
+    },
+    {
+      "profile": "realizador",
+      "id": "f7ce1dc5-2739-47e2-9a6d-693458eaf84e",
+      "title": "Educação financeira • Realizador — Estudar e resolver problemas financeiros",
+      "status": "draft",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/f7ce1dc5-2739-47e2-9a6d-693458eaf84e",
+      "lessons": 14,
+      "plannedVideos": 28,
+      "readyVideos": 0,
+      "hasCover": true,
+      "privateBooks": 1
+    },
+    {
+      "profile": "realizador-responsaveis",
+      "id": "ca65b558-d700-4b92-a256-c8fd04b83d32",
+      "title": "Educação financeira • Acompanhar a aprendizagem financeira",
+      "status": "draft",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/ca65b558-d700-4b92-a256-c8fd04b83d32",
+      "lessons": 20,
+      "plannedVideos": 40,
+      "readyVideos": 0,
+      "hasCover": true,
+      "privateBooks": 1
+    },
+    {
+      "profile": "realizador-educadores",
+      "id": "20a2f5ac-1890-4318-84c6-be995c866e3a",
+      "title": "Educação financeira • Ensinar educação financeira",
+      "status": "draft",
+      "url": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/20a2f5ac-1890-4318-84c6-be995c866e3a",
+      "lessons": 20,
+      "plannedVideos": 40,
+      "readyVideos": 0,
+      "hasCover": true,
+      "privateBooks": 1
+    }
+  ],
+  "libraries": [],
+  "tracks": [],
+  "previews": {
+    "total": 0,
+    "schemaReady": 0,
+    "issues": []
+  },
+  "authenticatedBrowserTest": null,
+  "production": {
+    "presenterUndecided": true,
+    "recordedVideos": 0,
+    "editorialReviewByDifferentPersonRequired": true,
+    "adultLibraryExecutionSupported": false
+  }
+}

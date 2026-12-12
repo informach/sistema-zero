@@ -1,0 +1,2696 @@
+{
+  "checks": [
+    {
+      "name": "Home sem rolagem horizontal desktop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nove percursos desktop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Home sem rolagem horizontal mobile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nove percursos mobile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel visionario",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel inventor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel faisca",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel realizador-educadores",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel explorador",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel realizador",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel construtor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel realizador-responsaveis",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel arquiteto",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Protótipo carrega",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Operação por teclado conserva peças",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Dois casos preservam montagem e notas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-faisca-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-faisca-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-faisca-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-faisca-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-faisca-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-faisca-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-faisca-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-explorador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-explorador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-explorador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-explorador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-explorador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-explorador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-explorador-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-explorador-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-explorador-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-explorador-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-construtor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-construtor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-construtor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-construtor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-construtor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-construtor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-construtor-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-construtor-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-construtor-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-construtor-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-inventor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-inventor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-inventor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-inventor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-inventor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-inventor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-inventor-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-inventor-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-inventor-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-inventor-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-arquiteto-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-arquiteto-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-arquiteto-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-arquiteto-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-arquiteto-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-arquiteto-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-arquiteto-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-arquiteto-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-arquiteto-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-arquiteto-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-visionario-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-visionario-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-visionario-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-visionario-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-visionario-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-visionario-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-visionario-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-visionario-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-visionario-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-visionario-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-realizador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-basico-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-realizador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-intermediario-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Orçamento válido olitef-realizador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-avancado-experiencia-orcamento",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-realizador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-basico-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-realizador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-intermediario-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mudança de base olitef-realizador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-avancado-experiencia-juros",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-basico-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-intermediario-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-avancado-experiencia-cesta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-basico-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-intermediario-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-avancado-experiencia-liquidez",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-basico-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-intermediario-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-avancado-experiencia-ofertas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-basico-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-intermediario-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Configuração disponível olitef-realizador-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Alternativas adequadas ao perfil olitef-realizador-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Conferência de transferência olitef-realizador-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Novo caso olitef-realizador-avancado-experiencia-contratos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Protótipo móvel sem corte horizontal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Biblioteca móvel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Soluções fora da página de tentativa",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "scope": "Navegação local, estados dos seis protótipos, teclado, responsividade e configurações; não valida importação nativa nem eficácia pedagógica."
+}

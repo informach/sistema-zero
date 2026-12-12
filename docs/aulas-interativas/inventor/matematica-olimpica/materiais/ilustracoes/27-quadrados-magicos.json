@@ -1,0 +1,164 @@
+{
+  "kind": "illustration",
+  "title": "Conferir em todas as direções",
+  "description": "Quadrado com linhas 8,1,6; 3,5,7; 4,9,2. Cada linha, coluna e diagonal principal soma quinze.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [220, 70],
+      "width": 90,
+      "height": 90,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [251, 126],
+      "text": "8",
+      "size": 34,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [310, 70],
+      "width": 90,
+      "height": 90,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [341, 126],
+      "text": "1",
+      "size": 34,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [400, 70],
+      "width": 90,
+      "height": 90,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [431, 126],
+      "text": "6",
+      "size": 34,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [220, 160],
+      "width": 90,
+      "height": 90,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [251, 216],
+      "text": "3",
+      "size": 34,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [310, 160],
+      "width": 90,
+      "height": 90,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [341, 216],
+      "text": "5",
+      "size": 34,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [400, 160],
+      "width": 90,
+      "height": 90,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [431, 216],
+      "text": "7",
+      "size": 34,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [220, 250],
+      "width": 90,
+      "height": 90,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [251, 306],
+      "text": "4",
+      "size": 34,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [310, 250],
+      "width": 90,
+      "height": 90,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [341, 306],
+      "text": "9",
+      "size": 34,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [400, 250],
+      "width": 90,
+      "height": 90,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [431, 306],
+      "text": "2",
+      "size": 34,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [550, 225],
+      "text": "15",
+      "size": 40,
+      "color": "blue"
+    },
+    {
+      "shape": "line",
+      "points": [[240, 385], [470, 385]],
+      "color": "violet",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [285, 425],
+      "text": "15",
+      "size": 28,
+      "color": "ink"
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "nome": "Pais e responsáveis",
+  "idade": "Formação adulta",
+  "cor": "#0b6b74",
+  "curso": "Como acompanhar a preparação matemática",
+  "band": "pais",
+  "slug": "apoiar-a-preparacao-matematica",
+  "estado": "autoria-local",
+  "pasta": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica",
+  "anos": "Formação de mediação",
+  "provas": "Acompanhamento da preparação; não é curso de aluno.",
+  "apoio": "Casos comentados, perguntas de reflexão e planos de ação.",
+  "evidencia": "Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante.",
+  "aulas": [
+    {
+      "id": "preparar-sem-transformar-a-casa-em-uma-prova",
+      "numero": 1,
+      "titulo": "Preparar sem transformar a casa em uma prova",
+      "assunto": "pais",
+      "teoria": "A meta é ampliar repertório, autonomia e capacidade de lidar com problemas novos. Medalhas dependem também da prova e do contexto. Comece pelo que a pessoa já consegue mostrar, e ensine os pré-requisitos que faltam. Ano escolar define o nível da competição; a faixa do Sistema Zero orienta linguagem e apoios. Separe esses dois mapas. Um diagnóstico serve para escolher o ponto de entrada, não para rotular a capacidade. Convide seu filho a explicar por desenho, objetos ou fala antes de concluir que não sabe matemática. Combine um objetivo concreto, como organizar os casos de um problema, e observe a estratégia, não só a quantidade de acertos.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Preparar sem transformar a casa em uma prova",
+          "fala": "A meta é ampliar repertório, autonomia e capacidade de lidar com problemas novos. Medalhas dependem também da prova e do contexto. Comece pelo que a pessoa já consegue mostrar, e ensine os pré-requisitos que faltam. Ano escolar define o nível da competição; a faixa do Sistema Zero orienta linguagem e apoios. Separe esses dois mapas. Um diagnóstico serve para escolher o ponto de entrada, não para rotular a capacidade. Convide seu filho a explicar por desenho, objetos ou fala antes de concluir que não sabe matemática. Combine um objetivo concreto, como organizar os casos de um problema, e observe a estratégia, não só a quantidade de acertos.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Seu filho resolve um problema quando você lê, mas erra quando precisa ler sozinho. Isso sugere investigar o acesso ao enunciado antes de reduzir o desafio matemático.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo. Confira sua proposta por este critério: Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Escolha um problema, leia sem enfatizar pistas e registre separadamente compreensão, leitura e cálculo.",
+        "answer": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+        "solution": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+        "rubric": [
+          "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral."
+        ]
+      },
+      "objetivo": "Distingue apoio de leitura de ajuda sobre a solução; descreve uma ação observada, sem um rótulo geral.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/01-preparar-sem-transformar-a-casa-em-uma-prova.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "perguntas-que-ajudam-sem-entregar-a-resposta",
+      "numero": 2,
+      "titulo": "Perguntas que ajudam sem entregar a resposta",
+      "assunto": "pais",
+      "teoria": "Uma boa intervenção devolve uma decisão ao estudante. Pergunte o que a questão pede, quais dados importam, se ele pode desenhar ou qual caso menor consegue testar. Dê tempo para pensar; preencher cada silêncio com uma pista retira a tentativa. Ofereça uma ajuda de cada vez, começando por acesso, depois representação e só então uma relação matemática. Quando precisar demonstrar, resolva outro exemplo e devolva um caso novo. Evite perguntar de um jeito que já sinaliza a alternativa certa. Também não use sempre pense melhor: diga o que pode ser conferido. A ajuda foi útil se, depois dela, a pessoa consegue tomar uma decisão e reaplicar a ideia.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Perguntas que ajudam sem entregar a resposta",
+          "fala": "Uma boa intervenção devolve uma decisão ao estudante. Pergunte o que a questão pede, quais dados importam, se ele pode desenhar ou qual caso menor consegue testar. Dê tempo para pensar; preencher cada silêncio com uma pista retira a tentativa. Ofereça uma ajuda de cada vez, começando por acesso, depois representação e só então uma relação matemática. Quando precisar demonstrar, resolva outro exemplo e devolva um caso novo. Evite perguntar de um jeito que já sinaliza a alternativa certa. Também não use sempre pense melhor: diga o que pode ser conferido. A ajuda foi útil se, depois dela, a pessoa consegue tomar uma decisão e reaplicar a ideia.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Ao confundir área e perímetro, em vez de dizer multiplica, pergunte se a pergunta quer a borda ou a superfície e mostre as duas no desenho.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência. Confira sua proposta por este critério: As perguntas preservam a escolha do método e não contêm o cálculo final. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência.",
+        "answer": "As perguntas preservam a escolha do método e não contêm o cálculo final.",
+        "solution": "As perguntas preservam a escolha do método e não contêm o cálculo final.",
+        "rubric": ["As perguntas preservam a escolha do método e não contêm o cálculo final."]
+      },
+      "objetivo": "As perguntas preservam a escolha do método e não contêm o cálculo final.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/02-perguntas-que-ajudam-sem-entregar-a-resposta.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio",
+      "numero": 3,
+      "titulo": "Usar a tecnologia para enxergar e depois dispensar o apoio",
+      "assunto": "pais",
+      "teoria": "Uma ferramenta tem valor quando torna uma relação visível e permite testar uma previsão. Em cubos, vistas diferentes ajudam a reconhecer partes escondidas; em frações, barras ajudam a manter o inteiro de referência; em contagem, uma árvore pode revelar casos esquecidos. Peça a previsão antes de acionar a ferramenta. Depois compare o resultado e pergunte o que explica a diferença. Não transforme a atividade numa sequência de cliques ditada pelo adulto. Termine com outro problema, em desenho estático ou no papel, para observar transferência. O aluno precisa aprender a estratégia, e não depender de ver a resposta surgir na tela. Apoios de toque e teclado podem continuar disponíveis conforme a necessidade.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Usar a tecnologia para enxergar e depois dispensar o apoio",
+          "fala": "Uma ferramenta tem valor quando torna uma relação visível e permite testar uma previsão. Em cubos, vistas diferentes ajudam a reconhecer partes escondidas; em frações, barras ajudam a manter o inteiro de referência; em contagem, uma árvore pode revelar casos esquecidos. Peça a previsão antes de acionar a ferramenta. Depois compare o resultado e pergunte o que explica a diferença. Não transforme a atividade numa sequência de cliques ditada pelo adulto. Termine com outro problema, em desenho estático ou no papel, para observar transferência. O aluno precisa aprender a estratégia, e não depender de ver a resposta surgir na tela. Apoios de toque e teclado podem continuar disponíveis conforme a necessidade.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Depois de girar uma torre, o estudante acerta a contagem. Mostre outra torre estática e peça que indique como organizaria a contagem sem girá-la.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda. Confira sua proposta por este critério: O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Faça previsão, exploração, explicação e novo caso, registrando onde houve ajuda.",
+        "answer": "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
+        "solution": "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
+        "rubric": [
+          "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface."
+        ]
+      },
+      "objetivo": "O novo caso mobiliza a relação matemática e não somente o mesmo gesto na interface.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/03-usar-a-tecnologia-para-enxergar-e-depois-dispensar-o-apoio.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "erro-como-informacao-para-o-proximo-ensino",
+      "numero": 4,
+      "titulo": "Erro como informação para o próximo ensino",
+      "assunto": "pais",
+      "teoria": "O mesmo resultado errado pode nascer de leitura, representação, cálculo, escolha do método ou falta de conferência. Peça que a pessoa mostre o caminho antes de corrigir. Um exemplo: somar denominadores pode indicar que ela ainda não vê frações como unidades de tamanhos diferentes. Retome essa unidade com barras e volte à conta. Faça um registro curto do erro, da ideia que precisa mudar e de um caso novo para testar. Repetir imediatamente o mesmo item pode medir memória da resposta. Uma retomada posterior, com outra aparência, mostra mais sobre a aprendizagem. Evite transformar a correção em uma explicação longa de vários assuntos que não eram o problema.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Erro como informação para o próximo ensino",
+          "fala": "O mesmo resultado errado pode nascer de leitura, representação, cálculo, escolha do método ou falta de conferência. Peça que a pessoa mostre o caminho antes de corrigir. Um exemplo: somar denominadores pode indicar que ela ainda não vê frações como unidades de tamanhos diferentes. Retome essa unidade com barras e volte à conta. Faça um registro curto do erro, da ideia que precisa mudar e de um caso novo para testar. Repetir imediatamente o mesmo item pode medir memória da resposta. Uma retomada posterior, com outra aparência, mostra mais sobre a aprendizagem. Evite transformar a correção em uma explicação longa de vários assuntos que não eram o problema.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "O aluno marca 1 dividido por 2 mais 1 dividido por 3 é igual a 2 dividido por 5. Construa sextos, mostre 3 dividido por 6 mais 2 dividido por 6 e peça depois 1 dividido por 2 mais 1 dividido por 4, com outra barra.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Escolha um erro e planeje uma retomada com mudança de representação. Confira sua proposta por este critério: Relaciona a intervenção ao erro observado e usa um item novo para conferir. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Escolha um erro e planeje uma retomada com mudança de representação.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Escolha um erro e planeje uma retomada com mudança de representação.",
+        "answer": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+        "solution": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+        "rubric": ["Relaciona a intervenção ao erro observado e usa um item novo para conferir."]
+      },
+      "objetivo": "Relaciona a intervenção ao erro observado e usa um item novo para conferir.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/04-erro-como-informacao-para-o-proximo-ensino.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "organizar-uma-rotina-que-pode-ser-retomada",
+      "numero": 5,
+      "titulo": "Organizar uma rotina que pode ser retomada",
+      "assunto": "pais",
+      "teoria": "A trilha oferece curso, prática básica, intermediária, avançada e simulado. Essa ordem orienta, mas não precisa aprisionar o aluno. Um estudante pode voltar a uma aula sobre frações enquanto resolve contagem avançada. Distribua encontros possíveis para a família e combine uma tarefa pequena com começo e fim. Alterne assuntos já compreendidos com um desafio novo; retome ideias em dias diferentes. Faça pausas e conserve o registro para continuar. O tempo sugerido é uma decisão de planejamento, não uma regra de atenção por idade. Antes da avaliação, reserve uma prova que o aluno ainda não viu. Concluir atividades não deve ser confundido com resolver de forma independente.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Organizar uma rotina que pode ser retomada",
+          "fala": "A trilha oferece curso, prática básica, intermediária, avançada e simulado. Essa ordem orienta, mas não precisa aprisionar o aluno. Um estudante pode voltar a uma aula sobre frações enquanto resolve contagem avançada. Distribua encontros possíveis para a família e combine uma tarefa pequena com começo e fim. Alterne assuntos já compreendidos com um desafio novo; retome ideias em dias diferentes. Faça pausas e conserve o registro para continuar. O tempo sugerido é uma decisão de planejamento, não uma regra de atenção por idade. Antes da avaliação, reserve uma prova que o aluno ainda não viu. Concluir atividades não deve ser confundido com resolver de forma independente.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Em vez de resolver vinte questões seguidas de um modelo, o estudante faz poucas, explica uma e reencontra a ideia em outro dia e contexto.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova. Confira sua proposta por este critério: O plano é viável e identifica pelo menos uma retomada posterior com caso novo. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Monte uma semana com teoria, prática variada, retomada e um encontro livre de prova.",
+        "answer": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+        "solution": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+        "rubric": ["O plano é viável e identifica pelo menos uma retomada posterior com caso novo."]
+      },
+      "objetivo": "O plano é viável e identifica pelo menos uma retomada posterior com caso novo.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/05-organizar-uma-rotina-que-pode-ser-retomada.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "acompanhar-frustracao-comparacao-e-pedido-de-ajuda",
+      "numero": 6,
+      "titulo": "Acompanhar frustração, comparação e pedido de ajuda",
+      "assunto": "pais",
+      "teoria": "Uma dificuldade matemática não define valor pessoal. Descreva o que aconteceu: esta tentativa contou um caso duas vezes, em vez de você é distraído. Reconheça uma estratégia observável, como organizar por linhas ou procurar um contraexemplo. Permita pedir pausa, ajuda ou outra forma de responder. Não compare velocidade ou medalhas entre irmãos. Se houver desconforto, reduza demandas simultâneas e conserve uma decisão significativa. Depois da pausa, retome por um caso acessível e volte ao objetivo. Incentivar não é prometer que tudo será fácil; é mostrar um próximo passo que a pessoa pode experimentar. O relato do estudante também ajuda a ajustar a atividade.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Acompanhar frustração, comparação e pedido de ajuda",
+          "fala": "Uma dificuldade matemática não define valor pessoal. Descreva o que aconteceu: esta tentativa contou um caso duas vezes, em vez de você é distraído. Reconheça uma estratégia observável, como organizar por linhas ou procurar um contraexemplo. Permita pedir pausa, ajuda ou outra forma de responder. Não compare velocidade ou medalhas entre irmãos. Se houver desconforto, reduza demandas simultâneas e conserve uma decisão significativa. Depois da pausa, retome por um caso acessível e volte ao objetivo. Incentivar não é prometer que tudo será fácil; é mostrar um próximo passo que a pessoa pode experimentar. O relato do estudante também ajuda a ajustar a atividade.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Depois de uma tentativa longa, o aluno quer desistir. Registrem a pista descoberta e combinem voltar a partir dela, sem reiniciar toda a tarefa.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Troque três frases de julgamento por descrições de ação e próximos passos. Confira sua proposta por este critério: A linguagem respeita o estudante e o apoio não toma a decisão matemática. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Troque três frases de julgamento por descrições de ação e próximos passos.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Troque três frases de julgamento por descrições de ação e próximos passos.",
+        "answer": "A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
+        "solution": "A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
+        "rubric": ["A linguagem respeita o estudante e o apoio não toma a decisão matemática."]
+      },
+      "objetivo": "A linguagem respeita o estudante e o apoio não toma a decisão matemática.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "preparar-uma-tentativa-de-prova",
+      "numero": 7,
+      "titulo": "Preparar uma tentativa de prova",
+      "assunto": "pais",
+      "teoria": "Confira o regulamento da edição, a matrícula e o nível. Canguru usa múltipla escolha e penaliza respostas erradas; OBMEP regular tem fase objetiva e discursiva; Mirim tem duas fases objetivas. Ensine essas diferenças com calma e com o material atual. Antes de cronometrar, verifique se o aluno já conhece o formato e consegue registrar respostas. Treine deixar uma questão e voltar, estimar se uma alternativa faz sentido e conferir o cartão. Na segunda fase da OBMEP, uma resposta precisa explicitar o raciocínio. Condições de acessibilidade e atendimento precisam ser conferidas pela escola conforme as regras; a mediação de estudo em casa não autoriza a mesma ajuda durante a prova.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Preparar uma tentativa de prova",
+          "fala": "Confira o regulamento da edição, a matrícula e o nível. Canguru usa múltipla escolha e penaliza respostas erradas; OBMEP regular tem fase objetiva e discursiva; Mirim tem duas fases objetivas. Ensine essas diferenças com calma e com o material atual. Antes de cronometrar, verifique se o aluno já conhece o formato e consegue registrar respostas. Treine deixar uma questão e voltar, estimar se uma alternativa faz sentido e conferir o cartão. Na segunda fase da OBMEP, uma resposta precisa explicitar o raciocínio. Condições de acessibilidade e atendimento precisam ser conferidas pela escola conforme as regras; a mediação de estudo em casa não autoriza a mesma ajuda durante a prova.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Um simulado primeiro sem tempo mostra dificuldades de estratégia; uma tentativa posterior, inédita, pode trabalhar gestão do tempo sem misturar as duas observações.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos. Confira sua proposta por este critério: Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos.",
+        "answer": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+        "solution": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+        "rubric": [
+          "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra."
+        ]
+      },
+      "objetivo": "Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/07-preparar-uma-tentativa-de-prova.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    },
+    {
+      "id": "ler-o-resultado-e-escolher-a-proxima-etapa",
+      "numero": 8,
+      "titulo": "Ler o resultado e escolher a próxima etapa",
+      "assunto": "pais",
+      "teoria": "Depois do simulado, olhe para cada tipo de problema. Um total pode esconder um assunto muito bem compreendido e outro ainda frágil. Separe acerto independente, acerto com pista, erro e questão não tentada. Leia as justificativas e procure padrões: houve problemas de unidade, casos esquecidos ou inferências sem prova? Escolha uma prioridade, retome a explicação correspondente e faça prática nova. Inclua uma conferência posterior. Não converta um único teste em previsão de medalha ou em diagnóstico de capacidade. Concluir o percurso registra participação; o domínio precisa reaparecer em contextos diferentes. Combine o próximo passo com o estudante e preserve também as descobertas que ele já consegue explicar.",
+      "erro": "Não inferir capacidade, domínio ou causa de erro com uma observação isolada.",
+      "partes": [
+        {
+          "key": "ideia",
+          "titulo": "Ler o resultado e escolher a próxima etapa",
+          "fala": "Depois do simulado, olhe para cada tipo de problema. Um total pode esconder um assunto muito bem compreendido e outro ainda frágil. Separe acerto independente, acerto com pista, erro e questão não tentada. Leia as justificativas e procure padrões: houve problemas de unidade, casos esquecidos ou inferências sem prova? Escolha uma prioridade, retome a explicação correspondente e faça prática nova. Inclua uma conferência posterior. Não converta um único teste em previsão de medalha ou em diagnóstico de capacidade. Concluir o percurso registra participação; o domínio precisa reaparecer em contextos diferentes. Combine o próximo passo com o estudante e preserve também as descobertas que ele já consegue explicar.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "caso",
+          "titulo": "Uma situação para analisar",
+          "fala": "Dois alunos acertam o mesmo total. Um precisa retomar geometria; o outro, leitura de condições. Eles precisam de próximos passos diferentes.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        },
+        {
+          "key": "aplicar",
+          "titulo": "Leve a ideia para sua prática",
+          "fala": "Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte. Confira sua proposta por este critério: O próximo passo é específico, verificável e não se resume a fazer mais exercícios. Quando terminar, clique em Concluir aula.",
+          "naTela": "Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta."
+        }
+      ],
+      "unidades": [],
+      "experiencia": "Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte.",
+      "verificacao": {
+        "kind": "justification",
+        "prompt": "Analise um resultado por tema, apoio e tipo de erro e escreva uma ação para a semana seguinte.",
+        "answer": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
+        "solution": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
+        "rubric": [
+          "O próximo passo é específico, verificável e não se resume a fazer mais exercícios."
+        ]
+      },
+      "objetivo": "O próximo passo é específico, verificável e não se resume a fazer mais exercícios.",
+      "prerequisitos": "Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.",
+      "ilustracao": "materiais/ilustracoes/08-ler-o-resultado-e-escolher-a-proxima-etapa.png",
+      "descricaoIlustracao": "Um percurso em cinco etapas: observar, compreender a dificuldade, apoiar uma decisão, propor um caso novo e acompanhar a retomada."
+    }
+  ]
+}

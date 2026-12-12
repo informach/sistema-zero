@@ -1,0 +1,1 @@
+[engaging, conversational voice] A posição 24 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 24, 25, 26, 27, 28, 29 aparece o mesmo símbolo? Justifique sem desenhar tudo.

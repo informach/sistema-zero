@@ -1,0 +1,70 @@
+{
+  "state": "proposta-editorial-sem-publicacao",
+  "counts": {
+    "faisca": {
+      "basico": 0,
+      "intermediario": 0,
+      "avancado": 0
+    },
+    "explorador": {
+      "basico": 0,
+      "intermediario": 0,
+      "avancado": 0
+    },
+    "construtor": {
+      "basico": 0,
+      "intermediario": 0,
+      "avancado": 0
+    },
+    "inventor": {
+      "basico": 0,
+      "intermediario": 19,
+      "avancado": 5
+    },
+    "arquiteto": {
+      "basico": 5,
+      "intermediario": 29,
+      "avancado": 6
+    },
+    "visionario": {
+      "basico": 0,
+      "intermediario": 31,
+      "avancado": 9
+    },
+    "realizador": {
+      "basico": 0,
+      "intermediario": 0,
+      "avancado": 0
+    }
+  },
+  "source": {
+    "repository": "informach/informach-apps",
+    "commit": "e26917c48774e10cd3587b060056de831790f597",
+    "path": "apps/missao-saber/src/features/content",
+    "capturedOn": "2026-12-08"
+  },
+  "proposedLibraries": [
+    "olitef-faisca-basico",
+    "olitef-faisca-intermediario",
+    "olitef-faisca-avancado",
+    "olitef-explorador-basico",
+    "olitef-explorador-intermediario",
+    "olitef-explorador-avancado",
+    "olitef-construtor-basico",
+    "olitef-construtor-intermediario",
+    "olitef-construtor-avancado",
+    "olitef-inventor-basico",
+    "olitef-inventor-intermediario",
+    "olitef-inventor-avancado",
+    "olitef-arquiteto-basico",
+    "olitef-arquiteto-intermediario",
+    "olitef-arquiteto-avancado",
+    "olitef-visionario-basico",
+    "olitef-visionario-intermediario",
+    "olitef-visionario-avancado",
+    "olitef-realizador-basico",
+    "olitef-realizador-intermediario",
+    "olitef-realizador-avancado"
+  ],
+  "mixedDifficultyCount": 0
+}

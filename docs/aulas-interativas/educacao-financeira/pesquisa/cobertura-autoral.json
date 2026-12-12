@@ -1,0 +1,4682 @@
+[
+  {
+    "profile": "faisca",
+    "concept": "dinheiro",
+    "title": "Dinheiro nas trocas",
+    "videoPart": "olitef-faisca-fundamentos-a01-p01",
+    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "pagamentos",
+    "title": "Como um pagamento muda o saldo",
+    "videoPart": "olitef-faisca-fundamentos-a01-p02",
+    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-pagamentos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-pagamentos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-pagamentos"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "necessidades",
+    "title": "O que a personagem precisa?",
+    "videoPart": "olitef-faisca-fundamentos-a02-p01",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "orcamento",
+    "title": "O que saiu e o que ficou",
+    "videoPart": "olitef-faisca-fundamentos-a02-p02",
+    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-basico-experiencia-orcamento"]
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-intermediario-experiencia-orcamento"]
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-avancado-experiencia-orcamento"]
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "precos",
+    "title": "O mesmo item com dois preços",
+    "videoPart": "olitef-faisca-fundamentos-a03-p01",
+    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-basico-experiencia-ofertas"]
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-intermediario-experiencia-ofertas"]
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-avancado-experiencia-ofertas"]
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "metas",
+    "title": "Um pouco de cada vez",
+    "videoPart": "olitef-faisca-fundamentos-a03-p02",
+    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "poupar",
+    "title": "Guardar para depois",
+    "videoPart": "olitef-faisca-fundamentos-a04-p01",
+    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "risco",
+    "title": "Quando vou precisar?",
+    "videoPart": "olitef-faisca-fundamentos-a04-p02",
+    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-basico-experiencia-liquidez"]
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-intermediario-experiencia-liquidez"]
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-avancado-experiencia-liquidez"]
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "renda-fixa",
+    "title": "Conhecer o combinado",
+    "videoPart": "olitef-faisca-fundamentos-a05-p01",
+    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "titulos-publicos",
+    "title": "Quem recebeu o empréstimo?",
+    "videoPart": "olitef-faisca-fundamentos-a05-p02",
+    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-titulos-publicos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-titulos-publicos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-titulos-publicos"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "acoes",
+    "title": "Um valor que pode mudar",
+    "videoPart": "olitef-faisca-fundamentos-a06-p01",
+    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-acoes"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-basico-experiencia-contratos"]
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-acoes"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-intermediario-experiencia-contratos"]
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-acoes"],
+        "questionSteps": 2,
+        "experiences": ["olitef-faisca-avancado-experiencia-contratos"]
+      }
+    }
+  },
+  {
+    "profile": "faisca",
+    "concept": "bolsa",
+    "title": "O lugar da negociação",
+    "videoPart": "olitef-faisca-fundamentos-a06-p02",
+    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-faisca-basico-autoral-bolsa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-faisca-intermediario-autoral-bolsa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-faisca-avancado-autoral-bolsa"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "dinheiro",
+    "title": "Para que existe dinheiro?",
+    "videoPart": "olitef-explorador-fundamentos-a01-p01",
+    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "pagamentos",
+    "title": "Dinheiro, conta, Pix e instituições",
+    "videoPart": "olitef-explorador-fundamentos-a01-p02",
+    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-explorador-basico-autoral-pagamentos",
+          "olitef-explorador-basico-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-explorador-intermediario-autoral-pagamentos",
+          "olitef-explorador-intermediario-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-explorador-avancado-autoral-pagamentos",
+          "olitef-explorador-avancado-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "necessidades",
+    "title": "O que importa nesta escolha?",
+    "videoPart": "olitef-explorador-fundamentos-a02-p01",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "orcamento",
+    "title": "Entradas, saídas e saldo",
+    "videoPart": "olitef-explorador-fundamentos-a02-p02",
+    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-basico-experiencia-orcamento"]
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-intermediario-experiencia-orcamento"]
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-avancado-experiencia-orcamento"]
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "precos",
+    "title": "Comparar o que realmente se compra",
+    "videoPart": "olitef-explorador-fundamentos-a03-p01",
+    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-basico-experiencia-ofertas"]
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-intermediario-experiencia-ofertas"]
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-avancado-experiencia-ofertas"]
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "metas",
+    "title": "Quanto falta e em quanto tempo?",
+    "videoPart": "olitef-explorador-fundamentos-a03-p02",
+    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "porcentagem",
+    "title": "Uma parte de qual total?",
+    "videoPart": "olitef-explorador-fundamentos-a04-p01",
+    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "descontos",
+    "title": "Desconto, aumento e nova base",
+    "videoPart": "olitef-explorador-fundamentos-a04-p02",
+    "source": "S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "juros-simples",
+    "title": "O valor inicial como referência",
+    "videoPart": "olitef-explorador-fundamentos-a05-p01",
+    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "juros-compostos",
+    "title": "Quando os juros entram na base",
+    "videoPart": "olitef-explorador-fundamentos-a05-p02",
+    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-basico-experiencia-juros"]
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-intermediario-experiencia-juros"]
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-avancado-experiencia-juros"]
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "credito",
+    "title": "Uma parcela faz parte de um compromisso",
+    "videoPart": "olitef-explorador-fundamentos-a06-p01",
+    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "inflacao",
+    "title": "O mesmo dinheiro compra a mesma coisa?",
+    "videoPart": "olitef-explorador-fundamentos-a06-p02",
+    "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-basico-experiencia-cesta"]
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-intermediario-experiencia-cesta"]
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-avancado-experiencia-cesta"]
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "selic",
+    "title": "A taxa de referência e o Copom",
+    "videoPart": "olitef-explorador-fundamentos-a07-p01",
+    "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "pib",
+    "title": "Produção não conta toda a história",
+    "videoPart": "olitef-explorador-fundamentos-a07-p02",
+    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "poupar",
+    "title": "Guardar, investir e ter um objetivo",
+    "videoPart": "olitef-explorador-fundamentos-a08-p01",
+    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "risco",
+    "title": "Risco, retorno, prazo e liquidez",
+    "videoPart": "olitef-explorador-fundamentos-a08-p02",
+    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-basico-experiencia-liquidez"]
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-intermediario-experiencia-liquidez"]
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-explorador-avancado-experiencia-liquidez"]
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "renda-fixa",
+    "title": "O que fica combinado na renda fixa?",
+    "videoPart": "olitef-explorador-fundamentos-a09-p01",
+    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "indexadores",
+    "title": "CDI, IPCA e comparações de rendimento",
+    "videoPart": "olitef-explorador-fundamentos-a09-p02",
+    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-explorador-basico-autoral-indexadores",
+          "olitef-explorador-basico-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-explorador-intermediario-autoral-indexadores",
+          "olitef-explorador-intermediario-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-explorador-avancado-autoral-indexadores",
+          "olitef-explorador-avancado-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "poupanca",
+    "title": "Poupar é uma ação; poupança é um produto",
+    "videoPart": "olitef-explorador-fundamentos-a10-p01",
+    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-explorador-basico-autoral-poupanca",
+          "olitef-explorador-basico-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-explorador-intermediario-autoral-poupanca",
+          "olitef-explorador-intermediario-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-explorador-avancado-autoral-poupanca",
+          "olitef-explorador-avancado-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "titulos-publicos",
+    "title": "Os títulos do Tesouro e seus objetivos",
+    "videoPart": "olitef-explorador-fundamentos-a10-p02",
+    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-explorador-basico-autoral-titulos-publicos",
+          "olitef-explorador-basico-autoral-distincao-04",
+          "olitef-explorador-basico-autoral-distincao-05",
+          "olitef-explorador-basico-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-explorador-intermediario-autoral-titulos-publicos",
+          "olitef-explorador-intermediario-autoral-distincao-04",
+          "olitef-explorador-intermediario-autoral-distincao-05",
+          "olitef-explorador-intermediario-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-explorador-avancado-autoral-titulos-publicos",
+          "olitef-explorador-avancado-autoral-distincao-04",
+          "olitef-explorador-avancado-autoral-distincao-05",
+          "olitef-explorador-avancado-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "cdb",
+    "title": "Quem recebe o empréstimo?",
+    "videoPart": "olitef-explorador-fundamentos-a11-p01",
+    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-explorador-basico-autoral-cdb",
+          "olitef-explorador-basico-autoral-distincao-07",
+          "olitef-explorador-basico-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-explorador-intermediario-autoral-cdb",
+          "olitef-explorador-intermediario-autoral-distincao-07",
+          "olitef-explorador-intermediario-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-explorador-avancado-autoral-cdb",
+          "olitef-explorador-avancado-autoral-distincao-07",
+          "olitef-explorador-avancado-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "garantias",
+    "title": "Proteção tem cobertura e limite",
+    "videoPart": "olitef-explorador-fundamentos-a11-p02",
+    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-explorador-basico-autoral-garantias",
+          "olitef-explorador-basico-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-explorador-intermediario-autoral-garantias",
+          "olitef-explorador-intermediario-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-explorador-avancado-autoral-garantias",
+          "olitef-explorador-avancado-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "acoes",
+    "title": "Emprestar e ser sócio são papéis diferentes",
+    "videoPart": "olitef-explorador-fundamentos-a12-p01",
+    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-explorador-basico-autoral-acoes",
+          "olitef-explorador-basico-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-explorador-basico-experiencia-contratos"]
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-explorador-intermediario-autoral-acoes",
+          "olitef-explorador-intermediario-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-explorador-intermediario-experiencia-contratos"]
+      },
+      "avancado": {
+        "activities": [
+          "olitef-explorador-avancado-autoral-acoes",
+          "olitef-explorador-avancado-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-explorador-avancado-experiencia-contratos"]
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "bolsa",
+    "title": "Bolsa, índices e diferentes fundos",
+    "videoPart": "olitef-explorador-fundamentos-a12-p02",
+    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-explorador-basico-autoral-bolsa",
+          "olitef-explorador-basico-autoral-distincao-10",
+          "olitef-explorador-basico-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-explorador-intermediario-autoral-bolsa",
+          "olitef-explorador-intermediario-autoral-distincao-10",
+          "olitef-explorador-intermediario-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-explorador-avancado-autoral-bolsa",
+          "olitef-explorador-avancado-autoral-distincao-10",
+          "olitef-explorador-avancado-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "digital",
+    "title": "Ofertas, pressão e proteção dos dados",
+    "videoPart": "olitef-explorador-fundamentos-a13-p01",
+    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "explorador",
+    "concept": "prova",
+    "title": "Como pensar e conferir suas respostas",
+    "videoPart": "olitef-explorador-fundamentos-a13-p02",
+    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-explorador-basico-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-explorador-intermediario-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-explorador-avancado-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "dinheiro",
+    "title": "Para que existe dinheiro?",
+    "videoPart": "olitef-construtor-fundamentos-a01-p01",
+    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "pagamentos",
+    "title": "Dinheiro, conta, Pix e instituições",
+    "videoPart": "olitef-construtor-fundamentos-a01-p02",
+    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-construtor-basico-autoral-pagamentos",
+          "olitef-construtor-basico-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-construtor-intermediario-autoral-pagamentos",
+          "olitef-construtor-intermediario-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-construtor-avancado-autoral-pagamentos",
+          "olitef-construtor-avancado-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "necessidades",
+    "title": "O que importa nesta escolha?",
+    "videoPart": "olitef-construtor-fundamentos-a02-p01",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "orcamento",
+    "title": "Entradas, saídas e saldo",
+    "videoPart": "olitef-construtor-fundamentos-a02-p02",
+    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-basico-experiencia-orcamento"]
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-intermediario-experiencia-orcamento"]
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-avancado-experiencia-orcamento"]
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "precos",
+    "title": "Comparar o que realmente se compra",
+    "videoPart": "olitef-construtor-fundamentos-a03-p01",
+    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-basico-experiencia-ofertas"]
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-intermediario-experiencia-ofertas"]
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-avancado-experiencia-ofertas"]
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "metas",
+    "title": "Quanto falta e em quanto tempo?",
+    "videoPart": "olitef-construtor-fundamentos-a03-p02",
+    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "porcentagem",
+    "title": "Uma parte de qual total?",
+    "videoPart": "olitef-construtor-fundamentos-a04-p01",
+    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "descontos",
+    "title": "Desconto, aumento e nova base",
+    "videoPart": "olitef-construtor-fundamentos-a04-p02",
+    "source": "S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "juros-simples",
+    "title": "O valor inicial como referência",
+    "videoPart": "olitef-construtor-fundamentos-a05-p01",
+    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "juros-compostos",
+    "title": "Quando os juros entram na base",
+    "videoPart": "olitef-construtor-fundamentos-a05-p02",
+    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-basico-experiencia-juros"]
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-intermediario-experiencia-juros"]
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-avancado-experiencia-juros"]
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "credito",
+    "title": "Uma parcela faz parte de um compromisso",
+    "videoPart": "olitef-construtor-fundamentos-a06-p01",
+    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "inflacao",
+    "title": "O mesmo dinheiro compra a mesma coisa?",
+    "videoPart": "olitef-construtor-fundamentos-a06-p02",
+    "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-basico-experiencia-cesta"]
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-intermediario-experiencia-cesta"]
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-avancado-experiencia-cesta"]
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "selic",
+    "title": "A taxa de referência e o Copom",
+    "videoPart": "olitef-construtor-fundamentos-a07-p01",
+    "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "pib",
+    "title": "Produção não conta toda a história",
+    "videoPart": "olitef-construtor-fundamentos-a07-p02",
+    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "poupar",
+    "title": "Guardar, investir e ter um objetivo",
+    "videoPart": "olitef-construtor-fundamentos-a08-p01",
+    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "risco",
+    "title": "Risco, retorno, prazo e liquidez",
+    "videoPart": "olitef-construtor-fundamentos-a08-p02",
+    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-basico-experiencia-liquidez"]
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-intermediario-experiencia-liquidez"]
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-construtor-avancado-experiencia-liquidez"]
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "renda-fixa",
+    "title": "O que fica combinado na renda fixa?",
+    "videoPart": "olitef-construtor-fundamentos-a09-p01",
+    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "indexadores",
+    "title": "CDI, IPCA e comparações de rendimento",
+    "videoPart": "olitef-construtor-fundamentos-a09-p02",
+    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-construtor-basico-autoral-indexadores",
+          "olitef-construtor-basico-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-construtor-intermediario-autoral-indexadores",
+          "olitef-construtor-intermediario-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-construtor-avancado-autoral-indexadores",
+          "olitef-construtor-avancado-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "poupanca",
+    "title": "Poupar é uma ação; poupança é um produto",
+    "videoPart": "olitef-construtor-fundamentos-a10-p01",
+    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-construtor-basico-autoral-poupanca",
+          "olitef-construtor-basico-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-construtor-intermediario-autoral-poupanca",
+          "olitef-construtor-intermediario-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-construtor-avancado-autoral-poupanca",
+          "olitef-construtor-avancado-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "titulos-publicos",
+    "title": "Os títulos do Tesouro e seus objetivos",
+    "videoPart": "olitef-construtor-fundamentos-a10-p02",
+    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-construtor-basico-autoral-titulos-publicos",
+          "olitef-construtor-basico-autoral-distincao-04",
+          "olitef-construtor-basico-autoral-distincao-05",
+          "olitef-construtor-basico-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-construtor-intermediario-autoral-titulos-publicos",
+          "olitef-construtor-intermediario-autoral-distincao-04",
+          "olitef-construtor-intermediario-autoral-distincao-05",
+          "olitef-construtor-intermediario-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-construtor-avancado-autoral-titulos-publicos",
+          "olitef-construtor-avancado-autoral-distincao-04",
+          "olitef-construtor-avancado-autoral-distincao-05",
+          "olitef-construtor-avancado-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "cdb",
+    "title": "Quem recebe o empréstimo?",
+    "videoPart": "olitef-construtor-fundamentos-a11-p01",
+    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-construtor-basico-autoral-cdb",
+          "olitef-construtor-basico-autoral-distincao-07",
+          "olitef-construtor-basico-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-construtor-intermediario-autoral-cdb",
+          "olitef-construtor-intermediario-autoral-distincao-07",
+          "olitef-construtor-intermediario-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-construtor-avancado-autoral-cdb",
+          "olitef-construtor-avancado-autoral-distincao-07",
+          "olitef-construtor-avancado-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "garantias",
+    "title": "Proteção tem cobertura e limite",
+    "videoPart": "olitef-construtor-fundamentos-a11-p02",
+    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-construtor-basico-autoral-garantias",
+          "olitef-construtor-basico-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-construtor-intermediario-autoral-garantias",
+          "olitef-construtor-intermediario-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-construtor-avancado-autoral-garantias",
+          "olitef-construtor-avancado-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "acoes",
+    "title": "Emprestar e ser sócio são papéis diferentes",
+    "videoPart": "olitef-construtor-fundamentos-a12-p01",
+    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-construtor-basico-autoral-acoes",
+          "olitef-construtor-basico-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-construtor-basico-experiencia-contratos"]
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-construtor-intermediario-autoral-acoes",
+          "olitef-construtor-intermediario-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-construtor-intermediario-experiencia-contratos"]
+      },
+      "avancado": {
+        "activities": [
+          "olitef-construtor-avancado-autoral-acoes",
+          "olitef-construtor-avancado-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-construtor-avancado-experiencia-contratos"]
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "bolsa",
+    "title": "Bolsa, índices e diferentes fundos",
+    "videoPart": "olitef-construtor-fundamentos-a12-p02",
+    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-construtor-basico-autoral-bolsa",
+          "olitef-construtor-basico-autoral-distincao-10",
+          "olitef-construtor-basico-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-construtor-intermediario-autoral-bolsa",
+          "olitef-construtor-intermediario-autoral-distincao-10",
+          "olitef-construtor-intermediario-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-construtor-avancado-autoral-bolsa",
+          "olitef-construtor-avancado-autoral-distincao-10",
+          "olitef-construtor-avancado-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "digital",
+    "title": "Ofertas, pressão e proteção dos dados",
+    "videoPart": "olitef-construtor-fundamentos-a13-p01",
+    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "construtor",
+    "concept": "prova",
+    "title": "Como pensar e conferir suas respostas",
+    "videoPart": "olitef-construtor-fundamentos-a13-p02",
+    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-construtor-basico-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-construtor-intermediario-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-construtor-avancado-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "dinheiro",
+    "title": "Para que existe dinheiro?",
+    "videoPart": "olitef-inventor-fundamentos-a01-p01",
+    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "pagamentos",
+    "title": "Dinheiro, conta, Pix e instituições",
+    "videoPart": "olitef-inventor-fundamentos-a01-p02",
+    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-inventor-basico-autoral-pagamentos",
+          "olitef-inventor-basico-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-inventor-intermediario-autoral-pagamentos",
+          "olitef-inventor-intermediario-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-inventor-avancado-autoral-pagamentos",
+          "olitef-inventor-avancado-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "necessidades",
+    "title": "O que importa nesta escolha?",
+    "videoPart": "olitef-inventor-fundamentos-a02-p01",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "orcamento",
+    "title": "Entradas, saídas e saldo",
+    "videoPart": "olitef-inventor-fundamentos-a02-p02",
+    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-basico-experiencia-orcamento"]
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-intermediario-experiencia-orcamento"]
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-avancado-experiencia-orcamento"]
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "precos",
+    "title": "Comparar o que realmente se compra",
+    "videoPart": "olitef-inventor-fundamentos-a03-p01",
+    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-basico-experiencia-ofertas"]
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-intermediario-experiencia-ofertas"]
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-avancado-experiencia-ofertas"]
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "metas",
+    "title": "Quanto falta e em quanto tempo?",
+    "videoPart": "olitef-inventor-fundamentos-a03-p02",
+    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "porcentagem",
+    "title": "Uma parte de qual total?",
+    "videoPart": "olitef-inventor-fundamentos-a04-p01",
+    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "descontos",
+    "title": "Desconto, aumento e nova base",
+    "videoPart": "olitef-inventor-fundamentos-a04-p02",
+    "source": "S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "juros-simples",
+    "title": "O valor inicial como referência",
+    "videoPart": "olitef-inventor-fundamentos-a05-p01",
+    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "juros-compostos",
+    "title": "Quando os juros entram na base",
+    "videoPart": "olitef-inventor-fundamentos-a05-p02",
+    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-basico-experiencia-juros"]
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-intermediario-experiencia-juros"]
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-avancado-experiencia-juros"]
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "credito",
+    "title": "Uma parcela faz parte de um compromisso",
+    "videoPart": "olitef-inventor-fundamentos-a06-p01",
+    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "inflacao",
+    "title": "O mesmo dinheiro compra a mesma coisa?",
+    "videoPart": "olitef-inventor-fundamentos-a06-p02",
+    "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-basico-experiencia-cesta"]
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-intermediario-experiencia-cesta"]
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-avancado-experiencia-cesta"]
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "selic",
+    "title": "A taxa de referência e o Copom",
+    "videoPart": "olitef-inventor-fundamentos-a07-p01",
+    "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "pib",
+    "title": "Produção não conta toda a história",
+    "videoPart": "olitef-inventor-fundamentos-a07-p02",
+    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "poupar",
+    "title": "Guardar, investir e ter um objetivo",
+    "videoPart": "olitef-inventor-fundamentos-a08-p01",
+    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "risco",
+    "title": "Risco, retorno, prazo e liquidez",
+    "videoPart": "olitef-inventor-fundamentos-a08-p02",
+    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-basico-experiencia-liquidez"]
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-intermediario-experiencia-liquidez"]
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-inventor-avancado-experiencia-liquidez"]
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "renda-fixa",
+    "title": "O que fica combinado na renda fixa?",
+    "videoPart": "olitef-inventor-fundamentos-a09-p01",
+    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "indexadores",
+    "title": "CDI, IPCA e comparações de rendimento",
+    "videoPart": "olitef-inventor-fundamentos-a09-p02",
+    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-inventor-basico-autoral-indexadores",
+          "olitef-inventor-basico-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-inventor-intermediario-autoral-indexadores",
+          "olitef-inventor-intermediario-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-inventor-avancado-autoral-indexadores",
+          "olitef-inventor-avancado-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "poupanca",
+    "title": "Poupar é uma ação; poupança é um produto",
+    "videoPart": "olitef-inventor-fundamentos-a10-p01",
+    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-inventor-basico-autoral-poupanca",
+          "olitef-inventor-basico-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-inventor-intermediario-autoral-poupanca",
+          "olitef-inventor-intermediario-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-inventor-avancado-autoral-poupanca",
+          "olitef-inventor-avancado-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "titulos-publicos",
+    "title": "Os títulos do Tesouro e seus objetivos",
+    "videoPart": "olitef-inventor-fundamentos-a10-p02",
+    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-inventor-basico-autoral-titulos-publicos",
+          "olitef-inventor-basico-autoral-distincao-04",
+          "olitef-inventor-basico-autoral-distincao-05",
+          "olitef-inventor-basico-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-inventor-intermediario-autoral-titulos-publicos",
+          "olitef-inventor-intermediario-autoral-distincao-04",
+          "olitef-inventor-intermediario-autoral-distincao-05",
+          "olitef-inventor-intermediario-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-inventor-avancado-autoral-titulos-publicos",
+          "olitef-inventor-avancado-autoral-distincao-04",
+          "olitef-inventor-avancado-autoral-distincao-05",
+          "olitef-inventor-avancado-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "cdb",
+    "title": "Quem recebe o empréstimo?",
+    "videoPart": "olitef-inventor-fundamentos-a11-p01",
+    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-inventor-basico-autoral-cdb",
+          "olitef-inventor-basico-autoral-distincao-07",
+          "olitef-inventor-basico-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-inventor-intermediario-autoral-cdb",
+          "olitef-inventor-intermediario-autoral-distincao-07",
+          "olitef-inventor-intermediario-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-inventor-avancado-autoral-cdb",
+          "olitef-inventor-avancado-autoral-distincao-07",
+          "olitef-inventor-avancado-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "garantias",
+    "title": "Proteção tem cobertura e limite",
+    "videoPart": "olitef-inventor-fundamentos-a11-p02",
+    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-inventor-basico-autoral-garantias",
+          "olitef-inventor-basico-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-inventor-intermediario-autoral-garantias",
+          "olitef-inventor-intermediario-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-inventor-avancado-autoral-garantias",
+          "olitef-inventor-avancado-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "acoes",
+    "title": "Emprestar e ser sócio são papéis diferentes",
+    "videoPart": "olitef-inventor-fundamentos-a12-p01",
+    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-inventor-basico-autoral-acoes",
+          "olitef-inventor-basico-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-inventor-basico-experiencia-contratos"]
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-inventor-intermediario-autoral-acoes",
+          "olitef-inventor-intermediario-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-inventor-intermediario-experiencia-contratos"]
+      },
+      "avancado": {
+        "activities": [
+          "olitef-inventor-avancado-autoral-acoes",
+          "olitef-inventor-avancado-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-inventor-avancado-experiencia-contratos"]
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "bolsa",
+    "title": "Bolsa, índices e diferentes fundos",
+    "videoPart": "olitef-inventor-fundamentos-a12-p02",
+    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-inventor-basico-autoral-bolsa",
+          "olitef-inventor-basico-autoral-distincao-10",
+          "olitef-inventor-basico-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-inventor-intermediario-autoral-bolsa",
+          "olitef-inventor-intermediario-autoral-distincao-10",
+          "olitef-inventor-intermediario-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-inventor-avancado-autoral-bolsa",
+          "olitef-inventor-avancado-autoral-distincao-10",
+          "olitef-inventor-avancado-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "digital",
+    "title": "Ofertas, pressão e proteção dos dados",
+    "videoPart": "olitef-inventor-fundamentos-a13-p01",
+    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "inventor",
+    "concept": "prova",
+    "title": "Como pensar e conferir suas respostas",
+    "videoPart": "olitef-inventor-fundamentos-a13-p02",
+    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-inventor-basico-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-inventor-intermediario-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-inventor-avancado-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "dinheiro",
+    "title": "Para que existe dinheiro?",
+    "videoPart": "olitef-arquiteto-fundamentos-a01-p01",
+    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "pagamentos",
+    "title": "Dinheiro, conta, Pix e instituições",
+    "videoPart": "olitef-arquiteto-fundamentos-a01-p02",
+    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-arquiteto-basico-autoral-pagamentos",
+          "olitef-arquiteto-basico-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-arquiteto-intermediario-autoral-pagamentos",
+          "olitef-arquiteto-intermediario-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-arquiteto-avancado-autoral-pagamentos",
+          "olitef-arquiteto-avancado-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "necessidades",
+    "title": "O que importa nesta escolha?",
+    "videoPart": "olitef-arquiteto-fundamentos-a02-p01",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "orcamento",
+    "title": "Entradas, saídas e saldo",
+    "videoPart": "olitef-arquiteto-fundamentos-a02-p02",
+    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-basico-experiencia-orcamento"]
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-intermediario-experiencia-orcamento"]
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-avancado-experiencia-orcamento"]
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "precos",
+    "title": "Comparar o que realmente se compra",
+    "videoPart": "olitef-arquiteto-fundamentos-a03-p01",
+    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-basico-experiencia-ofertas"]
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-intermediario-experiencia-ofertas"]
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-avancado-experiencia-ofertas"]
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "metas",
+    "title": "Quanto falta e em quanto tempo?",
+    "videoPart": "olitef-arquiteto-fundamentos-a03-p02",
+    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "porcentagem",
+    "title": "Uma parte de qual total?",
+    "videoPart": "olitef-arquiteto-fundamentos-a04-p01",
+    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "descontos",
+    "title": "Desconto, aumento e nova base",
+    "videoPart": "olitef-arquiteto-fundamentos-a04-p02",
+    "source": "S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "juros-simples",
+    "title": "O valor inicial como referência",
+    "videoPart": "olitef-arquiteto-fundamentos-a05-p01",
+    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "juros-compostos",
+    "title": "Quando os juros entram na base",
+    "videoPart": "olitef-arquiteto-fundamentos-a05-p02",
+    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-basico-experiencia-juros"]
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-intermediario-experiencia-juros"]
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-avancado-experiencia-juros"]
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "credito",
+    "title": "Uma parcela faz parte de um compromisso",
+    "videoPart": "olitef-arquiteto-fundamentos-a06-p01",
+    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "inflacao",
+    "title": "O mesmo dinheiro compra a mesma coisa?",
+    "videoPart": "olitef-arquiteto-fundamentos-a06-p02",
+    "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-basico-experiencia-cesta"]
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-intermediario-experiencia-cesta"]
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-avancado-experiencia-cesta"]
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "selic",
+    "title": "A taxa de referência e o Copom",
+    "videoPart": "olitef-arquiteto-fundamentos-a07-p01",
+    "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "pib",
+    "title": "Produção não conta toda a história",
+    "videoPart": "olitef-arquiteto-fundamentos-a07-p02",
+    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "poupar",
+    "title": "Guardar, investir e ter um objetivo",
+    "videoPart": "olitef-arquiteto-fundamentos-a08-p01",
+    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "risco",
+    "title": "Risco, retorno, prazo e liquidez",
+    "videoPart": "olitef-arquiteto-fundamentos-a08-p02",
+    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-basico-experiencia-liquidez"]
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-intermediario-experiencia-liquidez"]
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-arquiteto-avancado-experiencia-liquidez"]
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "renda-fixa",
+    "title": "O que fica combinado na renda fixa?",
+    "videoPart": "olitef-arquiteto-fundamentos-a09-p01",
+    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "indexadores",
+    "title": "CDI, IPCA e comparações de rendimento",
+    "videoPart": "olitef-arquiteto-fundamentos-a09-p02",
+    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-arquiteto-basico-autoral-indexadores",
+          "olitef-arquiteto-basico-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-arquiteto-intermediario-autoral-indexadores",
+          "olitef-arquiteto-intermediario-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-arquiteto-avancado-autoral-indexadores",
+          "olitef-arquiteto-avancado-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "poupanca",
+    "title": "Poupar é uma ação; poupança é um produto",
+    "videoPart": "olitef-arquiteto-fundamentos-a10-p01",
+    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-arquiteto-basico-autoral-poupanca",
+          "olitef-arquiteto-basico-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-arquiteto-intermediario-autoral-poupanca",
+          "olitef-arquiteto-intermediario-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-arquiteto-avancado-autoral-poupanca",
+          "olitef-arquiteto-avancado-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "titulos-publicos",
+    "title": "Os títulos do Tesouro e seus objetivos",
+    "videoPart": "olitef-arquiteto-fundamentos-a10-p02",
+    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-arquiteto-basico-autoral-titulos-publicos",
+          "olitef-arquiteto-basico-autoral-distincao-04",
+          "olitef-arquiteto-basico-autoral-distincao-05",
+          "olitef-arquiteto-basico-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-arquiteto-intermediario-autoral-titulos-publicos",
+          "olitef-arquiteto-intermediario-autoral-distincao-04",
+          "olitef-arquiteto-intermediario-autoral-distincao-05",
+          "olitef-arquiteto-intermediario-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-arquiteto-avancado-autoral-titulos-publicos",
+          "olitef-arquiteto-avancado-autoral-distincao-04",
+          "olitef-arquiteto-avancado-autoral-distincao-05",
+          "olitef-arquiteto-avancado-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "cdb",
+    "title": "Quem recebe o empréstimo?",
+    "videoPart": "olitef-arquiteto-fundamentos-a11-p01",
+    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-arquiteto-basico-autoral-cdb",
+          "olitef-arquiteto-basico-autoral-distincao-07",
+          "olitef-arquiteto-basico-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-arquiteto-intermediario-autoral-cdb",
+          "olitef-arquiteto-intermediario-autoral-distincao-07",
+          "olitef-arquiteto-intermediario-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-arquiteto-avancado-autoral-cdb",
+          "olitef-arquiteto-avancado-autoral-distincao-07",
+          "olitef-arquiteto-avancado-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "garantias",
+    "title": "Proteção tem cobertura e limite",
+    "videoPart": "olitef-arquiteto-fundamentos-a11-p02",
+    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-arquiteto-basico-autoral-garantias",
+          "olitef-arquiteto-basico-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-arquiteto-intermediario-autoral-garantias",
+          "olitef-arquiteto-intermediario-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-arquiteto-avancado-autoral-garantias",
+          "olitef-arquiteto-avancado-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "acoes",
+    "title": "Emprestar e ser sócio são papéis diferentes",
+    "videoPart": "olitef-arquiteto-fundamentos-a12-p01",
+    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-arquiteto-basico-autoral-acoes",
+          "olitef-arquiteto-basico-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-arquiteto-basico-experiencia-contratos"]
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-arquiteto-intermediario-autoral-acoes",
+          "olitef-arquiteto-intermediario-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-arquiteto-intermediario-experiencia-contratos"]
+      },
+      "avancado": {
+        "activities": [
+          "olitef-arquiteto-avancado-autoral-acoes",
+          "olitef-arquiteto-avancado-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-arquiteto-avancado-experiencia-contratos"]
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "bolsa",
+    "title": "Bolsa, índices e diferentes fundos",
+    "videoPart": "olitef-arquiteto-fundamentos-a12-p02",
+    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-arquiteto-basico-autoral-bolsa",
+          "olitef-arquiteto-basico-autoral-distincao-10",
+          "olitef-arquiteto-basico-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-arquiteto-intermediario-autoral-bolsa",
+          "olitef-arquiteto-intermediario-autoral-distincao-10",
+          "olitef-arquiteto-intermediario-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-arquiteto-avancado-autoral-bolsa",
+          "olitef-arquiteto-avancado-autoral-distincao-10",
+          "olitef-arquiteto-avancado-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "retorno-real",
+    "title": "Ganhar reais e ganhar poder de compra",
+    "videoPart": "olitef-arquiteto-fundamentos-a13-p01",
+    "source": "prova2025 N1 Q17 e N3 Q12,17; elaboração matemática autoral",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-retorno-real"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-retorno-real"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-retorno-real"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "valor-tempo",
+    "title": "Comparar valores em datas diferentes",
+    "videoPart": "olitef-arquiteto-fundamentos-a13-p02",
+    "source": "S15 matemática financeira; guia Visionário Matemática; aprofundamento autoral",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-valor-tempo"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-valor-tempo"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-valor-tempo"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "digital",
+    "title": "Ofertas, pressão e proteção dos dados",
+    "videoPart": "olitef-arquiteto-fundamentos-a14-p01",
+    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "arquiteto",
+    "concept": "prova",
+    "title": "Como pensar e conferir suas respostas",
+    "videoPart": "olitef-arquiteto-fundamentos-a14-p02",
+    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-arquiteto-basico-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-arquiteto-intermediario-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-arquiteto-avancado-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "dinheiro",
+    "title": "Para que existe dinheiro?",
+    "videoPart": "olitef-visionario-fundamentos-a01-p01",
+    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "pagamentos",
+    "title": "Dinheiro, conta, Pix e instituições",
+    "videoPart": "olitef-visionario-fundamentos-a01-p02",
+    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-visionario-basico-autoral-pagamentos",
+          "olitef-visionario-basico-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-visionario-intermediario-autoral-pagamentos",
+          "olitef-visionario-intermediario-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-visionario-avancado-autoral-pagamentos",
+          "olitef-visionario-avancado-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "necessidades",
+    "title": "O que importa nesta escolha?",
+    "videoPart": "olitef-visionario-fundamentos-a02-p01",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "orcamento",
+    "title": "Entradas, saídas e saldo",
+    "videoPart": "olitef-visionario-fundamentos-a02-p02",
+    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-basico-experiencia-orcamento"]
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-intermediario-experiencia-orcamento"]
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-avancado-experiencia-orcamento"]
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "precos",
+    "title": "Comparar o que realmente se compra",
+    "videoPart": "olitef-visionario-fundamentos-a03-p01",
+    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-basico-experiencia-ofertas"]
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-intermediario-experiencia-ofertas"]
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-avancado-experiencia-ofertas"]
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "metas",
+    "title": "Quanto falta e em quanto tempo?",
+    "videoPart": "olitef-visionario-fundamentos-a03-p02",
+    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "porcentagem",
+    "title": "Uma parte de qual total?",
+    "videoPart": "olitef-visionario-fundamentos-a04-p01",
+    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "descontos",
+    "title": "Desconto, aumento e nova base",
+    "videoPart": "olitef-visionario-fundamentos-a04-p02",
+    "source": "S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "juros-simples",
+    "title": "O valor inicial como referência",
+    "videoPart": "olitef-visionario-fundamentos-a05-p01",
+    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "juros-compostos",
+    "title": "Quando os juros entram na base",
+    "videoPart": "olitef-visionario-fundamentos-a05-p02",
+    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-basico-experiencia-juros"]
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-intermediario-experiencia-juros"]
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-avancado-experiencia-juros"]
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "credito",
+    "title": "Uma parcela faz parte de um compromisso",
+    "videoPart": "olitef-visionario-fundamentos-a06-p01",
+    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "inflacao",
+    "title": "O mesmo dinheiro compra a mesma coisa?",
+    "videoPart": "olitef-visionario-fundamentos-a06-p02",
+    "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-basico-experiencia-cesta"]
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-intermediario-experiencia-cesta"]
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-avancado-experiencia-cesta"]
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "selic",
+    "title": "A taxa de referência e o Copom",
+    "videoPart": "olitef-visionario-fundamentos-a07-p01",
+    "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "pib",
+    "title": "Produção não conta toda a história",
+    "videoPart": "olitef-visionario-fundamentos-a07-p02",
+    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "poupar",
+    "title": "Guardar, investir e ter um objetivo",
+    "videoPart": "olitef-visionario-fundamentos-a08-p01",
+    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "risco",
+    "title": "Risco, retorno, prazo e liquidez",
+    "videoPart": "olitef-visionario-fundamentos-a08-p02",
+    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-basico-experiencia-liquidez"]
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-intermediario-experiencia-liquidez"]
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-visionario-avancado-experiencia-liquidez"]
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "renda-fixa",
+    "title": "O que fica combinado na renda fixa?",
+    "videoPart": "olitef-visionario-fundamentos-a09-p01",
+    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "indexadores",
+    "title": "CDI, IPCA e comparações de rendimento",
+    "videoPart": "olitef-visionario-fundamentos-a09-p02",
+    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-visionario-basico-autoral-indexadores",
+          "olitef-visionario-basico-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-visionario-intermediario-autoral-indexadores",
+          "olitef-visionario-intermediario-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-visionario-avancado-autoral-indexadores",
+          "olitef-visionario-avancado-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "poupanca",
+    "title": "Poupar é uma ação; poupança é um produto",
+    "videoPart": "olitef-visionario-fundamentos-a10-p01",
+    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-visionario-basico-autoral-poupanca",
+          "olitef-visionario-basico-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-visionario-intermediario-autoral-poupanca",
+          "olitef-visionario-intermediario-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-visionario-avancado-autoral-poupanca",
+          "olitef-visionario-avancado-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "titulos-publicos",
+    "title": "Os títulos do Tesouro e seus objetivos",
+    "videoPart": "olitef-visionario-fundamentos-a10-p02",
+    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-visionario-basico-autoral-titulos-publicos",
+          "olitef-visionario-basico-autoral-distincao-04",
+          "olitef-visionario-basico-autoral-distincao-05",
+          "olitef-visionario-basico-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-visionario-intermediario-autoral-titulos-publicos",
+          "olitef-visionario-intermediario-autoral-distincao-04",
+          "olitef-visionario-intermediario-autoral-distincao-05",
+          "olitef-visionario-intermediario-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-visionario-avancado-autoral-titulos-publicos",
+          "olitef-visionario-avancado-autoral-distincao-04",
+          "olitef-visionario-avancado-autoral-distincao-05",
+          "olitef-visionario-avancado-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "cdb",
+    "title": "Quem recebe o empréstimo?",
+    "videoPart": "olitef-visionario-fundamentos-a11-p01",
+    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-visionario-basico-autoral-cdb",
+          "olitef-visionario-basico-autoral-distincao-07",
+          "olitef-visionario-basico-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-visionario-intermediario-autoral-cdb",
+          "olitef-visionario-intermediario-autoral-distincao-07",
+          "olitef-visionario-intermediario-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-visionario-avancado-autoral-cdb",
+          "olitef-visionario-avancado-autoral-distincao-07",
+          "olitef-visionario-avancado-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "garantias",
+    "title": "Proteção tem cobertura e limite",
+    "videoPart": "olitef-visionario-fundamentos-a11-p02",
+    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-visionario-basico-autoral-garantias",
+          "olitef-visionario-basico-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-visionario-intermediario-autoral-garantias",
+          "olitef-visionario-intermediario-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-visionario-avancado-autoral-garantias",
+          "olitef-visionario-avancado-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "acoes",
+    "title": "Emprestar e ser sócio são papéis diferentes",
+    "videoPart": "olitef-visionario-fundamentos-a12-p01",
+    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-visionario-basico-autoral-acoes",
+          "olitef-visionario-basico-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-visionario-basico-experiencia-contratos"]
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-visionario-intermediario-autoral-acoes",
+          "olitef-visionario-intermediario-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-visionario-intermediario-experiencia-contratos"]
+      },
+      "avancado": {
+        "activities": [
+          "olitef-visionario-avancado-autoral-acoes",
+          "olitef-visionario-avancado-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-visionario-avancado-experiencia-contratos"]
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "bolsa",
+    "title": "Bolsa, índices e diferentes fundos",
+    "videoPart": "olitef-visionario-fundamentos-a12-p02",
+    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-visionario-basico-autoral-bolsa",
+          "olitef-visionario-basico-autoral-distincao-10",
+          "olitef-visionario-basico-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-visionario-intermediario-autoral-bolsa",
+          "olitef-visionario-intermediario-autoral-distincao-10",
+          "olitef-visionario-intermediario-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-visionario-avancado-autoral-bolsa",
+          "olitef-visionario-avancado-autoral-distincao-10",
+          "olitef-visionario-avancado-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "retorno-real",
+    "title": "Ganhar reais e ganhar poder de compra",
+    "videoPart": "olitef-visionario-fundamentos-a13-p01",
+    "source": "prova2025 N1 Q17 e N3 Q12,17; elaboração matemática autoral",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-retorno-real"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-retorno-real"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-retorno-real"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "valor-tempo",
+    "title": "Comparar valores em datas diferentes",
+    "videoPart": "olitef-visionario-fundamentos-a13-p02",
+    "source": "S15 matemática financeira; guia Visionário Matemática; aprofundamento autoral",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-valor-tempo"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-valor-tempo"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-valor-tempo"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "digital",
+    "title": "Ofertas, pressão e proteção dos dados",
+    "videoPart": "olitef-visionario-fundamentos-a14-p01",
+    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "visionario",
+    "concept": "prova",
+    "title": "Como pensar e conferir suas respostas",
+    "videoPart": "olitef-visionario-fundamentos-a14-p02",
+    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-visionario-basico-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-visionario-intermediario-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-visionario-avancado-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "dinheiro",
+    "title": "Para que existe dinheiro?",
+    "videoPart": "olitef-realizador-fundamentos-a01-p01",
+    "source": "S13 p.28–30; S14 p.25–27; S15 p.33–35",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-dinheiro"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "pagamentos",
+    "title": "Dinheiro, conta, Pix e instituições",
+    "videoPart": "olitef-realizador-fundamentos-a01-p02",
+    "source": "S13 p.29–30; S21 p.18–20; prova 2025 N2 Q10",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-realizador-basico-autoral-pagamentos",
+          "olitef-realizador-basico-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-realizador-intermediario-autoral-pagamentos",
+          "olitef-realizador-intermediario-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-realizador-avancado-autoral-pagamentos",
+          "olitef-realizador-avancado-autoral-distincao-01"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "necessidades",
+    "title": "O que importa nesta escolha?",
+    "videoPart": "olitef-realizador-fundamentos-a02-p01",
+    "source": "S13 parte1; S14 parte1; PDF complementar p.11–16,32–34,40–41",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-necessidades"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "orcamento",
+    "title": "Entradas, saídas e saldo",
+    "videoPart": "olitef-realizador-fundamentos-a02-p02",
+    "source": "S13 p.37–38; S14 p.34–35; PDF complementar p.26–31",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-basico-experiencia-orcamento"]
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-intermediario-experiencia-orcamento"]
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-orcamento"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-avancado-experiencia-orcamento"]
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "precos",
+    "title": "Comparar o que realmente se compra",
+    "videoPart": "olitef-realizador-fundamentos-a03-p01",
+    "source": "S13 p.30–32; simulado2025 N1 Q01; provas2025 N1 Q06 e N2 Q02",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-basico-experiencia-ofertas"]
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-intermediario-experiencia-ofertas"]
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-precos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-avancado-experiencia-ofertas"]
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "metas",
+    "title": "Quanto falta e em quanto tempo?",
+    "videoPart": "olitef-realizador-fundamentos-a03-p02",
+    "source": "S13 p.37–38; S14 parte1; provas2024 N2 Q07 e2025 N1 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-metas"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "porcentagem",
+    "title": "Uma parte de qual total?",
+    "videoPart": "olitef-realizador-fundamentos-a04-p01",
+    "source": "S13 p.31–32; guia Construtor/Inventor Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-porcentagem"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "descontos",
+    "title": "Desconto, aumento e nova base",
+    "videoPart": "olitef-realizador-fundamentos-a04-p02",
+    "source": "S13 p.32; prova2025 N2 Q06; guia Arquiteto Matemática",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-descontos"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "juros-simples",
+    "title": "O valor inicial como referência",
+    "videoPart": "olitef-realizador-fundamentos-a05-p01",
+    "source": "S13 p.33–35; S14 p.30–32; S15 p.38–40",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-juros-simples"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "juros-compostos",
+    "title": "Quando os juros entram na base",
+    "videoPart": "olitef-realizador-fundamentos-a05-p02",
+    "source": "S13 p.34–35; prova2024 N1 Q01; prova2025 N2 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-basico-experiencia-juros"]
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-intermediario-experiencia-juros"]
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-juros-compostos"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-avancado-experiencia-juros"]
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "credito",
+    "title": "Uma parcela faz parte de um compromisso",
+    "videoPart": "olitef-realizador-fundamentos-a06-p01",
+    "source": "S13 p.18–20,38; PDF complementar p.32–34; simulado2025 N1 Q06",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-credito"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "inflacao",
+    "title": "O mesmo dinheiro compra a mesma coisa?",
+    "videoPart": "olitef-realizador-fundamentos-a06-p02",
+    "source": "S13 p.36; S14 p.33; S15 p.41; provas2025 N1 Q17 e N2 Q08",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-basico-experiencia-cesta"]
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-intermediario-experiencia-cesta"]
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-inflacao"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-avancado-experiencia-cesta"]
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "selic",
+    "title": "A taxa de referência e o Copom",
+    "videoPart": "olitef-realizador-fundamentos-a07-p01",
+    "source": "S13 p.36; provas2024 N1 Q02 e2025 N2 Q05",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-selic"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "pib",
+    "title": "Produção não conta toda a história",
+    "videoPart": "olitef-realizador-fundamentos-a07-p02",
+    "source": "S13 p.36–37; S14 p.33–34; prova2025 N3 Q07",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-pib"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "poupar",
+    "title": "Guardar, investir e ter um objetivo",
+    "videoPart": "olitef-realizador-fundamentos-a08-p01",
+    "source": "S13 p.21–22,39; PDF complementar p.21–25",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-poupar"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "risco",
+    "title": "Risco, retorno, prazo e liquidez",
+    "videoPart": "olitef-realizador-fundamentos-a08-p02",
+    "source": "S13 p.41–43; prova2025 N1 Q18; simulado2025 N2 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-basico-experiencia-liquidez"]
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-intermediario-experiencia-liquidez"]
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-risco"],
+        "questionSteps": 2,
+        "experiences": ["olitef-realizador-avancado-experiencia-liquidez"]
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "renda-fixa",
+    "title": "O que fica combinado na renda fixa?",
+    "videoPart": "olitef-realizador-fundamentos-a09-p01",
+    "source": "S13 p.39–40; S14 p.36–37; prova2025 N1 Q15",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-renda-fixa"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "indexadores",
+    "title": "CDI, IPCA e comparações de rendimento",
+    "videoPart": "olitef-realizador-fundamentos-a09-p02",
+    "source": "S13 p.40–41; prova2025 N3 Q12,15,17; CVM/educação financeira",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-realizador-basico-autoral-indexadores",
+          "olitef-realizador-basico-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-realizador-intermediario-autoral-indexadores",
+          "olitef-realizador-intermediario-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-realizador-avancado-autoral-indexadores",
+          "olitef-realizador-avancado-autoral-distincao-02"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "poupanca",
+    "title": "Poupar é uma ação; poupança é um produto",
+    "videoPart": "olitef-realizador-fundamentos-a10-p01",
+    "source": "S13 p.42–43; Banco Central: Remuneração dos Depósitos de Poupança, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-realizador-basico-autoral-poupanca",
+          "olitef-realizador-basico-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-realizador-intermediario-autoral-poupanca",
+          "olitef-realizador-intermediario-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-realizador-avancado-autoral-poupanca",
+          "olitef-realizador-avancado-autoral-distincao-03"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "titulos-publicos",
+    "title": "Os títulos do Tesouro e seus objetivos",
+    "videoPart": "olitef-realizador-fundamentos-a10-p02",
+    "source": "S13 p.43–44; S14 p.40–41; Tesouro Direto/Reserva, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-realizador-basico-autoral-titulos-publicos",
+          "olitef-realizador-basico-autoral-distincao-04",
+          "olitef-realizador-basico-autoral-distincao-05",
+          "olitef-realizador-basico-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-realizador-intermediario-autoral-titulos-publicos",
+          "olitef-realizador-intermediario-autoral-distincao-04",
+          "olitef-realizador-intermediario-autoral-distincao-05",
+          "olitef-realizador-intermediario-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-realizador-avancado-autoral-titulos-publicos",
+          "olitef-realizador-avancado-autoral-distincao-04",
+          "olitef-realizador-avancado-autoral-distincao-05",
+          "olitef-realizador-avancado-autoral-distincao-06"
+        ],
+        "questionSteps": 8,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "cdb",
+    "title": "Quem recebe o empréstimo?",
+    "videoPart": "olitef-realizador-fundamentos-a11-p01",
+    "source": "S13 p.44–45; provas2024 N1 Q10,2025 N3 Q18",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-realizador-basico-autoral-cdb",
+          "olitef-realizador-basico-autoral-distincao-07",
+          "olitef-realizador-basico-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-realizador-intermediario-autoral-cdb",
+          "olitef-realizador-intermediario-autoral-distincao-07",
+          "olitef-realizador-intermediario-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-realizador-avancado-autoral-cdb",
+          "olitef-realizador-avancado-autoral-distincao-07",
+          "olitef-realizador-avancado-autoral-distincao-08"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "garantias",
+    "title": "Proteção tem cobertura e limite",
+    "videoPart": "olitef-realizador-fundamentos-a11-p02",
+    "source": "S13 p.41–42; FGC Sobre Garantia, consulta12/12/2026",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-realizador-basico-autoral-garantias",
+          "olitef-realizador-basico-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-realizador-intermediario-autoral-garantias",
+          "olitef-realizador-intermediario-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-realizador-avancado-autoral-garantias",
+          "olitef-realizador-avancado-autoral-distincao-09"
+        ],
+        "questionSteps": 4,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "acoes",
+    "title": "Emprestar e ser sócio são papéis diferentes",
+    "videoPart": "olitef-realizador-fundamentos-a12-p01",
+    "source": "S13 p.46–49; S14 p.43–46; simulado2025 N1 Q20",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-realizador-basico-autoral-acoes",
+          "olitef-realizador-basico-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-realizador-basico-experiencia-contratos"]
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-realizador-intermediario-autoral-acoes",
+          "olitef-realizador-intermediario-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-realizador-intermediario-experiencia-contratos"]
+      },
+      "avancado": {
+        "activities": [
+          "olitef-realizador-avancado-autoral-acoes",
+          "olitef-realizador-avancado-autoral-distincao-12"
+        ],
+        "questionSteps": 4,
+        "experiences": ["olitef-realizador-avancado-experiencia-contratos"]
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "bolsa",
+    "title": "Bolsa, índices e diferentes fundos",
+    "videoPart": "olitef-realizador-fundamentos-a12-p02",
+    "source": "S13 p.47–49; provas2025 N2 Q19–20; CVM Fundos de Índice",
+    "tiers": {
+      "basico": {
+        "activities": [
+          "olitef-realizador-basico-autoral-bolsa",
+          "olitef-realizador-basico-autoral-distincao-10",
+          "olitef-realizador-basico-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": [
+          "olitef-realizador-intermediario-autoral-bolsa",
+          "olitef-realizador-intermediario-autoral-distincao-10",
+          "olitef-realizador-intermediario-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": [
+          "olitef-realizador-avancado-autoral-bolsa",
+          "olitef-realizador-avancado-autoral-distincao-10",
+          "olitef-realizador-avancado-autoral-distincao-11"
+        ],
+        "questionSteps": 6,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "retorno-real",
+    "title": "Ganhar reais e ganhar poder de compra",
+    "videoPart": "olitef-realizador-fundamentos-a13-p01",
+    "source": "prova2025 N1 Q17 e N3 Q12,17; elaboração matemática autoral",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-retorno-real"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-retorno-real"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-retorno-real"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "valor-tempo",
+    "title": "Comparar valores em datas diferentes",
+    "videoPart": "olitef-realizador-fundamentos-a13-p02",
+    "source": "S15 matemática financeira; guia Visionário Matemática; aprofundamento autoral",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-valor-tempo"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-valor-tempo"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-valor-tempo"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "digital",
+    "title": "Ofertas, pressão e proteção dos dados",
+    "videoPart": "olitef-realizador-fundamentos-a14-p01",
+    "source": "PDF complementar p.40–49; simulado2025 N2 Q12,14; adaptação ao contexto brasileiro",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-digital"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  },
+  {
+    "profile": "realizador",
+    "concept": "prova",
+    "title": "Como pensar e conferir suas respostas",
+    "videoPart": "olitef-realizador-fundamentos-a14-p02",
+    "source": "S01 seções6–7; análise das provas2024–2025 e simulados2025",
+    "tiers": {
+      "basico": {
+        "activities": ["olitef-realizador-basico-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "intermediario": {
+        "activities": ["olitef-realizador-intermediario-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      },
+      "avancado": {
+        "activities": ["olitef-realizador-avancado-autoral-prova"],
+        "questionSteps": 2,
+        "experiences": []
+      }
+    }
+  }
+]

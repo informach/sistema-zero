@@ -1,0 +1,89 @@
+{
+  "kind": "illustration",
+  "title": "Quando uma repetição é inevitável",
+  "description": "Sete peças estão distribuídas em três caixas. As contagens são três, duas e duas: se cada caixa tivesse no máximo duas, só haveria seis peças.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [65, 110],
+      "width": 200,
+      "height": 210,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [110, 170],
+      "radius": 22,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [195, 170],
+      "radius": 22,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [110, 255],
+      "radius": 22,
+      "color": "blue",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [305, 110],
+      "width": 200,
+      "height": 210,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [350, 170],
+      "radius": 22,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [435, 170],
+      "radius": 22,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "rect",
+      "origin": [545, 110],
+      "width": 200,
+      "height": 210,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [590, 170],
+      "radius": 22,
+      "color": "violet",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [675, 170],
+      "radius": 22,
+      "color": "violet",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [110, 385],
+      "text": "Sete peças. Três caixas.",
+      "size": 30,
+      "color": "ink"
+    }
+  ]
+}

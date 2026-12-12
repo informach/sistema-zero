@@ -1,0 +1,79 @@
+{
+  "kind": "illustration",
+  "title": "Como as peças se juntam?",
+  "description": "Duas peças formadas por dois quadradinhos cada estão separadas. O alvo é um quadrado formado por quatro quadradinhos. É preciso juntar as duas peças sem sobrepor nem deixar buracos.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [80, 120],
+      "width": 80,
+      "height": 80,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [160, 120],
+      "width": 80,
+      "height": 80,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [80, 270],
+      "width": 80,
+      "height": 80,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [160, 270],
+      "width": 80,
+      "height": 80,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "line",
+      "points": [[300, 225], [390, 225], [365, 205]],
+      "color": "violet",
+      "dashed": false
+    },
+    {
+      "shape": "rect",
+      "origin": [470, 145],
+      "width": 95,
+      "height": 95,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [565, 145],
+      "width": 95,
+      "height": 95,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [470, 240],
+      "width": 95,
+      "height": 95,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [565, 240],
+      "width": 95,
+      "height": 95,
+      "color": "blue",
+      "outline": true
+    }
+  ]
+}

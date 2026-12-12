@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-23-reais-potencias",
+  "title": "Reais, raízes e potências sem regras inventadas",
+  "blocks": [
+    {
+      "key": "video-23-ideia",
+      "plannedVideo": "Título: Reais, raízes e potências sem regras inventadas\n\nFala integral e direção visual no roteiro 23-reais-potencias.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-23-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 23-reais-potencias.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Calcule a raiz quadrada principal de 144.",
+            "choices": [
+              {
+                "id": "a",
+                "label": "15.0"
+              },
+              {
+                "id": "b",
+                "label": "16.0"
+              },
+              {
+                "id": "c",
+                "label": "12.0"
+              },
+              {
+                "id": "d",
+                "label": "13.0"
+              },
+              {
+                "id": "e",
+                "label": "14.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "12²=144; a raiz principal é não negativa."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Reais, raízes e potências sem regras inventadas",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-23-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-23-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

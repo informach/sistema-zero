@@ -1,0 +1,87 @@
+{
+  "kind": "illustration",
+  "title": "Duas pistas ao mesmo tempo",
+  "description": "Três cartões: um triângulo listrado, um quadrado listrado e um círculo sem listras. A pista todos os triângulos são listrados não impede um quadrado de ser listrado.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "polygon",
+      "points": [[90, 240], [165, 100], [240, 240]],
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [340, 100],
+      "width": 140,
+      "height": 140,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "circle",
+      "center": [650, 170],
+      "radius": 75,
+      "color": "amber",
+      "outline": true
+    },
+    {
+      "shape": "line",
+      "points": [[140.0, 155], [190.0, 155]],
+      "color": "teal",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[350, 155], [470, 155]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[128.75, 180], [201.25, 180]],
+      "color": "teal",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[350, 180], [470, 180]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[117.5, 205], [212.5, 205]],
+      "color": "teal",
+      "dashed": false
+    },
+    {
+      "shape": "line",
+      "points": [[350, 205], [470, 205]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [55, 320],
+      "text": "Triângulo",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [325, 320],
+      "text": "Quadrado",
+      "size": 23,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [600, 320],
+      "text": "Círculo",
+      "size": 23,
+      "color": "ink"
+    }
+  ]
+}

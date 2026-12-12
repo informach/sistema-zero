@@ -1,0 +1,14 @@
+{
+  "publicName": "Revisão final de educação financeira",
+  "profile": "realizador",
+  "routing": "Trilha adulta única até o Ensino Médio; sem seleção de série. Simulado final de Nível 3 e outros níveis como prática complementar.",
+  "requiresSchoolYearSelection": false,
+  "finalAssessment": "olitef-visionario-simulado-autoral",
+  "complementarySets": {
+    "Anos Iniciais": "olitef-construtor-simulado-autoral",
+    "Nível1": "olitef-inventor-simulado-autoral",
+    "Nível2": "olitef-arquiteto-simulado-autoral",
+    "Nível3": "olitef-visionario-simulado-autoral"
+  },
+  "officialEligibility": "A preparação comum não altera a elegibilidade da prova oficial, definida no regulamento."
+}

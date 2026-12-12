@@ -1,0 +1,1 @@
+[engaging, conversational voice] Há 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1 dividido por 36. Soma 7 tem seis pares: 6 dividido por 36 é igual a 1 dividido por 6. As somas não são equiprováveis.

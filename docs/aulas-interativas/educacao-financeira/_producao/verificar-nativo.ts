@@ -1,0 +1,127 @@
+/** Conferência independente pelos contratos e avaliadores reais do servidor. */
+import assert from 'node:assert/strict'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { toLearnerActivityInteraction } from '../../../../packages/core/src/activity-interactions'
+import { evaluateActivityInteraction } from '../../../../packages/core/src/activity-interactions/evaluate'
+import { toLearnerActivityContent } from '../../../../packages/core/src/activity-library'
+import {
+  ActivityManifestSchema,
+  materializeActivityManifestContent,
+} from '../../../../packages/core/src/activity-manifests'
+import { isLearningManifest } from '../../../../packages/core/src/learning'
+
+const root = resolve(import.meta.dir, '../../../..')
+const json = (path: string): unknown => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
+type Catalog = {
+  courses: { lessons: string[] }[]
+  libraries: { files: string[] }[]
+  tracks: unknown[]
+}
+const catalog = json(
+  'docs/aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json',
+) as Catalog
+let manifests = 0
+let activities = 0
+let steps = 0
+let closedChecks = 0
+let lessons = 0
+const checked = new Set<string>()
+for (const library of catalog.libraries) {
+  for (const path of library.files) {
+    const manifest = ActivityManifestSchema.parse(json(path))
+    assert.equal(manifest.kind, 'library')
+    if (manifest.kind !== 'library') continue
+    manifests++
+    for (const entry of manifest.activities) {
+      assert(!checked.has(entry.key), `Identidade duplicada: ${entry.key}`)
+      checked.add(entry.key)
+      activities++
+      let sequence = 0
+      const content = materializeActivityManifestContent(entry.content, () => {
+        sequence++
+        return `00000000-0000-4000-8000-${sequence.toString(16).padStart(12, '0')}`
+      })
+      const variant = content.variants[0]!
+      const learner = toLearnerActivityContent(content, variant.id)
+      assert(learner)
+      assert(!JSON.stringify(learner).includes('sampleResponse'))
+      assert(
+        !/olitef-[a-z0-9-]+/.test(JSON.stringify(learner)),
+        'Identidade interna no texto do aluno',
+      )
+      assert(
+        content.variants.every((v) => v.prerequisites.every((p) => !p.startsWith('olitef-'))),
+        'Requisito precisa de título legível',
+      )
+      for (const step of variant.steps) {
+        if (step.workspace.kind !== 'interactive') continue
+        steps++
+        const definition = step.workspace.interaction
+        const publicData = toLearnerActivityInteraction(definition)
+        assert(!Object.hasOwn(publicData, 'solution'))
+        if (definition.kind === 'choice') {
+          for (const option of definition.config.choices) {
+            const result = evaluateActivityInteraction(definition, {
+              kind: 'choice',
+              choiceId: option.id,
+            })
+            assert.equal(
+              result.result,
+              option.id === definition.solution.answerId ? 'passed' : 'not_yet',
+            )
+            closedChecks++
+          }
+        } else if (definition.kind === 'numeric') {
+          const value = String(definition.solution.value).replace('.', ',')
+          assert.equal(
+            evaluateActivityInteraction(definition, { kind: 'numeric', answer: value }).result,
+            'passed',
+          )
+          assert.equal(
+            evaluateActivityInteraction(definition, {
+              kind: 'numeric',
+              answer: String(definition.solution.value + 10),
+            }).result,
+            'not_yet',
+          )
+          closedChecks += 2
+        } else if (definition.kind === 'justification') {
+          assert.equal(
+            evaluateActivityInteraction(definition, {
+              kind: 'justification',
+              answer: 'Eu comparei os dados do caso.',
+            }).result,
+            'recorded',
+          )
+        }
+      }
+    }
+  }
+}
+for (const course of catalog.courses) {
+  for (const path of course.lessons) {
+    assert(isLearningManifest(json(path)), `Manifesto de aula inválido: ${path}`)
+    lessons++
+  }
+}
+assert.equal(catalog.courses.length, 9)
+assert.equal(lessons, 127)
+assert.equal(catalog.tracks.length, 9)
+const report = {
+  courses: 9,
+  lessonPlacements: lessons,
+  libraries: catalog.libraries.length,
+  manifests,
+  activities,
+  steps,
+  closedChecks,
+  errors: [],
+  limits: [
+    'Não valida compreensão com estudantes.',
+    'Não comprova importação ou publicação remota.',
+    'Bibliotecas exigem revisão de outra pessoa antes da publicação.',
+  ],
+}
+writeFileSync(resolve(import.meta.dir, 'verificacao-nativa.json'), JSON.stringify(report, null, 2))
+console.log(JSON.stringify(report))

@@ -1,0 +1,9 @@
+[engaging, energetic, conversational voice] Uma boa intervenção devolve uma decisão ao estudante. Pergunte o que a questão pede, quais dados importam, se ele pode desenhar ou qual caso menor consegue testar. Dê tempo para pensar; preencher cada silêncio com uma pista retira a tentativa. Ofereça uma ajuda de cada vez, começando por acesso, depois representação e só então uma relação matemática. Quando precisar demonstrar, resolva outro exemplo e devolva um caso novo. Evite perguntar de um jeito que já sinaliza a alternativa certa. Também não use sempre pense melhor: diga o que pode ser conferido. A ajuda foi útil se, depois dela, a pessoa consegue tomar uma decisão e reaplicar a ideia.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Ao confundir área e perímetro, em vez de dizer multiplica, pergunte se a pergunta quer a borda ou a superfície e mostre as duas no desenho.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escreva três perguntas: uma sobre a tarefa, uma sobre representação e uma sobre conferência. Confira sua proposta por este critério: As perguntas preservam a escolha do método e não contêm o cálculo final. Quando terminar, clique em Concluir aula.

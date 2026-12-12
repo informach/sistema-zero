@@ -1,0 +1,113 @@
+{
+  "kind": "illustration",
+  "title": "O que chegou?",
+  "description": "Quatro peças em uma coleção e duas peças novas se juntam. A coleção final contém seis peças. As duas peças novas mantêm uma marca visual diferente para acompanhar a transformação.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "circle",
+      "center": [100, 140],
+      "radius": 24,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [170, 140],
+      "radius": 24,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [240, 140],
+      "radius": 24,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [310, 140],
+      "radius": 24,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "text",
+      "origin": [400, 153],
+      "text": "+",
+      "size": 45,
+      "color": "ink"
+    },
+    {
+      "shape": "circle",
+      "center": [540, 140],
+      "radius": 24,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [630, 140],
+      "radius": 24,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [180, 310],
+      "radius": 24,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [255, 310],
+      "radius": 24,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [330, 310],
+      "radius": 24,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [405, 310],
+      "radius": 24,
+      "color": "teal",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [480, 310],
+      "radius": 24,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "circle",
+      "center": [555, 310],
+      "radius": 24,
+      "color": "amber",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[400, 185], [400, 230]],
+      "color": "violet",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [140, 55],
+      "text": "Veja as peças que chegaram.",
+      "size": 30,
+      "color": "ink"
+    }
+  ]
+}

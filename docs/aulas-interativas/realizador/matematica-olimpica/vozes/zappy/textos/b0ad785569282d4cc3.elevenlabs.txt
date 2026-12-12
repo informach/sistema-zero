@@ -1,0 +1,1 @@
+[engaging, conversational voice] Na reta (x,y,z) é igual a (0,0,0) mais t(1,2,3), qual t produz um ponto no plano x mais y mais z é igual a 18?

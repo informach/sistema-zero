@@ -1,0 +1,348 @@
+// Operações oficiais, exclusivamente em staging. Não aprova nem publica conteúdo.
+export async function run(p) {
+  if (
+    p.environmentId !== 'f634cff6-aafb-4804-8b69-172fad4e946e' ||
+    process.env.RAILWAY_ENVIRONMENT_ID !== p.environmentId ||
+    process.env.RAILWAY_SERVICE_NAME !== 'members'
+  )
+    throw Error('Somente members de staging')
+  const sql = new Bun.SQL(process.env.DATABASE_URL)
+  let actor
+  try {
+    const rows = await sql.begin(
+      'read only',
+      (tx) =>
+        tx`select id, role, status, first_name, last_name from auth.users where id=${p.actorId}::uuid`,
+    )
+    actor = rows[0]
+    if (!actor || actor.status !== 'active' || !['admin', 'superadmin'].includes(actor.role))
+      throw Error('Operador real inativo ou sem autoridade')
+  } finally {
+    await sql.close()
+  }
+  const headers = {
+    'content-type': 'application/json',
+    'x-internal-token': process.env.INTERNAL_API_TOKEN,
+    'x-auth-user-id': actor.id,
+    'x-auth-user-role': actor.role,
+    'x-auth-user-status': actor.status,
+    'x-auth-user-name': [actor.first_name, actor.last_name].filter(Boolean).join(' '),
+  }
+  const base = `http://[::1]:${process.env.PORT}/members/admin`
+  const call = async (path, method = 'GET', body) => {
+    const r = await fetch(base + path, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(60000),
+    })
+    const j = await r.json().catch(() => null)
+    if (!r.ok) {
+      let detail = j
+      try {
+        detail = JSON.parse(j?.error?.message ?? j?.message)
+      } catch {}
+      const problem = {
+        code: j?.error?.code ?? j?.code,
+        summary: (detail?.summary ?? (detail === j ? j?.error?.message : detail?.message))?.slice(
+          0,
+          160,
+        ),
+        property: detail?.property,
+        issues: detail?.errors
+          ?.slice(0, 3)
+          .map((x) => ({ path: x.path, summary: x.summary, message: x.message?.slice(0, 180) })),
+      }
+      throw Error(`${method} ${path} ${r.status}: ${JSON.stringify(problem).slice(0, 650)}`)
+    }
+    return j
+  }
+  const uuid = () => crypto.randomUUID()
+  if (p.action === 'audit') {
+    const courses = []
+    for (const ref of p.courses) {
+      const c = await call('/courses/' + ref.id)
+      if (c.slug !== ref.slug) throw Error('Curso divergente')
+      const lessons = []
+      for (const l of c.modules.flatMap((m) => m.lessons)) {
+        const d = await call('/lessons/' + l.id + '/draft')
+        lessons.push({
+          id: l.id,
+          slug: l.slug,
+          published: l.isPublished,
+          revision: d.revision,
+          sections: d.document.sections.length,
+          plannedVideos: d.document.plannedVideos.length,
+          readyVideos: d.document.plannedVideos.filter((v) => v.videoId).length,
+          blockKinds: d.document.blocks.map((b) => b.content.kind),
+          attachments: d.document.attachments.map((a) => ({
+            id: a.id,
+            fileType: a.fileType,
+            sizeBytes: a.sizeBytes,
+            private: a.url.startsWith('r2priv:'),
+            zappyStudentNotebook: a.zappyStudentNotebook,
+          })),
+        })
+      }
+      courses.push({
+        id: c.id,
+        slug: c.slug,
+        status: c.status,
+        audience: c.audience,
+        learner: c.learner,
+        cover: Boolean(c.coverImageUrl),
+        lessons,
+      })
+    }
+    return {
+      environment: 'staging',
+      serviceSha: process.env.RAILWAY_GIT_COMMIT_SHA ?? null,
+      checkedAt: new Date().toISOString(),
+      courses,
+    }
+  }
+  if (p.action === 'materials') {
+    const course = await call('/courses/' + p.courseId)
+    if (course.slug !== p.slug || course.status !== 'draft')
+      throw Error('Destino divergente ou publicado')
+    if (course.coverImageUrl !== p.cover.url)
+      await call('/courses/' + course.id, 'PATCH', {
+        slug: course.slug,
+        title: course.title,
+        status: 'draft',
+        audience: course.audience,
+        learner: course.learner,
+        subtitle: course.subtitle,
+        description: course.description,
+        coverImageUrl: p.cover.url,
+        version: course.version,
+      })
+    const lesson = course.modules
+      .flatMap((m) => m.lessons)
+      .find((l) => l.slug === p.slug + '-aula-1')
+    let d = await call('/lessons/' + lesson.id + '/draft')
+    const material = d.document.blocks.find(
+      (b) => b.content.kind === 'materials' && b.content.title === 'Apostila do curso',
+    )
+    if (!material) throw Error('Bloco de consulta não encontrado')
+    const attachmentId =
+      d.document.attachments.find((a) => a.label === 'Apostila ilustrada do curso')?.id ?? uuid()
+    const attachment = {
+      id: attachmentId,
+      label: 'Apostila ilustrada do curso',
+      url: p.book.url,
+      fileType: 'application/pdf',
+      sizeBytes: p.book.bytes,
+      zappyStudentNotebook: true,
+    }
+    await call('/lessons/' + lesson.id + '/draft', 'PATCH', {
+      expectedRevision: d.revision,
+      operationId: uuid(),
+      change: {
+        type: 'attachments',
+        attachments: [...d.document.attachments.filter((a) => a.id !== attachmentId), attachment],
+      },
+    })
+    d = await call('/lessons/' + lesson.id + '/draft')
+    await call('/lessons/' + lesson.id + '/draft', 'PATCH', {
+      expectedRevision: d.revision,
+      operationId: uuid(),
+      change: {
+        type: 'block',
+        block: {
+          id: material.id,
+          content: {
+            ...material.content,
+            items: [
+              {
+                id: 'apostila-ilustrada',
+                kind: 'file',
+                attachmentId,
+                label: 'Consultar a apostila ilustrada',
+              },
+            ],
+          },
+        },
+      },
+    })
+    return {
+      courseId: course.id,
+      lessonId: lesson.id,
+      attachmentId,
+      bookSha256: p.book.sha256,
+      coverSha256: p.cover.sha256,
+    }
+  }
+  if (p.action === 'probe') {
+    const bands = await call('/age-bands')
+    const courses = await call('/courses?q=educacao-financeira&limit=100&offset=0')
+    return {
+      areas: bands.areas,
+      courses: courses.items.map((c) => ({ id: c.id, slug: c.slug, status: c.status })),
+      tracks: await call('/band-tracks'),
+    }
+  }
+  if (p.action === 'courses') {
+    const results = []
+    for (const c of p.courses) {
+      const page = await call('/courses?q=' + encodeURIComponent(c.slug) + '&limit=100&offset=0')
+      let course = page.items.find((x) => x.slug === c.slug)
+      if (
+        course &&
+        (course.audience !== c.audience ||
+          course.learner !== c.learner ||
+          course.status !== 'draft')
+      )
+        throw Error('Colisão com curso existente: ' + c.slug)
+      if (!course)
+        course = await call('/courses', 'POST', {
+          slug: c.slug,
+          title: c.title,
+          subtitle: 'Educação financeira com explicações em vídeo e prática progressiva.',
+          description:
+            'Preparação adaptada ao perfil pedagógico. Curso em produção: vídeos planejados, ainda não gravados. Uso de revisão em staging.',
+          status: 'draft',
+          audience: c.audience,
+          learner: c.learner,
+          modality: 'recorded',
+          sequentialLock: true,
+          videoBeforeActivity: false,
+        })
+      let tree = await call('/courses/' + course.id)
+      const lessonResults = []
+      const role = c.profile.startsWith('realizador-')
+      for (const [index, document] of c.documents.entries()) {
+        const moduleIndex = role && index >= 14 ? 1 : 0
+        if (!tree.modules[moduleIndex]) {
+          await call('/courses/' + course.id + '/modules', 'POST', {
+            title: moduleIndex
+              ? 'Aplicar ao papel de ' + (c.learner === 'parents' ? 'responsável' : 'educador')
+              : 'Fundamentos de educação financeira',
+            summary: moduleIndex
+              ? 'Acompanhamento, mediação e avaliação.'
+              : 'Conceitos, exemplos e retomadas.',
+          })
+          tree = await call('/courses/' + course.id)
+        }
+        const module = tree.modules[moduleIndex]
+        let lesson = module.lessons.find((l) => l.slug === document.lessonSlug)
+        if (!lesson)
+          lesson = await call('/modules/' + module.id + '/lessons', 'POST', {
+            slug: document.lessonSlug,
+            title: document.title,
+            isPublished: false,
+          })
+        const draft = await call('/lessons/' + lesson.id + '/draft')
+        // Um curso já alterado por outra pessoa não é substituído silenciosamente.
+        if (draft.document.title !== document.title || draft.document.slug !== document.lessonSlug)
+          throw Error('Aula divergente: ' + document.lessonSlug)
+        const preview = await call('/lessons/' + lesson.id + '/import-preview', 'POST', {
+          document,
+          mode: 'preserve',
+        })
+        await call('/lessons/' + lesson.id + '/import-learning', 'POST', {
+          document,
+          mode: 'preserve',
+          expectedFingerprint: preview.fingerprint,
+          operationId: uuid(),
+        })
+        const after = await call('/lessons/' + lesson.id + '/draft')
+        lessonResults.push({
+          id: lesson.id,
+          slug: document.lessonSlug,
+          revision: after.revision,
+          sections: after.document.sections.length,
+          plannedVideos: after.document.plannedVideos.length,
+          blockKinds: after.document.blocks.map((b) => b.content.kind),
+        })
+        tree = await call('/courses/' + course.id)
+      }
+      if (c.ageBand)
+        await call('/courses/' + course.id + '/band-markings', 'PUT', {
+          ageBand: c.ageBand,
+          allAges: false,
+          primaryArea: p.areaSlug,
+          supportCourseId: null,
+          bnccCodes: [],
+          socioSkills: [],
+        })
+      results.push({
+        id: course.id,
+        slug: c.slug,
+        profile: c.profile,
+        audience: c.audience,
+        learner: c.learner,
+        status: 'draft',
+        lessons: lessonResults,
+      })
+    }
+    return results
+  }
+  if (p.action === 'area') {
+    const { areas } = await call('/age-bands')
+    const existing = areas.find((x) => x.slug === p.area.slug)
+    if (existing) {
+      if (
+        existing.audience !== p.area.audience ||
+        existing.archived ||
+        existing.fromBand !== p.area.fromBand ||
+        existing.toBand !== p.area.toBand
+      )
+        throw Error('Área existente incompatível')
+      return existing
+    }
+    return call('/learning-areas', 'POST', p.area)
+  }
+  if (p.action === 'library') {
+    const preview = await call('/activity-manifests/preview', 'POST', {
+      manifest: p.manifest,
+      targetLibraryId: null,
+    })
+    if (preview.library.status === 'conflict' || preview.items.some((x) => x.status === 'conflict'))
+      throw Error('Conflito editorial: resolução humana necessária')
+    const result = await call('/activity-manifests/apply', 'POST', {
+      manifest: p.manifest,
+      targetLibraryId: null,
+      operationId: p.operationId,
+      expectedFingerprint: preview.fingerprint,
+      resolutions: [],
+    })
+    return { file: p.file, fingerprint: preview.fingerprint, ...result }
+  }
+  if (p.action === 'previews') {
+    const results = []
+    for (const item of p.items) {
+      const draft = await call('/activity-drafts/' + item.draftId)
+      const preview = await call('/activity-drafts/' + draft.id + '/previews', 'POST', {
+        requestId: uuid(),
+        draftId: draft.id,
+        expectedVersion: draft.version,
+      })
+      results.push({ key: item.key, draftId: draft.id, version: draft.version, preview })
+    }
+    return results
+  }
+  if (p.action === 'tracks') {
+    const matrix = await call('/band-tracks')
+    const results = []
+    for (const t of p.tracks) {
+      const all = matrix.tracks ?? []
+      const existing = all.find((x) => x.name === t.name && x.audience === t.audience)
+      if (existing) {
+        const actual = await call('/band-tracks/' + existing.id)
+        if (
+          actual.status !== 'draft' ||
+          JSON.stringify(
+            actual.items.map((i) => ({ kind: i.kind, id: i.id, challenge: i.challenge })),
+          ) !== JSON.stringify(t.items)
+        )
+          throw Error('Trilha existente divergente: ' + t.name)
+        results.push(actual)
+        continue
+      }
+      results.push(await call('/band-tracks', 'POST', t))
+    }
+    return results
+  }
+  throw Error('Ação desconhecida')
+}

@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "mo.explorador.oficina-pecas.advanced",
+  "contentVersion": 1,
+  "content": {
+    "title": "Oficina de peças · Avançado",
+    "description": "Prever, construir uma montagem própria, conferir em vistas diferentes e transferir para um caso novo.",
+    "objectives": [
+      {
+        "key": "objetivo",
+        "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+        "criterionKeys": ["resposta", "montagem", "transferir"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "resposta",
+        "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      },
+      {
+        "key": "montagem",
+        "statement": "Preencher o alvo com todas as peças e sem sobreposição.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      },
+      {
+        "key": "transferir",
+        "statement": "Aplicar a relação em um caso diferente e justificar por fala, desenho ou escrita.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["planejar", "testar"],
+    "curricularReferences": [],
+    "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Leia e ajude a operar sem escolher o encaixe.",
+      "Pergunte o que a tentativa mostrou e deixe a pessoa decidir a próxima mudança."
+    ],
+    "professionalGuidance": [
+      "Verificar leitura dos rótulos, contagem e compreensão da ação usada. Demonstrar o gesto de interface separadamente.",
+      "Objeto ou desenho primeiro; explicar cada marca antes do símbolo. Mostrar uma resolução e perguntar o que cada passo representa.",
+      "Completar um passo curto, com plano visível. Oferecer leitura compartilhada, áudio e resposta por fala ou desenho.",
+      "Mudar um dado ou uma condição e convidar a escolher o próximo passo. Retirar pistas matemáticas gradualmente, mantendo apoio de acesso.",
+      "Resolver um caso novo e mostrar a estratégia. Copiar o exemplo não comprova compreensão nem transferência automática."
+    ],
+    "variants": [
+      {
+        "key": "individual",
+        "title": "Uma solução sua",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "practice"
+        },
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 25,
+        "prerequisites": [],
+        "supports": [
+          "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+        ],
+        "alternatives": [
+          "Responder por desenho ou fala com registro fiel por quem acompanha.",
+          "Usar botões e teclado quando o gesto motor não é o objetivo."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Antes de montar: sua previsão",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Antes de montar, as peças têm, respectivamente, 3, 2, 2, 1 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                "hints": [
+                  "Represente as quantidades e identifique a pergunta.",
+                  "Procure a relação que permanece ou organize os casos."
+                ],
+                "kind": "numeric",
+                "config": {
+                  "answerLabel": "Sua resposta",
+                  "acceptedForms": ["integer", "decimal", "fraction"]
+                },
+                "solution": {
+                  "value": 8.0,
+                  "tolerance": 0,
+                  "misreads": [],
+                  "explanation": "Some as células de cada peça. O alvo completo tem 2×2×2=8 unidades."
+                },
+                "representationTools": "math-board",
+                "figure": {
+                  "kind": "illustration",
+                  "title": "As unidades de cada peça",
+                  "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
+                  "width": 800,
+                  "height": 440,
+                  "elements": [
+                    {
+                      "shape": "text",
+                      "origin": [35, 65],
+                      "text": "Peça 1",
+                      "size": 22,
+                      "color": "ink"
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [35, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "teal",
+                      "outline": true
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [63, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "teal",
+                      "outline": true
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [91, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "teal",
+                      "outline": true
+                    },
+                    {
+                      "shape": "text",
+                      "origin": [290, 65],
+                      "text": "Peça 2",
+                      "size": 22,
+                      "color": "ink"
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [290, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "amber",
+                      "outline": true
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [318, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "amber",
+                      "outline": true
+                    },
+                    {
+                      "shape": "text",
+                      "origin": [545, 65],
+                      "text": "Peça 3",
+                      "size": 22,
+                      "color": "ink"
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [545, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "blue",
+                      "outline": true
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [573, 85],
+                      "width": 25,
+                      "height": 25,
+                      "color": "blue",
+                      "outline": true
+                    },
+                    {
+                      "shape": "text",
+                      "origin": [35, 200],
+                      "text": "Peça 4",
+                      "size": 22,
+                      "color": "ink"
+                    },
+                    {
+                      "shape": "rect",
+                      "origin": [35, 220],
+                      "width": 25,
+                      "height": 25,
+                      "color": "violet",
+                      "outline": true
+                    }
+                  ]
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "cubos",
+              "problemFamilyKey": "mo:cubos:advanced",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "mo.explorador.oficina-pecas.advanced"
+            },
+            "criterionKeys": ["resposta"],
+            "assets": []
+          },
+          {
+            "key": "montar",
+            "title": "Construa e confira",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "kind": "pieces",
+                "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                "hints": [
+                  "Procure os cantos e as bordas do alvo.",
+                  "Compare a peça escolhida em outra orientação.",
+                  "Nos sólidos, confira também uma vista diferente antes de concluir."
+                ],
+                "config": {
+                  "challenge": {
+                    "id": "mo-explorador-2",
+                    "nome": "Montagem 2×2×2",
+                    "conhecidoComo": "Oficina de peças do Sistema Zero",
+                    "faixa": "a",
+                    "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "tipo": "malha-espaco",
+                    "pecas": [
+                      {
+                        "id": "p1",
+                        "nome": "Peça 1",
+                        "cor": "#0b6b74",
+                        "celulas": [[0, 0, 0], [0, 0, 1], [0, 1, 1]]
+                      },
+                      {
+                        "id": "p2",
+                        "nome": "Peça 2",
+                        "cor": "#1b5cf3",
+                        "celulas": [[0, 0, 0], [0, 1, 0]]
+                      },
+                      {
+                        "id": "p3",
+                        "nome": "Peça 3",
+                        "cor": "#a34a00",
+                        "celulas": [[0, 0, 0], [1, 0, 0]]
+                      },
+                      {
+                        "id": "p4",
+                        "nome": "Peça 4",
+                        "cor": "#7036a7",
+                        "celulas": [[0, 0, 0]]
+                      }
+                    ],
+                    "alvo": [
+                      [0, 0, 0],
+                      [1, 0, 0],
+                      [0, 1, 0],
+                      [1, 1, 0],
+                      [0, 0, 1],
+                      [1, 0, 1],
+                      [0, 1, 1],
+                      [1, 1, 1]
+                    ]
+                  },
+                  "initialArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "p1": {
+                        "x": 0,
+                        "y": -5,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "p2": {
+                        "x": 4,
+                        "y": -5,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "p3": {
+                        "x": 8,
+                        "y": -5,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "p4": {
+                        "x": 12,
+                        "y": -5,
+                        "z": 0,
+                        "o": 0
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                  "referenceArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "p1": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "p2": {
+                        "x": 1,
+                        "y": 0,
+                        "z": 1,
+                        "o": 0
+                      },
+                      "p3": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "p4": {
+                        "x": 1,
+                        "y": 0,
+                        "z": 0,
+                        "o": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "cubos",
+              "problemFamilyKey": "mo:pecas:explorador:advanced",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "mo.explorador.oficina-pecas.advanced:montar"
+            },
+            "criterionKeys": ["montagem"],
+            "assets": []
+          },
+          {
+            "key": "novo-caso",
+            "title": "Use a ideia em outro caso",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                "hints": [
+                  "Teste um caso pequeno e registre sua estratégia.",
+                  "Explique por que a ideia funciona para todos os casos permitidos."
+                ],
+                "kind": "justification",
+                "config": {
+                  "answerLabel": "Mostre ou explique sua ideia",
+                  "maxLength": 4000
+                },
+                "solution": {
+                  "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                  "rubric": [
+                    "Constrói ou descreve dois exemplos válidos.",
+                    "Confere a mesma projeção frontal.",
+                    "Aponta uma informação que distingue os exemplos."
+                  ],
+                  "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                },
+                "representationTools": "math-board"
+              }
+            },
+            "learning": {
+              "skillKey": "cubos",
+              "problemFamilyKey": "mo:cubos:advanced",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "mo.explorador.oficina-pecas.advanced:transferir"
+            },
+            "criterionKeys": ["transferir"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 2,
+        "to": 3
+      },
+      "suggestedAges": {
+        "from": 7,
+        "to": 8
+      },
+      "primaryArea": "ma-formas-transformacoes",
+      "secondaryAreas": [],
+      "ageBand": "explorador",
+      "learningArea": "matematica",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "explorador",
+          "topic": "Cubos",
+          "difficulty": {
+            "from": "advanced",
+            "to": "advanced"
+          },
+          "status": "reviewed",
+          "rationale": "Exige justificar uma relação geral, limite, construção ou contraexemplo.",
+          "objective": "Resolver e conferir a relação deste problema.",
+          "prerequisites": ["Retomar o conceito correspondente no curso."],
+          "supports": [
+            "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+          ],
+          "rubricVersion": 1
+        }
+      ]
+    },
+    "learning": {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "sourceKey": "mo.explorador.oficina-pecas.advanced",
+      "sourceKind": "pieces",
+      "skillKeys": ["composicao-de-figuras", "espaco"],
+      "prerequisiteKeys": [],
+      "trackKeys": [],
+      "stage": "challenge",
+      "gradeRange": {
+        "from": 2,
+        "to": 3
+      }
+    }
+  }
+}

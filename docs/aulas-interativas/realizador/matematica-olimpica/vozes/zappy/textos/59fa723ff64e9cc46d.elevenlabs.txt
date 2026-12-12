@@ -1,0 +1,1 @@
+[engaging, conversational voice] Calcule a soma dos primeiros 8 números ímpares, sabendo que ela é n ao quadrado.

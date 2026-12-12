@@ -1,0 +1,9 @@
+[engaging, energetic, conversational voice] Dificuldade depende da demanda, do repertório ensinado e das restrições. Básico pode aplicar uma relação explícita; intermediário pode combinar relações e organizar casos; avançado pode exigir escolha estratégica, generalização, prova ou construção de um limite. Não classifique pelo tamanho dos números, pela quantidade de peças ou pelo uso de 3D. Uma questão de indução que só substitui n em uma fórmula não avalia indução. Preserve um conjunto de casos variados e explique o critério de progressão. Variações paramétricas consolidam um procedimento, mas não equivalem a novas estratégias. Inclua problemas de aparência diferente que usem a mesma relação e problemas parecidos que exijam métodos diferentes.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Na contagem: aplicar 3 vezes 4 é básico; contar com uma combinação proibida é intermediário; provar um limite e construir o caso que o atinge pode ser avançado.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Crie três problemas do mesmo tema com demandas distintas e justifique a diferença. Confira sua proposta por este critério: O avanço muda a decisão matemática e não apenas a extensão da conta. Quando terminar, clique em Concluir aula.

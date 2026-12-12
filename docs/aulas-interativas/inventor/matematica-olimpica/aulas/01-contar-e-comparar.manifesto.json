@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-01-contar-e-comparar",
+  "title": "Contar, comparar e transformar quantidades",
+  "blocks": [
+    {
+      "key": "video-1-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-1-ideia-1",
+      "plannedVideo": "Título: Quantos são?\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-1-ideia-2",
+      "plannedVideo": "Título: Mais ou menos?\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-1-ideia-3",
+      "plannedVideo": "Título: Juntar e separar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-1-ideia-4",
+      "plannedVideo": "Título: Dobro, metade e grupos\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-1-ideia-5",
+      "plannedVideo": "Título: Pensar antes de contar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-1-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
+            "choices": [
+              {
+                "id": "a",
+                "label": "541.0"
+              },
+              {
+                "id": "b",
+                "label": "542.0"
+              },
+              {
+                "id": "c",
+                "label": "543.0"
+              },
+              {
+                "id": "d",
+                "label": "544.0"
+              },
+              {
+                "id": "e",
+                "label": "540.0"
+              }
+            ],
+            "correctChoiceIds": ["e"],
+            "explanation": "A maior ordem recebe 5, depois 4; zero fica na unidade."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Quantos são?",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Mais ou menos?",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Juntar e separar",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Dobro, metade e grupos",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Pensar antes de contar",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

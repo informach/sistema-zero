@@ -1,0 +1,21 @@
+# Construção e cadastro do preparatório
+
+As fontes de autoria ficam nas pastas de cada faixa, em `roteiros/curso.json`, `bibliotecas/*.json` e `avaliacao/*.json`. Os caminhos são resolvidos a partir do repositório. Downloads não é dependência de construção. O PDF e o guia originalmente fornecidos permanecem identificados no inventário da pesquisa.
+
+## Materiais
+
+O workflow `.github/workflows/olitef-review.yml` instala as fontes, Chromium e LibreOffice em runner remoto, constrói HTML/PDF/Word, renderiza os documentos e verifica os rodapés. Seus artefatos contêm os derivados e a evidência. A raiz de construção pode ser definida por `SZ_FINANCE_BUILD_DIR`; a raiz do checkout por `SZ_FINANCE_REPO`; o Chromium por `SZ_CHROMIUM`.
+
+Sequência do gerador `fontes-editoriais/construir.py`: `preparar`, `derivados`, renderização com `renderizar_visual.py`, `documentos`, conversão dos Word com LibreOffice, conferências e `distribuir`. Os scripts de conferência não devem ser omitidos quando houver nova geração.
+
+Os manifestos nativos são produzidos por `preparar-laboratorios.ts` e `fontes-editoriais/nativo.py`; `verificar-nativo.ts` usa os schemas, a projeção do aluno e o avaliador reais. Ilustrações importadas são primitivas gráficas limitadas; não executam SVG ou HTML arbitrário. As soluções continuam privadas.
+
+## Staging
+
+`cadastrar-staging.ts` usa o operador real verificado no arquivo privado `.cache/olitef/operador.json`, revalida sua autoridade e só aceita o ambiente staging. As ações `probe`, `area`, `courses` e `libraries` utilizam APIs oficiais. Recibos por curso/lote permitem retomada; conflito editorial exige exame, sem substituição silenciosa. Não há ação de publicação nesse operador.
+
+Cursos importados conservam vídeos planejados. Apostilas não se tornam aulas em texto. A publicação das bibliotecas exige a revisão de outra pessoa real, conforme o contrato do produto. Uma trilha em rascunho pode planejar bibliotecas; a publicação revalida a disponibilidade, a faixa e o suporte do aplicativo. Contas adultas ainda não executam as bibliotecas infantis: o planejamento dos percursos de responsáveis e educadores não altera essa restrição.
+
+## Limites de evidência
+
+As contagens de passos não equivalem a questões independentes. Conferência de cálculo e renderização não comprova aprendizagem, nem promete acerto integral em prova futura. O registro remoto e o teste de interface são evidências distintas da validade dos arquivos. Os Anos Iniciais mantêm explicitada a diferença entre a estrutura oficial confirmada e o detalhamento adaptado.

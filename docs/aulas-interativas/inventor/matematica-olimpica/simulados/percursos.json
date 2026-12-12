@@ -1,0 +1,46 @@
+[
+  {
+    "id": "canguru-e",
+    "titulo": "Canguru E · 5º–6º anos",
+    "band": "inventor",
+    "questoes": 24,
+    "minutos": 100,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+    "atividadeNativa": "exam.mo.canguru-e"
+  },
+  {
+    "id": "canguru-b",
+    "titulo": "Canguru B · 7º–8º anos",
+    "band": "arquiteto",
+    "questoes": 30,
+    "minutos": 100,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+    "atividadeNativa": "exam.mo.canguru-b"
+  },
+  {
+    "id": "obmep-1-fase-1",
+    "titulo": "OBMEP 1 · 1ª fase",
+    "band": "inventor",
+    "questoes": 20,
+    "minutos": 150,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Cada questão objetiva vale um ponto.",
+    "atividadeNativa": "exam.mo.obmep-1-fase-1"
+  },
+  {
+    "id": "obmep-1-fase-2",
+    "titulo": "OBMEP 1 · 2ª fase",
+    "band": "inventor",
+    "questoes": 6,
+    "minutos": 180,
+    "discursivo": true,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos.",
+    "atividadeNativa": "exam.mo.obmep-1-fase-2"
+  }
+]

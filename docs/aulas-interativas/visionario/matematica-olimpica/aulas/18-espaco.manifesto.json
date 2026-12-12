@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-18-espaco",
+  "title": "Construções, vistas, planificações e volume",
+  "blocks": [
+    {
+      "key": "video-18-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-18-ideia-1",
+      "plannedVideo": "Título: Vértices, arestas e faces\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-18-ideia-2",
+      "plannedVideo": "Título: Planificações e áreas\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-18-ideia-3",
+      "plannedVideo": "Título: Volumes\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-18-ideia-4",
+      "plannedVideo": "Título: Seções e sombras\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-18-ideia-5",
+      "plannedVideo": "Título: Coordenadas e decisões no espaço\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-18-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Uma pirâmide tem área da base 48 e altura 2. Qual é seu volume?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "35.0"
+              },
+              {
+                "id": "b",
+                "label": "36.0"
+              },
+              {
+                "id": "c",
+                "label": "32.0"
+              },
+              {
+                "id": "d",
+                "label": "33.0"
+              },
+              {
+                "id": "e",
+                "label": "34.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "V=Ab×h/3=48×2/3=32."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Vértices, arestas e faces",
+      "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Planificações e áreas",
+      "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Volumes",
+      "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Seções e sombras",
+      "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Coordenadas e decisões no espaço",
+      "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-18-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-18-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}
