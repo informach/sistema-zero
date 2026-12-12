@@ -80,6 +80,13 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
   `packages/members/CLAUDE.md`; os dois registros foram preservados. A staging
   local recebeu essa integração. A onda CI espera o produtor Arquipélago antes
   do consumidor Members e preserva a barreira Members/Auth dos demais trabalhos.
+- **Revisão geral 48975532248:** a suíte do Estúdio passou em 6.167 testes e
+  revelou duas guardas que ainda procuravam texto no arquivo anterior à
+  centralização. Elas agora conferem os registros compartilhados reais, incluindo
+  o campo local ANAME. A rodada também identificou o player regional do Pinta
+  sem os novos contratos de evidência do Core após a conciliação. Regenerado e
+  homologado no GitHub com Bun 1.3.11 em 48978077828;
+  os oito artefatos do executor continuam idênticos à imagem qualificada.
 - **Credencial operacional:** secret temporário do GitHub configurado a partir
   do acesso OAuth já autenticado, sem refresh token ou segredo no repositório.
   Remover `SZ_RUNTIME_EPHEMERAL_TOKEN` ao encerrar a operação. Nenhum deploy
