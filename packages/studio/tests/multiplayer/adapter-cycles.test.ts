@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { existsSync, readFileSync } from 'node:fs'
 import { createGame2dAdapter } from '../../src/official-extensions/multiplayer/adapters/game2d'
 import { bunEnvironment } from './adapter-harness'
 import { runResetCycles } from './harness-core'
@@ -31,6 +32,26 @@ test('cem recomeços e dez encerramentos: réplicas, listeners, kernel e memóri
       completedMeasurements: measurements.length,
       recentMemory: measurements.slice(-3),
       failedMemory: process.memoryUsage(),
+      hostMemory: [
+        '/proc/self/status',
+        '/proc/self/limits',
+        '/proc/meminfo',
+        '/sys/fs/cgroup/memory.current',
+        '/sys/fs/cgroup/memory.max',
+        '/sys/fs/cgroup/memory.events',
+      ].map((path) => ({
+        path,
+        value: existsSync(path)
+          ? readFileSync(path, 'utf8')
+              .split('\n')
+              .filter((line) =>
+                /^(Vm|Threads:|Max address space|Max resident set|Max data size|MemAvailable:|SwapFree:|\d+$|(?:oom|high|max|low)\b)/.test(
+                  line,
+                ),
+              )
+              .join('\n')
+          : null,
+      })),
     })
     throw error
   })

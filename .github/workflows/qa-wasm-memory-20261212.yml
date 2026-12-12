@@ -19,6 +19,31 @@ permissions:
   contents: read
   actions: read
 jobs:
+  actual-adapter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ inputs.kernel_sha || '8867b71741e4c642eaf76a49790a06bde06ffc1a' }}
+          run-id: ${{ inputs.kernel_run_id || '48943788669' }}
+          github-token: ${{ github.token }}
+          path: .cache/multiplayer-sim
+      - name: Cem ciclos reais, sem repetição automática
+        run: bun --no-env-file test packages/studio/tests/multiplayer/adapter-cycles.test.ts
   allocator:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
