@@ -126,3 +126,29 @@ cai na voz do navegador. Para a plataforma inteira:
 - Construtor: previsão e "o que aprendi" na conta, publicado e imagem no acervo, versões dentro do
   projeto, marca "veio do Zappy" no bloco, origem estruturada no post e primeiro comentário no
   cartão, valores reais na verificação.
+
+## Marco A: as 7 faixas, os controles e os apoios (12/12/2026)
+
+Branch `qa/faixas-7-visual-20261212`. Especificação: `atividades-perfil-ferramentas.md` (nesta
+pasta). Atividades e trilhas ficam com a outra frente (backend de atividades, trilhas e baú).
+
+### A1. Tokens e sistema de faixa
+
+- `bandTheme()` (`community-kids/src/lib/band-visual.ts`) responde também `visionario` e
+  `realizador`. As telas próprias do Arquiteto continuam comparando `=== 'arquiteto'`; a barra de
+  baixo do tablet em pé (`bandTabletBar`) segue só até o Arquiteto.
+- `app/faixa-tokens.css`: a escala das 7 faixas em `[data-band]` (`--fx-toque`, `--fx-toque-g`,
+  `--fx-ladrilho`, `--fx-raio`, `--fx-relevo`, `--fx-contorno` e o trilho do Interruptor
+  `--fx-int-w/-h/-p`), e "Botões maiores" um degrau acima (cada faixa usa os valores da anterior; a
+  Faísca vai a 84/96). ⚠️ A altura do degrau é `--fx-relevo`: `--fx-degrau` já é a COR do degrau das
+  peças `fx-*` (posta por `corDa`).
+- `app/visionario.css` e `app/realizador.css` no padrão do `arquiteto.css`: menu (Visionário escuro
+  de 232px com ícone de traço e marcador de cor; Realizador claro de 240px, item ativo com fundo
+  suave e a assinatura sem o selo "kids", pelo `BrandLogo` claro), superfície e tinta (sobrepõem os
+  `--sz-ground/-line/-ink…` da paleta no `<html>`, fora de camada), títulos (Baloo 2 800 de 34px;
+  Nunito 800 de 30px) e o tema das páginas comuns (`kids-carta`, `sz-btn-gradient`, `kids-tabs`,
+  `kids-page-header`).
+- `ui/src/styles/tool-chrome.css` lê os tokens: `--sz-tool-hit` = `--fx-toque` (com o dedo, nunca
+  menos de 44px), o raio do cartão das galerias = `--fx-raio`, a altura do degrau = `--fx-relevo`.
+  Sem host com faixa, nada muda.
+- Testes: `community-kids/tests/band-theme.test.ts`, `ui/tests/tool-chrome.test.ts`.

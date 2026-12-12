@@ -32,12 +32,16 @@
 :root {
   /* O alvo das receitas NOVAS: 40px no mouse (a medida das telas-modelo) e 44px quando algum
      ponteiro é o dedo (o bloco `any-pointer: coarse` logo abaixo). O alvo de toque da casa
-     continua 44; no mouse o desenho manda. */
-  --sz-tool-hit: 2.5rem;
+     continua 44; no mouse o desenho manda.
+     ⭐ Nas faixas (12/12/2026) o alvo é o token de toque da faixa, `--fx-toque`, que o host põe no
+     <html> (`community-kids/src/app/faixa-tokens.css`): 68px na Faísca, 40px no Realizador, um
+     degrau acima com "Botões maiores". Sem host com faixa, os 40px de sempre. */
+  --sz-tool-hit: var(--fx-toque, 2.5rem);
   --sz-tool-border: 2px; /* o fio do cartão `.pin-panel` do Pinta, que o lê com reserva */
   --sz-tool-radius-control: 0.75rem; /* 12px: quadrado do menu, ladrilho, capa */
   --sz-tool-radius-card: 1rem; /* o canto do mesmo cartão `.pin-panel` do Pinta */
-  --sz-tool-radius-card-md: 1.25rem; /* 20px: o cartão de projeto das galerias (medido) */
+  /* 20px: o cartão de projeto das galerias (medido); nas faixas, o raio da carta da faixa. */
+  --sz-tool-radius-card-md: var(--fx-raio, 1.25rem);
   --sz-tool-radius-card-lg: 1.5rem; /* 24px: o cartão que fecha a página, o do plano */
   --sz-tool-radius-pill: 9999px;
   /* Fontes do HOST: o next/font expõe --font-baloo/--font-nunito no <html> com nome hasheado.
@@ -97,7 +101,7 @@
 /* O dedo precisa de 44px (a régua da casa); com mouse o controle fica na medida da imagem. */
 @media (any-pointer: coarse) {
   :root {
-    --sz-tool-hit: 2.75rem;
+    --sz-tool-hit: max(var(--fx-toque, 0px), 2.75rem);
   }
 }
 
@@ -1645,7 +1649,9 @@
      só o movimento saiu. */
   .sz-tool-bands
   :is(.sz-tool-pill, .sz-tool-back, .sz-tool-btn-menu, .sz-tool-icon-btn, .sz-tool-card--new) {
-    --sz-3d-altura: 4px;
+    /* A altura do degrau é a da faixa (`--fx-relevo`, 12/12/2026): 5px na Faísca, 2px no
+       Visionário, nenhum no Realizador. Sem faixa, os 4px de sempre. */
+    --sz-3d-altura: var(--fx-relevo, 4px);
     --sz-3d-degrau: var(--sz-tool-degrau);
     box-shadow: 0 var(--sz-3d-altura) 0 var(--sz-3d-degrau);
     transition:
@@ -1666,7 +1672,7 @@
       .sz-tool-icon-btn,
       .sz-tool-card--new
     ):hover:not(:disabled) {
-    --sz-3d-altura: 5px;
+    --sz-3d-altura: calc(var(--fx-relevo, 4px) + 1px);
     translate: 0 -1px;
   }
   .sz-tool-bands

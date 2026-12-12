@@ -4,6 +4,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipelago-nav-link'
+import { BrandLogo } from '@sistemazero/ui/brand-logo'
 import { ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -12,7 +13,7 @@ import { bandTheme, bandVisual, jeitoDeProjeto, tamanhoFx } from '@/lib/band-vis
 import { cn } from '@/lib/cn'
 import { rankingShownFor } from '@/lib/gamification-label'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
-import { ArqStats, ArqTile } from './arquiteto/arquiteto-parts'
+import { ArqStats, ArqTile, arqCor } from './arquiteto/arquiteto-parts'
 import { bandTabletBar } from './faisca/faisca-nav'
 import { corDa, FAISCA_PARTE_DO_MENU } from './faisca/faisca-parts'
 import { useFocusMode } from './focus-mode'
@@ -81,14 +82,37 @@ export function FaiscaNavLink({
   )
 }
 
+/**
+ * O traço do menu das faixas mais velhas (proposta de 12/12/2026): no Visionário, o ícone de traço
+ * com um marcador pequeno na cor da parte; no Realizador, só o traço (menu claro).
+ */
+export type MenuTraco = 'visionario' | 'realizador'
+
 /** O ícone do item: no Arquiteto, dentro do ladrilho pequeno na cor da parte. */
-function ItemIcon({ item, apagado, tile }: { item: NavItem; apagado: boolean; tile: boolean }) {
+function ItemIcon({
+  item,
+  apagado,
+  tile,
+  traco = null,
+}: {
+  item: NavItem
+  apagado: boolean
+  tile: boolean
+  traco?: MenuTraco | null
+}) {
   const Icon = item.icon
   if (tile)
     return (
       <ArqTile href={item.href}>
         <Icon className="size-[1.125rem]" strokeWidth={2} aria-hidden />
       </ArqTile>
+    )
+  if (traco === 'visionario')
+    return (
+      <span className="vi-icone" style={arqCor(item.href)} aria-hidden>
+        <Icon className="size-5" strokeWidth={1.9} aria-hidden />
+        <i className="vi-marcador" />
+      </span>
     )
   return (
     <Icon
@@ -103,10 +127,12 @@ function NavLink({
   item,
   active,
   tile = false,
+  traco = null,
 }: {
   item: NavItem
   active: boolean
   tile?: boolean
+  traco?: MenuTraco | null
 }) {
   return (
     <ArquipelagoNavLink
@@ -114,7 +140,7 @@ function NavLink({
       aria-current={active ? 'page' : undefined}
       className={cn(ITEM_BASE, active ? 'kids-marca' : 'hover:bg-(--menu-vidro) hover:text-white')}
     >
-      <ItemIcon item={item} apagado={!active} tile={tile} />
+      <ItemIcon item={item} apagado={!active} tile={tile} traco={traco} />
       {item.label}
     </ArquipelagoNavLink>
   )
@@ -136,6 +162,7 @@ export function NavGroup({
   aberto,
   onToggle,
   tile = false,
+  traco = null,
   ladrilho = false,
   tamanho = 'co',
 }: {
@@ -146,6 +173,8 @@ export function NavGroup({
   onToggle: (open: boolean) => void
   /** O ladrilho colorido do Arquiteto. */
   tile?: boolean
+  /** O ícone de traço do Visionário (com o marcador de cor) e do Realizador. */
+  traco?: MenuTraco | null
   /**
    * O Construtor (proposta visual de 11/12/2026): o ladrilho colorido atrás do ícone, como nos
    * itens sem filhos, e os filhos alinhados ao nome.
@@ -230,7 +259,7 @@ export function NavGroup({
           dentro ? 'text-white' : 'hover:bg-(--menu-vidro) hover:text-white',
         )}
       >
-        <ItemIcon item={item} apagado={!dentro} tile={tile} />
+        <ItemIcon item={item} apagado={!dentro} tile={tile} traco={traco} />
         {item.label}
         <ChevronDown
           className="ml-auto size-4 shrink-0 text-(--menu-icone) transition-transform group-open:rotate-180"
@@ -325,7 +354,9 @@ export function AppSidebar({
   useEffect(() => setFechados([]), [pathname])
   const abertoAgora = openGroupFor(pathname, aberto)
   const visual = bandVisual(presentationBand)
-  const tile = bandTheme(presentationBand) === 'arquiteto'
+  const tema = bandTheme(presentationBand)
+  const tile = tema === 'arquiteto'
+  const traco = tema === 'visionario' || tema === 'realizador' ? tema : null
   // Na Faísca e no Explorador o menu do computador começa em 1024px nas páginas: no tablet em pé
   // fica a barra de baixo.
   const tabletBar = bandTabletBar(presentationBand, pathname)
@@ -353,7 +384,12 @@ export function AppSidebar({
         className="mt-6 flex h-10 shrink-0 items-center px-2"
         prefetch={false}
       >
-        <KidsLogo fundo="escuro" />
+        {/* O Realizador tem o menu claro e a assinatura sem o selo "kids" (proposta de 12/12/2026). */}
+        {traco === 'realizador' ? (
+          <BrandLogo fundo="claro" className="h-auto w-[10.625rem]" />
+        ) : (
+          <KidsLogo fundo="escuro" />
+        )}
       </Link>
 
       {/* ⚠️ `prefetch={false}` é PROPOSITAL: todos os itens da sidebar ficam SEMPRE na viewport e
@@ -382,7 +418,7 @@ export function AppSidebar({
               />
             )
           if (!filhos.length)
-            return <NavLink key={item.href} item={item} active={active} tile={tile} />
+            return <NavLink key={item.href} item={item} active={active} tile={tile} traco={traco} />
           return (
             <NavGroup
               key={item.href}
@@ -406,6 +442,7 @@ export function AppSidebar({
               ladrilho={jeitoDeProjeto(visual)}
               tamanho={visual === 'inventor' ? 'in' : 'co'}
               tile={tile}
+              traco={traco}
             />
           )
         })}

@@ -1,0 +1,149 @@
+/* ============================================================
+   VISIONÁRIO (15–17 anos), proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas"
+   (12/12/2026). O Guia pede projetos com propósito, comunicação para um público e linguagem
+   juvenil sem infantilizar: superfície neutra azulada, cartões brancos com contorno de 1px e degrau
+   de 2px, menu escuro de 232px com ícones de traço e um marcador pequeno da cor de cada parte, e
+   títulos em Baloo 2 contidos (h1 de 34px). A cor de ação continua a da paleta escolhida.
+
+   Escopo: `[data-band="visionario"]` (posto pelo `PlatformSupports` no <html> e no envoltório, e
+   pelo menu no <aside>). As regras de componente ficam em `@layer components`; as que precisam
+   vencer utilitárias ou a paleta (que é sem camada) ficam fora, no fim do arquivo.
+   ============================================================ */
+@layer components {
+  /* ── Menu ─────────────────────────────────────────────────── */
+  .kids-menu[data-band="visionario"] {
+    --kids-menu-width: 14.5rem;
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+  }
+  .kids-menu[data-band="visionario"] nav {
+    gap: 0.125rem;
+  }
+  .kids-menu[data-band="visionario"] > nav > a,
+  .kids-menu[data-band="visionario"] > nav summary {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    font-weight: 700;
+  }
+  /* O item ativo: um véu claro e a barra fina na cor de ação à esquerda, sem a pílula cheia. */
+  .kids-menu[data-band="visionario"] a[aria-current="page"] {
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 3px 0 0 var(--sz-action-light);
+    color: #fff;
+  }
+  .kids-menu[data-band="visionario"] ul a[aria-current="page"] {
+    box-shadow: none;
+  }
+  .kids-menu[data-band="visionario"] ul a {
+    min-height: 2.125rem;
+    font-weight: 600;
+  }
+  /* O ícone de traço com o marcador da cor da parte (a mesma cor dos ladrilhos das outras faixas). */
+  .vi-icone {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--fx-ladrilho, 1.75rem);
+    height: var(--fx-ladrilho, 1.75rem);
+    color: var(--menu-icone);
+  }
+  .kids-menu a[aria-current="page"] .vi-icone,
+  .kids-menu summary[data-dentro="true"] .vi-icone,
+  .kids-menu :is(a, summary):hover .vi-icone {
+    color: #fff;
+  }
+  .vi-marcador {
+    position: absolute;
+    top: 0.125rem;
+    right: 0;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 999px;
+    background: var(--aq-cor, var(--sz-action));
+    box-shadow: 0 0 0 2px var(--menu);
+  }
+
+  /* ── Cartões e peças comuns ────────────────────────────────── */
+  [data-band="visionario"] {
+    --raio-carta: 0.875rem;
+  }
+  [data-band="visionario"] .kids-carta {
+    border-color: transparent;
+    border-radius: 0.875rem;
+    box-shadow:
+      0 0 0 1px var(--sz-line),
+      0 2px 0 1px var(--sz-card-step);
+  }
+  /* Galerias das ferramentas: o mesmo relevo dos cartões da plataforma. */
+  [data-band="visionario"] .sz-tool-card,
+  [data-band="visionario"] .sz-tool-guide {
+    border-color: transparent;
+    border-radius: 0.875rem;
+    box-shadow:
+      0 0 0 1px var(--sz-line),
+      0 2px 0 1px var(--sz-card-step);
+  }
+  [data-band="visionario"] .sz-tool-card-title,
+  [data-band="visionario"] .sz-tool-guide__title {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ── Superfície e tinta (fora de camada: a paleta gerada também é sem camada) ── */
+html[data-band="visionario"] {
+  --sz-ground: #f4f6fb;
+  --sz-ground-alt: #eef1f8;
+  --sz-surface-2: #eef1f8;
+  --sz-line: #dce2ee;
+  --sz-card-step: #c3ccdd;
+  --sz-ink: #141b2d;
+  --sz-ink-muted: #4a5470;
+}
+
+/* ── O tema das páginas comuns (`main[data-sz-pagina]`), como o das faixas da proposta visual em
+   `faixa-aula.css`: o título contido, o botão com degrau curto, as abas e o topo. Fora de camada
+   pelo mesmo motivo de lá: o tamanho do `KidsPageHeader` vem de uma utilitária. ── */
+html[data-band="visionario"] main h1.sz-display,
+html[data-band="visionario"] [data-sz-pagina] .kids-page-header h1 {
+  font-size: 2.125rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+html[data-band="visionario"] [data-sz-pagina] .kids-page-header h1 + p {
+  color: var(--sz-ink-muted);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+html[data-band="visionario"] [data-sz-pagina] .sz-btn-gradient:not(.sz-btn-contorno) {
+  min-height: var(--fx-toque, 2.75rem);
+  border-radius: var(--fx-raio, 0.75rem);
+  background: var(--sz-action);
+  box-shadow: 0 2px 0 var(--sz-action-step);
+  font-weight: 800;
+}
+html[data-band="visionario"] [data-sz-pagina] .sz-btn-contorno {
+  min-height: var(--fx-toque, 2.75rem);
+  border-radius: var(--fx-raio, 0.75rem);
+  background: #fff;
+  color: var(--sz-ink);
+  box-shadow:
+    0 0 0 1px var(--sz-line),
+    0 2px 0 1px var(--sz-card-step);
+  font-weight: 800;
+}
+html[data-band="visionario"] [data-sz-pagina] .kids-tabs {
+  border-radius: var(--fx-raio, 0.75rem);
+  background: var(--sz-ground-alt);
+  box-shadow: none;
+}
+html[data-band="visionario"] [data-sz-pagina] .kids-tabs > button {
+  min-height: 2.5rem;
+  border-radius: 0.625rem;
+  font-weight: 700;
+}
+html[data-band="visionario"] [data-sz-pagina] .kids-tabs > button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--sz-ink);
+  box-shadow: 0 0 0 1px var(--sz-line);
+}

@@ -1,0 +1,166 @@
+/* ============================================================
+   OS TOKENS DE CADA FAIXA (proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas",
+   12/12/2026; especificação em docs/implantacao/redesenho-por-faixa/atividades-perfil-ferramentas.md).
+
+   Uma escala só para a plataforma e as quatro ferramentas: botão (`--fx-toque`), botão grande
+   (`--fx-toque-g`), ladrilho do menu (`--fx-ladrilho`), raio da carta (`--fx-raio`), altura do
+   degrau (`--fx-relevo`) e espessura do contorno (`--fx-contorno`), mais o trilho do `Interruptor`
+   (`--fx-int-w`, `--fx-int-h`, `--fx-int-p`). O `PlatformSupports` põe a faixa em `data-band` no
+   <html> (e o menu, no <aside>); o `tool-chrome.css` lê `--fx-toque`, `--fx-raio` e `--fx-relevo`
+   para as ferramentas herdarem.
+
+   ⚠️ `--fx-cor` e `--fx-degrau` NÃO são destes tokens: são a cor e o tom do degrau de cada peça
+   `fx-*` (postos no `style` dela por `corDa`). Por isso a altura do degrau se chama `--fx-relevo`.
+
+   "Botões maiores" (`data-sz-large-controls="true"`, no <html> e no envoltório da plataforma)
+   sobe UM degrau: cada faixa passa a usar os tokens da faixa anterior; a Faísca, que é a primeira,
+   ganha 84/96. O Visionário e o Realizador guardam o ladrilho de traço.
+
+   Sem camada de propósito: são só propriedades personalizadas, e a regra de faixa precisa valer
+   em qualquer elemento que carregue `data-band` (o <html>, o menu e a janela dos Apoios).
+   ============================================================ */
+[data-band="faisca"] {
+  --fx-toque: 4.25rem;
+  --fx-toque-g: 5.25rem;
+  --fx-ladrilho: 3.25rem;
+  --fx-raio: 1.375rem;
+  --fx-relevo: 5px;
+  --fx-contorno: 2px;
+  --fx-int-w: 6rem;
+  --fx-int-h: 3.5rem;
+  --fx-int-p: 5px;
+}
+[data-band="explorador"] {
+  --fx-toque: 3.625rem;
+  --fx-toque-g: 4.375rem;
+  --fx-ladrilho: 2.75rem;
+  --fx-raio: 1.125rem;
+  --fx-relevo: 5px;
+  --fx-contorno: 2px;
+  --fx-int-w: 5rem;
+  --fx-int-h: 2.875rem;
+  --fx-int-p: 5px;
+}
+[data-band="construtor"] {
+  --fx-toque: 3.25rem;
+  --fx-toque-g: 3.875rem;
+  --fx-ladrilho: 2.375rem;
+  --fx-raio: 1rem;
+  --fx-relevo: 4px;
+  --fx-contorno: 2px;
+  --fx-int-w: 4rem;
+  --fx-int-h: 2.25rem;
+  --fx-int-p: 4px;
+}
+[data-band="inventor"] {
+  --fx-toque: 3.125rem;
+  --fx-toque-g: 3.625rem;
+  --fx-ladrilho: 2.25rem;
+  --fx-raio: 0.9375rem;
+  --fx-relevo: 4px;
+  --fx-contorno: 2px;
+  --fx-int-w: 4rem;
+  --fx-int-h: 2.25rem;
+  --fx-int-p: 4px;
+}
+[data-band="arquiteto"] {
+  --fx-toque: 2.75rem;
+  --fx-toque-g: 3.25rem;
+  --fx-ladrilho: 2rem;
+  --fx-raio: 0.875rem;
+  --fx-relevo: 4px;
+  --fx-contorno: 1.5px;
+  --fx-int-w: 3.25rem;
+  --fx-int-h: 1.875rem;
+  --fx-int-p: 3px;
+}
+[data-band="visionario"] {
+  --fx-toque: 2.75rem;
+  --fx-toque-g: 3rem;
+  --fx-ladrilho: 1.75rem;
+  --fx-raio: 0.75rem;
+  --fx-relevo: 2px;
+  --fx-contorno: 1px;
+  --fx-int-w: 2.75rem;
+  --fx-int-h: 1.625rem;
+  --fx-int-p: 3px;
+}
+[data-band="realizador"] {
+  --fx-toque: 2.5rem;
+  --fx-toque-g: 2.75rem;
+  --fx-ladrilho: 1.5rem;
+  --fx-raio: 0.625rem;
+  --fx-relevo: 0px;
+  --fx-contorno: 1px;
+  --fx-int-w: 2.5rem;
+  --fx-int-h: 1.5rem;
+  --fx-int-p: 3px;
+}
+
+/* ── Botões maiores: um degrau acima ─────────────────────────────────────────
+   O atributo pode estar no MESMO elemento da faixa (o <html>, o envoltório) ou acima dela (o menu
+   e a janela dos Apoios carregam só `data-band`): as duas formas. */
+:is(
+  [data-sz-large-controls="true"][data-band="faisca"],
+  [data-sz-large-controls="true"] [data-band="faisca"]
+) {
+  --fx-toque: 5.25rem;
+  --fx-toque-g: 6rem;
+  --fx-ladrilho: 3.75rem;
+}
+:is(
+  [data-sz-large-controls="true"][data-band="explorador"],
+  [data-sz-large-controls="true"] [data-band="explorador"]
+) {
+  --fx-toque: 4.25rem;
+  --fx-toque-g: 5.25rem;
+  --fx-ladrilho: 3.25rem;
+  --fx-int-w: 6rem;
+  --fx-int-h: 3.5rem;
+}
+:is(
+  [data-sz-large-controls="true"][data-band="construtor"],
+  [data-sz-large-controls="true"] [data-band="construtor"]
+) {
+  --fx-toque: 3.625rem;
+  --fx-toque-g: 4.375rem;
+  --fx-ladrilho: 2.75rem;
+  --fx-int-w: 5rem;
+  --fx-int-h: 2.875rem;
+}
+:is(
+  [data-sz-large-controls="true"][data-band="inventor"],
+  [data-sz-large-controls="true"] [data-band="inventor"]
+) {
+  --fx-toque: 3.25rem;
+  --fx-toque-g: 3.875rem;
+  --fx-ladrilho: 2.375rem;
+}
+:is(
+  [data-sz-large-controls="true"][data-band="arquiteto"],
+  [data-sz-large-controls="true"] [data-band="arquiteto"]
+) {
+  --fx-toque: 3.125rem;
+  --fx-toque-g: 3.625rem;
+  --fx-ladrilho: 2.25rem;
+  --fx-int-w: 4rem;
+  --fx-int-h: 2.25rem;
+}
+:is(
+  [data-sz-large-controls="true"][data-band="visionario"],
+  [data-sz-large-controls="true"] [data-band="visionario"]
+) {
+  --fx-toque: 2.75rem;
+  --fx-toque-g: 3.25rem;
+  --fx-int-w: 3.25rem;
+  --fx-int-h: 1.875rem;
+}
+:is(
+  [data-sz-large-controls="true"][data-band="realizador"],
+  [data-sz-large-controls="true"] [data-band="realizador"]
+) {
+  --fx-toque: 2.75rem;
+  --fx-toque-g: 3rem;
+  --fx-int-w: 2.75rem;
+  --fx-int-h: 1.625rem;
+}
