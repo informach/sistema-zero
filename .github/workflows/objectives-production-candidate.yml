@@ -96,6 +96,10 @@ jobs:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
       - run: bun --no-env-file test packages/studio-runtime/tests/python-promotion.test.ts packages/studio-runtime/tests/runtime-auth.test.ts packages/studio-runtime/tests/publications.test.ts
+      - name: Preservar os contratos ativos da staging ao qualificar a imagem comum
+        run: |
+          node --test packages/studio-runtime/tests/check-models-ready.test.mjs
+          bun --no-env-file test packages/studio-runtime/tests/python-distributions.test.ts packages/studio-runtime/tests/python-previews.test.ts packages/studio-runtime/tests/check.test.ts packages/core/tests/project-execution-observado.test.ts
       - name: Conferir também scripts operacionais e contratos usados pela imagem
         run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.test.json
       - name: Carregar o catálogo exato de produção com os contratos da candidata

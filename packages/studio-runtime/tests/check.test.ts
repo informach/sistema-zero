@@ -455,7 +455,8 @@ describe('POST /v1/check', () => {
     expect(response.status).toBe(200)
     expect(await response.json()).toEqual({
       ok: true,
-      results: [{ id: 'anda', passed: true }],
+      // `observado`: a leitura final, para a coluna "Aconteceu" do Construtor.
+      results: [{ id: 'anda', passed: true, observado: '30' }],
       screenshots: { anda: Buffer.from('jpeg').toString('base64') },
     })
     expect(context.written.get('game.html')).toBe(classicBody.document)
@@ -806,6 +807,38 @@ describe('o pedido de teste', () => {
       passed: false,
       detail: 'A regra em JavaScript deu erro: x is not defined',
     })
+  })
+
+  test('o resultado leva o que o jogo mostrou no fim, nunca o esperado (Construtor)', async () => {
+    const { judgeCheck } = await import('../src/check')
+    const pontos = {
+      id: 'pontos',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: { target: { kind: 'value', path: 'pontos' }, compare: 'equals', value: 3 },
+      },
+    }
+    const mensagem = {
+      id: 'mensagem',
+      rule: {
+        type: 'behavior',
+        steps: [],
+        expect: { target: { kind: 'text' }, compare: 'contains', value: 'Venceu' },
+      },
+    }
+    const resultados = judgeCheck(
+      [pontos as never, mensagem as never],
+      [
+        { id: 'pontos', type: 'behavior', final: { found: true, value: 2 } },
+        { id: 'mensagem', type: 'behavior', final: { found: true, value: '  Fase\n 2  ' } },
+      ],
+    )
+    expect(resultados[0]).toMatchObject({ id: 'pontos', passed: false, observado: '2' })
+    expect(resultados[1]).toMatchObject({ id: 'mensagem', passed: false, observado: 'Fase 2' })
+    // Sem leitura (o objetivo não achou o alvo): sem `observado`.
+    const semLeitura = judgeCheck([pontos as never], [{ id: 'pontos', type: 'behavior' }])[0]
+    expect(semLeitura && 'observado' in semLeitura).toBe(false)
   })
 
   test('a entrada do Pro importa cada módulo uma vez e guarda no escopo sorteado', () => {

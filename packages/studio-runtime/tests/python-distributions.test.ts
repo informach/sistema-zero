@@ -145,7 +145,6 @@ test('anonymous editor/player requests share immutable artifacts with isolated p
     "require-trusted-types-for 'script'",
   )
   expect(entry.headers.get('Content-Security-Policy')).not.toContain('allow-same-origin')
-  expect(entry.headers.get('Cross-Origin-Embedder-Policy')).toBeNull()
   expect(entry.headers.get('Access-Control-Allow-Origin')).toBe('*')
   await entry.body!.cancel()
   const wasm = await f.serve(new Request(`${f.url}pyodide.asm.wasm`), f.bucket)
@@ -164,6 +163,53 @@ test('anonymous editor/player requests share immutable artifacts with isolated p
   expect(head.status).toBe(200)
   expect(await head.text()).toBe('')
   expect(f.counts().cancellations - before).toBe(4)
+})
+
+test('frame documents carry their own embedder policy; versioned dependencies keep theirs', async () => {
+  // Firefox has no `credentialless` iframe attribute: under the COEP of /estudio/pro and
+  // /arquipelago it only embeds a cross-origin document that declares COEP itself
+  // (about:neterror?e=blockedByCOEP otherwise). Every frame subresource is CORS or CORP.
+  const f = await fixture({ compressed: true })
+  await f.store()
+  for (const document of ['frame.html', 'analysis.html']) {
+    const get = await f.serve(new Request(`${f.url}${document}`), f.bucket)
+    expect(get.status).toBe(200)
+    expect(get.headers.get('Content-Type')).toBe('text/html; charset=utf-8')
+    expect(get.headers.get('Cross-Origin-Embedder-Policy')).toBe('require-corp')
+    expect(get.headers.get('Cross-Origin-Resource-Policy')).toBe('cross-origin')
+    expect(get.headers.get('Cache-Control')).toBe('no-store')
+    const tag = get.headers.get('ETag')!
+    await get.body!.cancel()
+    const head = await f.serve(new Request(`${f.url}${document}`, { method: 'HEAD' }), f.bucket)
+    expect(head.status).toBe(200)
+    expect(head.headers.get('Cross-Origin-Embedder-Policy')).toBe('require-corp')
+    const cached = await f.serve(
+      new Request(`${f.url}${document}`, { headers: { 'If-None-Match': tag } }),
+      f.bucket,
+    )
+    expect(cached.status).toBe(304)
+    expect(cached.headers.get('Cross-Origin-Embedder-Policy')).toBe('require-corp')
+  }
+  for (const [dependency, type, encoding] of [
+    ['frame.mjs', 'text/javascript; charset=utf-8', 'gzip'],
+    ['worker.mjs', 'text/javascript; charset=utf-8', null],
+    ['pyodide.asm.wasm', 'application/wasm', null],
+    ['python_stdlib.zip', 'application/zip', null],
+  ] as const) {
+    const response = await f.serve(
+      new Request(`${f.url}${dependency}`, { headers: { 'Accept-Encoding': 'gzip' } }),
+      f.bucket,
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('Content-Type')).toBe(type)
+    expect(response.headers.get('Content-Encoding')).toBe(encoding)
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable')
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*')
+    expect(response.headers.get('Cross-Origin-Resource-Policy')).toBe('cross-origin')
+    // Only documents consult COEP; the scripts run in a blob worker that inherits the frame's.
+    expect(response.headers.get('Cross-Origin-Embedder-Policy')).toBeNull()
+    await response.body!.cancel()
+  }
 })
 
 test('unknown files, forged completion, absent checksums, malformed requests and revoked versions never stream', async () => {
