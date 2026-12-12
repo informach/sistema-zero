@@ -375,12 +375,13 @@ export function createAuthClient(gw: GatewayModule) {
   // render → 1 só ida ao gateway (a aula re-buscava /auth/me que o layout já buscou).
   // Request-scoped — não cruza requests/usuários (seguro p/ dado de sessão).
   const getMeReadonly = cache(
-    (): Promise<GatewayResponse<{ user: UserView }>> => gw.gatewayFetchReadonly('/auth/me'),
+    (): Promise<GatewayResponse<{ user: UserView }>> =>
+      gw.gatewayFetchReadonly('/auth/me', { learningScope: 'account' }),
   )
   return {
     /** Usuário fresco do banco (traz `phone`, que pode não estar nas claims). */
     getMe(): Promise<GatewayResponse<{ user: UserView }>> {
-      return gw.gatewayFetch('/auth/me')
+      return gw.gatewayFetch('/auth/me', { learningScope: 'account' })
     },
 
     /**

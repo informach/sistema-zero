@@ -28,8 +28,8 @@ export interface GatewayResponse<T = unknown> {
 }
 
 export interface CallOpts {
-  /** Only native methods whose producer verifies current ownership may consume profile intent. */
-  learningProfile?: true
+  /** Explicit server purpose: current learning subject, or data belonging to the login account. */
+  learningScope?: 'current_subject' | 'account'
   signal?: AbortSignal
   method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
   body?: unknown
@@ -255,7 +255,7 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
             return Response.json({ error: { code: 'INVALID_LEARNING_PROFILE' } }, { status: 400 })
           const user = verdict.user
           if (
-            opts.learningProfile !== true ||
+            (opts.learningScope !== 'current_subject' && opts.learningScope !== 'account') ||
             user.status !== 'active' ||
             !user.regularSessionId ||
             user.kids ||
@@ -274,10 +274,11 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
             (writes && expected !== user.regularSessionId)
           )
             return Response.json({ error: { code: 'SESSION_CHANGED' } }, { status: 409 })
-          opts = {
-            ...opts,
-            headers: { ...opts.headers, [OWNED_LEARNING_PROFILE_HEADER]: selected.data },
-          }
+          if (opts.learningScope === 'current_subject')
+            opts = {
+              ...opts,
+              headers: { ...opts.headers, [OWNED_LEARNING_PROFILE_HEADER]: selected.data },
+            }
         }
       }
     }

@@ -215,3 +215,16 @@ na aplicação. A fachada cobre também experimental_gesturePush; campos do Next
 cegamente. bfcacheId é um getter atual do roteador, evitando congelar o segmento num memo.
 Back/forward/refresh delegam ao original. A fixture e o wrapper isolado entram no QA rápido.
 Ainda faltam consumidores, layout, sessão Pinta/local free-tools e verificação final na aplicação.
+
+## Finalidade explícita da conta versus aprendizado
+Antes de ligar o layout, a borda precisa distinguir metadados da contaD (apelido/login) do
+sujeito atual de aprendizadoP. A opção privada provisória learningProfile:true foi substituída
+por CallOpts.learningScope:'current_subject'|'account'; nenhum alias antigo permaneceu.
+Sem finalidade explícita, intenção selecionada continua403. current_subject encaminhaP e o
+produtor deve obter sua propriedade atual no Auth. account conserva o mesmo Bearer/D e não
+encaminhaP; usa as mesmas recusas para Study/suporte/app e a mesma prova SID em toda escrita.
+Não há escolha dessa finalidade no corpo/headers do navegador, nem nova autoridade de estudo.
+O apelido público e getMe/getMeReadonly são consumidores explicitamente da conta, preservando
+a memoização por request. Nenhum endpoint de curso foi liberado por essa finalidade.
+RED: chamada explicitamente da conta era403; GREEN14testes81asserções na borda/seleção/proxy.
+A ativação no Família e o inventário de métodos nativos seguem pendentes; seleção continua OFF.

@@ -14,6 +14,7 @@ import { shell } from '@/server/shell-context'
 export async function readPublicIdentityReadonly(): Promise<AdultPublicIdentityView | null> {
   const result = await shell.gateway
     .gatewayFetchReadonly<unknown>('/auth/me/public-identity', {
+      learningScope: 'account',
       signal: AbortSignal.timeout(2500),
     })
     .catch(() => null)

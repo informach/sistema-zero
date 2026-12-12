@@ -55,10 +55,30 @@ test('selected learning intent cannot silently reach an account-only upstream me
   expect((await f.gateway.gatewayFetchReadonly('/members/courses')).status).toBe(403)
   expect(f.calls).toHaveLength(0)
   expect(
-    (await f.gateway.gatewayFetchReadonly('/members/courses', { learningProfile: true })).status,
+    (await f.gateway.gatewayFetchReadonly('/members/courses', { learningScope: 'current_subject' }))
+      .status,
   ).toBe(200)
   expect(f.calls[0]?.get('x-learning-profile-id')).toBe(f.profileId)
   expect(f.calls[0]?.get('authorization')).toBe('Bearer verified-test-access')
+})
+
+test('explicit account operations retain the account without forwarding the selected learning subject', async () => {
+  const f = fixture()
+  expect(
+    (await f.gateway.gatewayFetchReadonly('/auth/me/public-identity', { learningScope: 'account' }))
+      .status,
+  ).toBe(200)
+  expect(f.calls[0]?.has('x-learning-profile-id')).toBe(false)
+  expect(f.calls[0]?.get('authorization')).toBe('Bearer verified-test-access')
+  const write = () =>
+    f.gateway.gatewayFetch('/auth/me', { method: 'PATCH', body: {}, learningScope: 'account' })
+  expect((await write()).status).toBe(409)
+  f.incoming.set('x-sz-session', randomUUID())
+  expect((await write()).status).toBe(409)
+  expect(f.calls).toHaveLength(1)
+  f.incoming.set('x-sz-session', f.user.regularSessionId ?? '')
+  expect((await write()).status).toBe(200)
+  expect(f.calls[1]?.has('x-learning-profile-id')).toBe(false)
 })
 
 test('selected writes require the original document SID and never send on malformed intent', async () => {
@@ -66,7 +86,7 @@ test('selected writes require the original document SID and never send on malfor
     write = () =>
       f.gateway.gatewayFetch('/members/lessons/completion', {
         method: 'POST',
-        learningProfile: true,
+        learningScope: 'current_subject',
         body: {},
       })
   expect((await write()).status).toBe(409)
@@ -74,7 +94,7 @@ test('selected writes require the original document SID and never send on malfor
     (
       await f.gateway.gatewayFetchReadonly('/members/lessons/completion', {
         method: 'POST',
-        learningProfile: true,
+        learningScope: 'current_subject',
       })
     ).status,
   ).toBe(409)
@@ -108,7 +128,11 @@ test('missing intent stays on the account and a failed request scope never becom
     },
   })
   expect(
-    (await unavailable.gatewayFetchReadonly('/members/courses', { learningProfile: true })).status,
+    (
+      await unavailable.gatewayFetchReadonly('/members/courses', {
+        learningScope: 'current_subject',
+      })
+    ).status,
   ).toBe(503)
   expect(f.calls).toHaveLength(1)
 })
@@ -128,20 +152,24 @@ test('profile, support, school and switched document sessions cannot be promoted
       user.activeProfile = { accountId: randomUUID() }
     },
   ]
-  for (const mutate of mutations) {
-    const f = fixture()
-    mutate(f.user)
-    expect(
-      (await f.gateway.gatewayFetchReadonly('/members/courses', { learningProfile: true })).status,
-    ).toBe(403)
-    expect(f.calls).toHaveLength(0)
-  }
+  for (const learningScope of ['current_subject', 'account'] as const)
+    for (const mutate of mutations) {
+      const f = fixture()
+      mutate(f.user)
+      expect(
+        (await f.gateway.gatewayFetchReadonly('/members/courses', { learningScope })).status,
+      ).toBe(403)
+      expect(f.calls).toHaveLength(0)
+    }
   const switched = fixture()
   switched.incoming.set('x-sz-session', switched.user.regularSessionId ?? '')
   switched.user.regularSessionId = randomUUID()
   expect(
-    (await switched.gateway.gatewayFetchReadonly('/members/courses', { learningProfile: true }))
-      .status,
+    (
+      await switched.gateway.gatewayFetchReadonly('/members/courses', {
+        learningScope: 'current_subject',
+      })
+    ).status,
   ).toBe(409)
   expect(switched.calls).toHaveLength(0)
 })
