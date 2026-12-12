@@ -1152,6 +1152,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         }
       expect((await courseAccess())?.period.endsAt).toBe(cutoff)
       expect(financialReads).toBe(0)
+      const currentCatalog = LearningCreationContext.capture(
+        capture(),
+        clock,
+      ).captureAccountSession()
+      const catalog = await native.catalog(
+        { userId: profileId, accountId: owner, regularSessionId: sessionId, privileged: false },
+        currentCatalog.context,
+        currentCatalog,
+      )
+      expect(catalog?.project([course]).courses.has(courseId)).toBe(true)
       const reward = () => {
         const current = LearningCreationContext.capture(capture(), clock)
         return withLearningStorageWrite(
