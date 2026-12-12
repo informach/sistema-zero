@@ -5,6 +5,8 @@ import {
   isLearningManifest,
   type LessonDraftDocument,
   type LessonSection,
+  readManifestStudioProjectExamples,
+  remapStudioExampleSections,
 } from '@sistemazero/core/learning'
 import { createEmptyProject } from '@sistemazero/studio'
 import { buildLessonManifest, ManifestExportError } from '../src/lib/lesson-manifest-export'
@@ -120,11 +122,26 @@ describe('buildLessonManifest', () => {
       ),
     )
     if (!isLearningManifest(source)) throw new Error('Manifesto fonte inválido')
+    const sectionKeyToId = new Map(source.sections.map((section, n) => [section.key, id(n + 100)]))
     const blocks: LessonDraftDocument<LessonBlockContent>['blocks'] = source.blocks.map(
-      (block, n) =>
-        'content' in block
-          ? { id: id(n + 1), content: block.content as LessonBlockContent }
-          : { id: id(n + 1), content: { kind: 'video', provider: 'vimeo', src: '' } },
+      (block, n) => {
+        if (!('content' in block))
+          return { id: id(n + 1), content: { kind: 'video', provider: 'vimeo', src: '' } }
+        if (block.content.kind === 'studio' && block.content.projectExamples) {
+          const examples = readManifestStudioProjectExamples(block.content.projectExamples)
+          if (examples.kind !== 'valid') throw new Error('Exemplos fonte inválidos')
+          return {
+            id: id(n + 1),
+            content: {
+              ...block.content,
+              projectExamples: remapStudioExampleSections(examples.value, (key) =>
+                sectionKeyToId.get(key),
+              ),
+            },
+          }
+        }
+        return { id: id(n + 1), content: block.content as LessonBlockContent }
+      },
     )
     const keyToId = new Map(source.blocks.map((block, n) => [block.key, id(n + 1)]))
     const sections: LessonSection[] = source.sections.map((section, n) => ({

@@ -81,7 +81,8 @@ test('Python objective BFF forwards only bounded authored criteria, preserves de
   const { context } = await candidate()
   const body = {
     project: fixture.project,
-    context,
+    context: { ...context, blockId: '44444444-4444-4444-8444-444444444444' },
+    sectionId: '55555555-5555-4555-8555-555555555555',
     checks: [
       {
         id: 'output',
@@ -107,6 +108,7 @@ test('Python objective BFF forwards only bounded authored criteria, preserves de
   for (const [raw, headers, expected] of [
     ['{', {}, 400],
     [JSON.stringify({ ...body, passed: true }), {}, 400],
+    [JSON.stringify({ ...body, referenceProject: fixture.project }), {}, 400],
     [JSON.stringify(body), { 'content-encoding': 'gzip' }, 400],
     [JSON.stringify({ extra: 'x'.repeat(4_500_000) }), {}, 413],
   ] satisfies [string, Record<string, string>, number][]) {
