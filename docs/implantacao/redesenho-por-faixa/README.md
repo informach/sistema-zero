@@ -152,3 +152,22 @@ pasta). Atividades e trilhas ficam com a outra frente (backend de atividades, tr
   menos de 44px), o raio do cartão das galerias = `--fx-raio`, a altura do degrau = `--fx-relevo`.
   Sem host com faixa, nada muda.
 - Testes: `community-kids/tests/band-theme.test.ts`, `ui/tests/tool-chrome.test.ts`.
+
+### A2. Controles da faixa
+
+- `ui/src/components/ui/band-controls.tsx` (`@sistemazero/ui/band-controls`):
+  - `Interruptor`: `<input type="checkbox" role="switch">` escondido para os olhos e o trilho
+    desenhado; tamanho pelos tokens `--fx-int-w/-h/-p` (96×56 na Faísca … 40×24 no Realizador);
+    "Ligado/Desligado" escrito só na Faísca e no Explorador.
+  - `LinhaInterruptor`: a linha inteira é o rótulo (ícone, nome, frase e o interruptor), no desenho
+    da `Linha` dos apoios da Faísca. Ícone: ladrilho colorido até o Inventor, traço com marcador no
+    Arquiteto e no Visionário, traço no Realizador.
+  - `Escolha`: até 4 opções em botões lado a lado com `aria-pressed` e o marcado em relevo (cartões
+    com ícone na Faísca e no Explorador); mais de 4 vira `ListaDaEscolha` (botão com
+    `aria-haspopup="listbox"`, setas, Home, End, Enter, Esc; o foco volta ao botão).
+  - `Dias`: a fila dos próximos N dias em pastilhas (`tocarDia`: começo, fim, troca se o fim vem
+    antes, o terceiro toque recomeça), cada uma com o dia por extenso como nome.
+- `ui/src/styles/band-controls.css`, importada pelo `tool-chrome.css` (chega ao Kids, ao Família, à
+  Escola e aos playgrounds sem mexer nos `globals.css` deles), numa camada `components`.
+- Testes: `ui/tests/band-controls.test.tsx` (marcação e funções) e
+  `community-kids/tests/band-controls.test.tsx` (clique, teclado e a lista com o DOM).

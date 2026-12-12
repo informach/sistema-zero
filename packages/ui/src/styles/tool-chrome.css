@@ -28,6 +28,10 @@
  * `--sz-kids-acao`.
  */
 
+/* Os controles da faixa (Interruptor, Escolha, Dias e o menu Apoios, 12/12/2026) chegam junto do
+   chrome: todo host que embarca as ferramentas já importa esta folha. */
+@import "./band-controls.css";
+
 /* == geometria e constantes == (não mudam com o tema) */
 :root {
   /* O alvo das receitas NOVAS: 40px no mouse (a medida das telas-modelo) e 44px quando algum
