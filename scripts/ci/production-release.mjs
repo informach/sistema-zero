@@ -219,7 +219,7 @@ export async function runProductionRelease(input, ports) {
   // do Members ativo ancestral deste SHA (`verifyActive` → `gitIsAncestor`; o workflow faz o
   // checkout com o histórico inteiro).
   const barrier = await bounded(() =>
-    runKidsJourneyRollout({ mode, sha: input.sha }, ports.backend),
+    runKidsJourneyRollout({ mode, sha: input.sha, deadline }, ports.backend),
   )
   if (barrier.status !== (mode === 'deploy' ? 'deployed' : 'verified'))
     throw new Error('Barreira canônica de produção ausente')

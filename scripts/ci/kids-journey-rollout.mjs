@@ -111,7 +111,12 @@ export async function runKidsJourneyRollout(input, ports) {
   const { sha, mode } = input
   if (!/^[a-f0-9]{40}$/.test(sha ?? '') || !['deploy', 'verify', 'preflight'].includes(mode))
     throw new Error('Onda staging inválida')
-  const deadline = ports.now() + STAGING_ROLLOUT_TIMEOUT_MS
+  if (input.deadline !== undefined && !Number.isFinite(input.deadline))
+    throw new Error('Prazo da onda Kids inválido')
+  const deadline = Math.min(
+    ports.now() + STAGING_ROLLOUT_TIMEOUT_MS,
+    input.deadline ?? Number.POSITIVE_INFINITY,
+  )
   const checkTime = () => {
     if (ports.now() >= deadline)
       throw new Error('Onda Kids excedeu o limite; retome explicitamente')
