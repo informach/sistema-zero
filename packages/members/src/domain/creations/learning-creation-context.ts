@@ -16,47 +16,73 @@ import { LearningIdentityUnavailableError } from '../learning/learning-identity.
 import { SchoolLearningContext } from '../learning/school-learning-context'
 import type { CapturedLearningStorage } from '../ports/learning-storage-provider.port'
 
+type CreationContextSource = CurrentLearningActorContext | SchoolLearningContext
+type CreationAuthorityState = {
+  deadline: number
+  last: number
+  closed: boolean
+  restrictions: (() => number)[]
+}
+
+function assertCreationAuthority(
+  source: CreationContextSource,
+  clock: () => Date,
+  state: CreationAuthorityState,
+) {
+  try {
+    for (const guard of state.restrictions) guard()
+    source.assertCurrent()
+    const now = clock().getTime()
+    state.deadline = Math.min(state.deadline, Date.parse(source.validUntil))
+    if (state.closed || !Number.isFinite(now) || now < state.last || now >= state.deadline)
+      throw new LearningIdentityUnavailableError()
+    state.last = now
+    for (const guard of state.restrictions) guard()
+    return now
+  } catch (error) {
+    state.closed = true
+    throw error
+  }
+}
+
 /** Contexto privado nominal. O corpo HTTP não consegue reconstruir uma fonte Auth capturada. */
 export class LearningCreationContext {
-  #source: CurrentLearningActorContext | SchoolLearningContext
+  #source: CreationContextSource
   #clock: () => Date
-  #deadline: number
-  #last: number
-  #closed = false
-  #restrictions: (() => number)[] = []
+  #authority: CreationAuthorityState
   #priorAdmission = false
   #canonicalSource = false
-  /** Retains the original nominal actor even if this creation context is refreshed later. */
+  /** Snapshot of the ancestor lease. Later resource guards must never become its dependencies. */
   captureAccountSession(): CapturedLearningStorage {
     this.assertCurrent()
     const source = this.#source,
       context = this.accountSessionStorage
     if (source instanceof SchoolLearningContext) throw new LearningIdentityUnavailableError()
-    const assertCurrent = () => {
-      source.assertCurrent()
-      return this.assertCurrent()
-    }
+    const clock = this.#clock,
+      state: CreationAuthorityState = {
+        ...this.#authority,
+        restrictions: [...this.#authority.restrictions],
+      },
+      assertCurrent = () => assertCreationAuthority(source, clock, state)
     return {
       context,
       currentActor: source,
       assertCurrent,
       remainingMs: () => {
         const at = assertCurrent()
-        return Math.min(
-          source.remainingMs,
-          Math.max(1, Math.floor(Date.parse(this.validUntil) - at)),
-        )
+        return Math.min(source.remainingMs, Math.max(1, Math.floor(state.deadline - at)))
       },
     }
   }
-  private constructor(
-    source: CurrentLearningActorContext | SchoolLearningContext,
-    clock: () => Date,
-  ) {
+  private constructor(source: CreationContextSource, clock: () => Date) {
     this.#source = source
     this.#clock = clock
-    this.#last = source.assertCurrent()
-    this.#deadline = Date.parse(source.validUntil)
+    this.#authority = {
+      last: source.assertCurrent(),
+      deadline: Date.parse(source.validUntil),
+      closed: false,
+      restrictions: [],
+    }
     z.iso.datetime({ precision: 6 }).parse(source.generationCreatedAt)
     Sha256Schema.parse(source.frameHash)
     this.assertCurrent()
@@ -70,25 +96,12 @@ export class LearningCreationContext {
     return new LearningCreationContext(source, clock)
   }
   assertCurrent() {
-    try {
-      for (const guard of this.#restrictions) guard()
-      this.#source.assertCurrent()
-      const now = this.#clock().getTime()
-      this.#deadline = Math.min(this.#deadline, Date.parse(this.#source.validUntil))
-      if (this.#closed || !Number.isFinite(now) || now < this.#last || now >= this.#deadline)
-        throw new LearningIdentityUnavailableError()
-      this.#last = now
-      for (const guard of this.#restrictions) guard()
-      return now
-    } catch (error) {
-      this.#closed = true
-      throw error
-    }
+    return assertCreationAuthority(this.#source, this.#clock, this.#authority)
   }
   /** Só reduz a janela pelo prazo comercial real; jamais cria/renova autoridade. */
   restrictUntil(validUntil: string) {
     const end = Date.parse(z.iso.datetime().parse(validUntil))
-    this.#deadline = Math.min(this.#deadline, end)
+    this.#authority.deadline = Math.min(this.#authority.deadline, end)
     this.assertCurrent()
   }
   /** Só estreita: não concede licença, reserva ou identidade de aula a um contexto FREE. */
@@ -96,11 +109,11 @@ export class LearningCreationContext {
     try {
       const deadline = Date.parse(z.iso.datetime().parse(authority.validUntil)),
         guard = authority.assertCurrent.bind(authority)
-      this.#deadline = Math.min(this.#deadline, deadline)
-      this.#restrictions.push(guard)
+      this.#authority.deadline = Math.min(this.#authority.deadline, deadline)
+      this.#authority.restrictions.push(guard)
       this.assertCurrent()
     } catch (error) {
-      this.#closed = true
+      this.#authority.closed = true
       throw error
     }
   }
@@ -223,7 +236,7 @@ export class LearningCreationContext {
   }
   get validUntil() {
     this.assertCurrent()
-    return new Date(this.#deadline).toISOString()
+    return new Date(this.#authority.deadline).toISOString()
   }
   get storage() {
     this.assertCurrent()
@@ -232,7 +245,7 @@ export class LearningCreationContext {
         ...this.#source.storage,
         executionWindow: {
           checkedAt: this.#source.checkedAt,
-          validUntil: new Date(this.#deadline).toISOString(),
+          validUntil: new Date(this.#authority.deadline).toISOString(),
         },
       })
     }
@@ -240,7 +253,7 @@ export class LearningCreationContext {
       ...currentLearningStorageContext(this.#source),
       executionWindow: {
         checkedAt: this.#source.checkedAt,
-        validUntil: new Date(this.#deadline).toISOString(),
+        validUntil: new Date(this.#authority.deadline).toISOString(),
       },
     })
   }

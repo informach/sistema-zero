@@ -370,6 +370,45 @@ test('schemas estritos recusam ferramentas livres e identidade alternativa antes
   expect(f.calls()).toEqual({ writes: 0, lessons: 0, resolutions: 0 })
 })
 
+test('captura da conta é ancestral da autorização de curso e não depende das restrições adicionadas depois', () => {
+  const f = fixture(),
+    context = LearningCreationContext.capture(f.source, f.clock),
+    captured = context.captureAccountSession(),
+    originalEnd = captured.context.executionWindow?.validUntil
+  if (!originalEnd) throw new Error('Janela original ausente.')
+  expect(() =>
+    context.restrictBy({
+      validUntil: new Date(base + 1000).toISOString(),
+      assertCurrent: captured.assertCurrent,
+    }),
+  ).not.toThrow()
+  f.time(base + 1000)
+  expect(() => context.assertCurrent()).toThrow(LearningIdentityUnavailableError)
+  expect(captured.assertCurrent()).toBe(base + 1000)
+  f.time(Date.parse(originalEnd))
+  expect(() => captured.assertCurrent()).toThrow()
+  f.time(base + 500)
+  expect(() => captured.assertCurrent()).toThrow()
+})
+
+test('captura conserva as restrições que já existiam e sua recusa é terminal', () => {
+  const f = fixture(),
+    context = LearningCreationContext.capture(f.source, f.clock)
+  let denied = false
+  context.restrictBy({
+    validUntil: new Date(base + 1500).toISOString(),
+    assertCurrent: () => {
+      if (denied) throw new AccessDeniedError()
+      return f.clock().getTime()
+    },
+  })
+  const captured = context.captureAccountSession()
+  denied = true
+  expect(() => captured.assertCurrent()).toThrow(AccessDeniedError)
+  denied = false
+  expect(() => captured.assertCurrent()).toThrow()
+})
+
 test('restrictBy captura callback e prazo originais; negação posterior fecha também o contexto SQL', () => {
   const f = fixture(),
     context = LearningCreationContext.capture(f.source, f.clock)

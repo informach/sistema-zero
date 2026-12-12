@@ -200,6 +200,9 @@ jobs:
           packages/core/tests/account-session-family-membership.test.ts
           packages/members/tests/unit/family-adult-license.test.ts
           packages/members/tests/unit/owned-profile-course-license.test.ts
+          packages/members/tests/unit/lesson-creation-access.test.ts
+          packages/members/tests/unit/learning-course-authorization.test.ts
+          packages/members/tests/unit/learning-delivery-actor.test.ts
           packages/members/tests/native-free-creations-routes.test.ts
           packages/hub/tests/unit/hub-actor-identity-http.gateway.test.ts
           packages/helpdesk/tests/unit/protected-hub-target-client.test.ts
@@ -256,6 +259,7 @@ jobs:
           bun --no-env-file test ./tests/owned-learning-selection.test.ts
           ./tests/learning-profile-selection.test.ts ./tests/session-fetch-lesson-api.test.ts
           ./tests/free-tool-access-read.test.ts ./tests/course-download-read.test.ts
+          ./tests/material-download-protection.test.ts ./tests/parent-material-session.test.ts
           ./tests/native-free-creations-client.test.ts ./tests/native-creations-routes.test.ts
           ./tests/canonical-pinta-causal-door.test.ts ./tests/native-creation-download.test.ts
           ./tests/native-studio-upload.test.ts ./tests/native-studio-write-proof.test.ts
