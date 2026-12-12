@@ -10,6 +10,7 @@ import { LearnerQuizService } from './application/learning/learner-quiz.service'
 import type { LearnerSectionProgressionService } from './application/learning/learner-section-progression.service'
 import { LearnerStudioBindingService } from './application/learning/learner-studio-binding.service'
 import { LearnerSubmissionService } from './application/learning/learner-submission.service'
+import { LearningAdultFamilyAccessService } from './application/learning/learning-adult-family-access.service'
 import { LearningExecutionService } from './application/learning/learning-execution.service'
 import { LearningLessonAuthorization } from './application/learning/learning-lesson-authorization'
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
@@ -27,6 +28,7 @@ import type { StudioRuntimePolicy } from './domain/studio/runtime-policy'
 import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
 import { DrizzleCreationSourceGateReader } from './infrastructure/persistence/drizzle/creation-source-gate'
 import type { Database } from './infrastructure/persistence/drizzle/db'
+import { DrizzleFamilyAdultLicenseReader } from './infrastructure/persistence/drizzle/family-adult-license.repository'
 import { DrizzleLearningActivityRepository } from './infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningCertificateRepository } from './infrastructure/persistence/drizzle/learning-certificate.repository'
 import { DrizzleLearningConversationRepository } from './infrastructure/persistence/drizzle/learning-conversation.repository'
@@ -86,6 +88,10 @@ export function createLearningExecution(input: {
     creationSourceGate: new DrizzleCreationSourceGateReader(db),
     authorization: new LearningLessonAuthorization({
       own: new LearningOwnIdentityService({ regular: input.regular, clock }),
+      adultFamily: new LearningAdultFamilyAccessService({
+        regular: input.regular,
+        licenses: new DrizzleFamilyAdultLicenseReader(db),
+      }),
       courses: input.courses,
       legacy: input.legacyAccess,
       recorded: input.recorded,

@@ -20,7 +20,9 @@ import type { LearningLiveLessonReader } from '../../domain/ports/learning-live-
 import type { StaffLearningPreviewAuthority } from '../../domain/ports/staff-learning-preview-authority.port'
 import type { CheckAccessService } from '../access/check-access.service'
 import type { AccessDecisionService } from '../access-rights/access-decision.service'
+import { readAdultRecordedAccess } from './adult-recorded-access'
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
+import type { LearningAdultFamilyAccessService } from './learning-adult-family-access.service'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
 import type { LearningStorageProvider } from './learning-storage-provider'
 import { isStaffLearningPreviewActor } from './staff-learning-preview'
@@ -62,6 +64,7 @@ export class LearningLessonAuthorization {
       preview: StaffLearningPreviewAuthority
       clock: () => Date
       own: Pick<LearningOwnIdentityService, 'resolve'>
+      adultFamily?: Pick<LearningAdultFamilyAccessService, 'read'>
     },
   ) {}
 
@@ -122,24 +125,21 @@ export class LearningLessonAuthorization {
         )
           throw new AccessDeniedError()
         if (!commercialExempt) {
-          const { entitlement, course: currentCourse } = await this.deps.legacy.requireById(
-            accountId,
-            course.id,
-            actor.privileged,
-            accountId,
+          const licensed = await readAdultRecordedAccess(
+            { legacy: this.deps.legacy, family: this.deps.adultFamily },
+            actor,
+            course,
+            context,
             { lessonId },
-            actor.session,
+            {
+              assertCurrent: () => {
+                own.assertCurrent()
+                return window.assertCurrent()
+              },
+            },
           )
-          if (currentCourse.id !== course.id || currentCourse.version !== course.version)
-            throw new LearningIdentityUnavailableError()
-          const source = entitlement.toSnapshot()
-          grantDeadline = source.expiresAt?.getTime() ?? Infinity
-          commerceAccessSource = {
-            entitlementId: source.id,
-            sourceKind: source.sourceKind,
-            sourceId: source.sourceId,
-            subscriptionId: source.subscriptionId,
-          }
+          grantDeadline = licensed.validUntil ?? Infinity
+          commerceAccessSource = licensed.commerceAccessSource
         }
       } else {
         const sid = IdentityUuidSchema.safeParse(actor.regularSessionId)

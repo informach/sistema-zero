@@ -77,6 +77,8 @@ test('os dois adultos usam concessões familiares reais sem fabricar perfil, vag
     expect(result.state).toBe('covered')
     if (result.state !== 'covered') throw new Error('Fonte familiar não coberta.')
     expect(result.sourceGrantIds).toEqual([toolGrant.id])
+    expect(result.validUntil).toBe(Date.parse(window.validUntil))
+    expect(result.period).toEqual({ startsAt, endsAt: familyGraceAccessEnd(endsAt) })
     expect(
       result.grants.every(
         (entry) => entry.grant.beneficiary.kind === 'family' && entry.allocation === null,
@@ -86,9 +88,42 @@ test('os dois adultos usam concessões familiares reais sem fabricar perfil, vag
   }
   expect(
     familyAdultLicenseCoverage(
-      { accountId, resource: { kind: 'course', courseId: randomUUID() }, action: 'read' },
+      {
+        accountId,
+        resource: { kind: 'course', courseId: randomUUID() },
+        action: 'read',
+        catalogPublished: true,
+      },
       membership(),
       [fact],
+      at,
+    ).state,
+  ).toBe('covered')
+})
+
+test('o catálogo exige publicação atual; a concessão direta do curso continua independente', () => {
+  const fact = source(),
+    courseId = randomUUID(),
+    request = {
+      accountId,
+      resource: { kind: 'course' as const, courseId },
+      action: 'read' as const,
+    }
+  for (const catalogPublished of [undefined, false])
+    expect(
+      familyAdultLicenseCoverage({ ...request, catalogPublished }, membership(), [fact], at).state,
+    ).toBe('not_covered')
+  const direct = fact.grants.find((grant) => grant.resource.kind === 'free_tool')
+  if (!direct) throw new Error('Concessão declarada ausente.')
+  const withDirect = {
+    ...fact,
+    grants: [...fact.grants, { ...direct, id: randomUUID(), resource: request.resource }],
+  }
+  expect(
+    familyAdultLicenseCoverage(
+      { ...request, catalogPublished: false },
+      membership(),
+      [withDirect],
       at,
     ).state,
   ).toBe('covered')

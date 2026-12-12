@@ -2,7 +2,11 @@ import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
 import { CourseNotFoundError, LiveLessonClosedError } from '../../domain/course/course.errors'
-import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
+import {
+  type CourseSession,
+  courseServesSession,
+  isSchoolCourse,
+} from '../../domain/course/course-distribution'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
@@ -16,11 +20,6 @@ import type { ProfileScopedAccessService } from '../access-check/profile-scoped-
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import type { CourseAccessReason } from '../mappers/views'
 import { assertKidsProfileOfAccount, kidsProfileOfAccount } from './kids-profile-ownership'
-
-/** O curso específico do Escola (as trilhas da formação, destino `escola`). */
-function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean {
-  return course.origin === 'app_specific' && course.destination === 'escola'
-}
 
 export interface CourseAccess {
   accessReason?: CourseAccessReason

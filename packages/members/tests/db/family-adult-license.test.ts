@@ -2,9 +2,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
+import { currentLearningStorageContext } from '@sistemazero/core/learning-identity/current-actor'
 import { eq, sql } from 'drizzle-orm'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { FreeToolAccessService } from '../../src/application/creations/free-tool-access.service'
+import { LearningAdultFamilyAccessService } from '../../src/application/learning/learning-adult-family-access.service'
 import {
   CurrentAccountFamilyMembershipSchema,
   familyAdultLicenseCoverage,
@@ -13,6 +15,7 @@ import { purchaseSourceId } from '../../src/domain/commerce/purchase-delivery'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
 import { readFamilyAdultSourceEvidenceOn } from '../../src/infrastructure/persistence/drizzle/family-adult-license.reader'
+import { DrizzleFamilyAdultLicenseReader } from '../../src/infrastructure/persistence/drizzle/family-adult-license.repository'
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
@@ -168,6 +171,52 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               assertFreeToolReservationOn(tx, accepted, selection, budget),
           )
           expect(accepted.identity).toEqual(source.identity)
+          const family = new LearningAdultFamilyAccessService({
+              regular: {
+                read: async (request) => ({
+                  state: 'resolved',
+                  request,
+                  accountId: id,
+                  role: 'customer',
+                  userVersion: 1,
+                  familyMembership: snapshot(id).facts,
+                  checkedAt: clock().toISOString(),
+                  validUntil: new Date(at + 2000).toISOString(),
+                }),
+              },
+              licenses: new DrizzleFamilyAdultLicenseReader(db()),
+            }),
+            courseSelection = {
+              resource: { kind: 'course' as const, courseId: randomUUID() },
+              action: 'read' as const,
+              catalogPublished: true,
+            },
+            executionActor = {
+              userId:
+                source.identity.kind === 'adult_account'
+                  ? source.identity.accountId
+                  : source.identity.profileId,
+              accountId: id,
+              regularSessionId:
+                source.actor.kind === 'learner_profile' ? undefined : source.actor.sessionId,
+              privileged: false,
+            },
+            courseLicense = await family.read(
+              executionActor,
+              currentLearningStorageContext(source),
+              courseSelection,
+              source,
+            )
+          expect(courseLicense?.period.endsAt).toBe('2027-01-08T12:05:00.000Z')
+          expect(courseLicense?.validUntil).toBe(at + 2000)
+          expect(
+            await family.read(
+              executionActor,
+              currentLearningStorageContext(source),
+              { ...courseSelection, catalogPublished: false },
+              source,
+            ),
+          ).toBeNull()
         }
       }
       expect((await read(accountId, false)).coverage.state).toBe('not_covered')

@@ -10,6 +10,7 @@ import type { LearnerLegacyRecordedAccessService } from './application/learning/
 import { LearnerParentCatalogService } from './application/learning/learner-parent-catalog.service'
 import { LearnerSavedCoursesService } from './application/learning/learner-saved-courses.service'
 import type { LearnerSectionProgressionService } from './application/learning/learner-section-progression.service'
+import { LearningAdultFamilyAccessService } from './application/learning/learning-adult-family-access.service'
 import { LearningCourseAuthorization } from './application/learning/learning-course-authorization'
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
 import type { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
@@ -24,6 +25,7 @@ import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-sess
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
 import type { Database } from './infrastructure/persistence/drizzle/db'
+import { DrizzleFamilyAdultLicenseReader } from './infrastructure/persistence/drizzle/family-adult-license.repository'
 import { DrizzleLearningActivityRepository } from './infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningCertificateRepository } from './infrastructure/persistence/drizzle/learning-certificate.repository'
 import { DrizzleLearningCertificateIssuance } from './infrastructure/persistence/drizzle/learning-certificate-issuance.repository'
@@ -63,6 +65,10 @@ export function createLearningCourseExecution(input: {
       rights: input.rights,
       preview: input.preview,
       regular: input.regular,
+      adultFamily: new LearningAdultFamilyAccessService({
+        regular: input.regular,
+        licenses: new DrizzleFamilyAdultLicenseReader(db),
+      }),
       live: new DrizzleLearningLiveLessonReader(db),
       clock,
     }),

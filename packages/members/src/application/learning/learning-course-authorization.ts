@@ -29,7 +29,9 @@ import type { StaffLearningPreviewAuthority } from '../../domain/ports/staff-lea
 import type { CheckAccessService } from '../access/check-access.service'
 import type { AccessDecisionService } from '../access-rights/access-decision.service'
 import type { AccessView, CourseAccessReason } from '../mappers/views'
+import { readAdultRecordedAccess } from './adult-recorded-access'
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
+import type { LearningAdultFamilyAccessService } from './learning-adult-family-access.service'
 import type { LearningExecutionActor } from './learning-lesson-authorization'
 import { LearningOwnIdentityService } from './learning-own-identity.service'
 import type { LearningStorageProvider } from './learning-storage-provider'
@@ -71,6 +73,7 @@ export class LearningCourseAuthorization {
       live: LearningLiveLessonReader
       preview: StaffLearningPreviewAuthority
       regular: OwnRegularSessionAuthority
+      adultFamily?: Pick<LearningAdultFamilyAccessService, 'read'>
       clock: () => Date
     },
   ) {}
@@ -198,40 +201,19 @@ export class LearningCourseAuthorization {
         period = null
         accessReason = 'staff'
       } else {
-        const legacy = await this.deps.legacy.requireById(
-            actor.accountId,
-            course.id,
-            false,
-            accountId,
-            'course',
-            actor.session,
-          ),
-          state = legacy.entitlement.toSnapshot()
-        if (legacy.course.id !== course.id || legacy.course.version !== course.version)
-          throw new LearningIdentityUnavailableError()
-        if (
-          state.userId !== accountId ||
-          state.status !== 'active' ||
-          state.revokedAt ||
-          !legacy.entitlement.isActiveAt(new Date(assertCurrent()))
+        const licensed = await readAdultRecordedAccess(
+          { legacy: this.deps.legacy, family: this.deps.adultFamily },
+          actor,
+          course,
+          context,
+          'course',
+          { assertCurrent },
         )
-          throw new AccessDeniedError()
-        period =
-          state.expiresAt || state.snapshot.accessPolicy?.mode === 'lifetime'
-            ? {
-                startsAt: state.snapshot.accessStartsAt ?? state.grantedAt.toISOString(),
-                endsAt: state.expiresAt?.toISOString() ?? null,
-              }
-            : null
-        if (state.expiresAt) deadline = Math.min(deadline, state.expiresAt.getTime())
-        access = { accessType: state.accessType, expiresAt: state.expiresAt?.toISOString() ?? null }
-        commerceAccessSource = {
-          entitlementId: state.id,
-          sourceKind: state.sourceKind,
-          sourceId: state.sourceId,
-          subscriptionId: state.subscriptionId,
-        }
-        accessReason = legacy.accessReason
+        access = licensed.access
+        period = licensed.period
+        commerceAccessSource = licensed.commerceAccessSource
+        accessReason = licensed.accessReason
+        if (licensed.validUntil !== null) deadline = Math.min(deadline, licensed.validUntil)
       }
     } else {
       if (

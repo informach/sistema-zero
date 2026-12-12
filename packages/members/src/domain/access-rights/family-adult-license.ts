@@ -14,11 +14,20 @@ import { z } from 'zod'
 import { evaluateGrantCoverage, type LicenseCoverage } from './access-decision'
 import { CurrentGrantSourceSchema, type GrantEvidence } from './access-facts'
 
+export type FamilyAdultLicenseCoverage =
+  | (Extract<LicenseCoverage, { state: 'covered' }> & {
+      /** Actual commercial interval, independent of the short factual lease. */
+      period: { startsAt: string; endsAt: string | null }
+    })
+  | Exclude<LicenseCoverage, { state: 'covered' }>
+
 export const FamilyAdultLicenseSelectionSchema = z
   .strictObject({
     accountId: IdentityUuidSchema,
     resource: ResourceRefSchema,
     action: AccessActionSchema,
+    /** A catalog grant needs current publication evidence; a direct course grant remains independent. */
+    catalogPublished: z.boolean().optional(),
   })
   .readonly()
 export type FamilyAdultLicenseSelection = z.infer<typeof FamilyAdultLicenseSelectionSchema>
@@ -67,7 +76,7 @@ export function familyAdultLicenseCoverage(
   membership: CurrentAccountFamilyMembership | undefined,
   sources: readonly FamilyAdultSourceEvidence[] | null,
   at: Date,
-): LicenseCoverage {
+): FamilyAdultLicenseCoverage {
   const selection = FamilyAdultLicenseSelectionSchema.parse(input),
     now = at.getTime(),
     snapshot = CurrentAccountFamilyMembershipSchema.safeParse(membership),
@@ -106,6 +115,7 @@ export function familyAdultLicenseCoverage(
     ids = new Set<string>(),
     grantIds = new Set<string>(),
     deadlines = new Map<string, number>(),
+    periods = new Map<string, { start: number; end: number }>(),
     evidence: GrantEvidence[] = []
   for (const fact of parsed.data) {
     const id = key(fact.source)
@@ -136,10 +146,8 @@ export function familyAdultLicenseCoverage(
       isFamilyBaseResources(fact.grants.map((grant) => grant.resource))
     if (fact.currentPeriods.length > 1 || (!fact.periodsRecorded && fact.currentPeriods.length > 0))
       return { state: 'unavailable' }
-    let deadline = Math.min(
-      Date.parse(snapshot.data.window.validUntil),
-      member.endsAt === null ? Infinity : Date.parse(member.endsAt),
-    )
+    let start = Date.parse(member.startsAt),
+      end = member.endsAt === null ? Infinity : Date.parse(member.endsAt)
     if (fact.source.kind === 'purchase' && (fact.periodsRecorded || base)) {
       if (!fact.periodsRecorded) return { state: 'unavailable' }
       const period = fact.currentPeriods[0]
@@ -150,9 +158,11 @@ export function familyAdultLicenseCoverage(
         return { state: 'unavailable' }
       // Extras ampliam vagas de dependentes; não substituem a licença base dos adultos.
       if (period.baseSourceId !== null) continue
-      deadline = Math.min(deadline, Date.parse(accessEnd))
+      start = Math.max(start, Date.parse(period.startsAt))
+      end = Math.min(end, Date.parse(accessEnd))
     } else if (fact.periodsRecorded) return { state: 'unavailable' }
-    deadlines.set(id, deadline)
+    deadlines.set(id, Math.min(Date.parse(snapshot.data.window.validUntil), end))
+    periods.set(id, { start, end })
     evidence.push(
       ...fact.grants.map((grant) => ({
         grant,
@@ -167,14 +177,34 @@ export function familyAdultLicenseCoverage(
     evidence,
     at,
     (entry) =>
-      entry.grant.beneficiary.kind === 'family' && members.has(entry.grant.beneficiary.familyId),
+      entry.grant.beneficiary.kind === 'family' &&
+      members.has(entry.grant.beneficiary.familyId) &&
+      (selection.resource.kind !== 'course' ||
+        entry.grant.resource.kind !== 'digital_catalog' ||
+        selection.catalogPublished === true),
   )
   if (coverage.state !== 'covered') return coverage
   let validUntil = coverage.validUntil ?? Infinity
+  let startsAt = Infinity,
+    endsAt = -Infinity
   for (const entry of coverage.grants) {
-    const deadline = deadlines.get(key(entry.source))
-    if (deadline === undefined) return { state: 'unavailable' }
+    const id = key(entry.source),
+      deadline = deadlines.get(id),
+      period = periods.get(id)
+    if (deadline === undefined || !period) return { state: 'unavailable' }
     validUntil = Math.min(validUntil, deadline)
+    startsAt = Math.min(startsAt, Math.max(period.start, Date.parse(entry.grant.startsAt)))
+    endsAt = Math.max(
+      endsAt,
+      Math.min(period.end, entry.grant.endsAt === null ? Infinity : Date.parse(entry.grant.endsAt)),
+    )
   }
-  return { ...coverage, validUntil }
+  return {
+    ...coverage,
+    validUntil,
+    period: {
+      startsAt: new Date(startsAt).toISOString(),
+      endsAt: endsAt === Infinity ? null : new Date(endsAt).toISOString(),
+    },
+  }
 }

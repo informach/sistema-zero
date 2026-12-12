@@ -17,6 +17,16 @@ fechada não contam. A capacidade de dois adultos continua na regra própria de
 participação da família; não é derivada do número de responsáveis de um perfil.
 Operações de recuperação do próprio acervo não solicitam fatos comerciais;
 preservar a identidade não pode depender da disponibilidade da assinatura.
+Nas ferramentas, a consulta comercial pede o inventário na mesma RPC nominal.
+Nos cursos e nas aulas, uma licença individual positiva continua independente:
+a fonte familiar só é consultada quando o legado não cobre o pedido. Essa leitura
+reutiliza a sessão financeira embutida quando presente; caso contrário faz uma
+única RPC própria, antes do SQL, e intersecta seu prazo com a janela física já
+capturada. Ela nunca renova a identidade ou muda o sujeito da aula. Curso da
+instituição e oficina ao vivo permanecem fora dessa união familiar. Uma concessão
+de catálogo exige publicação atual; uma concessão direta continua independente.
+O período comercial é projetado das fontes e vínculos efetivos, sem confundir o
+fim da assinatura com os dois segundos da prova factual.
 Um fim de vínculo conhecido encerra somente a licença ligada àquela família;
 não encurta a prova de identidade ou corta outra fonte financeira independente.
 

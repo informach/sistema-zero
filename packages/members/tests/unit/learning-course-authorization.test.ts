@@ -383,6 +383,48 @@ test('adulto usa sessão própria atual e matrícula real, sem assumir namespace
   )
 })
 
+test('adulto abre curso pela licença familiar sem matrícula e preserva as barreiras institucionais', async () => {
+  const h = setup()
+  h.course.audience = 'adult'
+  h.deps.legacy.requireById = async () => {
+    throw new AccessDeniedError()
+  }
+  let familyReads = 0
+  h.deps.adultFamily = {
+    read: async (_actor, _context, selection) => {
+      familyReads++
+      expect(selection).toEqual({
+        resource: { kind: 'course', courseId: h.course.id },
+        action: 'read',
+        catalogPublished: true,
+      })
+      return {
+        period: { startsAt: '2026-12-01T00:00:00.000Z', endsAt: '2027-01-08T00:00:00.000Z' },
+        validUntil: h.base + 2000,
+      }
+    },
+  }
+  const request: LearningCourseRequest = {
+    actor: {
+      userId: h.profileId,
+      accountId: h.profileId,
+      privileged: false,
+      regularSessionId: randomUUID(),
+    },
+    storage: { resolve: async () => ({ kind: 'adult_account', accountId: h.profileId }) },
+  }
+  const result = await h.service().course(request, { kind: 'id', courseId: h.course.id })
+  expect(result.access.expiresAt).toBe('2027-01-08T00:00:00.000Z')
+  expect(result.commerceAccessSource).toBeNull()
+  expect(familyReads).toBe(1)
+  h.course.origin = 'app_specific'
+  h.course.destination = 'escola'
+  await expect(
+    h.service().course(request, { kind: 'id', courseId: h.course.id }),
+  ).rejects.toBeInstanceOf(AccessDeniedError)
+  expect(familyReads).toBe(1)
+})
+
 test('equipe no Família estuda curso e aula em sua conta, sem prévia nem matrícula fictícia', async () => {
   const h = setup(),
     courses = new InMemoryCourseRepository(),

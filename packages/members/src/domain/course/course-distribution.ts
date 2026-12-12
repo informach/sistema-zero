@@ -28,6 +28,14 @@ export function legacyCourseDestination(course: {
   return defaultCourseDestination(course)
 }
 
+/** Institutional course delivery always requires its own school license. */
+export function isSchoolCourse(course: {
+  origin?: CourseOrigin
+  destination?: CourseDestination | null
+}) {
+  return course.origin === 'app_specific' && course.destination === 'escola'
+}
+
 /**
  * Distribuição de um curso que nasce fora da Jornada (cadastro, clone, cópia entre públicos e
  * promoção entre ambientes). Vira curso da Jornada só pela regra única do banco
