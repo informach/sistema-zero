@@ -25,6 +25,9 @@ def admin_documents():
                 for attr in ['asciiTheme','hAnsiTheme','eastAsiaTheme','cstheme']:node.attrib.pop(qn('w:'+attr),None)
         for sec in doc.sections:
             sec.header.paragraphs[0].text='SISTEMA ZERO  /  EQUIPE DE PRODUÇÃO'
+            sec.top_margin=Cm(2.7);sec.header_distance=Cm(0.8)
+            sec.header.paragraphs[0].paragraph_format.space_after=Pt(0)
+            for run in sec.header.paragraphs[0].runs:run.font.name='Nunito';run.font.size=Pt(8.5)
             sec.bottom_margin=Cm(2.8);sec.footer_distance=Cm(1)
         if source.stem.startswith(('02-','06-')):
             sec=doc.sections[0];sec.page_width=Cm(29.7);sec.page_height=Cm(21);sec.left_margin=sec.right_margin=Cm(1.4)

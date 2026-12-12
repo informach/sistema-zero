@@ -1,7 +1,9 @@
 /** Cadastro reexecutável por lote; recibos privados e nenhum segredo no repositório. */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { AMBIENTES, noServico } from '../../../../scripts/cursos/lib/railway'
+import { AMBIENTES, noServico, variaveis } from '../../../../scripts/cursos/lib/railway'
 
 const root = resolve(import.meta.dir, '../../../..')
 const common = resolve(root, 'docs/aulas-interativas/educacao-financeira/_producao')
@@ -67,6 +69,83 @@ if (action === 'probe') {
       save(receipt, result)
       console.log('Biblioteca/lote cadastrado: ' + file.split('/').pop())
     }
+} else if (action === 'previews') {
+  const all = readdirSync(resolve(cache, 'imports'))
+    .filter((x) => x.endsWith('.json'))
+    .flatMap((x) => read(resolve(cache, 'imports', x)).items)
+  for (let i = 0; i < all.length; i += 30) {
+    const receipt = resolve(cache, 'previews', String(i) + '.json')
+    if (existsSync(receipt)) continue
+    save(receipt, await call({ action, items: all.slice(i, i + 30) }))
+    console.log('Prévias conferidas: ' + Math.min(i + 30, all.length) + '/' + all.length)
+  }
+} else if (action === 'tracks') {
+  const courseMap = new Map(
+    catalog.courses.map((c: any) => [
+      c.slug,
+      read(resolve(cache, 'courses', c.slug + '.json'))[0].id,
+    ]),
+  )
+  const libraryMap = new Map(
+    catalog.libraries.map((l: any) => [
+      l.slug,
+      read(resolve(cache, 'imports', l.files[0].split('/').pop() + '.json')).libraryId,
+    ]),
+  )
+  for (const t of catalog.tracks) {
+    const receipt = resolve(cache, 'tracks', t.key + '.json')
+    if (existsSync(receipt)) continue
+    const track = {
+      name: t.title,
+      objective:
+        'Aprender os fundamentos em vídeo, praticar com dificuldade progressiva e revisar as decisões.',
+      audience: t.audience,
+      ageBand: t.ageBand,
+      areaSlug: t.ageBand ? 'educacao-financeira' : null,
+      goals: [
+        'Compreender antes de responder.',
+        'Relacionar dados, regras e decisões.',
+        'Rever os pontos que ainda precisam de apoio.',
+      ],
+      items: t.items.map((x: any) => ({
+        kind: x.kind,
+        id: (x.kind === 'course' ? courseMap : libraryMap).get(x.slug),
+        challenge: false,
+      })),
+    }
+    save(receipt, await call({ action, tracks: [track] }))
+    console.log('Trilha cadastrada: ' + t.key)
+  }
+} else if (action === 'materials') {
+  const env = variaveis('staging', 'admin')
+  for (const c of catalog.courses) {
+    const request = resolve(cache, 'media-request.json')
+    save(request, { profile: c.profile, folder: resolve(root, c.folder) })
+    const result = spawnSync(
+      process.execPath,
+      ['--conditions=react-server', resolve(common, 'materiais-no-admin.ts'), request],
+      {
+        cwd: root,
+        env: { ...process.env, ...env },
+        encoding: 'utf8',
+        windowsHide: true,
+        timeout: 120000,
+        maxBuffer: 1000000,
+      },
+    )
+    const line = result.stdout?.split(/\r?\n/).find((x) => x.startsWith('SZ_FINANCE_MEDIA='))
+    if (result.status !== 0 || !line)
+      throw Error('Upload falhou: ' + c.slug + ' ' + result.stderr?.slice(-700))
+    const media = JSON.parse(line.slice('SZ_FINANCE_MEDIA='.length))
+    const receipt = read(resolve(cache, 'courses', c.slug + '.json'))[0]
+    save(
+      resolve(cache, 'materials', c.slug + '.json'),
+      await call({ action, courseId: receipt.id, slug: c.slug, ...media }),
+    )
+    console.log('Consulta e capa anexadas: ' + c.slug)
+  }
 } else {
-  throw Error('Use probe, area, courses ou libraries; nenhuma ação publica conteúdo.')
+  throw Error(
+    'Use probe, area, courses, libraries, previews, tracks ou materials; nenhuma ação publica conteúdo.',
+  )
 }

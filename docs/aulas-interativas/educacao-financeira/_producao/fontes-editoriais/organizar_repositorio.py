@@ -36,6 +36,7 @@ def generate():
         add(BASE/'apostilas'/f'{band}-apoio-adulto.md',dst/'mediacao/apoio-adulto.md')
         add(BASE/'pdf'/f'Apostila-Educacao-Financeira-{name}.pdf',dst/'apostila.pdf')
         add(BASE/'documentos'/f'Apostila-Educacao-Financeira-{name}.docx',dst/'apostila.docx')
+        add(BASE/'autoria/visual-final'/band/'capa-arte.png',dst/'nativo/capa-do-curso.png')
         for stem,rename in [(band+'-simulado','simulado'),(band+'-correcao','correcao'),(band, 'simulado')]:
             for ext in ['.json','.html','.md']:add(BASE/'avaliacoes'/(stem+ext),dst/'avaliacao'/(rename+ext))
     for f in (BASE/'avaliacoes').glob('faisca-desafio.*'):add(f,TARGETS['faisca']/'avaliacao'/('desafio-final'+f.suffix))

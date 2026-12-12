@@ -1,6 +1,6 @@
 """Inspeção geométrica e pranchas de revisão dos PDF e Word renderizados."""
 from pathlib import Path
-import json,sys,math
+import json,sys,math,re
 import pymupdf as fitz
 from PIL import Image,ImageOps,ImageDraw
 from projeto import BASE
@@ -15,7 +15,7 @@ for item in manifest:
         folder=OUT/(band+'-'+kind);folder.mkdir(exist_ok=True)
         for i,page in enumerate(doc):
             blocks=[b for b in page.get_text('blocks') if len(b)>4 and isinstance(b[4],str) and b[4].strip()]
-            footer=[b for b in blocks if ('Sistema Zero  |' in b[4] if kind=='equipe' else 'Apostila opcional' in b[4] if kind=='word' else 'Apostila do curso' in b[4])]
+            footer=[b for b in blocks if (bool(re.search(r'Sistema Zero\s*\|',b[4])) if kind=='equipe' else 'Apostila opcional' in b[4] if kind=='word' else 'Apostila do curso' in b[4])]
             header=[b for b in blocks if 'SISTEMA ZERO  /' in b[4]]
             body=[b for b in blocks if b not in footer and b not in header]
             if footer:

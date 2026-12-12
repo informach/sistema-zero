@@ -58,6 +58,78 @@ export async function run(p) {
     return j
   }
   const uuid = () => crypto.randomUUID()
+  if (p.action === 'materials') {
+    const course = await call('/courses/' + p.courseId)
+    if (course.slug !== p.slug || course.status !== 'draft')
+      throw Error('Destino divergente ou publicado')
+    if (course.coverImageUrl !== p.cover.url)
+      await call('/courses/' + course.id, 'PATCH', {
+        slug: course.slug,
+        title: course.title,
+        status: 'draft',
+        audience: course.audience,
+        learner: course.learner,
+        subtitle: course.subtitle,
+        description: course.description,
+        coverImageUrl: p.cover.url,
+        version: course.version,
+      })
+    const lesson = course.modules
+      .flatMap((m) => m.lessons)
+      .find((l) => l.slug === p.slug + '-aula-1')
+    let d = await call('/lessons/' + lesson.id + '/draft')
+    const material = d.document.blocks.find(
+      (b) => b.content.kind === 'materials' && b.content.title === 'Apostila do curso',
+    )
+    if (!material) throw Error('Bloco de consulta não encontrado')
+    const attachmentId =
+      d.document.attachments.find((a) => a.label === 'Apostila ilustrada do curso')?.id ?? uuid()
+    const attachment = {
+      id: attachmentId,
+      label: 'Apostila ilustrada do curso',
+      url: p.book.url,
+      fileType: 'application/pdf',
+      sizeBytes: p.book.bytes,
+      zappyStudentNotebook: true,
+    }
+    await call('/lessons/' + lesson.id + '/draft', 'PATCH', {
+      expectedRevision: d.revision,
+      operationId: uuid(),
+      change: {
+        type: 'attachments',
+        attachments: [...d.document.attachments.filter((a) => a.id !== attachmentId), attachment],
+      },
+    })
+    d = await call('/lessons/' + lesson.id + '/draft')
+    await call('/lessons/' + lesson.id + '/draft', 'PATCH', {
+      expectedRevision: d.revision,
+      operationId: uuid(),
+      change: {
+        type: 'block',
+        block: {
+          id: material.id,
+          content: {
+            ...material.content,
+            items: [
+              {
+                id: 'apostila-ilustrada',
+                kind: 'file',
+                attachmentId,
+                label: 'Consultar a apostila ilustrada',
+              },
+            ],
+          },
+        },
+      },
+    })
+    return {
+      courseId: course.id,
+      lessonId: lesson.id,
+      attachmentId,
+      bookSha256: p.book.sha256,
+      coverSha256: p.cover.sha256,
+    }
+  }
   if (p.action === 'probe') {
     const bands = await call('/age-bands')
     const courses = await call('/courses?q=educacao-financeira&limit=100&offset=0')
@@ -212,8 +284,19 @@ export async function run(p) {
     const results = []
     for (const t of p.tracks) {
       const all = matrix.tracks ?? []
-      if (all.some((x) => x.name === t.name && x.audience === t.audience))
-        throw Error('Trilha já existente: conferir recibo antes de repetir ' + t.name)
+      const existing = all.find((x) => x.name === t.name && x.audience === t.audience)
+      if (existing) {
+        const actual = await call('/band-tracks/' + existing.id)
+        if (
+          actual.status !== 'draft' ||
+          JSON.stringify(
+            actual.items.map((i) => ({ kind: i.kind, id: i.id, challenge: i.challenge })),
+          ) !== JSON.stringify(t.items)
+        )
+          throw Error('Trilha existente divergente: ' + t.name)
+        results.push(actual)
+        continue
+      }
       results.push(await call('/band-tracks', 'POST', t))
     }
     return results
