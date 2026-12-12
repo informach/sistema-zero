@@ -100,3 +100,11 @@ temporário qa-content-derivatives usa Bun1.3.11 remoto para regenerar/conferir 
 produzindo patch limitado a.edicao.json/.elevenlabs.txt, SHA256 e commit fonte. Não publica mídia,
 não chama API e não grava no Git. O patch só será aplicado após conferir a origem e seu escopo.
 Resultado ainda pendente. Não remover/afrouxar a conferência oficial do CI.
+
+GREENgerador49000867053, fonte20de6ea96399a7ba9e445e1a447c7e3b988e0280: geração e check
+integral oficiais passaram no remoto. O patch contém apenas oito arquivos.edicao.json que
+faltavam no curso de apoio aos pais em matemática;96linhas, sem alteração de roteiro ou mídia.
+SHA2561a8a07e1f32eaa65d3ac1fd356f9ea5a008f9eaa78762d57c62e09adb0a530a6 conferido antes
+de aplicar. A árvore documental não havia mudado desde a fonte. O check focal que reproduzia
+a falha passou após aplicar o patch oficial. Artefato/manifesto/logs emvoice-derivatives-20de6ea963
+do diretório de operações. O próximo CI completo ainda precisa conferir a candidata com os oito.
