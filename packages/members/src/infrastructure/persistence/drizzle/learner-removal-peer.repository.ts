@@ -37,6 +37,7 @@ import {
   certificatesIssued,
   coinEvents,
   creatorJourneyCourseGrants,
+  familyDependencyDirtyProfiles,
   gamificationProfiles,
   journeyExecutions,
   leagueMembership,
@@ -72,7 +73,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v11'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v12'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -84,6 +85,11 @@ const subject = (kind: AnyPgColumn, id: AnyPgColumn) => (p: string) =>
 
 /** Os fatos da criança, na ordem das FKs (submissões de maestria levam revisões em cascata). */
 const DELETE_STEPS: Step[] = [
+  {
+    key: 'family_dependency_dirty_profiles',
+    table: familyDependencyDirtyProfiles,
+    where: (profileId) => eq(familyDependencyDirtyProfiles.profileId, profileId),
+  },
   ...(
     [
       ['lesson_navigation', lessonNavigation],

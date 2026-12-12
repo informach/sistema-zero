@@ -9,6 +9,7 @@ import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/
 import type { FamilyDependencyChangesInbox } from '../../../domain/ports/family-dependency-changes.port'
 import type { FamilyDependencySource } from '../../../domain/ports/family-dependency-facts.port'
 import { setAccessSqlBudget } from './access-sql-budget'
+import { learnerProfileErasureFences } from './creation-subject-erasure.schema'
 import type { Database } from './db'
 import { familyDependentSourcePredicate } from './family-dependency-state'
 import { accessGrantSources, familyDependencyDirtyProfiles, profileAllocations } from './schema'
@@ -31,24 +32,37 @@ export class DrizzleFamilyDependencyChangesInbox implements FamilyDependencyChan
     }
     await this.run(window, async (tx, budget) => {
       await budget()
-      const receivedAt = window.current()
-      await tx
-        .insert(familyDependencyDirtyProfiles)
-        .values(
-          records.map((record) => ({
-            profileId: record.profileId,
-            profileAgeVersion: record.profileAgeVersion,
-            receivedAt,
-          })),
-        )
-        .onConflictDoUpdate({
-          target: familyDependencyDirtyProfiles.profileId,
-          set: {
-            profileAgeVersion: sql`excluded.profile_age_version`,
-            receivedAt: sql`excluded.received_at`,
-          },
-          setWhere: sql`${familyDependencyDirtyProfiles.profileAgeVersion} < excluded.profile_age_version`,
-        })
+      // Same profile lock as erasure, in total order, in one bounded statement.
+      // The following INSERT gets a fresh RC snapshot after any erasure waiter commits.
+      await tx.execute(sql`
+        select pg_advisory_xact_lock(hashtextextended('learner-profile:' || target.profile_id::text,0))
+        from unnest(array[${sql.join(
+          records
+            .map((record) => record.profileId)
+            .sort()
+            .map((id) => sql`${id}::uuid`),
+          sql`, `,
+        )}]::uuid[])
+          with ordinality as target(profile_id, position)
+        order by target.position
+      `)
+      await budget()
+      const receivedAt = window.current().toISOString()
+      const incoming = records.map((record) => ({
+        profile_id: record.profileId,
+        profile_age_version: record.profileAgeVersion,
+      }))
+      await tx.execute(sql`
+        insert into ${familyDependencyDirtyProfiles} (profile_id,profile_age_version,received_at)
+        select incoming.profile_id,incoming.profile_age_version,${receivedAt}::timestamptz
+        from jsonb_to_recordset(${JSON.stringify(incoming)}::jsonb)
+          as incoming(profile_id uuid,profile_age_version integer)
+        where not exists (select 1 from ${learnerProfileErasureFences} fence
+          where fence.profile_id=incoming.profile_id)
+        on conflict (profile_id) do update
+          set profile_age_version=excluded.profile_age_version,received_at=excluded.received_at
+          where ${familyDependencyDirtyProfiles.profileAgeVersion} < excluded.profile_age_version
+      `)
     })
   }
 

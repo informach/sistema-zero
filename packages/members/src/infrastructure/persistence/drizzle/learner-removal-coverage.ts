@@ -40,6 +40,8 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   studio_submissions: deleted,
   studio_student_test_runs: deleted,
   learning_preferences: deleted,
+  // Dicas de reconciliação de idade; não são um livro de acesso ou cobrança.
+  family_dependency_dirty_profiles: deleted,
   pensa_boards: deleted,
   learning_course_ratings: deleted,
   learning_saved_courses: deleted,
