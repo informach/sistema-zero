@@ -330,7 +330,7 @@ describe('a autoria das trilhas por faixa (T6)', () => {
       trilha({ items: [{ kind: 'course', id: nave.id, challenge: false }] }),
     )
     // O curso mudou de faixa depois (pela marcação): a trilha ainda arquiva e muda de nome.
-    tracks.refs.set(nave.id, { ...nave, ageBand: 'inventor' })
+    tracks.refs.set(nave.id, { ...curso('inventor'), id: nave.id })
     const renomeada = await service.update(ADMIN, track.id, {
       version: track.version,
       name: 'Outra trilha',

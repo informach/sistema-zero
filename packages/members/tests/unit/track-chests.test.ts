@@ -82,7 +82,11 @@ function montar(
         ),
     },
     store: {
-      trackChest: async (_context, unitId, prize) => {
+      trackChest: async (
+        _context: unknown,
+        unitId: string,
+        prize: { xp: number; coins: number },
+      ) => {
         pagos.push({ unitId, prize })
         return delta(prize.xp, prize.coins)
       },

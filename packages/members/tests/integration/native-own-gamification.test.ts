@@ -298,6 +298,12 @@ test('disponibilidade Hub usa a janela original: false preserva regra; null/erro
         celebrateBand: async () => {
           throw new Error('Não deve celebrar faixa.')
         },
+        courseChest: async () => {
+          throw new Error('Não deve abrir baú de curso.')
+        },
+        trackChest: async () => {
+          throw new Error('Não deve abrir baú da trilha.')
+        },
         unitChest: async () => {
           throw new Error('Não deve abrir baú.')
         },

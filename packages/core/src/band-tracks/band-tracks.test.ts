@@ -263,7 +263,7 @@ describe('as unidades da trilha e o baú da unidade (Marco B, B4 e B5)', () => {
         ...base,
         items: [{ kind: 'course', id: ID, challenge: false }],
       }).units,
-    ).toEqual([])
+    ).toBeUndefined()
     expect(
       BandTrackCreateSchema.safeParse({ ...base, units: [units[0], units[0]], items: [] }).success,
     ).toBe(false)

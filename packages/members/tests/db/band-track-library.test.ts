@@ -145,7 +145,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
     // Na trilha Construtor, só as atividades Construtor, na ordem da biblioteca.
     expect(step(banded.id)?.library?.activities.map((activity) => activity.id)).toEqual([
       firstActivity,
-      extra[0]?.id,
+      extra[0]?.id ?? '',
     ])
     expect(step(banded.id)?.ageBand).toBe('construtor')
     // Na trilha livre, todas as que estão no ar.

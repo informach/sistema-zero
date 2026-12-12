@@ -630,7 +630,13 @@ describe('as unidades no editor (Marco B, B5)', () => {
     const semSegunda = removeUnit(form, 'y')
     expect(semSegunda.units?.map((unit) => unit.id)).toEqual(['x'])
     expect(semSegunda.items.map((entry) => entry.unit)).toEqual(['x', 'x', 'x'])
-    const semNenhuma = removeUnit({ units: [units[0] ?? units[1]], items: [item('a', 'x')] }, 'x')
+    const semNenhuma = removeUnit(
+      {
+        units: [{ id: 'x', title: 'Primeira', chest: null, summary: null, animation: null }],
+        items: [item('a', 'x')],
+      },
+      'x',
+    )
     expect([semNenhuma.units, semNenhuma.items[0]?.unit]).toEqual([[], null])
   })
 })

@@ -254,11 +254,14 @@ export const BandTrackCreateSchema = z
     nextTrackId: IdentityUuidSchema.nullable().default(null),
     goals: BandTrackGoalsSchema.default([]),
     items: BandTrackItemsSchema.default([]),
-    /** As unidades em ordem (Marco B, B5); vazia = uma "Unidade 1" implícita. */
-    units: BandTrackUnitsSchema.default([]),
+    /**
+     * As unidades em ordem (Marco B, B5); ausente ou vazia = uma "Unidade 1" implícita. Opcional
+     * (sem padrão): quem cria sem unidades manda o corpo de sempre.
+     */
+    units: BandTrackUnitsSchema.optional(),
   })
   .superRefine((track, ctx) => {
-    const unit = bandTrackUnitIssue(track.units, track.items)
+    const unit = bandTrackUnitIssue(track.units ?? [], track.items)
     if (unit) ctx.addIssue({ code: 'custom', path: ['items'], message: unit })
     const audience = bandTrackAudienceIssue(track.audience, track.ageBand)
     if (audience) ctx.addIssue({ code: 'custom', path: ['ageBand'], message: audience })
