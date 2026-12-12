@@ -56,7 +56,7 @@ O [registro da integração](INTEGRACAO.md) identifica o código implantado e te
 
 ## Plataforma e produção
 
-Os nove cursos foram cadastrados em rascunho no Admin de staging com 127 aulas. As nove capas e apostilas finais foram enviadas pelo adaptador oficial de mídia e anexadas aos cursos; as apostilas usam armazenamento privado com conferência dos bytes e SHA-256. Também foram cadastradas 34 bibliotecas, 961 atividades e nove trilhas. A geração de prévias e os testes autenticados têm resultados próprios no [recibo de staging](RECIBO-STAGING.md).
+Os nove cursos foram inicialmente cadastrados em rascunho no Admin de staging com 127 aulas. As nove capas e apostilas finais foram enviadas pelo adaptador oficial de mídia e anexadas aos cursos; as apostilas usam armazenamento privado com conferência dos bytes e SHA-256. Também foram cadastradas 34 bibliotecas, 961 atividades e nove trilhas. A geração de prévias, os testes autenticados e os estados atuais após a autorização de publicação têm resultados próprios no [recibo de staging](RECIBO-STAGING.md).
 
 As 961 prévias técnicas estão prontas. O teste autenticado confirmou os nove cursos em 1440 e 390 pixels, 34 bibliotecas listadas com suas contagens e as nove trilhas com 43 vínculos. Treze atividades foram executadas na tela de teste da equipe: alternativas corretas e incorretas, número decimal com vírgula, explicação aberta, troca de variante e reinício. Oito investigações adicionais conferem os cinco momentos, controles, desfazer, reinício, novo caso e recusa de tentativa incompleta. O teste usa rascunhos reais, sem aprovação editorial, publicação ou progresso de aluno fabricado.
 
@@ -66,7 +66,7 @@ Todas as aulas permanecem em vídeo planejado. A escolha entre Helena e Júlio, 
 
 Uma instrução real de atividade da Faísca foi gerada pelo adaptador oficial do Zappy no ElevenLabs em staging; o MP3 de 42.256 bytes foi relido com resposta HTTP 200. A amostra está ligada no recibo. Esse teste de integração não substitui a produção e a escuta dos demais áudios.
 
-Bibliotecas exigem revisão de outra pessoa real antes da publicação. Nenhum revisor foi inventado e não houve aprovação pelo próprio autor. Contas adultas ainda não executam as bibliotecas do Kids; os percursos de responsáveis e educadores podem ser planejados e revistos em rascunho, sem habilitar essa execução.
+Em produção, bibliotecas exigem revisão de outra pessoa real antes da publicação. Para staging, a titular posteriormente autorizou publicar sem manter os conteúdos em rascunho: a aprovação usa a própria conta autora real e registra essa condição, sem inventar outro revisor ou alegar revisão independente. A [política de homologação e sua execução](PUBLICACAO-STAGING.md) preservam prévias, versões e hashes. Contas adultas ainda não executam as bibliotecas do Kids; as trilhas completas de responsáveis e educadores permanecem impedidas até existir esse suporte. Os cursos adultos podem ter seus catálogos publicados separadamente.
 
 ## Limites pedagógicos e documentais
 

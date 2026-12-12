@@ -1,8 +1,9 @@
-// Operações oficiais, exclusivamente em staging. Não aprova nem publica conteúdo.
+// Operações oficiais em staging; publicação autorizada pela titular com identidade real.
 export async function run(p) {
   if (
     p.environmentId !== 'f634cff6-aafb-4804-8b69-172fad4e946e' ||
     process.env.RAILWAY_ENVIRONMENT_ID !== p.environmentId ||
+    process.env.RAILWAY_ENVIRONMENT_NAME !== 'staging' ||
     process.env.RAILWAY_SERVICE_NAME !== 'members'
   )
     throw Error('Somente members de staging')
