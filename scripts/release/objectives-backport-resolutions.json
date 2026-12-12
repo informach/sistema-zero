@@ -88,5 +88,61 @@
     ],
     "commit": "a70710bc33e30d5a4455a5e213e8fb104436c07a",
     "reason": "Conciliação somente dos imports: conserva a progressão de produção e acrescenta o resolvedor privado. Os demais hunks sem conflito do commit permanecem no arquivo, sem substituir o serviço pela variante Família."
+  },
+  {
+    "commit": "344c49c70145e0e83df67dda31c83bef7846e6a6",
+    "files": [
+      {
+        "substitutions": [
+          {
+            "before": "<<<<<<< HEAD\n  requiredProjectChecks,\n  type SectionPendingItem,\n  type SectionProgressRecord,\n=======\n  readStudioProjectExamples,\n>>>>>>> 344c49c70 (feat(objectives): read only the selected private witnesses after revision checks)",
+            "after": "  requiredProjectChecks,\n  type SectionPendingItem,\n  type SectionProgressRecord,\n  readStudioProjectExamples,"
+          },
+          {
+            "before": "<<<<<<< HEAD\n=======\n  /** Same project evaluator and runtime configuration, with an explicit complete storage backend. */\n  forStorage(input: {\n    repository: Pick<\n      LearningRepository,\n      'getStructure' | 'getSectionProgress' | 'getProgress' | 'saveSectionProgress'\n    >\n    progress: Pick<ProgressRepository, 'listCompletedLessonIds'>\n    quizzes: Pick<QuizAttemptRepository, 'summarizeByBlockIds'>\n    submissions: Pick<StudioSubmissionRepository, 'summarizeByBlockIds'>\n    certificates: { findByUserAndCourse(userId: string, courseId: string): Promise<unknown | null> }\n    drafts: Pick<CreationsRepository, 'getDraftStates'>\n    rewards: Pick<AwardGamificationService, 'awardSectionObjectives'>\n    bindings: Pick<StudioLessonBindingRepository, 'find'>\n  }) {\n    return new SectionProgressionService(\n      input.repository,\n      input.progress,\n      input.quizzes,\n      input.submissions,\n      this.clock,\n      input.certificates,\n      input.drafts,\n      this.courseModality,\n      input.rewards,\n      this.executor,\n      this.courseAudience,\n      this.python ? { ...this.python, bindings: input.bindings, live: undefined } : undefined,\n      this.objectiveReferences,\n    )\n  }\n\n>>>>>>> 344c49c70 (feat(objectives): read only the selected private witnesses after revision checks)",
+            "after": "  /** Same project evaluator and runtime configuration, with an explicit complete storage backend. */\n  forStorage(input: {\n    repository: Pick<\n      LearningRepository,\n      'getStructure' | 'getSectionProgress' | 'getProgress' | 'saveSectionProgress'\n    >\n    progress: Pick<ProgressRepository, 'listCompletedLessonIds'>\n    quizzes: Pick<QuizAttemptRepository, 'summarizeByBlockIds'>\n    submissions: Pick<StudioSubmissionRepository, 'summarizeByBlockIds'>\n    certificates: { findByUserAndCourse(userId: string, courseId: string): Promise<unknown | null> }\n    drafts: Pick<CreationsRepository, 'getDraftStates'>\n    rewards: Pick<AwardGamificationService, 'awardSectionObjectives'>\n    bindings: Pick<StudioLessonBindingRepository, 'find'>\n  }) {\n    return new SectionProgressionService(\n      input.repository,\n      input.progress,\n      input.quizzes,\n      input.submissions,\n      this.clock,\n      this.actions,\n      input.certificates,\n      input.drafts,\n      this.courseModality,\n      input.rewards,\n      this.executor,\n      this.courseAudience,\n      this.python ? { ...this.python, bindings: input.bindings, live: undefined } : undefined,\n      this.objectiveReferences,\n    )\n  }\n"
+          },
+          {
+            "before": "    private readonly repository: LearningRepository,",
+            "after": "    private readonly repository: Pick<LearningRepository, 'getStructure' | 'getSectionProgress' | 'getProgress' | 'saveSectionProgress'>,"
+          },
+          {
+            "before": "    private readonly progress: ProgressRepository,",
+            "after": "    private readonly progress: Pick<ProgressRepository, 'listCompletedLessonIds'>,"
+          },
+          {
+            "before": "    private readonly quizzes: QuizAttemptRepository,",
+            "after": "    private readonly quizzes: Pick<QuizAttemptRepository, 'summarizeByBlockIds'>,"
+          },
+          {
+            "before": "    private readonly submissions: StudioSubmissionRepository,",
+            "after": "    private readonly submissions: Pick<StudioSubmissionRepository, 'summarizeByBlockIds'>,"
+          },
+          {
+            "before": "    private readonly certificates: CertificateRepository,",
+            "after": "    private readonly certificates: { findByUserAndCourse(userId: string, courseId: string): Promise<unknown | null> },"
+          },
+          {
+            "before": "import type { CertificateRepository } from '../../domain/ports/certificate-repository.port'\n",
+            "after": ""
+          }
+        ],
+        "sourceBlob": "1f6bfe4cfcfba7781a90033df805f660e84d46fc",
+        "path": "packages/members/src/application/learning/section-progression.service.ts",
+        "sourceKind": "conflict"
+      },
+      {
+        "substitutions": [
+          {
+            "before": "<<<<<<< HEAD\n=======\nimport {\n  DrizzleJourneyLevelsRepository,\n  DrizzleLessonEvidenceRepository,\n} from './infrastructure/persistence/drizzle/lesson-evidence.repository'\nimport { DrizzleLessonObjectiveReferenceReader } from './infrastructure/persistence/drizzle/lesson-objective-reference.reader'\nimport { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'\n>>>>>>> 344c49c70 (feat(objectives): read only the selected private witnesses after revision checks)",
+            "after": "import { DrizzleLessonObjectiveReferenceReader } from './infrastructure/persistence/drizzle/lesson-objective-reference.reader'"
+          }
+        ],
+        "sourceBlob": "40a615911f4ce87d335b0503dc0b35d518920abe",
+        "path": "packages/members/src/composition-root.ts",
+        "sourceKind": "conflict"
+      }
+    ],
+    "reason": "Liga somente referências privadas. Mantém os imports e a ação de progressão de produção; a fábrica de storage usa a mesma ação existente. Estreita portas aos métodos realmente consumidos, sem trazer o corte Família nem suas tabelas."
   }
 ]
