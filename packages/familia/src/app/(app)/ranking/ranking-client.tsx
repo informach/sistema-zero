@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { PageBand, PageBody } from '@/components/community/page'
 import { PersonFace } from '@/components/community/person-face'
+import { ComunidadeTabs } from '@/components/familia/comunidade-tabs'
 import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
 import { cn } from '@/lib/cn'
 
@@ -96,10 +97,11 @@ export function RankingClient({
   return (
     <>
       <PageBand
-        back={{ href: '/progresso', label: 'Seu progresso' }}
+        kicker="Comunidade"
         title="Ranking e liga"
         lead="O ranking soma o seu XP do mês. A liga recomeça toda semana e junta pessoas num ritmo parecido com o seu."
       >
+        <ComunidadeTabs current="ranking" />
         <div className="mt-6 flex flex-col gap-5">
           {viewerId ? <SairDoRanking viewerId={viewerId} /> : null}
           <LeagueSection league={league} />

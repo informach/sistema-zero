@@ -45,7 +45,12 @@ export function RhythmCard() {
         <span className="text-[0.85rem] text-muted-foreground">
           Sequência em pausa: suas férias estão ativas.
         </span>
-      ) : null}
+      ) : (
+        // Realizador (12/12/2026; guia: não exigir disponibilidade diária).
+        <span className="text-[0.85rem] text-muted-foreground">
+          Estudar 2 dias por semana já conta. Semana corrida? Programe uma pausa em Seu progresso.
+        </span>
+      )}
       {lastBadgeTitle ? (
         <span className="text-[0.85rem] text-muted-foreground">
           Última conquista: {lastBadgeTitle}
