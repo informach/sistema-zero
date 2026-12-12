@@ -18,7 +18,7 @@ const { jobs } = Bun.YAML.parse(workflow) as {
       name?: string
       needs?: string[]
       if?: string
-      strategy?: { 'fail-fast'?: boolean; matrix?: { shard?: number[] } }
+      strategy?: { 'fail-fast'?: boolean; matrix?: { shard?: number[]; shardCount?: number[] } }
       steps: Array<{
         name: string
         run?: string
@@ -30,6 +30,23 @@ const { jobs } = Bun.YAML.parse(workflow) as {
 }
 const deploy = workflow.slice(workflow.indexOf('\n  deploy-staging:'))
 const resolver = resolve('scripts/ci/staging-deploy-baseline.mjs')
+
+test('a divisão Chromium cobre todos os índices e exige todos os resultados na promoção', () => {
+  const chromium = jobs['studio-e2e-chromium'],
+    shards = chromium?.strategy?.matrix?.shard
+  if (!chromium || !shards) throw new Error('A matriz Chromium é obrigatória.')
+  expect(shards).toEqual([1, 2, 3, 4])
+  expect(chromium.strategy?.matrix?.shardCount).toEqual([shards.length])
+  for (const index of shards) expect(productionCiJobs).toContain(`studio-e2e-chromium-${index}`)
+  expect(
+    chromium.steps.some(
+      (step) =>
+        step.run ===
+        `bunx playwright test --project=chromium --shard=\${{ matrix.shard }}/\${{ matrix.shardCount }}`,
+    ),
+  ).toBe(true)
+  expect(jobs['deploy-staging']?.needs).toContain('studio-e2e-chromium')
+})
 
 test('cenas completas rodam em paralelo e continuam obrigatórias nas duas promoções', () => {
   const scenes = jobs['community-kids-scenes']

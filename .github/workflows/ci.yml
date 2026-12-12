@@ -1355,13 +1355,15 @@ jobs:
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    # 166 cases in shard 3 plus compiler/browser setup exceeded 30m on 01/12.
-    # Keep per-test deadlines and the full three-shard suite unchanged.
+    # Run 48950853543 reached only 191/201 cases in shard 2 before its 40m budget.
+    # Distribute the complete suite across four isolated runners, keeping one browser worker
+    # per runner and the existing test/step deadlines and assertions.
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
+        shardCount: [4]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -1425,9 +1427,9 @@ jobs:
         working-directory: packages/studio
         run: node -e "const p=require('playwright-core').chromium.executablePath();require('node:fs').appendFileSync(process.env.GITHUB_ENV,'SZ_CHECK_CHROMIUM='+p+'\n')"
 
-      - name: E2E Chromium completo (shard ${{ matrix.shard }}/3)
+      - name: E2E Chromium completo (shard ${{ matrix.shard }}/${{ matrix.shardCount }})
         working-directory: packages/studio
-        run: bunx playwright test --project=chromium --shard=${{ matrix.shard }}/3
+        run: bunx playwright test --project=chromium --shard=${{ matrix.shard }}/${{ matrix.shardCount }}
 
       - name: Pinta e Studio — jogar, reabrir e atualizar a publicação
         if: matrix.shard == 1
