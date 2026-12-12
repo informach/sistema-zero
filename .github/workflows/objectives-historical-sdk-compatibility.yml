@@ -55,7 +55,7 @@ jobs:
           import {createHash} from 'node:crypto'
           import {createReadStream,readFileSync,mkdirSync,copyFileSync,writeFileSync} from 'node:fs'
           import {dirname,resolve,sep} from 'node:path'
-          import {canonicalJson,sha256Hex} from './packages/core/src/creations/content-fingerprint'
+          import {studioPythonLogicalFiles,verifyStudioPythonDeployment} from './packages/core/src/studio/python-runtime-distribution'
           const image='.cache/selected-image',root='.cache/exact-historical-sdk'
           assert.equal(readFileSync(`${image}/source-sha.txt`,'utf8').trim(),process.env.SELECTED_IMAGE_SOURCE)
           const checksum=/^([a-f0-9]{64})\s+[^\r\n]*runtime-image\.tar\.gz\s*$/.exec(readFileSync(`${image}/SHA256SUMS`,'utf8'))
@@ -64,13 +64,16 @@ jobs:
           for await(const chunk of createReadStream(`${image}/runtime-image.tar.gz`)) streamHash.update(chunk)
           assert.equal(streamHash.digest('hex'),checksum[1])
           const baseline=JSON.parse(readFileSync('scripts/release/objectives-python-baselines/production.json','utf8'))
-          const sdk=baseline.worker.deployments.find(x=>x.status==='active'&&x.deployment.release.manifestSha256==='cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e')?.deployment
-          assert(sdk)
-          assert.equal(await sha256Hex(canonicalJson(sdk.distribution)),sdk.distributionSha256)
+          const original=baseline.worker.deployments.find(x=>x.status==='active'&&x.deployment.release.manifestSha256==='cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e')?.deployment
+          assert(original)
+          const sdk=await verifyStudioPythonDeployment(original)
           const directory=resolve(root,'python',sdk.distributionSha256)
           mkdirSync(directory,{recursive:true})
           writeFileSync(`${directory}/distribution.json`,JSON.stringify(sdk.distribution))
-          const files=[...sdk.distribution.files]
+          // Native execution consumes logical files. Storage-only gzip bytes are
+          // deliberately unavailable by public path; retain their exact metadata.
+          const logicalFiles=studioPythonLogicalFiles(sdk.distribution)
+          const files=[...logicalFiles]
           await Promise.all(Array.from({length:4},async()=>{
             for(;;){
               const file=files.shift()
@@ -87,7 +90,7 @@ jobs:
             }
           }))
           for(const file of ['image-id.txt','validation-profile.json']) copyFileSync(`${image}/${file}`,`${root}/${file}`)
-          const receipt={version:1,environment:process.env.SELECTED_ENVIRONMENT,source:process.env.SELECTED_SOURCE,imageSource:process.env.SELECTED_IMAGE_SOURCE,imageRun:process.env.SELECTED_IMAGE_RUN,imageId:readFileSync(`${image}/image-id.txt`,'utf8').trim(),sdkBytesSource:'public-production-Worker',sdkManifestSha256:sdk.release.manifestSha256,sdkDistributionSha256:sdk.distributionSha256,filesVerified:sdk.distribution.files.length,learnerDataRead:false,publication:false}
+          const receipt={version:1,environment:process.env.SELECTED_ENVIRONMENT,source:process.env.SELECTED_SOURCE,imageSource:process.env.SELECTED_IMAGE_SOURCE,imageRun:process.env.SELECTED_IMAGE_RUN,imageId:readFileSync(`${image}/image-id.txt`,'utf8').trim(),sdkBytesSource:'public-production-Worker',sdkManifestSha256:sdk.release.manifestSha256,sdkDistributionSha256:sdk.distributionSha256,logicalFilesVerified:logicalFiles.length,transportMetadataRetained:sdk.distribution.files.length-logicalFiles.length,learnerDataRead:false,publication:false}
           writeFileSync(`${root}/composition.json`,JSON.stringify(receipt,null,2))
           console.log(JSON.stringify(receipt))
           JS
