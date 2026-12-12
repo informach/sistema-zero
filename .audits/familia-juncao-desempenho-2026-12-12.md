@@ -65,3 +65,33 @@ Leitura de staging às13:15UTC, source65d760e07c: zero junções, zero junções
 49.152bytes na relação e índice ainda ausente. Recibo read-only:
 `staging-merge-history-size-20261212.json`. O índice não foi aplicado por esta revisão.
 A prova PostgreSQL após a correção e os testes da árvore integrada ainda aguardam o CI.
+
+## Fluxo operacional do índice
+
+QA48978904338 e o CI completo48978916556 em d0c295d379 recusaram corretamente a geração
+0069 transacional: a política do Auth exige índices online em tabelas existentes. Nenhuma
+dessas alterações privadas foi implantada. A inspeção read-only de staging às13:35UTC
+confirmou hash aplicado zero e índice ausente.
+
+A geração normal foi retirada da cadeia ativa, com SQL, snapshot e journal originais
+arquivados em `docs/implantacao/fase-1/evidencias/p1-02/auth-0069-normal-index-original`.
+O manifesto registra d0c295d379 e os três hashes; o migrador recusa bancos que tenham aplicado
+essa geração, sem reescrever seu journal. O comando oficial de geração voltou a informar
+que não há mudanças de schema a migrar.
+
+O índice passa ao registro operacional de `scripts/migration-operations.ts`, executado pelo
+migrador oficial após o Drizzle, fora da transação e sob a mesma trava de implantação.
+`CREATE INDEX CONCURRENTLY` conserva a ordem exata. A validação confere método, tabela,
+unicidade, quantidade de atributos, colunas, tipos, opclasses padrão, collation, opções de
+ordenação, ausência de expressão/predicado e flags de prontidão. Definição alheia bloqueia
+o deploy; só uma definição própria exata interrompida pode ser reconstruída.
+
+Os três índices operacionais compartilham o mesmo procedimento de conferência/reparo;
+as regras específicas dos índices antigos permanecem iguais. As provas PostgreSQL novas
+exercitam o migrador real, repetição sem alterar journal, definições alheias e interrupção
+da própria operação sob um escritor ativo. O teste de crescimento usa o fixture do migrador
+oficial e continua exigindo o plano real sem Seq Scan ou Sort.
+
+Verificação local: cinco testes de segurança/arquivo e13 de investigações passaram.
+O SQL operacional e os tipos ainda aguardam nova execução no CI. O CI d0 continua sendo
+uma referência com falhas, não uma qualificação final da integração.

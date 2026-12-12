@@ -13,11 +13,14 @@ import { z } from 'zod'
 import { migrateAuthDatabase } from '../../scripts/migrate'
 import {
   ensureLearnerRemovalConsensusIndex,
+  ensureProfileMergeHistoryIndex,
   ensureProfileRequestIndexes,
   LEARNER_REMOVAL_CONSENSUS_INDEX,
+  PROFILE_MERGE_HISTORY_INDEX,
   PROFILE_REQUEST_INDEXES,
   SUPERSEDED_AUTH_MIGRATIONS,
   SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS,
+  SUPERSEDED_OPERATIONAL_INDEX_MIGRATIONS,
 } from '../../scripts/migration-operations'
 
 const configuredUrl = Bun.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -292,7 +295,10 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
     await withDatabase(async (sql, url) => {
       await migrateAuthDatabase(url)
       const before = await journal(sql)
-      for (const migration of SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS) {
+      for (const migration of [
+        ...SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS,
+        ...SUPERSEDED_OPERATIONAL_INDEX_MIGRATIONS,
+      ]) {
         // Explicit incompatible-history simulation in this disposable database only.
         await sql`insert into drizzle.auth_migrations(hash,created_at) values (${migration.hash},1)`
         const incompatible = await journal(sql)
@@ -312,6 +318,70 @@ describe.skipIf(!configuredUrl)('migração operacional Auth no PostgreSQL real'
       expect(entries).toHaveLength(currentMigrationCount)
       expect(new Set(entries.map((entry) => entry.hash)).size).toBe(currentMigrationCount)
       await ensureProfileRequestIndexes(sql)
+    })
+  }, 45_000)
+
+  test('histórico do par é criado online na ordem exata, repetível e sem substituir definição alheia', async () => {
+    await withDatabase(async (sql, url) => {
+      await migrateAuthDatabase(url)
+      const before = await journal(sql)
+      await ensureProfileMergeHistoryIndex(sql)
+      const [ready] = await sql<{ valid: boolean; ready: boolean; options: string }[]>`
+        select indisvalid as valid, indisready as ready, indoption::text as options
+        from pg_index where indexrelid='auth.profile_merge_runs_pair_history_idx'::regclass`
+      expect(ready).toEqual({ valid: true, ready: true, options: '0 0 3' })
+      expect(await journal(sql)).toEqual(before)
+      for (const tail of [
+        '(source_profile_id,target_profile_id,created_at asc)',
+        '(source_profile_id,target_profile_id,created_at desc nulls last)',
+        '(source_profile_id,target_profile_id,created_at desc) include(started_by)',
+        "(source_profile_id,target_profile_id,created_at desc) where state='done'",
+      ]) {
+        await sql`drop index auth.profile_merge_runs_pair_history_idx`
+        await sql.unsafe(
+          `create index "${PROFILE_MERGE_HISTORY_INDEX.name}" on auth.profile_merge_runs ${tail}`,
+        )
+        const [original] = await sql<{ definition: string }[]>`
+          select pg_get_indexdef('auth.profile_merge_runs_pair_history_idx'::regclass) as definition`
+        const rejected = await failure(() => ensureProfileMergeHistoryIndex(sql))
+        expect(rejected instanceof Error && rejected.message.includes('definição inesperada')).toBe(
+          true,
+        )
+        const [unchanged] = await sql<{ definition: string }[]>`
+          select pg_get_indexdef('auth.profile_merge_runs_pair_history_idx'::regclass) as definition`
+        expect(unchanged).toEqual(original)
+      }
+      expect(await journal(sql)).toEqual(before)
+    })
+  }, 45_000)
+
+  test('o índice ordenado próprio interrompido é reconstruído concorrente sem mexer no journal', async () => {
+    await withDatabase(async (sql, url) => {
+      await migrateAuthDatabase(url)
+      const before = await journal(sql),
+        holder = postgres(url, { max: 1 })
+      await sql`drop index auth.profile_merge_runs_pair_history_idx`
+      try {
+        await holder`begin`
+        await holder`lock table auth.profile_merge_runs in row exclusive mode`
+        await sql`set statement_timeout='300ms'`
+        const interrupted = await failure(() => ensureProfileMergeHistoryIndex(sql))
+        expect(databaseCode(interrupted)).toBe('57014')
+        const [invalid] = await sql<{ valid: boolean }[]>`
+          select indisvalid as valid from pg_index
+          where indexrelid='auth.profile_merge_runs_pair_history_idx'::regclass`
+        expect(invalid?.valid).toBe(false)
+      } finally {
+        await holder`rollback`
+        await holder.end({ timeout: 3 })
+        await sql`set statement_timeout='5000ms'`
+      }
+      await ensureProfileMergeHistoryIndex(sql)
+      const [ready] = await sql<{ valid: boolean; ready: boolean }[]>`
+        select indisvalid as valid, indisready as ready from pg_index
+        where indexrelid='auth.profile_merge_runs_pair_history_idx'::regclass`
+      expect(ready).toEqual({ valid: true, ready: true })
+      expect(await journal(sql)).toEqual(before)
     })
   }, 45_000)
 

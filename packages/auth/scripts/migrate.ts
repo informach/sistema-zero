@@ -6,6 +6,7 @@ import postgres from 'postgres'
 import {
   assertAuthMigrationLineage,
   ensureLearnerRemovalConsensusIndex,
+  ensureProfileMergeHistoryIndex,
   ensureProfileRequestIndexes,
 } from './migration-operations'
 
@@ -62,6 +63,8 @@ export async function migrateAuthDatabase(databaseUrl: string) {
     })
     if (connectionLost) throw new Error('Sessão de migração perdida; reinicie o comando completo.')
     await ensureProfileRequestIndexes(sql)
+    if (connectionLost) throw new Error('Sessão de migração perdida; reinicie o comando completo.')
+    await ensureProfileMergeHistoryIndex(sql)
     if (connectionLost) throw new Error('Sessão de migração perdida; reinicie o comando completo.')
     await ensureLearnerRemovalConsensusIndex(sql)
     console.log('Auth: schema migrado e índices operacionais válidos.')

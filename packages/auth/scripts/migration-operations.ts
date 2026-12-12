@@ -38,15 +38,25 @@ export const SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS = [
   },
 ] as const
 
+/** Generated normal index in d0c295d379, never applied in staging; exact artifacts are archived. */
+export const SUPERSEDED_OPERATIONAL_INDEX_MIGRATIONS = [
+  {
+    tag: '0069_profile_merge_history_lookup',
+    hash: '2c325cb5589d8859f70610954e1cd6360c629182e843e58931279e0b0324b07f',
+  },
+] as const
+
 export async function assertAuthMigrationLineage(sql: Sql) {
   const [journal] = await sql<
     { name: string | null }[]
   >`select to_regclass('drizzle.auth_migrations')::text as name`
   if (!journal?.name) return
   const applied = await sql<{ hash: string }[]>`select hash from drizzle.auth_migrations`
-  const conflict = [...SUPERSEDED_AUTH_MIGRATIONS, ...SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS].find(
-    (migration) => applied.some((row) => row.hash === migration.hash),
-  )
+  const conflict = [
+    ...SUPERSEDED_AUTH_MIGRATIONS,
+    ...SUPERSEDED_FAMILY_GOVERNANCE_MIGRATIONS,
+    ...SUPERSEDED_OPERATIONAL_INDEX_MIGRATIONS,
+  ].find((migration) => applied.some((row) => row.hash === migration.hash))
   if (conflict)
     throw new Error(
       `O banco aplicou ${conflict.tag}. A cadeia substituta não pode ser aplicada automaticamente. Preserve os dados e revise a linhagem; não altere hashes ou carimbos.`,
@@ -64,6 +74,10 @@ export const LEARNER_REMOVAL_CONSENSUS_INDEX = {
   name: 'learner_removal_operations_consensus_live_uq',
   table: 'learner_removal_operations',
 } as const
+export const PROFILE_MERGE_HISTORY_INDEX = {
+  name: 'profile_merge_runs_pair_history_idx',
+  table: 'profile_merge_runs',
+} as const
 const LIVE_REMOVAL_STATES = ['awaiting_consents', 'scheduled', 'erasing', 'review'] as const
 type IndexState = {
   table_schema: string
@@ -76,6 +90,10 @@ type IndexState = {
   attribute_count: number
   plain: boolean
   standard_keys: boolean
+  default_keys: boolean
+  zero_collations: boolean
+  key_options: number[]
+  key_types: string[]
   columns: string[]
   predicate: string | null
 }
@@ -92,6 +110,15 @@ async function readIndex(sql: Sql, spec: IndexIdentity): Promise<IndexState | nu
       and (select bool_and(opc.opcdefault and opc.opcintype='uuid'::regtype and opc.opcmethod=idx.relam)
         from unnest(i.indclass::oid[]) as classes(oid) join pg_opclass opc on opc.oid=classes.oid)
       as standard_keys,
+    (select bool_and(opc.opcdefault and opc.opcmethod=idx.relam)
+      from unnest(i.indclass::oid[]) as classes(oid) join pg_opclass opc on opc.oid=classes.oid)
+      as default_keys,
+    (select bool_and(collations.value=0) from unnest(i.indcollation::oid[]) as collations(value))
+      as zero_collations,
+    array(select flags.value::int from unnest(i.indoption::smallint[]) with ordinality as flags(value,position)
+      order by flags.position) as key_options,
+    array(select opc.opcintype::regtype::text from unnest(i.indclass::oid[]) with ordinality as classes(oid,position)
+      join pg_opclass opc on opc.oid=classes.oid order by classes.position) as key_types,
     array(select a.attname::text from unnest(i.indkey::smallint[]) with ordinality as k(attnum,position)
       join pg_attribute a on a.attrelid=i.indrelid and a.attnum=k.attnum
       where k.position<=i.indnkeyatts order by k.position) as columns
@@ -100,6 +127,28 @@ async function readIndex(sql: Sql, spec: IndexIdentity): Promise<IndexState | nu
     join pg_class tab on tab.oid=i.indrelid join pg_namespace ns on ns.oid=tab.relnamespace
     join pg_am am on am.oid=idx.relam where ins.nspname='auth' and idx.relname=${spec.name}`
   return row ?? null
+}
+
+/** Only an exact owned definition may be retried after an interrupted concurrent build. */
+async function ensureOperationalIndex(
+  sql: Sql,
+  spec: IndexIdentity,
+  matches: (row: IndexState) => boolean,
+  createSql: string,
+) {
+  const existing = await readIndex(sql, spec)
+  if (existing && !matches(existing))
+    throw new Error(
+      `O índice auth.${spec.name} tem definição inesperada. Nenhum índice foi substituído.`,
+    )
+  if (existing?.valid && existing.ready) return
+  if (existing) await sql.unsafe(`DROP INDEX CONCURRENTLY IF EXISTS "auth"."${spec.name}"`)
+  await sql.unsafe(createSql)
+  const complete = await readIndex(sql, spec)
+  if (!complete || !matches(complete) || !complete.valid || !complete.ready)
+    throw new Error(
+      `O índice auth.${spec.name} não ficou válido. O deploy deve permanecer bloqueado.`,
+    )
 }
 
 function matchesRemovalConsensus(row: IndexState) {
@@ -127,22 +176,15 @@ export async function ensureLearnerRemovalConsensusIndex(sql: Sql, allowMissingT
     throw new Error('A tabela Auth de exclusão deve existir antes de liberar o deploy.')
   }
   const spec = LEARNER_REMOVAL_CONSENSUS_INDEX
-  const existing = await readIndex(sql, spec)
-  if (existing && !matchesRemovalConsensus(existing))
-    throw new Error(
-      `O índice auth.${spec.name} tem definição inesperada. Nenhum índice foi substituído.`,
-    )
-  if (existing?.valid && existing.ready) return
-  if (existing) await sql.unsafe(`DROP INDEX CONCURRENTLY IF EXISTS "auth"."${spec.name}"`)
   // All identifiers and states are fixed by this operational registry; no request input enters DDL.
   const predicate = LIVE_REMOVAL_STATES.map((state) => `'${state}'`).join(',')
-  await sql.unsafe(`CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS "${spec.name}"
-    ON "auth"."${spec.table}" USING btree ("profile_id") WHERE "state" IN (${predicate})`)
-  const complete = await readIndex(sql, spec)
-  if (!complete || !matchesRemovalConsensus(complete) || !complete.valid || !complete.ready)
-    throw new Error(
-      `O índice auth.${spec.name} não ficou válido. O deploy deve permanecer bloqueado.`,
-    )
+  await ensureOperationalIndex(
+    sql,
+    spec,
+    matchesRemovalConsensus,
+    `CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS "${spec.name}"
+    ON "auth"."${spec.table}" USING btree ("profile_id") WHERE "state" IN (${predicate})`,
+  )
 }
 
 function matches(row: IndexState, spec: Spec) {
@@ -163,22 +205,38 @@ function matches(row: IndexState, spec: Spec) {
 /** Explicit deployment operation, outside any transaction. Never called by application boot. */
 export async function ensureProfileRequestIndexes(sql: Sql) {
   for (const spec of PROFILE_REQUEST_INDEXES) {
-    const existing = await readIndex(sql, spec)
-    if (existing && !matches(existing, spec))
-      throw new Error(
-        `O índice auth.${spec.name} tem definição inesperada. Nenhum índice foi substituído.`,
-      )
-    if (existing?.valid && existing.ready) continue
-    // A cancelled concurrent build can leave a matching but invalid index.
-    // Only this exact owned definition is eligible for automatic retry.
-    if (existing) await sql.unsafe(`DROP INDEX CONCURRENTLY IF EXISTS "auth"."${spec.name}"`)
-    await sql.unsafe(
+    await ensureOperationalIndex(
+      sql,
+      spec,
+      (row) => matches(row, spec),
       `CREATE INDEX CONCURRENTLY IF NOT EXISTS "${spec.name}" ON "auth"."${spec.table}" USING btree ("user_id","request_id") WHERE "acknowledged_at" IS NULL`,
     )
-    const complete = await readIndex(sql, spec)
-    if (!complete || !matches(complete, spec) || !complete.valid || !complete.ready)
-      throw new Error(
-        `O índice auth.${spec.name} não ficou válido. O deploy deve permanecer bloqueado.`,
-      )
   }
+}
+
+/** Full ordered history lookup; runs outside Drizzle's transaction under the deployment lock. */
+export async function ensureProfileMergeHistoryIndex(sql: Sql) {
+  const spec = PROFILE_MERGE_HISTORY_INDEX
+  await ensureOperationalIndex(
+    sql,
+    spec,
+    (row) =>
+      row.table_schema === 'auth' &&
+      row.table_name === spec.table &&
+      row.method === 'btree' &&
+      !row.unique &&
+      row.key_count === 3 &&
+      row.attribute_count === 3 &&
+      row.plain &&
+      row.default_keys &&
+      row.zero_collations &&
+      row.predicate === null &&
+      JSON.stringify(row.columns) ===
+        JSON.stringify(['source_profile_id', 'target_profile_id', 'created_at']) &&
+      JSON.stringify(row.key_options) === JSON.stringify([0, 0, 3]) &&
+      JSON.stringify(row.key_types) ===
+        JSON.stringify(['uuid', 'uuid', 'timestamp with time zone']),
+    `CREATE INDEX CONCURRENTLY IF NOT EXISTS "${spec.name}" ON "auth"."${spec.table}"
+    USING btree ("source_profile_id","target_profile_id","created_at" DESC NULLS FIRST)`,
+  )
 }
