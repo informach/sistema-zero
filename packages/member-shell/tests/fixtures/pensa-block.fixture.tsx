@@ -32,10 +32,13 @@ for (const band of AGE_BANDS) {
   test(`prévia ${band}: editor real somente leitura, sem conta nem armazenamento`, async () => {
     let calls = 0
     const previousFetch = globalThis.fetch
-    globalThis.fetch = (() => {
-      calls++
-      throw Error('Prévia não pode acessar a conta')
-    }) as typeof fetch
+    globalThis.fetch = Object.assign(
+      async () => {
+        calls++
+        throw Error('Prévia não pode acessar a conta')
+      },
+      { preconnect: previousFetch.preconnect },
+    )
     const indexed = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB')
     Object.defineProperty(globalThis, 'indexedDB', {
       configurable: true,
@@ -55,6 +58,7 @@ for (const band of AGE_BANDS) {
               lessonId: '11111111-1111-4111-8111-111111111111',
               courseSlug: 'aula',
               viewerId: null,
+              viewerWatermark: null,
               initialPositionSeconds: null,
               creatorBand: band,
               creatorPreferencesReadOnly: true,

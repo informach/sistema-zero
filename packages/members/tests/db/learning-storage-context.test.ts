@@ -9135,7 +9135,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .from(learningConversationMessages)
         .where(eq(learningConversationMessages.authorId, c.profileId)),
     ).toMatchObject([{ body: command.message }])
-    expect(await repo.findReceipt(child().scope, command)).toBeNull()
+    expect(await rejected(() => repo.findReceipt(child().scope, command))).toBeInstanceOf(
+      LearningConflictError,
+    )
   })
 
   test('entrega composta confirma recado e evidência juntos e conserva ACK histórico após outra publicação', async () => {

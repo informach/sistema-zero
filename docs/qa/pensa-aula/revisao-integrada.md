@@ -37,3 +37,9 @@ Migração aditiva preserva documentos existentes. Em falha, manter objetos/rasc
 ## Pendente
 
 SQL real do novo tipo e da entrega composta, tipos/suítes remotas na candidata final, revisão dos resultados restantes e implantação/healthchecks/commit efetivo no staging local e remoto.
+
+## Ampliação da revisão remota
+
+A rodada 48908666967 validou tipos de Members e Escola. Identificou fixtures com viewer possivelmente ausente, watermark faltante e substituto de fetch sem a propriedade Bun preconnect; a fixture de autoria também precisava estreitar o conteúdo a Pensa. Corrigidos os testes, sem mudança no runtime. Os espelhos do Molda no Kids passam com o tipo novo preservando a exclusão deliberada da porta legada.
+
+Prova ampliada de navegador: https://github.com/informach/sistema-zero/actions/runs/48910063571, candidata 93d301bc47. Passou também concorrência de duas páginas no mesmo contexto/IndexedDB: a segunda edição permaneceu visível no conflito; escolher a versão guardada foi explícito; uma edição posterior pôde ser retomada pela primeira página. Artefato inclui conflito-duas-abas.png. A prova SQL usa recusa LearningConflictError para tentativa de ler o mesmo nonce por outro sujeito, conforme o contrato compartilhado de recibos; não exige ausência inventada.
