@@ -25,7 +25,7 @@ test('páginas são solicitadas por ação, serializadas e repetição de cursor
     async request<T>(path: string) {
       calls.push(path)
       if (calls.length === 1) return { items: [first], nextCursor: cursor } as T
-      return (await new Promise((resolve) => {
+      return (await new Promise<unknown>((resolve) => {
         complete = resolve
       })) as T
     },
