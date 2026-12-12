@@ -103,32 +103,45 @@ e lê o diretório uma vez por requisição (`cache`). Se a leitura falhar, a re
 - **Entrada:** o formulário à esquerda e a coluna clara à direita.
 - **Celular:** a barra de cima da aula fica clara.
 
-## O que ficou de fora
+## O que ficou de fora e entrou depois (lotes 9 a 12)
 
-**Precisa de backend que ainda não existe:**
-- O aviso de "autorização com versão nova" no "Precisa de você" e o "O que mudou nesta versão".
-  A conferência de consentimento não distingue "versão nova" de "nunca decidiu".
-- O aviso de "quem aceitou acompanhar". O `guardian-management` não devolve `acceptedAt`.
-- F11: mudar as permissões de quem acompanha sem encerrar o vínculo.
+- **Lote 9, autorização com versão nova:**
+  - coluna `auth.consent_policies.change_summary` (migration 0061), fora do `textSha256`: a decisão
+    continua presa ao texto;
+  - a conferência do responsável ganha `versionChange`, mas o estado e o motivo efetivos não mudam;
+  - rota `GET /auth/profiles/:id/consents/changes`;
+  - no Admin, o campo "O que mudou nesta versão";
+  - no Família, o cartão mostra o que mudou antes do texto, e o "Precisa de você" e o "Precisa da sua
+    atenção" avisam.
+- **Lote 10, responsáveis:**
+  - `acceptedAt` no `guardian-management`, e o "Precisa de você" mostra quem aceitou acompanhar nos
+    últimos 7 dias;
+  - `PATCH /auth/profiles/:id/guardians/:guardianUserId` muda as permissões sem encerrar o vínculo.
+    Tirar uma permissão incrementa a versão de autorização. Tirar organizar atividades encerra os
+    acessos de estudo da pessoa. Tudo vai para a auditoria;
+  - na tela, "Mudar o que pode fazer".
+- **Lote 11, rearranjos de tela:**
+  - Recados com "Falar em vez de escrever";
+  - a ficha da biblioteca ao lado da lista, no computador;
+  - o filtro por filho nos Recados das crianças;
+  - a busca da Ajuda filtrando na própria página;
+  - o código do aparelho em caixas e o prazo da renovação em botões;
+  - o código do e-mail em seis caixas.
+- **Lote 12, detalhes:**
+  - Compras: os três números da assinatura;
+  - oficina: a faixa do curso na oferta, e a criança de outra faixa aparece desligada no ingresso;
+  - Criar: a tabela das ferramentas com o que você já criou e as Recentes;
+  - estados e avisos sem o amarelo e sem branco sobre fundo claro;
+  - a faixa de suporte diz que nada muda sem a pessoa.
 
-**Rearranjo grande de tela:**
-- K8: Recados com a lista e a conversa lado a lado.
-- A7: a ficha ao lado da lista nas bibliotecas.
-- F12: o filtro por filho.
-- K9: a busca pelo que a pessoa quer fazer.
-- E3: o código em caixas.
-- M2: as abas do filho com rolagem lateral.
-
-**Detalhes pequenos:**
-- A8: o aviso fixo.
-- F5: o prazo em botões e o código grande.
-- K3: os três números da assinatura.
-- K7: a criança de outra faixa desligada.
-- G2: os estados e avisos.
-- R1: a tabela das ferramentas.
-
-**Limpeza:** `parents-client.tsx` (o antigo Resumo) não é mais usado pelas páginas. Só os testes
-`guarded-parent-area`, `parent-courses` e `guarded-parent-browser` ainda o usam.
+**Limites que ficaram:**
+- Na tabela do Criar, a contagem é a da primeira página do índice: mostra "mais de N" quando há
+  próxima página. O Pensa aparece sem contagem, porque a leitura dele não é somente-leitura no
+  servidor da página. "Novo" não entrou na tabela, porque a ferramenta abre no lugar de começar.
+- A faixa da oficina chega ao ingresso pelo link da vitrine e serve só para mostrar. A cotação
+  continua sendo a trava.
+- O antigo Resumo (`parents-client.tsx`) não é mais usado pelas páginas. Só os testes
+  `guarded-parent-area`, `parent-courses` e `guarded-parent-browser` ainda o usam.
 
 ## Conferência
 
