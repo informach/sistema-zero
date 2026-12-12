@@ -664,6 +664,96 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(current.calls()).toBe(1)
     })
 
+    test('fato atrasado não rebaixa a versão de nascimento já conhecida nem prorroga uma licença vencida', async () => {
+      const fixture = await seed(),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      const DAY = 86_400_000
+      let age = 9,
+        cut = base + DAY
+      const current = admission(fixture, {
+        ageVersion: () => age,
+        until: () => new Date(cut).toISOString(),
+      })
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      const before = await allocation(allocationId)
+      now += DAY + 1
+      // Explicit lagging Auth-frame simulation; the stored version9 has already reached its cutoff.
+      age = 8
+      cut = now + DAY
+      await new DrizzleFamilyDependencyReconciliationRepository(db()).reconcile(
+        fixture.source,
+        await current.dependency.prepareExisting(fixture.source, [profileId]),
+      )
+      expect(await allocation(allocationId)).toEqual(before)
+      const selection: AccessSelection = {
+        profileId,
+        resource: { kind: 'course', courseId: randomUUID() },
+        action: 'start',
+      }
+      expect(
+        licenseCoverage(selection, await current.currentRights.evidence(selection), clock()).state,
+      ).toBe('unavailable')
+    })
+
+    test('a dica de uma versão nova permanece pendente até um fato conhecido alcançar essa versão', async () => {
+      const fixture = await seed(),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      let age = 7
+      const current = admission(fixture, { ageVersion: () => age })
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      now += 10
+      const window = () =>
+        createAuthorityWindow({ clock, unavailable: () => new FamilyDependencyUnavailableError() })
+      const inbox = new DrizzleFamilyDependencyChangesInbox(db())
+      await inbox.record(
+        [
+          {
+            profileId,
+            profileAgeVersion: 8,
+            claimId: randomUUID(),
+            leaseUntil: new Date(now + 300000).toISOString(),
+          },
+        ],
+        window(),
+      )
+      const worker = new DrizzleFamilyDependencyReconciliationRepository(db())
+      await worker.reconcile(
+        fixture.source,
+        await current.dependency.prepareExisting(fixture.source, [profileId]),
+      )
+      expect((await allocation(allocationId))?.familyDependencyProcessedHintVersion).toBe(0)
+      expect(await inbox.settle(window(), 100)).toBe(0)
+      const selection: AccessSelection = {
+        profileId,
+        resource: { kind: 'course', courseId: randomUUID() },
+        action: 'start',
+      }
+      expect(
+        licenseCoverage(selection, await current.currentRights.evidence(selection), clock()).state,
+      ).toBe('unavailable')
+      age = 8
+      await worker.reconcile(
+        fixture.source,
+        await current.dependency.prepareExisting(fixture.source, [profileId]),
+      )
+      expect(await inbox.settle(window(), 100)).toBe(1)
+      expect(
+        licenseCoverage(selection, await current.currentRights.evidence(selection), clock()).state,
+      ).toBe('covered')
+    })
+
     test('fato desconhecido ou de outra família reverte a vaga e seu recibo', async () => {
       for (const options of [{ unknown: true }, { familyId: randomUUID() }]) {
         const fixture = await seed(),
