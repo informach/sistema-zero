@@ -25,7 +25,10 @@ const sdk = StudioPythonNamespaceSdkSchema.parse({
   projectRevision: revision,
   runtimeManifestSha256: pin,
   mainGlobals: [],
-  builtins: [],
+  builtins: ['range', 'steps'].map((name) => ({
+    name,
+    target: { module: 'builtins', member: 'range' },
+  })),
   modules: ['turtle', 'other'].map((name) => ({
     name,
     kind: 'module',
@@ -49,6 +52,13 @@ const sdk = StudioPythonNamespaceSdkSchema.parse({
   },
 })
 sdk.modules.push(
+  {
+    name: 'builtins',
+    kind: 'module',
+    preloaded: true,
+    starExports: 'public',
+    members: [{ name: 'range', module: null }],
+  },
   {
     name: 'math',
     kind: 'module',
@@ -412,6 +422,33 @@ assert.equal(
 )
 assert.equal(concept('role-global-model', 'role-global-renamed', { type: 'usesLoop' }), false)
 assert.equal(concept('role-global-model', 'concept-loop', { type: 'usesLoop' }), true)
+for (const name of [
+  'concept-builtin-wrong-operation',
+  'concept-builtin-captured-alias',
+  'concept-builtin-project-shadow',
+])
+  assert.equal(
+    concept(
+      'role-global-model',
+      name,
+      { type: 'callsFunction', name: 'pena.forward' },
+      { pena: 'caneta' },
+    ),
+    false,
+    `A captured builtin or known project call must not hide an absent concept: ${name}`,
+  )
+for (const name of ['concept-builtin-opaque-shadow', 'concept-builtin-not-captured'])
+  assert.throws(
+    () =>
+      concept(
+        'role-global-model',
+        name,
+        { type: 'callsFunction', name: 'pena.forward' },
+        { pena: 'caneta' },
+      ),
+    ProjectSymbolResolutionError,
+    `An unknown call must remain inconclusive: ${name}`,
+  )
 assert.equal(
   concept('role-global-model', 'same-spelling-other-SDK-owner', {
     type: 'callsFunction',

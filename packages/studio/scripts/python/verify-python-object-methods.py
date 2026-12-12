@@ -109,6 +109,11 @@ case('concept-project-call-model', 'def somar(a, b):\n    return a + b\nsomar(1,
 case('concept-loop', start + 'while False:\n    pass\ncaneta.fd(5)\n', 'caneta', ['fd'], 'forward')
 case('concept-SDK-call-model', 'import math\nmath.sqrt(4)\n', 'math', ['sqrt'], None)
 case('concept-SDK-call-alias', 'from math import sqrt as raiz\nraiz(4)\n', 'raiz', [], None)
+case('concept-builtin-wrong-operation', start + 'for passo in range(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
+case('concept-builtin-captured-alias', start + 'for passo in steps(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
+case('concept-builtin-project-shadow', start + 'def range(n):\n    return [1]\nfor passo in range(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
+case('concept-builtin-opaque-shadow', start + 'range = provider\nfor passo in range(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
+case('concept-builtin-not-captured', start + 'for passo in absent_from_sdk(1):\n    caneta.back(5)\n', 'caneta', ['back'], 'back')
 
 Path('python-object-method-fixtures.json').write_text(json.dumps(cases, ensure_ascii=False), encoding='utf-8')
 print(f'Native object methods: {len(cases)} compiled-only projects; no constructor or fixture code executed.')
