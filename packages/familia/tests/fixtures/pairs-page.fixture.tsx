@@ -18,6 +18,7 @@ let reads = 0,
   unavailable = false
 mock.module('server-only', () => ({}))
 mock.module('next/navigation', () => ({
+  usePathname: () => '/minha-familia/duplas',
   redirect: (path: string) => {
     throw new Error(`redirect:${path}`)
   },
