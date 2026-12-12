@@ -117,7 +117,7 @@ describe.skipIf(!helpdeskTestDatabaseUrl)('par helpdesk da exclusão da criança
     const receipt = await peer().purge(request)
     expect(receipt).toMatchObject({
       namespace: 'helpdesk',
-      policy: 'helpdesk-learner-v1',
+      policy: 'helpdesk-learner-v2',
       deleted: { tickets: 1 },
       held: { safety_reports: 1 },
       retained: {},

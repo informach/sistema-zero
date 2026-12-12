@@ -15,7 +15,7 @@ import { learnerRemovalPeerReceipts, protectedHubReports, tickets } from './sche
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const HELPDESK_LEARNER_POLICY = 'helpdesk-learner-v1'
+export const HELPDESK_LEARNER_POLICY = 'helpdesk-learner-v2'
 
 async function count(tx: Tx, query: SQL) {
   const [row] = await tx.execute<{ count: number }>(
@@ -75,7 +75,11 @@ export class DrizzleLearnerRemovalPeerRepository {
       await budget()
       held.safety_reports = await count(
         tx,
-        sql`select 1 from ${tickets} where ${fromChild} and ${evidence}`,
+        sql`select 1 from ${tickets} where (${fromChild} and ${evidence}) or id in (
+          select ticket_id from ${protectedHubReports}
+          where evidence->'reporter'->>'subjectKind'='learner_profile'
+            and (evidence->'reporter'->>'subjectId')::uuid=${P}::uuid
+        )`,
       )
       await budget()
       held.adult_tickets_about_profile = await count(

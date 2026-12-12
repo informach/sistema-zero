@@ -94,7 +94,7 @@ describe.skipIf(!helpdeskTestDatabaseUrl)('denúncia Hub no canal protegido', ()
     target: { kind: 'thread', id: target },
     reason: 'RELATO_PRIVADO_CANAL_QUE_NAO_E_LOG',
   })
-  const report = (command = body(), h = headers()) =>
+  const report = (command = body(), h: Record<string, string> = headers()) =>
     app.call('POST', '/helpdesk/protected-hub-reports', h, command)
   const ids = async (id: string, role: 'admin' | 'staff' = 'admin') => {
     const r = await app.call('GET', '/helpdesk/tickets?limit=100', staffHeaders({ id, role }))

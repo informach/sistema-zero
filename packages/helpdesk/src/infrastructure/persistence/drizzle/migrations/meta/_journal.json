@@ -218,6 +218,13 @@
       "when": 1797056070979,
       "tag": "0030_protected_report_owned_profile",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1797057734783,
+      "tag": "0031_protected_report_profile_retention",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1 @@
+CREATE INDEX "protected_hub_report_profile_reporter_idx" ON "helpdesk"."protected_hub_reports" USING btree ((("evidence"->'reporter'->>'subjectId')::uuid)) WHERE "helpdesk"."protected_hub_reports"."evidence"->'reporter'->>'subjectKind'='learner_profile';

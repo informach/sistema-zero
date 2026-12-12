@@ -256,7 +256,9 @@ jobs:
         env:
           HELPDESK_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55433/helpdesk_test
           HELPDESK_TEST_REQUIRED: '1'
-        run: bun --no-env-file test tests/integration/drizzle-protected-hub-reports.test.ts
+        run: >-
+          bun --no-env-file test tests/integration/drizzle-protected-hub-reports.test.ts
+          tests/integration/drizzle-learner-removal-peer.test.ts
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

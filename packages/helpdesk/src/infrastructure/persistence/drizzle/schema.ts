@@ -637,6 +637,9 @@ export const protectedHubReports = helpdesk.table(
   (t) => [
     primaryKey({ columns: [t.requesterKind, t.requesterId, t.operationId] }),
     uniqueIndex('protected_hub_report_ticket_uq').on(t.ticketId),
+    index('protected_hub_report_profile_reporter_idx')
+      .on(sql`((${t.evidence}->'reporter'->>'subjectId')::uuid)`)
+      .where(sql`${t.evidence}->'reporter'->>'subjectKind'='learner_profile'`),
     check(
       'protected_hub_report_kind_ck',
       sql`${t.requesterKind} in ('adult_account','learner_profile')`,
