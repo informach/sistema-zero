@@ -37,8 +37,19 @@ jobs:
       - working-directory: packages/studio
         run: node -e "const p=require('playwright-core').chromium.executablePath();require('node:fs').accessSync(p);require('node:fs').appendFileSync(process.env.GITHUB_ENV,'SZ_CHECK_CHROMIUM='+p+'\n')"
       - run: bun --no-env-file packages/studio/scripts/check-objective-authoring-loading.mjs output/objectives-authoring-browser.json
+      - name: Regressão real do Pinta e Molda integrados ao projeto e aos objetivos
+        working-directory: packages/community-kids
+        run: |
+          node node_modules/@playwright/test/cli.js install --with-deps chromium
+          bun run e2e:art-slots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: objectives-authoring-browser
           path: output/objectives-authoring-browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-art-slots-browser
+          path: packages/community-kids/.cache/art-slots-results
+          if-no-files-found: warn

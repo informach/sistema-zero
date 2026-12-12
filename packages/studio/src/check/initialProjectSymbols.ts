@@ -119,6 +119,7 @@ export function bindInitialProjectSymbolNames(
     current = declarations(project, syntax)
   const aliases: ProjectRoleAlias[] = original.map((declaration) => ({
     declaration,
+    definition: declaration,
     origin: declarationOrigin(declaration),
     name: declaration.name,
     project: reference,
@@ -158,6 +159,7 @@ export function bindInitialProjectSymbolNames(
       if (role) {
         aliases.push({
           declaration: role,
+          definition: declaration,
           origin: declarationOrigin(declaration),
           name: declaration.name,
           project: witness,
@@ -169,6 +171,7 @@ export function bindInitialProjectSymbolNames(
         addRole(declaration)
         aliases.push({
           declaration,
+          definition: declaration,
           origin: declarationOrigin(declaration),
           name: declaration.name,
           project: witness,
@@ -178,6 +181,12 @@ export function bindInitialProjectSymbolNames(
     }
   }
   coalesceSourceRoleAliases(original, aliases, syntax)
+  const sourceDefinitions = new Map<Declaration, Set<Declaration>>()
+  for (const alias of aliases) {
+    const definitions = sourceDefinitions.get(alias.declaration) ?? new Set<Declaration>()
+    definitions.add(alias.definition)
+    sourceDefinitions.set(alias.declaration, definitions)
+  }
   const originalByName = new Map<string, Set<Declaration>>()
   const currentByName = new Map<string, Declaration[]>()
   const currentByRoleType = new Map<string, Declaration[]>()
@@ -318,6 +327,18 @@ export function bindInitialProjectSymbolNames(
       }
       if (Array.isArray(value)) return ['array', value.map((item) => canonical(item, depth + 1))]
       if (!record(value)) return [typeof value, value]
+      // Blockly round trips turn shorthand literals (x: 211) into expression
+      // nodes (x: {type:'num',value:211}). These are the same declaration value,
+      // not a different role. Preserve every nonliteral expression and number.
+      if (
+        Object.keys(value).every((key) => ['type', 'value', '__id'].includes(key)) &&
+        ((value.type === 'num' &&
+          typeof value.value === 'number' &&
+          Number.isFinite(value.value)) ||
+          (value.type === 'str' && typeof value.value === 'string') ||
+          (value.type === 'bool' && typeof value.value === 'boolean'))
+      )
+        return canonical(value.value, depth + 1)
       if (
         Array.isArray(value.body) ||
         Array.isArray(value.params) ||
@@ -387,8 +408,17 @@ export function bindInitialProjectSymbolNames(
       [candidates, candidatesBySignature, false],
     ] as const)
       for (const item of items) {
-        const key = signature(item, source, reverse)
-        if (key) append(index, key, item)
+        // A material replacement or recreated block can match the section's
+        // private checkpoint/solution rather than its original starting image.
+        // All snapshots still describe one role; repeated aliases cannot make
+        // one role look ambiguous or select between two learner declarations.
+        const definitions = source ? (sourceDefinitions.get(item) ?? [item]) : [item]
+        const keys = new Set<string>()
+        for (const definition of definitions) {
+          const key = signature(definition, source, reverse)
+          if (key) keys.add(key)
+        }
+        for (const key of keys) append(index, key, item)
       }
     const bindUnique = (
       sources: readonly Declaration[],

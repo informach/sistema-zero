@@ -19,6 +19,8 @@ export interface ProjectRoleAlias {
   /** Author provenance only; selecting a candidate never proves correctness. */
   origin?: string
   declaration: ProjectRoleDeclaration
+  /** Exact declaration in this author snapshot, retained after role coalescing. */
+  definition: ProjectRoleDeclaration
   name: string
   project: unknown
   native?: JavaScriptRootBinding
