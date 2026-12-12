@@ -1574,7 +1574,16 @@ export async function createApplication(env: Env): Promise<Application> {
     targets: new DrizzleEditorialTargetStatus(db),
   })
   // Autoria de conteúdo (painel)
-  const courseAdmin = new CourseAdminService(content, courses, editorial)
+  const stagingPublicationEnvironment = {
+    id: process.env.RAILWAY_ENVIRONMENT_ID,
+    name: process.env.RAILWAY_ENVIRONMENT_NAME,
+  }
+  const courseAdmin = new CourseAdminService(
+    content,
+    courses,
+    editorial,
+    stagingPublicationEnvironment,
+  )
   const moduleAdmin = new ModuleAdminService(content, courses)
   const lessonAdmin = new LessonAdminService(content, courses, learning, editorial)
 
@@ -1897,6 +1906,7 @@ export async function createApplication(env: Env): Promise<Application> {
     db,
     env,
     clock,
+    publicationEnvironment: stagingPublicationEnvironment,
     access: accessRights.learner,
   })
   // P1-14: ajuda, recados e roteamento (módulo próprio; ver support-routing.composition.ts).
