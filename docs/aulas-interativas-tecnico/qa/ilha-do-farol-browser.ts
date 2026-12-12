@@ -82,6 +82,7 @@ writeFileSync(
     html: p.files['index.html'],
     css: p.files['style.css'],
     js: instrumentCheckScript(js, scope),
+    checkScope: scope,
     extensionScripts: [gameThreeDRuntimeWithoutPlatform],
     extensionImports: gameThreeDExtension.runtime?.esmImports,
     models3d: asset3DManifest(p.assets),

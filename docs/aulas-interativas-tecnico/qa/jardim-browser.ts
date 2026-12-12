@@ -90,6 +90,7 @@ writeFileSync(
     html: p.files['index.html'],
     css: p.files['style.css'],
     js: instrumentCheckScript(js, scope),
+    checkScope: scope,
     extensionScripts: [d === '3d' ? gameThreeDRuntimeWithoutPlatform : gameTwoDRuntime],
     ...(d === '3d'
       ? {

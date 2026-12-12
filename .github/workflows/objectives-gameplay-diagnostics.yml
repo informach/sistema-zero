@@ -2,7 +2,10 @@ name: Objetivos — diagnóstico da imagem preservada
 on:
   push:
     branches: [feat/objectives-complete-20261206]
-    paths: [.github/workflows/objectives-gameplay-diagnostics.yml]
+    paths:
+      - .github/workflows/objectives-gameplay-diagnostics.yml
+      - docs/aulas-interativas-tecnico/qa/jardim-browser.ts
+      - packages/studio-runtime/tests/jardim-performance-image.ts
   workflow_dispatch:
     inputs:
       image_run:
