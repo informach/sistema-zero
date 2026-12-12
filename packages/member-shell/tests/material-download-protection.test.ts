@@ -15,13 +15,15 @@ const user = {
   sessionExpiresAt: '2099-01-01T00:00:00Z',
 }
 
-function readReceipt() {
+function readReceipt(profileId?: string) {
   const now = Date.now()
   return {
     authority: {
       actor: { userId: user.id, sessionId: user.regularSessionId },
-      subject: { kind: 'adult_account', accountId: user.id },
-      sessionKind: 'regular',
+      subject: profileId
+        ? { kind: 'learner_profile', profileId }
+        : { kind: 'adult_account', accountId: user.id },
+      sessionKind: profileId ? 'regular_profile' : 'regular',
       jwtExpiresAt: user.sessionExpiresAt,
     },
     checkedAt: new Date(now).toISOString(),
@@ -33,6 +35,7 @@ function routes(
   storageRef: string,
   fileType: string | null,
   record?: (input: unknown) => Promise<{ status: number; body: unknown }>,
+  selectedProfileId?: string,
 ) {
   return createShellRoutes({
     session: { audience: 'kids', getSession: async () => user },
@@ -45,13 +48,13 @@ function routes(
           storageRef,
           fileType,
           sizeBytes: null,
-          readReceipt: readReceipt(),
+          readReceipt: readReceipt(selectedProfileId),
         },
       }),
       recordMaterialDownload: record ?? (async () => ({ status: 200, body: { required: true } })),
       resolveEbook: async () => ({
         status: 200,
-        body: { storageRef, title: null, readReceipt: readReceipt() },
+        body: { storageRef, title: null, readReceipt: readReceipt(selectedProfileId) },
       }),
     },
   } as never)
@@ -66,6 +69,31 @@ const ebookParams = {
 }
 
 describe('download protegido de materiais', () => {
+  test('o material do perfil histórico usa o sujeito selecionado sem trocar a conta autenticada', async () => {
+    const profileId = '22222222-2222-4222-8222-222222222222',
+      download = routes(
+        'https://files.example/arquivo.zip',
+        null,
+        undefined,
+        profileId,
+      ).attachmentDownload,
+      selected = (id: string) =>
+        new Request(request.url, {
+          headers: {
+            'x-learning-profile-id': id,
+            'x-sz-session': user.regularSessionId,
+          },
+        })
+    const allowed = await download.GET(selected(profileId), attachmentParams)
+    expect(allowed.status).toBe(302)
+    expect(allowed.headers.get('location')).toBe('https://files.example/arquivo.zip')
+    const refused = await download.GET(
+      selected('44444444-4444-4444-8444-444444444444'),
+      attachmentParams,
+    )
+    expect(refused.status).toBe(503)
+    expect(refused.headers.get('location')).toBeNull()
+  })
   test('evidência só é registrada depois de preparar a entrega; falha no registro bloqueia o arquivo', async () => {
     const ids = {
       blockId: '11111111-1111-4111-8111-111111111111',

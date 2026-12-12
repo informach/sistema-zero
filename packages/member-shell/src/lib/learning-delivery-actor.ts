@@ -3,6 +3,8 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
+  learningDeliveryAccountActor,
+  learningDeliverySubject,
 } from '@sistemazero/core/learning-identity'
 import type { SessionUser } from './types'
 
@@ -51,4 +53,14 @@ export function matchLearningDeliveryActor(user: SessionUser, expected?: Learnin
     expected?.kind === 'owned_learner_profile' ? expected.profileId : null,
   )
   return actor && (!expected || canonicalJson(actor) === canonicalJson(expected)) ? actor : null
+}
+
+/** JWT rotation may change expiry, while principal, authentication kind and subject stay fixed. */
+export function sameLearningDeliveryScope(a: LearningDeliveryActor, b: LearningDeliveryActor) {
+  return (
+    a.kind === b.kind &&
+    canonicalJson(learningDeliveryAccountActor(a)) ===
+      canonicalJson(learningDeliveryAccountActor(b)) &&
+    canonicalJson(learningDeliverySubject(a)) === canonicalJson(learningDeliverySubject(b))
+  )
 }

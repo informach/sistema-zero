@@ -47,6 +47,11 @@ concretos exigidos pela comparação estrita do teste, sem casts.
 Ainda não ativado no layout/gateway/navegação. Fluxos legados devem recusar seleção quando não
 atendem ao sujeito escolhido; não podem usar silenciosamente a conta D no lugar do perfil P.
 
+Os quatro pontos de captura de anexo/e-book agora recebem o ator da seleção original. A
+confirmação de download confere tipo de autenticação, principal, SID e sujeito após refresh;
+rotação do JWT na mesma sessão não troca o sujeito. Provas locais: 18 testes/66 asserções,
+incluindo material do perfil P na conta D e recusa de outro perfil sem entregar o endereço.
+
 Qualificação obrigatória: conta própria/Owned/Kids/suporte separados, seleção malformada,
 troca de SID/perfil, refresh, outra aba, cancelamento e ACK tardio, acesso independente da licença,
 catálogo, aula, progresso, criações, rascunhos, download/exportação e histórico após o corte.

@@ -2,10 +2,12 @@ import {
   type LearningDeliveryActor,
   learningDeliveryAccountActor,
 } from '@sistemazero/core/learning-identity'
+import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import {
   type LearningProfileSelection,
   learningProfileSelectionFromRequest,
 } from '../lib/learning-profile-selection'
+import type { SessionUser } from '../lib/types'
 export type LearningDeliveryDenied = {
   state: 'denied'
   status: number
@@ -23,6 +25,24 @@ export function learningDeliveryRequestSelection(request: Request) {
         code: 'INVALID_LEARNING_PROFILE',
         message: 'A seleção do perfil de estudo é inválida.',
       }
+}
+
+/** Caller already verified the local session. The receiving service still proves current ownership. */
+export function learningDeliveryRequestActor(
+  request: Request,
+  user: SessionUser,
+): { state: 'resolved'; actor: LearningDeliveryActor } | LearningDeliveryDenied {
+  const selection = learningDeliveryRequestSelection(request)
+  if (selection.state === 'denied') return selection
+  const actor = learningDeliveryActor(user, selection.profileId)
+  if (!actor)
+    return {
+      state: 'denied',
+      status: 403,
+      code: 'FORBIDDEN',
+      message: 'Esta sessão não permite esta operação.',
+    }
+  return learningDeliveryDocumentError(request, selection, actor) ?? { state: 'resolved', actor }
 }
 
 /** The header binds the document; only Auth can grant the selected profile's ownership. */

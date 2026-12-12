@@ -38,13 +38,15 @@ import {
   WATERMARK_MAX_BYTES,
 } from '../lib/download-mime'
 import { getEnv } from '../lib/env'
+import { sameLearningDeliveryScope } from '../lib/learning-delivery-actor'
 import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { redactProfilesForProfileSession } from '../lib/profile-redaction'
 import { IMPERSONATION_MODES } from '../lib/types'
 import { watermarkIdentity } from '../lib/watermark-identity'
 import type { AuthClient, MembersClient, PaymentsClient, ProfilesClient } from '../server/clients'
 import type { GatewayModule, GatewayResponse } from '../server/gateway'
-import { readLearningCourseDeliverySession } from '../server/learning-course-delivery-session'
+import { readLearningCourseDeliveryRequest } from '../server/learning-course-delivery-session'
+import { learningDeliveryRequestActor } from '../server/learning-delivery-request'
 import {
   IMAGE_MIME_TYPES,
   MAX_IMAGE_BYTES,
@@ -672,6 +674,13 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     ) => {
       const user = await media.requireUploadSession(req)
       if (user instanceof NextResponse) return user
+      const selected = learningDeliveryRequestActor(req, user)
+      if (selected.state === 'denied')
+        return NextResponse.json(
+          { error: { code: selected.code, message: selected.message } },
+          { status: selected.status },
+        )
+      const actor = selected.actor
 
       const { slug, lessonId, attachmentId } = await ctx.params
       const downloadQuery = new URL(req.url).searchParams
@@ -707,7 +716,13 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const { label, storageRef } = resolved.body
       let downloadRead: ReturnType<typeof captureCourseDownloadRead>
       try {
-        downloadRead = captureCourseDownloadRead(resolved.body.readReceipt, user, downloadStarted)
+        downloadRead = captureCourseDownloadRead(
+          resolved.body.readReceipt,
+          user,
+          downloadStarted,
+          Date.now,
+          actor,
+        )
       } catch {
         return NextResponse.json(
           {
@@ -734,7 +749,13 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
               next.body.sizeBytes !== resolved.body?.sizeBytes
             )
               throw Error('Material alterado.')
-            downloadRead = captureCourseDownloadRead(next.body.readReceipt, user, started)
+            downloadRead = captureCourseDownloadRead(
+              next.body.readReceipt,
+              user,
+              started,
+              Date.now,
+              actor,
+            )
           }
           req.signal.throwIfAborted()
           downloadRead.assertCurrent()
@@ -751,9 +772,10 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           )
         }
         if (!blockId || !itemId || !blockRevision || user.act) return response
-        const current = await readLearningCourseDeliverySession(session, gateway)
+        const current = await readLearningCourseDeliveryRequest(session, gateway, req)
         if (
           current.state !== 'resolved' ||
+          !sameLearningDeliveryScope(current.actor, actor) ||
           current.user.id !== user.id ||
           current.user.activeProfile?.accountId !== user.activeProfile?.accountId
         ) {
@@ -949,6 +971,13 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     ) => {
       const user = await media.requireUploadSession(req)
       if (user instanceof NextResponse) return user
+      const selected = learningDeliveryRequestActor(req, user)
+      if (selected.state === 'denied')
+        return NextResponse.json(
+          { error: { code: selected.code, message: selected.message } },
+          { status: selected.status },
+        )
+      const actor = selected.actor
 
       const { slug, lessonId, blockId } = await ctx.params
       const downloadStarted = Date.now()
@@ -963,7 +992,13 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const { storageRef } = resolved.body
       let downloadRead: ReturnType<typeof captureCourseDownloadRead>
       try {
-        downloadRead = captureCourseDownloadRead(resolved.body.readReceipt, user, downloadStarted)
+        downloadRead = captureCourseDownloadRead(
+          resolved.body.readReceipt,
+          user,
+          downloadStarted,
+          Date.now,
+          actor,
+        )
       } catch {
         return NextResponse.json(
           {
@@ -987,7 +1022,13 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
               next.body.title !== resolved.body?.title
             )
               throw Error('Livro alterado.')
-            downloadRead = captureCourseDownloadRead(next.body.readReceipt, user, started)
+            downloadRead = captureCourseDownloadRead(
+              next.body.readReceipt,
+              user,
+              started,
+              Date.now,
+              actor,
+            )
           }
           downloadRead.assertCurrent()
           req.signal.throwIfAborted()

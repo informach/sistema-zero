@@ -1,6 +1,9 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { learningDeliveryActor } from '../src/lib/learning-delivery-actor'
+import {
+  learningDeliveryActor,
+  sameLearningDeliveryScope,
+} from '../src/lib/learning-delivery-actor'
 import type { SessionUser } from '../src/lib/types'
 import {
   readLearningCourseDeliveryRequest,
@@ -23,6 +26,29 @@ const account = {
   sessionExpiresAt: new Date(Date.now() + 60_000).toISOString(),
 } satisfies SessionUser
 const profileId = randomUUID()
+
+test('renovação preserva o escopo; trocar perfil, conta, SID ou namespace não preserva', () => {
+  const actor = learningDeliveryActor(account, profileId)
+  if (actor?.kind !== 'owned_learner_profile') throw new Error('Ator declarado inválido.')
+  expect(
+    sameLearningDeliveryScope(actor, {
+      ...actor,
+      sessionExpiresAt: new Date(Date.now() + 120_000).toISOString(),
+    }),
+  ).toBe(true)
+  for (const other of [
+    { ...actor, profileId: randomUUID() },
+    { ...actor, accountId: randomUUID() },
+    { ...actor, sessionId: randomUUID() },
+    {
+      kind: 'adult_account' as const,
+      accountId: actor.profileId,
+      sessionId: actor.sessionId,
+      sessionExpiresAt: actor.sessionExpiresAt,
+    },
+  ])
+    expect(sameLearningDeliveryScope(actor, other)).toBe(false)
+})
 
 test('seleção pede a identidade própria do perfil sem alterar a conta ou criar sessão Kids', () => {
   expect(learningDeliveryActor(account, profileId)).toEqual({
