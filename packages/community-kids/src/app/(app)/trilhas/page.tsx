@@ -387,24 +387,17 @@ export default async function TrilhasPage() {
               </div>
             </section>
           ) : null}
-          <section
-            aria-labelledby="explorar-atividades"
-            className="kids-carta flex flex-col gap-3 p-6"
-          >
-            <h2 id="explorar-atividades" className="sz-display text-[1.375rem]">
-              Explorar atividades
+          {/* Marco B (B2): as atividades só pela trilha; a lista das bibliotecas saiu do Aprender. */}
+          <section aria-labelledby="para-fazer" className="kids-carta flex flex-col gap-3 p-6">
+            <h2 id="para-fazer" className="sz-display text-[1.375rem]">
+              Para fazer
             </h2>
             <p className="m-0 text-muted-foreground">
-              Abra uma biblioteca, escolha uma atividade ou retome o que já começou.
+              As atividades da escola, as sugestões da família e o que você começou.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/bibliotecas" className="sz-btn-gradient min-h-11 px-5">
-                Ver minhas bibliotecas
-              </Link>
-              <Link href="/atividades" className="sz-btn-gradient sz-btn-contorno min-h-11 px-5">
-                Para fazer e continuar
-              </Link>
-            </div>
+            <Link href="/atividades" className="sz-btn-gradient min-h-11 w-fit px-5">
+              Ver o que falta fazer
+            </Link>
           </section>
         </>
       )}

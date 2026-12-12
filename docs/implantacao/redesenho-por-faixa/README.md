@@ -158,3 +158,13 @@ XX-3 Trilha com biblioteca, XX-7 Baú aberto, ADM-1 e ADM-2.
 - **Decisão para a dona:** a lista da etapa abre numa página própria (com "Fechar e voltar à
   trilha"), não expandida no meio do caminho como na prancha: o caminho é desenhado com posições
   fixas e expandir dentro dele quebraria o desenho nas 7 faixas.
+
+### B2: a atividade só pela trilha
+
+- O Aprender (`trilhas/page.tsx` das faixas sem visual próprio, `aprender-faixa.tsx` da Faísca ao
+  Inventor e `arquiteto-aprender.tsx`) perdeu a lista das bibliotecas e o "Explorar atividades";
+  no lugar ficou só o atalho "Para fazer" (`/atividades`), até o lote do layout do Aprender trazer
+  o destaque. O `explorador-aprender.tsx` não tinha o atalho. Nada mais do layout mudou.
+- `/bibliotecas` (o índice) redireciona para `/trilhas`. A biblioteca, a ficha da atividade e a
+  tentativa continuam abrindo pelos links da trilha e do "Para fazer".
+- Teste: `community-kids/tests/atividades-so-pela-trilha.test.ts`.
