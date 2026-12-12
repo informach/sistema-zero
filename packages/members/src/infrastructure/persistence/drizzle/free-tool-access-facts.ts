@@ -32,6 +32,7 @@ export async function readFreeToolAccessFactsOn(
     userId: string,
     now: Date,
   ) => ReturnType<typeof readActiveEntitlements>,
+  lockLicenses: boolean,
 ): Promise<FreeToolAccessFacts> {
   const commercialExempt = context.commercialExempt
   const payer = commercialExempt ? null : context.financialOrigin.accountId,
@@ -71,7 +72,7 @@ export async function readFreeToolAccessFactsOn(
       { profileId: context.identity.profileId, resource: selection.resource, action: 'start' },
       () => window.assertCurrent(),
       budget,
-      selection.operation === 'reserve',
+      lockLicenses,
       context.familyDependency,
     )
     if (coverage.state === 'unavailable') throw new FreeToolAccessUnavailableError()

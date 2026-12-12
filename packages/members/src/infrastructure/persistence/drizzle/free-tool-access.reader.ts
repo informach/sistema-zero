@@ -72,6 +72,7 @@ export class DrizzleFreeToolAccessReader implements FreeToolAccessReader, FreeTo
         window,
         budget,
         readActiveEntitlements,
+        false,
       )
     })
   }
