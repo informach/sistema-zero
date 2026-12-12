@@ -1,6 +1,7 @@
 'use client'
 
 import { TeacherLessonLink } from '@sistemazero/member-shell/components/teacher-lesson-link'
+import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { refreshTeacherUnread } from '@sistemazero/member-shell/lib/teacher-unread'
@@ -28,10 +29,20 @@ const WHEN = new Intl.DateTimeFormat('pt-BR', {
  * dúvida, as falas (a sua à direita, na cor de ação; a da equipe à esquerda) e a resposta com o
  * rótulo sempre visível.
  */
-export function RecadoThreadClient({ threadId }: { threadId: string }) {
+export function RecadoThreadClient({
+  threadId,
+  viewerId = null,
+}: {
+  threadId: string
+  /** Para o "Falar em vez de escrever" (a fala transcrita é da conta que abriu a conversa). */
+  viewerId?: string | null
+}) {
   const [thread, setThread] = useState<TeacherThreadView | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'notfound'>('loading')
   const [reply, setReply] = useState('')
+  // Realizador (12/12/2026; guia: falar em vez de escrever): a resposta que veio falada.
+  const [spoken, setSpoken] = useState(false)
+  const [voiceBusy, setVoiceBusy] = useState(false)
   const pendingReply = useRef(new PendingLearningOperation())
   const [sending, setSending] = useState(false)
   const [loadingOlder, setLoadingOlder] = useState(false)
@@ -93,7 +104,7 @@ export function RecadoThreadClient({ threadId }: { threadId: string }) {
 
   const send = async () => {
     const body = reply.trim()
-    if (!body || body.length > MAX_BODY || sending) return
+    if (!body || body.length > MAX_BODY || sending || voiceBusy) return
     setSending(true)
     setError(null)
     scrollOnNextMessages.current = true
@@ -102,12 +113,13 @@ export function RecadoThreadClient({ threadId }: { threadId: string }) {
       const updated = await apiSend<TeacherThreadView>(
         `/api/members/teacher-threads/${threadId}/messages`,
         'POST',
-        { id: operation.operationId, body },
+        { id: operation.operationId, body, ...(spoken ? { spoken: true } : {}) },
       )
       pendingReply.current.confirmed(operation.operationId)
       setThread(updated)
       refreshTeacherUnread()
       setReply('')
+      setSpoken(false)
     } catch {
       setError('Não foi possível confirmar o envio. Seu texto foi mantido para tentar novamente.')
     } finally {
@@ -216,7 +228,10 @@ export function RecadoThreadClient({ threadId }: { threadId: string }) {
           <textarea
             id={replyId}
             value={reply}
-            onChange={(event) => setReply(event.target.value)}
+            onChange={(event) => {
+              setReply(event.target.value)
+              if (!event.target.value.trim()) setSpoken(false)
+            }}
             maxLength={MAX_BODY}
             rows={4}
             aria-describedby={helpId}
@@ -232,15 +247,28 @@ export function RecadoThreadClient({ threadId }: { threadId: string }) {
             <span id={helpId} className="text-[0.85rem] text-muted-foreground">
               A resposta da equipe aparece nesta conversa.
             </span>
-            <button
-              type="button"
-              onClick={send}
-              disabled={!reply.trim() || sending}
-              className="sz-btn"
-            >
-              <Send aria-hidden />
-              {sending ? 'Enviando…' : 'Enviar resposta'}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <VoiceInputButton
+                viewerId={viewerId}
+                context={thread?.title ?? 'Recados'}
+                value={reply}
+                maxLength={MAX_BODY}
+                onChange={setReply}
+                onSpoken={() => setSpoken(true)}
+                onBusyChange={setVoiceBusy}
+                textareaId={replyId}
+                disabled={sending}
+              />
+              <button
+                type="button"
+                onClick={send}
+                disabled={!reply.trim() || sending || voiceBusy}
+                className="sz-btn"
+              >
+                <Send aria-hidden />
+                {sending ? 'Enviando…' : 'Enviar resposta'}
+              </button>
+            </div>
           </div>
         </div>
       </section>

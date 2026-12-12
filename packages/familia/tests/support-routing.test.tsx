@@ -56,7 +56,7 @@ describe('recados do filho na área dos pais', () => {
       return Response.json({ requests: [] })
     })
     render(<ChildrenHelp items={[allowed, denied]} />)
-    const [first, second] = screen.getAllByText(/Lia|Teo/)
+    const [first, second] = screen.getAllByText(/Lia|Teo/, { selector: 'summary' })
     fireEvent.click(first as HTMLElement)
     const details = (first as HTMLElement).closest('details') as HTMLDetailsElement
     await act(async () => {
