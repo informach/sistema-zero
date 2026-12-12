@@ -97,6 +97,7 @@ function fixture(kind: 'owned_learner_profile' | 'adult_account' = 'owned_learne
             familyTier: null,
           },
           nextChangeAt: null,
+          coverage: {},
         }
       },
     },
