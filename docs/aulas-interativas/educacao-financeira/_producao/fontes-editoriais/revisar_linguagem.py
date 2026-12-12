@@ -37,7 +37,7 @@ def rewrite(text):
 
 def text_of(path):
     if path.suffix == '.pdf':
-        import fitz
+        import pymupdf as fitz
         with fitz.open(path) as document:
             return '\n'.join(page.get_text() for page in document)
     if path.suffix == '.docx':

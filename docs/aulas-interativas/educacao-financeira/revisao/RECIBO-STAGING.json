@@ -1,7 +1,7 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T20:12:11.803Z",
-  "membersServiceSha": "17e6d5b7a152ae913a567af7b364030bc886be86",
+  "checkedAt": "2026-12-12T20:59:00.725Z",
+  "membersServiceSha": "514bdf4d514f33ed98a4a7c426fed39bfaeb34af",
   "courses": [
     {
       "profile": "faisca",
@@ -14,7 +14,7 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "839326159f5d8e231a98c188751be074b181bdf065fad51407061979b720bc9b"
+      "privateBookSha256": "252a9b2a7f55f5467357fbedaf86eece4183792adf66af1038a7d5dd0dfbc5ef"
     },
     {
       "profile": "explorador",
@@ -27,7 +27,7 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "b3b32a73019a3d6124aa4ce54d0edf26eaaf3ee1627e0cd6833c5d49b40551bc"
+      "privateBookSha256": "ed75faac03ee88868b7dcc3b1960701c6a5469bb24772fdae7ac8fdfeb2ecbfb"
     },
     {
       "profile": "construtor",
@@ -40,7 +40,7 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "1d9a9c67c292a73eeb16580437ade54e416077bead05f3dc427a3c3d31f67041"
+      "privateBookSha256": "4a9b2a38a4bc93bf70d26336e04c6ccddf93184b77015f3fd6378fea71bf3646"
     },
     {
       "profile": "inventor",
@@ -53,7 +53,7 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "6df03f96bf03ac4178cd42e732853d4f0c8ba0298a2e25f3fa49e8fcf53598f5"
+      "privateBookSha256": "204fae6216ee13ddfcd520502c9841da3f98d8d9a3567845144adfa79d890554"
     },
     {
       "profile": "arquiteto",
@@ -66,7 +66,7 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "fbf00c9a0d939c055285d0ee23ae057ae4305aa200c4f531ab37e006a09c4bd7"
+      "privateBookSha256": "8babb906855ee3d41c49b8513717fa56815141c8f71f42c0b7f9e4a2faa894a2"
     },
     {
       "profile": "visionario",
@@ -79,7 +79,7 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "9dc0d90272fdbcdb1d196f838e645af428ea928614f672eb54a25c8c806821cf"
+      "privateBookSha256": "7bdf22912484390d48ac7fe2ae3c0b99a65c664137d6d8518a6662e3c6939236"
     },
     {
       "profile": "realizador",
@@ -92,7 +92,7 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "f3dee55ab973463cc245d0263ab82e8145581bee06ee3f95fac3b233ae6b7a3a"
+      "privateBookSha256": "f13ef5aa12640efd15b96a7a525d17bddb570a3bcf32e0e40e46089c44f22f99"
     },
     {
       "profile": "realizador-responsaveis",
@@ -105,7 +105,7 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "d72cfb5b32106afdeb3fef859bb340be9fcdd2fdb37b00f67df42d9724268ab1"
+      "privateBookSha256": "1654b23c5d89549bb439096425d7ea9ba839eb726d58b6cb5f0d9a8ceaa1a996"
     },
     {
       "profile": "realizador-educadores",
@@ -118,7 +118,7 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "b83f66f4269b1050a5edb56ef3ad5c18b6bcff85303901e33bcd2184b04b2215"
+      "privateBookSha256": "a867b9199617ccb65258365ce70c0b45369e47274e99b2d1ff8ca58b5bf3c667"
     }
   ],
   "libraries": [
@@ -688,7 +688,9 @@
       }
     ],
     "scope": "Admin autenticado: estrutura dos nove cursos, contagem de aulas e apresentação em 1440 e 390 pixels. Não publica conteúdo nem simula progressão de aluno.",
-    "pending": ["Conferir as bibliotecas e trilhas depois da atualização do members."],
+    "pending": [
+      "Conferir as bibliotecas e trilhas depois da atualização do members."
+    ],
     "passed": true,
     "lessonPreviews": {
       "checkedAt": "2026-12-12T17:49:16.057241+00:00",
@@ -1112,7 +1114,10 @@
           "tier": "basico",
           "activityKey": "olitef-faisca-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": ["choice", "justification"],
+          "stepsTested": [
+            "choice",
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1123,7 +1128,10 @@
           "tier": "basico",
           "activityKey": "olitef-explorador-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": ["choice", "justification"],
+          "stepsTested": [
+            "choice",
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1134,7 +1142,10 @@
           "tier": "basico",
           "activityKey": "olitef-explorador-basico-experiencia-juros",
           "version": 3,
-          "stepsTested": ["choice", "choice"],
+          "stepsTested": [
+            "choice",
+            "choice"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1145,7 +1156,10 @@
           "tier": "intermediario",
           "activityKey": "olitef-explorador-intermediario-experiencia-juros",
           "version": 3,
-          "stepsTested": ["choice", "choice"],
+          "stepsTested": [
+            "choice",
+            "choice"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1156,7 +1170,10 @@
           "tier": "avancado",
           "activityKey": "olitef-explorador-avancado-experiencia-juros",
           "version": 3,
-          "stepsTested": ["choice", "choice"],
+          "stepsTested": [
+            "choice",
+            "choice"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1167,7 +1184,10 @@
           "tier": "basico",
           "activityKey": "olitef-construtor-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": ["choice", "justification"],
+          "stepsTested": [
+            "choice",
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1178,7 +1198,10 @@
           "tier": "basico",
           "activityKey": "olitef-inventor-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": ["choice", "justification"],
+          "stepsTested": [
+            "choice",
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1189,7 +1212,10 @@
           "tier": "basico",
           "activityKey": "olitef-arquiteto-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": ["choice", "justification"],
+          "stepsTested": [
+            "choice",
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1200,7 +1226,10 @@
           "tier": "basico",
           "activityKey": "olitef-visionario-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": ["choice", "justification"],
+          "stepsTested": [
+            "choice",
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1211,7 +1240,10 @@
           "tier": "basico",
           "activityKey": "olitef-realizador-basico-autoral-dinheiro",
           "version": 1,
-          "stepsTested": ["choice", "justification"],
+          "stepsTested": [
+            "choice",
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1222,7 +1254,9 @@
           "tier": "basico",
           "activityKey": "realizador-responsaveis-basico-01",
           "version": 1,
-          "stepsTested": ["justification"],
+          "stepsTested": [
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1233,7 +1267,9 @@
           "tier": "basico",
           "activityKey": "realizador-educadores-basico-01",
           "version": 1,
-          "stepsTested": ["justification"],
+          "stepsTested": [
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1244,7 +1280,10 @@
           "tier": "intermediario",
           "activityKey": "olitef-inventor-intermediario-regra-poupanca",
           "version": 1,
-          "stepsTested": ["numeric", "justification"],
+          "stepsTested": [
+            "numeric",
+            "justification"
+          ],
           "variantSwitch": true,
           "reset": true,
           "solutionsNotExposed": true,
@@ -1409,7 +1448,7 @@
     "adultLibraryExecutionSupported": false
   },
   "catalogueReadback": {
-    "checkedAt": "2026-12-12T20:12:28.739664+00:00",
+    "checkedAt": "2026-12-12T20:59:15.253353+00:00",
     "libraries": [
       {
         "id": "f7e581d9-7ee0-5531-b5a5-c6eb699735d2",
@@ -1687,62 +1726,71 @@
     "tracks": [
       {
         "id": "b78dc15f-0c94-4ea9-b849-25a84e94c652",
+        "name": "Educação financeira • Arquiteto: Analisando dinheiro e investimentos",
         "status": "published",
         "items": 5,
-        "version": 2
+        "version": 3
       },
       {
         "id": "8cc764c5-4f97-46e6-98df-de4755250a8c",
+        "name": "Educação financeira • Construtor: Planejar, comparar e cuidar",
         "status": "published",
         "items": 5,
-        "version": 2
+        "version": 3
       },
       {
         "id": "a63a087f-0c15-48a2-893f-fa5c34d3d1fe",
+        "name": "Educação financeira • Explorador: Descobrindo o dinheiro",
         "status": "published",
         "items": 5,
-        "version": 2
+        "version": 3
       },
       {
         "id": "e05853d9-9ab0-4fce-aba1-506b2fdbc7b4",
+        "name": "Educação financeira • Faísca: Dinheiro nas pequenas escolhas",
         "status": "published",
         "items": 5,
-        "version": 2
+        "version": 3
       },
       {
         "id": "70c585a2-c32c-419e-aec6-bba09c92ff1e",
+        "name": "Educação financeira • Inventor: Entendendo as escolhas financeiras",
         "status": "published",
         "items": 5,
-        "version": 2
+        "version": 3
       },
       {
         "id": "002b88f3-89d9-4e27-bfe9-d7cbb5a907d0",
+        "name": "Educação financeira • Ensinar educação financeira",
         "status": "draft",
         "items": 4,
         "version": 1
       },
       {
         "id": "87f4fcc8-3d01-4f07-a080-4be933daf755",
+        "name": "Educação financeira • Acompanhar a aprendizagem financeira",
         "status": "draft",
         "items": 4,
         "version": 1
       },
       {
         "id": "8385e9b3-dbd7-41b3-88fa-8cdc003c09f8",
+        "name": "Educação financeira • Realizador: Estudar e resolver problemas financeiros",
         "status": "published",
         "items": 5,
-        "version": 2
+        "version": 3
       },
       {
         "id": "f838e417-b536-4309-8fe9-5214a97b4d44",
+        "name": "Educação financeira • Visionário: Decidir com números e contexto",
         "status": "published",
         "items": 5,
-        "version": 2
+        "version": 3
       }
     ]
   },
   "publicationBrowserReadback": {
-    "checkedAt": "2026-12-12T20:12:59.464859+00:00",
+    "checkedAt": "2026-12-12T20:59:56.572621+00:00",
     "environment": "staging",
     "courses": [
       {

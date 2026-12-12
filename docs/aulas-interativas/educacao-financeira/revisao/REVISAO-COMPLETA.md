@@ -2,6 +2,8 @@
 
 12 de dezembro de 2026. Referência interna: OLITEF. O nome apresentado ao aluno é educação financeira. Este relatório separa a autoria, as verificações dos arquivos e o estado real da plataforma.
 
+A [revisão posterior da linguagem](REVISAO-LINGUAGEM.md) incorpora a orientação da titular sobre tom de conversa e ausência de travessões. A nova geração foi aprovada com 28 documentos e 777 páginas; os anexos e nomes em staging foram atualizados e conferidos.
+
 ## Correções
 
 | Problema encontrado | Correção e evidência |
