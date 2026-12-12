@@ -3,10 +3,12 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { projetoDeBlocosDoCurso } from '../../docs/aulas-interativas-tecnico/qa/corre-dino-etapas'
 import {
   aulasDino,
   gerarManifestoDino,
 } from '../../docs/aulas-interativas-tecnico/qa/gerar-corre-dino'
+import { courseProjects as publishedNavePrograms } from '../../docs/aulas-interativas-tecnico/qa/nave-contra-asteroides-projetos-qa'
 import {
   isLearningManifest,
   readManifestStudioProjectExamples,
@@ -62,3 +64,18 @@ console.log(
     privateOnly: receipt.every((row) => row.privateOnly),
   }),
 )
+
+// The live catalogue still has the five-day edition. Its independent official
+// programs supply private role references; this never republishes the reauthored
+// nine-lesson edition over an existing child's course.
+const publishedNave = Object.fromEntries(
+  Object.entries(publishedNavePrograms()).map(([day, state]) => [
+    `dia-${day}`,
+    projetoDeBlocosDoCurso(state, {
+      id: `objective-reference-nave-dia-${day}`,
+      name: 'Referência privada da edição publicada — Nave',
+      blockIdPrefix: `nave-published-${day}`,
+    }),
+  ]),
+)
+await writeFile(resolve(target, 'published-nave-projects.json'), JSON.stringify(publishedNave))

@@ -28,6 +28,20 @@ export function etapasDino() {
 }
 
 export function projetoDino(etapa: number) {
+  const state = etapasDino()[etapa]
+  if (!state) throw new Error(`Etapa inexistente: ${etapa}`)
+  return projetoDeBlocosDoCurso(state, {
+    id: `manifest-dino-etapa-${etapa}`,
+    name: 'Corre, Dino!',
+    blockIdPrefix: 'dino-ref',
+  })
+}
+
+/** Official editorial snapshots only; generation and Blockly run on GitHub. */
+export function projetoDeBlocosDoCurso(
+  state: ReturnType<typeof etapasDino>[number],
+  identity: { id: string; name: string; blockIdPrefix: string },
+) {
   if (typeof document === 'undefined') {
     studioRequire('@happy-dom/global-registrator').GlobalRegistrator.register({
       settings: { disableIframePageLoading: true },
@@ -35,8 +49,6 @@ export function projetoDino(etapa: number) {
   }
   ensureBlocklyInitialized()
   registerExtensionBlocks(gameTwoDBlocks)
-  const state = etapasDino()[etapa]
-  if (!state) throw new Error(`Etapa inexistente: ${etapa}`)
   const workspace = new Blockly.Workspace()
   try {
     // IDs de autoria estáveis evitam que cada geração mude IR e chaves dos eventos.
@@ -51,19 +63,19 @@ export function projetoDino(etapa: number) {
       }
       const record = value as Record<string, unknown>
       if (typeof record.type === 'string' && record.type.startsWith('sz_'))
-        record.id = `dino-ref-${sequence++}`
+        record.id = `${identity.blockIdPrefix}-${sequence++}`
       Object.values(record).forEach(identify)
     }
     identify(loadState)
     Blockly.serialization.workspaces.load(loadState, workspace)
     const ir = buildIRFromWorkspace(workspace)
     return {
-      ...createEmptyProject(`manifest-dino-etapa-${etapa}`, 'Corre, Dino!'),
+      ...createEmptyProject(identity.id, identity.name),
       createdAt: 0,
       updatedAt: 0,
       ir,
       blocksState: state.blocksState,
-      files: generateProjectFiles({ ir, projectName: 'Corre, Dino!' }),
+      files: generateProjectFiles({ ir, projectName: identity.name }),
       installedExtensions: [{ id: 'game-2d', version: '1.2.0', installedAt: 0 }],
     }
   } finally {
