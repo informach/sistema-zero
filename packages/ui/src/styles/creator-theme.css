@@ -2587,6 +2587,12 @@ html[data-sz-system="familia"][data-band="realizador"] {
   --pen-chao: var(--sz-community-card);
   --pen-chao-alt: var(--sz-community-surface-2);
   --pen-degrau-cartao: var(--sz-community-line);
+  /* A barra de cima da aula no celular também clareia (como o menu do app). */
+  --menu: var(--sz-community-card);
+  --menu-2: var(--sz-community-line);
+  --menu-texto: var(--sz-community-ink-muted);
+  --menu-icone: var(--sz-community-ink-muted);
+  --menu-vidro: var(--sz-community-surface-2);
 }
 html[data-sz-system="familia"][data-band="realizador"] body {
   --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;

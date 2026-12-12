@@ -200,7 +200,7 @@ export function CommunityTopBar({
             aria-label="Início"
             className="flex shrink-0 items-center"
           >
-            <SystemLogo system="familia" surface="escuro" priority className="w-[150px]" />
+            <SystemLogo system="familia" surface="claro" priority className="w-[150px]" />
           </Link>
         }
       >
@@ -211,7 +211,7 @@ export function CommunityTopBar({
           href="/ajuda"
           prefetch={false}
           aria-label="Como fazer"
-          className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
+          className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-muted hover:text-foreground"
         >
           <CircleHelp className="size-4" aria-hidden />
         </Link>
@@ -219,7 +219,7 @@ export function CommunityTopBar({
           href="/recados"
           prefetch={false}
           aria-label={unreadLabel(unread)}
-          className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
+          className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-muted hover:text-foreground"
         >
           <Mail className="size-5" aria-hidden />
           {unread > 0 ? (

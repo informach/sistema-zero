@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: da9699ddb011e0fde83e19ebf050a3fb1129f8ce45571e10f434a77311cd37b1
+ * Fontes SHA-256: 23fca78d12504a4f71fd82f5389a5104b7b77073e80c509851f6a243deca3e13
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -4214,6 +4214,12 @@ html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"
   --pen-chao: var(--sz-community-card);
   --pen-chao-alt: var(--sz-community-surface-2);
   --pen-degrau-cartao: var(--sz-community-line);
+  /* A barra de cima da aula no celular também clareia (como o menu do app). */
+  --menu: var(--sz-community-card);
+  --menu-2: var(--sz-community-line);
+  --menu-texto: var(--sz-community-ink-muted);
+  --menu-icone: var(--sz-community-ink-muted);
+  --menu-vidro: var(--sz-community-surface-2);
 }
 html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] body {
   --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;

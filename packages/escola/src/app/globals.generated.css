@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 1e8ed892d38a05f78d3fa127556fe639ebf5bd15400261f0100a06aca2da75ba
+ * Fontes SHA-256: caacbc469e3ac294be6816e99a1d7232f265f780e46c17564df70799209018fb
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -3904,6 +3904,12 @@ html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"
   --pen-chao: var(--sz-community-card);
   --pen-chao-alt: var(--sz-community-surface-2);
   --pen-degrau-cartao: var(--sz-community-line);
+  /* A barra de cima da aula no celular também clareia (como o menu do app). */
+  --menu: var(--sz-community-card);
+  --menu-2: var(--sz-community-line);
+  --menu-texto: var(--sz-community-ink-muted);
+  --menu-icone: var(--sz-community-ink-muted);
+  --menu-vidro: var(--sz-community-surface-2);
 }
 html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] body {
   --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
