@@ -368,5 +368,29 @@
       }
     ],
     "commit": "f3d86a7b45ef1cda9d4a7faa3b93a8c7a01d3131"
+  },
+  {
+    "commit": "9663189dd727bd507ba561070b54648c7a387ca0",
+    "reason": "Três executores de QA de cursos ainda não estavam na main. Materializa os fixtures canônicos com o escopo de observação corrigido; são ferramentas de ensaio, sem rotas de produto ou publicação de cursos. A candidata deve conferir suas dependências e executar os ensaios apenas no GitHub.",
+    "files": [
+      {
+        "sourceBlob": "938fd049d7b975c1adde756433ab2096b6bc8611",
+        "substitutions": [],
+        "sourceKind": "conflict",
+        "path": "docs/aulas-interativas-tecnico/qa/estacao-objetivos-navegador.ts"
+      },
+      {
+        "sourceBlob": "1aea74b81e388ebf514be0ef5d709c080c9585f4",
+        "substitutions": [],
+        "sourceKind": "conflict",
+        "path": "docs/aulas-interativas-tecnico/qa/minha-peca-browser.ts"
+      },
+      {
+        "sourceBlob": "7ace21751d0455ae061d5927fc835d3802510889",
+        "substitutions": [],
+        "sourceKind": "conflict",
+        "path": "docs/aulas-interativas-tecnico/qa/poderes-objetivos-navegador.ts"
+      }
+    ]
   }
 ]
