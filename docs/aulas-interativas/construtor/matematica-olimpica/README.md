@@ -1,5 +1,9 @@
 # Construindo soluções matemáticas
 
+<!-- matematica-staging:start -->
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/59497e28-667a-431b-b101-56876b25aba6) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/fb95f0d8-9f94-469f-afb3-a19f02a06900) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+<!-- matematica-staging:end -->
+
 Construtor · 9–10 anos
 
 Mirim 2; Canguru P no 4º ano e E no 5º ano.

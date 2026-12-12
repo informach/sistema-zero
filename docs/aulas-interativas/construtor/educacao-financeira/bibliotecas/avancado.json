@@ -809,37 +809,32 @@
           ]
         },
         {
-          "responseType": "choice",
-          "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-          "options": [
-            "A usou 100 como base; B usou o novo saldo 110.",
-            "As duas usaram sempre a mesma base.",
-            "B só mudou porque recebeu um depósito adicional informado."
-          ],
-          "correctAnswer": "A usou 100 como base; B usou o novo saldo 110.",
-          "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-          "family": "juros-tabelas-1",
           "key": "olitef-construtor-avancado-autoral-juros-simples-q2",
-          "feedbackByChoice": {
-            "A usou 100 como base; B usou o novo saldo 110.": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "As duas usaram sempre a mesma base.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "B só mudou porque recebeu um depósito adicional informado.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-          },
-          "promptAudioText": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+          "responseType": "justification",
+          "prompt": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
+          "correctAnswer": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+          "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+          "family": "explicar-aplicacao-juros-tabelas-0",
+          "rubric": [
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
+          ],
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
+            "instruction": "zappy-educacao-financeira-988d657a55ec45ff66d9",
             "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
           },
           "spokenInstructionChunks": [
-            "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?"
+            "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo."
           ],
           "didacticSequence": [
             {
               "key": "olitef-construtor-avancado-autoral-juros-simples-q2-etapa-1",
-              "instruction": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
+              "instruction": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
+              "voiceKey": "zappy-educacao-financeira-988d657a55ec45ff66d9",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -907,37 +902,32 @@
           ]
         },
         {
-          "responseType": "choice",
-          "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-          "options": [
-            "A usou 100 como base; B usou o novo saldo 110.",
-            "As duas usaram sempre a mesma base.",
-            "B só mudou porque recebeu um depósito adicional informado."
-          ],
-          "correctAnswer": "A usou 100 como base; B usou o novo saldo 110.",
-          "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-          "family": "juros-tabelas-1",
           "key": "olitef-construtor-avancado-autoral-juros-compostos-q2",
-          "feedbackByChoice": {
-            "A usou 100 como base; B usou o novo saldo 110.": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "As duas usaram sempre a mesma base.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "B só mudou porque recebeu um depósito adicional informado.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-          },
-          "promptAudioText": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+          "responseType": "justification",
+          "prompt": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
+          "correctAnswer": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+          "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+          "family": "explicar-aplicacao-juros-tabelas-0",
+          "rubric": [
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
+          ],
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
+            "instruction": "zappy-educacao-financeira-988d657a55ec45ff66d9",
             "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
           },
           "spokenInstructionChunks": [
-            "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?"
+            "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo."
           ],
           "didacticSequence": [
             {
               "key": "olitef-construtor-avancado-autoral-juros-compostos-q2-etapa-1",
-              "instruction": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
+              "instruction": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
+              "voiceKey": "zappy-educacao-financeira-988d657a55ec45ff66d9",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1007,30 +997,30 @@
         {
           "key": "olitef-construtor-avancado-autoral-credito-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
-          "correctAnswer": "A disponibilidade para a despesa e as condições completas das alternativas.",
+          "prompt": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
+          "correctAnswer": "A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
           "explanation": "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
-          "family": "explicar-aplicacao-credito-avancado",
+          "family": "explicar-aplicacao-credito-restricao",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d37d26f674f26202a2ba",
+            "instruction": "zappy-educacao-financeira-988d657a55ec45ff66d9",
             "feedback": "zappy-educacao-financeira-bd01fc0973de4de921e2"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva."
+            "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo."
           ],
           "didacticSequence": [
             {
               "key": "olitef-construtor-avancado-autoral-credito-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
-              "voiceKey": "zappy-educacao-financeira-d37d26f674f26202a2ba",
+              "instruction": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
+              "voiceKey": "zappy-educacao-financeira-988d657a55ec45ff66d9",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1098,37 +1088,32 @@
           ]
         },
         {
-          "responseType": "choice",
-          "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
-          "options": [
-            "A cesta ficou necessariamente mais barata.",
-            "O poder de compra das 10 fichas diminuiu.",
-            "A quantidade de fichas aumentou."
-          ],
-          "correctAnswer": "O poder de compra das 10 fichas diminuiu.",
-          "explanation": "As mesmas fichas compram menos itens equivalentes.",
-          "family": "poder-compra-concreto-1",
           "key": "olitef-construtor-avancado-autoral-inflacao-q2",
-          "feedbackByChoice": {
-            "A cesta ficou necessariamente mais barata.": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-            "O poder de compra das 10 fichas diminuiu.": "Isso. As mesmas fichas compram menos itens equivalentes.",
-            "A quantidade de fichas aumentou.": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes."
-          },
-          "promptAudioText": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
+          "responseType": "justification",
+          "prompt": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
+          "correctAnswer": "O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.",
+          "explanation": "As mesmas fichas compram menos itens equivalentes.",
+          "family": "explicar-aplicacao-poder-compra-concreto-0",
+          "rubric": [
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
+          ],
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4f4577521000de1c0224",
+            "instruction": "zappy-educacao-financeira-988d657a55ec45ff66d9",
             "feedback": "zappy-educacao-financeira-53561614314633ff395f"
           },
           "spokenInstructionChunks": [
-            "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?"
+            "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo."
           ],
           "didacticSequence": [
             {
               "key": "olitef-construtor-avancado-autoral-inflacao-q2-etapa-1",
-              "instruction": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
-              "voiceKey": "zappy-educacao-financeira-4f4577521000de1c0224",
+              "instruction": "Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.",
+              "voiceKey": "zappy-educacao-financeira-988d657a55ec45ff66d9",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }

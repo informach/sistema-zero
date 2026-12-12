@@ -117,7 +117,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -276,7 +278,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -317,7 +319,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -476,7 +480,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -611,7 +615,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -770,7 +776,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -811,7 +817,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -970,7 +978,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -1105,7 +1113,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1326,7 +1336,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -1367,7 +1377,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1588,7 +1600,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -1723,7 +1735,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2076,7 +2090,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2521,7 +2537,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2902,7 +2920,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3377,7 +3397,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a03-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3581,7 +3603,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a03-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3879,7 +3903,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a04-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4083,7 +4109,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a04-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4381,7 +4409,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a04-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4629,7 +4659,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a04-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4971,7 +5003,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4996,25 +5030,107 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -5065,7 +5181,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -5075,54 +5191,124 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "As duas usaram sempre a mesma base."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
                     }
                   }
                 },
@@ -5153,7 +5339,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5178,25 +5366,107 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -5247,7 +5517,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -5257,54 +5527,124 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "As duas usaram sempre a mesma base."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
                     }
                   }
                 },
@@ -5429,7 +5769,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5454,25 +5796,107 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -5523,7 +5947,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -5533,54 +5957,124 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "As duas usaram sempre a mesma base."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
                     }
                   }
                 },
@@ -5611,7 +6105,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5636,25 +6132,107 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -5705,7 +6283,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+                    "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -5715,54 +6293,124 @@
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Tabela A",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [25, 25],
-                          "width": 550,
-                          "height": 220,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 75],
-                          "text": "O que foi informado?",
-                          "size": 22,
+                          "origin": [151, 80],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 80],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 80],
+                          "text": "120",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [50, 135],
-                          "text": "Compare a função e as condições.",
-                          "size": 22,
+                          "origin": [20, 205],
+                          "text": "Tabela B",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 220],
+                          "text": "100",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 220],
+                          "text": "110",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 220],
+                          "text": "121",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A usou 100 como base; B usou o novo saldo 110."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "B só mudou porque recebeu um depósito adicional informado."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "As duas usaram sempre a mesma base."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-2": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-                        "opcao-3": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-                      }
+                      "sampleResponse": "A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
                     }
                   }
                 },
@@ -5887,7 +6535,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a06-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6091,7 +6741,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a06-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6389,7 +7041,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6505,7 +7159,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
+                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -6560,31 +7214,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A quantidade de fichas aumentou."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "A cesta ficou necessariamente mais barata."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "O poder de compra das 10 fichas diminuiu."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "As mesmas fichas compram menos itens equivalentes.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-2": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-3": "Isso. As mesmas fichas compram menos itens equivalentes."
-                      }
+                      "sampleResponse": "O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "As mesmas fichas compram menos itens equivalentes."
                     }
                   }
                 },
@@ -6615,7 +7257,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6731,7 +7375,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
+                    "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?\n\nUse os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
@@ -6786,31 +7430,19 @@
                         }
                       ]
                     },
-                    "kind": "choice",
+                    "kind": "justification",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A quantidade de fichas aumentou."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "A cesta ficou necessariamente mais barata."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "O poder de compra das 10 fichas diminuiu."
-                        }
-                      ]
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
+                      "maxLength": 4000
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "As mesmas fichas compram menos itens equivalentes.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-2": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-                        "opcao-3": "Isso. As mesmas fichas compram menos itens equivalentes."
-                      }
+                      "sampleResponse": "O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.",
+                      "rubric": [
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
+                      ],
+                      "explanation": "As mesmas fichas compram menos itens equivalentes."
                     }
                   }
                 },
@@ -6935,7 +7567,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a07-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7064,7 +7698,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7105,7 +7739,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a07-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7234,7 +7870,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7369,7 +8005,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a07-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7498,7 +8136,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7539,7 +8177,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a07-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7668,7 +8308,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7803,7 +8443,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a08-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8158,7 +8800,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8199,7 +8841,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a08-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8554,7 +9198,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8689,7 +9333,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8862,7 +9508,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8903,7 +9549,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9076,7 +9724,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9211,7 +9859,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9430,7 +10080,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9471,7 +10121,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9690,7 +10342,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9825,7 +10477,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9954,7 +10608,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9995,7 +10649,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10124,7 +10780,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10259,7 +10915,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10388,7 +11046,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10429,7 +11087,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10558,7 +11218,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10693,7 +11353,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10912,7 +11574,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10953,7 +11615,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11172,7 +11836,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11307,7 +11971,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11436,7 +12102,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11477,7 +12143,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11606,7 +12274,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11739,7 +12407,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11868,7 +12538,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11909,7 +12579,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12038,7 +12710,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -12173,7 +12845,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12473,7 +13147,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12867,7 +13543,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13040,7 +13718,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -13081,7 +13759,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13254,7 +13934,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -13389,7 +14069,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a13-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13518,7 +14200,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -13559,7 +14241,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a13-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13688,7 +14372,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -13823,7 +14507,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a13-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -13952,7 +14638,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -13993,7 +14679,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a13-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -14122,7 +14810,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -14255,7 +14943,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -14414,7 +15104,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -14455,7 +15145,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -14614,7 +15306,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -14747,7 +15439,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -14876,7 +15570,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -14917,7 +15611,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -15046,7 +15742,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -15179,7 +15875,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -15308,7 +16006,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -15349,7 +16047,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -15478,7 +16178,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -15611,7 +16311,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -15830,7 +16532,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -15871,7 +16573,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -16090,7 +16794,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -16223,7 +16927,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -16442,7 +17148,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -16483,7 +17189,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -16702,7 +17410,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -16835,7 +17543,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -17054,7 +17764,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -17095,7 +17805,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -17314,7 +18026,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -17447,7 +18159,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -17576,7 +18290,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -17617,7 +18331,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -17746,7 +18462,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -17879,7 +18595,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -18008,7 +18726,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -18049,7 +18767,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -18178,7 +18898,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -18311,7 +19031,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -18440,7 +19162,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -18481,7 +19203,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -18610,7 +19334,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -18743,7 +19467,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -18916,7 +19642,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -18957,7 +19683,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -19130,7 +19858,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -19263,7 +19991,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -19436,7 +20166,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -19477,7 +20207,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -19650,7 +20382,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -19783,7 +20515,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -19954,7 +20688,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -19995,7 +20729,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -20166,7 +20902,7 @@
                     },
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -20301,7 +21037,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -20615,7 +21353,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -21021,7 +21761,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -21040,60 +21782,96 @@
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe os dados",
+                      "title": "Dados do mesmo caso",
                       "description": "O capital é 100, a taxa hipotética por rodada é 10% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "Capital",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "100",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 100",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Taxa por rodada",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 10%",
+                          "origin": [216.66666666666666, 145],
+                          "text": "10%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Rodadas",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 3",
-                          "size": 18,
+                          "origin": [403.3333333333333, 235],
+                          "text": "3",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -21158,60 +21936,96 @@
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe os dados",
+                      "title": "Dados do mesmo caso",
                       "description": "O capital é 200, a taxa hipotética por rodada é 5% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "Capital",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "200",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 200",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Taxa por rodada",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 5%",
+                          "origin": [216.66666666666666, 145],
+                          "text": "5%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Rodadas",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 3",
-                          "size": 18,
+                          "origin": [403.3333333333333, 235],
+                          "text": "3",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -21281,7 +22095,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-construtor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -21300,60 +22116,96 @@
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe os dados",
+                      "title": "Dados do mesmo caso",
                       "description": "O capital é 100, a taxa hipotética por rodada é 10% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "Capital",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "100",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 100",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Taxa por rodada",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 10%",
+                          "origin": [216.66666666666666, 145],
+                          "text": "10%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Rodadas",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 3",
-                          "size": 18,
+                          "origin": [403.3333333333333, 235],
+                          "text": "3",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]
@@ -21418,60 +22270,96 @@
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe os dados",
+                      "title": "Dados do mesmo caso",
                       "description": "O capital é 200, a taxa hipotética por rodada é 5% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [20.0, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 65],
+                          "text": "Capital",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30.0, 145],
+                          "text": "200",
+                          "size": 30,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [206.66666666666666, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 200",
+                          "origin": [216.66666666666666, 65],
+                          "text": "Taxa por rodada",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 5%",
+                          "origin": [216.66666666666666, 145],
+                          "text": "5%",
+                          "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [393.3333333333333, 25],
+                          "width": 174.66666666666666,
+                          "height": 225,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [403.3333333333333, 65],
+                          "text": "Rodadas",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "circle",
+                          "center": [421.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [451.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [481.3333333333333, 100],
+                          "radius": 10,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 3",
-                          "size": 18,
+                          "origin": [403.3333333333333, 235],
+                          "text": "3",
+                          "size": 24,
                           "color": "ink"
                         }
                       ]

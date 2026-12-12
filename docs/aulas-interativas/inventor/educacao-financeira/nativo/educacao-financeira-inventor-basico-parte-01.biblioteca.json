@@ -117,7 +117,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a01-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -180,21 +182,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
+                    "prompt": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Saldo e meio de pagamento são informações diferentes.",
+                      "sampleResponse": "O dinheiro facilita trocas e comparação de preços. O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Saldo e meio de pagamento são informações diferentes. Observe a função dos termos e as condições da situação."
+                      "explanation": "O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -225,7 +227,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a01-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -288,21 +292,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
+                    "prompt": "Pense nesta pergunta: Para que existe dinheiro? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Saldo e meio de pagamento são informações diferentes.",
+                      "sampleResponse": "O dinheiro facilita trocas e comparação de preços. O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Saldo e meio de pagamento são informações diferentes. Observe a função dos termos e as condições da situação."
+                      "explanation": "O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -427,7 +431,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -490,21 +496,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.",
+                    "prompt": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Crédito usado cria compromisso de pagamento.",
+                      "sampleResponse": "Um Pix movimenta valores entre contas. Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Crédito usado cria compromisso de pagamento. Observe a função dos termos e as condições da situação."
+                      "explanation": "Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -535,7 +541,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -598,21 +606,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.",
+                    "prompt": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Crédito usado cria compromisso de pagamento.",
+                      "sampleResponse": "Um Pix movimenta valores entre contas. Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Crédito usado cria compromisso de pagamento. Observe a função dos termos e as condições da situação."
+                      "explanation": "Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -737,7 +745,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a02-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -800,21 +810,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.",
+                    "prompt": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O brinde precisa ser avaliado junto do custo completo.",
+                      "sampleResponse": "A necessidade depende da situação e da finalidade. A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "O brinde precisa ser avaliado junto do custo completo. Observe a função dos termos e as condições da situação."
+                      "explanation": "A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -845,7 +855,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a02-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -908,21 +920,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.",
+                    "prompt": "Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O brinde precisa ser avaliado junto do custo completo.",
+                      "sampleResponse": "A necessidade depende da situação e da finalidade. A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "O brinde precisa ser avaliado junto do custo completo. Observe a função dos termos e as condições da situação."
+                      "explanation": "A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -1047,7 +1059,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1110,21 +1124,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.",
+                    "prompt": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Uma despesa recorrente pode mudar de valor.",
+                      "sampleResponse": "O saldo compara entradas e saídas do mesmo período. O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Uma despesa recorrente pode mudar de valor. Observe a função dos termos e as condições da situação."
+                      "explanation": "O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -1155,7 +1169,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1218,21 +1234,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.",
+                    "prompt": "Pense nesta pergunta: Entradas, saídas e saldo? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Uma despesa recorrente pode mudar de valor.",
+                      "sampleResponse": "O saldo compara entradas e saídas do mesmo período. O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Uma despesa recorrente pode mudar de valor. Observe a função dos termos e as condições da situação."
+                      "explanation": "O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -1355,7 +1371,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1418,21 +1436,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.",
+                    "prompt": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Frete pode alterar a comparação entre duas ofertas.",
+                      "sampleResponse": "Para comparar preço por unidade, considere quantidade e custo. Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Frete pode alterar a comparação entre duas ofertas. Observe a função dos termos e as condições da situação."
+                      "explanation": "Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -1463,7 +1481,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1526,21 +1546,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.",
+                    "prompt": "Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Frete pode alterar a comparação entre duas ofertas.",
+                      "sampleResponse": "Para comparar preço por unidade, considere quantidade e custo. Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Frete pode alterar a comparação entre duas ofertas. Observe a função dos termos e as condições da situação."
+                      "explanation": "Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -1665,7 +1685,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a03-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1728,21 +1750,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
+                    "prompt": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Um plano pode ser revisto se preço ou recursos mudarem.",
+                      "sampleResponse": "O valor já guardado reduz o que falta para uma meta. O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Um plano pode ser revisto se preço ou recursos mudarem. Observe a função dos termos e as condições da situação."
+                      "explanation": "O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -1773,7 +1795,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a03-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1836,21 +1860,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
+                    "prompt": "Pense nesta pergunta: Quanto falta e em quanto tempo? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Um plano pode ser revisto se preço ou recursos mudarem.",
+                      "sampleResponse": "O valor já guardado reduz o que falta para uma meta. O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Um plano pode ser revisto se preço ou recursos mudarem. Observe a função dos termos e as condições da situação."
+                      "explanation": "O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -1975,7 +1999,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a04-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2038,21 +2064,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.",
+                    "prompt": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A quantidade correspondente a uma porcentagem depende da base.",
+                      "sampleResponse": "Metade corresponde a 50% de um total. Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "A quantidade correspondente a uma porcentagem depende da base. Observe a função dos termos e as condições da situação."
+                      "explanation": "Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -2083,7 +2109,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a04-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2146,21 +2174,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.",
+                    "prompt": "Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A quantidade correspondente a uma porcentagem depende da base.",
+                      "sampleResponse": "Metade corresponde a 50% de um total. Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "A quantidade correspondente a uma porcentagem depende da base. Observe a função dos termos e as condições da situação."
+                      "explanation": "Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -2285,7 +2313,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a04-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2348,21 +2378,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
+                    "prompt": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Mudanças sucessivas podem usar bases diferentes.",
+                      "sampleResponse": "O preço final é o preço inicial menos o desconto. O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Mudanças sucessivas podem usar bases diferentes. Observe a função dos termos e as condições da situação."
+                      "explanation": "O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -2393,7 +2423,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a04-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2456,21 +2488,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
+                    "prompt": "Pense nesta pergunta: Desconto, aumento e nova base? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Mudanças sucessivas podem usar bases diferentes.",
+                      "sampleResponse": "O preço final é o preço inicial menos o desconto. O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Mudanças sucessivas podem usar bases diferentes. Observe a função dos termos e as condições da situação."
+                      "explanation": "O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -2595,7 +2627,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a05-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2658,21 +2692,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.",
+                    "prompt": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Montante é capital mais juros acumulados.",
+                      "sampleResponse": "No regime simples, a taxa incide sobre o capital inicial. No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Montante é capital mais juros acumulados. Observe a função dos termos e as condições da situação."
+                      "explanation": "No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -2703,7 +2737,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a05-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2766,21 +2802,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.",
+                    "prompt": "Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Montante é capital mais juros acumulados.",
+                      "sampleResponse": "No regime simples, a taxa incide sobre o capital inicial. No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Montante é capital mais juros acumulados. Observe a função dos termos e as condições da situação."
+                      "explanation": "No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -2905,7 +2941,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2968,21 +3006,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.",
+                    "prompt": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Um aporte é dinheiro novo colocado na aplicação.",
+                      "sampleResponse": "O saldo atualizado vira base do período seguinte. O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Um aporte é dinheiro novo colocado na aplicação. Observe a função dos termos e as condições da situação."
+                      "explanation": "O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -3013,7 +3051,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3076,21 +3116,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.",
+                    "prompt": "Pense nesta pergunta: Quando os juros entram na base? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Um aporte é dinheiro novo colocado na aplicação.",
+                      "sampleResponse": "O saldo atualizado vira base do período seguinte. O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Um aporte é dinheiro novo colocado na aplicação. Observe a função dos termos e as condições da situação."
+                      "explanation": "O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -3215,7 +3255,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a06-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3278,21 +3320,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Amortização é devolução do principal.",
+                      "sampleResponse": "A soma das parcelas ajuda a conhecer o custo nominal total. A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Amortização é devolução do principal. Observe a função dos termos e as condições da situação."
+                      "explanation": "A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -3323,7 +3365,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a06-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3386,21 +3430,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Amortização é devolução do principal.",
+                      "sampleResponse": "A soma das parcelas ajuda a conhecer o custo nominal total. A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Amortização é devolução do principal. Observe a função dos termos e as condições da situação."
+                      "explanation": "A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -3525,7 +3569,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3588,21 +3634,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.",
+                    "prompt": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Rendimento nominal positivo não garante maior poder de compra.",
+                      "sampleResponse": "Inflação se refere ao nível geral de preços de um período. Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Rendimento nominal positivo não garante maior poder de compra. Observe a função dos termos e as condições da situação."
+                      "explanation": "Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -3633,7 +3679,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3696,21 +3744,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.",
+                    "prompt": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Rendimento nominal positivo não garante maior poder de compra.",
+                      "sampleResponse": "Inflação se refere ao nível geral de preços de um período. Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Rendimento nominal positivo não garante maior poder de compra. Observe a função dos termos e as condições da situação."
+                      "explanation": "Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -3835,7 +3883,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a07-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3898,21 +3948,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.",
+                    "prompt": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A Selic influencia juros, mas não fixa sozinha cada preço.",
+                      "sampleResponse": "O Copom define a meta da Selic no Banco Central. O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "A Selic influencia juros, mas não fixa sozinha cada preço. Observe a função dos termos e as condições da situação."
+                      "explanation": "O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -3943,7 +3993,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a07-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4006,21 +4058,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.",
+                    "prompt": "Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A Selic influencia juros, mas não fixa sozinha cada preço.",
+                      "sampleResponse": "O Copom define a meta da Selic no Banco Central. O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "A Selic influencia juros, mas não fixa sozinha cada preço. Observe a função dos termos e as condições da situação."
+                      "explanation": "O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -4145,7 +4197,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a07-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4208,21 +4262,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
+                    "prompt": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O PIB sozinho não mostra a distribuição da renda.",
+                      "sampleResponse": "O PIB se refere à produção de bens e serviços finais num território e período. O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "O PIB sozinho não mostra a distribuição da renda. Observe a função dos termos e as condições da situação."
+                      "explanation": "O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -4253,7 +4307,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a07-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4316,21 +4372,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
+                    "prompt": "Pense nesta pergunta: Produção não conta toda a história? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O PIB sozinho não mostra a distribuição da renda.",
+                      "sampleResponse": "O PIB se refere à produção de bens e serviços finais num território e período. O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "O PIB sozinho não mostra a distribuição da renda. Observe a função dos termos e as condições da situação."
+                      "explanation": "O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -4455,7 +4511,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a08-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4518,21 +4576,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.",
+                    "prompt": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Investir envolve condições e riscos que precisam ser conhecidos.",
+                      "sampleResponse": "Poupar é separar recursos para outro momento. Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Investir envolve condições e riscos que precisam ser conhecidos. Observe a função dos termos e as condições da situação."
+                      "explanation": "Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -4563,7 +4621,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a08-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4626,21 +4686,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.",
+                    "prompt": "Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Investir envolve condições e riscos que precisam ser conhecidos.",
+                      "sampleResponse": "Poupar é separar recursos para outro momento. Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Investir envolve condições e riscos que precisam ser conhecidos. Observe a função dos termos e as condições da situação."
+                      "explanation": "Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -4765,7 +4825,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4828,21 +4890,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.",
+                    "prompt": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Crédito, mercado e liquidez são fatores diferentes de risco.",
+                      "sampleResponse": "Liquidez envolve obter dinheiro no momento e nas condições necessários. Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Crédito, mercado e liquidez são fatores diferentes de risco. Observe a função dos termos e as condições da situação."
+                      "explanation": "Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -4873,7 +4935,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4936,21 +5000,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.",
+                    "prompt": "Pense nesta pergunta: Risco, retorno, prazo e liquidez? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Crédito, mercado e liquidez são fatores diferentes de risco.",
+                      "sampleResponse": "Liquidez envolve obter dinheiro no momento e nas condições necessários. Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Crédito, mercado e liquidez são fatores diferentes de risco. Observe a função dos termos e as condições da situação."
+                      "explanation": "Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -5075,7 +5139,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a09-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5138,21 +5204,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
+                    "prompt": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "No pós-fixado, a regra é conhecida e o resultado acompanha uma referência.",
+                      "sampleResponse": "Na renda fixa, a regra da remuneração é conhecida na contratação. Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "No pós-fixado, a regra é conhecida e o resultado acompanha uma referência. Observe a função dos termos e as condições da situação."
+                      "explanation": "Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -5183,7 +5249,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a09-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5246,21 +5314,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
+                    "prompt": "Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "No pós-fixado, a regra é conhecida e o resultado acompanha uma referência.",
+                      "sampleResponse": "Na renda fixa, a regra da remuneração é conhecida na contratação. Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "No pós-fixado, a regra é conhecida e o resultado acompanha uma referência. Observe a função dos termos e as condições da situação."
+                      "explanation": "Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -5385,7 +5453,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5448,21 +5518,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.",
+                    "prompt": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "100% do CDI significa acompanhar a referência contratada, não dobrar o capital.",
+                      "sampleResponse": "IPCA e IGP-M são índices de inflação com métodos diferentes. IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "100% do CDI significa acompanhar a referência contratada, não dobrar o capital. Observe a função dos termos e as condições da situação."
+                      "explanation": "IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -5493,7 +5563,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5556,21 +5628,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.",
+                    "prompt": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "100% do CDI significa acompanhar a referência contratada, não dobrar o capital.",
+                      "sampleResponse": "IPCA e IGP-M são índices de inflação com métodos diferentes. IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "100% do CDI significa acompanhar a referência contratada, não dobrar o capital. Observe a função dos termos e as condições da situação."
+                      "explanation": "IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -5695,7 +5767,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5758,21 +5832,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
+                    "prompt": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A data de aniversário influencia o crédito de rendimento da poupança.",
+                      "sampleResponse": "Poupar é uma ação; caderneta de poupança é um produto. Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "A data de aniversário influencia o crédito de rendimento da poupança. Observe a função dos termos e as condições da situação."
+                      "explanation": "Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -5803,7 +5877,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5866,21 +5942,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
+                    "prompt": "Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A data de aniversário influencia o crédito de rendimento da poupança.",
+                      "sampleResponse": "Poupar é uma ação; caderneta de poupança é um produto. Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "A data de aniversário influencia o crédito de rendimento da poupança. Observe a função dos termos e as condições da situação."
+                      "explanation": "Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -6005,7 +6081,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6068,21 +6146,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.",
+                    "prompt": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Os títulos podem ter regras e fluxos de pagamento diferentes.",
+                      "sampleResponse": "Em títulos públicos federais, o devedor é o Tesouro Nacional. Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Os títulos podem ter regras e fluxos de pagamento diferentes. Observe a função dos termos e as condições da situação."
+                      "explanation": "Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -6113,7 +6191,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6176,21 +6256,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.",
+                    "prompt": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Os títulos podem ter regras e fluxos de pagamento diferentes.",
+                      "sampleResponse": "Em títulos públicos federais, o devedor é o Tesouro Nacional. Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Os títulos podem ter regras e fluxos de pagamento diferentes. Observe a função dos termos e as condições da situação."
+                      "explanation": "Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -6315,7 +6395,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6378,21 +6460,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.",
+                    "prompt": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Debênture é dívida; ação é participação societária.",
+                      "sampleResponse": "CDB representa um empréstimo ao banco emissor. CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Debênture é dívida; ação é participação societária. Observe a função dos termos e as condições da situação."
+                      "explanation": "CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -6423,7 +6505,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6486,21 +6570,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.",
+                    "prompt": "Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Debênture é dívida; ação é participação societária.",
+                      "sampleResponse": "CDB representa um empréstimo ao banco emissor. CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Debênture é dívida; ação é participação societária. Observe a função dos termos e as condições da situação."
+                      "explanation": "CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -6623,7 +6707,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6686,21 +6772,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
+                    "prompt": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Créditos cobertos do mesmo conglomerado são considerados em conjunto.",
+                      "sampleResponse": "Cobertura depende de produto, instituição e regras. Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Créditos cobertos do mesmo conglomerado são considerados em conjunto. Observe a função dos termos e as condições da situação."
+                      "explanation": "Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -6731,7 +6817,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6794,21 +6882,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
+                    "prompt": "Pense nesta pergunta: Proteção tem cobertura e limite? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Créditos cobertos do mesmo conglomerado são considerados em conjunto.",
+                      "sampleResponse": "Cobertura depende de produto, instituição e regras. Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Créditos cobertos do mesmo conglomerado são considerados em conjunto. Observe a função dos termos e as condições da situação."
+                      "explanation": "Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -6933,7 +7021,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6996,21 +7086,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.",
+                    "prompt": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Retorno considera variação de preço e distribuições, quando houver.",
+                      "sampleResponse": "Uma ação representa participação numa empresa. Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Retorno considera variação de preço e distribuições, quando houver. Observe a função dos termos e as condições da situação."
+                      "explanation": "Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -7041,7 +7131,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7104,21 +7196,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.",
+                    "prompt": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Retorno considera variação de preço e distribuições, quando houver.",
+                      "sampleResponse": "Uma ação representa participação numa empresa. Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Retorno considera variação de preço e distribuições, quando houver. Observe a função dos termos e as condições da situação."
+                      "explanation": "Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -7243,7 +7335,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7306,21 +7400,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.",
+                    "prompt": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "É preciso conhecer os ativos de um fundo, não apenas seu nome.",
+                      "sampleResponse": "B3 é a instituição; Ibovespa é um índice. B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "É preciso conhecer os ativos de um fundo, não apenas seu nome. Observe a função dos termos e as condições da situação."
+                      "explanation": "B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -7351,7 +7445,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7414,21 +7510,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.",
+                    "prompt": "Pense nesta pergunta: Bolsa, índices e diferentes fundos? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "É preciso conhecer os ativos de um fundo, não apenas seu nome.",
+                      "sampleResponse": "B3 é a instituição; Ibovespa é um índice. B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "É preciso conhecer os ativos de um fundo, não apenas seu nome. Observe a função dos termos e as condições da situação."
+                      "explanation": "B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -7553,7 +7649,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a13-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7616,21 +7714,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.",
+                    "prompt": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Uma pressão por segredo ou código de segurança exige interromper e verificar.",
+                      "sampleResponse": "Custo completo inclui condições como frete e recorrência. Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Uma pressão por segredo ou código de segurança exige interromper e verificar. Observe a função dos termos e as condições da situação."
+                      "explanation": "Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -7661,7 +7759,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a13-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7724,21 +7824,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.",
+                    "prompt": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Uma pressão por segredo ou código de segurança exige interromper e verificar.",
+                      "sampleResponse": "Custo completo inclui condições como frete e recorrência. Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "Uma pressão por segredo ou código de segurança exige interromper e verificar. Observe a função dos termos e as condições da situação."
+                      "explanation": "Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -7863,7 +7963,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a13-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7926,21 +8028,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.",
+                    "prompt": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "É útil rever o conceito e tentar outra situação depois de um erro.",
+                      "sampleResponse": "A operação deve responder ao que a pergunta pede. A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "É útil rever o conceito e tentar outra situação depois de um erro. Observe a função dos termos e as condições da situação."
+                      "explanation": "A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -7971,7 +8073,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a13-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8034,21 +8138,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.",
+                    "prompt": "Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "É útil rever o conceito e tentar outra situação depois de um erro.",
+                      "sampleResponse": "A operação deve responder ao que a pergunta pede. A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
-                      "explanation": "É útil rever o conceito e tentar outra situação depois de um erro. Observe a função dos termos e as condições da situação."
+                      "explanation": "A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação."
                     }
                   }
                 },
@@ -8171,7 +8275,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8238,7 +8344,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8279,7 +8385,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8346,7 +8454,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8479,7 +8587,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8546,7 +8656,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8587,7 +8697,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8654,7 +8766,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8787,7 +8899,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8854,7 +8968,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8895,7 +9009,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8962,7 +9078,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9095,7 +9211,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9162,7 +9280,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9203,7 +9321,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9270,7 +9390,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9403,7 +9523,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9470,7 +9592,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9511,7 +9633,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9578,7 +9702,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9711,7 +9835,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9778,7 +9904,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9819,7 +9945,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9886,7 +10014,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10019,7 +10147,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10086,7 +10216,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10127,7 +10257,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10194,7 +10326,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10327,7 +10459,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10394,7 +10528,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10435,7 +10569,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10502,7 +10638,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10635,7 +10771,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10702,7 +10840,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10743,7 +10881,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10810,7 +10950,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10943,7 +11083,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11010,7 +11152,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11051,7 +11193,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11118,7 +11262,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11251,7 +11395,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11318,7 +11464,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11359,7 +11505,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11426,7 +11574,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11559,7 +11707,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11626,7 +11776,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11667,7 +11817,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11734,7 +11886,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11869,7 +12021,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11936,7 +12090,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11976,7 +12130,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12043,7 +12199,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -12177,7 +12333,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12244,7 +12402,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -12284,7 +12442,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-inventor-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12351,7 +12511,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Explique como pensou. Você pode falar ou escrever.",
                       "maxLength": 4000
                     },
                     "solution": {

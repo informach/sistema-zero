@@ -117,7 +117,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a01-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -184,7 +186,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -225,7 +227,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a01-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Para que existe dinheiro?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -292,7 +296,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -427,7 +431,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -494,7 +500,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -535,7 +541,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -602,7 +610,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -737,7 +745,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a02-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -804,7 +814,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -845,7 +855,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a02-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que importa nesta escolha?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -912,7 +924,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -1047,7 +1059,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1167,7 +1181,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a02-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Entradas, saídas e saldo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1379,7 +1395,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1499,7 +1517,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1713,7 +1733,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a03-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1833,7 +1855,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a03-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quanto falta e em quanto tempo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2047,7 +2071,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a04-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2167,7 +2193,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a04-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parte de qual total?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2381,7 +2409,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a04-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2479,7 +2509,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a04-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Desconto, aumento e nova base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2671,7 +2703,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a05-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2769,7 +2803,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a05-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O valor inicial como referência” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2961,7 +2997,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3059,7 +3097,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a05-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quando os juros entram na base” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3251,7 +3291,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a06-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3314,19 +3356,19 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas.",
+                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta."
                     }
@@ -3359,7 +3401,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a06-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Uma parcela faz parte de um compromisso” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3422,19 +3466,19 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
+                    "prompt": "Uma compra tem custo total menor à vista, mas usaria um recurso necessário a uma despesa essencial amanhã. Qual dado ainda precisa entrar na decisão?\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas.",
+                      "sampleResponse": "A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta."
                     }
@@ -3561,7 +3605,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3659,7 +3705,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3851,7 +3899,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a07-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -3918,7 +3968,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -3959,7 +4009,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a07-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “A taxa de referência e o Copom” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4026,7 +4078,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4161,7 +4213,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a07-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4228,7 +4282,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4269,7 +4323,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a07-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Produção não conta toda a história” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4336,7 +4392,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4471,7 +4527,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a08-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4538,7 +4596,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4579,7 +4637,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a08-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Guardar, investir e ter um objetivo” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4646,7 +4706,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4781,7 +4841,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4848,7 +4910,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -4889,7 +4951,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -4956,7 +5020,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -5091,7 +5155,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a09-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5158,7 +5224,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -5199,7 +5265,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a09-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O que fica combinado na renda fixa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5266,7 +5334,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -5401,7 +5469,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5521,7 +5591,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5735,7 +5807,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5802,7 +5876,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -5843,7 +5917,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -5910,7 +5986,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6045,7 +6121,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6112,7 +6190,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6153,7 +6231,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6220,7 +6300,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6355,7 +6435,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6422,7 +6504,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6463,7 +6545,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6530,7 +6614,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6663,7 +6747,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6730,7 +6816,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6771,7 +6857,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -6838,7 +6926,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -6973,7 +7061,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7093,7 +7183,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7307,7 +7399,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7374,7 +7468,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7415,7 +7509,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7482,7 +7578,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -7617,7 +7713,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a13-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ganhar reais e ganhar poder de compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7715,7 +7813,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a13-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ganhar reais e ganhar poder de compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7907,7 +8007,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a13-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar valores em datas diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -7970,19 +8072,19 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
+                    "prompt": "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A taxa e as datas de cada fluxo, com uma data de referência.",
+                      "sampleResponse": "A taxa e as datas de cada fluxo, com uma data de referência. A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas."
                     }
@@ -8015,7 +8117,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a13-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar valores em datas diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8078,19 +8182,19 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?\n\nNa situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
+                    "prompt": "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?\n\nJustifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A taxa e as datas de cada fluxo, com uma data de referência.",
+                      "sampleResponse": "A taxa e as datas de cada fluxo, com uma data de referência. A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas.",
                       "rubric": [
-                        "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-                        "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-                        "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+                        "Relacionar a decisão aos dados apresentados.",
+                        "Explicar a regra ou função que sustenta a escolha.",
+                        "Aceitar fala ou demonstração com apoio para registrar."
                       ],
                       "explanation": "A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas."
                     }
@@ -8217,7 +8321,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a14-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8284,7 +8390,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8325,7 +8431,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a14-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Ofertas, pressão e proteção dos dados” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8392,7 +8500,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8527,7 +8635,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a14-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8594,7 +8704,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8635,7 +8745,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a14-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Como pensar e conferir suas respostas” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8702,7 +8814,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8835,7 +8947,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -8902,7 +9016,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -8943,7 +9057,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a01-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Dinheiro, conta, Pix e instituições” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9010,7 +9126,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9143,7 +9259,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9210,7 +9328,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9251,7 +9369,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a09-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “CDI, IPCA e comparações de rendimento” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9318,7 +9438,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9451,7 +9571,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9518,7 +9640,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9559,7 +9681,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Poupar é uma ação; poupança é um produto” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9626,7 +9750,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9759,7 +9883,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9826,7 +9952,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -9867,7 +9993,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -9934,7 +10062,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10067,7 +10195,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10134,7 +10264,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10175,7 +10305,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10242,7 +10374,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10375,7 +10507,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10442,7 +10576,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10483,7 +10617,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a10-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Os títulos do Tesouro e seus objetivos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10550,7 +10686,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10683,7 +10819,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10750,7 +10888,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10791,7 +10929,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -10858,7 +10998,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -10991,7 +11131,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11058,7 +11200,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11099,7 +11241,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Quem recebe o empréstimo?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11166,7 +11310,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11299,7 +11443,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11366,7 +11512,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11407,7 +11553,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a11-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Proteção tem cobertura e limite” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11474,7 +11622,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11607,7 +11755,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11674,7 +11824,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11715,7 +11865,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11782,7 +11934,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -11915,7 +12067,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -11982,7 +12136,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -12023,7 +12177,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Bolsa, índices e diferentes fundos” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12090,7 +12246,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -12223,7 +12379,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12290,7 +12448,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {
@@ -12331,7 +12489,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-visionario-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -12398,7 +12558,7 @@
                     "hints": [],
                     "kind": "justification",
                     "config": {
-                      "answerLabel": "Conte ou mostre sua ideia. Você pode ditar para alguém registrar.",
+                      "answerLabel": "Justifique com os dados e as condições do caso.",
                       "maxLength": 4000
                     },
                     "solution": {

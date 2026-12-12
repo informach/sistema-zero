@@ -273,7 +273,7 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
                     <img
                       src={creation.coverImageUrl}
                       alt=""
-                      className="size-full object-contain"
+                      className="size-full object-cover"
                       data-miniatura="imagem"
                     />
                   ) : (
@@ -326,7 +326,7 @@ function DesenhoFerramentas() {
       {(['pinta', 'molda', 'estudio-completo', 'pensa'] as const).map((id) => {
         // Marco C (C7): a imagem aprovada de cada ferramenta no ladrilho branco.
         return (
-          <span key={id} className="fx-peca size-20">
+          <span key={id} className="fx-peca fx-peca--plana size-20">
             <ToolArt tool={id} className="size-12" />
           </span>
         )

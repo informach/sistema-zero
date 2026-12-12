@@ -1,5 +1,9 @@
 # Um mundo de descobertas matemáticas
 
+<!-- matematica-staging:start -->
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/12db53a6-418b-4c4c-8176-1b65d19618ba) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/48c71547-8572-463f-a22e-f02e856d232d) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+<!-- matematica-staging:end -->
+
 Faísca · 5–6 anos
 
 Formação de base; sem prova oficial correspondente por escolaridade usual.

@@ -653,38 +653,38 @@
         {
           "key": "olitef-explorador-intermediario-autoral-metas-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
-          "correctAnswer": 3,
+          "prompt": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
+          "correctAnswer": "3 Faltam 6; 2 rodadas não bastam e 3 atingem a meta.",
           "explanation": "Faltam 6; 2 rodadas não bastam e 3 atingem a meta.",
-          "family": "explicar-aplicacao-metas-intermediario",
+          "family": "explicar-aplicacao-meta-prazo-aporte",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-13480e461e2efc70576e",
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
             "feedback": "zappy-educacao-financeira-9687eba4949840d3666f"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta.",
-            "Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo."
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-intermediario-autoral-metas-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta.",
-              "voiceKey": "zappy-educacao-financeira-7e74e784f6f34395b03c",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-metas-q2-etapa-2",
-              "instruction": "Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
-              "voiceKey": "zappy-educacao-financeira-c01f8488c690651ce3c2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -882,53 +882,40 @@
           ]
         },
         {
-          "responseType": "choice",
-          "prompt": "Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mudou?",
-          "options": [
-            "A compra final custa 2.",
-            "Na primeira mudança saíram 8; na segunda entraram 10.",
-            "Na primeira mudança saíram 2; na segunda entraram 2."
-          ],
-          "correctAnswer": "Na primeira mudança saíram 2; na segunda entraram 2.",
-          "explanation": "Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
-          "family": "etiquetas-variacao-1",
           "key": "olitef-explorador-intermediario-autoral-descontos-q2",
-          "feedbackByChoice": {
-            "A compra final custa 2.": "Reveja esta relação: Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
-            "Na primeira mudança saíram 8; na segunda entraram 10.": "Reveja esta relação: Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
-            "Na primeira mudança saíram 2; na segunda entraram 2.": "Isso. Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final."
-          },
-          "promptAudioText": "Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mudou?",
+          "responseType": "justification",
+          "prompt": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
+          "correctAnswer": "Na primeira mudança saíram 2; na segunda entraram 2. Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
+          "explanation": "Compare cada etiqueta com a imediatamente anterior; o valor que muda não é o preço final.",
+          "family": "explicar-aplicacao-etiquetas-variacao-0",
+          "rubric": [
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
+          ],
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-b5f4bbfacc3c6095f5e8",
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
             "feedback": "zappy-educacao-financeira-27e0985d05cfd1cc3c55"
           },
           "spokenInstructionChunks": [
-            "Um preço cai de 10 para 8.",
-            "Depois volta para 10.",
-            "Qual grupo representa o que mudou?"
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-intermediario-autoral-descontos-q2-etapa-1",
-              "instruction": "Um preço cai de 10 para 8.",
-              "voiceKey": "zappy-educacao-financeira-fa60846b2ffc859e6fcd",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-descontos-q2-etapa-2",
-              "instruction": "Depois volta para 10.",
-              "voiceKey": "zappy-educacao-financeira-89b5ebddbb2d55c0431a",
-              "keepPreviousDataVisible": true,
-              "requiresWrittenResponse": false
-            },
-            {
-              "key": "olitef-explorador-intermediario-autoral-descontos-q2-etapa-3",
-              "instruction": "Qual grupo representa o que mudou?",
-              "voiceKey": "zappy-educacao-financeira-f072eaec679c82a682e2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -959,106 +946,93 @@
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
-          "responseType": "choice",
-          "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-          "options": [
-            "As duas usaram sempre a mesma base.",
-            "A usou 100 como base; B usou o novo saldo 110.",
-            "B só mudou porque recebeu um depósito adicional informado."
-          ],
-          "correctAnswer": "A usou 100 como base; B usou o novo saldo 110.",
-          "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-          "family": "juros-tabelas-0",
           "key": "olitef-explorador-intermediario-autoral-juros-simples-q1",
-          "feedbackByChoice": {
-            "As duas usaram sempre a mesma base.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "A usou 100 como base; B usou o novo saldo 110.": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "B só mudou porque recebeu um depósito adicional informado.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-          },
-          "promptAudioText": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+          "responseType": "choice",
+          "prompt": "No combinado de brincadeira, a regra acrescenta sempre 1 ficha por rodada, sem novos depósitos. A tabela mostra 10→11→12. O que ficou igual?",
+          "options": [
+            "Entraram 1 ficha em cada rodada.",
+            "O total de fichas ficou parado.",
+            "O segundo acréscimo dobrou em relação ao primeiro."
+          ],
+          "correctAnswer": "Entraram 1 ficha em cada rodada.",
+          "explanation": "Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
+          "family": "juros-simples-inicial",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "No combinado de brincadeira, a regra acrescenta sempre 1 ficha por rodada, sem novos depósitos. A tabela mostra 10→11→12. O que ficou igual?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
-            "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
+            "instruction": "zappy-educacao-financeira-9a42901485b72055a0cf",
+            "feedback": "zappy-educacao-financeira-e290a11b7b17efc5ac55"
+          },
+          "feedbackByChoice": {
+            "Entraram 1 ficha em cada rodada.": "Isso. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
+            "O total de fichas ficou parado.": "Compare os movimentos. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
+            "O segundo acréscimo dobrou em relação ao primeiro.": "Compare os movimentos. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta."
           },
           "spokenInstructionChunks": [
-            "A tabela A mostra 100→110→120.",
-            "A tabela B mostra 100→110→121.",
-            "Para explicar a segunda passagem, qual informação é relevante?"
+            "No combinado de brincadeira, a regra acrescenta sempre 1 ficha por rodada, sem novos depósitos.",
+            "A tabela mostra 10→11→12.",
+            "O que ficou igual?"
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-intermediario-autoral-juros-simples-q1-etapa-1",
-              "instruction": "A tabela A mostra 100→110→120.",
-              "voiceKey": "zappy-educacao-financeira-e4e8108142b04e6c20b2",
+              "instruction": "No combinado de brincadeira, a regra acrescenta sempre 1 ficha por rodada, sem novos depósitos.",
+              "voiceKey": "zappy-educacao-financeira-6ba5b72d58c8c1cb2033",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-juros-simples-q1-etapa-2",
-              "instruction": "A tabela B mostra 100→110→121.",
-              "voiceKey": "zappy-educacao-financeira-24920c7ed30e923f78bd",
+              "instruction": "A tabela mostra 10→11→12.",
+              "voiceKey": "zappy-educacao-financeira-8f679487706c1cb1e6e5",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-juros-simples-q1-etapa-3",
-              "instruction": "Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-105039246784813fbaa4",
+              "instruction": "O que ficou igual?",
+              "voiceKey": "zappy-educacao-financeira-819956d19e810d31d6b7",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
           ]
         },
         {
-          "responseType": "choice",
-          "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-          "options": [
-            "B só mudou porque recebeu um depósito adicional informado.",
-            "As duas usaram sempre a mesma base.",
-            "A usou 100 como base; B usou o novo saldo 110."
-          ],
-          "correctAnswer": "A usou 100 como base; B usou o novo saldo 110.",
-          "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-          "family": "juros-tabelas-1",
           "key": "olitef-explorador-intermediario-autoral-juros-simples-q2",
-          "feedbackByChoice": {
-            "B só mudou porque recebeu um depósito adicional informado.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "As duas usaram sempre a mesma base.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "A usou 100 como base; B usou o novo saldo 110.": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-          },
-          "promptAudioText": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+          "responseType": "justification",
+          "prompt": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
+          "correctAnswer": "Entraram 1 ficha em cada rodada. Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
+          "explanation": "Compare os dois movimentos: a quantidade acrescentada se repete; o total aumenta.",
+          "family": "explicar-aplicacao-juros-simples-inicial",
+          "rubric": [
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
+          ],
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
-            "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-e290a11b7b17efc5ac55"
           },
           "spokenInstructionChunks": [
-            "A tabela A mostra 100→110→120.",
-            "A tabela B mostra 100→110→121.",
-            "Para explicar a segunda passagem, qual informação é relevante?"
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-intermediario-autoral-juros-simples-q2-etapa-1",
-              "instruction": "A tabela A mostra 100→110→120.",
-              "voiceKey": "zappy-educacao-financeira-e4e8108142b04e6c20b2",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-juros-simples-q2-etapa-2",
-              "instruction": "A tabela B mostra 100→110→121.",
-              "voiceKey": "zappy-educacao-financeira-24920c7ed30e923f78bd",
-              "keepPreviousDataVisible": true,
-              "requiresWrittenResponse": false
-            },
-            {
-              "key": "olitef-explorador-intermediario-autoral-juros-simples-q2-etapa-3",
-              "instruction": "Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-105039246784813fbaa4",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1089,106 +1063,93 @@
       "supports": "Manter o exemplo visível, apresentar pequenas sequências e pedir uma previsão ou escolha. Oferecer leitura compartilhada e aceitar resposta oral sem tomar ortografia como medida financeira.",
       "questions": [
         {
-          "responseType": "choice",
-          "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-          "options": [
-            "As duas usaram sempre a mesma base.",
-            "A usou 100 como base; B usou o novo saldo 110.",
-            "B só mudou porque recebeu um depósito adicional informado."
-          ],
-          "correctAnswer": "A usou 100 como base; B usou o novo saldo 110.",
-          "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-          "family": "juros-tabelas-0",
           "key": "olitef-explorador-intermediario-autoral-juros-compostos-q1",
-          "feedbackByChoice": {
-            "As duas usaram sempre a mesma base.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "A usou 100 como base; B usou o novo saldo 110.": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "B só mudou porque recebeu um depósito adicional informado.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-          },
-          "promptAudioText": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+          "responseType": "choice",
+          "prompt": "Em A entram sempre 2 fichas por rodada: 2→4→6. Em B o grupo dobra: 2→4→8. O que explica a diferença na segunda mudança?",
+          "options": [
+            "A acrescenta 2; em B o acréscimo passa de 2 para 4.",
+            "Os dois acrescentam sempre 2.",
+            "A diferença prova um depósito extra que não foi informado."
+          ],
+          "correctAnswer": "A acrescenta 2; em B o acréscimo passa de 2 para 4.",
+          "explanation": "A regra de A mantém o acréscimo. B usa o grupo novo: depois de 4, acrescenta outras 4 para dobrar.",
+          "family": "juros-compostos-inicial",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Em A entram sempre 2 fichas por rodada: 2→4→6. Em B o grupo dobra: 2→4→8. O que explica a diferença na segunda mudança?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
-            "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
+            "instruction": "zappy-educacao-financeira-ca93061b8b9aabf77ce8",
+            "feedback": "zappy-educacao-financeira-57484b0bd8eb6a31a6d1"
+          },
+          "feedbackByChoice": {
+            "A acrescenta 2; em B o acréscimo passa de 2 para 4.": "Isso. A regra de A mantém o acréscimo. B usa o grupo novo: depois de 4, acrescenta outras 4 para dobrar.",
+            "Os dois acrescentam sempre 2.": "Compare os movimentos. A regra de A mantém o acréscimo. B usa o grupo novo: depois de 4, acrescenta outras 4 para dobrar.",
+            "A diferença prova um depósito extra que não foi informado.": "Compare os movimentos. A regra de A mantém o acréscimo. B usa o grupo novo: depois de 4, acrescenta outras 4 para dobrar."
           },
           "spokenInstructionChunks": [
-            "A tabela A mostra 100→110→120.",
-            "A tabela B mostra 100→110→121.",
-            "Para explicar a segunda passagem, qual informação é relevante?"
+            "Em A entram sempre 2 fichas por rodada: 2→4→6.",
+            "Em B o grupo dobra: 2→4→8.",
+            "O que explica a diferença na segunda mudança?"
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-intermediario-autoral-juros-compostos-q1-etapa-1",
-              "instruction": "A tabela A mostra 100→110→120.",
-              "voiceKey": "zappy-educacao-financeira-e4e8108142b04e6c20b2",
+              "instruction": "Em A entram sempre 2 fichas por rodada: 2→4→6.",
+              "voiceKey": "zappy-educacao-financeira-5fa3f0268ee8d151381e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-juros-compostos-q1-etapa-2",
-              "instruction": "A tabela B mostra 100→110→121.",
-              "voiceKey": "zappy-educacao-financeira-24920c7ed30e923f78bd",
+              "instruction": "Em B o grupo dobra: 2→4→8.",
+              "voiceKey": "zappy-educacao-financeira-216d8da82307506c8399",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-juros-compostos-q1-etapa-3",
-              "instruction": "Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-105039246784813fbaa4",
+              "instruction": "O que explica a diferença na segunda mudança?",
+              "voiceKey": "zappy-educacao-financeira-233f10bd78ff544ae466",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
           ]
         },
         {
-          "responseType": "choice",
-          "prompt": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
-          "options": [
-            "A usou 100 como base; B usou o novo saldo 110.",
-            "As duas usaram sempre a mesma base.",
-            "B só mudou porque recebeu um depósito adicional informado."
-          ],
-          "correctAnswer": "A usou 100 como base; B usou o novo saldo 110.",
-          "explanation": "Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-          "family": "juros-tabelas-1",
           "key": "olitef-explorador-intermediario-autoral-juros-compostos-q2",
-          "feedbackByChoice": {
-            "A usou 100 como base; B usou o novo saldo 110.": "Isso. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "As duas usaram sempre a mesma base.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.",
-            "B só mudou porque recebeu um depósito adicional informado.": "Reveja esta relação: Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo."
-          },
-          "promptAudioText": "A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?",
+          "responseType": "justification",
+          "prompt": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
+          "correctAnswer": "A acrescenta 2; em B o acréscimo passa de 2 para 4. A regra de A mantém o acréscimo. B usa o grupo novo: depois de 4, acrescenta outras 4 para dobrar.",
+          "explanation": "A regra de A mantém o acréscimo. B usa o grupo novo: depois de 4, acrescenta outras 4 para dobrar.",
+          "family": "explicar-aplicacao-juros-compostos-inicial",
+          "rubric": [
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
+          ],
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-aaefaddbf9c4ec00e41a",
-            "feedback": "zappy-educacao-financeira-e1a663932274b7ee106f"
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-57484b0bd8eb6a31a6d1"
           },
           "spokenInstructionChunks": [
-            "A tabela A mostra 100→110→120.",
-            "A tabela B mostra 100→110→121.",
-            "Para explicar a segunda passagem, qual informação é relevante?"
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-intermediario-autoral-juros-compostos-q2-etapa-1",
-              "instruction": "A tabela A mostra 100→110→120.",
-              "voiceKey": "zappy-educacao-financeira-e4e8108142b04e6c20b2",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-juros-compostos-q2-etapa-2",
-              "instruction": "A tabela B mostra 100→110→121.",
-              "voiceKey": "zappy-educacao-financeira-24920c7ed30e923f78bd",
-              "keepPreviousDataVisible": true,
-              "requiresWrittenResponse": false
-            },
-            {
-              "key": "olitef-explorador-intermediario-autoral-juros-compostos-q2-etapa-3",
-              "instruction": "Para explicar a segunda passagem, qual informação é relevante?",
-              "voiceKey": "zappy-educacao-financeira-105039246784813fbaa4",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1256,37 +1217,40 @@
           ]
         },
         {
-          "responseType": "numeric",
-          "prompt": "Um item custa 6 reais à vista ou 3 parcelas de 3. Qual é o custo adicional nominal do parcelamento?",
-          "correctAnswer": 3,
-          "unit": "reais",
-          "explanation": "Total parcelado 9; subtraia 6. A conta não determina a taxa efetiva mensal.",
-          "family": "credito-total",
-          "tolerance": 0.005,
           "key": "olitef-explorador-intermediario-autoral-credito-q2",
-          "promptAudioText": "Um item custa 6 reais à vista ou 3 parcelas de 3. Qual é o custo adicional nominal do parcelamento?",
+          "responseType": "justification",
+          "prompt": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
+          "correctAnswer": "3 Total parcelado 9; subtraia 6. A conta não determina a taxa efetiva mensal.",
+          "explanation": "Total parcelado 9; subtraia 6. A conta não determina a taxa efetiva mensal.",
+          "family": "explicar-aplicacao-credito-total",
+          "rubric": [
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
+          ],
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-10acb65d09813c804daa",
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
             "feedback": "zappy-educacao-financeira-b54362a22e708b19933c"
           },
           "spokenInstructionChunks": [
-            "Um item custa 6 reais à vista ou 3 parcelas de 3.",
-            "Qual é o custo adicional nominal do parcelamento?"
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-intermediario-autoral-credito-q2-etapa-1",
-              "instruction": "Um item custa 6 reais à vista ou 3 parcelas de 3.",
-              "voiceKey": "zappy-educacao-financeira-e7bade7376506bd8999a",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-credito-q2-etapa-2",
-              "instruction": "Qual é o custo adicional nominal do parcelamento?",
-              "voiceKey": "zappy-educacao-financeira-baa9a5fb22cb30fc0680",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1370,53 +1334,40 @@
           ]
         },
         {
-          "responseType": "choice",
-          "prompt": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
-          "options": [
-            "A quantidade de fichas aumentou.",
-            "O poder de compra das 10 fichas diminuiu.",
-            "A cesta ficou necessariamente mais barata."
-          ],
-          "correctAnswer": "O poder de compra das 10 fichas diminuiu.",
-          "explanation": "As mesmas fichas compram menos itens equivalentes.",
-          "family": "poder-compra-concreto-1",
           "key": "olitef-explorador-intermediario-autoral-inflacao-q2",
-          "feedbackByChoice": {
-            "A quantidade de fichas aumentou.": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes.",
-            "O poder de compra das 10 fichas diminuiu.": "Isso. As mesmas fichas compram menos itens equivalentes.",
-            "A cesta ficou necessariamente mais barata.": "Reveja esta relação: As mesmas fichas compram menos itens equivalentes."
-          },
-          "promptAudioText": "Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?",
+          "responseType": "justification",
+          "prompt": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
+          "correctAnswer": "O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.",
+          "explanation": "As mesmas fichas compram menos itens equivalentes.",
+          "family": "explicar-aplicacao-poder-compra-concreto-0",
+          "rubric": [
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
+          ],
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4f4577521000de1c0224",
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
             "feedback": "zappy-educacao-financeira-53561614314633ff395f"
           },
           "spokenInstructionChunks": [
-            "Antes,10 fichas compravam 5 itens.",
-            "Agora compram apenas 2 dos mesmos itens.",
-            "O que mudou nesta comparação?"
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-intermediario-autoral-inflacao-q2-etapa-1",
-              "instruction": "Antes,10 fichas compravam 5 itens.",
-              "voiceKey": "zappy-educacao-financeira-15c046b7d4cdcf57d257",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-inflacao-q2-etapa-2",
-              "instruction": "Agora compram apenas 2 dos mesmos itens.",
-              "voiceKey": "zappy-educacao-financeira-0259d232589fdb31388d",
-              "keepPreviousDataVisible": true,
-              "requiresWrittenResponse": false
-            },
-            {
-              "key": "olitef-explorador-intermediario-autoral-inflacao-q2-etapa-3",
-              "instruction": "O que mudou nesta comparação?",
-              "voiceKey": "zappy-educacao-financeira-346d1cf1a3cbe7541a0e",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2712,53 +2663,40 @@
           ]
         },
         {
-          "responseType": "choice",
-          "prompt": "O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual frase respeita as duas possibilidades?",
-          "options": [
-            "Na próxima vez sempre será maior.",
-            "É impossível que uma participação perca valor.",
-            "O valor pode diminuir ou aumentar."
-          ],
-          "correctAnswer": "O valor pode diminuir ou aumentar.",
-          "explanation": "As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
-          "family": "participacao-oscilacao-1",
           "key": "olitef-explorador-intermediario-autoral-acoes-q2",
-          "feedbackByChoice": {
-            "Na próxima vez sempre será maior.": "Reveja esta relação: As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
-            "É impossível que uma participação perca valor.": "Reveja esta relação: As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
-            "O valor pode diminuir ou aumentar.": "Isso. As duas trajetórias são possíveis; nenhuma promete o próximo resultado."
-          },
-          "promptAudioText": "O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual frase respeita as duas possibilidades?",
+          "responseType": "justification",
+          "prompt": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
+          "correctAnswer": "O valor pode diminuir ou aumentar. As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
+          "explanation": "As duas trajetórias são possíveis; nenhuma promete o próximo resultado.",
+          "family": "explicar-aplicacao-participacao-oscilacao-0",
+          "rubric": [
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
+          ],
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-ef53eeb0f2d005a060d6",
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
             "feedback": "zappy-educacao-financeira-519ec21b573fb6ea4869"
           },
           "spokenInstructionChunks": [
-            "O cartão de uma participação valia 5.",
-            "Depois pode aparecer com 4 ou 6.",
-            "Qual frase respeita as duas possibilidades?"
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
           ],
           "didacticSequence": [
             {
               "key": "olitef-explorador-intermediario-autoral-acoes-q2-etapa-1",
-              "instruction": "O cartão de uma participação valia 5.",
-              "voiceKey": "zappy-educacao-financeira-6ea63d7e8a25e1cb8ac4",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-intermediario-autoral-acoes-q2-etapa-2",
-              "instruction": "Depois pode aparecer com 4 ou 6.",
-              "voiceKey": "zappy-educacao-financeira-f66428583890b349ad8e",
-              "keepPreviousDataVisible": true,
-              "requiresWrittenResponse": false
-            },
-            {
-              "key": "olitef-explorador-intermediario-autoral-acoes-q2-etapa-3",
-              "instruction": "Qual frase respeita as duas possibilidades?",
-              "voiceKey": "zappy-educacao-financeira-5bb333e097f9b9c827d5",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }

@@ -703,6 +703,21 @@ export function TrackEditor({
                                 </span>
                                 <div className="min-w-0 flex-1">
                                   <p className="font-bold">{item.title}</p>
+                                  {item.kind === 'library' ? (
+                                    <Link
+                                      className="text-sm font-bold text-primary underline"
+                                      href={`/admin/bibliotecas/biblioteca/${item.id}/testar`}
+                                    >
+                                      Testar atividades da biblioteca
+                                    </Link>
+                                  ) : item.kind === 'course' ? (
+                                    <Link
+                                      className="text-sm font-bold text-primary underline"
+                                      href={`/admin/membros/cursos/${item.id}`}
+                                    >
+                                      Abrir curso e aulas
+                                    </Link>
+                                  ) : null}
                                   <p className="text-sm text-muted-foreground">
                                     {itemMeta(item, bands)}
                                   </p>

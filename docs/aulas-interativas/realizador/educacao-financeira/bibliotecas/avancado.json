@@ -975,30 +975,30 @@
         {
           "key": "olitef-realizador-avancado-autoral-credito-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
-          "correctAnswer": "A disponibilidade para a despesa e as condições completas das alternativas.",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
+          "correctAnswer": "A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
           "explanation": "Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.",
-          "family": "explicar-aplicacao-credito-avancado",
+          "family": "explicar-aplicacao-credito-restricao",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d37d26f674f26202a2ba",
+            "instruction": "zappy-educacao-financeira-6628776d51b0badc575b",
             "feedback": "zappy-educacao-financeira-bd01fc0973de4de921e2"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-avancado-autoral-credito-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
-              "voiceKey": "zappy-educacao-financeira-d37d26f674f26202a2ba",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
+              "voiceKey": "zappy-educacao-financeira-6628776d51b0badc575b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2364,30 +2364,30 @@
         {
           "key": "olitef-realizador-avancado-autoral-valor-tempo-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
-          "correctAnswer": "A taxa e as datas de cada fluxo, com uma data de referência.",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
+          "correctAnswer": "A taxa e as datas de cada fluxo, com uma data de referência. A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas.",
           "explanation": "A equivalência exige levar cada fluxo à mesma data sob hipóteses explícitas.",
-          "family": "explicar-aplicacao-valor-tempo-avancado",
+          "family": "explicar-aplicacao-fluxos-condicoes",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-f3e1902867ad7667a60e",
+            "instruction": "zappy-educacao-financeira-6628776d51b0badc575b",
             "feedback": "zappy-educacao-financeira-f6c6f501b3db1ec1ec06"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-avancado-autoral-valor-tempo-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
-              "voiceKey": "zappy-educacao-financeira-f3e1902867ad7667a60e",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.",
+              "voiceKey": "zappy-educacao-financeira-6628776d51b0badc575b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }

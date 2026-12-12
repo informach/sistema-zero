@@ -153,6 +153,8 @@ export function EditarPerfilBotao({
 
 const PILULA =
   'inline-flex min-h-8 items-center rounded-full bg-background px-3 py-1 font-extrabold text-sm'
+/** A cor do texto da pílula: escura sobre o fundo claro (também no topo colorido da Faísca). */
+const TINTA = 'text-(--sz-ink)'
 
 /** A pílula da posição no ranking do mês, ou o porquê de não haver posição. */
 export function RankingPill({
@@ -164,7 +166,7 @@ export function RankingPill({
 }) {
   if (ranking)
     return (
-      <Link href="/ranking" className={`${PILULA} hover:underline`}>
+      <Link href="/ranking" className={`${PILULA} ${TINTA} hover:underline`}>
         {ranking.position}º no ranking do mês
       </Link>
     )
@@ -172,13 +174,13 @@ export function RankingPill({
     return <span className={`${PILULA} text-muted-foreground`}>Posição indisponível agora</span>
   // Fora do acesso desta conta (lote 12): o convite a praticar mentiria.
   if (rankingOff === 'not-in-plan')
-    return <span className={PILULA}>O ranking geral não faz parte deste espaço</span>
+    return <span className={`${PILULA} ${TINTA}`}>O ranking geral não faz parte deste espaço</span>
   // Desligado (a escolha dos pais ou o padrão da faixa): idem.
   if (rankingOff === 'hidden-by-parent')
-    return <span className={PILULA}>O ranking está desligado para você agora</span>
+    return <span className={`${PILULA} ${TINTA}`}>O ranking está desligado para você agora</span>
   // Sem colocação ainda (sem XP no mês) → convite, não vazio.
   return (
-    <Link href="/ranking" className={`${PILULA} hover:underline`}>
+    <Link href="/ranking" className={`${PILULA} ${TINTA} hover:underline`}>
       Continue praticando para entrar no ranking!
     </Link>
   )

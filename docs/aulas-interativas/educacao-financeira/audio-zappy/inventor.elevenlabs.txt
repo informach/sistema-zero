@@ -6,11 +6,7 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Saldo e meio de pagamento são informações diferentes. Observe a função dos termos e as condições da situação.
+[engaging, energetic, conversational voice] Justifique a resposta anterior com os dados, a regra e uma condição relevante.
 
 [long pause]
 
@@ -22,27 +18,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Crédito usado cria compromisso de pagamento. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: O que importa nesta escolha? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.
-
-[long pause]
-
-[engaging, energetic, conversational voice] O brinde precisa ser avaliado junto do custo completo. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -54,27 +34,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Uma despesa recorrente pode mudar de valor. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: Comparar o que realmente se compra? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Frete pode alterar a comparação entre duas ofertas. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -86,27 +50,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Um plano pode ser revisto se preço ou recursos mudarem. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: Uma parte de qual total? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A quantidade correspondente a uma porcentagem depende da base. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -118,27 +66,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Mudanças sucessivas podem usar bases diferentes. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: O valor inicial como referência? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Montante é capital mais juros acumulados. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -150,27 +82,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Um aporte é dinheiro novo colocado na aplicação. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: Uma parcela faz parte de um compromisso? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Amortização é devolução do principal. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -182,27 +98,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Rendimento nominal positivo não garante maior poder de compra. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: A taxa de referência e o Copom? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A Selic influencia juros, mas não fixa sozinha cada preço. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -214,27 +114,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.
-
-[long pause]
-
-[engaging, energetic, conversational voice] O PIB sozinho não mostra a distribuição da renda. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: Guardar, investir e ter um objetivo? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Investir envolve condições e riscos que precisam ser conhecidos. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -246,27 +130,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Crédito, mercado e liquidez são fatores diferentes de risco. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: O que fica combinado na renda fixa? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.
-
-[long pause]
-
-[engaging, energetic, conversational voice] No pós-fixado, a regra é conhecida e o resultado acompanha uma referência. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -278,27 +146,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.
-
-[long pause]
-
-[engaging, energetic, conversational voice] 100% do CDI significa acompanhar a referência contratada, não dobrar o capital. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: Poupar é uma ação; poupança é um produto? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.
-
-[long pause]
-
-[engaging, energetic, conversational voice] A data de aniversário influencia o crédito de rendimento da poupança. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -310,27 +162,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Os títulos podem ter regras e fluxos de pagamento diferentes. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: Quem recebe o empréstimo? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Debênture é dívida; ação é participação societária. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -342,27 +178,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Créditos cobertos do mesmo conglomerado são considerados em conjunto. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Retorno considera variação de preço e distribuições, quando houver. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -374,14 +194,6 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.
-
-[long pause]
-
-[engaging, energetic, conversational voice] É preciso conhecer os ativos de um fundo, não apenas seu nome. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: Ofertas, pressão e proteção dos dados? Escolha a explicação.
 
 [long pause]
@@ -390,27 +202,11 @@
 
 [long pause]
 
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Uma pressão por segredo ou código de segurança exige interromper e verificar. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
 [engaging, energetic, conversational voice] Pense nesta pergunta: Como pensar e conferir suas respostas? Escolha a explicação.
 
 [long pause]
 
 [engaging, energetic, conversational voice] A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.
-
-[long pause]
-
-[engaging, energetic, conversational voice] Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.
-
-[long pause]
-
-[engaging, energetic, conversational voice] É útil rever o conceito e tentar outra situação depois de um erro. Observe a função dos termos e as condições da situação.
 
 [long pause]
 
@@ -1067,6 +863,10 @@
 [long pause]
 
 [engaging, energetic, conversational voice] Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.
 
 [long pause]
 

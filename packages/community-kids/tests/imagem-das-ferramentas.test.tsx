@@ -45,6 +45,11 @@ describe('a imagem de cada ferramenta', () => {
           true,
         ])
       expect(html).not.toContain('lucide-pencil')
+      // Só a imagem da ferramenta (12/12): sem as bolinhas de tinta, o gato e a estrela ao lado,
+      // num ladrilho branco sem relevo.
+      expect(html.includes('<img')).toBe(false)
+      expect(html.includes('rounded-full')).toBe(false)
+      expect(html.match(/fx-peca fx-peca--plana/g)?.length).toBe(FERRAMENTAS.length)
     }
   })
 

@@ -418,7 +418,7 @@ function PrimeiraVez({
           ferramenta="pinta"
           arte={
             <span className="grid size-full place-items-center">
-              <span className="fx-peca size-32">
+              <span className="fx-peca fx-peca--plana size-32">
                 <ToolArt tool="pinta" className="size-20" />
               </span>
             </span>
@@ -504,7 +504,7 @@ function PrimeiraVezConstrutor({
           baixa
           arte={
             <span className="grid size-full place-items-center">
-              <span className="fx-peca size-24">
+              <span className="fx-peca fx-peca--plana size-24">
                 <ToolArt tool="pinta" className="size-16" />
               </span>
             </span>
@@ -520,7 +520,7 @@ function PrimeiraVezConstrutor({
             baixa
             arte={
               <span className="grid size-full place-items-center">
-                <span className="fx-peca size-24">
+                <span className="fx-peca fx-peca--plana size-24">
                   <ToolArt tool="pensa" className="size-16" />
                 </span>
               </span>

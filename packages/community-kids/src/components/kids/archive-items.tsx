@@ -56,7 +56,7 @@ export function MiniaturaDoTrabalho({
       style={{ background: imagem ? '#fff' : 'var(--sz-surface-2, #eef1f8)' }}
     >
       {imagem ? (
-        <img src={imagem} alt="" className="size-full object-contain" />
+        <img src={imagem} alt="" className="size-full object-cover" />
       ) : tool ? (
         <ToolArt tool={tool} className="size-3/5 max-h-16 max-w-16" />
       ) : null}

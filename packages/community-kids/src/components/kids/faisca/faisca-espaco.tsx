@@ -108,7 +108,7 @@ export function FaiscaEspacoTopo({
           </h2>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-6 p-0">
             {feitos.map((curso, index) => (
-              <li key={curso.id} className="flex flex-col items-center gap-3 text-center">
+              <li key={curso.id} className="flex flex-col items-center gap-8 text-center">
                 <span
                   className="grid size-28 -rotate-6 place-items-center rounded-full text-white shadow-[0_0_0_7px_#fff,0_0_0_9px_var(--sz-line),0_9px_0_9px_var(--sz-card-step)]"
                   style={{ background: CORES_DOS_ADESIVOS[index % CORES_DOS_ADESIVOS.length] }}

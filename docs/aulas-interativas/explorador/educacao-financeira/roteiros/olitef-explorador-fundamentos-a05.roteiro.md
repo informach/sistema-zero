@@ -26,14 +26,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a05-p02`
 
-**Na tela:** No "Vamos comparar dois combinados de brincadeira", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Observe o exemplo desenhado: dez viram onze", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira o que muda em cada período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Vamos usar um modelo novo de brincadeira para comparar dois combinados", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Acompanhe o azul", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Agora acompanhe o verde", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare um movimento por vez: dois, quatro, seis; depois dois, quatro, oito", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos comparar dois combinados de brincadeira. No primeiro, acrescentamos sempre uma ficha por rodada. No segundo, o acréscimo depende do grupo que já existe: quando o grupo cresce, a base para o próximo acréscimo também cresce.
+[curious] Vamos usar um modelo novo de brincadeira para comparar dois combinados. Começamos com duas fichas em cada caminho. No caminho azul, entram sempre mais duas por rodada. No verde, o grupo dobra a cada rodada. Estas regras servem para observar as mudanças; não são uma promessa de dinheiro real.
 
-[engaging, conversational voice] Observe o exemplo desenhado: dez viram onze. Depois, com uma taxa de dez por cento, onze viram doze reais e dez centavos. O segundo acréscimo foi maior porque usamos o novo valor. Para quem ainda não trabalha com centavos, vamos apenas comparar as barras prontas e mostrar que o segundo acréscimo não ficou igual ao primeiro.
+[engaging, conversational voice] Acompanhe o azul. Duas fichas, mais duas: agora temos quatro. Entram outras duas: chegamos a seis. A quantidade que entrou ficou igual nas duas rodadas. Podemos colocar lado a lado os grupos acrescentados e conferir.
 
-[engaging, conversational voice] Confira o que muda em cada período. Veja duas tabelas já preenchidas. Uma mostra cem, cento e dez e cento e vinte. A outra mostra cem, cento e dez e cento e vinte e um. O primeiro acréscimo é igual; o segundo é diferente. Na segunda tabela, a regra usou o saldo novo. Podemos reconhecer essa mudança sem calcular a porcentagem sozinhos.
+[engaging, conversational voice] Agora acompanhe o verde. Duas dobram para quatro. Depois, quatro dobram para oito. Na primeira mudança, entraram duas; na segunda, entraram quatro. O grupo usado como referência cresceu, e o acréscimo também. Na ideia dos juros compostos, o saldo atualizado pode virar a base da próxima conta. Antes de aprender uma fórmula, vamos mostrar essa mudança com as peças.
+
+[engaging, conversational voice] Compare um movimento por vez: dois, quatro, seis; depois dois, quatro, oito. Qual regra acrescentou sempre a mesma quantidade? Qual usou o novo grupo? Se alguém trouxesse fichas de fora e as colocasse na caixa, isso seria um novo depósito, também chamado aporte. Não é o que aconteceu nestas tabelas. Primeiro conhecemos a regra; depois explicamos de onde veio a mudança.
 ```

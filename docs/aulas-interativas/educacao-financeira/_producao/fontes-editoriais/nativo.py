@@ -10,6 +10,15 @@ AGES={'faisca':(5,6,0,1),'explorador':(7,8,2,3),'construtor':(9,10,4,5),'invento
 def read(path):return json.loads(path.read_text(encoding='utf-8'))
 def save(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
 
+def prerequisite_text(key):
+    if not key:return []
+    for folder in TARGETS.values():
+        course=read(folder/'roteiros/curso.json')
+        for lesson in course['lessons']:
+            for part in lesson['parts']:
+                if part['key']==key:return ['Assista à parte de vídeo “'+part['title']+'” do curso de educação financeira.']
+    raise ValueError('Parte de vídeo não encontrada: '+key)
+
 def figure(topic,prompt,case=None,family=''):
     """Somente dados do enunciado: nenhuma quantidade derivada nem resposta marcada."""
     elements=[]
@@ -28,11 +37,23 @@ def figure(topic,prompt,case=None,family=''):
             else:label(x+10,145,str(value),30)
     def arrow():elements.append(dict(shape='line',points=[[260,145],[325,145],[311,133],[325,145],[311,157]],color='teal',dashed=False))
     numbers=[int(n) for n in re.findall(r'(?<![\d,])\b\d{1,3}\b(?![\d,])',prompt)]
+    progressions=[list(map(int,m)) for m in re.findall(r'(\d+)\s*→\s*(\d+)\s*→\s*(\d+)',prompt)]
     if family.startswith('concreto-') and family.endswith('-avancado-explicar'):
         words={'uma':'1','um':'1','duas':'2','dois':'2','três':'3','quatro':'4','cinco':'5','seis':'6','sete':'7','oito':'8'}
         normalized=re.sub(r'\b('+'|'.join(words)+r')\b',lambda m:words[m[0].lower()],prompt,flags=re.I)
         numbers=[int(n) for n in re.findall(r'\b\d+\b',normalized)]
-    if not case and family=='saldo-movimentos' and len(numbers)>=3:
+    if not case and topic in ['juros-simples','juros-compostos'] and progressions:
+        named_colors='Azul:' in prompt and 'Verde:' in prompt
+        for row,values in enumerate(progressions[:2]):
+            y=15+row*140 if len(progressions)>1 else 85
+            label(20,y+50,('Azul' if row==0 else 'Verde') if named_colors else 'Tabela '+('A' if row==0 else 'B') if len(progressions)>1 else 'Grupo',18)
+            for col,value in enumerate(values):
+                x=135+col*150;box(x,y,135,100)
+                if value<=12:
+                    for j in range(value):elements.append(dict(shape='circle',center=[x+25+(j%4)*24,y+25+(j//4)*20],radius=7,color=('blue' if row==0 else 'teal') if named_colors else 'amber',outline=False))
+                    label(x+16,y+90,str(value),18)
+                else:label(x+16,y+65,str(value),28)
+    elif not case and family=='saldo-movimentos' and len(numbers)>=3:
         facts([('Entraram',numbers[0]),('Saíram',numbers[1]),('Entrou depois',numbers[2])])
     elif not case and family=='concreto-orcamento-avancado-explicar' and len(numbers)>=3:
         facts([('Começo',numbers[0]),('Saem primeiro',numbers[1]),('Saem depois',numbers[2])])
@@ -105,6 +126,11 @@ def figure(topic,prompt,case=None,family=''):
         box(20,30,240,210);box(340,30,240,210);label(40,75,'Empréstimo');label(360,75,'Participação')
         label(40,142,'Regra de devolução');label(360,142,'Valor pode mudar')
     elif topic in ['precos','ofertas','inflacao','cesta','juros']:
+        if case and topic=='juros':
+            if case.get('concreteGroups'):
+                return figure('juros-compostos',prompt,family='grupos-contaveis')
+            facts([('Capital',case['principal']),('Taxa por rodada',str(case['rate'])+'%'),('Rodadas',case['periods'])])
+            return dict(kind='illustration',title='Dados do mesmo caso',description=prompt[:3900],width=600,height=280,elements=elements)
         box(20,30,240,210);box(340,30,240,210);label(40,75,'Situação A');label(360,75,'Situação B')
         if case:
             pairs=( [('Pacote',case['packA']),('Pacote',case['packB']),('Preço',case['priceA']),('Preço',case['priceB']),('Entrega',case['shippingA']),('Entrega',case['shippingB'])] if topic=='ofertas' else [('Saldo',case['cash']),('Saldo',case['newCash']),('Preço',case['price']),('Preço',case['newPrice'])] if topic=='cesta' else [('Capital',case['principal']),('Taxa por rodada',str(case['rate'])+'%'),('Rodadas',case['periods'])])
@@ -130,7 +156,8 @@ def interaction(q,topic,band,previous=None):
     elif q['responseType']=='numeric':
         result.update(kind='numeric',config=dict(answerLabel='Qual é o resultado?',acceptedForms=['integer','decimal'],unit=dict(symbol=q.get('unit','reais'))),solution=dict(value=q['correctAnswer'],tolerance=.005,unitAliases=[],misreads=[],explanation=q['explanation']))
     else:
-        result.update(kind='justification',config=dict(answerLabel='Conte ou mostre sua ideia. Você pode ditar para alguém registrar.',maxLength=4000),solution=dict(sampleResponse=str(q['correctAnswer']),rubric=q.get('rubric',['Relacionar a conclusão aos dados ou à condição do caso.']),explanation=q['explanation']))
+        answer_label=('Conte ou mostre. Um adulto pode registrar o que você disser.' if band in ['faisca','explorador'] else 'Explique como pensou. Você pode falar ou escrever.' if band in ['construtor','inventor'] else 'Justifique com os dados e as condições do caso.' if band in ['arquiteto','visionario'] else 'Explique sua decisão e as condições consideradas.')
+        result.update(kind='justification',config=dict(answerLabel=answer_label,maxLength=4000),solution=dict(sampleResponse=str(q['correctAnswer']),rubric=q.get('rubric',['Relacionar a conclusão aos dados ou à condição do caso.']),explanation=q['explanation']))
     return result
 
 def givens(x,case):
@@ -139,7 +166,11 @@ def givens(x,case):
     if f=='liquidez':return f"O recurso é necessário após {case['need']} rodadas. A abre após {case['options'][0]['release']}; B abre após {case['options'][1]['release']}."
     if f=='ofertas':return f"São necessários {case['need']} itens. A oferece {case['packA']} por {case['priceA']}, mais {case['shippingA']} de entrega. B oferece {case['packB']} por {case['priceB']}, mais {case['shippingB']} de entrega."
     if f=='contratos':return f"O cartão de participação vale {case['buy']}. Em trajetórias diferentes, pode valer {case['low']} ou {case['high']}."
-    if f=='juros':return f"O capital é {case['principal']}, a taxa hipotética por rodada é {case['rate']}% e são {case['periods']} rodadas, sem aportes."
+    if f=='juros':
+        if x['ageBand']=='explorador':
+            n=case['principal']
+            return f"Neste modelo de brincadeira, o azul recebe sempre mais {n} fichas por rodada; o verde dobra o grupo. Começam com {n}. Azul: {n}→{n*2}→{n*3}. Verde: {n}→{n*2}→{n*4}. Ninguém colocou fichas de fora."
+        return f"O capital é {case['principal']}, a taxa hipotética por rodada é {case['rate']}% e são {case['periods']} rodadas, sem aportes."
     if f=='cesta':return f"Antes havia {case['cash']} e cada item custava {case['price']}. Depois há {case['newCash']} e o mesmo item custa {case['newPrice']}."
     raise ValueError(f)
 
@@ -153,7 +184,7 @@ def entry(key,title,objective,band,tier,steps,prerequisite='',assessment=False,s
     content=dict(title=title,description=objective,objectives=[dict(key='objetivo',observableResult=objective,criterionKeys=[c['key'] for c in criteria])],criteria=criteria,skillsPracticed=['planejar','testar'],curricularReferences=[],startingInstructions=('Veja a situação. Você pode ouvir e mostrar sua escolha.' if band=='faisca' else 'Faça uma situação por vez. Leia ou ouça os dados e confira o que a pergunta pede.'),playtestProcedure=[],homeGuide=None,professionalGuide=None,homeGuidance=supports,professionalGuidance=['Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.','BNCC não foi atribuída por analogia de tema. A classificação é editorial e não valida aprendizagem com estudantes.'],record=dict(levels={'from':age[2],'to':age[3]},suggestedAges={'from':age[0],'to':age[1]} if actual_band!='realizador' else None,ageBand=actual_band,primaryArea='ma-tempo-dinheiro',secondaryAreas=[],learningArea='matematica',pedagogicalClassifications=[dict(ageBand=actual_band,topic='Educação financeira',difficulty=dict(from_=TIERS.get(tier,'advanced')),status='reviewed')]),learning=dict(sourceNamespace=NS,sourceKey=key,sourceKind='assessment-bank' if assessment else source_kind,skillKeys=[objective[:200]],prerequisiteKeys=[prerequisite] if prerequisite else [],trackKeys=['educacao-financeira-'+band],stage='assessment' if assessment else 'practice'),variants=[])
     content['record']['pedagogicalClassifications']=[dict(ageBand=actual_band,topic='Educação financeira',difficulty={'from':TIERS.get(tier,'advanced'),'to':TIERS.get(tier,'advanced')},status='reviewed',rationale='Revisão editorial por faixa: '+objective,objective=objective,prerequisites=['Explicação da parte de vídeo indicada na fonte.'],supports=supports,rubricVersion=1)]
     for audience in ['home','professional']:
-        content['variants'].append(dict(key='familia' if audience=='home' else 'educador',title='Praticar' if audience=='home' else 'Praticar com mediação',modality='interactive',interactionPolicy=dict(mode='assessment' if assessment else 'practice'),audience=audience,devices=['desktop','tablet','phone'],format='solve',authorialContribution='Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.',requiredChanges=[],baseline=None,solution=None,estimatedMinutes=min(240,max(5,len(steps)*4)),prerequisites=[prerequisite] if prerequisite else [],supports=supports,alternatives=['Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio.'],steps=copy.deepcopy(native_steps)))
+        content['variants'].append(dict(key='familia' if audience=='home' else 'educador',title='Praticar' if audience=='home' else 'Praticar com mediação',modality='interactive',interactionPolicy=dict(mode='assessment' if assessment else 'practice'),audience=audience,devices=['desktop','tablet','phone'],format='solve',authorialContribution='Escolher uma resposta e explicar a relação com o caso, sem substituir a decisão de quem aprende.',requiredChanges=[],baseline=None,solution=None,estimatedMinutes=min(240,max(5,len(steps)*4)),prerequisites=prerequisite_text(prerequisite),supports=supports,alternatives=['Fazer uma pausa e retomar; usar fala, gesto ou ditado com apoio.'],steps=copy.deepcopy(native_steps)))
     return dict(sourceNamespace=NS,key=key,contentVersion=2,content=content)
 
 def library(folder,slug,title,entries):
@@ -174,7 +205,7 @@ def courses(catalog):
             for pi,p in enumerate(l['parts'],1):
                 video='video-'+str(pi);bridge='ponte-'+str(pi)
                 blocks.extend([dict(key=video,plannedVideo='Título: '+p['title']+'\n\n'+p['objective']+'\n\nVídeo ainda não gravado. Fala integral: '+p['key']),dict(key=bridge,content=dict(kind='dialogue',pose='speaking',text='Você pode rever a explicação. A prática continua nas atividades deste percurso.'))])
-                video_parts.append(dict(lessonSlug=slug+'-aula-'+str(li),videoKey=video,partKey=p['key'],title=p['title'],topic=p['topic'],poster=f'capas-das-aulas/aula-{li:02d}-parte-{pi:02d}.png'))
+                video_parts.append(dict(lessonSlug=slug+'-aula-'+str(li),videoKey=video,partKey=p['key'],title=p['title'],topic=p['topic'],plannedPoster=f'capas-das-aulas/aula-{li:02d}-parte-{pi:02d}.png'))
                 sections.append(dict(key='parte-'+str(pi),title=p['title'],objective=p['objective'],intent='explanation',blockKeys=[video,bridge],workspaceKey=None,externalTool=None,pendingMedia=[],completion=dict(version=1,blockIds=[video])))
             if li==1:
                 blocks.append(dict(key='consulta',content=dict(kind='materials',title='Apostila do curso',items=[],bookPreview=True)))
@@ -192,7 +223,7 @@ def courses(catalog):
         catalog['courses'].append(dict(profile=band,slug=slug,title=c['name'],folder=(folder/'nativo').relative_to(REPO).as_posix(),audience='adult' if band=='realizador-educadores' else 'kids',learner='parents' if band=='realizador-responsaveis' else 'child',ageBand=band if band in AGES else None,lessons=native,videoParts=video_parts,videoState='planned-not-recorded'))
 
 def generate():
-    catalog=dict(schemaVersion=1,namespace=NS,state='native-files-not-imported',courses=[],libraries=[],tracks=[])
+    catalog=dict(schemaVersion=1,namespace=NS,state='portable-source-registration-separate',courses=[],libraries=[],tracks=[])
     labs_path=COMMON/'_producao/laboratorios-nativos.json';labs=read(labs_path) if labs_path.exists() else {}
     experiments=read(COMMON/'experiencias/atividades-experimentais.json')
     for band,folder in TARGETS.items():
@@ -210,7 +241,8 @@ def generate():
                         steps=[]
                         for i,case in enumerate(x['cases']):
                             q=dict(responseType='choice',prompt=givens(x,case)+' '+case['exam']['prompt'],options=case['exam']['options'],correctAnswer=case['exam']['options'][case['exam']['correct']],explanation=case['exam']['explanation'])
-                            d=interaction(q,x['family'],band);d['figure']=figure(x['family'],q['prompt'],case);steps.append((x['key']+'-caso-'+str(i+1),d))
+                            case_figure=case|dict(concreteGroups=True) if band=='explorador' and x['family']=='juros' else case
+                            d=interaction(q,x['family'],band);d['figure']=figure(x['family'],q['prompt'],case_figure);steps.append((x['key']+'-caso-'+str(i+1),d))
                     entries.append(entry(x['key'],x['title'],x['objective'],band,tier,steps,x['prerequisiteVideoPart'],source_kind='lab'))
                 slug='educacao-financeira-'+band+'-'+tier
                 files=library(folder,slug,lib['name'],entries);catalog['libraries'].append(dict(profile=band,tier=tier,slug=slug,activities=len(entries),files=files))

@@ -17,6 +17,12 @@ def coin(x,y,r=27,fill='#FFC02E'):
     return f'<ellipse cx="{x+3}" cy="{y+r+8}" rx="{r*.9}" ry="7" fill="#143B45" opacity=".08"/><circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="#B8810D" stroke-width="2"/><circle cx="{x}" cy="{y}" r="{r*.72}" fill="none" stroke="#FFEA9F" stroke-width="3"/><path d="M{x-r*.12} {y-r*.3}v{r*.6}" stroke="#B8810D" stroke-width="4" stroke-linecap="round"/>'
 def coins(x,y,n,cols=5,r=25):
     return ''.join(coin(x+(i%cols)*(r*2+14),y+(i//cols)*(r*2+18),r) for i in range(n))
+
+def counted(role,x,y,n,cols=5,r=25):
+    return f'<g data-count-role="{role}">'+coins(x,y,n,cols,r)+'</g>'
+
+def juice(x,y):
+    return f'<g data-object="suco" transform="translate({x} {y})"><path d="M-48-60h96L34 65h-68Z" fill="#FFCF67" stroke="#287E99" stroke-width="5"/><path d="M-42-25h84L31 60h-62Z" fill="#F4A52A"/><path d="m18-54 15-56h40" fill="none" stroke="#287E99" stroke-width="7" stroke-linecap="round"/><ellipse cy="-60" rx="48" ry="9" fill="#F9E4AD" stroke="#287E99" stroke-width="4"/></g>'
 @lru_cache(maxsize=12)
 def character_asset(band,boy):
     if band in ['faisca','explorador','construtor']:
@@ -61,27 +67,32 @@ FAISCA={
 'bolsa':('Uma coisa é o cartão. Outra é o lugar.','Mostre o que é negociado.','Objeto de negociação e ambiente têm funções diferentes.')}
 
 def scene(key,band):
-    tiny=band=='faisca';young=band in ['faisca','explorador'];W=960;H=620
+    tiny=band=='faisca';young=band in ['faisca','explorador'];early=band in ['explorador','construtor'];W=960;H=620
     s=rect(0,0,W,H,'#F1F7F3',34)
     s+='<defs><filter id="shadow"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#173D4C" flood-opacity=".09"/></filter></defs>'
     # Toda cena mostra uma relação específica, com objetos e estados correspondentes.
     if key in ['dinheiro','pagamentos','orcamento']:
-        used=2 if key=='pagamentos' else 3;remain=5-used
+        start=10 if early and key=='pagamentos' else 8 if early and key=='orcamento' else 5
+        used=4 if early and key=='pagamentos' else 5 if early and key=='orcamento' else 2 if key=='pagamentos' else 3;remain=start-used
         s+=rect(28,38,430,500,'white')+rect(500,38,430,500,'white')
         s+=text(244,90,'ANTES',26)+text(715,90,'DEPOIS',26)
-        s+=person(135,245,.8,band=band)+coins(225,192,5,2,25)+arrow(430,295,86)
-        s+=box(557,342,215,105)+coins(587,353,remain,3,25)
-        s+=pencil(797,220,1.1)+coins(600,175,used,3,25)
-        s+=text(258,468,'5 disponíveis',25)+text(710,310,f'{used} usadas',25)+text(680,505,f'{remain} ficaram',28)
+        s+=person(135,245,.8,band=band)+counted('initial',225,192,start,3 if early else 2,25)+arrow(430,295,86)
+        s+=box(557,342,215,105)+counted('remaining',587,353,remain,3,25)
+        s+=pencil(797,220,1.1)+counted('spent',600,175,used,3,25)
+        s+=text(258,468,f'{start} disponíveis',25)+text(710,310,'3 + 2 usadas' if early and key=='orcamento' else f'{used} usadas',25)+text(680,505,f'{remain} ficaram',28)
     elif key=='necessidades':
         s+=person(160,280,1.3,band=band)+rect(265,85,630,400,'white')
-        s+=f'<rect x="310" y="220" width="155" height="145" rx="12" fill="#EDF3F9"/><path d="M334 324q42-70 110-15" fill="none" stroke="#1B5CF3" stroke-width="9"/>'+pencil(578,235,1.15)
+        if early:
+            s+='<g data-object="protecao-chuva"><path d="m365 210 55-35 55 35 35 85-42 20-8-42v110h-80V273l-8 42-42-20Z" fill="#6BA8E5" stroke="#28618F" stroke-width="4"/><path d="M404 208h32v160" fill="none" stroke="white" stroke-width="6"/>'+''.join(f'<path d="m{x} 115-14 30" stroke="#16849A" stroke-width="7" stroke-linecap="round"/>' for x in [365,420,475])+'</g>'
+        else:s+=f'<rect x="310" y="220" width="155" height="145" rx="12" fill="#EDF3F9"/><path d="M334 324q42-70 110-15" fill="none" stroke="#1B5CF3" stroke-width="9"/>'+pencil(578,235,1.15)
         s+=f'<circle cx="765" cy="255" r="65" fill="#F368A6"/><path d="M705 233q65-43 120 10m-70-52q-26 68 30 123" fill="none" stroke="white" stroke-width="7"/>'
-        s+=text(592,428,'DESENHAR',31)+pencil(354,115,.55)
-        s+=f'<path d="m372 150 13-13m-22-6 13-13" stroke="#D45437" stroke-width="8"/>'
+        if early:s+=text(425,440,'PROTEÇÃO',28)+text(765,440,'BRINCAR',28)
+        else:
+            s+=text(592,428,'DESENHAR',31)+pencil(354,115,.55)
+            s+=f'<path d="m372 150 13-13m-22-6 13-13" stroke="#D45437" stroke-width="8"/>'
     elif key=='precos':
-        for cx,n,label in [(255,2,'A'),(705,3,'B')]:
-            s+=rect(cx-190,45,380,470,'white')+text(cx,103,label,35)+pencil(cx,222,1.2)+coins(cx-(n-1)*38,410,n,3,29)
+        for cx,n,label in [(255,4 if early else 2,'A'),(705,3,'B')]:
+            s+=rect(cx-190,45,380,470,'white')+text(cx,103,label,35)+(juice(cx,240) if early else pencil(cx,222,1.2))+counted('price-'+label.lower(),cx-(n-1)*38,410,n,4,29)
         if not tiny:s+=text(480,571,'Mesma quantidade • conferir outros custos',24)
     elif key=='metas':
         for i,n in enumerate([2,4,6]):
@@ -91,8 +102,9 @@ def scene(key,band):
             if i<2:s+=arrow(cx+137,295,36)
         s+=text(480,562,'META: 6',32)
     elif key=='poupar':
-        s+=person(140,285,1.2,band=band)+box(337,257,250,165)+coins(390,310,2,2,33)+coin(697,160,38)+arrow(700,225,-100)
-        s+=text(480,93,'GUARDAR',34)+text(717,250,'mais uma',25)+text(482,510,'2 + 1',38)
+        initial,addition=(3,2) if early else (2,1)
+        s+=person(140,285,1.2,band=band)+box(337,257,250,165)+counted('initial',390,310,initial,3 if early else 2,33)+counted('addition',665 if early else 697,160,addition,2,33 if early else 38)+arrow(700,235 if early else 225,-100)
+        s+=text(480,93,'GUARDAR',34)+text(717,280 if early else 250,'mais duas' if early else 'mais uma',25)+text(482,510,f'{initial} + {addition} = {initial+addition}',38)
     elif key in ['risco','garantias']:
         if key=='risco':
             s+=calendar(480,100,'PRECISA AMANHÃ','1',.9)
@@ -123,39 +135,45 @@ def scene(key,band):
         s+=rect(400,252,160,120,'white')+text(480,326,'Cartão' if tiny else 'Ativo',31)+arrow(335,310,50)+arrow(580,310,50)
         if not tiny:s+=text(480,562,'Ibovespa: índice • fundos e ativos têm regras próprias',24)
     elif key in ['porcentagem','descontos']:
-        n=10 if young else 20;cols=5;size=56;gap=12;x0=150;y0=150;selected=n//2 if key=='porcentagem' else n//4
-        for i in range(n):s+=rect(x0+(i%cols)*(size+gap),y0+(i//cols)*(size+gap),size,size,'#FFC02E' if i<selected else '#C7DBEA',12)
+        n=10 if young or (early and key=='descontos') else 20;cols=5;size=56;gap=12;x0=150;y0=150;selected=n//2 if key=='porcentagem' or early else n//5
+        for i in range(n):s+=f'<g data-portion="{"selected" if i<selected else "remaining"}">'+rect(x0+(i%cols)*(size+gap),y0+(i//cols)*(size+gap),size,size,'#FFC02E' if i<selected else '#C7DBEA',12)+'</g>'
         s+=text(320,95,'Um mesmo todo',31)+text(730,210,'Metade' if key=='porcentagem' else 'Parte retirada',34)
-        s+=text(730,270,'50%' if key=='porcentagem' else ('2 de 8' if young else '25%'),58,color='#0B7A54')
+        s+=text(730,270,'50%' if key=='porcentagem' or early else '20%',58,color='#0B7A54')
         if key=='descontos' and young:
-            # O desenho de oito peças precisa corresponder literalmente ao exemplo.
-            s=rect(0,0,W,H,'#F1F7F3',34)+text(480,80,'8 ANTES',33)
-            for i in range(8):s+=coin(175+(i%4)*170,210+(i//4)*155,52,fill='#DFE7EC' if i<2 else '#FFC02E')
-            s+=text(480,535,'2 saíram • 6 ficaram',34)
-        elif key=='descontos':s+=text(480,552,'Preço: 100 • desconto: 25 • final: 75',29)
+            s=rect(0,0,W,H,'#F1F7F3',34)+text(480,80,'10 ANTES',33)
+            for i in range(10):s+=f'<g data-portion="{"selected" if i<5 else "remaining"}">'+coin(115+(i%5)*180,210+(i//5)*155,52,fill='#DFE7EC' if i<5 else '#FFC02E')+'</g>'
+            s+=text(480,535,'5 saíram • 5 ficaram',34)
+        elif key=='descontos':s+=text(480,552,'Preço: 10 • metade: 5 • final: 5' if early else 'Preço: 100 • desconto: 20 • final: 80',29)
         else:s+=text(480,552,'A parte depende do tamanho do todo',28)
     elif key in ['juros-simples','juros-compostos']:
         if young or band=='construtor':
             for i,label in enumerate(['Começo','Rodada 1','Rodada 2']):s+=text(280+i*270,95,label,29)
-            rows=[('Simples',[10,11,12])] if key=='juros-simples' else [('Simples',[100,110,120]),('Composto',[100,110,121])]
+            rows=[('Simples',[10,11,12])] if key=='juros-simples' else [('Somar 2',[2,4,6]),('Dobrar',[2,4,8])] if band=='explorador' else [('Simples',[100,110,120]),('Composto',[100,110,121])]
             for row,(label,values) in enumerate(rows):
                 y=145+row*210;s+=text(88,y+90,label,28)
                 for i,n in enumerate(values):
-                    cx=280+i*270;s+=rect(cx-112,y,225,160,'white')+text(cx,y+103,str(n),53,color='#0B7A54' if row else '#1B5CF3')
+                    cx=280+i*270;s+=rect(cx-112,y,225,160,'white')
+                    if band=='explorador' and key=='juros-compostos':s+=counted(f'growth-{row}-{i}',cx-60,y+40,n,4,12)+text(cx,y+143,str(n),27)
+                    else:s+=text(cx,y+103,str(n),53,color='#0B7A54' if row else '#1B5CF3')
                     if i<2:s+=arrow(cx+116,y+80,37)
-            s+=text(480,580,'Acréscimo de uma ficha a cada rodada' if key=='juros-simples' else 'O que muda no segundo acréscimo?',29)
+            s+=text(480,580,'Acréscimo de uma ficha a cada rodada' if key=='juros-simples' else 'Modelo de brincadeira: regras para comparar.' if band=='explorador' else 'Modelo hipotético: 100 fichas • 10% por rodada',26)
         else:
             s+=graph(110,125,720,280)
             for i in range(4):s+=text(110+i*240,455,str(i),25)
             s+=text(480,510,'Períodos • capital inicial: 100 • taxa: 10%',25)
             s+=text(480,568,'Azul tracejado: simples • verde: composto',25)
     elif key in ['inflacao','retorno-real']:
-        for cx,label,cash,price in [(248,'Antes',100,10),(710,'Depois',110,12)]:
+        model=[(248,'Antes',10,2),(710,'Depois',10,5)] if early else [(248,'Antes',100,10),(710,'Depois',110,12)]
+        for cx,label,cash,price in model:
             s+=rect(cx-200,65,400,430,'white')+text(cx,120,label,32)+text(cx,185,f'Saldo: {cash}',29)
             s+=f'<path d="M{cx-110} 285h220l-24 110h-172Z" fill="#D6EDE2" stroke="#0B7A54" stroke-width="5"/><path d="m{cx-70} 280 34-66m106 66-34-66" stroke="#0B7A54" stroke-width="8" stroke-linecap="round"/>'
-            for dx in [-66,0,66]:s+=f'<circle cx="{cx+dx}" cy="306" r="25" fill="#F08C60"/><path d="m{cx+dx} 281 6-12" stroke="#0B7A54" stroke-width="5"/>'
-            s+=text(cx,450,f'Mesma cesta: {price}',27)
-        s+=text(480,562,'Mais dinheiro. E a quantidade que pode comprar?',27)
+            quantity=cash//price if early else 3
+            for j in range(quantity):
+                dx=(j-(quantity-1)/2)*(48 if early else 66)
+                s+=f'<g data-item-unit="true" data-state="{label}"><circle cx="{cx+dx}" cy="306" r="{20 if early else 25}" fill="#F08C60"/><path d="m{cx+dx} 281 6-12" stroke="#0B7A54" stroke-width="5"/></g>'
+            s+=text(cx,450,f'Cada item: {price}' if early else f'Mesma cesta: {price}',27)
+            if early:s+=text(cx,485,f'Compra {quantity} itens',25)
+        s+=text(480,562,'As mesmas 10 fichas. Quantos itens compram?' if early else 'Mais dinheiro. E a quantidade que pode comprar?',27)
     elif key in ['selic','indexadores','pib']:
         if key=='pib':
             s+=building(245,250,'Bens finais')+person(690,265,1.2,shirt='#0B7A54',band=band)+pencil(788,255,.8)+text(715,510,'Serviços',29)+text(480,565,'Produção em um território e período',29)
@@ -191,6 +209,14 @@ def captions(key,profile,part):
         main,question,description=FAISCA[key]
         return dict(main=main,question=question,example='',adult=description,maxWords=35)
     paragraphs=part['script'].split('\n\n')
+    if band in ['explorador','construtor'] and key=='dinheiro':
+        return dict(main='Neste desenho, há 5 fichas e o lápis custa 3. Após a troca, ficam 2.',example='As fichas usadas mudam de mãos. Confira o que permaneceu.',question='Mostre o pagamento e o que ficou.',adult='A imagem apresenta outro exemplo concreto de pagamento; o vídeo também apresenta a troca direta de objetos.',maxWords=85 if band=='explorador' else 130)
+    if band in ['explorador','construtor'] and key=='descontos':
+        return dict(main='Neste exemplo, o preço é 10 fichas. Retirar a metade tira 5; ficam 5 para pagar.',example='Desconto e preço final são iguais aqui porque o preço foi dividido ao meio.',question='Se a parte retirada mudar, os dois valores continuam iguais?',adult='Relacionar cada grupo ao valor inicial, ao desconto e ao valor pago; retomar a nova base em outro exemplo do vídeo.',maxWords=85 if band=='explorador' else 130)
+    if band=='explorador' and key=='juros-compostos':
+        return dict(main='Começamos com 2 fichas em cada combinado de brincadeira.',example='No azul, entram sempre 2: 2, 4, 6. No verde, o grupo dobra: 2, 4, 8. As regras servem para comparar os acréscimos.',question='Em qual combinado a quantidade que entra também mudou?',adult='Modelo com poucas peças, sem exigir porcentagem ou fórmula. As regras de brincadeira não descrevem rendimentos reais.',maxWords=85)
+    if band=='construtor' and key=='juros-compostos':
+        return dict(main='Neste exemplo da apostila, comparamos 100 fichas e uma taxa hipotética de 10% por rodada, sem novos depósitos.',example='Nos dois casos, a primeira rodada termina em 110. Depois, são 120 no simples e 121 no composto. Observe a base de cada acréscimo.',question='Qual foi a base do segundo acréscimo em cada regra?',adult='Exibir um período de cada vez; distinguir os dados deste modelo do exemplo inicial de dez fichas no vídeo.',maxWords=130)
     # Frases completas curtas preservam relações; o vídeo contém a explicação integral.
     sentence=lambda s: __import__('re').split(r'(?<=[.!?])\s+',s)[0]
     if band=='explorador':

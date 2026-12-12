@@ -115,7 +115,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-explorador-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -389,7 +391,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-explorador-fundamentos-a06-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “O mesmo dinheiro compra a mesma coisa?” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -755,7 +759,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-explorador-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1015,7 +1021,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-explorador-fundamentos-a08-p02"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Risco, retorno, prazo e liquidez” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1369,7 +1377,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-explorador-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -1671,7 +1681,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-explorador-fundamentos-a03-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Comparar o que realmente se compra” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2067,7 +2079,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-explorador-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
@@ -2313,7 +2327,9 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 8,
-            "prerequisites": ["olitef-explorador-fundamentos-a12-p01"],
+            "prerequisites": [
+              "Assista à parte de vídeo “Emprestar e ser sócio são papéis diferentes” do curso de educação financeira."
+            ],
             "supports": [
               "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
               "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."

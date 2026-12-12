@@ -55,30 +55,30 @@
         {
           "key": "olitef-realizador-basico-autoral-dinheiro-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
-          "correctAnswer": "Saldo e meio de pagamento são informações diferentes.",
-          "explanation": "Saldo e meio de pagamento são informações diferentes. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-dinheiro-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "O dinheiro facilita trocas e comparação de preços. O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação.",
+          "explanation": "O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-dinheiro-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7fe6f235eb5600c87674",
-            "feedback": "zappy-educacao-financeira-3e1bc7d4dc4a390e554d"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-b9fac791bfba3b2ac945"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-dinheiro-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar o Pix ou o cartão como fontes de dinheiro que criam saldo.",
-              "voiceKey": "zappy-educacao-financeira-7fe6f235eb5600c87674",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -148,30 +148,30 @@
         {
           "key": "olitef-realizador-basico-autoral-pagamentos-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.",
-          "correctAnswer": "Crédito usado cria compromisso de pagamento.",
-          "explanation": "Crédito usado cria compromisso de pagamento. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-pagamentos-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Um Pix movimenta valores entre contas. Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação.",
+          "explanation": "Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-pagamentos-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4b03441c4e5d8c100b63",
-            "feedback": "zappy-educacao-financeira-eeea4f0e3b68c8e4c89b"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-3c07d892be5766582f96"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-pagamentos-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir banco comercial com Banco Central; confundir crédito com renda.",
-              "voiceKey": "zappy-educacao-financeira-4b03441c4e5d8c100b63",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -241,30 +241,30 @@
         {
           "key": "olitef-realizador-basico-autoral-necessidades-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.",
-          "correctAnswer": "O brinde precisa ser avaliado junto do custo completo.",
-          "explanation": "O brinde precisa ser avaliado junto do custo completo. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-necessidades-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "A necessidade depende da situação e da finalidade. A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.",
+          "explanation": "A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-necessidades-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7c9303c3f35df413bccf",
-            "feedback": "zappy-educacao-financeira-85196272c61c3afbab9d"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-9cd81d8049767803baa2"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-necessidades-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Classificar um objeto como desejo ou necessidade em qualquer contexto; avaliar caráter pelo gasto.",
-              "voiceKey": "zappy-educacao-financeira-7c9303c3f35df413bccf",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -334,30 +334,30 @@
         {
           "key": "olitef-realizador-basico-autoral-orcamento-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.",
-          "correctAnswer": "Uma despesa recorrente pode mudar de valor.",
-          "explanation": "Uma despesa recorrente pode mudar de valor. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-orcamento-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "O saldo compara entradas e saídas do mesmo período. O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação.",
+          "explanation": "O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-orcamento-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-c7bdf8a1b61edd4d0807",
-            "feedback": "zappy-educacao-financeira-38bac968786ac9f3f2e8"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-8928b22a160443727f96"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-orcamento-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar limite do cartão às receitas; misturar mês e ano; confundir crédito em conta com renda.",
-              "voiceKey": "zappy-educacao-financeira-c7bdf8a1b61edd4d0807",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -427,30 +427,30 @@
         {
           "key": "olitef-realizador-basico-autoral-precos-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.",
-          "correctAnswer": "Frete pode alterar a comparação entre duas ofertas.",
-          "explanation": "Frete pode alterar a comparação entre duas ofertas. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-precos-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Para comparar preço por unidade, considere quantidade e custo. Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.",
+          "explanation": "Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-precos-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-a590aeb652c618a5b460",
-            "feedback": "zappy-educacao-financeira-30b322dc31c4ce656c72"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-13804ba239779f923e21"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-precos-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Comparar embalagens sem comparar quantidade; ignorar frete ou condição de promoção.",
-              "voiceKey": "zappy-educacao-financeira-a590aeb652c618a5b460",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -520,30 +520,30 @@
         {
           "key": "olitef-realizador-basico-autoral-metas-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
-          "correctAnswer": "Um plano pode ser revisto se preço ou recursos mudarem.",
-          "explanation": "Um plano pode ser revisto se preço ou recursos mudarem. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-metas-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "O valor já guardado reduz o que falta para uma meta. O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação.",
+          "explanation": "O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-metas-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-13480e461e2efc70576e",
-            "feedback": "zappy-educacao-financeira-582eb4de62d2317f41bc"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-c1104ee67bf1a2ff59a7"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-metas-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Desconsiderar o valor já guardado, contar meses em vez de aportes ou arredondar o prazo para baixo.",
-              "voiceKey": "zappy-educacao-financeira-13480e461e2efc70576e",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -613,30 +613,30 @@
         {
           "key": "olitef-realizador-basico-autoral-porcentagem-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.",
-          "correctAnswer": "A quantidade correspondente a uma porcentagem depende da base.",
-          "explanation": "A quantidade correspondente a uma porcentagem depende da base. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-porcentagem-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Metade corresponde a 50% de um total. Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.",
+          "explanation": "Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-porcentagem-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d23ba30dc5e07cad356f",
-            "feedback": "zappy-educacao-financeira-93c0795b70d2dd7e4eda"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-69f4cd5941ec3651af46"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-porcentagem-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar 20% como R$ 20 independentemente do total; confundir parte com valor final.",
-              "voiceKey": "zappy-educacao-financeira-d23ba30dc5e07cad356f",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -706,30 +706,30 @@
         {
           "key": "olitef-realizador-basico-autoral-descontos-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
-          "correctAnswer": "Mudanças sucessivas podem usar bases diferentes.",
-          "explanation": "Mudanças sucessivas podem usar bases diferentes. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-descontos-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "O preço final é o preço inicial menos o desconto. O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação.",
+          "explanation": "O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-descontos-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-5b17b6d26925f598adf9",
-            "feedback": "zappy-educacao-financeira-173d07e50fc81a6e3ed9"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-baaef940e75dfe9ad278"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-descontos-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar percentuais sucessivos como se tivessem sempre a mesma base.",
-              "voiceKey": "zappy-educacao-financeira-5b17b6d26925f598adf9",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -799,30 +799,30 @@
         {
           "key": "olitef-realizador-basico-autoral-juros-simples-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.",
-          "correctAnswer": "Montante é capital mais juros acumulados.",
-          "explanation": "Montante é capital mais juros acumulados. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-juros-simples-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "No regime simples, a taxa incide sobre o capital inicial. No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.",
+          "explanation": "No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-juros-simples-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-841f2fd9ed3f3ec77887",
-            "feedback": "zappy-educacao-financeira-ca1a2341da9ee196090d"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-6af1a928cc176cab558b"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-juros-simples-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Responder apenas os juros quando foi pedido o total; usar 10 em vez de 0,10.",
-              "voiceKey": "zappy-educacao-financeira-841f2fd9ed3f3ec77887",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -892,30 +892,30 @@
         {
           "key": "olitef-realizador-basico-autoral-juros-compostos-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.",
-          "correctAnswer": "Um aporte é dinheiro novo colocado na aplicação.",
-          "explanation": "Um aporte é dinheiro novo colocado na aplicação. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-juros-compostos-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "O saldo atualizado vira base do período seguinte. O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação.",
+          "explanation": "O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-juros-compostos-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-b0e7f57088fa986fc432",
-            "feedback": "zappy-educacao-financeira-67beb95918fdcf3d119a"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-e7d507f51dd20c039eab"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-juros-compostos-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Calcular juros compostos sempre sobre o capital; confundir novos depósitos com rendimento.",
-              "voiceKey": "zappy-educacao-financeira-b0e7f57088fa986fc432",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -985,30 +985,30 @@
         {
           "key": "olitef-realizador-basico-autoral-credito-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
-          "correctAnswer": "Amortização é devolução do principal.",
-          "explanation": "Amortização é devolução do principal. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-credito-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "A soma das parcelas ajuda a conhecer o custo nominal total. A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.",
+          "explanation": "A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-credito-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d37d26f674f26202a2ba",
-            "feedback": "zappy-educacao-financeira-6056f4fb1bf510446dc5"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-c789fc49ce24d16cc94b"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-credito-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.",
-              "voiceKey": "zappy-educacao-financeira-d37d26f674f26202a2ba",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1078,30 +1078,30 @@
         {
           "key": "olitef-realizador-basico-autoral-inflacao-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.",
-          "correctAnswer": "Rendimento nominal positivo não garante maior poder de compra.",
-          "explanation": "Rendimento nominal positivo não garante maior poder de compra. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-inflacao-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Inflação se refere ao nível geral de preços de um período. Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação.",
+          "explanation": "Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-inflacao-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d874d5ea6c4a12279507",
-            "feedback": "zappy-educacao-financeira-e4844e5f7d2087bfa149"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-14ce322bdb8c2b5871fd"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-inflacao-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Definir inflação apenas pela alta de um item; comparar índices de períodos diferentes.",
-              "voiceKey": "zappy-educacao-financeira-d874d5ea6c4a12279507",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1171,30 +1171,30 @@
         {
           "key": "olitef-realizador-basico-autoral-selic-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.",
-          "correctAnswer": "A Selic influencia juros, mas não fixa sozinha cada preço.",
-          "explanation": "A Selic influencia juros, mas não fixa sozinha cada preço. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-selic-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "O Copom define a meta da Selic no Banco Central. O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.",
+          "explanation": "O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-selic-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-1f894ce70a7c2f5a7943",
-            "feedback": "zappy-educacao-financeira-677b77f5c72f1abab00f"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-c420875b6c89913dc66d"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-selic-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Chamar Selic de inflação ou taxa máxima dos empréstimos; confundir porcentagem e ponto percentual.",
-              "voiceKey": "zappy-educacao-financeira-1f894ce70a7c2f5a7943",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1264,30 +1264,30 @@
         {
           "key": "olitef-realizador-basico-autoral-pib-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
-          "correctAnswer": "O PIB sozinho não mostra a distribuição da renda.",
-          "explanation": "O PIB sozinho não mostra a distribuição da renda. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-pib-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "O PIB se refere à produção de bens e serviços finais num território e período. O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação.",
+          "explanation": "O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-pib-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-a33ac6eb751547a7ef77",
-            "feedback": "zappy-educacao-financeira-3e272861121cec85334e"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-49a2d4ff5f8944227438"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-pib-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir PIB com estoque de riqueza, soma de vendas repetidas ou medida completa de bem-estar.",
-              "voiceKey": "zappy-educacao-financeira-a33ac6eb751547a7ef77",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1357,30 +1357,30 @@
         {
           "key": "olitef-realizador-basico-autoral-poupar-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.",
-          "correctAnswer": "Investir envolve condições e riscos que precisam ser conhecidos.",
-          "explanation": "Investir envolve condições e riscos que precisam ser conhecidos. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-poupar-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Poupar é separar recursos para outro momento. Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.",
+          "explanation": "Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-poupar-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cefdf4397245e7679e05",
-            "feedback": "zappy-educacao-financeira-5e5234d007f8b1133ab6"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-77b75b295205a3986f38"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-poupar-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Atribuir aos juros um crescimento causado por depósitos; prometer ganho sem risco.",
-              "voiceKey": "zappy-educacao-financeira-cefdf4397245e7679e05",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1450,30 +1450,30 @@
         {
           "key": "olitef-realizador-basico-autoral-risco-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.",
-          "correctAnswer": "Crédito, mercado e liquidez são fatores diferentes de risco.",
-          "explanation": "Crédito, mercado e liquidez são fatores diferentes de risco. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-risco-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Liquidez envolve obter dinheiro no momento e nas condições necessários. Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação.",
+          "explanation": "Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-risco-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-ea458702f824c251b8a0",
-            "feedback": "zappy-educacao-financeira-823c9e5122a18ab0c27d"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-18ed26b007e072b5d84c"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-risco-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tomar liquidez diária como ausência de oscilação ou garantia de retorno; usar só a rentabilidade.",
-              "voiceKey": "zappy-educacao-financeira-ea458702f824c251b8a0",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1543,30 +1543,30 @@
         {
           "key": "olitef-realizador-basico-autoral-renda-fixa-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
-          "correctAnswer": "No pós-fixado, a regra é conhecida e o resultado acompanha uma referência.",
-          "explanation": "No pós-fixado, a regra é conhecida e o resultado acompanha uma referência. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-renda-fixa-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Na renda fixa, a regra da remuneração é conhecida na contratação. Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.",
+          "explanation": "Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-renda-fixa-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-5a7b2a0f2e3a7d1ccb47",
-            "feedback": "zappy-educacao-financeira-b8f4dc98c9e6c40aee13"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-74d44bef164d0161bcb6"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-renda-fixa-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Concluir que renda fixa não oscila ou que pós-fixado tem uma regra desconhecida.",
-              "voiceKey": "zappy-educacao-financeira-5a7b2a0f2e3a7d1ccb47",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1636,30 +1636,30 @@
         {
           "key": "olitef-realizador-basico-autoral-indexadores-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.",
-          "correctAnswer": "100% do CDI significa acompanhar a referência contratada, não dobrar o capital.",
-          "explanation": "100% do CDI significa acompanhar a referência contratada, não dobrar o capital. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-indexadores-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "IPCA e IGP-M são índices de inflação com métodos diferentes. IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação.",
+          "explanation": "IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-indexadores-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-51ed5b1fa2dad930494d",
-            "feedback": "zappy-educacao-financeira-8d4543ad6e7554bbbd6a"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-310dbb168504d648a635"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-indexadores-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Ler 110% do CDI como rendimento de 110% sobre o capital; somar exatamente inflação e taxa real.",
-              "voiceKey": "zappy-educacao-financeira-51ed5b1fa2dad930494d",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1729,30 +1729,30 @@
         {
           "key": "olitef-realizador-basico-autoral-poupanca-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
-          "correctAnswer": "A data de aniversário influencia o crédito de rendimento da poupança.",
-          "explanation": "A data de aniversário influencia o crédito de rendimento da poupança. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-poupanca-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Poupar é uma ação; caderneta de poupança é um produto. Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.",
+          "explanation": "Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-poupanca-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-370f9acc4963769bbe05",
-            "feedback": "zappy-educacao-financeira-bd80bf12fdd34f38a956"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-dfc46724887621fa0542"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-poupanca-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Afirmar que poupança sempre paga 70% da Selic ou que remunera diariamente como crédito ao cliente.",
-              "voiceKey": "zappy-educacao-financeira-370f9acc4963769bbe05",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1822,30 +1822,30 @@
         {
           "key": "olitef-realizador-basico-autoral-titulos-publicos-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.",
-          "correctAnswer": "Os títulos podem ter regras e fluxos de pagamento diferentes.",
-          "explanation": "Os títulos podem ter regras e fluxos de pagamento diferentes. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-titulos-publicos-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Em títulos públicos federais, o devedor é o Tesouro Nacional. Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação.",
+          "explanation": "Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-titulos-publicos-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-439920083fe1ed3f4073",
-            "feedback": "zappy-educacao-financeira-eee5dcfab60e7c96dd65"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-83d468e89d912c3a2f25"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-titulos-publicos-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Tratar Educa+ como garantia de matrícula; interpretar pagamentos mensais como renda eterna; prometer preço estável.",
-              "voiceKey": "zappy-educacao-financeira-439920083fe1ed3f4073",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1915,30 +1915,30 @@
         {
           "key": "olitef-realizador-basico-autoral-cdb-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.",
-          "correctAnswer": "Debênture é dívida; ação é participação societária.",
-          "explanation": "Debênture é dívida; ação é participação societária. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-cdb-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "CDB representa um empréstimo ao banco emissor. CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.",
+          "explanation": "CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-cdb-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-e2bc49580c66e962ae34",
-            "feedback": "zappy-educacao-financeira-ab0b1d4ba8491a5d626c"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-888b288c0f99d4fea216"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-cdb-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Confundir CDB, RDC e RDB; dizer que quem compra debênture virou sócio.",
-              "voiceKey": "zappy-educacao-financeira-e2bc49580c66e962ae34",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2008,30 +2008,30 @@
         {
           "key": "olitef-realizador-basico-autoral-garantias-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
-          "correctAnswer": "Créditos cobertos do mesmo conglomerado são considerados em conjunto.",
-          "explanation": "Créditos cobertos do mesmo conglomerado são considerados em conjunto. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-garantias-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Cobertura depende de produto, instituição e regras. Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação.",
+          "explanation": "Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-garantias-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-971e1267fd1a3fec52cd",
-            "feedback": "zappy-educacao-financeira-7e8cf5cc73d2b9798664"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-35b5a9c88b75439a8cc6"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-garantias-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Aplicar o limite por produto; atribuir FGC a ações, fundos, Tesouro ou a qualquer aplicação vendida por banco.",
-              "voiceKey": "zappy-educacao-financeira-971e1267fd1a3fec52cd",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2101,30 +2101,30 @@
         {
           "key": "olitef-realizador-basico-autoral-acoes-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.",
-          "correctAnswer": "Retorno considera variação de preço e distribuições, quando houver.",
-          "explanation": "Retorno considera variação de preço e distribuições, quando houver. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-acoes-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Uma ação representa participação numa empresa. Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.",
+          "explanation": "Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-acoes-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-718758077f72f59ff189",
-            "feedback": "zappy-educacao-financeira-5a8b8f5b2ebe05cce22f"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-89dfe9c200d5f589363f"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-acoes-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Prometer dividendos fixos; confundir uma distribuição com lucro total; afirmar que passado garante futuro.",
-              "voiceKey": "zappy-educacao-financeira-718758077f72f59ff189",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2194,30 +2194,30 @@
         {
           "key": "olitef-realizador-basico-autoral-bolsa-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.",
-          "correctAnswer": "É preciso conhecer os ativos de um fundo, não apenas seu nome.",
-          "explanation": "É preciso conhecer os ativos de um fundo, não apenas seu nome. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-bolsa-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "B3 é a instituição; Ibovespa é um índice. B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.",
+          "explanation": "B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-bolsa-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-45dff6a75f36ca42349e",
-            "feedback": "zappy-educacao-financeira-8df3bf9c13b70dc46a6e"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-eb11c330e3d3429f2b3b"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-bolsa-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Dizer que Ibovespa é a bolsa; generalizar todo ETF e todo BDR como a mesma classe de ativos.",
-              "voiceKey": "zappy-educacao-financeira-45dff6a75f36ca42349e",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2287,30 +2287,30 @@
         {
           "key": "olitef-realizador-basico-autoral-retorno-real-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Usar taxa bruta para afirmar ganho real líquido; subtrair taxas sem chamar de aproximação.",
-          "correctAnswer": "Taxas e inflação devem se referir ao mesmo período para uma comparação consistente.",
-          "explanation": "Taxas e inflação devem se referir ao mesmo período para uma comparação consistente. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-retorno-real-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Resultado real compara crescimento do dinheiro e preços. Resultado real compara crescimento do dinheiro e preços. Observe a função dos termos e as condições da situação.",
+          "explanation": "Resultado real compara crescimento do dinheiro e preços. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-retorno-real-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Usar taxa bruta para afirmar ganho real líquido; subtrair taxas sem chamar de aproximação.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4a5f6acfe0fbe5b0e80b",
-            "feedback": "zappy-educacao-financeira-21cb7e2bb9b4f4366028"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-4f0a448a63660425d5e8"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Usar taxa bruta para afirmar ganho real líquido; subtrair taxas sem chamar de aproximação."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-retorno-real-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Usar taxa bruta para afirmar ganho real líquido; subtrair taxas sem chamar de aproximação.",
-              "voiceKey": "zappy-educacao-financeira-4a5f6acfe0fbe5b0e80b",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2380,30 +2380,30 @@
         {
           "key": "olitef-realizador-basico-autoral-valor-tempo-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
-          "correctAnswer": "No composto, taxas equivalentes são relacionadas por fatores.",
-          "explanation": "No composto, taxas equivalentes são relacionadas por fatores. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-valor-tempo-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Fluxos em datas diferentes precisam de uma referência temporal. Fluxos em datas diferentes precisam de uma referência temporal. Observe a função dos termos e as condições da situação.",
+          "explanation": "Fluxos em datas diferentes precisam de uma referência temporal. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-valor-tempo-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-f3e1902867ad7667a60e",
-            "feedback": "zappy-educacao-financeira-077e6224c67aebe3806d"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-83f69054dd6907ac2762"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-valor-tempo-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.",
-              "voiceKey": "zappy-educacao-financeira-f3e1902867ad7667a60e",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2473,30 +2473,30 @@
         {
           "key": "olitef-realizador-basico-autoral-digital-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.",
-          "correctAnswer": "Uma pressão por segredo ou código de segurança exige interromper e verificar.",
-          "explanation": "Uma pressão por segredo ou código de segurança exige interromper e verificar. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-digital-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "Custo completo inclui condições como frete e recorrência. Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação.",
+          "explanation": "Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-digital-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-3e04be298b7cdf87f821",
-            "feedback": "zappy-educacao-financeira-3608cb8b3a4fec0d80d1"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-19f143aa16712b4130a3"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-digital-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Pedir compra ou cadastro real como requisito; classificar pessoas pela resistência à publicidade.",
-              "voiceKey": "zappy-educacao-financeira-3e04be298b7cdf87f821",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2566,30 +2566,30 @@
         {
           "key": "olitef-realizador-basico-autoral-prova-q2",
           "responseType": "justification",
-          "prompt": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.",
-          "correctAnswer": "É útil rever o conceito e tentar outra situação depois de um erro.",
-          "explanation": "É útil rever o conceito e tentar outra situação depois de um erro. Observe a função dos termos e as condições da situação.",
-          "family": "explicar-aplicacao-prova-basico",
+          "prompt": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+          "correctAnswer": "A operação deve responder ao que a pergunta pede. A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.",
+          "explanation": "A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.",
+          "family": "explicar-aplicacao-reconhecer-prova-0",
           "rubric": [
-            "Relacionar os dados à regra usada, por fala, representação ou escrita.",
-            "Explicar o erro indicado com um exemplo ou uma condição pertinente.",
-            "Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada."
+            "Relacionar a decisão aos dados apresentados.",
+            "Explicar a regra ou função que sustenta a escolha.",
+            "Aceitar fala ou demonstração com apoio para registrar."
           ],
-          "promptAudioText": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.",
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
+          "promptAudioText": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7bbc9ef39d13a34d0d84",
-            "feedback": "zappy-educacao-financeira-f19a31625f69eaf08584"
+            "instruction": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
+            "feedback": "zappy-educacao-financeira-9f26ed4ef8e36d9206f7"
           },
           "spokenInstructionChunks": [
-            "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem."
+            "Justifique a resposta anterior com os dados, a regra e uma condição relevante."
           ],
           "didacticSequence": [
             {
               "key": "olitef-realizador-basico-autoral-prova-q2-etapa-1",
-              "instruction": "Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Treinar só memorização de letras; usar número de acertos como único registro de aprendizagem.",
-              "voiceKey": "zappy-educacao-financeira-7bbc9ef39d13a34d0d84",
+              "instruction": "Justifique a resposta anterior com os dados, a regra e uma condição relevante.",
+              "voiceKey": "zappy-educacao-financeira-cfe25c9aa2d98f7bbb7e",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }

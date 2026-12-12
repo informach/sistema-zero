@@ -78,9 +78,9 @@ Objetivo: Comparar duas tabelas prontas e reconhecer que o saldo atualizado pode
 
 Vídeo: `olitef-explorador-fundamentos-a05-p02`.
 
-Disponibilize tabelas preparadas: simples 100→110→120; composto 100→110→121. Mostre uma transição por vez. Convide a indicar a base do segundo período e o tamanho do segundo acréscimo. Não exigir digitação nem cálculo percentual nesta experiência.
+Use duas faixas com peças: A, 2→4→6, acrescentando sempre duas; B, 2→4→8, dobrando o grupo. Mostre um movimento por vez e compare o que entrou.
 
-Devolutiva: No composto a base passa a 110 e o segundo acréscimo é 11. No simples a referência continua em 100 e o acréscimo é 10.
+Devolutiva: No primeiro movimento entram duas nos dois caminhos. No segundo, A recebe duas e B recebe quatro, pois a regra usa o novo grupo.
 
 Observar: Aponta a mudança de base e compara um terceiro estado mostrado; se apenas copiou, retomar a transição.
 
