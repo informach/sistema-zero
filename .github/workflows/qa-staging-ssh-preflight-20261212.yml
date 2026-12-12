@@ -3,6 +3,11 @@ on:
   push:
     branches: [qa/staging-ssh-preflight-20261212]
   workflow_dispatch:
+    inputs:
+      register_existing:
+        description: Registrar somente a chave pública da identidade CI já existente
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -51,6 +56,35 @@ jobs:
             }))
             if (publicResult.status !== 0) process.exitCode = 1
           } finally { handle.dispose() }
+          NODE
+      - name: Registrar a chave pública existente no mesmo contexto da API
+        if: github.event_name == 'workflow_dispatch' && inputs.register_existing
+        run: |
+          node --input-type=module <<'NODE'
+          import { spawnSync } from 'node:child_process'
+          import { writeFileSync, rmSync } from 'node:fs'
+          import { homedir } from 'node:os'
+          import { join } from 'node:path'
+          import { prepareSsh } from './scripts/ci/kids-journey-rollout.mjs'
+          const handle = prepareSsh(process.env)
+          const publicPath = join(homedir(), '.ssh', 'sistema-zero-staging-ci.pub')
+          try {
+            const result = spawnSync('ssh-keygen', ['-y', '-f', handle.identity], { encoding: 'utf8', timeout: 5000 })
+            if (result.status !== 0) throw Error('A identidade existente não foi lida.')
+            writeFileSync(publicPath, result.stdout.trim() + '\n', { mode: 0o600, flag: 'wx' })
+            const env = { ...process.env, RAILWAY_API_TOKEN: process.env.RAILWAY_TOKEN }
+            delete env.RAILWAY_TOKEN
+            delete env.RAILWAY_SSH_PRIVATE_KEY
+            delete env.RAILWAY_SSH_KNOWN_HOSTS
+            const added = spawnSync('railway', ['ssh', 'keys', 'add', '--key', publicPath, '--name', 'Sistema Zero CI staging'], { env, encoding: 'utf8', timeout: 15000 })
+            console.log(JSON.stringify({
+              kind: 'ssh-existing-public-key-registration',
+              succeeded: added.status === 0,
+              registeredElsewhere: /different Railway account|already registered/i.test(added.stderr ?? ''),
+              permissionRefused: /unauthorized|permission|not authorized/i.test(added.stderr ?? ''),
+            }))
+            if (added.status !== 0) process.exitCode = 1
+          } finally { rmSync(publicPath, { force: true }); handle.dispose() }
           NODE
       - name: Executar somente o preflight readonly canônico
         run: node scripts/ci/kids-journey-rollout.mjs preflight "$GITHUB_SHA"
