@@ -7,6 +7,7 @@ import { createRoot } from 'react-dom/client'
 import { createEmptyProject } from '../../studio/src/core/project'
 import { pythonEnvironmentFixture } from '../../studio/src/state/fixtures/pythonEnvironment'
 import { useFreeStudioRuntime } from '../src/components/studio/use-free-runtime'
+import { sessionFetch } from '../src/lib/session-fetch'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
@@ -225,12 +226,15 @@ test('free Python analysis carries the document session through open, start and 
       new AbortController().signal,
     )
     expect(calls.map((call) => call.method)).toEqual(['POST', 'POST'])
-    meta.content = crypto.randomUUID()
     connection.close()
     await settle(() => calls.length === 3)
     expect(calls.map((call) => call.method)).toEqual(['POST', 'POST', 'DELETE'])
     expect(calls.every((call) => call.session === sessionId)).toBe(true)
     expect(calls[2]!.url).toBe(`/api/studio/python-language/${'a'.repeat(32)}`)
+    // A different document cannot continue cleanup under either the old or the new session.
+    meta.content = crypto.randomUUID()
+    expect((await sessionFetch(calls[2]!.url, { method: 'DELETE' })).status).toBe(409)
+    expect(calls).toHaveLength(3)
   } finally {
     await view.close()
     fetch.mockRestore()

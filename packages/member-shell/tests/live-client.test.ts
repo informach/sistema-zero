@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { liveRequest } from '../src/lib/live/client'
+import { resetPageSessionIdForTests } from '../src/lib/session-fetch'
 
 test('live mutations carry the document session proof required by the Kids proxy', async () => {
   const previousDocument = Object.getOwnPropertyDescriptor(globalThis, 'document')
@@ -7,12 +8,15 @@ test('live mutations carry the document session proof required by the Kids proxy
   const previousFetch = globalThis.fetch
   const proof = 'session-that-opened-this-document'
   const requests: { method: string | undefined; proof: string | null; body: unknown }[] = []
+  resetPageSessionIdForTests()
   try {
     Object.defineProperty(globalThis, 'document', {
       configurable: true,
       value: {
         querySelector: (selector: string) =>
-          selector === 'meta[name="sz-session"]' ? { content: proof } : null,
+          selector === 'meta[name="sz-session"]'
+            ? { content: proof, getAttribute: () => null }
+            : null,
       },
     })
     Object.defineProperty(globalThis, 'location', {
@@ -38,6 +42,7 @@ test('live mutations carry the document session proof required by the Kids proxy
     })
     expect(requests).toEqual([{ method: 'POST', proof, body: { deviceId: 'this-tab' } }])
   } finally {
+    resetPageSessionIdForTests()
     globalThis.fetch = previousFetch
     if (previousDocument) Object.defineProperty(globalThis, 'document', previousDocument)
     else Reflect.deleteProperty(globalThis, 'document')

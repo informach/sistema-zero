@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client'
 import { createEmptyProject } from '../../studio/src/core/project'
 import { pythonEnvironmentFixture } from '../../studio/src/state/fixtures/pythonEnvironment'
 import { useLessonRuntime } from '../src/components/studio/use-lesson-runtime'
+import { sessionFetch } from '../src/lib/session-fetch'
 
 if (typeof document === 'undefined') GlobalRegistrator.register({ url: 'https://kids.test/' })
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
@@ -281,14 +282,18 @@ test('lesson analysis carries the document session through open, start, cancel a
       { version: 1, id: 'cancel-query', kind: 'cancel', requestId: 'query' },
       new AbortController().signal,
     )
-    // A replaced page marker must not silently change the document's identity.
-    meta.content = 'other-session'
     await view.close()
     await settle(() => calls.some((call) => call.method === 'DELETE'))
     outcome.connection.close()
     expect(calls.map((call) => call.method)).toEqual(['POST', 'POST', 'POST', 'DELETE'])
     expect(calls.every((call) => call.session === 'lesson-document-session')).toBe(true)
     expect(environment.signal?.aborted).toBe(true)
+    // A replaced page marker cannot dispatch cleanup with either session's authority.
+    meta.content = 'other-session'
+    const cleanup = calls.find((call) => call.method === 'DELETE')
+    if (!cleanup) throw new Error('Expected the original session cleanup')
+    expect((await sessionFetch(cleanup.path, { method: 'DELETE' })).status).toBe(409)
+    expect(calls).toHaveLength(4)
   } finally {
     await view.close()
     fetch.mockRestore()

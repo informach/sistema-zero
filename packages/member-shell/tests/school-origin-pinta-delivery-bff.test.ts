@@ -188,7 +188,7 @@ describe('revisão do C3b: a entrega do desenho do Pinta em casa do perfil da es
       ]
     > = [
       [harness({ user: null }), {}, 401, 'UNAUTHORIZED'],
-      [harness({ user: adult }), {}, 403, 'KIDS_PROFILE_SESSION_REQUIRED'],
+      [harness({ user: adult }), {}, 403, 'FORBIDDEN'],
       [harness({ user: support }), {}, 403, 'FORBIDDEN'],
       [harness(), { session: null }, 409, 'SESSION_CHANGED'],
       [harness(), { session: randomUUID() }, 409, 'SESSION_CHANGED'],

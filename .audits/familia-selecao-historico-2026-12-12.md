@@ -100,3 +100,13 @@ o caso de equipe continua usando conta própria. Essa suíte estava ausente da l
 de Proposta no CI oficial e foi adicionada ali e na matriz rápida16/18. As provas de C nulo,
 exportação própria independente de licença e revogação permanecem iguais.
 A prova estrutural do CI passou em7 testes/407 asserções; a nova execução SQL ainda é pendente.
+
+QA48984590860 em71a122641e aprovou todos os19 grupos, incluindo U2 agora executado
+com banco PostgreSQL16/18. O CI focado falha pelo limite documentado de pacotes, sem
+alterar esse limite. O CI completo48983375572 encontrou quatro fixtures de member-shell
+incompatíveis com o contrato documental atual: stub sem getAttribute/reset; código
+FORBIDDEN do filtro obrigatório antes da comparação do documento; dois testes de cleanup
+que trocavam a meta e esperavam RPC autorizado mesmo assim. A produção não foi relaxada.
+As fixtures comprovam cleanup sob o documento original e DELETE409 sem novo fetch após
+troca da meta. RED reproduzido nos quatro; GREEN23 testes/108 asserções em seis arquivos.
+Não há ainda CI completo verde desta árvore nem deploy privado em staging.
