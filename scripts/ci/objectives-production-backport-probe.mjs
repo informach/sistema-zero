@@ -61,7 +61,27 @@ const generatedOutputs = new Set([
 ])
 const deferredGenerated = []
 let conflict
+let currentCommit
+const output = 'output/objectives-production-backport'
+mkdirSync(output, { recursive: true })
+process.on('uncaughtExceptionMonitor', (error) => {
+  writeFileSync(
+    `${output}/technical-failure.json`,
+    `${JSON.stringify(
+      {
+        rehearsalOnly: true,
+        productionMutated: false,
+        currentCommit,
+        appliedCommits: applied.length,
+        message: error.message.slice(0, 500),
+      },
+      null,
+      2,
+    )}\n`,
+  )
+})
 for (const commit of commits) {
+  currentCommit = commit
   assert(validSha.test(commit))
   const result = spawnSync(
     'git',
@@ -86,7 +106,9 @@ for (const commit of commits) {
   if (files.every((file) => generatedOutputs.has(file))) {
     for (const file of files) {
       const source = git(['show', `:2:${file}`], directory)
-      writeFileSync(join(directory, file), source)
+      const destination = join(directory, file)
+      mkdirSync(dirname(destination), { recursive: true })
+      writeFileSync(destination, source)
       git(['add', '--sparse', '--', file], directory)
     }
     git(['cherry-pick', '--quit'], directory)
@@ -154,8 +176,6 @@ for (const commit of commits) {
   }
   break
 }
-const output = 'output/objectives-production-backport'
-mkdirSync(output, { recursive: true })
 const report = {
   rehearsalOnly: true,
   productionMutated: false,
