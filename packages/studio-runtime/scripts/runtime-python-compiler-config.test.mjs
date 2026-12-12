@@ -34,7 +34,11 @@ function fixture() {
     },
   }
   const current = { ...old, deployments: [...old.deployments, entry] }
-  const marker = { version: 1, manifestSha256: 'b'.repeat(64), distributionSha256: 'c'.repeat(64) }
+  const marker = {
+    version: 1,
+    runtimeManifestSha256: 'b'.repeat(64),
+    distributionSha256: 'c'.repeat(64),
+  }
   const beforeBytes = Buffer.from(JSON.stringify(old)),
     afterBytes = Buffer.from(JSON.stringify(current)),
     markerBytes = Buffer.from(JSON.stringify(marker))
@@ -43,7 +47,7 @@ function fixture() {
     environment: 'production',
     beforeSha256: hash(beforeBytes),
     afterSha256: hash(afterBytes),
-    compilerManifestSha256: marker.manifestSha256,
+    compilerManifestSha256: marker.runtimeManifestSha256,
     distributionSha256: marker.distributionSha256,
     markerSha256: hash(markerBytes),
     publicRuntimeSha256: publicRelease.deployment.release.manifestSha256,
@@ -100,7 +104,7 @@ test('configuration proof refuses changed parents, learner release, key, purpose
     (f) => f.current.deployments[1].deployment.release.manifest.capabilities.push('edit'),
     (f) => f.current.deployments[1].deployment.release.manifest.python.features.pop(),
     (f) => (f.bindings[0].text = 'unreviewed'),
-    (f) => (f.marker.manifestSha256 = 'd'.repeat(64)),
+    (f) => (f.marker.runtimeManifestSha256 = 'd'.repeat(64)),
   ]) {
     const f = fixture()
     mutate(f)
