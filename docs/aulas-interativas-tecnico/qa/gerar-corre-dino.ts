@@ -1,4 +1,5 @@
 /** Uma fonte editorial gera proposta, roteiro e manifesto. Não importa nem publica aulas. */
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type {
@@ -252,6 +253,10 @@ export function gerarManifestoDino(lesson: AulaDino, index: number): LearningMan
       },
     })
   }
+  const exampleHash = createHash('sha256')
+    .update(`corre-dino:lesson-solution:${index + 1}`)
+    .digest('hex')
+  const exampleId = `${exampleHash.slice(0, 8)}-${exampleHash.slice(8, 12)}-5${exampleHash.slice(13, 16)}-a${exampleHash.slice(17, 20)}-${exampleHash.slice(20, 32)}`
   blocks.push({
     key: 'projeto',
     content: {
@@ -269,6 +274,16 @@ export function gerarManifestoDino(lesson: AulaDino, index: number): LearningMan
           'Pule os cactos, some pontos e tente ir mais longe numa corrida que fica mais rápida.',
       },
       initialProject: projetoDino(index),
+      // Private lexical/causal reference, not a verdict or a project delivered to the learner.
+      projectExamples: {
+        version: 1,
+        examples: { [exampleId]: projetoDino(index + 1) },
+        sections: Object.fromEntries(
+          lesson.sections
+            .filter((section) => section.checks?.length)
+            .map((section) => [section.key, { solutionExampleId: exampleId }]),
+        ),
+      },
     },
   })
   const present = new Set(blocks.map((b) => b.key))
