@@ -1,6 +1,6 @@
 # Recibo de staging
 
-Leitura real das APIs em 2026-12-12T16:48:08.296Z. Serviço members: `0c71fe7ff64049d02a7958e8dfd61db7965ac56e`. Este recibo registra o estado observado; não representa aprovação editorial ou vídeos gravados.
+Leitura real das APIs em 2026-12-12T17:59:56.016364+00:00. A leitura usa o BFF autenticado; ele não expõe o SHA do serviço members. Este recibo registra o estado observado; não representa aprovação editorial ou vídeos gravados.
 
 | Perfil | Curso no Admin | Aulas | Partes de vídeo planejadas | Apostila privada |
 | --- | --- | ---: | ---: | ---: |
@@ -14,8 +14,8 @@ Leitura real das APIs em 2026-12-12T16:48:08.296Z. Serviço members: `0c71fe7ff6
 | realizador-responsaveis | [Educação financeira • Acompanhar a aprendizagem financeira](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/ca65b558-d700-4b92-a256-c8fd04b83d32) | 20 | 40 | 1 |
 | realizador-educadores | [Educação financeira • Ensinar educação financeira](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/20a2f5ac-1890-4318-84c6-be995c866e3a) | 20 | 40 | 1 |
 
-Bibliotecas cadastradas: 0 de 34. Atividades importadas: 0. Trilhas cadastradas: 0 de nove. Prévias técnicas prontas: 0 de 0.
+Bibliotecas cadastradas: 34 de 34. Atividades importadas: 961. Trilhas cadastradas: 9 de nove. Prévias técnicas prontas: 540 de 540.
 
-O teste visual autenticado está pendente de sessão válida da equipe. A janela de login de staging foi aberta; nenhuma sessão foi fabricada.
+Teste visual autenticado: há pendências; consulte os resultados do JSON.
 
-As trilhas e os cursos ficam em rascunho para revisão. Publicação de biblioteca exige outra pessoa real. As contas adultas não passam a executar bibliotecas infantis por causa deste cadastro.
+Os PDFs anexados correspondem ao SHA-256 dos nove arquivos atuais. O adaptador de mídia confere os bytes armazenados. As trilhas e os cursos ficam em rascunho para revisão. Publicação de biblioteca exige outra pessoa real. As contas adultas não passam a executar bibliotecas infantis por causa deste cadastro.

@@ -75,6 +75,8 @@ def derivatives():
     from zappy_falas import generate as voices
     from visual_por_faixa import generate as books
     from portal_entrega import generate as portal
+    from experiencias import generate as experiences
+    experiences(json.loads((BASE/'experiencias/atividades-experimentais.json').read_text(encoding='utf-8')))
     cards();voices();books();portal()
     from acessibilidade import finish_html
     for path in BASE.rglob('*.html'):

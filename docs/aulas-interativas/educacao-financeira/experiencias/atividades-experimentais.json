@@ -1482,11 +1482,11 @@
     "family": "juros",
     "ageBand": "explorador",
     "difficultyWithinBand": "basico",
-    "objective": "A base do segundo período distingue simples e composto.",
+    "objective": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
     "representation": "Linha do tempo com duas regras e tabela sincronizada",
     "prerequisiteVideoPart": "olitef-explorador-fundamentos-a05-p02",
     "formal": false,
-    "predictionPrompt": "As duas regras usam sempre a mesma base?",
+    "predictionPrompt": "O azul recebe sempre o mesmo grupo. O verde dobra. O que muda na segunda rodada?",
     "access": "Uma instrução de cada vez; adulto lê e opera seguindo a escolha. Fichas e cartões podem substituir a tela.",
     "workflow": [
       "prever",
@@ -1499,38 +1499,38 @@
     "cases": [
       {
         "id": "caso-1",
-        "principal": 100,
-        "rate": 10,
+        "principal": 2,
+        "rate": 100,
         "periods": 2,
         "exam": {
-          "prompt": "No regime composto, o segundo acréscimo usa qual base?",
+          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
           "options": [
-            "O saldo atualizado após o primeiro período.",
-            "Sempre o capital inicial.",
-            "Um depósito adicional que não ocorreu.",
-            "Uma taxa sem capital.",
-            "O valor que falta para uma compra."
+            "Um grupo vazio, sem fichas.",
+            "Sempre o grupo pequeno do começo.",
+            "Fichas trazidas por alguém de fora.",
+            "O grupo que já ficou depois da primeira rodada.",
+            "Apenas a cor do cartão."
           ],
-          "correct": 0,
-          "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+          "correct": 3,
+          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
         }
       },
       {
         "id": "caso-2",
-        "principal": 200,
-        "rate": 5,
+        "principal": 3,
+        "rate": 100,
         "periods": 2,
         "exam": {
-          "prompt": "No regime composto, o segundo acréscimo usa qual base?",
+          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
           "options": [
-            "Um depósito adicional que não ocorreu.",
-            "O saldo atualizado após o primeiro período.",
-            "O valor que falta para uma compra.",
-            "Uma taxa sem capital.",
-            "Sempre o capital inicial."
+            "Fichas trazidas por alguém de fora.",
+            "Um grupo vazio, sem fichas.",
+            "O grupo que já ficou depois da primeira rodada.",
+            "Apenas a cor do cartão.",
+            "Sempre o grupo pequeno do começo."
           ],
-          "correct": 1,
-          "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+          "correct": 2,
+          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
         }
       }
     ],
@@ -1579,11 +1579,11 @@
     "family": "juros",
     "ageBand": "explorador",
     "difficultyWithinBand": "intermediario",
-    "objective": "A base do segundo período distingue simples e composto.",
+    "objective": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
     "representation": "Linha do tempo com duas regras e tabela sincronizada",
     "prerequisiteVideoPart": "olitef-explorador-fundamentos-a05-p02",
     "formal": false,
-    "predictionPrompt": "Depois do primeiro período, o próximo acréscimo será igual nas duas regras?",
+    "predictionPrompt": "O azul recebe sempre o mesmo grupo. O verde dobra. O que muda na segunda rodada?",
     "access": "Uma instrução de cada vez; adulto lê e opera seguindo a escolha. Fichas e cartões podem substituir a tela.",
     "workflow": [
       "prever",
@@ -1596,38 +1596,38 @@
     "cases": [
       {
         "id": "caso-1",
-        "principal": 100,
-        "rate": 10,
-        "periods": 3,
+        "principal": 2,
+        "rate": 100,
+        "periods": 2,
         "exam": {
-          "prompt": "No regime composto, o segundo acréscimo usa qual base?",
+          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
           "options": [
-            "Uma taxa sem capital.",
-            "Sempre o capital inicial.",
-            "Um depósito adicional que não ocorreu.",
-            "O saldo atualizado após o primeiro período.",
-            "O valor que falta para uma compra."
+            "Apenas a cor do cartão.",
+            "Sempre o grupo pequeno do começo.",
+            "Um grupo vazio, sem fichas.",
+            "O grupo que já ficou depois da primeira rodada.",
+            "Fichas trazidas por alguém de fora."
           ],
           "correct": 3,
-          "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
         }
       },
       {
         "id": "caso-2",
-        "principal": 200,
-        "rate": 5,
-        "periods": 3,
+        "principal": 3,
+        "rate": 100,
+        "periods": 2,
         "exam": {
-          "prompt": "No regime composto, o segundo acréscimo usa qual base?",
+          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
           "options": [
-            "Sempre o capital inicial.",
-            "O valor que falta para uma compra.",
-            "O saldo atualizado após o primeiro período.",
-            "Uma taxa sem capital.",
-            "Um depósito adicional que não ocorreu."
+            "Um grupo vazio, sem fichas.",
+            "Apenas a cor do cartão.",
+            "Sempre o grupo pequeno do começo.",
+            "Fichas trazidas por alguém de fora.",
+            "O grupo que já ficou depois da primeira rodada."
           ],
-          "correct": 2,
-          "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+          "correct": 4,
+          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
         }
       }
     ],
@@ -1676,11 +1676,11 @@
     "family": "juros",
     "ageBand": "explorador",
     "difficultyWithinBand": "avancado",
-    "objective": "A base do segundo período distingue simples e composto.",
+    "objective": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
     "representation": "Linha do tempo com duas regras e tabela sincronizada",
     "prerequisiteVideoPart": "olitef-explorador-fundamentos-a05-p02",
     "formal": false,
-    "predictionPrompt": "O acréscimo fica igual quando a base muda?",
+    "predictionPrompt": "O azul recebe sempre o mesmo grupo. O verde dobra. O que muda na segunda rodada?",
     "access": "Uma instrução de cada vez; adulto lê e opera seguindo a escolha. Fichas e cartões podem substituir a tela.",
     "workflow": [
       "prever",
@@ -1693,38 +1693,38 @@
     "cases": [
       {
         "id": "caso-1",
-        "principal": 100,
-        "rate": 10,
-        "periods": 4,
+        "principal": 2,
+        "rate": 100,
+        "periods": 2,
         "exam": {
-          "prompt": "No regime composto, o segundo acréscimo usa qual base?",
+          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
           "options": [
-            "Um depósito adicional que não ocorreu.",
-            "O valor que falta para uma compra.",
-            "O saldo atualizado após o primeiro período.",
-            "Uma taxa sem capital.",
-            "Sempre o capital inicial."
+            "O grupo que já ficou depois da primeira rodada.",
+            "Sempre o grupo pequeno do começo.",
+            "Fichas trazidas por alguém de fora.",
+            "Um grupo vazio, sem fichas.",
+            "Apenas a cor do cartão."
           ],
-          "correct": 2,
-          "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+          "correct": 0,
+          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
         }
       },
       {
         "id": "caso-2",
-        "principal": 200,
-        "rate": 5,
-        "periods": 4,
+        "principal": 3,
+        "rate": 100,
+        "periods": 2,
         "exam": {
-          "prompt": "No regime composto, o segundo acréscimo usa qual base?",
+          "prompt": "Na segunda rodada, qual grupo o verde vai dobrar?",
           "options": [
-            "O valor que falta para uma compra.",
-            "Um depósito adicional que não ocorreu.",
-            "Sempre o capital inicial.",
-            "Uma taxa sem capital.",
-            "O saldo atualizado após o primeiro período."
+            "Apenas a cor do cartão.",
+            "O grupo que já ficou depois da primeira rodada.",
+            "Sempre o grupo pequeno do começo.",
+            "Um grupo vazio, sem fichas.",
+            "Fichas trazidas por alguém de fora."
           ],
-          "correct": 4,
-          "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+          "correct": 1,
+          "explanation": "O verde dobra o grupo que já tem. No novo caso, o começo mudou, mas o combinado continua o mesmo."
         }
       }
     ],

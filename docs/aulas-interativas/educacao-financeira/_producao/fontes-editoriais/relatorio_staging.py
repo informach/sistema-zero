@@ -12,11 +12,12 @@ def generate():
         source=next(c for c in catalog['courses'] if c['slug']==course['slug'])
         lessons=course['lessons']
         material=read(cache/'materials'/(course['slug']+'.json'))
-        expected_sha=hashlib.sha256((REPO/source['folder']/'apostila.pdf').read_bytes()).hexdigest()
+        expected_sha=hashlib.sha256((REPO/source['folder']).parent.joinpath('apostila.pdf').read_bytes()).hexdigest()
         assert material['bookSha256']==expected_sha,'Apostila remota de outra versão'
         assert course['status']=='draft' and all(not l['published'] for l in lessons)
         assert all('rich_text' not in l['blockKinds'] for l in lessons)
         courses.append(dict(profile=source['profile'],id=course['id'],title=source['title'],status=course['status'],url='https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/'+course['id'],lessons=len(lessons),plannedVideos=sum(l['plannedVideos'] for l in lessons),readyVideos=sum(l['readyVideos'] for l in lessons),hasCover=course['cover'],privateBooks=sum(a['private'] and a['fileType']=='application/pdf' for l in lessons for a in l['attachments'])))
+        courses[-1]['privateBookSha256']=expected_sha
     imports=[read(p) for p in sorted((cache/'imports').glob('*.json'))]
     libraries=[]
     for source in catalog['libraries']:
@@ -33,7 +34,8 @@ def generate():
             if (cache/filename).is_file():browser[key]=read(cache/filename)
     result=dict(environment='staging',checkedAt=audit['checkedAt'],membersServiceSha=audit['serviceSha'],courses=courses,libraries=libraries,tracks=[dict(id=t['id'],title=t['name'],audience=t['audience'],ageBand=t['ageBand'],status=t['status'],items=len(t['items'])) for t in tracks],previews=dict(total=len(previews),schemaReady=sum(bool(p['preview']['ready']) for p in previews),issues=[dict(key=p['key'],issues=p['preview']['issues']) for p in previews if not p['preview']['ready']]),authenticatedBrowserTest=browser,production=dict(presenterUndecided=True,recordedVideos=0,editorialReviewByDifferentPersonRequired=True,adultLibraryExecutionSupported=False))
     target=COMMON/'revisao/RECIBO-STAGING.json';target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    lines=['# Recibo de staging','','Leitura real das APIs em '+audit['checkedAt']+'. Serviço members: `'+str(audit['serviceSha'])+'`. Este recibo registra o estado observado; não representa aprovação editorial ou vídeos gravados.','','| Perfil | Curso no Admin | Aulas | Partes de vídeo planejadas | Apostila privada |','| --- | --- | ---: | ---: | ---: |']
+    service='Serviço members: `'+audit['serviceSha']+'`.' if audit['serviceSha'] else 'A leitura usa o BFF autenticado; ele não expõe o SHA do serviço members.'
+    lines=['# Recibo de staging','','Leitura real das APIs em '+audit['checkedAt']+'. '+service+' Este recibo registra o estado observado; não representa aprovação editorial ou vídeos gravados.','','| Perfil | Curso no Admin | Aulas | Partes de vídeo planejadas | Apostila privada |','| --- | --- | ---: | ---: | ---: |']
     lines += ['| '+c['profile']+' | ['+c['title']+']('+c['url']+') | '+str(c['lessons'])+' | '+str(c['plannedVideos'])+' | '+str(c['privateBooks'])+' |' for c in courses]
     lines += ['','Bibliotecas cadastradas: '+str(len(libraries))+' de 34. Atividades importadas: '+str(sum(l['activities'] for l in libraries))+'. Trilhas cadastradas: '+str(len(tracks))+' de nove. Prévias técnicas prontas: '+str(result['previews']['schemaReady'])+' de '+str(len(previews))+'.','','Teste visual autenticado: '+('aprovado nos nove cursos, em 1440 e 390 pixels.' if browser and browser['passed'] else 'há pendências; consulte os resultados do JSON.'),'','Os PDFs anexados correspondem ao SHA-256 dos nove arquivos atuais. O adaptador de mídia confere os bytes armazenados. As trilhas e os cursos ficam em rascunho para revisão. Publicação de biblioteca exige outra pessoa real. As contas adultas não passam a executar bibliotecas infantis por causa deste cadastro.']
     (COMMON/'revisao/RECIBO-STAGING.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
