@@ -80,7 +80,19 @@ o Explorador entra na staging primeiro.
 - O members repassa (`studio-runtime-checker.ts`) e põe na RESPOSTA da verificação; o progresso
   guardado continua só com o veredito. O `section-project-check` leva ao `ProjectCheckOutcome` e a
   coluna "Aconteceu" do `ConstrutorListaDeCasos` mostra o valor; sem ele (estrutura, regra em
-  JavaScript, retorno de função, Python, executor antigo), "Sim" ou "Ainda não".
+  JavaScript, retorno de função, executor antigo), "Sim" ou "Ainda não".
+- **Python (11/12/2026)**: a missão Python roda no `studio-runtime` e já relata a leitura final de
+  cada alvo; quem julga é o members, com `judgePythonProjectExecution` (core
+  `python-project-execution.ts`). O juiz passou a devolver o mesmo `observado`
+  (`observedExecutionValue`, até 80 caracteres, nunca o esperado; sem ele no retorno de função e
+  quando o valor não foi encontrado). O `PythonProjectCheckerService` repassa e o
+  `SectionProgressionService` põe na resposta da aula, como no JavaScript. O "Testar agora" da
+  autoria tira o campo (o `SectionPythonProjectTestResponseSchema` do Admin é estrito). Para o
+  Python o valor aparece com o deploy do members; o runtime não mudou de comportamento (o
+  `python-playtest.generated.mjs` e o perfil foram regenerados porque o bundle embute o core).
+  Testes: core `tests/python-project-execution.test.ts`; members
+  `tests/unit/python-project-checker.test.ts`, `tests/integration/python-section-project.test.ts`
+  e `tests/integration/python-project-check-authoring.test.ts`.
 - ⚠️ Muda o perfil de validação do runtime (`runtime/validation-profile.json`, regenerado com Bun
   1.3.11; o `python-playtest.generated.mjs` também, porque embute o core). O valor só aparece depois
   do deploy do Worker (imagem qualificada pelo `deploy-qualified-runtime.yml`, da `main`). Antes

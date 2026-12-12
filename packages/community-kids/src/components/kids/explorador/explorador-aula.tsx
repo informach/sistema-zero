@@ -235,10 +235,23 @@ function Ladrilho({
 }
 
 /**
+ * As frases prontas do "Conte o que você mudou" (prancha P7): curtas, para 7–8 anos, e servem a
+ * qualquer aula (a prancha mostrava as de uma aula só, com o gato e o Repetir).
+ */
+export const FRASES_DO_EXPLORADOR = [
+  'Troquei um bloco',
+  'Mudei o número',
+  'Aconteceu outra coisa',
+  'Errei e descobri',
+] as const
+
+/**
  * O "Conte o que você mudou" do fim da aula do Explorador (prancha P7): a reflexão da aula, escrita
  * ou falada (o guia aceita relato oral, desenho e palavras curtas), guardada na conta (11/12/2026).
  * O aparelho fica só como reserva se a gravação falhar. Com `desenhar`, a criança também pode
- * responder com um desenho no quadro pequeno do Pinta, guardado na conta (`DesenhoNoFim`).
+ * responder com um desenho no quadro pequeno do Pinta, guardado na conta (`DesenhoNoFim`). O
+ * "Escolher uma frase" da prancha são as `FRASES_DO_EXPLORADOR`: a frase vai para a caixa, a criança
+ * pode completar e guarda como o texto (a mesma reflexão que o Família lê).
  */
 export function ExploradorConte({
   lessonId,
@@ -270,6 +283,7 @@ export function ExploradorConte({
       inicial={inicial}
       aoGuardar={aoGuardar}
       placeholder="Eu mudei…"
+      frases={FRASES_DO_EXPLORADOR}
     />
   )
   if (!desenhar) return contar
