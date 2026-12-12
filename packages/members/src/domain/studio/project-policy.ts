@@ -51,6 +51,8 @@ export async function createStudioProjectPolicy(raw: unknown) {
         throw new InvalidContentCommandError(
           'O ambiente do projeto não pertence ao catálogo aprovado.',
         )
+      if (policy.purpose === 'source-analysis')
+        throw new InvalidContentCommandError('O compilador privado não é um ambiente de projeto.')
       const grantedExtensionIds =
         access.grantedExtensionIds ?? release.manifest.extensions.map(({ id }) => id)
       const resolved = resolveStudioProjectCapabilities({

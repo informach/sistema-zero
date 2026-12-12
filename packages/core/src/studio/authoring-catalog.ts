@@ -22,6 +22,8 @@ export const StudioAuthoringCatalogSchema = z.strictObject({
       z.strictObject({
         runtime: StudioRuntimeSelectionSchema,
         status: StudioRuntimeReleaseStatusSchema,
+        /** Server-only analysis infrastructure. Never an executable project choice. */
+        purpose: z.literal('source-analysis').optional(),
         proTemplateIds: z.array(z.string().refine(isStudioDocumentTemplateId)).max(128),
         blockIds: ids(10000),
         categoryIds: ids(256),
