@@ -242,5 +242,22 @@
         ]
       }
     ]
+  },
+  {
+    "commit": "30ad1b6f940b5189c7b84b319993084aad8a9564",
+    "files": [
+      {
+        "substitutions": [
+          {
+            "before": "<<<<<<< HEAD\n  const verify = (override: unknown = project, liveContext?: SectionProjectLiveContext) =>\n    request(`sections/${section.id}/project-check`, {\n      revision,\n      project: override,\n      ...(liveContext ? { liveContext } : {}),\n    })\n  const saved = () => env.learningRepository.getSectionProgress({ userId, accountId }, lessonId)\n=======\n  const verify = (\n    override: unknown = project,\n    liveContext?: SectionProjectLiveContext,\n    signal?: AbortSignal,\n  ) =>\n    request(\n      `sections/${section.id}/project-check`,\n      { revision, project: override, ...(liveContext ? { liveContext } : {}) },\n      signal,\n    )\n  const saved = () =>\n    env.learningRepository.getSectionProgress(\n      { userId, subjectKind: 'learner_profile' as const, accountId },\n      lessonId,\n    )\n>>>>>>> 30ad1b6f9 (test(objectives): verify cancellation retires private lesson source work)",
+            "after": "  const verify = (\n    override: unknown = project,\n    liveContext?: SectionProjectLiveContext,\n    signal?: AbortSignal,\n  ) =>\n    request(\n      `sections/${section.id}/project-check`,\n      { revision, project: override, ...(liveContext ? { liveContext } : {}) },\n      signal,\n    )\n  const saved = () => env.learningRepository.getSectionProgress({ userId, accountId }, lessonId)"
+          }
+        ],
+        "sourceKind": "conflict",
+        "path": "packages/members/tests/integration/python-section-project.test.ts",
+        "sourceBlob": "69b3d86463770027026830be08209872a8c93952"
+      }
+    ],
+    "reason": "Mantém a identidade de progresso atual de produção e adiciona apenas o sinal de cancelamento usado pela contraprova nova. subjectKind veio da integração Família e não é requisito deste teste."
   }
 ]

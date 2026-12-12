@@ -14,10 +14,40 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: objectives-production-preflight-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  compiler-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: informach/sistema-zero
+          run-id: 48962284911
+          name: studio-runtime-image-be7ad3dde5f43765872c8f7f471306738123b82b
+          path: qualified
+      - name: Extrair somente metadados do SDK qualificado; sem reconstrução ou publicação
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+          const hash = readFileSync('qualified/python-distribution-sha.txt', 'utf8').trim()
+          assert.equal(hash, 'e79c0df28d51a191d0409e1c405845677dcca5fccc6b5b684d258f926f455a84')
+          const distribution = JSON.parse(readFileSync(`qualified/python/${hash}/distribution.json`, 'utf8'))
+          mkdirSync('metadata')
+          writeFileSync('metadata/distribution.json', JSON.stringify(distribution, null, 2))
+          writeFileSync('metadata/receipt.json', JSON.stringify({ hash, features: distribution.features, files: distribution.files.length, pythonVersion: distribution.pythonVersion, qualifiedSource: readFileSync('qualified/source-sha.txt','utf8').trim() }, null, 2))
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objectives-compiler-metadata-${{ github.sha }}
+          path: metadata
+          if-no-files-found: error
+          retention-days: 14
   inventory:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
