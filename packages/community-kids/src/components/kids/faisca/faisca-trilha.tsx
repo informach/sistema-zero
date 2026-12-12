@@ -7,7 +7,7 @@ import {
   type LearnerTrackUnitView,
   type LearnerTrackView,
 } from '@sistemazero/core/band-tracks'
-import { Check, Gift, LibraryBig, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
+import { Check, LibraryBig, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
 import Link from 'next/link'
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
@@ -255,20 +255,18 @@ const ROXO = { '--fx-cor': '#6b3fd1', '--fx-degrau': '#4a2a9c' } as CSSPropertie
 
 /**
  * As paradas do caminho (Marco B, B5): em cada unidade, o título ("Unidade 2 de 4"), as etapas e o
- * baú no fim; o da última unidade é o baú grande da trilha. Sem unidades na leitura (o adulto, o
- * members de antes), só as etapas e, no Inventor, o desenho do baú de antes.
+ * baú da unidade no fim (todos iguais, como os módulos dos cursos). Sem unidades na leitura (o
+ * adulto, o members de antes), só as etapas, sem baú de enfeite.
  */
 type Parada =
   | { readonly tipo: 'etapa'; readonly item: LearnerTrackItemView; readonly indice: number }
   | { readonly tipo: 'unidade'; readonly unidade: LearnerTrackUnitView; readonly ordem: number }
   | { readonly tipo: 'bau-unidade'; readonly unidade: LearnerTrackUnitView; readonly ordem: number }
-  | { readonly tipo: 'bau-desenho' }
 
-export function paradasDoCaminho(track: LearnerTrackView, inventor: boolean): Parada[] {
+export function paradasDoCaminho(track: LearnerTrackView): Parada[] {
   const unidades = track.units ?? []
   if (unidades.length === 0) {
-    const etapas = track.items.map((item, indice): Parada => ({ tipo: 'etapa', item, indice }))
-    return inventor ? [...etapas, { tipo: 'bau-desenho' }] : etapas
+    return track.items.map((item, indice): Parada => ({ tipo: 'etapa', item, indice }))
   }
   return unidades.flatMap((unidade, ordem): Parada[] => [
     { tipo: 'unidade', unidade, ordem },
@@ -328,7 +326,7 @@ function Caminho({
   inventor?: boolean
   readOnly?: boolean
 }) {
-  const paradas = paradasDoCaminho(track, inventor)
+  const paradas = paradasDoCaminho(track)
   const unidades = track.units ?? []
   const trecho = (lista: readonly Parada[]) => (
     <Trecho
@@ -468,18 +466,11 @@ function Trecho({
                     last: ultima,
                   }}
                   chest={parada.unidade.chest}
-                  big={ultima}
                   readOnly={readOnly}
                 />
               </li>
             )
           }
-          if (parada.tipo === 'bau-desenho')
-            return (
-              <li key="bau-da-trilha" data-trail-obstacle className="absolute" style={lugar}>
-                <BauDaTrilha aberto={track.total > 0 && track.done >= track.total} />
-              </li>
-            )
           return null
         })}
       </ol>
@@ -749,26 +740,6 @@ function LinhaDaBiblioteca({ item }: { item: LearnerTrackItemView }) {
   )
 }
 
-/** O baú no fim do caminho do Inventor: fechado até a trilha acabar. */
-function BauDaTrilha({ aberto }: { aberto: boolean }) {
-  return (
-    <span className="relative flex items-center">
-      <span
-        className={
-          aberto
-            ? 'grid size-24 place-items-center rounded-[1.75rem] bg-(--sz-yellow) text-[#7a4a00] shadow-[0_8px_0_#b98100]'
-            : 'grid size-24 place-items-center rounded-[1.75rem] bg-[#fff3c4] text-[#b98100] shadow-[0_8px_0_#e5c468]'
-        }
-      >
-        <Gift className="size-11" aria-hidden />
-      </span>
-      <span className="absolute top-1/2 left-[calc(100%+1rem)] w-max max-w-52 -translate-y-1/2 font-black text-[#5f6d89] text-lg leading-tight">
-        {aberto ? 'Baú da trilha aberto' : 'Baú da trilha: termine as etapas para abrir'}
-      </span>
-    </span>
-  )
-}
-
 function Lista({
   track,
   atual,
@@ -865,7 +836,6 @@ function Lista({
                   last: ultima,
                 }}
                 chest={unidade.chest}
-                big={ultima}
                 readOnly={readOnly}
               />
             </div>

@@ -17,15 +17,15 @@ import { ChestReward } from '../chest-reward'
 import { UnitAnimationThumb } from './unit-animation'
 
 /**
- * O baú no fim de uma unidade da trilha (Marco B, B5). O da última unidade é o baú grande da
- * trilha. `unitId` é o da unidade ou, na "Unidade 1" implícita, o da trilha.
+ * O baú no fim de uma unidade da trilha (Marco B, B5). O da última também é "da
+ * unidade" (decisão da dona, 12/12). `unitId` é o da unidade ou, na "Unidade 1" implícita, o da trilha.
  */
 export interface TrackChestTarget {
   readonly trackId: string
   readonly trackName: string
   readonly unitId: string
   readonly unitTitle: string
-  /** A última unidade: o baú grande, "Baú da trilha". */
+  /** A última unidade: ao abrir, a festa é de "Trilha concluída" (o baú segue sendo o da unidade). */
   readonly last: boolean
 }
 
@@ -48,24 +48,21 @@ export function chestLabels(
   chest: LearnerTrackChestView,
   sober: boolean,
 ): { title: string; line: string } {
-  const de = target.last ? 'da trilha' : 'da unidade'
-  const nome = `${sober ? 'Recompensa' : 'Baú'} ${de}`
+  // Um baú por unidade, igual aos módulos dos cursos (decisão da dona, 12/12): o da última unidade
+  // também é "da unidade", do mesmo tamanho.
+  const nome = `${sober ? 'Recompensa' : 'Baú'} da unidade`
   if (chest.state === 'aberto')
     return { title: sober ? `${nome}: recebida` : 'Baú aberto', line: chestPrizeLine(chest) }
   if (chest.state === 'pronto') return { title: nome, line: chestPrizeLine(chest) }
   return {
     title: nome,
-    line: sober
-      ? `Disponível ao concluir ${target.last ? 'a trilha' : 'a unidade'}`
-      : target.last
-        ? 'Abre no fim da trilha'
-        : 'Abre quando a unidade terminar',
+    line: sober ? 'Disponível ao concluir a unidade' : 'Abre quando a unidade terminar',
   }
 }
 
 /**
- * O baú no fim de cada unidade da trilha (Marco B, B5, pranchas XX-3 e XX-7); o da última é o
- * grande. Fechado, pronto (com o botão "Abrir") ou aberto. Abrir chama o servidor, que confere
+ * O baú no fim de cada unidade da trilha (Marco B, B5, pranchas XX-3 e XX-7), todos do mesmo
+ * tamanho, como os módulos dos cursos. Fechado, pronto (com o botão "Abrir") ou aberto. Abrir chama o servidor, que confere
  * tudo de novo e abre junto os baús dos módulos dos cursos da unidade; o ledger garante um prêmio
  * só (abrir de novo em outra aba devolve zero e não faz festa). No Realizador o diálogo é sóbrio:
  * "Unidade concluída" com XP e moedas, sem mascote nem festa.
@@ -170,10 +167,10 @@ export function TrackChest({
           xp={premio.xp}
           coins={premio.coins}
           onClose={fechar}
-          label={target.last ? 'Baú da trilha aberto' : 'Baú da unidade aberto'}
+          label="Baú da unidade aberto"
           message={
             target.last
-              ? `Você terminou a trilha ${target.trackName}. Olha o que estava lá dentro:`
+              ? `Você terminou ${target.unitTitle} e a trilha ${target.trackName}. Olha o que estava lá dentro:`
               : `Você terminou ${target.unitTitle}. Olha o que estava lá dentro:`
           }
         />
@@ -221,9 +218,7 @@ function SoberReward({
             <p className="text-(--sz-ink-muted) text-sm">{nome}</p>
           </div>
         </div>
-        <p className="mt-4">
-          Você recebeu a recompensa desta {target.last ? 'trilha' : 'unidade'}.
-        </p>
+        <p className="mt-4">Você recebeu a recompensa desta unidade.</p>
         <dl className="mt-3 divide-y divide-border rounded-xl border border-border">
           <div className="flex justify-between px-4 py-3">
             <dt>XP</dt>
@@ -311,13 +306,7 @@ export function TrackChestList({
                 <UnitAnimationThumb animation={unit.animation} className="size-16" />
               </span>
               {target ? (
-                <TrackChest
-                  target={target}
-                  chest={unit.chest}
-                  sober={sober}
-                  big={target.last}
-                  readOnly={readOnly}
-                />
+                <TrackChest target={target} chest={unit.chest} sober={sober} readOnly={readOnly} />
               ) : null}
             </li>
           )
