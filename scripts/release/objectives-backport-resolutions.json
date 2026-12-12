@@ -291,5 +291,48 @@
     ],
     "commit": "bf226ef7d98498c3aa1162b188e08431550bbb01",
     "reason": "Aplica os hunks do teste Python autorizado à rota de produção: captura referências do rascunho fixado e revalida o contexto. Conserva preferências, entregas e autenticação da main, sem copiar a reorganização Família."
+  },
+  {
+    "files": [
+      {
+        "path": "packages/members/src/interfaces/http/routes/arquipelago-internal.routes.ts",
+        "sourceBlob": "9a2f54121956acf53c3ebeb99f02e368295a9a46",
+        "sourceKind": "conflict",
+        "substitutions": [
+          {
+            "after": "import type { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'\nimport type { StudioObjectiveRequestAuthority } from '../../../application/studio/python-mission-objective-references'",
+            "before": "<<<<<<< HEAD\nimport type { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'\n=======\nimport type { StudioObjectiveRequestAuthority } from '../../../application/studio/python-mission-objective-references'\n>>>>>>> a8eb0fe36 (feat(objectives): bind mission grading to private publication references)"
+          },
+          {
+            "after": "  const jornadaIndisponivel = (error: unknown) =>\n    error instanceof KidsJourneyInitializingError || error instanceof KidsJourneyUnavailableError\n  const objectiveAuthority = (request: Request): StudioObjectiveRequestAuthority => {\n    const token = request.headers.get('x-arquipelago-token')\n    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(160_000)])\n    return Object.freeze({\n      signal,\n      async assertCurrent(current: AbortSignal) {\n        current.throwIfAborted()\n        signal.throwIfAborted()\n        if (!deps.token || !token || !safeEqual(token, deps.token))\n          throw new UnauthorizedError('Chamada não autorizada')\n      },\n    })\n  }",
+            "before": "<<<<<<< HEAD\n  const jornadaIndisponivel = (error: unknown) =>\n    error instanceof KidsJourneyInitializingError || error instanceof KidsJourneyUnavailableError\n=======\n  const objectiveAuthority = (request: Request): StudioObjectiveRequestAuthority => {\n    const token = request.headers.get('x-arquipelago-token')\n    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(160_000)])\n    return Object.freeze({\n      signal,\n      async assertCurrent(current: AbortSignal) {\n        current.throwIfAborted()\n        signal.throwIfAborted()\n        if (!deps.token || !token || !safeEqual(token, deps.token))\n          throw new UnauthorizedError('Chamada não autorizada')\n      },\n    })\n  }\n>>>>>>> a8eb0fe36 (feat(objectives): bind mission grading to private publication references)"
+          }
+        ]
+      },
+      {
+        "path": "packages/members/tests/unit/arquipelago-objectives-c02.test.ts",
+        "sourceBlob": "2442b62e7aa4437b64031a1dcaf066a3f7e8be2a",
+        "sourceKind": "conflict",
+        "substitutions": [
+          {
+            "after": "import { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'\nimport { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'",
+            "before": "<<<<<<< HEAD\nimport { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'\n=======\nimport { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'\n>>>>>>> a8eb0fe36 (feat(objectives): bind mission grading to private publication references)"
+          }
+        ]
+      },
+      {
+        "path": "packages/members/tests/unit/arquipelago-objectives.service.test.ts",
+        "sourceBlob": "5e1560de38b4edbd1cbef174b0c45e0e01ee160c",
+        "sourceKind": "conflict",
+        "substitutions": [
+          {
+            "after": "import { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'\nimport { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'",
+            "before": "<<<<<<< HEAD\nimport { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'\n=======\nimport { studioObjectiveRequestAuthority } from '../fakes/studio-objective-request-authority'\n>>>>>>> a8eb0fe36 (feat(objectives): bind mission grading to private publication references)"
+          }
+        ]
+      }
+    ],
+    "commit": "a8eb0fe36ee2b4f00d2f141027c5dd381a7094eb",
+    "reason": "União revisada de quatro regiões pequenas: preserva Jornada e preferências da main e acrescenta a autoridade privada do pedido de missão. As mudanças funcionais sem conflito do próprio commit continuam; nenhuma regra de acesso da integração Família é importada."
   }
 ]

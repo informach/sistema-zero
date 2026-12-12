@@ -65,11 +65,11 @@ continua usando `services`; nenhum novo destino, segredo ou flag de liberação.
 Arquivos: relatório nesta pasta e recibos operacionais em diretório externo no D:.
 Fontes: commits `main`, candidata fixada e fontes dos deployments ativos.
 
-- [ ] Comparar arquivos de runtime, Core/Studio, leitores Members, BFFs/Admin,
+- [x] Comparar arquivos de runtime, Core/Studio, leitores Members, BFFs/Admin,
   manifestos/geradores e migrações com produção, mantendo a origem de cada mudança.
-- [ ] Identificar a base anterior aos objetivos e as integrações posteriores que
+- [x] Identificar a base anterior aos objetivos e as integrações posteriores que
   alteram as mesmas interfaces. Separar dependência funcional de mera ancestralidade Git.
-- [ ] Conferir estado real de produção por leitura: aplicações, executor, bindings,
+- [x] Conferir estado real de produção por leitura: aplicações, executor, bindings,
   perfil/SDK e referências editoriais. Não exportar credenciais nem projetos de alunos.
 - [ ] Definir o menor pacote sustentável. Se uma separação exigir adaptar o motor ao
   modelo antigo de aulas/permissões, registrar essa diferença e qualificar a adaptação
@@ -128,3 +128,51 @@ Nenhuma mutação de produção realizada nesta preparação.
   `19ab5cd7-d050-47c7-8026-8f2cbdc013fc`, 100% do tráfego. Ainda sem os namespaces
   privados de análise de fonte e curadoria SDK. A promoção precisa acrescentá-los
   com a imagem qualificada, conservando os demais bindings e valores do ambiente.
+
+### Compatibilidade e ativação Python — achados adicionais
+
+- Ensaios sobre a main fixada já chegaram a 357/407 commits diretos. As resoluções
+  são por blob e hunk revisado, preservando as permissões e a progressão de produção.
+  Esse resultado ainda não passou por tipos/testes; os arquivos gerados são
+  explicitamente adiados para regeneração remota antes da qualificação.
+- Os journals efetivamente aplicados em produção têm 179 entradas Members e 28
+  Auth. Não substituir seus journals pelos da staging: a frente de objetivos não
+  exige migração própria e há migrations exclusivas de main.
+- O perfil público ativo é idêntico nos dois ambientes: `python-browser`, release
+  `2026-11-28-cenarios-1`, manifesto `cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e`.
+  Os 129 arquivos de execução são iguais. Os digests diferentes de configuração
+  descrevem origens/históricos diferentes, não dois SDKs ativos diferentes.
+- Os catálogos ativos de ambos os ambientes não anunciam nenhum compilador com
+  os quatro recursos requeridos pelo novo serviço de análise. A implantação do
+  código e dos namespaces em staging não comprova o funcionamento hospedado.
+  Acrescentar um perfil privado de compilação, somente `execute`, sem blocos,
+  categorias ou modelos de autoria; conservar integralmente o perfil público.
+  Provar que esse perfil não vira uma opção no editor clássico ou Pro.
+- O artefato qualificado do run 48962284911 contém a distribuição de compilação
+  `a85f29329ddcabbfe707fc0c1374801cedd82db0d0692263b9d44d934491a92c`.
+  Ela é distinta do fingerprint do SDK original usado nos ensaios. Extração e
+  revisão de metadados são remotas; a imagem não é baixada nesta máquina.
+- Após ativar o catálogo privado, exigir uma prova hospedada com projeto sintético
+  usando o SDK público original, nomes livres e referência protegida, incluindo
+  caso incorreto e encerramento. Não usar projetos de crianças nessa prova.
+
+### Troca coordenada de credencial
+
+Uma leitura de configuração imprimiu indevidamente a credencial interna do
+executor. O recibo local foi sanitizado; nenhum valor foi versionado ou enviado
+ao GitHub. O incidente está registrado fora do repositório, sem o valor.
+A troca é pendência obrigatória antes do aceite de produção.
+
+1. Qualificar suporte temporário a duas chaves somente no Worker. Manter a chave
+   primária atual durante a transição. O retorno aos hosts fixos tenta a segunda
+   apenas após 401, no mesmo endereço e prazo, sem seguir redirecionamentos.
+2. Gerar nova chave sem imprimir/registrar seu valor; instalar como chave de
+   transição do Worker. Inventariar todos os serviços que usam a chave antiga
+   comparando em memória, sem exportar valores.
+3. Atualizar as chaves primárias dos serviços na onda canônica. Acompanhar a
+   retirada de todos os predecessores; os dois conjuntos funcionam nesse período.
+4. Tornar a nova chave a única chave do Worker e remover a de transição. Conferir
+   que a antiga recebe 401 e a nova funciona. Verificar também staging se o
+   inventário detectar compartilhamento da credencial entre ambientes.
+
+Não manter duas chaves configuradas após a manutenção, nem dois avaliadores.
