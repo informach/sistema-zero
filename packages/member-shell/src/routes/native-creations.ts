@@ -133,6 +133,7 @@ function subjectOf(
       read.started,
       read.clock,
       read.actor,
+      read.observation,
     ),
     identity = capture.receipt.identity,
     prefix = `subject-creations/v1/${identity.kind}/`

@@ -2,7 +2,7 @@ import 'server-only'
 import type { LearningOwnReadReceipt } from '@sistemazero/core/learning-identity'
 
 /** A short response window. Capturing it never authorizes a later confirmation. */
-export function captureCurrentOwnedLessonRead(input: {
+export function captureLearningReadWindow(input: {
   receipt: Pick<LearningOwnReadReceipt, 'checkedAt' | 'validUntil'>
   started: number
   monotonicStarted: number
@@ -45,7 +45,7 @@ export function captureCurrentOwnedLessonRead(input: {
       elapsed - monotonicStarted >= budget
     ) {
       closed = true
-      throw new Error('A leitura atual do rascunho expirou.')
+      throw new Error('A leitura atual do histórico expirou.')
     }
     last = now
     lastMonotonic = elapsed

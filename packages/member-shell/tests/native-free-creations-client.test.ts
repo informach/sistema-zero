@@ -25,6 +25,7 @@ const { createNativeFreeCreationsClient, NativeFreeClientError, NativeFreeClient
 const { createGatewayModule } = await import('../src/server/gateway')
 const { createSessionModule } = await import('../src/server/session')
 const { captureFreeToolAccessRead } = await import('../src/server/free-tool-access-read')
+const { signNativeCreationDownload } = await import('../src/server/native-creation-download')
 const { NativeFreeInputs } = await import('../src/server/native-free-creations-wire')
 const realFetch = globalThis.fetch
 afterEach(() => {
@@ -788,4 +789,80 @@ test('session request signal is captured and original short JWT bounds the actua
   expect(budgets).toHaveLength(1)
   expect(budgets[0]?.timeoutMs).toBe(25)
   expect(budgets[0]?.signal).toBeInstanceOf(AbortSignal)
+})
+
+test('a frozen wall clock cannot extend the original JWT or an in-flight read', async () => {
+  for (const elapsedAfterRpc of [2000, 60_000]) {
+    const f = fixture('adult')
+    let elapsed = 0
+    const options = { clock: f.now, monotonic: () => elapsed }
+    const client = createNativeFreeCreationsClient(f.transport, f.user, options)
+    if (elapsedAfterRpc === 2000) {
+      f.respond((path, command) => {
+        elapsed = elapsedAfterRpc
+        return reply(path, command, f.now())
+      })
+    } else elapsed = elapsedAfterRpc
+    expect(
+      await failure(() => client.list({ tool: 'molda', catalogAudience: 'adult' })),
+    ).toBeInstanceOf(NativeFreeClientUnavailableError)
+    expect(f.calls).toHaveLength(elapsedAfterRpc === 2000 ? 1 : 0)
+  }
+})
+
+test('a short factual source lease cannot be rebased onto an ahead source clock', async () => {
+  const f = fixture('adult')
+  let elapsed = 0
+  const options = { clock: f.now, monotonic: () => elapsed }
+  const client = createNativeFreeCreationsClient(f.transport, f.user, options)
+  f.respond((path, command) => {
+    const answer = z
+      .object({ readReceipt: FreeToolAccessReadReceiptSchema })
+      .passthrough()
+      .parse(reply(path, command, base + 1000))
+    elapsed = 1050
+    f.advance(base + 1050)
+    return {
+      ...answer,
+      readReceipt: { ...answer.readReceipt, validUntil: new Date(base + 1100).toISOString() },
+    }
+  })
+  expect(
+    await failure(() => client.list({ tool: 'molda', catalogAudience: 'adult' })),
+  ).toBeInstanceOf(NativeFreeClientUnavailableError)
+  expect(f.calls).toHaveLength(1)
+})
+
+test('download signing inherits the original physical read window through privateRead', async () => {
+  for (const expireDuringSigning of [false, true]) {
+    const f = fixture('adult')
+    let elapsed = 0,
+      signatures = 0
+    const client = createNativeFreeCreationsClient(f.transport, f.user, {
+      clock: f.now,
+      monotonic: () => elapsed,
+    })
+    const response = await client.download({
+      tool: 'molda',
+      itemId: 'item',
+      catalogAudience: 'adult',
+    })
+    const read = response.privateRead()
+    const sign = () =>
+      signNativeCreationDownload({
+        ...read,
+        expected: { tool: 'molda', itemId: 'item', catalogAudience: 'adult' },
+        presignGet: async () => {
+          signatures++
+          elapsed = 1500
+          return 'https://storage.example.test/private-download'
+        },
+      })
+    if (!expireDuringSigning) elapsed = 1500
+    expect(await failure(sign)).toBeInstanceOf(Error)
+    expect(signatures).toBe(expireDuringSigning ? 1 : 0)
+    elapsed = 0
+    expect(await failure(sign)).toBeInstanceOf(Error)
+    expect(signatures).toBe(expireDuringSigning ? 1 : 0)
+  }
 })

@@ -29,7 +29,7 @@ import {
 } from '@sistemazero/pinta/assets/causal'
 import { z } from 'zod'
 import type { SessionUser } from '../lib/types'
-import { captureFreeToolAccessRead } from './free-tool-access-read'
+import { captureFreeToolAccessRead, type FreeToolReadObservation } from './free-tool-access-read'
 import { verifiedPedagogicalContent } from './pedagogical-content-facts'
 import {
   type r2GetObjectUgc,
@@ -111,6 +111,7 @@ type Capture = {
   user: SessionUser
   actor?: LearningDeliveryActor
   started: number
+  observation?: FreeToolReadObservation
   clock?: () => number
 }
 /** Capacidade somente em memória: ticket aceito e fonte privada correlacionados, nunca um receipt genérico. */
@@ -169,6 +170,7 @@ class CapturedNativeNumberedCreation {
         input.started,
         clock,
         input.actor,
+        input.observation,
       ),
       identity = read.receipt.identity,
       id = identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
@@ -484,6 +486,7 @@ export function readNativeNumberedConfirmation(
         input.started,
         input.clock,
         input.actor,
+        input.observation,
       )
     if (
       canonicalJson(current.receipt.identity) !== canonicalJson(ticket.identity) ||

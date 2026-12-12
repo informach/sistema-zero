@@ -6,7 +6,7 @@ import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { PedagogicalVerifiedContent } from '@sistemazero/core/pedagogical-events'
 import { z } from 'zod'
 import type { SessionUser } from '../lib/types'
-import { captureFreeToolAccessRead } from './free-tool-access-read'
+import { captureFreeToolAccessRead, type FreeToolReadObservation } from './free-tool-access-read'
 import { proveStudioSealedWrite, type StudioSealedStorage } from './studio-sealed-proof'
 
 const source = z.strictObject({
@@ -26,6 +26,7 @@ export async function proveNativeStudioWrite(input: {
   actor?: LearningDeliveryActor
   expected: { itemId: string; nonce: string; revision: number; catalogAudience: 'kids' | 'adult' }
   started: number
+  observation?: FreeToolReadObservation
   storage: StudioSealedStorage
   signal: AbortSignal
   clock?: () => number
@@ -43,6 +44,7 @@ export async function proveNativeStudioWrite(input: {
       input.started,
       input.clock,
       input.actor,
+      input.observation,
     )
   if (parsed.result.committed)
     throw new Error('A intenção já tem recibo; não deve verificar os arquivos novamente.')

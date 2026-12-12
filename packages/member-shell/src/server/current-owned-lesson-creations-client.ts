@@ -21,8 +21,8 @@ import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import type { SessionUser } from '../lib/types'
 import { isCreationSourceMigrating } from './creation-source-migrating'
-import { captureCurrentOwnedLessonRead } from './current-owned-lesson-read'
 import type { GatewayModule, GatewayResponse } from './gateway'
+import { captureLearningReadWindow } from './learning-read-window'
 
 const digest = (text: string) => createHash('sha256').update(text).digest('hex')
 
@@ -220,7 +220,7 @@ export function createCurrentOwnedLessonCreationsClient(
       const generation = Date.parse(reply.generationCreatedAt)
       requireFact(Number.isFinite(generation) && generation <= Date.parse(reply.receipt.checkedAt))
       correlate(expected, reply)
-      const current = captureCurrentOwnedLessonRead({
+      const current = captureLearningReadWindow({
         receipt: reply.receipt,
         started,
         monotonicStarted,

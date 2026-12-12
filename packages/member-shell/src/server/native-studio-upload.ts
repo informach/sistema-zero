@@ -11,7 +11,7 @@ import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 import type { SessionUser } from '../lib/types'
 import { CREATION_BLOB_CONTENT_TYPE } from './creation-download'
-import { captureFreeToolAccessRead } from './free-tool-access-read'
+import { captureFreeToolAccessRead, type FreeToolReadObservation } from './free-tool-access-read'
 import type { r2PresignPutUgc } from './r2'
 
 const source = z.strictObject({
@@ -33,6 +33,7 @@ export async function signNativeStudioUpload(input: {
   expected: unknown
   catalogAudience: 'kids' | 'adult'
   started: number
+  observation?: FreeToolReadObservation
   presignPut: typeof r2PresignPutUgc
   clock?: () => number
 }) {
@@ -50,6 +51,7 @@ export async function signNativeStudioUpload(input: {
       input.started,
       clock,
       input.actor,
+      input.observation,
     ),
     ticket = parsed.result.studioSealTicket,
     identity = read.receipt.identity,

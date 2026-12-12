@@ -84,8 +84,10 @@ export function createCanonicalPintaCausalDoor(deps: {
   gateway: Pick<GatewayModule, 'gatewayFetchHmac'>
   storage: PintaCausalStorageAccess
   clock?: () => number
+  monotonic?: () => number
 }): PintaCausalDoor {
-  const clock = deps.clock ?? Date.now
+  const clock = deps.clock ?? Date.now,
+    monotonic = deps.monotonic ?? (() => performance.now())
   return {
     async authorize(req, write) {
       const selection = learningDeliveryRequestSelection(req)
@@ -173,7 +175,8 @@ export function createCanonicalPintaCausalDoor(deps: {
         payload: unknown,
         pedagogicalContent?: PedagogicalVerifiedContent,
       ): Promise<GatewayResponse> {
-        const started = clock()
+        const started = clock(),
+          monotonicStarted = monotonic()
         const response = await deps.gateway.gatewayFetchHmac(
           `/members/internal/free-creations/${namespace}/pinta/${path}`,
           {
@@ -212,6 +215,7 @@ export function createCanonicalPintaCausalDoor(deps: {
           started,
           clock,
           delivery,
+          { monotonicStarted, monotonic, assertSourceCurrent: () => req.signal.throwIfAborted() },
         )
         const identity = read.receipt.identity,
           owner = identity.kind === 'adult_account' ? identity.accountId : identity.profileId

@@ -23,7 +23,7 @@ import {
   isCreationSourceMigrating,
   upstreamRetryAfter,
 } from './creation-source-migrating'
-import { captureFreeToolAccessRead } from './free-tool-access-read'
+import { captureFreeToolAccessRead, type FreeToolReadObservation } from './free-tool-access-read'
 import type { GatewayModule, GatewayResponse } from './gateway'
 import {
   NativeFreeInputs as I,
@@ -69,6 +69,7 @@ class PrivateFreeResponse<T> {
   #read: Receipt
   #assertCurrent: () => void
   #clock: () => number
+  #observation: FreeToolReadObservation
   constructor(
     value: T,
     raw: unknown,
@@ -77,6 +78,7 @@ class PrivateFreeResponse<T> {
     read: Receipt,
     assertCurrent: () => void,
     clock: () => number,
+    observation: FreeToolReadObservation,
   ) {
     this.#value = structuredClone(value)
     this.#raw = structuredClone(raw)
@@ -85,6 +87,7 @@ class PrivateFreeResponse<T> {
     this.#read = read
     this.#assertCurrent = assertCurrent
     this.#clock = clock
+    this.#observation = { ...observation }
   }
   assertCurrent() {
     this.#assertCurrent()
@@ -110,6 +113,7 @@ class PrivateFreeResponse<T> {
       // Existing helpers recapture the original short source window for signing.
       // Accepted byte verification has its own ticket lifetime and fresh confirmation.
       clock: this.#clock,
+      observation: { ...this.#observation, assertSourceCurrent: () => this.assertCurrent() },
     }
   }
 }
@@ -231,32 +235,49 @@ function checkScope(scope: Scope, receipt: FreeToolAccessReadReceipt, itemId: st
 export function createNativeFreeCreationsClient(
   gateway: Pick<GatewayModule, 'gatewayFetchHmac'>,
   user: SessionUser,
-  options: { signal?: AbortSignal; clock?: () => number; actor?: LearningDeliveryActor } = {},
+  options: {
+    signal?: AbortSignal
+    clock?: () => number
+    monotonic?: () => number
+    actor?: LearningDeliveryActor
+  } = {},
 ) {
   const requestSignal = options.signal
   const capturedUser = structuredClone(user),
     candidate = matchLearningDeliveryActor(capturedUser, options.actor),
-    clock = options.clock ?? Date.now
+    clock = options.clock ?? Date.now,
+    monotonic = options.monotonic ?? (() => performance.now())
   if (!candidate) throw new NativeFreeClientError(403, 'FREE_SESSION_REQUIRED')
   const actor = candidate,
     namespace = actor.kind === 'learner_profile' ? 'learner' : 'adult',
     expiresAt = Date.parse(actor.sessionExpiresAt)
   let observed = clock(),
+    observedMonotonic = monotonic(),
     sessionClosed = false
+  const sessionMonotonicStarted = observedMonotonic,
+    sessionRemaining = expiresAt - observed
   const currentSession = () => {
     requestSignal?.throwIfAborted()
-    const at = clock()
+    const at = clock(),
+      elapsed = monotonic()
     if (
       sessionClosed ||
       !Number.isFinite(at) ||
       !Number.isFinite(observed) ||
+      !Number.isFinite(elapsed) ||
+      !Number.isFinite(observedMonotonic) ||
+      !Number.isFinite(sessionRemaining) ||
+      sessionRemaining <= 0 ||
       at < observed ||
+      elapsed < observedMonotonic ||
+      elapsed - sessionMonotonicStarted >= sessionRemaining ||
       at >= expiresAt
     ) {
       sessionClosed = true
       throw new NativeFreeClientUnavailableError()
     }
     observed = at
+    observedMonotonic = elapsed
     return at
   }
   currentSession()
@@ -271,6 +292,7 @@ export function createNativeFreeCreationsClient(
   ) {
     // Each RPC gets a fresh, bounded observation; neither actor nor JWT expiry is renewed.
     const started = currentSession(),
+      monotonicStarted = observedMonotonic,
       deadline = Math.min(started + 2000, expiresAt),
       body = { actor: structuredClone(actor), input: structuredClone(input) }
     const callerSignal = call.signal
@@ -284,12 +306,24 @@ export function createNativeFreeCreationsClient(
       ...(callerSignal ? [callerSignal] : []),
     ])
     let closed = false
+    const remaining = () => {
+      const now = currentSession()
+      return Math.min(deadline - now, deadline - started - (observedMonotonic - monotonicStarted))
+    }
     const assertCurrent = () => {
       caller()
-      if (closed || signal.aborted || currentSession() >= deadline) {
+      if (closed || signal.aborted || remaining() <= 0) {
         closed = true
         throw new NativeFreeClientUnavailableError()
       }
+    }
+    const observation: FreeToolReadObservation = {
+      monotonicStarted,
+      monotonic: () => {
+        currentSession()
+        return observedMonotonic
+      },
+      assertSourceCurrent: assertCurrent,
     }
     try {
       assertCurrent()
@@ -301,7 +335,7 @@ export function createNativeFreeCreationsClient(
               method: 'POST',
               body,
               signal,
-              timeoutMs: Math.max(1, Math.ceil(deadline - currentSession())),
+              timeoutMs: Math.max(1, Math.ceil(remaining())),
             },
           ),
         signal,
@@ -317,6 +351,7 @@ export function createNativeFreeCreationsClient(
         started,
         currentSession,
         actor,
+        observation,
       )
       correlate(parsed.data)
       assertCurrent()
@@ -332,6 +367,7 @@ export function createNativeFreeCreationsClient(
           caller()
           return clock()
         },
+        observation,
       )
     } catch (error) {
       caller()

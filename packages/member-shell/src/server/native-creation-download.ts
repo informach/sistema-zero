@@ -13,7 +13,7 @@ import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 import type { SessionUser } from '../lib/types'
 import { signCreationDownload } from './creation-download'
-import { captureFreeToolAccessRead } from './free-tool-access-read'
+import { captureFreeToolAccessRead, type FreeToolReadObservation } from './free-tool-access-read'
 import type { r2PresignGetUgc } from './r2'
 
 const tool = z.enum(['pinta', 'studio', 'molda']),
@@ -75,6 +75,7 @@ export async function signNativeCreationDownload(input: {
     studioReader?: string
   }
   started: number
+  observation?: FreeToolReadObservation
   presignGet: typeof r2PresignGetUgc
   clock?: () => number
 }) {
@@ -92,6 +93,7 @@ export async function signNativeCreationDownload(input: {
       input.started,
       input.clock,
       input.actor,
+      input.observation,
     ),
     ticket = parsed.result,
     identity = read.receipt.identity,

@@ -1,13 +1,13 @@
 import { expect, mock, test } from 'bun:test'
 
 mock.module('server-only', () => ({}))
-const { captureCurrentOwnedLessonRead } = await import('../../src/server/current-owned-lesson-read')
+const { captureLearningReadWindow } = await import('../../src/server/learning-read-window')
 const base = Date.parse('2027-01-01T00:00:00Z')
 const iso = (offset: number) => new Date(base + offset).toISOString()
 
 test('a factual 100ms lease is not extended by a source clock ahead by a second', () => {
   expect(() =>
-    captureCurrentOwnedLessonRead({
+    captureLearningReadWindow({
       receipt: { checkedAt: iso(1000), validUntil: iso(1100) },
       started: base,
       monotonicStarted: 0,
@@ -22,7 +22,7 @@ test('a factual 100ms lease is not extended by a source clock ahead by a second'
 test('signing retains the original elapsed budget and closes permanently at expiry', () => {
   let wall = base + 10,
     elapsed = 10
-  const read = captureCurrentOwnedLessonRead({
+  const read = captureLearningReadWindow({
     receipt: { checkedAt: iso(0), validUntil: iso(100) },
     started: base,
     monotonicStarted: 0,
@@ -43,7 +43,7 @@ test('signing retains the original elapsed budget and closes permanently at expi
 
 test('a session failure cannot be recovered inside an old signing operation', () => {
   let active = true
-  const read = captureCurrentOwnedLessonRead({
+  const read = captureLearningReadWindow({
     receipt: { checkedAt: iso(0), validUntil: iso(2000) },
     started: base,
     monotonicStarted: 0,
