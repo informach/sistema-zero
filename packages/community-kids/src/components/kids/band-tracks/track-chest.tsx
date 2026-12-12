@@ -4,6 +4,7 @@ import {
   bandTrackUnitLine,
   type LearnerTrackChestView,
   type LearnerTrackUnitView,
+  TrackChestClaimSchema,
 } from '@sistemazero/core/band-tracks'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
@@ -29,8 +30,6 @@ export interface TrackChestTarget {
   readonly last: boolean
 }
 
-type ChestClaim = { xpAwarded?: number; coinsAwarded?: number }
-
 /** "+80 XP e 15 moedas". */
 export function chestPrizeLine(chest: Pick<LearnerTrackChestView, 'xp' | 'coins'>): string {
   const moedas = chest.coins === 1 ? '1 moeda' : `${chest.coins} moedas`
@@ -44,7 +43,6 @@ export function chestClaimPath(target: TrackChestTarget): string {
 
 /** O nome e a linha do baú em cada estado (no Realizador, sóbrio: "Recompensa"). */
 export function chestLabels(
-  target: TrackChestTarget,
   chest: LearnerTrackChestView,
   sober: boolean,
 ): { title: string; line: string } {
@@ -71,15 +69,12 @@ export function TrackChest({
   target,
   chest,
   sober = false,
-  big = false,
   readOnly = false,
 }: {
   target: TrackChestTarget
   chest: LearnerTrackChestView
   /** O Realizador: sem mascote, sem festa. */
   sober?: boolean
-  /** O baú do fim da trilha, maior. */
-  big?: boolean
   readOnly?: boolean
 }) {
   const router = useRouter()
@@ -88,21 +83,24 @@ export function TrackChest({
   const [premio, setPremio] = useState<{ xp: number; coins: number } | null>(null)
   const raiz = useRef<HTMLDivElement>(null)
   const estado = abertoAgora ? 'aberto' : chest.state
-  const { title, line } = chestLabels(target, { ...chest, state: estado }, sober)
+  const { title, line } = chestLabels({ ...chest, state: estado }, sober)
 
   async function abrir() {
     if (abrindo || estado !== 'pronto' || readOnly) return
     setAbrindo(true)
     try {
       const res = await fetch(chestClaimPath(target), { method: 'POST' })
-      const body = res.ok ? ((await res.json().catch(() => null)) as ChestClaim | null) : null
-      if (!body) {
+      const parsed = TrackChestClaimSchema.safeParse(
+        res.ok ? await res.json().catch(() => null) : null,
+      )
+      if (!parsed.success) {
         toast.error('Não consegui abrir o baú agora. Tente de novo!')
         return
       }
+      const body = parsed.data
       setAbertoAgora(true)
-      if ((body.xpAwarded ?? 0) > 0 || (body.coinsAwarded ?? 0) > 0)
-        setPremio({ xp: body.xpAwarded ?? 0, coins: body.coinsAwarded ?? 0 })
+      if (body.xpAwarded > 0 || body.coinsAwarded > 0)
+        setPremio({ xp: body.xpAwarded, coins: body.coinsAwarded })
       router.refresh()
     } catch {
       toast.error('Não consegui abrir o baú agora. Tente de novo!')
@@ -122,29 +120,26 @@ export function TrackChest({
         ref={raiz}
         tabIndex={-1}
         data-chest-state={estado}
-        className={cn('flex items-center gap-3 outline-none', big && 'gap-4')}
+        className="flex items-center gap-3 outline-none"
       >
         <span
           aria-hidden
           className={cn(
-            'grid shrink-0 place-items-center rounded-full bg-white shadow-[0_0_0_2px_var(--sz-line)]',
-            big ? 'size-24' : 'size-14',
+            'grid size-14 shrink-0 place-items-center rounded-full bg-white shadow-[0_0_0_2px_var(--sz-line)]',
             estado === 'fechado' && 'opacity-60 [border:2px_dashed_#aebbd0] shadow-none',
             estado === 'pronto' && 'shadow-[0_0_0_6px_rgb(255_192_46/0.35)]',
           )}
         >
           {sober ? (
-            <Archive className={big ? 'size-10 text-[#0e7c86]' : 'size-6 text-[#0e7c86]'} />
+            <Archive className="size-6 text-[#0e7c86]" />
           ) : estado === 'aberto' ? (
-            <ChestIcon open className={big ? 'size-16' : 'size-10'} />
+            <ChestIcon open className="size-10" />
           ) : (
-            <ChestClosedFallback className={big ? 'size-16' : 'size-10'} />
+            <ChestClosedFallback className="size-10" />
           )}
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className={cn('font-black leading-tight', big ? 'text-lg' : 'text-base')}>
-            {title}
-          </span>
+          <span className="font-black leading-tight text-base">{title}</span>
           <span className="font-bold text-(--sz-ink-muted) text-sm">{line}</span>
         </span>
         {estado === 'pronto' && !readOnly ? (

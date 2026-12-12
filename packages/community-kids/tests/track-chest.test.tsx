@@ -25,16 +25,19 @@ const { unitStartingAt } = await import('../src/lib/band-tracks')
 const TRACK = '2f0edb77-053e-4ec2-9f9e-eb9d74a286a3'
 const originalFetch = globalThis.fetch
 let pedidos: string[] = []
-let resposta = { xpAwarded: 80, coinsAwarded: 15 }
+let resposta: unknown = { xpAwarded: 80, coinsAwarded: 15 }
 
 beforeEach(() => {
   pedidos = []
   refreshes = 0
   resposta = { xpAwarded: 80, coinsAwarded: 15 }
-  globalThis.fetch = (async (input: RequestInfo | URL) => {
-    pedidos.push(String(input))
-    return Response.json(resposta)
-  }) as unknown as typeof fetch
+  globalThis.fetch = Object.assign(
+    async (input: Parameters<typeof fetch>[0]) => {
+      pedidos.push(String(input))
+      return Response.json(resposta)
+    },
+    { preconnect: originalFetch.preconnect },
+  )
 })
 
 afterEach(() => {
@@ -56,19 +59,19 @@ const ultima = { ...unidade, unitId: U2, unitTitle: 'Regras de jogo', last: true
 describe('os baús das unidades da trilha', () => {
   test('as palavras de cada estado; o da última também é o da unidade; no Realizador, "Recompensa"', () => {
     expect(chestPrizeLine({ xp: 80, coins: 15 })).toBe('+80 XP e 15 moedas')
-    expect(chestLabels(unidade, { state: 'fechado', xp: 80, coins: 15 }, false)).toEqual({
+    expect(chestLabels({ state: 'fechado', xp: 80, coins: 15 }, false)).toEqual({
       title: 'Baú da unidade',
       line: 'Abre quando a unidade terminar',
     })
-    expect(chestLabels(ultima, { state: 'fechado', xp: 60, coins: 35 }, false)).toEqual({
+    expect(chestLabels({ state: 'fechado', xp: 60, coins: 35 }, false)).toEqual({
       title: 'Baú da unidade',
       line: 'Abre quando a unidade terminar',
     })
-    expect(chestLabels(unidade, { state: 'aberto', xp: 60, coins: 12 }, false)).toEqual({
+    expect(chestLabels({ state: 'aberto', xp: 60, coins: 12 }, false)).toEqual({
       title: 'Baú aberto',
       line: '+60 XP e 12 moedas',
     })
-    expect(chestLabels(unidade, { state: 'pronto', xp: 120, coins: 24 }, true).title).toBe(
+    expect(chestLabels({ state: 'pronto', xp: 120, coins: 24 }, true).title).toBe(
       'Recompensa da unidade',
     )
   })
@@ -80,6 +83,26 @@ describe('os baús das unidades da trilha', () => {
     expect(pedidos).toEqual([`/api/members/band-tracks/${TRACK}/units/${U1}/chest/claim`])
     expect(refreshes).toBe(1)
     expect(document.querySelector('[data-chest-state="aberto"]') !== null).toBe(true)
+  })
+
+  test.each([
+    {},
+    { xpAwarded: 80 },
+    { xpAwarded: -1, coinsAwarded: 15 },
+    { xpAwarded: 0.5, coinsAwarded: 15 },
+    { xpAwarded: 80, coinsAwarded: '15' },
+    { xpAwarded: 0, coinsAwarded: 0, unexpected: true },
+  ])('resposta inválida não abre o baú nem anuncia prêmio: %p', async (body) => {
+    resposta = body
+    render(<TrackChest target={unidade} chest={{ state: 'pronto', xp: 80, coins: 15 }} />)
+    const button = screen.getByRole('button', { name: /Abrir/ })
+    fireEvent.click(button)
+    expect(button.getAttribute('disabled')).not.toBeNull()
+    await waitFor(() => expect(button.getAttribute('disabled')).toBeNull())
+    expect(document.querySelector('[data-chest-state="aberto"]')).toBeNull()
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(refreshes).toBe(0)
+    expect(pedidos).toHaveLength(1)
   })
 
   test('o da última unidade no Realizador: "Trilha concluída", sóbrio', async () => {

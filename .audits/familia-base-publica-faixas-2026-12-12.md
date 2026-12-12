@@ -48,3 +48,15 @@ Não há edição manual de artefato nem relaxamento do verificador. Isso não �
 A leitura Railway Members feita após descobrir o delta ainda mostra65d/cddf66c6 SUCCESS;
 o novo SHA do ramo não significa que essa versão esteja executando em staging.
 Verificações e merge commit da árvore integrada ainda estão em preparação.
+
+## Baús uniformes: integração d8d9a802b3 e resposta contratual
+O novo delta público altera oito arquivos de faixas (UI/testes/documentação), sem migrations.
+Foi integrado em ef1490770c. O teste anterior passou em sete casos/29 asserções.
+A revisão encontrou a abertura local mesmo quando HTTP200 trazia um corpo incompleto,
+negativo, fracionário ou de tipos inválidos: o cast local não verificava o contrato.
+O componente agora usa TrackChestClaimSchema do Core antes de abrir, premiar ou atualizar.
+Seis casos reproduziram a falha antes da correção e passaram depois; a execução focal
+atual tem13 testes/71 asserções, zero falhas, incluindo Inventor e premiação idempotente.
+O parâmetro target sem uso nas palavras e a variante big sem consumidores foram retirados,
+preservando o tamanho uniforme definido pelo ramo público e a celebração da última unidade.
+Isto qualifica essa regressão de componente; não substitui CI completo nem deploy/fluxo real.
