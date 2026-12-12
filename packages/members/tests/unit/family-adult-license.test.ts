@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { familyGraceAccessEnd } from '@sistemazero/core/family-commerce'
 import {
   CurrentAccountFamilyMembershipSchema,
+  FamilyAdultLicenseSnapshot,
   FamilyAdultSourceEvidenceSchema,
   familyAdultLicenseCoverage,
 } from '../../src/domain/access-rights/family-adult-license'
@@ -127,6 +128,38 @@ test('o catálogo exige publicação atual; a concessão direta do curso continu
       at,
     ).state,
   ).toBe('covered')
+})
+
+test('a coleção projeta o catálogo e o curso avulso no mesmo snapshot, sem prolongar a prova', () => {
+  const fact = source(),
+    publishedId = randomUUID(),
+    archivedId = randomUUID(),
+    directId = randomUUID(),
+    grant = fact.grants.find((item) => item.resource.kind === 'free_tool')
+  if (!grant) throw new Error('Concessão declarada ausente.')
+  const snapshot = FamilyAdultLicenseSnapshot.capture(membership(), [
+    {
+      ...fact,
+      grants: [
+        ...fact.grants,
+        { ...grant, id: randomUUID(), resource: { kind: 'course', courseId: directId } },
+      ],
+    },
+  ])
+  if (!snapshot) throw new Error('Snapshot declarado inválido.')
+  const courses = [
+      { id: publishedId, status: 'published' },
+      { id: archivedId, status: 'archived' },
+      { id: directId, status: 'archived' },
+    ],
+    projected = snapshot.projectCourses(accountId, courses, at)
+  expect(snapshot.directCourseIds).toEqual([directId])
+  expect(projected.state).toBe('known')
+  if (projected.state !== 'known') throw new Error('Catálogo declarado indisponível.')
+  expect([...projected.courses.keys()]).toEqual([publishedId, directId])
+  expect(snapshot.projectCourses(accountId, courses, new Date(window.validUntil)).state).toBe(
+    'unavailable',
+  )
 })
 
 test('o fim de um vínculo encerra só sua fonte, preservando outra família vigente na janela original', () => {

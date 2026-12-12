@@ -57,6 +57,10 @@ export function createLearningCourseExecution(input: {
   sections: LearnerSectionProgressionService
 }) {
   const { db, clock } = input,
+    adultFamily = new LearningAdultFamilyAccessService({
+      regular: input.regular,
+      licenses: new DrizzleFamilyAdultLicenseReader(db),
+    }),
     authorization = new LearningCourseAuthorization({
       courses: input.courses,
       legacy: input.legacyAccess,
@@ -65,10 +69,7 @@ export function createLearningCourseExecution(input: {
       rights: input.rights,
       preview: input.preview,
       regular: input.regular,
-      adultFamily: new LearningAdultFamilyAccessService({
-        regular: input.regular,
-        licenses: new DrizzleFamilyAdultLicenseReader(db),
-      }),
+      adultFamily,
       live: new DrizzleLearningLiveLessonReader(db),
       clock,
     }),
@@ -81,6 +82,7 @@ export function createLearningCourseExecution(input: {
     }),
     collection: new LearnerCoursesService({
       own,
+      adultFamily,
       recorded: input.recorded,
       entitlements: input.entitlements,
       courses: input.courses,

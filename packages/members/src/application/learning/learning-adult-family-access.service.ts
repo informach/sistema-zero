@@ -2,6 +2,8 @@ import { OwnRegularSessionScopeSchema } from '@sistemazero/core/account-session'
 import { canonicalJson } from '@sistemazero/core/creations'
 import type { AccountSessionLearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { FamilyAdultLicenseSelection } from '../../domain/access-rights/family-adult-license'
+import { type Course, isCourseAccessible } from '../../domain/course/course'
+import { courseServesSession, isSchoolCourse } from '../../domain/course/course-distribution'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { FamilyAdultLicenseReader } from '../../domain/ports/family-adult-license-reader.port'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
@@ -16,10 +18,9 @@ export class LearningAdultFamilyAccessService {
     },
   ) {}
 
-  async read(
+  private async current(
     actor: LearningExecutionActor,
     context: AccountSessionLearningStorageContext,
-    selection: Omit<FamilyAdultLicenseSelection, 'accountId'>,
     original: { assertCurrent(): number },
   ) {
     const started = original.assertCurrent()
@@ -68,18 +69,62 @@ export class LearningAdultFamilyAccessService {
         return current
       }
     at()
-    const coverage = await this.deps.licenses.read(
-      { ...selection, accountId },
-      {
+    return {
+      accountId,
+      membership: {
         facts: proof.familyMembership,
         window: { checkedAt: proof.checkedAt, validUntil: new Date(end).toISOString() },
       },
       at,
-    )
+    }
+  }
+
+  async read(
+    actor: LearningExecutionActor,
+    context: AccountSessionLearningStorageContext,
+    selection: Omit<FamilyAdultLicenseSelection, 'accountId'>,
+    original: { assertCurrent(): number },
+  ) {
+    const current = await this.current(actor, context, original)
+    if (!current) return null
+    const { accountId, membership, at } = current,
+      coverage = await this.deps.licenses.read({ ...selection, accountId }, membership, at)
     at()
     if (coverage.state === 'unavailable') throw new LearningIdentityUnavailableError()
     return coverage.state === 'covered'
       ? { period: coverage.period, validUntil: coverage.validUntil }
       : null
+  }
+
+  async catalog(
+    actor: LearningExecutionActor,
+    context: AccountSessionLearningStorageContext,
+    original: { assertCurrent(): number },
+  ) {
+    const current = await this.current(actor, context, original)
+    if (!current) return null
+    const snapshot = await this.deps.licenses.capture(current.membership, current.at)
+    current.at()
+    return {
+      directCourseIds: snapshot.directCourseIds,
+      hasCatalogResource: snapshot.hasCatalogResource,
+      assertCurrent: current.at,
+      project: (courses: readonly Course[]) => {
+        const eligible = courses.filter(
+            (course) =>
+              course.modality === 'recorded' &&
+              isCourseAccessible(course.status) &&
+              !isSchoolCourse(course) &&
+              (!actor.session || courseServesSession(course, actor.session)),
+          ),
+          projection = snapshot.projectCourses(current.accountId, eligible, new Date(current.at()))
+        if (projection.state === 'unavailable') throw new LearningIdentityUnavailableError()
+        let end = Date.parse(current.membership.window.validUntil)
+        for (const coverage of projection.courses.values())
+          if (coverage.validUntil !== null) end = Math.min(end, coverage.validUntil)
+        if (current.at() >= end) throw new LearningIdentityUnavailableError()
+        return { courses: projection.courses, validUntil: end }
+      },
+    }
   }
 }

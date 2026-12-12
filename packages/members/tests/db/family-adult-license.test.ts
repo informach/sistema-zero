@@ -6,22 +6,29 @@ import { currentLearningStorageContext } from '@sistemazero/core/learning-identi
 import { eq, sql } from 'drizzle-orm'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
 import { FreeToolAccessService } from '../../src/application/creations/free-tool-access.service'
+import { LearnerCoursesService } from '../../src/application/learning/learner-courses.service'
 import { LearningAdultFamilyAccessService } from '../../src/application/learning/learning-adult-family-access.service'
+import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
 import {
   CurrentAccountFamilyMembershipSchema,
   familyAdultLicenseCoverage,
 } from '../../src/domain/access-rights/family-adult-license'
 import { purchaseSourceId } from '../../src/domain/commerce/purchase-delivery'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
+import type { OwnRegularSessionAuthority } from '../../src/domain/ports/own-regular-session-authority.port'
+import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
+import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
 import { readFamilyAdultSourceEvidenceOn } from '../../src/infrastructure/persistence/drizzle/family-adult-license.reader'
 import { DrizzleFamilyAdultLicenseReader } from '../../src/infrastructure/persistence/drizzle/family-adult-license.repository'
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
+import { DrizzleLearningCourseCollectionReader } from '../../src/infrastructure/persistence/drizzle/learning-course-collection.reader'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import {
   accessGrantSources,
+  courses,
   entitlements,
   profileAllocations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -125,6 +132,24 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         }),
         purchase = command()
       await service.fulfill(purchase)
+      const publishedId = randomUUID(),
+        archivedId = randomUUID(),
+        schoolId = randomUUID()
+      await db()
+        .insert(courses)
+        .values(
+          [publishedId, archivedId, schoolId].map((id) => ({
+            id,
+            slug: id,
+            title: 'Prova declarada do catálogo familiar',
+            audience: 'adult' as const,
+            status: id === archivedId ? ('archived' as const) : ('published' as const),
+            origin: 'app_specific' as const,
+            destination: id === schoolId ? ('escola' as const) : ('familia' as const),
+            createdAt: clock(),
+            updatedAt: clock(),
+          })),
+        )
       for (const id of [accountId, peerId]) {
         expect((await read(id)).coverage.state).toBe('covered')
         expect((await read(id, true, true)).coverage.state).toBe('covered')
@@ -171,19 +196,22 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               assertFreeToolReservationOn(tx, accepted, selection, budget),
           )
           expect(accepted.identity).toEqual(source.identity)
-          const family = new LearningAdultFamilyAccessService({
-              regular: {
-                read: async (request) => ({
-                  state: 'resolved',
-                  request,
-                  accountId: id,
-                  role: 'customer',
-                  userVersion: 1,
-                  familyMembership: snapshot(id).facts,
-                  checkedAt: clock().toISOString(),
-                  validUntil: new Date(at + 2000).toISOString(),
-                }),
-              },
+          const regular: OwnRegularSessionAuthority = {
+              read: async (request) => ({
+                state: 'resolved',
+                request,
+                accountId: id,
+                role: 'customer',
+                userVersion: 1,
+                ...(request.includeFamilyMembership
+                  ? { familyMembership: snapshot(id).facts }
+                  : {}),
+                checkedAt: clock().toISOString(),
+                validUntil: new Date(at + 2000).toISOString(),
+              }),
+            },
+            family = new LearningAdultFamilyAccessService({
+              regular,
               licenses: new DrizzleFamilyAdultLicenseReader(db()),
             }),
             courseSelection = {
@@ -217,6 +245,31 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               source,
             ),
           ).toBeNull()
+          const collection = new LearnerCoursesService({
+              own: new LearningOwnIdentityService({ regular, clock }),
+              adultFamily: family,
+              recorded: {
+                collection: async () => {
+                  throw new Error('Catálogo adulto não usa guarda infantil.')
+                },
+              },
+              entitlements: new DrizzleEntitlementRepository(db()),
+              courses: new DrizzleCourseRepository(db()),
+              facts: new DrizzleLearningCourseCollectionReader(db(), clock),
+              kidsRegistry: {
+                owners: async () => {
+                  throw new Error('Catálogo adulto não requer vaga infantil.')
+                },
+              },
+              clock,
+            }),
+            listed = await collection.list({
+              actor: executionActor,
+              storage: { resolve: async () => currentLearningStorageContext(source) },
+            })
+          expect(listed.courses.some((course) => course.courseId === publishedId)).toBe(true)
+          expect(listed.courses.some((course) => course.courseId === archivedId)).toBe(false)
+          expect(listed.courses.some((course) => course.courseId === schoolId)).toBe(false)
         }
       }
       expect((await read(accountId, false)).coverage.state).toBe('not_covered')

@@ -25,6 +25,7 @@ import type { KidsProfileRegistry } from '../gamification/get-gamification.servi
 import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
 import { type MyCourseView, resolveSalesPageUrl, toMyCourseView } from '../mappers/views'
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
+import type { LearningAdultFamilyAccessService } from './learning-adult-family-access.service'
 import type { LearningCourseRequest } from './learning-course-authorization'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
 import { isStaffLearningPreviewActor } from './staff-learning-preview'
@@ -51,6 +52,7 @@ export class LearnerCoursesService {
   constructor(
     private readonly deps: {
       own: Pick<LearningOwnIdentityService, 'resolve'>
+      adultFamily?: Pick<LearningAdultFamilyAccessService, 'catalog'>
       recorded: Pick<LearnerLegacyRecordedAccessService, 'collection'>
       entitlements: Pick<EntitlementRepository, 'listActiveByUser'>
       courses: Pick<
@@ -156,21 +158,38 @@ export class LearnerCoursesService {
       }
     }
     assertCurrent()
+    const family =
+      !child && !commercialExempt && this.deps.adultFamily
+        ? await this.deps.adultFamily.catalog(request.actor, own.context, { assertCurrent })
+        : null
+    assertCurrent()
     const profileLicense = recorded?.profileLicense
-    if (!commercialExempt && !selection.master && !selection.bySlug.size && !profileLicense)
+    if (
+      !commercialExempt &&
+      !selection.master &&
+      !selection.bySlug.size &&
+      !profileLicense &&
+      !family?.hasCatalogResource &&
+      !family?.directCourseIds.length
+    )
       return { viewMode: 'study', courses: [] }
     const candidates =
-      commercialExempt || selection.master || profileLicense
+      commercialExempt || selection.master || profileLicense || family?.hasCatalogResource
         ? await this.deps.courses.listPublishedCourses(audience, learner)
         : await this.deps.courses.findAccessibleCoursesBySlugs(
             [...selection.bySlug.keys()],
             learner,
           )
-    if (selection.master && selection.bySlug.size) {
+    if ((selection.master || family?.hasCatalogResource) && selection.bySlug.size) {
       const present = new Set(candidates.map((course) => course.slug)),
         missing = [...selection.bySlug.keys()].filter((slug) => !present.has(slug))
       if (missing.length)
         candidates.push(...(await this.deps.courses.findAccessibleCoursesBySlugs(missing, learner)))
+    }
+    if (family?.directCourseIds.length) {
+      const present = new Set(candidates.map((course) => course.id)),
+        missing = family.directCourseIds.filter((id) => !present.has(id))
+      if (missing.length) candidates.push(...(await this.deps.courses.findCoursesByIds(missing)))
     }
     if (profileLicense && recorded.profileCourseIds?.length) {
       const present = new Set(candidates.map((course) => course.id))
@@ -178,14 +197,24 @@ export class LearnerCoursesService {
       if (missing.length) candidates.push(...(await this.deps.courses.findCoursesByIds(missing)))
     }
     assertCurrent()
+    const familyProjection = family?.project(candidates)
+    if (familyProjection) deadline = Math.min(deadline, familyProjection.validUntil)
+    assertCurrent()
     const courses = candidates.filter(
         (course) =>
           course.modality === 'recorded' &&
           isCourseAccessible(course.status) &&
           (!profileLicense || profileLicense(course) !== null) &&
+          (child ||
+            commercialExempt ||
+            entitlementFor(course) !== null ||
+            familyProjection?.courses.has(course.id)) &&
           !(reading.converted && course.origin === 'journey_copy') &&
           (course.audience === audience ||
-            (sharedForAdult(course) && (commercialExempt || entitlementFor(course) !== null))),
+            (sharedForAdult(course) &&
+              (commercialExempt ||
+                entitlementFor(course) !== null ||
+                familyProjection?.courses.has(course.id)))),
       ),
       courseIds = courses.map((course) => course.id),
       selected = courses.flatMap((course) => {
@@ -219,11 +248,12 @@ export class LearnerCoursesService {
     for (const course of courses) {
       const state = facts.courses.get(course.id),
         entitlement = entitlementFor(course),
+        familyLicense = familyProjection?.courses.get(course.id),
         license = profileLicense?.(course)
       if (
         !state ||
         state.course.version !== course.version ||
-        (!entitlement && !license && !commercialExempt)
+        (!entitlement && !license && !familyLicense && !commercialExempt)
       )
         throw new LearningConflictError()
       const direct = license?.independent
@@ -250,8 +280,9 @@ export class LearnerCoursesService {
           course,
           entitlement ?? {
             accessType: license?.resource.kind === 'journey' ? 'journey' : 'course',
-            expiresAt:
-              license?.coverage.validUntil == null
+            expiresAt: familyLicense
+              ? familyLicense.period.endsAt
+              : license?.coverage.validUntil == null
                 ? null
                 : new Date(license.coverage.validUntil).toISOString(),
           },
@@ -259,7 +290,10 @@ export class LearnerCoursesService {
           resume,
           facts.milestones.get(course.id),
         ),
-        accessReason: recorded?.teamAccess || commercialExempt ? 'staff' : (direct ?? 'journey'),
+        accessReason:
+          recorded?.teamAccess || commercialExempt
+            ? 'staff'
+            : (direct ?? (familyLicense ? 'family-license' : 'journey')),
       })
       recorded?.observe(course.id, true)
     }

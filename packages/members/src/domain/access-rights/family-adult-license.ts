@@ -70,6 +70,75 @@ export type FamilyAdultSourceEvidence = z.infer<typeof FamilyAdultSourceEvidence
 
 const key = (source: { kind: string; id: string }) => `${source.kind}:${source.id}`
 
+/** Parse the bounded source inventory once when projecting a whole catalog. No lease renewal. */
+export class FamilyAdultLicenseSnapshot {
+  private constructor(
+    private readonly membership: CurrentAccountFamilyMembership,
+    private readonly sources: readonly FamilyAdultSourceEvidence[],
+  ) {}
+
+  static capture(
+    membership: CurrentAccountFamilyMembership | undefined,
+    sources: readonly FamilyAdultSourceEvidence[] | null,
+  ) {
+    const scope = CurrentAccountFamilyMembershipSchema.safeParse(membership),
+      evidence = z.array(FamilyAdultSourceEvidenceSchema).max(1000).safeParse(sources)
+    return scope.success && evidence.success
+      ? new FamilyAdultLicenseSnapshot(scope.data, evidence.data)
+      : null
+  }
+
+  coverage(selection: FamilyAdultLicenseSelection, at: Date) {
+    return evaluateFamilyAdultLicense(selection, this.membership, this.sources, at)
+  }
+
+  get directCourseIds(): readonly string[] {
+    return [
+      ...new Set(
+        this.sources.flatMap((source) =>
+          source.grants.flatMap((grant) =>
+            grant.resource.kind === 'course' ? [grant.resource.courseId] : [],
+          ),
+        ),
+      ),
+    ].sort()
+  }
+
+  get hasCatalogResource() {
+    return this.sources.some((source) =>
+      source.grants.some((grant) => grant.resource.kind === 'digital_catalog'),
+    )
+  }
+
+  /** Catalog coverage is evaluated once, irrespective of the number of published courses. */
+  projectCourses(accountId: string, courses: readonly { id: string; status: string }[], at: Date) {
+    const catalog = this.coverage(
+        { accountId, resource: { kind: 'digital_catalog', audience: 'family' }, action: 'read' },
+        at,
+      ),
+      direct = new Set(this.directCourseIds),
+      result = new Map<string, Extract<FamilyAdultLicenseCoverage, { state: 'covered' }>>()
+    for (const course of courses) {
+      const coverage = direct.has(course.id)
+        ? this.coverage(
+            {
+              accountId,
+              resource: { kind: 'course', courseId: course.id },
+              action: 'read',
+              catalogPublished: course.status === 'published',
+            },
+            at,
+          )
+        : course.status === 'published'
+          ? catalog
+          : null
+      if (coverage?.state === 'unavailable') return { state: 'unavailable' as const }
+      if (coverage?.state === 'covered') result.set(course.id, coverage)
+    }
+    return { state: 'known' as const, courses: result }
+  }
+}
+
 /** Licença de recurso digital da família; pertença financeira nunca autoriza oficina ou dados de aluno. */
 export function familyAdultLicenseCoverage(
   input: FamilyAdultLicenseSelection,
@@ -77,18 +146,27 @@ export function familyAdultLicenseCoverage(
   sources: readonly FamilyAdultSourceEvidence[] | null,
   at: Date,
 ): FamilyAdultLicenseCoverage {
+  return (
+    FamilyAdultLicenseSnapshot.capture(membership, sources)?.coverage(input, at) ?? {
+      state: 'unavailable',
+    }
+  )
+}
+
+function evaluateFamilyAdultLicense(
+  input: FamilyAdultLicenseSelection,
+  snapshot: CurrentAccountFamilyMembership,
+  sources: readonly FamilyAdultSourceEvidence[],
+  at: Date,
+): FamilyAdultLicenseCoverage {
   const selection = FamilyAdultLicenseSelectionSchema.parse(input),
-    now = at.getTime(),
-    snapshot = CurrentAccountFamilyMembershipSchema.safeParse(membership),
-    parsed = z.array(FamilyAdultSourceEvidenceSchema).max(1000).safeParse(sources)
+    now = at.getTime()
   if (!Number.isFinite(now)) throw new Error('Relógio de autorização inválido.')
   if (
-    !snapshot.success ||
-    !parsed.success ||
-    snapshot.data.facts.accountId !== selection.accountId ||
-    now < Date.parse(snapshot.data.window.checkedAt) ||
-    now >= Date.parse(snapshot.data.window.validUntil) ||
-    !familyMembershipsKnownAt(snapshot.data.facts, Date.parse(snapshot.data.window.checkedAt))
+    snapshot.facts.accountId !== selection.accountId ||
+    now < Date.parse(snapshot.window.checkedAt) ||
+    now >= Date.parse(snapshot.window.validUntil) ||
+    !familyMembershipsKnownAt(snapshot.facts, Date.parse(snapshot.window.checkedAt))
   )
     return { state: 'unavailable' }
   if (
@@ -108,7 +186,7 @@ export function familyAdultLicenseCoverage(
   )
     return { state: 'not_covered' }
   const members = new Map(
-      snapshot.data.facts.memberships
+      snapshot.facts.memberships
         .filter((member) => member.endsAt === null || Date.parse(member.endsAt) > now)
         .map((member) => [member.familyId, member]),
     ),
@@ -117,7 +195,7 @@ export function familyAdultLicenseCoverage(
     deadlines = new Map<string, number>(),
     periods = new Map<string, { start: number; end: number }>(),
     evidence: GrantEvidence[] = []
-  for (const fact of parsed.data) {
+  for (const fact of sources) {
     const id = key(fact.source)
     if (ids.has(id)) return { state: 'unavailable' }
     ids.add(id)
@@ -161,7 +239,7 @@ export function familyAdultLicenseCoverage(
       start = Math.max(start, Date.parse(period.startsAt))
       end = Math.min(end, Date.parse(accessEnd))
     } else if (fact.periodsRecorded) return { state: 'unavailable' }
-    deadlines.set(id, Math.min(Date.parse(snapshot.data.window.validUntil), end))
+    deadlines.set(id, Math.min(Date.parse(snapshot.window.validUntil), end))
     periods.set(id, { start, end })
     evidence.push(
       ...fact.grants.map((grant) => ({

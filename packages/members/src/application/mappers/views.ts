@@ -633,6 +633,7 @@ export interface CourseMilestonesView {
 export type CourseAccessReason =
   | 'journey'
   | 'profile-license'
+  | 'family-license'
   | 'direct-purchase'
   | 'gift'
   | 'manual-grant'

@@ -62,6 +62,7 @@ export async function readAdultRecordedAccess(
       access: { accessType: 'course', expiresAt: family.period.endsAt },
       period: family.period,
       commerceAccessSource: null,
+      accessReason: 'family-license',
       validUntil: family.validUntil,
     }
   }
