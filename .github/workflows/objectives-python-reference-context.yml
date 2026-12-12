@@ -5,6 +5,8 @@ on:
     paths:
       - packages/members/src/application/studio/python-objective-*
       - packages/members/src/application/studio/python-authoring-objective-references.ts
+      - packages/members/src/application/studio/python-project-checker.service.ts
+      - packages/members/tests/unit/python-project-checker.test.ts
       - packages/members/src/activity-player.composition.ts
       - packages/members/src/application/activity-attempts/activity-attempt.service.ts
       - packages/members/src/application/activity-attempts/studio-objective-rules.ts
@@ -63,6 +65,7 @@ jobs:
       - name: Provar a omissão das referências no ensaio anterior e restaurar a candidata
         run: bun --no-env-file packages/members/tests/fixtures/python-authoring-consumer-regression.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts tests/unit/python-authoring-objective-references.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/python-project-checker.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/integration/python-section-project.test.ts tests/integration/python-project-check-authoring.test.ts
       - run: bun --no-env-file test --cwd packages/admin tests/python-objective-authoring-request.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/activity-studio-objective-rules.test.ts

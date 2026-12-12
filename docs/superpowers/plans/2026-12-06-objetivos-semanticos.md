@@ -115,6 +115,26 @@ aprovação nominal. Cobrir nomes coerentes, um conceito ausente, material corro
 retirada e autoridade no PostgreSQL remoto; nenhuma medição de teste simulado será
 apresentada como ganho real de latência pública.
 
+**Qualificação dos consumidores — atualização:** a candidata das bibliotecas
+`eb91196465` passou contratos e PostgreSQL em 48960601121: 36 testes de banco nas
+quatro suites (referências de aula, semântica das bibliotecas, tentativas e autoridade).
+A primeira rodada apontou a posição errada do argumento de referências no transporte
+de QA; `ffac8c5e6f` corrigiu o contrato sem afrouxar os resultados esperados. Tipos
+continuam em execução. Nas missões, os contratos passaram em 48959768369 e
+48960601116; o teste de perda de disponibilidade revelou uso do cache de apresentação
+de 30s na cerca final. `07589f104e` acrescentou leitura atual fora desse cache antes
+da persistência, mantendo o cache das telas. Tipos das fixtures ajustados em
+`eb91196465`, sem casts para simular documentos válidos.
+
+**Corte único em qualificação:** `PythonProjectCheckerService.grade` exige o lease
+privado e o serviço de namespace; ausência não retoma o avaliador nominal antigo.
+Retirar a extração estrutural duplicada da execução e o pedido nominal de missão:
+o compilador privado prova conceitos e o SDK original continua provando a execução
+saudável. Os antigos testes de borda passam pelo namespace real com transporte
+controlado, sem mock de veredito; as contraprovas históricas restauram também o
+grader antigo fixado e depois conferem a restauração exata da candidata. Ainda não
+publicar até concluir as qualificações, inventário/migração e aceite de desempenho.
+
 **Incremento qualificado — identidades de acessos/métodos por escopo:** a análise Core única
 passa a atender chamadas, acessos e bindings. Preserva o último lookup real de
 dicionário de módulo e recusa herdar uma identidade de prefixos opacos do SDK.

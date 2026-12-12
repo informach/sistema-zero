@@ -5,18 +5,26 @@ import { resolve } from 'node:path'
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Historical qualification runs only in GitHub.')
 const root = resolve(import.meta.dirname, '../../../..')
-const path = 'packages/members/src/application/learning/section-progression.service.ts'
-const file = resolve(root, path)
-const original = await readFile(file, 'utf8')
+const paths = [
+  'packages/members/src/application/learning/section-progression.service.ts',
+  'packages/members/src/application/studio/python-project-checker.service.ts',
+]
+const originals = await Promise.all(
+  paths.map(async (path) => ({
+    path,
+    source: await readFile(resolve(root, path), 'utf8'),
+  })),
+)
 try {
-  await writeFile(
-    file,
-    execFileSync('git', ['show', `6bdbdf48c9305e017b24ea8a145c94c17ba12e36:${path}`], {
-      cwd: root,
-      encoding: 'utf8',
-      maxBuffer: 2 * 1024 * 1024,
-    }),
-  )
+  for (const path of paths)
+    await writeFile(
+      resolve(root, path),
+      execFileSync('git', ['show', `6bdbdf48c9305e017b24ea8a145c94c17ba12e36:${path}`], {
+        cwd: root,
+        encoding: 'utf8',
+        maxBuffer: 2 * 1024 * 1024,
+      }),
+    )
   const child = Bun.spawn(
     [
       process.execPath,
@@ -52,8 +60,14 @@ try {
     }
   }
 } finally {
-  await writeFile(file, original)
-  assert.equal(await readFile(file, 'utf8'), original, 'Failed to restore the lesson consumer.')
+  for (const { path, source } of originals) {
+    await writeFile(resolve(root, path), source)
+    assert.equal(
+      await readFile(resolve(root, path), 'utf8'),
+      source,
+      'Failed to restore the lesson consumer.',
+    )
+  }
 }
 console.log(
   'Historical lesson consumer: pinned source accepts invalid private examples; exact HTTP mismatch proved and current source restored.',

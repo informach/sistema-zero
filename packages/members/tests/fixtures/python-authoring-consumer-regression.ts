@@ -8,6 +8,7 @@ const root = resolve(import.meta.dirname, '../../../..')
 const paths = [
   'packages/members/src/application/learning/section-progression.service.ts',
   'packages/members/src/interfaces/http/routes/learning.routes.ts',
+  'packages/members/src/application/studio/python-project-checker.service.ts',
 ]
 const originals = await Promise.all(
   paths.map(async (path) => ({ path, source: await readFile(resolve(root, path), 'utf8') })),

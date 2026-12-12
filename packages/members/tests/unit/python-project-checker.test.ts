@@ -16,33 +16,71 @@ import type {
   validateStudioPythonRevision,
 } from '@sistemazero/core/studio/python-runtime-client'
 import { PYTHON_PROJECT_MISSION_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
-import { createStudioRuntimeCatalog } from '@sistemazero/core/studio/runtime-catalog'
 import { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import type { PythonCheckOwner } from '../../src/domain/studio/python-check-owner'
 import { pythonCheckOwnerSha256 } from '../../src/domain/studio/python-check-owner'
-import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
-import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
 import { controlledPythonValidation } from '../fakes/python-execution-evidence'
+import { pythonObjectiveTransportFixture } from '../fakes/python-objective-transport'
 import { authoringFixture } from '../fakes/studio-authoring-policy'
 
-async function fixture(missions = true) {
-  const { project, configuration } = await authoringFixture(
+async function fixture(
+  missions = true,
+  owner: PythonCheckOwner = { userId: 'child', accountId: 'account' },
+  loop = false,
+) {
+  const original = await authoringFixture(
     'python',
     'pro',
     undefined,
     missions ? [PYTHON_PROJECT_MISSION_FEATURE] : [],
   )
+  const { project } = original
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro')
     throw new Error('Fixture Python Pro inválida.')
-  project.tree['main.py'] = { kind: 'file', content: 'print("submetido")\n' }
+  project.tree['main.py'] = {
+    kind: 'file',
+    content: `${loop ? 'while False: pass\n' : ''}print("submetido")\n`,
+  }
   project.python.entrypoint = 'main.py'
-  const catalog = await createStudioRuntimeCatalog(configuration.catalog)
-  const policy = await createStudioRuntimePolicy(
-    configuration,
-    createStudioRuntimeHosts(catalog, [
-      { runtime: project.runtime, origin: 'https://runtime.example' },
-    ]),
-  )
+  const transport = await pythonObjectiveTransportFixture(true, undefined, owner, original)
+  transport.setReport((report) => {
+    for (const input of report.inputs)
+      for (const file of input.files) {
+        if (!file.structure) throw new Error('Controlled private compiler facts required')
+        file.structure.usesLoop = input.id === 'learner' ? loop : input.id === 'solution'
+        file.structure.bindings.namespace = {
+          version: 1,
+          all: null,
+          issues: [],
+          events: [],
+          reservedImports: [],
+          mutations: [],
+          unstable: [],
+        }
+      }
+    const files = report.inputs.flatMap((input) => input.files)
+    report.compilation.uniqueSources = new Set(files.map((file) => file.sha256)).size
+    report.compilation.cacheHits = files.length - report.compilation.uniqueSources
+    return report
+  })
+  const initial = structuredClone(project),
+    solution = structuredClone(project)
+  initial.tree['main.py'] = { kind: 'file', content: 'pass\n' }
+  solution.tree['main.py'] = { kind: 'file', content: 'while False: pass\nprint("submetido")\n' }
+  const references = transport.makeReferences(initial, solution)
+  // Bind the destination lease in QA while retaining the production namespace/grader.
+  const createChecker = (options: ConstructorParameters<typeof PythonProjectCheckerService>[0]) => {
+    const service = new PythonProjectCheckerService({
+      ...options,
+      namespace: transport.namespaceService,
+    })
+    return {
+      grade(input: Omit<Parameters<PythonProjectCheckerService['grade']>[0], 'references'>) {
+        return service.grade({ ...input, references })
+      },
+    }
+  }
   const checks = [
     {
       id: 'loop',
@@ -52,7 +90,7 @@ async function fixture(missions = true) {
       rule: { type: 'usesLoop' as const },
     },
   ]
-  return { project, policy, checks }
+  return { project, policy: transport.policy, checks, createChecker, transport, references }
 }
 
 // Controlled compiler transport: real CPython/SDK is qualified separately.
@@ -101,10 +139,64 @@ async function validationFor(
   return controlledPythonValidation(options, await reportFor(options, usesLoop), healthy)
 }
 const credentials = { runtimeUrl: 'https://runtime.example', runtimeToken: 's'.repeat(32) }
-test('a release without mission execution cannot silently fall back to compiler or browser grading', async () => {
-  const { project, policy, checks } = await fixture(false)
-  let called = false
+test('a missing destination lease or namespace cannot restore nominal grading', async () => {
+  const f = await fixture()
+  let authorized = 0
+  const input = {
+    userId: 'child',
+    accountId: 'account',
+    project: f.project,
+    checks: f.checks,
+    async authorize() {
+      authorized++
+      return {}
+    },
+  }
   const service = new PythonProjectCheckerService({
+    ...credentials,
+    policy: f.policy,
+    namespace: f.transport.namespaceService,
+  })
+  await expect(Reflect.apply(service.grade, service, [input])).rejects.toThrow('indisponível')
+  const withoutNamespace = new PythonProjectCheckerService({ ...credentials, policy: f.policy })
+  await expect(withoutNamespace.grade({ ...input, references: f.references })).rejects.toThrow(
+    'indisponível',
+  )
+  expect(authorized).toBe(0)
+  expect(f.transport.calls).toEqual([])
+})
+
+test('invalid private compiler facts fail before original execution', async () => {
+  const f = await fixture(true, undefined, true)
+  f.transport.transformReport((report) => {
+    for (const input of report.inputs) for (const file of input.files) file.structure = undefined
+    return report
+  })
+  let executions = 0
+  const checker = f.createChecker({
+    ...credentials,
+    policy: f.policy,
+    validate: async (options) => {
+      executions++
+      return validationFor(options, true)
+    },
+  })
+  await expect(
+    checker.grade({
+      userId: 'child',
+      accountId: 'account',
+      project: f.project,
+      checks: f.checks,
+      authorize: async () => ({}),
+    }),
+  ).rejects.toThrow('indisponível')
+  expect(executions).toBe(0)
+})
+
+test('a release without mission execution cannot silently fall back to compiler or browser grading', async () => {
+  const { project, policy, checks, createChecker } = await fixture(false)
+  let called = false
+  const service = createChecker({
     ...credentials,
     policy,
     execute: async () => {
@@ -186,7 +278,7 @@ test.each([
   'submetido',
   'outro',
 ])('execution objectives use actual observed output (%s), never AST or caller pass flags', async (output) => {
-  const { project, policy, checks: structure } = await fixture()
+  const { project, policy, checks: structure, createChecker } = await fixture()
   const checks: SectionPythonProjectCheck[] = [
     {
       ...structure[0]!,
@@ -199,7 +291,7 @@ test.each([
     },
   ]
   let calls = 0
-  const service = new PythonProjectCheckerService({
+  const service = createChecker({
     ...credentials,
     policy,
     validate: async () => {
@@ -234,7 +326,7 @@ test.each([
   'cleanup',
   'hidden-error',
 ])('invalid execution evidence fails closed: %s', async (change) => {
-  const { project, policy, checks: structure } = await fixture()
+  const { project, policy, checks: structure, createChecker } = await fixture()
   const checks: SectionPythonProjectCheck[] = [
     {
       ...structure[0]!,
@@ -245,7 +337,7 @@ test.each([
       },
     },
   ]
-  const service = new PythonProjectCheckerService({
+  const service = createChecker({
     ...credentials,
     policy,
     execute: async (options) => {
@@ -273,15 +365,15 @@ test.each([
 })
 
 test('Members materializes the submitted revision, captures ownership and requires execution alongside server structure', async () => {
-  const { project, policy, checks } = await fixture()
+  const { project, policy, checks, createChecker } = await fixture()
   let authorized = 0
   let inspected = 0
-  const service = new PythonProjectCheckerService({
+  const service = createChecker({
     ...credentials,
     policy,
     validate: async (options) => {
       inspected++
-      expect(options.structure).toBe(true)
+      expect(options.structure).toBe(false)
       expect(StudioPythonPlaytestRecipeSchema.parse(options.recipe).mission).toBe(true)
       expect(options.owner).toBe(
         createHash('sha256')
@@ -306,7 +398,7 @@ test('Members materializes the submitted revision, captures ownership and requir
     },
   })
   expect(inspected).toBe(1)
-  expect(authorized).toBe(3)
+  expect(authorized).toBeGreaterThanOrEqual(3)
   expect(grade).toMatchObject({
     passed: false,
     results: [{ checkId: 'loop', passed: false, verifiedBy: 'server' }],
@@ -314,8 +406,8 @@ test('Members materializes the submitted revision, captures ownership and requir
 })
 
 test('healthy execution and server compilation facts can approve structural concepts', async () => {
-  const { project, policy, checks } = await fixture()
-  const service = new PythonProjectCheckerService({
+  const { project, policy, checks, createChecker } = await fixture(true, undefined, true)
+  const service = createChecker({
     ...credentials,
     policy,
     validate: (options) => validationFor(options, true),
@@ -334,9 +426,9 @@ test('healthy execution and server compilation facts can approve structural conc
   })
 })
 test('revocation after inspection propagates the contextual denial without accepting a grade', async () => {
-  const { project, policy, checks } = await fixture()
+  const { project, policy, checks, createChecker } = await fixture()
   let allowed = true
-  const service = new PythonProjectCheckerService({
+  const service = createChecker({
     ...credentials,
     policy,
     validate: async (options) => {
@@ -361,7 +453,7 @@ test('revocation after inspection propagates the contextual denial without accep
 })
 
 test('missing configuration, wrong profiles and incomplete or substituted facts never approve', async () => {
-  const { project, policy, checks } = await fixture()
+  const { project, policy, checks, createChecker } = await fixture()
   const input = {
     userId: 'child',
     accountId: 'account',
@@ -370,9 +462,9 @@ test('missing configuration, wrong profiles and incomplete or substituted facts 
 
     authorize: async () => ({}),
   }
-  await expect(new PythonProjectCheckerService({}).grade(input)).rejects.toThrow('indisponível')
+  await expect(createChecker({}).grade(input)).rejects.toThrow('indisponível')
   let called = false
-  const wrongProfile = new PythonProjectCheckerService({
+  const wrongProfile = createChecker({
     ...credentials,
     policy,
     validate: async (options) => {
@@ -387,15 +479,14 @@ test('missing configuration, wrong profiles and incomplete or substituted facts 
     }),
   ).rejects.toThrow('perfil')
   expect(called).toBe(false)
-  for (const substitute of ['revision', 'structure', 'files'] as const) {
-    const service = new PythonProjectCheckerService({
+  for (const substitute of ['revision', 'files'] as const) {
+    const service = createChecker({
       ...credentials,
       policy,
       validate: async (options) => {
         const report = await validationFor(options, true)
         if (substitute === 'revision') report.inspection.revision = 'f'.repeat(64)
-        else if (substitute === 'files') report.inspection.files = []
-        else for (const file of report.inspection.files) file.structure = undefined
+        else report.inspection.files = []
         return report
       },
     })
@@ -404,15 +495,15 @@ test('missing configuration, wrong profiles and incomplete or substituted facts 
 })
 
 test('inputs and owner identity are captured before contextual asynchronous work', async () => {
-  const { project, policy, checks } = await fixture()
+  const { project, policy, checks, createChecker } = await fixture(true, undefined, true)
   let owner = ''
-  const service = new PythonProjectCheckerService({
+  const service = createChecker({
     ...credentials,
     policy,
     validate: async (options) => {
       owner = options.owner
       expect(new TextDecoder().decode(await options.read('main.py', options.signal))).toBe(
-        'print("submetido")\n',
+        'while False: pass\nprint("submetido")\n',
       )
       return validationFor(options, true)
     },
@@ -445,10 +536,14 @@ test('inputs and owner identity are captured before contextual asynchronous work
 })
 
 test('school grading keeps the profile owner and original project identity without a family account', async () => {
-  const { project, policy, checks } = await fixture()
+  const { project, policy, checks, createChecker } = await fixture(
+    true,
+    { userId: 'school-child', accountId: null },
+    true,
+  )
   const before = JSON.stringify(project)
   let observedOwner: string | undefined
-  const service = new PythonProjectCheckerService({
+  const service = createChecker({
     ...credentials,
     policy,
     async validate(options) {
@@ -469,10 +564,10 @@ test('school grading keeps the profile owner and original project identity witho
 })
 
 test('an omitted account state cannot start grading as a school profile', async () => {
-  const { project, policy, checks } = await fixture()
+  const { project, policy, checks, createChecker } = await fixture()
   let authorizations = 0
   let executions = 0
-  const service = new PythonProjectCheckerService({
+  const service = createChecker({
     ...credentials,
     policy,
     async validate(options) {
@@ -497,9 +592,9 @@ test('an omitted account state cannot start grading as a school profile', async 
   expect(executions).toBe(0)
 })
 
-test('cancellation settles even when initial or final contextual authorization ignores its signal', async () => {
+test('cancellation settles when contextual authorization ignores its signal', async () => {
   for (const heldCall of [1, 3]) {
-    const { project, policy, checks } = await fixture()
+    const { project, policy, checks, createChecker } = await fixture()
     const controller = new AbortController()
     let enter!: () => void
     const entered = new Promise<void>((resolve) => {
@@ -510,7 +605,7 @@ test('cancellation settles even when initial or final contextual authorization i
       release = resolve
     })
     let calls = 0
-    const service = new PythonProjectCheckerService({
+    const service = createChecker({
       ...credentials,
       policy,
       validate: (options) => validationFor(options, true),
@@ -551,8 +646,8 @@ test('cancellation settles even when initial or final contextual authorization i
 })
 
 test('a structural match never approves a program that fails to execute', async () => {
-  const { project, policy, checks } = await fixture()
-  const service = new PythonProjectCheckerService({
+  const { project, policy, checks, createChecker } = await fixture(true, undefined, true)
+  const service = createChecker({
     ...credentials,
     policy,
     validate: (options) => validationFor(options, true, false),

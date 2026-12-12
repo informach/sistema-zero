@@ -16,14 +16,9 @@ import {
 } from '@sistemazero/core/studio/project-capabilities'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
-import {
-  prepareStudioPythonStructureEvaluation,
-  StudioPythonStructureRuleSchema,
-} from '@sistemazero/core/studio/python-activity-structure'
 import type { StudioPythonInspectionReport } from '@sistemazero/core/studio/python-inspection'
 import {
   PYTHON_MISSION_LIMITS,
-  pythonMissionRequest,
   pythonProjectStructureRecipe,
   verifyPythonMissionValidationReport,
 } from '@sistemazero/core/studio/python-mission-execution'
@@ -65,9 +60,8 @@ export class PythonProjectCheckerService {
     accountId: string | null
     project: unknown
     checks: readonly SectionPythonProjectCheck[]
-    /** Private server context only; never taken from a learner request. Execution composition
-     * is isolated until structural concepts and all destination readers are qualified. */
-    references?: PythonObjectiveReferenceLease
+    /** Required private server context, never taken from a learner request. */
+    references: PythonObjectiveReferenceLease
     signal?: AbortSignal
     authorize(signal: AbortSignal): Promise<StudioProjectCuration>
   }) {
@@ -78,7 +72,7 @@ export class PythonProjectCheckerService {
     const owner = pythonCheckOwnerSha256({ userId, accountId })
     const references = input.references
     const namespace = this.options.namespace
-    if (references && (!namespace || references.ownerSha256 !== owner))
+    if (!references || !namespace || references.ownerSha256 !== owner)
       throw new StudioPythonProjectCheckUnavailableError()
     const checks = SectionPythonProjectCheckDraftSchema.array().parse(
       copyStudioProjectJson(input.checks),
@@ -105,7 +99,7 @@ export class PythonProjectCheckerService {
     )
     // Private concepts use the attested source batch, not a second extraction
     // in the original execution runtime. That runtime still proves health.
-    const inspectStructure = hasStructure && !references
+    const inspectStructure = false
     const signal = AbortSignal.any([
       ...(callerSignal ? [callerSignal] : []),
       AbortSignal.timeout(PYTHON_MISSION_LIMITS.callerMs),
@@ -113,10 +107,8 @@ export class PythonProjectCheckerService {
     const subject = studioRuntimeSubject(project)
     const authorize = async () => {
       signal.throwIfAborted()
-      if (references) {
-        if (references.ownerSha256 !== owner) throw new StudioPythonProjectCheckUnavailableError()
-        await awaitWithSignal(() => references.assertCurrent(signal), signal)
-      }
+      if (references.ownerSha256 !== owner) throw new StudioPythonProjectCheckUnavailableError()
+      await awaitWithSignal(() => references.assertCurrent(signal), signal)
       const curation = StudioProjectCurationSchema.parse(
         await awaitWithSignal(() => authorizeContext(signal), signal),
       )
@@ -179,28 +171,25 @@ export class PythonProjectCheckerService {
     }
     try {
       const graded = await (async () => {
-        if (references) {
-          if (!namespace) throw new StudioPythonProjectCheckUnavailableError()
-          namespaceLease = await awaitWithSignal(
-            () =>
-              namespace.analyze({
-                userId,
-                accountId,
-                project,
-                checks,
-                references,
-                signal,
-                authorize: authorizeContext,
-              }),
-            signal,
-            (late) => {
-              void late.retire().catch(() => this.options.cleanupFailed?.())
-            },
-          )
-          const lease = namespaceLease
-          if (hasStructure)
-            preparedConcepts = await awaitWithSignal(() => lease.prepareConcepts(), signal)
-        }
+        namespaceLease = await awaitWithSignal(
+          () =>
+            namespace.analyze({
+              userId,
+              accountId,
+              project,
+              checks,
+              references,
+              signal,
+              authorize: authorizeContext,
+            }),
+          signal,
+          (late) => {
+            void late.retire().catch(() => this.options.cleanupFailed?.())
+          },
+        )
+        const lease = namespaceLease
+        if (hasStructure)
+          preparedConcepts = await awaitWithSignal(() => lease.prepareConcepts(), signal)
         let inspection: StudioPythonInspectionReport
         let programHealthy = false
         let executed = new Map<string, { passed: boolean; detail?: string }>()
@@ -214,20 +203,16 @@ export class PythonProjectCheckerService {
             },
             executionChecks,
           )
-          if (references) {
-            if (!namespaceLease) throw new StudioPythonProjectCheckUnavailableError()
-            const lease = namespaceLease
-            preparedMission = await awaitWithSignal(() => lease.prepareMission(plan), signal)
-          }
-          const mission = preparedMission?.request ?? pythonMissionRequest(plan)
-          if (preparedMission) await authorizeExecution()
+          preparedMission = await awaitWithSignal(() => lease.prepareMission(plan), signal)
+          const mission = preparedMission.request
+          await authorizeExecution()
           const report = await verifyPythonMissionValidationReport(
             await (this.options.execute ?? checkStudioPythonRevision)({ ...transport, mission }),
             metadata,
             mission,
             inspectStructure,
           )
-          if (preparedMission) await authorizeExecution()
+          await authorizeExecution()
           inspection = report.inspection
           programHealthy = report.status === 'passed'
           if (inspection.status === 'passed' && report.mission)
@@ -250,10 +235,6 @@ export class PythonProjectCheckerService {
           inspection = report.inspection
           programHealthy = report.status === 'passed'
         }
-        const structure =
-          inspection.status === 'passed' && inspectStructure
-            ? await prepareStudioPythonStructureEvaluation(inspection, metadata)
-            : () => false
         const results = checks.map((check) => {
           const execution = isPythonProjectExecutionRule(check.rule)
           const result = execution ? executed.get(check.id) : undefined
@@ -262,11 +243,7 @@ export class PythonProjectCheckerService {
           const passed =
             inspection.status === 'passed' &&
             programHealthy &&
-            (execution
-              ? result?.passed === true
-              : preparedConcepts
-                ? preparedConcepts.present(check.id)
-                : structure(StudioPythonStructureRuleSchema.parse(check.rule)))
+            (execution ? result?.passed === true : preparedConcepts?.present(check.id) === true)
           const message =
             inspection.status !== 'passed'
               ? 'Um arquivo Python não compila. Corrija o código antes de verificar o projeto.'
