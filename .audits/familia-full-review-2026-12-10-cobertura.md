@@ -1,6 +1,14 @@
 # Cobertura da revisão integral
 
 ## Registro de12/12/2026 — revisão ainda em execução
+Leitura mais recente: QA49006466742/53ea71fbc8 concluiu todos os19grupos com sucesso.
+Inclui tipos, cadeia e integrações históricas PostgreSQL16/18 após a correção de boot,
+o produtor de acesso selecionado e a integração de navegação. FULL49006539005/53ea está
+em execução, sem aceite integral ainda. Não houve promoção, deploy ou migração privada.
+O layout passa agora a declarar o contexto da conta e SID já verificados pelo portador
+regular; o provedor existente remonta os estados quando esse escopo muda. Nenhuma seleção
+de perfil foi ativada no proxy/shell e a meta ainda representa apenas a conta.
+
 Os registros abaixo conservam o histórico e não descrevem um aceite da árvore atual.
 Integração pública mais recente conferida:8d1d398349; ramo privado com F08/F17/F47 ainda
 sem promoção. FULL48994576279/39c763630f passou integralmente antes dos novos lotes de conteúdo;

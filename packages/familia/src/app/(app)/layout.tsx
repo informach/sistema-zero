@@ -1,5 +1,6 @@
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
+import { LearningDocumentProvider } from '@sistemazero/member-shell/components/learning-document-provider'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
 import { learnerIdentity } from '@sistemazero/member-shell/lib/learner-identity'
 import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
@@ -27,6 +28,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // de cookie aqui LANÇA). Sem avatar, gateway fora ou access expirado → as iniciais.
   const ownAccount = isOwnAdultAccountSession(session)
   const parent = parentSessionOf(session)
+  const documentScope = parent
+    ? { accountId: parent.userId, sessionId: parent.sessionId, profileId: null }
+    : null
   const [avatar, gamification, acessoJogo, identity, bandCatalog] = await Promise.all([
     getAvatarReadonly().catch(() => null),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
@@ -44,7 +48,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const avatarUrl = avatar?.status === 200 ? (avatar.body?.photoUrl ?? null) : null
   const user = { ...session, avatarUrl }
 
-  return (
+  const content = (
     // `sz-app`: gancho do fundo da página (a aula troca para o fundo alternativo pelo CSS).
     <AdultGamificationProvider
       key={session.id}
@@ -73,5 +77,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </PintaAccountSession>
       </CommunityFrame>
     </AdultGamificationProvider>
+  )
+  return documentScope ? (
+    <LearningDocumentProvider scope={documentScope}>{content}</LearningDocumentProvider>
+  ) : (
+    content
   )
 }
