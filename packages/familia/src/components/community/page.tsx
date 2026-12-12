@@ -1,3 +1,4 @@
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -15,6 +16,7 @@ export function PageBand({
   actions,
   children,
   compact = false,
+  ouvir,
 }: {
   kicker?: ReactNode
   title: ReactNode
@@ -23,6 +25,8 @@ export function PageBand({
   actions?: ReactNode
   children?: ReactNode
   compact?: boolean
+  /** O que o "Ouvir esta página" lê (o título e a frase de apoio, em geral). Sem ele, sem botão. */
+  ouvir?: readonly string[]
 }) {
   return (
     <section className="sz-band">
@@ -40,7 +44,18 @@ export function PageBand({
             <h1 className={compact ? 'sz-h1-sm' : 'sz-h1'}>{title}</h1>
             {lead ? <p className="sz-lead">{lead}</p> : null}
           </div>
-          {actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
+          {actions || ouvir?.length ? (
+            <div className="flex flex-wrap items-center gap-3">
+              {ouvir?.length ? (
+                <ZappyOuvirButton
+                  textos={ouvir}
+                  rotulo="Ouvir esta página"
+                  className="sz-ouvir-pagina"
+                />
+              ) : null}
+              {actions}
+            </div>
+          ) : null}
         </div>
         {children}
       </div>

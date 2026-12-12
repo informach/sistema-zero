@@ -6,6 +6,11 @@ import {
 } from '@sistemazero/member-shell/lib/profile-allowance'
 import { BookOpen, Play } from 'lucide-react'
 import Link from 'next/link'
+import { attentionItems } from '@/app/(app)/minha-familia/_components/attention-list'
+import {
+  parentDirectoryEnrichmentTargets,
+  parentDirectoryGroups,
+} from '@/app/(app)/minha-familia/parent-directory-presentation'
 import { CourseCard } from '@/components/community/course-card'
 import { ContinueCard } from '@/components/community/home/continue-card'
 import { RecadosCard } from '@/components/community/home/recados-card'
@@ -13,11 +18,13 @@ import { RhythmCard } from '@/components/community/home/rhythm-card'
 import { PageBand, PageBody, SectionHeader } from '@/components/community/page'
 import { ChildWeekSection } from '@/components/familia/home/child-week'
 import { PorOndeSeguir, VagaParaCrianca } from '@/components/familia/home/por-onde-seguir'
+import { PrecisaDeVoce } from '@/components/familia/home/precisa-de-voce'
 import { SavedShelf } from '@/components/familia/home/saved-shelf'
 import { SchoolOnlyHome } from '@/components/familia/school/school-only-home'
 import { greetingFor } from '@/lib/course-levels'
 import { nextLessonOf } from '@/lib/course-outline'
 import { type LearnCourse, nextTrackCourse, savedShelf } from '@/lib/learn-shelves'
+import { listFamilyGrantsReadonly } from '@/server/family-access'
 import { readFamilyChildren } from '@/server/family-children'
 import {
   getMyCourse,
@@ -28,6 +35,7 @@ import {
   listSavedCoursesReadonly,
   listTeacherThreadsReadonly,
 } from '@/server/members'
+import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { readChildrenSchoolsReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -109,6 +117,10 @@ export default async function HomePage() {
       if (plan.state === 'none') return <SchoolOnlyHome greeting={greeting} items={items} />
     }
   }
+
+  // Com filhos: os aparelhos que pedem uma decisão (sem autorização, vencendo, vencidos). A mesma
+  // leitura da Minha família; o diretório já foi lido nesta requisição (`cache`).
+  const aparelhos = temCrianca ? await aparelhosPendentes(children).catch(() => []) : []
 
   // Sem perfil de criança: a vaga do plano decide se aparece o cartão de cadastrar uma criança.
   const allowance = temCrianca ? null : await getProfileAllowanceReadonly().catch(() => null)
@@ -194,20 +206,23 @@ export default async function HomePage() {
     </section>
   )
 
+  const homeLead = temCrianca
+    ? `Veja o que precisa de você, como foi a semana ${onlyChild ? `de ${onlyChild.name}` : 'dos seus filhos'} e continue o seu curso de onde parou.`
+    : `Continue o seu curso de onde parou, experimente criar e converse com quem também está aprendendo. ${myCourses.length === 0 ? lead : ''}`.trim()
+
   return (
     <>
-      <PageBand
-        title={greeting}
-        lead={
-          temCrianca
-            ? `${onlyChild ? `Veja como foi a semana de ${onlyChild.name}. ` : 'Veja como foi a semana dos seus filhos. '}${lead}`
-            : `Continue o seu curso de onde parou, experimente criar e converse com quem também está aprendendo. ${myCourses.length === 0 ? lead : ''}`.trim()
-        }
-      />
+      <PageBand title={greeting} ouvir={[greeting, homeLead]} lead={homeLead} />
       <PageBody>
         {temCrianca ? (
           <>
-            {continuar}
+            <div className="grid items-start gap-6 lg:grid-cols-2">
+              <PrecisaDeVoce
+                aparelhos={aparelhos}
+                filhos={children.map((child) => ({ id: child.id, name: child.name }))}
+              />
+              {continuar}
+            </div>
             <ChildWeekSection profiles={children} />
             <div className="flex flex-col items-start gap-7 lg:flex-row">
               <div className="flex w-full min-w-0 flex-1 flex-col gap-8">
@@ -232,4 +247,20 @@ export default async function HomePage() {
       </PageBody>
     </>
   )
+}
+
+/** Os aparelhos de cada filho que pedem uma decisão, na frase da área da família. */
+async function aparelhosPendentes(children: readonly { id: string; name: string }[]) {
+  const directory = await readParentLearnerDirectory()
+  if (directory.kind !== 'ok') return []
+  const { legacy, guarded } = parentDirectoryGroups(directory.value)
+  const { grantIds } = parentDirectoryEnrichmentTargets(legacy, guarded)
+  if (!grantIds.length) return []
+  const access = await listFamilyGrantsReadonly(grantIds)
+  const comAcesso = children.filter((child) => grantIds.includes(child.id))
+  return attentionItems(comAcesso, access).map((item) => ({
+    profileId: item.profile.id,
+    title: item.title,
+    action: item.action,
+  }))
 }
