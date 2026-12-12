@@ -152,7 +152,7 @@ export class DrizzleFamilyDependencyChangesInbox implements FamilyDependencyChan
           window.current()
           return result
         },
-        readOnly ? { accessMode: 'read only', isolationLevel: 'repeatable read' } : {},
+        readOnly ? { accessMode: 'read only', isolationLevel: 'repeatable read' } : undefined,
       )
       window.current()
       return result

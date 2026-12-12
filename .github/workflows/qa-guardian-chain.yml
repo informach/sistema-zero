@@ -168,6 +168,7 @@ jobs:
         run: >-
           bun --no-env-file test tests/db/access-rights.repository.test.ts
           tests/db/family-dependency-source.test.ts tests/db/family-dependency-allocation.test.ts
+          tests/db/family-dependency-producer-integration.test.ts
           tests/db/parent-controls.repository.test.ts
           tests/db/commerce-fulfillment.test.ts tests/db/family-commerce-coverage.test.ts
           tests/db/learner-removal-creations.test.ts

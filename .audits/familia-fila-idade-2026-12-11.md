@@ -4,6 +4,17 @@ Não implantado. Produtor Auth e consumidor Members candidatos; não fecha F08.
 
 ## Atualização do consumidor — qualificação remota pendente
 
+efc760cc89/QA48903988517: os12 outros jobs passaram; Members falhou apenas nos
+dois novos SQL da inbox. Causa exata: o Drizzle emite SET TRANSACTION vazio quando
+recebe config{}. O ramo de escrita agora omite o argumento (undefined), mantendo
+o default do driver. Não há fallback ou tratamento que ignore a persistência.
+
+Acrescentada a prova integrada: os DOIS schemas, gravador DOB, fatos/claim/ACK,
+ledger, inbox e CAS reais no mesmo banco descartável. Só o transporte é adaptado
+em processo. Observa pg_stat_activity antes de cada HTTP e o commit Members antes
+de cadaACK; prova legadoNULL/corte antesworker, mesmo perfil e recuperação após
+ACK503. Esses testes e a correção ainda precisam execução remota.
+
 f72d713d0ce3da5d04180de8e9f039a4b3309cb5/QA48899412062 passou13 jobs, incluindo
 os novos SQL do produtor Auth. A árvore posterior do consumidor ainda não passou.
 

@@ -162,6 +162,7 @@ export async function familyShowcaseAuthFixture(baseUrl: string) {
   }
   return {
     connection,
+    url: base.toString(),
     tokenIssuer: issuer,
     account,
     session,
