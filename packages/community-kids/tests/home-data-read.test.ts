@@ -39,6 +39,7 @@ async function load(
                   itemId: 'antigo',
                   name: 'Desenho guardado',
                   itemUpdatedAt: '2026-12-01T12:00:00Z',
+                  bytes: 4321,
                 },
               ]
             : options.tombstones
@@ -69,6 +70,12 @@ test('consulta o acervo próprio mesmo sem licença para uma nova criação', as
   expect(model.state).toBe('resume')
   expect(model.primary?.title).toBe('Desenho guardado')
   expect(model.primary?.href).toBe('/criar#acervo')
+  // O tamanho guardado chega à criação (o acervo do Inventor mostra).
+  expect(
+    result.sources.creations
+      .flatMap((read) => read.items)
+      .find((item) => item.title === 'Desenho guardado')?.bytes,
+  ).toBe(4321)
   expect(result.sources.availableTools.map((tool) => tool.title)).toEqual(['Molda'])
   expect(calls.filter((call) => call.path.startsWith('/members/creations/'))).toHaveLength(3)
   expect(calls.every((call) => call.opts?.timeoutMs === 1500)).toBe(true)

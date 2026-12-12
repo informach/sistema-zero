@@ -1,6 +1,6 @@
 {
-  "id": "839ac546-df58-4e2f-b86f-adc2e89e9318",
-  "prevId": "b398ab17-c8bc-4db3-b615-3b42e7fd6c7d",
+  "id": "e147f0b6-db04-4bbb-977c-2f3da3690c61",
+  "prevId": "5e1d3fc4-1738-44fd-8ee2-cdf9c23cc903",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -979,27 +979,6 @@
             },
             {
               "expression": "source_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "access_work_starts_work_profile_idx": {
-          "name": "access_work_starts_work_profile_idx",
-          "columns": [
-            {
-              "expression": "work",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "profile_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -15341,6 +15320,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "library_id": {
+          "name": "library_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "unit_id": {
+          "name": "unit_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
         "position": {
           "name": "position",
           "type": "integer",
@@ -15421,6 +15412,28 @@
           "method": "btree",
           "with": {}
         },
+        "editorial_track_items_library_uq": {
+          "name": "editorial_track_items_library_uq",
+          "columns": [
+            {
+              "expression": "track_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "library_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"members\".\"editorial_track_items\".\"library_id\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "editorial_track_items_course_idx": {
           "name": "editorial_track_items_course_idx",
           "columns": [
@@ -15441,6 +15454,36 @@
           "columns": [
             {
               "expression": "activity_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "editorial_track_items_library_idx": {
+          "name": "editorial_track_items_library_idx",
+          "columns": [
+            {
+              "expression": "library_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "editorial_track_items_unit_idx": {
+          "name": "editorial_track_items_unit_idx",
+          "columns": [
+            {
+              "expression": "unit_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -15494,6 +15537,34 @@
           ],
           "onDelete": "cascade",
           "onUpdate": "no action"
+        },
+        "editorial_track_items_library_id_activity_libraries_id_fk": {
+          "name": "editorial_track_items_library_id_activity_libraries_id_fk",
+          "tableFrom": "editorial_track_items",
+          "tableTo": "activity_libraries",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "library_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "editorial_track_items_unit_id_editorial_track_units_id_fk": {
+          "name": "editorial_track_items_unit_id_editorial_track_units_id_fk",
+          "tableFrom": "editorial_track_items",
+          "tableTo": "editorial_track_units",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "unit_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -15502,11 +15573,126 @@
       "checkConstraints": {
         "editorial_track_items_kind_check": {
           "name": "editorial_track_items_kind_check",
-          "value": "(\"members\".\"editorial_track_items\".\"kind\" = 'course' and \"members\".\"editorial_track_items\".\"course_id\" is not null and \"members\".\"editorial_track_items\".\"activity_id\" is null) or (\"members\".\"editorial_track_items\".\"kind\" = 'activity' and \"members\".\"editorial_track_items\".\"activity_id\" is not null and \"members\".\"editorial_track_items\".\"course_id\" is null)"
+          "value": "(\"members\".\"editorial_track_items\".\"kind\" = 'course' and \"members\".\"editorial_track_items\".\"course_id\" is not null and \"members\".\"editorial_track_items\".\"activity_id\" is null and \"members\".\"editorial_track_items\".\"library_id\" is null) or (\"members\".\"editorial_track_items\".\"kind\" = 'activity' and \"members\".\"editorial_track_items\".\"activity_id\" is not null and \"members\".\"editorial_track_items\".\"course_id\" is null and \"members\".\"editorial_track_items\".\"library_id\" is null) or (\"members\".\"editorial_track_items\".\"kind\" = 'library' and \"members\".\"editorial_track_items\".\"library_id\" is not null and \"members\".\"editorial_track_items\".\"course_id\" is null and \"members\".\"editorial_track_items\".\"activity_id\" is null)"
         },
         "editorial_track_items_position_check": {
           "name": "editorial_track_items_position_check",
           "value": "\"members\".\"editorial_track_items\".\"position\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.editorial_track_units": {
+      "name": "editorial_track_units",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "track_id": {
+          "name": "track_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chest_xp": {
+          "name": "chest_xp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "chest_coins": {
+          "name": "chest_coins",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "summary": {
+          "name": "summary",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "animation": {
+          "name": "animation",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "editorial_track_units_track_idx": {
+          "name": "editorial_track_units_track_idx",
+          "columns": [
+            {
+              "expression": "track_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "editorial_track_units_track_id_editorial_tracks_id_fk": {
+          "name": "editorial_track_units_track_id_editorial_tracks_id_fk",
+          "tableFrom": "editorial_track_units",
+          "tableTo": "editorial_tracks",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "track_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "editorial_track_units_summary_check": {
+          "name": "editorial_track_units_summary_check",
+          "value": "\"members\".\"editorial_track_units\".\"summary\" is null or char_length(\"members\".\"editorial_track_units\".\"summary\") <= 200"
+        },
+        "editorial_track_units_title_check": {
+          "name": "editorial_track_units_title_check",
+          "value": "char_length(\"members\".\"editorial_track_units\".\"title\") between 3 and 80"
+        },
+        "editorial_track_units_position_check": {
+          "name": "editorial_track_units_position_check",
+          "value": "\"members\".\"editorial_track_units\".\"position\" >= 0"
+        },
+        "editorial_track_units_chest_check": {
+          "name": "editorial_track_units_chest_check",
+          "value": "(\"members\".\"editorial_track_units\".\"chest_xp\" is null and \"members\".\"editorial_track_units\".\"chest_coins\" is null) or (\"members\".\"editorial_track_units\".\"chest_xp\" between 0 and 500 and \"members\".\"editorial_track_units\".\"chest_coins\" between 0 and 300)"
         }
       },
       "isRLSEnabled": false
@@ -16031,68 +16217,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "members.family_dependency_dirty_profiles": {
-      "name": "family_dependency_dirty_profiles",
-      "schema": "members",
-      "columns": {
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "profile_age_version": {
-          "name": "profile_age_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "received_at": {
-          "name": "received_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "family_dependency_dirty_profiles_received_idx": {
-          "name": "family_dependency_dirty_profiles_received_idx",
-          "columns": [
-            {
-              "expression": "received_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "family_dependency_dirty_profiles_version_ck": {
-          "name": "family_dependency_dirty_profiles_version_ck",
-          "value": "\"members\".\"family_dependency_dirty_profiles\".\"profile_age_version\" > 0"
-        },
-        "family_dependency_dirty_profiles_time_ck": {
-          "name": "family_dependency_dirty_profiles_time_ck",
-          "value": "isfinite(\"members\".\"family_dependency_dirty_profiles\".\"received_at\")"
-        }
-      },
       "isRLSEnabled": false
     },
     "members.gallery_copy_attempts": {
@@ -23622,6 +23746,154 @@
       },
       "isRLSEnabled": false
     },
+    "members.lesson_learner_investigations": {
+      "name": "lesson_learner_investigations",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lesson_id": {
+          "name": "lesson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "section_id": {
+          "name": "section_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "caso": {
+          "name": "caso",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "esperava": {
+          "name": "esperava",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hipotese": {
+          "name": "hipotese",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rotulo": {
+          "name": "rotulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mudanca": {
+          "name": "mudanca",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resultado": {
+          "name": "resultado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "spoken": {
+          "name": "spoken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "lesson_learner_investigations_recent_idx": {
+          "name": "lesson_learner_investigations_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "lesson_learner_investigations_lesson_id_lessons_id_fk": {
+          "name": "lesson_learner_investigations_lesson_id_lessons_id_fk",
+          "tableFrom": "lesson_learner_investigations",
+          "tableTo": "lessons",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "lesson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "lesson_learner_investigations_rotulo_check": {
+          "name": "lesson_learner_investigations_rotulo_check",
+          "value": "\"members\".\"lesson_learner_investigations\".\"rotulo\" in ('sei', 'suponho', 'vou-verificar')"
+        },
+        "lesson_learner_investigations_estado_check": {
+          "name": "lesson_learner_investigations_estado_check",
+          "value": "\"members\".\"lesson_learner_investigations\".\"estado\" in ('aberta', 'confirmada', 'ainda-nao')"
+        },
+        "lesson_learner_investigations_text_check": {
+          "name": "lesson_learner_investigations_text_check",
+          "value": "char_length(\"members\".\"lesson_learner_investigations\".\"hipotese\") between 1 and 280 and char_length(\"members\".\"lesson_learner_investigations\".\"caso\") <= 280 and char_length(\"members\".\"lesson_learner_investigations\".\"esperava\") <= 280 and char_length(\"members\".\"lesson_learner_investigations\".\"mudanca\") <= 280 and char_length(\"members\".\"lesson_learner_investigations\".\"resultado\") <= 280"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.lesson_learner_notes": {
       "name": "lesson_learner_notes",
       "schema": "members",
@@ -23738,7 +24010,7 @@
       "checkConstraints": {
         "lesson_learner_notes_kind_check": {
           "name": "lesson_learner_notes_kind_check",
-          "value": "\"members\".\"lesson_learner_notes\".\"kind\" in ('reflexao', 'previsao', 'aprendi')"
+          "value": "\"members\".\"lesson_learner_notes\".\"kind\" in ('reflexao', 'previsao', 'aprendi', 'aprendi_sei', 'aprendi_suponho', 'aprendi_verificar')"
         },
         "lesson_learner_notes_section_check": {
           "name": "lesson_learner_notes_section_check",
@@ -30531,32 +30803,6 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
-        },
-        "family_dependent_until": {
-          "name": "family_dependent_until",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "family_dependency_age_version": {
-          "name": "family_dependency_age_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "family_dependency_processed_hint_version": {
-          "name": "family_dependency_processed_hint_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "family_dependency_probed_at": {
-          "name": "family_dependency_probed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'1970-01-01T00:00:00Z'::timestamptz"
         }
       },
       "indexes": {
@@ -30608,84 +30854,6 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
-        },
-        "profile_allocations_family_dependency_due_idx": {
-          "name": "profile_allocations_family_dependency_due_idx",
-          "columns": [
-            {
-              "expression": "family_dependent_until",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"family_dependent_until\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "profile_allocations_dependency_probe_idx": {
-          "name": "profile_allocations_dependency_probe_idx",
-          "columns": [
-            {
-              "expression": "family_dependency_probed_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family'",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "profile_allocations_source_dependency_probe_idx": {
-          "name": "profile_allocations_source_dependency_probe_idx",
-          "columns": [
-            {
-              "expression": "source_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "family_dependency_probed_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family'",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
         }
       },
       "foreignKeys": {
@@ -30726,17 +30894,9 @@
           "name": "profile_allocations_version_check",
           "value": "\"members\".\"profile_allocations\".\"version\" > 0"
         },
-        "profile_allocations_dependency_hint_version_ck": {
-          "name": "profile_allocations_dependency_hint_version_ck",
-          "value": "\"members\".\"profile_allocations\".\"family_dependency_processed_hint_version\" >= 0"
-        },
         "profile_allocations_interval_check": {
           "name": "profile_allocations_interval_check",
           "value": "\"members\".\"profile_allocations\".\"ends_at\" is null or \"members\".\"profile_allocations\".\"ends_at\" >= \"members\".\"profile_allocations\".\"starts_at\""
-        },
-        "profile_allocations_family_dependency_ck": {
-          "name": "profile_allocations_family_dependency_ck",
-          "value": "(\"members\".\"profile_allocations\".\"family_dependent_until\" is null and \"members\".\"profile_allocations\".\"family_dependency_age_version\" is null)\n        or (\"members\".\"profile_allocations\".\"family_dependent_until\" is not null and \"members\".\"profile_allocations\".\"family_dependency_age_version\" is not null\n          and \"members\".\"profile_allocations\".\"family_dependency_age_version\" > 0 and isfinite(\"members\".\"profile_allocations\".\"family_dependent_until\")\n          and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family')"
         }
       },
       "isRLSEnabled": false
@@ -39765,7 +39925,8 @@
         "track_complete",
         "challenge_bonus",
         "challenge_extra",
-        "band_gift"
+        "band_gift",
+        "track_chest"
       ]
     },
     "members.course_audience": {
@@ -39939,7 +40100,8 @@
         "activity_complete",
         "track_complete",
         "challenge_bonus",
-        "challenge_extra"
+        "challenge_extra",
+        "track_chest"
       ]
     }
   },

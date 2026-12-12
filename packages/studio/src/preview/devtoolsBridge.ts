@@ -360,7 +360,8 @@ export function buildDevtoolsBridgeRuntime(
     post({ type: '${DEVTOOLS_STATE_MESSAGE}',
       frame: state && typeof state.frame === 'number' && state.frame >= 0 && state.frame % 1 === 0 ? state.frame : null,
       paused: lastPaused, canPause: !!api && api.can(state), pauseLater: !!api && !api.can(state),
-      values: values(), error: error || null });
+      values: values(), topView: state && typeof state.topView === 'boolean' ? state.topView : null,
+      error: error || null });
   }
   function afterStep(left) {
     raf(function () {
@@ -385,6 +386,13 @@ export function buildDevtoolsBridgeRuntime(
     var data = event.data;
     if (event.source !== host || !data || data.type !== '${DEVTOOLS_COMMAND_MESSAGE}') return;
     var api = control();
+    if (data.cmd === 'top-view' || data.cmd === 'normal-view') {
+      var vista = advanced(), porta = null;
+      try { porta = vista ? vista() : null; } catch (error) { porta = null; }
+      if (porta && typeof porta.setTopView === 'function') porta.setTopView(data.cmd === 'top-view');
+      report();
+      return;
+    }
     if (data.cmd === 'pause' && api) api.pause();
     else if (data.cmd === 'resume' && api) api.resume();
     else if (data.cmd === 'step' && api && raf) {

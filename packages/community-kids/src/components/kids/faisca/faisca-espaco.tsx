@@ -1,5 +1,6 @@
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { BedDouble, Star, UserRound } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { estrelasAcesas } from '@/lib/faisca-stars'
 import { KidsMascot } from '../mascot'
 import { corDa, FaiscaBotao, FaiscaEstrelas } from './faisca-parts'
@@ -23,15 +24,26 @@ const CORES_DOS_ADESIVOS = ['#6d3bf5', '#e8a317', '#1b5cf3', '#0b7a54', '#c8246f
  * O topo do Meu espaço da Faísca (proposta visual de 11/12/2026, prancha P8): o avatar, o nome,
  * as estrelas acesas nos cursos, os atalhos do personagem e do quarto e os adesivos (um por curso
  * concluído). Os vazios mostram quantos ainda dá para ganhar.
+ *
+ * Marco C (C6, pedido da dona): o avatar é um CÍRCULO (não mais o arco cortado pela borda), com
+ * fundo claro, a borda e o relevo da faixa, centrado na vertical com o que está à direita; e o
+ * cabeçalho junta o que o cartão de baixo repetia: o selo da faixa e o aviso do ranking embaixo do
+ * nome (`selos`) e o "Editar perfil" junto dos botões (`editar`).
  */
 export function FaiscaEspacoTopo({
   nome,
   fotoDoAvatar,
   trilhas,
+  selos,
+  editar,
 }: {
   nome: string
   fotoDoAvatar: string | null
   trilhas: LearnerTracksView | null
+  /** O selo da faixa e o aviso do ranking (embaixo do nome). */
+  selos?: ReactNode
+  /** O "Editar perfil", no desenho dos outros botões. */
+  editar?: ReactNode
 }) {
   const cursos = cursosDasTrilhas(trilhas)
   const estrelas = estrelasAcesas(
@@ -46,24 +58,28 @@ export function FaiscaEspacoTopo({
     <>
       <section
         aria-label={`O espaço de ${nome}`}
-        className="fx-hero flex flex-wrap items-end gap-8 px-8 pt-8"
+        className="fx-hero flex flex-wrap items-center gap-8 p-8"
         style={corDa('espaco')}
       >
-        <span className="relative -mb-1 grid aspect-square w-60 max-w-full shrink-0 place-items-center overflow-hidden rounded-t-full bg-[#ffe3b3]">
+        <span
+          data-avatar-do-espaco
+          className="relative grid size-40 shrink-0 place-items-center overflow-hidden rounded-full bg-[#ffe3b3] shadow-[0_0_0_6px_#fff,0_8px_0_6px_var(--fx-degrau)]"
+        >
           {fotoDoAvatar ? (
             <img
               src={fotoDoAvatar}
               alt=""
-              width={240}
-              height={240}
+              width={160}
+              height={160}
               className="size-full object-cover"
             />
           ) : (
-            <KidsMascot expression="happy" className="size-48" />
+            <KidsMascot expression="happy" className="size-32" />
           )}
         </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-4 pb-8">
+        <div className="flex min-w-0 flex-1 basis-72 flex-col gap-4">
           <h2 className="sz-display fx-sombra break-words text-6xl">{nome}</h2>
+          {selos ? <div className="flex flex-wrap items-center gap-2">{selos}</div> : null}
           <span className="flex w-fit max-w-full flex-wrap items-center gap-3 rounded-full bg-white/20 py-2 pr-5 pl-3">
             <FaiscaEstrelas acesas={Math.min(3, estrelas)} className="size-9" />
             <span className="font-black text-xl">
@@ -81,6 +97,7 @@ export function FaiscaEspacoTopo({
             <FaiscaBotao href="/quarto" branco icone={<BedDouble className="size-7" aria-hidden />}>
               Meu quarto
             </FaiscaBotao>
+            {editar}
           </div>
         </div>
       </section>

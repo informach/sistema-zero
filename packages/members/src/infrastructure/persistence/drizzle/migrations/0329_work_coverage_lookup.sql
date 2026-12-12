@@ -1,1 +1,0 @@
-CREATE INDEX "access_work_starts_work_profile_idx" ON "members"."access_work_starts" USING btree ("work","profile_id");

@@ -28,6 +28,7 @@ import {
   ZappyFala,
 } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
+import { ToolArt } from '../tool-art'
 import { HomeRetry } from './home-retry'
 
 /**
@@ -260,18 +261,36 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
           return (
             <li key={`${creation.href}|${creation.title}`}>
               <Link href={creation.href} prefetch={false} className="flex flex-col gap-3">
+                {/* Marco C (C3b): a miniatura do trabalho é o principal do cartão; sem ela, o
+                    ícone da ferramenta no bloco de cor. */}
                 <span
                   className="fx-bloco grid aspect-[8/5] min-h-0 place-items-center"
-                  style={corDa(parte)}
+                  style={
+                    creation.coverImageUrl ? { ...corDa(parte), background: '#fff' } : corDa(parte)
+                  }
                 >
-                  <span
-                    className="fx-peca size-24 rounded-[1.6rem]"
-                    style={{ color: FAISCA_COR[parte].cor }}
-                  >
-                    <Icone className="size-14" aria-hidden />
-                  </span>
+                  {creation.coverImageUrl ? (
+                    <img
+                      src={creation.coverImageUrl}
+                      alt=""
+                      className="size-full object-contain"
+                      data-miniatura="imagem"
+                    />
+                  ) : (
+                    <span className="fx-peca size-24 rounded-[1.6rem]">
+                      {creation.tool ? (
+                        <ToolArt tool={creation.tool} className="size-14" />
+                      ) : (
+                        <Icone
+                          className="size-14"
+                          style={{ color: FAISCA_COR[parte].cor }}
+                          aria-hidden
+                        />
+                      )}
+                    </span>
+                  )}
                 </span>
-                <span className="px-1 font-extrabold text-lg">{creation.title}</span>
+                <span className="px-1 font-bold text-base">{creation.title}</span>
               </Link>
             </li>
           )
@@ -305,10 +324,10 @@ function DesenhoFerramentas() {
   return (
     <span aria-hidden className="grid grid-cols-2 gap-3.5">
       {(['pinta', 'molda', 'estudio-completo', 'pensa'] as const).map((id) => {
-        const { Icone, parte } = FAISCA_FERRAMENTA[id]
+        // Marco C (C7): a imagem aprovada de cada ferramenta no ladrilho branco.
         return (
-          <span key={id} className="fx-peca size-20" style={{ color: FAISCA_COR[parte].cor }}>
-            <Icone className="size-11" />
+          <span key={id} className="fx-peca size-20">
+            <ToolArt tool={id} className="size-12" />
           </span>
         )
       })}

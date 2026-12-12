@@ -1,5 +1,5 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { ArrowRight, Star } from 'lucide-react'
+import { Pointer, Star } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
@@ -117,7 +117,7 @@ export function FaiscaEstrelas({
   )
 }
 
-/** Bloco de cor clicável: o desenho em cima, o nome em branco e a seta embaixo. */
+/** Bloco de cor clicável: o desenho em cima, o nome em branco e a mãozinha de entrar embaixo. */
 export function FaiscaBloco({
   href,
   parte,
@@ -132,7 +132,7 @@ export function FaiscaBloco({
   titulo: string
   frase?: string
   desenho: ReactNode
-  /** Substitui a seta (o Ouvir dos temas da ajuda). */
+  /** Substitui a mãozinha (o Ouvir dos temas da ajuda). */
   acao?: ReactNode
   className?: string
 }) {
@@ -161,7 +161,8 @@ export function FaiscaBloco({
             className="fx-peca hidden size-14 shrink-0 rounded-[1.1rem] lg:grid"
             style={{ color: cor }}
           >
-            <ArrowRight className="size-7" strokeWidth={3} />
+            {/* Marco C (C2b): a mãozinha de entrar no lugar da seta. */}
+            <Pointer className="size-7" strokeWidth={2.5} />
           </span>
         )}
       </span>

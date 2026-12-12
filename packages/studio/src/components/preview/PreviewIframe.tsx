@@ -129,6 +129,8 @@ export function PreviewIframe(): JSX.Element {
   // As abas Desempenho e Investigar: o jogo é montado com a ponte (e recomeça ao ligar/desligar).
   const measuring = useUIStore((s) => s.measuring)
   const investigating = useUIStore((s) => s.investigating)
+  // "Testar só esta parte" (o Inventor): só o script.js da prévia troca; o projeto não muda.
+  const trialRun = useUIStore((s) => s.trialRun)
   const devtoolsOn = measuring || investigating
   const ui = useUIStoreApi()
   const locale = useT().locale
@@ -493,7 +495,18 @@ export function PreviewIframe(): JSX.Element {
   const sourceIdentity = `${projectId}:${sourceVersion}`
   const debouncedHtml = useDebounced(html, 800, sourceIdentity)
   const debouncedCss = useDebounced(css, 800, sourceIdentity)
-  const debouncedJs = useDebounced(js, 800, sourceIdentity)
+  // O teste vem do painel de blocos (`testeDaParte`), que já carrega o gerador.
+  const testeDaParte = useUIStore((s) => s.testeDaParte)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `js` muda quando os blocos mudam: o teste é refeito
+  const trialJs = useMemo(() => {
+    if (!trialRun || trialRun.projectId !== projectId || !testeDaParte) return null
+    const teste = testeDaParte.script(
+      javaScriptProject(projectStore.getState().project),
+      trialRun.rootIds,
+    )
+    return 'js' in teste ? teste.js : null
+  }, [trialRun, projectId, projectStore, testeDaParte, js])
+  const debouncedJs = useDebounced(trialJs ?? js, 800, sourceIdentity)
   const debouncedIds = useDebounced(installedIds, 800, sourceIdentity)
   const debouncedExtraFiles = useDebounced(extraFiles, 800, sourceIdentity)
 
@@ -942,7 +955,8 @@ export function PreviewIframe(): JSX.Element {
       // Semeia o estado salvo (lido do ref: deliberadamente FORA das deps do memo
       // — uma escrita não deve reconstruir o doc e recarregar o preview).
       localStorageSnapshot: gameStorageRef.current,
-      storageProjectId: projectId ?? undefined,
+      // No teste de uma parte, o jogo não lê nem grava os dados salvos de verdade.
+      storageProjectId: trialJs === null ? (projectId ?? undefined) : undefined,
       // Manifesto de assets: ESTE entra nas deps (adicionar/remover imagem deve
       // reconstruir o doc para o sprite aparecer/sumir no preview).
       assets: assetsManifest,
@@ -965,6 +979,7 @@ export function PreviewIframe(): JSX.Element {
     documentResourcesReady,
     gameUiFontState.bundle,
     projectId,
+    trialJs,
     debouncedHtml,
     debouncedCss,
     debouncedJs,

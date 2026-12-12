@@ -1,17 +1,25 @@
 import {
   ADULT_LEARNER_AGE_BAND,
+  type AgeBand,
   type LearnerAgeBandView,
   previousAgeBand,
   UNKNOWN_LEARNER_AGE_BAND,
 } from '@sistemazero/core/age-bands'
 import {
   type BandTrackAudience,
+  type BandTrackChest,
+  bandTrackChestPrize,
+  bandTrackUnitDefaultTitle,
   type LearnerChallengeItemView,
+  type LearnerTrackChestView,
   type LearnerTrackItemView,
+  type LearnerTrackLibraryView,
   type LearnerTracksView,
+  type LearnerTrackUnitView,
   type LearnerTrackView,
   learnerTrackSections,
 } from '@sistemazero/core/band-tracks'
+import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import { toLearnerPedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
@@ -22,6 +30,8 @@ import {
   type PublishedBandTrack,
 } from '../../domain/band-tracks/band-tracks'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
+import { COIN_VALUES } from '../../domain/gamification/coins'
+import { XP_VALUES } from '../../domain/gamification/gamification'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import { canonicalJson } from '../../domain/shared/stable-json'
@@ -32,6 +42,124 @@ type TrackLearner =
   | { readonly kind: 'learner_profile'; readonly profileId: string }
   | { readonly kind: 'adult_account'; readonly accountId: string }
 
+/** A etapa biblioteca está feita quando todas as atividades dela (as visíveis) estão feitas. */
+function libraryDone(item: OpenableTrackItem, activities: ReadonlySet<string>): boolean {
+  const list = item.library?.activities ?? []
+  return list.length > 0 && list.every((activity) => activities.has(activity.id))
+}
+
+function libraryView(
+  library: NonNullable<OpenableTrackItem['library']>,
+  activityDone: (activityId: string) => boolean,
+): LearnerTrackLibraryView {
+  const activities = library.activities.map((activity) => ({
+    id: activity.id,
+    title: activity.title,
+    revisionId: activity.revisionId,
+    done: activityDone(activity.id),
+  }))
+  return {
+    libraryId: library.libraryId,
+    activities,
+    done: activities.filter((activity) => activity.done).length,
+    total: activities.length,
+  }
+}
+
+/** Uma unidade da trilha com os itens que a pessoa vê nela (Marco B, B5). */
+export interface TrackUnitGroup {
+  /** O id da unidade; na "Unidade 1" implícita (a trilha sem unidades), o da trilha. */
+  readonly id: string
+  readonly title: string
+  readonly chest: BandTrackChest | null
+  readonly items: readonly OpenableTrackItem[]
+  /** O resumo e a animação da unidade (Marco B, B6); `null` na implícita. */
+  readonly summary: string | null
+  readonly animation: ModuleAnimation | null
+}
+
+/**
+ * As unidades da trilha com os itens de cada uma, em ordem (Marco B, B5). Item sem unidade (ou de
+ * unidade que não existe mais) fica na primeira; a trilha sem unidades tem uma "Unidade 1"
+ * implícita, com o id da trilha. A unidade sem item visível some.
+ */
+export function trackUnitGroups(
+  track: Pick<PublishedBandTrack, 'id' | 'units' | 'items'>,
+): TrackUnitGroup[] {
+  const units = [...(track.units ?? [])].sort((a, b) => a.position - b.position)
+  const groups = (
+    units.length > 0
+      ? units
+      : [{ id: track.id, title: bandTrackUnitDefaultTitle(0), position: 0, chest: null }]
+  ).map((unit) => ({
+    id: unit.id.toLowerCase(),
+    title: unit.title,
+    chest: unit.chest,
+    summary: 'summary' in unit ? (unit.summary ?? null) : null,
+    animation: 'animation' in unit ? (unit.animation ?? null) : null,
+    items: [] as OpenableTrackItem[],
+  }))
+  const first = groups[0]
+  for (const item of track.items) {
+    const unitId = item.unitId?.toLowerCase()
+    const group = groups.find((entry) => entry.id === unitId) ?? first
+    group?.items.push(item)
+  }
+  return groups.filter((group) => group.items.length > 0)
+}
+
+/** O que o baú de uma unidade abre (Marco B, B5). */
+export interface UnitChestPlan {
+  /** Os cursos da unidade (os baús dos módulos deles abrem junto). */
+  readonly courseSlugs: readonly string[]
+  /** Os baús de módulo ainda fechados e todos (os cursos da unidade). */
+  readonly pendingModules: number
+  readonly allModules: number
+  /** O prêmio a mais: o que a equipe pôs ou, na unidade sem curso, o padrão da faixa. */
+  readonly extra: BandTrackChest | null
+}
+
+export function unitChestPlan(
+  group: TrackUnitGroup,
+  band: AgeBand | null,
+  moduleChests: ReadonlyMap<string, { units: number; opened: number }>,
+): UnitChestPlan {
+  const courses = group.items.filter((item) => item.kind === 'course')
+  let pendingModules = 0
+  let allModules = 0
+  for (const course of courses) {
+    const modules = moduleChests.get(course.id)
+    if (!modules) continue
+    allModules += modules.units
+    pendingModules += Math.max(0, modules.units - modules.opened)
+  }
+  return {
+    courseSlugs: courses.flatMap((course) => (course.slug ? [course.slug] : [])),
+    pendingModules,
+    allModules,
+    extra: group.chest ?? (courses.length === 0 ? bandTrackChestPrize(band, null) : null),
+  }
+}
+
+/**
+ * O baú no fim da unidade: aberto (o `track_chest` da unidade no ledger), pronto quando todos os
+ * itens dela estão feitos, senão fechado. O valor é a soma dos baús de módulo dos cursos (os que
+ * faltam; aberto, todos) mais o prêmio a mais.
+ */
+export function unitChestView(
+  plan: UnitChestPlan,
+  opened: boolean,
+  done: number,
+  count: number,
+): LearnerTrackChestView {
+  const modules = opened ? plan.allModules : plan.pendingModules
+  return {
+    state: opened ? 'aberto' : count > 0 && done >= count ? 'pronto' : 'fechado',
+    xp: modules * XP_VALUES.UNIT_COMPLETE + (plan.extra?.xp ?? 0),
+    coins: modules * COIN_VALUES.UNIT_COMPLETE + (plan.extra?.coins ?? 0),
+  }
+}
+
 /** A folga entre o fim da leitura da faixa e o fim da janela da sessão. */
 const BAND_WINDOW_MARGIN_MS = 300
 
@@ -40,6 +168,8 @@ const notFound = () => new BandTrackError('BAND_TRACK_NOT_FOUND', 'Não encontra
 interface Reading {
   readonly view: LearnerTracksView
   readonly challengeTracks: readonly PublishedBandTrack[]
+  /** Marco B (B5): o plano do baú de cada unidade (`trilha:unidade`), só no Kids. */
+  readonly plans: ReadonlyMap<string, { plan: UnitChestPlan; unit: LearnerTrackUnitView }>
 }
 
 /**
@@ -97,18 +227,40 @@ export class LearnerTracksService {
     items: readonly OpenableTrackItem[],
   ) {
     const courseIds = [...new Set(items.filter((i) => i.kind === 'course').map((i) => i.id))]
-    const activityIds = [...new Set(items.filter((i) => i.kind === 'activity').map((i) => i.id))]
+    // As atividades soltas e as de dentro das etapas biblioteca (Marco B).
+    const activityIds = [
+      ...new Set(
+        items.flatMap((i) =>
+          i.kind === 'activity'
+            ? [i.id]
+            : i.kind === 'library'
+              ? (i.library?.activities ?? []).map((a) => a.id)
+              : [],
+        ),
+      ),
+    ]
     const userId = learner.kind === 'learner_profile' ? learner.profileId : learner.accountId
-    const [courses, activities, lessons] = await Promise.all([
+    const kids = learner.kind === 'learner_profile'
+    const [courses, activities, lessons, chests] = await Promise.all([
       this.deps.reader.completedCourses(userId, audience, courseIds),
       learner.kind === 'learner_profile'
         ? this.deps.reader.completedActivities(learner.profileId, activityIds)
         : Promise.resolve(new Set<string>()),
       this.deps.reader.courseLessons(userId, audience, courseIds),
+      // Marco B (B5): os baús dos módulos dos cursos (só no Kids).
+      kids && this.deps.reader.courseUnitChests
+        ? this.deps.reader.courseUnitChests(userId, audience, courseIds)
+        : Promise.resolve(new Map<string, { units: number; opened: number }>()),
     ])
     return {
       isDone: (item: OpenableTrackItem) =>
-        item.kind === 'course' ? courses.has(item.id) : activities.has(item.id),
+        item.kind === 'course'
+          ? courses.has(item.id)
+          : item.kind === 'library'
+            ? libraryDone(item, activities)
+            : activities.has(item.id),
+      activityDone: (activityId: string) => activities.has(activityId),
+      moduleChests: chests,
       lessonsOf: (item: OpenableTrackItem) =>
         item.kind === 'course' ? (lessons.get(item.id) ?? { done: 0, total: 0 }) : null,
     }
@@ -175,7 +327,7 @@ export class LearnerTracksService {
       [...official, ...free, ...review].flatMap((track) => track.items.map((item) => item.id)),
     )
     const allAges = allAgesRaw.filter((course) => serves(course) && !shown.has(course.id))
-    const { isDone, lessonsOf } = await this.done(learner, audience, [
+    const { isDone, activityDone, lessonsOf, moduleChests } = await this.done(learner, audience, [
       ...[...official, ...free, ...review].flatMap((track) => track.items),
       ...challengeItems.map(({ item }) => item),
       ...allAges,
@@ -198,11 +350,50 @@ export class LearnerTracksService {
         done: isDone(item),
         lessons: lessonsOf(item),
         activity: item.activity,
+        ...(item.kind === 'library' && item.library
+          ? { library: libraryView(item.library, activityDone) }
+          : {}),
       }
     }
+    // Marco B (B5): as unidades de cada trilha e o baú aberto de cada unidade (pelo ledger).
+    const groupsOf = new Map(
+      [...official, ...free, ...review].map((track) => [track.id, trackUnitGroups(track)]),
+    )
+    const opened =
+      learner.kind === 'learner_profile' && this.deps.reader.openedTrackChests
+        ? await this.deps.reader.openedTrackChests(learner.profileId, audience, [
+            ...new Set([...groupsOf.values()].flat().map((group) => group.id)),
+          ])
+        : null
+    assertCurrent()
+    const plans = new Map<string, { plan: UnitChestPlan; unit: LearnerTrackUnitView }>()
     const trackView = (track: PublishedBandTrack): LearnerTrackView => {
-      const items = track.items.map(itemView)
+      const groups = groupsOf.get(track.id) ?? trackUnitGroups(track)
+      const units: LearnerTrackUnitView[] = []
+      const items: LearnerTrackItemView[] = []
+      for (const group of groups) {
+        const views = group.items.map(itemView)
+        const done = views.filter((item) => item.done).length
+        if (opened) {
+          const plan = unitChestPlan(group, track.ageBand, moduleChests)
+          const unit: LearnerTrackUnitView = {
+            id: group.id,
+            title: group.title,
+            start: items.length,
+            count: views.length,
+            done,
+            chest: unitChestView(plan, opened.has(group.id), done, views.length),
+            ...(group.summary ? { summary: group.summary } : {}),
+            ...(group.animation ? { animation: group.animation } : {}),
+          }
+          units.push(unit)
+          plans.set(`${track.id}:${group.id}`, { plan, unit })
+        }
+        items.push(...views)
+      }
+      const done = items.filter((item) => item.done).length
       return {
+        ...(opened ? { units } : {}),
         id: track.id,
         name: track.name,
         objective: track.objective,
@@ -210,7 +401,7 @@ export class LearnerTracksService {
         ageBand: track.ageBand,
         goals: track.goals,
         items,
-        done: items.filter((item) => item.done).length,
+        done,
         total: items.length,
       }
     }
@@ -221,20 +412,40 @@ export class LearnerTracksService {
       trackAreaSlug: track.areaSlug,
     }))
     const challengeBand = challengeTracks[0]?.ageBand ?? null
+    const officialViews = official.map(trackView)
+    const freeViews = free.map(trackView)
+    const reviewViews = review.map(trackView)
     return {
       view: {
         band,
-        official: official.map(trackView),
+        official: officialViews,
         challenges:
           challenges.length > 0 && challengeBand
             ? { band: challengeBand, items: challenges }
             : null,
-        free: free.map(trackView),
+        free: freeViews,
         allAges: allAges.map(itemView),
-        review: review.map(trackView),
+        review: reviewViews,
       },
       challengeTracks,
+      plans,
     }
+  }
+
+  /**
+   * Marco B (B5): o baú de uma unidade de uma trilha que a criança vê (oficial, livre ou para
+   * relembrar; a trilha desafio não tem baú), com o que ele abre. 404 fora disso.
+   */
+  async unitChest(
+    actor: LearningDeliveryActor,
+    session: CourseSession,
+    trackId: string,
+    unitId: string,
+  ): Promise<{ unit: LearnerTrackUnitView; plan: UnitChestPlan }> {
+    const { plans } = await this.read(actor, session)
+    const found = plans.get(`${trackId.toLowerCase()}:${unitId.toLowerCase()}`)
+    if (!found) throw notFound()
+    return found
   }
 
   async forLearner(

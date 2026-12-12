@@ -1,0 +1,154 @@
+/* ============================================================
+   REALIZADOR (18 anos ou mais), proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas"
+   (12/12/2026). Produto adulto: superfície branca com bordas de 1px `#E3E7EF`, tinta `#111827`,
+   sombra suave no lugar do degrau, menu CLARO de 240px com ícones de traço e o item ativo com fundo
+   suave, a assinatura sem o selo "kids" (o `BrandLogo` claro, no `AppSidebar`) e títulos em Nunito
+   800 (h1 de 30px). Nenhum mascote nas páginas. A cor de ação continua a da paleta escolhida.
+
+   Escopo: `[data-band="realizador"]`. Componentes em `@layer components`; o que precisa vencer as
+   utilitárias do menu (`hover:text-white`, `text-white`) ou a paleta gerada fica fora de camada.
+   ============================================================ */
+@layer components {
+  /* ── Menu claro ───────────────────────────────────────────── */
+  .kids-menu[data-band="realizador"] {
+    --kids-menu-width: 15rem;
+    --menu: #fff;
+    --menu-2: #e3e7ef;
+    --menu-texto: #374151;
+    --menu-icone: #6b7280;
+    --menu-vidro: #f3f5f9;
+    --logo-zero-claro-de: #1b5cf3;
+    --logo-zero-claro-ate: #0074fc;
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+  }
+  .kids-menu[data-band="realizador"] nav {
+    gap: 0.125rem;
+  }
+  .kids-menu[data-band="realizador"] > nav > a,
+  .kids-menu[data-band="realizador"] > nav summary {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    font-weight: 700;
+  }
+  .kids-menu[data-band="realizador"] a[aria-current="page"] {
+    background: var(--sz-over-action);
+    box-shadow: none;
+    color: var(--sz-action-step);
+  }
+  .kids-menu[data-band="realizador"] a[aria-current="page"] svg {
+    color: var(--sz-action);
+  }
+  .kids-menu[data-band="realizador"] ul a {
+    min-height: 2.125rem;
+    font-weight: 600;
+  }
+  .kids-menu[data-band="realizador"] ul a[aria-current="page"] {
+    background: transparent;
+    font-weight: 800;
+  }
+
+  /* ── Cartões e peças comuns ────────────────────────────────── */
+  [data-band="realizador"] {
+    --raio-carta: 0.75rem;
+  }
+  [data-band="realizador"] .kids-carta {
+    border-color: transparent;
+    border-radius: 0.75rem;
+    box-shadow:
+      0 0 0 1px var(--sz-line),
+      0 1px 2px rgb(16 24 40 / 0.05);
+  }
+  [data-band="realizador"] .sz-tool-card,
+  [data-band="realizador"] .sz-tool-guide {
+    border-color: transparent;
+    border-radius: 0.75rem;
+    box-shadow:
+      0 0 0 1px var(--sz-line),
+      0 1px 2px rgb(16 24 40 / 0.05);
+  }
+  [data-band="realizador"] .sz-tool-card-title,
+  [data-band="realizador"] .sz-tool-guide__title {
+    font-family: var(--font-nunito, Nunito), Nunito, ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.9375rem;
+  }
+}
+
+/* ── Superfície e tinta (fora de camada: a paleta gerada também é sem camada) ── */
+html[data-band="realizador"] {
+  --sz-ground: #fff;
+  --sz-ground-alt: #f3f5f9;
+  --sz-surface-2: #f3f5f9;
+  --sz-line: #e3e7ef;
+  --sz-card-step: #e3e7ef;
+  --sz-ink: #111827;
+  --sz-ink-muted: #4b5563;
+}
+
+/* ── Menu claro: as utilitárias do menu escuro (`hover:text-white`, `text-white`,
+   `hover:bg-white/12`) vencem qualquer regra em camada, então a correção fica aqui. ── */
+.kids-menu[data-band="realizador"] .text-white,
+.kids-menu[data-band="realizador"] :is(a, summary, button):not([aria-current="page"]):hover {
+  color: #111827;
+}
+.kids-menu[data-band="realizador"] :is(a, summary, button):not([aria-current="page"]):hover {
+  background-color: #f3f5f9;
+}
+.kids-menu[data-band="realizador"] {
+  box-shadow: 1px 0 0 #e3e7ef;
+}
+
+/* ── Títulos em Nunito 800 e o tema das páginas comuns, sombra suave sem degrau ── */
+html[data-band="realizador"] .sz-display {
+  font-family: var(--font-nunito, Nunito), Nunito, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+html[data-band="realizador"] main h1.sz-display,
+html[data-band="realizador"] [data-sz-pagina] .kids-page-header h1 {
+  font-size: 1.875rem;
+}
+html[data-band="realizador"] [data-sz-pagina] .kids-page-header h1 + p {
+  color: var(--sz-ink-muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+html[data-band="realizador"] [data-sz-pagina] .sz-btn-gradient:not(.sz-btn-contorno) {
+  min-height: var(--fx-toque, 2.5rem);
+  border-radius: var(--fx-raio, 0.625rem);
+  background: var(--sz-action);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.12);
+  font-weight: 800;
+}
+html[data-band="realizador"] [data-sz-pagina] .sz-btn-contorno {
+  min-height: var(--fx-toque, 2.5rem);
+  border-radius: var(--fx-raio, 0.625rem);
+  background: #fff;
+  color: var(--sz-ink);
+  box-shadow:
+    0 0 0 1px var(--sz-line),
+    0 1px 2px rgb(16 24 40 / 0.06);
+  font-weight: 800;
+}
+html[data-band="realizador"] [data-sz-pagina] .kids-tabs {
+  border-radius: var(--fx-raio, 0.625rem);
+  background: var(--sz-ground-alt);
+  box-shadow: none;
+}
+html[data-band="realizador"] [data-sz-pagina] .kids-tabs > button {
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+html[data-band="realizador"] [data-sz-pagina] .kids-tabs > button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--sz-ink);
+  box-shadow: 0 0 0 1px var(--sz-line);
+}
+
+/* ── Marco C (C5): sem mascote nas páginas. A figura parada do Zappy (`ZappyStill`, marcada com
+   `data-zappy`) some das telas da plataforma; o assistente do painel de ajuda e o Pensa (editor,
+   fora de `data-sz-pagina`) continuam. ── */
+html[data-band="realizador"] main[data-sz-pagina] img[data-zappy]:not([data-zappy-assistente] *) {
+  display: none;
+}

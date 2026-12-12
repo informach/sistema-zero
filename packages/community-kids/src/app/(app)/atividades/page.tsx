@@ -1,77 +1,56 @@
-import {
-  ActivityAttemptCardSchema,
-  LearnerLibraryPageSchema,
-} from '@sistemazero/core/activity-attempts'
+import { ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { z } from 'zod'
-import { ActivitiesView, activityTabOf } from '@/components/escola/activities-view'
 import { KidsBand } from '@/components/kids/kids-band'
-import { LearningOrientation } from '@/components/kids/learning-orientation'
+import { type ParaFazerLook, ParaFazerPagina } from '@/components/kids/para-fazer/para-fazer'
+import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { readKidsParaFazer, readMyCourseSlugs } from '@/server/para-fazer'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
-import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 
-/** A leitura do Members conferida pela régua do core; falha ou forma torta = `null`. */
-async function readList<T>(path: string, schema: z.ZodType<T>): Promise<T[] | null> {
-  const response = await shell.gateway.gatewayFetchReadonly(path)
-  const parsed = z.array(schema).safeParse(response.body)
-  return response.status === 200 && parsed.success ? parsed.data : null
-}
-
 /**
- * As bibliotecas vêm em páginas (`{items, nextCursor, hasMore}`, a régua do catálogo, até
- * `ACTIVITY_CATALOGUE_PAGE_LIMIT` = 20 por vez; a criança não tem teto de bibliotecas): aqui só o
- * primeiro lote, e com `hasMore` a tela leva à lista inteira (`/bibliotecas`, com a paginação
- * própria). Antes esta página lia a resposta como lista e dizia a toda criança que "uma parte das
- * atividades não carregou".
+ * Marco B (B3, prancha XX-2): o "Para fazer" de casa. Da escola (todas as atividades abertas que a
+ * criança recebeu, também as só de sala, com o prazo, a professora e o recado não lido), Da
+ * família (as sugestões dos responsáveis; nunca no Realizador) e Continuar. Só o pendente: o que
+ * ela terminou sai daqui. As bibliotecas saíram (a atividade abre pela trilha).
  */
-async function readLibraries() {
-  const response = await shell.gateway.gatewayFetchReadonly('/members/activity-libraries')
-  const parsed = LearnerLibraryPageSchema.safeParse(response.body)
-  return response.status === 200 && parsed.success ? parsed.data : null
-}
-
-/**
- * Lote K (K7): Atividades em casa, com Para fazer, Minhas bibliotecas e Continuar. O "Da escola" e
- * o "De casa" do Para fazer dependem da frente Família (a leitura em casa e o combinado da família)
- * e não aparecem até lá; as bibliotecas e o "Continuar" são os da família (P1-11).
- */
-export default async function ActivitiesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ parte?: string }>
-}) {
+export default async function ParaFazerPage() {
   const session = await getSession()
   if (!session) redirect('/login')
   const platform = await getKidsPlatformContext()
-  const [libraries, continuing, { parte }] = await Promise.all([
-    readLibraries(),
-    readList('/members/activity-attempts', ActivityAttemptCardSchema),
-    searchParams,
+  const adulto = platform.presentationBand === 'realizador'
+  const [view, courseSlugs] = await Promise.all([
+    readKidsParaFazer({ withFamily: !adulto }),
+    readMyCourseSlugs(),
   ])
+  const visual = bandVisual(platform.presentationBand)
+  const look: ParaFazerLook =
+    bandTheme(platform.presentationBand) === 'arquiteto'
+      ? { kind: 'arquiteto' }
+      : visual
+        ? { kind: 'faixa', visual }
+        : { kind: 'kids' }
   return (
-    <KidsBand tone="ceu" innerClassName="flex flex-col gap-6">
-      <LearningOrientation band={platform.presentationBand} />
-      <ActivitiesView
-        sections={{
-          school: null,
-          home: null,
-          libraries: libraries?.items ?? [],
-          librariesMoreHref: libraries?.hasMore ? '/bibliotecas' : null,
-          continuing: continuing ?? [],
-        }}
-        tab={activityTabOf(parte)}
-        basePath="/atividades"
-        schoolHref={(id) => `/escola/atividades/${id}`}
-        atHome
-      />
-      {libraries === null || continuing === null ? (
-        <p role="status" className="rounded-2xl bg-(--band-creme) px-4 py-3 font-bold">
-          Uma parte das atividades não carregou agora. Tente abrir de novo daqui a pouco.
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+      <header className="flex flex-col gap-2">
+        <Link
+          href="/trilhas"
+          prefetch={false}
+          className="inline-flex min-h-11 w-fit items-center gap-2 font-extrabold text-(--sz-action)"
+        >
+          <ArrowLeft className="size-5" aria-hidden />
+          Aprender
+        </Link>
+        <h1 className="sz-display text-[2.375rem] leading-tight">Para fazer</h1>
+        <p className="m-0 font-bold text-(--sz-ink-muted) text-[1.0625rem]">
+          {adulto
+            ? 'As atividades da turma e o que você começou.'
+            : 'As atividades da escola, as sugestões da família e o que você começou.'}
         </p>
-      ) : null}
+      </header>
+      <ParaFazerPagina view={view} look={look} adulto={adulto} courseSlugs={courseSlugs} />
     </KidsBand>
   )
 }

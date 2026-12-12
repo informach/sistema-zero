@@ -456,9 +456,13 @@ export const AssetCard = memo(function AssetCard({
     }
   }
 
-  /** Alvo de toque de 44px — a regra de mão de criança vale para as 3 ações. */
+  /**
+   * As três ações num padrão só (C3, 12/12/2026): o ícone com o nome embaixo (`sz-tool-act`, o
+   * secundário da faixa com o contorno e o degrau). Na linha da tabela e do Visionário em diante
+   * fica só o ícone; o nome segue no nome acessível. Alvo de toque de 44px no mínimo.
+   */
   const actionClass =
-    'flex min-h-11 min-w-11 items-center justify-center rounded-xl transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pin-accent'
+    'sz-tool-act focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pin-accent'
 
   const actionButtons = (
     <>
@@ -468,9 +472,12 @@ export const AssetCard = memo(function AssetCard({
         disabled={selectable}
         aria-label={`${COPY.gallery.rename} ${asset.name}`}
         title={COPY.gallery.rename}
-        className={`${actionClass} hover:bg-pin-border/40 disabled:opacity-40`}
+        className={`${actionClass} hover:bg-pin-border/40`}
       >
         <Pencil aria-hidden="true" className="size-4" />
+        <span className="sz-tool-act__nome" aria-hidden="true">
+          {COPY.gallery.rename}
+        </span>
       </button>
       <button
         type="button"
@@ -479,9 +486,12 @@ export const AssetCard = memo(function AssetCard({
         aria-busy={duplicating}
         aria-label={`${COPY.gallery.duplicate} ${asset.name}`}
         title={COPY.gallery.duplicate}
-        className={`${actionClass} hover:bg-pin-border/40 disabled:opacity-40 ${duplicating ? 'disabled:cursor-wait disabled:opacity-50' : ''}`}
+        className={`${actionClass} hover:bg-pin-border/40 ${duplicating ? 'disabled:cursor-wait disabled:opacity-50' : ''}`}
       >
         <Copy aria-hidden="true" className="size-4" />
+        <span className="sz-tool-act__nome" aria-hidden="true">
+          {COPY.gallery.duplicate}
+        </span>
       </button>
       <button
         type="button"
@@ -489,9 +499,12 @@ export const AssetCard = memo(function AssetCard({
         disabled={selectable}
         aria-label={`${COPY.gallery.remove} ${asset.name}`}
         title={COPY.gallery.remove}
-        className={`${actionClass} text-pin-danger hover:bg-pin-danger/20 disabled:opacity-40`}
+        className={`${actionClass} sz-tool-act--perigo hover:bg-pin-danger/20`}
       >
         <Trash2 aria-hidden="true" className="size-4" />
+        <span className="sz-tool-act__nome" aria-hidden="true">
+          {COPY.gallery.remove}
+        </span>
       </button>
     </>
   )

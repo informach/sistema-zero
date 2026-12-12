@@ -6,6 +6,7 @@ import {
   creatorPresentationPresetForBand,
   type PedagogicalCreatorTool,
 } from '@sistemazero/core/creator-tools'
+import { apoiosDeUso, apoiosParaFerramenta } from '@sistemazero/core/kids-platform'
 import type { CreatorPresentationController } from '@sistemazero/ui/creator-presentation'
 import { useMemo } from 'react'
 import type { CreatorToolPreferencesEndpoint } from '../../lib/creator-tool-preferences-client'
@@ -33,9 +34,15 @@ export function useCreatorPresentationState({
     readOnly = true
   }
   const preference = useCreatorToolPreference({ viewerId, tool, readOnly, endpoint })
+  // Os apoios de uso são do PERFIL (12/12/2026): o mesmo menu na plataforma e nas quatro
+  // ferramentas. A escolha antiga desta ferramenta só é lida enquanto o perfil não tem a sua.
+  const apoios = useMemo(
+    () => apoiosDeUso(preference.platform, band, preference.preference?.supports),
+    [preference.platform, band, preference.preference],
+  )
   const presentation = useMemo(
-    () => creatorPedagogicalPresentation(tool, band, preference.preference?.supports),
-    [tool, band, preference.preference],
+    () => creatorPedagogicalPresentation(tool, band, apoiosParaFerramenta(apoios)),
+    [tool, band, apoios],
   )
   const {
     scopeKey,
@@ -45,6 +52,7 @@ export function useCreatorPresentationState({
     error,
     reload,
     save: savePreference,
+    savePlatform,
     preference: confirmed,
   } = preference
   const controls = useMemo<CreatorPresentationController>(
@@ -63,6 +71,8 @@ export function useCreatorPresentationState({
           supports,
         }),
       reset: () => savePreference(null),
+      apoios,
+      mudarApoios: (patch) => savePlatform(patch),
     }),
     [
       scopeKey,
@@ -75,6 +85,8 @@ export function useCreatorPresentationState({
       confirmed,
       tool,
       band,
+      apoios,
+      savePlatform,
     ],
   )
   return { presentation, controls: viewerId ? controls : undefined, preference }

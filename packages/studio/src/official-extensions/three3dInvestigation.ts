@@ -28,6 +28,12 @@ export const THREE_INVESTIGATION_VARIANT = 'investigar'
 export const THREE_INVESTIGATION_DECLARE_MARKER = '/*__SZ_3D_INVESTIGAR__*/'
 /** O começo de cada quadro do laço (antes de o jogo andar). */
 export const THREE_INVESTIGATION_FRAME_MARKER = '/*__SZ_3D_INVESTIGAR_QUADRO__*/'
+/**
+ * Logo antes de desenhar: a vista de cima do Inventor (proposta visual de 11/12/2026, prancha F5).
+ * A câmera vai para o alto só para o desenho deste quadro e volta no começo do próximo
+ * (`frame()`), então o jogo, os controles e o "seguir" não percebem.
+ */
+export const THREE_INVESTIGATION_VIEW_MARKER = '/*__SZ_3D_INVESTIGAR_VISTA__*/'
 
 /** A linha inteira do marcador: o recuo, o marcador e a quebra de linha. */
 function markerLine(marker: string, flags = ''): RegExp {
@@ -57,10 +63,12 @@ export interface ThreeInvestigationEngine {
   /** Expressões do renderer e da cena FORA do quadro (na leitura). */
   renderer: string
   scene: string
+  /** Expressão da câmera DENTRO do quadro (a que desenha). */
+  camera: string
 }
 
 function declarations(engine: ThreeInvestigationEngine): string {
-  return `  var _szJogados = 0, _szAlvo = 0, _szPausei = false;
+  return `  var _szJogados = 0, _szAlvo = 0, _szPausei = false, _szDeCima = false, _szPose = null;
   function _szParado() { return ${engine.paused}; }
   function _szJogando() { return ${engine.playing}; }
   function _szPausar() { ${engine.pause} }
@@ -75,7 +83,8 @@ function declarations(engine: ThreeInvestigationEngine): string {
         if (!_szParado()) return;
         _szAlvo = _szJogados + 1;
         _szSeguir();
-      }
+      },
+      topView: function (ligada) { _szDeCima = !!ligada; }
     };
     registro['${engine.inspector}'] = function () {
       var objetos = null, desenhos = null;
@@ -88,19 +97,58 @@ function declarations(engine: ThreeInvestigationEngine): string {
         if (placa && placa.info && placa.info.render) desenhos = placa.info.render.calls;
       } catch (e) {}
       return { frame: _szJogados, paused: _szParado(), canPause: _szJogando() || _szParado(), drawn: null,
-        objects: objetos, draws: desenhos, pause: acoes.pause, resume: acoes.resume, step: acoes.step };
+        objects: objetos, draws: desenhos, pause: acoes.pause, resume: acoes.resume, step: acoes.step,
+        topView: _szDeCima, setTopView: acoes.topView };
     };
   })();
 `
 }
 
 function frame(engine: ThreeInvestigationEngine): string {
-  return `  if (${engine.frameGuard}) {
+  return `  if (_szPose) {
+    _szPose.c.position.copy(_szPose.p); _szPose.c.quaternion.copy(_szPose.q); _szPose.c.up.copy(_szPose.u);
+    _szPose.c.updateMatrixWorld(true);
+    if (_szPose.cena) _szPose.cena.fog = _szPose.f;
+    _szPose = null;
+  }
+  if (${engine.frameGuard}) {
     ${engine.frameStart ?? ''}
     if (_szAlvo && _szJogados >= _szAlvo) { _szAlvo = 0; if (_szJogando()) _szPausar(); }
     if (${engine.plays}) _szJogados++;
     var _szPlaca = ${engine.frameRenderer};
     if (_szPlaca && _szPlaca.info) { _szPlaca.info.autoReset = false; _szPlaca.info.reset(); }
+  }
+`
+}
+
+/**
+ * A vista de cima: a câmera sobe acima do ponto para onde ela olha (no chão, ou 12 à frente) e
+ * olha para baixo, com um passo em z para não cair no zênite. A névoa sai só neste desenho.
+ */
+function view(engine: ThreeInvestigationEngine): string {
+  return `  if (_szDeCima && !_szPose && (${engine.frameGuard})) {
+    try {
+      var _szCam = ${engine.camera};
+      if (_szCam && _szCam.position && _szCam.quaternion && _szCam.getWorldPosition) {
+        var _szCena = null;
+        try { _szCena = ${engine.scene}; } catch (e) {}
+        _szPose = { c: _szCam, p: _szCam.position.clone(), q: _szCam.quaternion.clone(), u: _szCam.up.clone(),
+          cena: _szCena, f: _szCena ? _szCena.fog : null };
+        var _szDe = new THREE.Vector3(), _szDir = new THREE.Vector3();
+        _szCam.getWorldPosition(_szDe);
+        _szCam.getWorldDirection(_szDir);
+        var _szPasso = _szDir.y < -0.05 ? Math.min(80, _szDe.y / -_szDir.y) : 12;
+        var _szFoco = _szDe.clone().addScaledVector(_szDir, _szPasso);
+        var _szAltura = Math.min(60, (_szCam.far || 1000) * 0.6);
+        var _szAlto = new THREE.Vector3(_szFoco.x, _szFoco.y + _szAltura, _szFoco.z + 0.001);
+        if (_szCam.parent) { _szCam.parent.updateMatrixWorld(true); _szCam.parent.worldToLocal(_szAlto); }
+        _szCam.position.copy(_szAlto);
+        _szCam.up.set(0, 1, 0);
+        _szCam.lookAt(_szFoco);
+        _szCam.updateMatrixWorld(true);
+        if (_szCena) _szCena.fog = null;
+      }
+    } catch (e) { _szPose = null; }
   }
 `
 }
@@ -113,7 +161,11 @@ export function withThreeInvestigation(
   source: string,
   engine: ThreeInvestigationEngine | null,
 ): string {
-  for (const marker of [THREE_INVESTIGATION_DECLARE_MARKER, THREE_INVESTIGATION_FRAME_MARKER]) {
+  for (const marker of [
+    THREE_INVESTIGATION_DECLARE_MARKER,
+    THREE_INVESTIGATION_FRAME_MARKER,
+    THREE_INVESTIGATION_VIEW_MARKER,
+  ]) {
     if ((source.match(markerLine(marker, 'g')) ?? []).length !== 1)
       throw new Error(`o runtime 3D precisa de UM marcador da investigação: ${marker}`)
   }
@@ -122,6 +174,7 @@ export function withThreeInvestigation(
       engine ? declarations(engine) : '',
     )
     .replace(markerLine(THREE_INVESTIGATION_FRAME_MARKER), () => (engine ? frame(engine) : ''))
+    .replace(markerLine(THREE_INVESTIGATION_VIEW_MARKER), () => (engine ? view(engine) : ''))
 }
 
 /** Os motores com `_paused` (o Jogo 3D e o Mundo 3D): a aba só continua o que ela pausou. */

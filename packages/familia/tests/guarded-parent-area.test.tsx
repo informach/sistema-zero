@@ -80,20 +80,21 @@ describe('percurso parental por guarda', () => {
     expect(screen.queryByLabelText('Nome completo da criança') === null).toBe(true)
     fireEvent.click(screen.getByRole('tab', { name: 'Perfil' }))
     expect(screen.getByText('Seu acompanhamento')).toBeTruthy()
-    // Os consensos também precisam ser visíveis ao acompanhante afetado, sem conceder edição,
-    // acesso a aparelhos ou cobrança.
+    // Acompanhamento e consensos têm fontes parentais próprias; não abrem cadastro, aparelhos
+    // ou cobrança para quem acompanha somente o progresso.
     await waitFor(() => expect(paths).toContain(`/api/familia/children/${id}/exclusao`))
     expect(
-      paths.filter(
+      paths.every(
         (path) =>
-          !path.startsWith('/api/familia/learners?') &&
-          path !== `/api/familia/children/${id}/games` &&
-          path !== `/api/familia/children/${id}/lesson-notes` &&
-          path !== `/api/familia/children/${id}/lesson-drawings` &&
-          path !== `/api/familia/children/${id}/juncao` &&
-          path !== `/api/familia/children/${id}/exclusao`,
+          path.startsWith('/api/familia/learners?') ||
+          path === `/api/familia/children/${id}/games` ||
+          path === `/api/familia/children/${id}/lesson-notes` ||
+          path === `/api/familia/children/${id}/lesson-drawings` ||
+          path === `/api/familia/children/${id}/investigations` ||
+          path === `/api/familia/children/${id}/juncao` ||
+          path === `/api/familia/children/${id}/exclusao`,
       ),
-    ).toEqual([])
+    ).toBe(true)
   })
 
   test('abas respeitam a delegação e têm navegação por teclado sem entrar em uma ação recusada', async () => {

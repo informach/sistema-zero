@@ -144,6 +144,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/publicacao', '/admin/publicacao'],
       ['/admin/faixas', '/admin/faixas'],
       ['/admin/faixas/matriz', '/admin/faixas'],
+      ['/admin/faixas/fora-de-trilha', '/admin/faixas'],
       ['/admin/faixas/recursos', '/admin/faixas'],
       ['/admin/faixas/cobertura', '/admin/faixas'],
       ['/admin/faixas/trilhas/nova', '/admin/faixas'],
@@ -357,10 +358,11 @@ describe('nav — conteúdo', () => {
       ['Faixas', '/admin/faixas'],
       ['Referencial pedagógico', '/admin/faixas/guia'],
       ['Matriz de trilhas', '/admin/faixas/matriz'],
+      ['Atividades fora de trilha', '/admin/faixas/fora-de-trilha'],
       ['Recursos das ferramentas', '/admin/faixas/recursos'],
       ['Cobertura da BNCC', '/admin/faixas/cobertura'],
     ])
-    expect(visibleTabs(FAIXAS_TABS, 'staff', 'kids')).toHaveLength(5)
+    expect(visibleTabs(FAIXAS_TABS, 'staff', 'kids')).toHaveLength(6)
   })
 
   test('Bibliotecas e Como fazer moram em Conteúdo e a equipe inteira vê', () => {

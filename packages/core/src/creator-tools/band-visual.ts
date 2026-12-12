@@ -19,3 +19,17 @@ export function creatorBandVisual(band: AgeBand | null | undefined): CreatorBand
   if (band === 'inventor') return 'construtor'
   return band === 'faisca' || band === 'explorador' || band === 'construtor' ? band : null
 }
+
+/**
+ * A galeria nas 7 faixas (lotes C3/C4 da proposta "Atividades, perfil, apoios e ferramentas nas
+ * 7 faixas", 12/12/2026). Até o Inventor é a `creatorBandVisual` (Faísca, Explorador, Construtor);
+ * do Arquiteto em diante a galeria de sempre ganha um desenho por faixa: o Arquiteto com um só
+ * botão de começar, o Visionário em portfólio (miniatura larga) e o Realizador numa tabela com os
+ * filtros na mesma linha. Sem faixa, `null` (os playgrounds e o Família seguem como sempre).
+ */
+export type CreatorGalleryLook = CreatorBandVisual | 'arquiteto' | 'visionario' | 'realizador'
+export function creatorGalleryLook(band: AgeBand | null | undefined): CreatorGalleryLook | null {
+  const visual = creatorBandVisual(band)
+  if (visual) return visual
+  return band === 'arquiteto' || band === 'visionario' || band === 'realizador' ? band : null
+}

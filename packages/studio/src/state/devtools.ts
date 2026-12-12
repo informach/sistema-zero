@@ -103,6 +103,8 @@ export interface InvestigationReading {
   canPause: boolean
   pauseLater: boolean
   values: readonly { name: string; text: string; rows?: InvestigationRows }[]
+  /** A vista de cima do 3D (o Inventor): `null`/ausente quando o motor não tem. */
+  topView?: boolean | null
   /**
    * O erro: no JavaScript, as linhas do script na pilha; no Python, os passos do traceback com o
    * arquivo e a linha (`trace`). Os dois de dentro para fora.
@@ -125,6 +127,8 @@ export interface InvestigationWindow {
   /** O motor pausa, só que não agora (ver `DevtoolsStateMessage.pauseLater`). */
   pauseLater: boolean
   values: readonly InvestigationValue[]
+  /** A vista de cima do 3D ligada; `null` quando o motor não tem. */
+  topView: boolean | null
   /**
    * O primeiro texto de cada valor desde que a janela abriu, por nome (o "começa" dos Valores do
    * jogo do Construtor, proposta visual de 11/12/2026). Lido pela janela, sem mudar o motor.
@@ -148,6 +152,7 @@ const EMPTY_INVESTIGATION = {
   canPause: false,
   pauseLater: false,
   values: [],
+  topView: null,
   starts: {},
   stopped: null,
 } as const
@@ -179,6 +184,7 @@ export function createInvestigationWindow(): StoreApi<InvestigationWindow> {
         canPause: reading.canPause,
         pauseLater: reading.pauseLater,
         values,
+        topView: reading.topView ?? null,
         starts,
         // O PRIMEIRO erro manda (num laço de jogo o mesmo erro repete a cada quadro).
         stopped:
@@ -213,20 +219,20 @@ export function forgetInvestigationWindow(instance: object): void {
 }
 
 /** Quem manda um comando ao jogo da prévia desta instância (a prévia registra, o painel chama). */
-const senders = new WeakMap<object, (cmd: 'pause' | 'resume' | 'step' | 'look') => void>()
+/** Os comandos da aba (o mesmo union da mensagem, `DevtoolsCommand`). */
+type DevtoolsCommandName = 'pause' | 'resume' | 'step' | 'look' | 'top-view' | 'normal-view'
+
+const senders = new WeakMap<object, (cmd: DevtoolsCommandName) => void>()
 
 export function setDevtoolsSender(
   instance: object,
-  sender: ((cmd: 'pause' | 'resume' | 'step' | 'look') => void) | null,
+  sender: ((cmd: DevtoolsCommandName) => void) | null,
 ): void {
   if (sender) senders.set(instance, sender)
   else senders.delete(instance)
 }
 
-export function sendDevtoolsCommand(
-  instance: object,
-  cmd: 'pause' | 'resume' | 'step' | 'look',
-): boolean {
+export function sendDevtoolsCommand(instance: object, cmd: DevtoolsCommandName): boolean {
   const sender = senders.get(instance)
   if (!sender) return false
   sender(cmd)

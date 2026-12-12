@@ -12,6 +12,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import { BadgeShowcase } from '@/components/kids/badge-showcase'
+import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ConstrutorTopo, NumeroGrande } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaEspacoTopo } from '@/components/kids/faisca/faisca-espaco'
@@ -27,7 +28,7 @@ import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { PlatformPreferences } from '@/components/kids/platform-preferences'
 import { StreakProtection } from '@/components/kids/streak-protection'
 import { completedTracks } from '@/lib/band-tracks'
-import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
@@ -46,7 +47,7 @@ import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
-import { ProfileClient, type RankingOff } from './profile-client'
+import { EditarPerfilBotao, ProfileClient, type RankingOff, RankingPill } from './profile-client'
 
 export const dynamic = 'force-dynamic'
 
@@ -153,7 +154,23 @@ export default async function ProfilePage() {
               fala={['Meu espaço', copy.space]}
               extra={<FaiscaApoios />}
             />
-            <FaiscaEspacoTopo nome={profile.name} fotoDoAvatar={avatarPhotoUrl} trilhas={tracks} />
+            {/* Marco C (C6): o nome, o avatar, a faixa, o ranking e o "Editar perfil" num lugar só. */}
+            <FaiscaEspacoTopo
+              nome={profile.name}
+              fotoDoAvatar={avatarPhotoUrl}
+              trilhas={tracks}
+              selos={
+                <>
+                  <BandChip band="faisca" catalog={catalog} large />
+                  {position || rankingOff ? (
+                    <RankingPill ranking={position ? { position } : null} rankingOff={rankingOff} />
+                  ) : null}
+                </>
+              }
+              editar={
+                <EditarPerfilBotao profileId={profile.id} className="fx-botao fx-botao--branco" />
+              }
+            />
           </>
         ) : jeitoDeProjeto(visual) ? (
           <ConstrutorTopo titulo="Meu espaço" frase={copy.space} />
@@ -170,16 +187,18 @@ export default async function ProfilePage() {
         <Suspense fallback={null}>
           <OwnContinuationNotice />
         </Suspense>
-        <ProfileClient
-          profile={{ id: profile.id, name: profile.name, whatsapp: profile.whatsapp }}
-          ranking={position ? { position } : null}
-          rankingOff={position ? null : rankingOff}
-          avatarPhotoUrl={avatarPhotoUrl}
-          division={division}
-          band={band}
-          catalog={catalog}
-          visual={visual}
-        />
+        {band === 'faisca' ? null : (
+          <ProfileClient
+            profile={{ id: profile.id, name: profile.name, whatsapp: profile.whatsapp }}
+            ranking={position ? { position } : null}
+            rankingOff={position ? null : rankingOff}
+            avatarPhotoUrl={avatarPhotoUrl}
+            division={division}
+            band={band}
+            catalog={catalog}
+            visual={visual}
+          />
+        )}
         {explorador && gamification ? (
           <section aria-labelledby="meu-percurso" className="flex flex-col gap-4">
             <h2 id="meu-percurso" className="sz-display text-3xl">
@@ -376,15 +395,19 @@ export default async function ProfilePage() {
           ) : null}
           <section
             aria-labelledby="meu-cantinho"
-            className={`${visual ? 'fx-carta-plana' : 'rounded-[1.75rem] bg-card'} p-5 md:p-7 ${gamification && showStreak ? '' : 'md:col-span-2'}`}
+            className={`${visual ? 'fx-carta-plana' : band ? 'kids-carta' : 'rounded-[1.75rem] bg-card'} p-5 md:p-7 ${gamification && showStreak ? '' : 'md:col-span-2'}`}
           >
             <h2
               id="meu-cantinho"
               className={visual ? 'sz-display text-2xl' : 'sz-display text-xl md:text-[1.375rem]'}
             >
-              {visual ? 'As cores da plataforma' : young ? 'Meu cantinho' : 'Personalização'}
+              {visual || bandTheme(band)
+                ? 'As cores da plataforma'
+                : young
+                  ? 'Meu cantinho'
+                  : 'Personalização'}
             </h2>
-            <ul className={visual ? 'hidden' : 'mt-4 grid gap-3'}>
+            <ul className={visual || bandTheme(band) ? 'hidden' : 'mt-4 grid gap-3'}>
               <li>
                 <CantinhoLink href="/quarto" title="Meu quarto" description="Arrume do seu jeito" />
               </li>
@@ -397,11 +420,14 @@ export default async function ProfilePage() {
               </li>
             </ul>
             {/* As caixinhas de cor: é aqui que a criança escolhe, e é o único lugar que grava. */}
+            {/* Nas 7 faixas, amostras grandes em cartões com o nome (proposta de 12/12/2026). */}
             <PalettePicker
               className="mt-4"
               viewerId={session.id}
               initial={paletteEscolhida}
               readOnly={readOnly}
+              aparencia={band ? 'cartoes' : 'bolinhas'}
+              faixa={band}
             />
           </section>
         </div>

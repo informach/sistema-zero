@@ -12,6 +12,7 @@ import type {
   LearningPintaDeliveryExecution,
 } from '../../../application/learning/learning-gallery-execution'
 import type { LearningImportService } from '../../../application/learning/learning-import.service'
+import type { LessonInvestigationsService } from '../../../application/learning/lesson-learner-investigations.service'
 import type { LessonLearnerNotesService } from '../../../application/learning/lesson-learner-notes.service'
 import type { PintaLessonModelAuthoringService } from '../../../application/learning/pinta-lesson-model-authoring.service'
 import type { ResolveLearnerExecutionService } from '../../../application/learning/resolve-learner-execution.service'
@@ -39,6 +40,8 @@ import {
   LearningLessonParams,
   LearningNavigationBody,
   LearningProgressBody,
+  LessonInvestigationBody,
+  LessonInvestigationParams,
   LessonLearnerDrawingBody,
   LessonLearnerNoteBody,
   ProjectChecksTestBody,
@@ -89,6 +92,8 @@ export interface LearningRoutesDeps {
   requireAdminEnabled: boolean
   /** O que a criança conta na aula (11/12/2026); sem o serviço, as rotas respondem 503. */
   notes?: Pick<LessonLearnerNotesService, 'list' | 'write' | 'drawing' | 'saveDrawing'>
+  /** O diário de testes do Inventor (11/12/2026); sem o serviço, as rotas respondem 503. */
+  investigations?: Pick<LessonInvestigationsService, 'list' | 'write' | 'recent'>
 }
 const actor = (headers: Record<string, string | undefined>) => ({
   userId: resolveUserId(headers),
@@ -187,6 +192,42 @@ export function learningRoutes(deps: LearningRoutesDeps) {
           return deps.notes.saveDrawing(executionRequest(headers), params.lessonId, body)
         },
         { params: LearningLessonParams, body: LessonLearnerDrawingBody },
+      )
+      // O diário de testes do Inventor (11/12/2026): os testes da aula, um teste pelo id da tela e
+      // os recentes do perfil todo (Início e Meu espaço).
+      .get(
+        '/lessons/:lessonId/investigations',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.investigations) throw new LessonLearnerNotesUnavailableError()
+          return deps.investigations.list(executionRequest(headers), params.lessonId)
+        },
+        { params: LearningLessonParams },
+      )
+      .put(
+        '/lessons/:lessonId/investigations/:investigationId',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.investigations) throw new LessonLearnerNotesUnavailableError()
+          return deps.investigations.write(
+            executionRequest(headers),
+            params.lessonId,
+            params.investigationId,
+            body,
+          )
+        },
+        { params: LessonInvestigationParams, body: LessonInvestigationBody },
+      )
+      .get(
+        '/learner-investigations/recent',
+        ({ headers, request, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (new URL(request.url).searchParams.size > 0)
+            throw new ValidationError('A leitura do diário não aceita filtros.')
+          if (!deps.investigations) throw new LessonLearnerNotesUnavailableError()
+          return deps.investigations.recent(executionRequest(headers))
+        },
+        { query: t.Object({}, { additionalProperties: false }) },
       )
       .post(
         '/lessons/:lessonId/section-help',

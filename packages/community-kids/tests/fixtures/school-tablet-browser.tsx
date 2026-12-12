@@ -13,6 +13,7 @@ import { SchoolMuralView } from '../../src/components/escola/school-mural-view'
 import { SchoolSessionProvider } from '../../src/components/escola/school-session'
 import { SchoolTabletFrame } from '../../src/components/escola/school-tablet-frame'
 import { SchoolTabletWatch } from '../../src/components/escola/school-tablet-watch'
+import { ParaFazerPagina } from '../../src/components/kids/para-fazer/para-fazer'
 import { trackSchoolWork, writeSchoolDraft } from '../../src/lib/school-tablet-work'
 import type { CourseDetailView, LessonDetailView } from '../../src/lib/types'
 import { AULA_PYTHON, schoolPythonLesson } from './school-tablet-python-lesson'
@@ -195,42 +196,34 @@ function Screen({ path }: { path: string }) {
     )
   }
   if (path === '/atividades')
+    // Marco B (B3): em casa, a página "Para fazer" (como `app/(app)/atividades/page.tsx`), sem as
+    // abas nem as bibliotecas; a atividade abre pela trilha.
     return (
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-8 sm:py-10">
-        <ActivitiesView
-          sections={{
-            school: null,
-            home: null,
-            libraries: [
-              {
-                libraryId: 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1',
-                title: 'Mercadinho',
-                description: 'Monte o caixa da loja e descubra o troco certo.',
-                libraryLicenseId: 'f2f2f2f2-f2f2-4f2f-8f2f-f2f2f2f2f2f2',
-              },
-            ],
+        <h1 className="sz-display text-[2.375rem] leading-tight">Para fazer</h1>
+        <ParaFazerPagina
+          view={{
+            school: [],
+            family: [],
             continuing: [
               {
-                attemptId: 'f3f3f3f3-f3f3-4f3f-8f3f-f3f3f3f3f3f3',
-                activityId: 'f4f4f4f4-f4f4-4f4f-8f4f-f4f4f4f4f4f4',
-                libraryId: 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1',
-                activityTitle: 'Mercadinho do troco',
-                state: 'paused',
-                sharedSessionId: null,
-                updatedAt: '2027-03-09T12:00:00.000Z',
+                attempt: {
+                  attemptId: 'f3f3f3f3-f3f3-4f3f-8f3f-f3f3f3f3f3f3',
+                  activityId: 'f4f4f4f4-f4f4-4f4f-8f4f-f4f4f4f4f4f4',
+                  libraryId: 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1',
+                  activityTitle: 'Mercadinho do troco',
+                  state: 'paused',
+                  sharedSessionId: null,
+                  updatedAt: '2027-03-09T12:00:00.000Z',
+                },
+                state: 'em-pausa',
               },
             ],
+            partial: false,
           }}
-          tab={
-            params.get('parte') === 'bibliotecas'
-              ? 'bibliotecas'
-              : params.get('parte') === 'continuar'
-                ? 'continuar'
-                : 'para-fazer'
-          }
-          basePath="/atividades"
-          schoolHref={(id) => `/escola/atividades/${id}`}
-          atHome
+          look={{ kind: 'kids' }}
+          adulto={false}
+          courseSlugs={new Map()}
         />
       </main>
     )

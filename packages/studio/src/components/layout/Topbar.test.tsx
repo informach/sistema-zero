@@ -287,6 +287,38 @@ describe('Topbar × o projeto Pro (redesenho de 11/2026)', () => {
     expect(screen.queryByRole('button', { name: 'Ocultar pré-visualização' })).toBeNull()
   })
 
+  it('Cena Viva: sem "Rodar"/"Rodar de novo" e "Parar" na barra (o jogo se controla pelo palco)', () => {
+    const projeto = createEmptyProject('01J00000000000000000000CEN', 'Minha cena')
+    useProjectStore.setState({
+      project: {
+        ...projeto,
+        installedExtensions: [{ id: 'cena-viva', version: '0.2.0', installedAt: 1 }],
+      },
+    })
+    const { container } = mount(1440, null, (node) => (
+      <StudioShareProvider value={SHARE}>{node}</StudioShareProvider>
+    ))
+    const header = container.querySelector('header') as HTMLElement
+    expect(header.hasAttribute('data-sz-cena-viva')).toBe(true)
+    expect(header.querySelector('.sz-bar__center')).toBeNull()
+    expect(header.querySelectorAll('[data-live-target="studio-run"]')).toHaveLength(0)
+    expect(header.querySelectorAll('[data-live-target="studio-stop"]')).toHaveLength(0)
+    expect(within(header).queryByRole('button', { name: /^Rodar/ })).toBeNull()
+    expect(within(header).queryByRole('button', { name: 'Parar' })).toBeNull()
+    // A única ação colorida da barra é o Compartilhar (o CSS da faixa dá o relevo).
+    expect(within(header).getByRole('button', { name: 'Compartilhar' }).className).toContain(
+      'sz-bar-pill--joy',
+    )
+    cleanup()
+    // Sem a Cena Viva (o Jogo 2D), o Rodar e o Parar continuam no meio da barra.
+    useProjectStore.setState({ project: projeto })
+    const outro = mount(1440, null)
+    const barra = outro.container.querySelector('header') as HTMLElement
+    expect(barra.hasAttribute('data-sz-cena-viva')).toBe(false)
+    expect(within(barra).getByRole('button', { name: 'Rodar' })).toBeTruthy()
+    expect(within(barra).getByRole('button', { name: 'Parar' })).toBeTruthy()
+  })
+
   it('com o projeto já no Mural, o botão vira "Atualizar no Mural"', async () => {
     const status = mock(async () => ({ published: true }))
     mount(1440, null, (node) => (

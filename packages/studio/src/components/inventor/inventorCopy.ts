@@ -14,6 +14,21 @@ export const INVENTOR_COPY = {
     avancar: (nome: string, estado: string) => `${nome}, ${estado}. Tocar muda o estado`,
     tirar: (nome: string) => `Tirar a parte ${nome}`,
     conta: (feitas: number, total: number) => `${feitas} de ${total} feitas`,
+    porPilha: (nome: string) => `Pôr a pilha escolhida na parte ${nome}`,
+    semBlocos: 'Abra os blocos do projeto para pôr pilhas e testar a parte.',
+    semPilha: 'Escolha um bloco de uma pilha de Eventos ou de Laços e toque em + de novo.',
+    pilhaPosta: (pilha: string, parte: string) => `“${pilha}” entrou na parte ${parte}.`,
+    testar: (nome: string) => `Testar só ${nome}`,
+    testando: (nome: string) => `Testando só: ${nome}. As outras pilhas estão de fora.`,
+    voltar: 'Voltar ao jogo inteiro',
+    semTeste: {
+      'sem-blocos': 'O teste de uma parte vale no projeto de blocos.',
+      'sem-pilhas': 'Ponha uma pilha na parte antes de testar.',
+      multiplayer: 'Num jogo de Multiplayer, teste o jogo inteiro.',
+      inline: 'Neste projeto o código fica dentro da página: teste o jogo inteiro.',
+      diferente:
+        'O código mudou na Ponte: volte aos blocos e rode de novo antes de testar a parte.',
+    },
   },
   ponte: {
     titulo: 'O que o texto quer dizer',
@@ -49,6 +64,7 @@ export const INVENTOR_COPY = {
     mesa: 'A mesa começa no 0, no canto de trás à esquerda. Cada casa vale 1.',
     lenta: 'Câmera lenta',
     lentaParar: 'Parar a câmera lenta',
+    vistaDeCima: 'Vista de cima',
   },
   mural: {
     zappy: (n: number) => `blocos com apoio do Zappy (${n})`,

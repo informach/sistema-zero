@@ -123,6 +123,14 @@ export const MEMBERS_MERGE_FACT_TABLES: readonly MergeFactTable[] = [
     key: ['lesson_id', 'section_id', 'kind'],
     policy: 'move',
   },
+  // O diário de testes do Inventor (11/12/2026): cada teste tem o id da tela, que nunca colide;
+  // todos vão para F.
+  {
+    table: 'lesson_learner_investigations',
+    owner: 'profile',
+    key: [],
+    policy: 'move',
+  },
   // Recompensas: pela chave de origem; o que F já ganhou fica em S.
   {
     table: 'xp_events',

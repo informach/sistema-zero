@@ -24,7 +24,7 @@ const numeros = {
   meta: metaDoDia(30),
 }
 
-test('Inventor: a pergunta da faixa, as partes em grade, a hipótese em aberto e a meta do dia', async () => {
+test('Inventor: a pergunta da faixa, as partes em grade, a hipótese em aberto e o "Seu dia"', async () => {
   window.localStorage.setItem(
     chaveDoDiario('v') as string,
     JSON.stringify([
@@ -75,8 +75,10 @@ test('Inventor: a pergunta da faixa, as partes em grade, a hipótese em aberto e
   expect(view.getByText('Com 6 ele pula a parede.').closest('a')?.getAttribute('href')).toBe(
     '/cursos/c/aulas/a',
   )
-  expect(view.getByRole('img', { name: '30 de 50 XP hoje' })).toBeTruthy()
-  expect(view.getByText('Faltam 20 XP para a meta.')).toBeTruthy()
+  // Marco C (C2): à direita um cartão só, "Seu dia", com a meta do dia em anel dentro dele
+  // (decisão da dona, 12/12).
+  expect(view.getAllByRole('complementary', { name: 'Seu dia' })).toHaveLength(1)
+  expect(view.getByText('Faltam 20 XP para a meta.').closest('aside') !== null).toBe(true)
   expect(view.getByRole('link', { name: /Continuar o teste/ })).toBeTruthy()
 })
 

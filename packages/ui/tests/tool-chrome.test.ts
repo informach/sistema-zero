@@ -102,15 +102,23 @@ describe('tool-chrome.css: tokens', () => {
     }
   })
 
-  it('o alvo das receitas novas é 40px no mouse e 44px com o dedo', () => {
-    expect(geometria.corpo).toContain('--sz-tool-hit: 2.5rem')
+  it('o alvo das receitas novas é 40px no mouse e 44px com o dedo, ou o toque da faixa', () => {
+    // Sem host com faixa, os 40px de sempre; com faixa, o `--fx-toque` dela (12/12/2026).
+    expect(geometria.corpo).toContain('--sz-tool-hit: var(--fx-toque, 2.5rem)')
     const i = semComentarios.indexOf('@media (any-pointer: coarse)')
     expect(i).toBeGreaterThan(-1)
     // Fora da camada: é token, e o bloco de constantes também é sem camada.
     expect(i).toBeLessThan(semComentarios.indexOf('@layer components {'))
+    // Com o dedo, nunca menos de 44px, mesmo no Realizador (40px).
     expect(semComentarios.slice(i)).toMatch(
-      /^@media \(any-pointer: coarse\) \{\s*:root \{\s*--sz-tool-hit: 2\.75rem;\s*\}/,
+      /^@media \(any-pointer: coarse\) \{\s*:root \{\s*--sz-tool-hit: max\(var\(--fx-toque, 0px\), 2\.75rem\);\s*\}/,
     )
+  })
+
+  it('o raio dos cartões das galerias e a altura do degrau seguem a faixa', () => {
+    expect(geometria.corpo).toContain('--sz-tool-radius-card-md: var(--fx-raio, 1.25rem)')
+    expect(semComentarios).toContain('--sz-3d-altura: var(--fx-relevo, 4px)')
+    expect(semComentarios).toContain('--sz-3d-altura: calc(var(--fx-relevo, 4px) + 1px)')
   })
 })
 

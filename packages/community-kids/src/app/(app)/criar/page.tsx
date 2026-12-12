@@ -8,7 +8,6 @@ import { type CSSProperties, Suspense } from 'react'
 import { ArquitetoCriacoes } from '@/components/kids/arquiteto/arquiteto-criacoes'
 import { Orientacao } from '@/components/kids/arquiteto/arquiteto-home'
 import { ARQ_FERRAMENTA } from '@/components/kids/arquiteto/ferramentas'
-import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { ConstrutorAcervo } from '@/components/kids/construtor/construtor-acervo'
 import { CreatorWorks } from '@/components/kids/creator-works'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
@@ -19,6 +18,7 @@ import { FAISCA_FERRAMENTA } from '@/components/kids/home/faisca-home'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
+import { ToolArt } from '@/components/kids/tool-art'
 import { bandName } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { readCreationsGrid } from '@/lib/home-data-read'
@@ -141,7 +141,8 @@ export default async function CriarPage() {
             const corpo = (
               <>
                 <span className="relative grid h-36 place-items-center bg-(--chao-alt)">
-                  <Icone className="size-16" style={{ color: cor }} aria-hidden />
+                  {/* Marco C (C7): a imagem aprovada da ferramenta. */}
+                  <ToolArt tool={tool.id} className="size-20" />
                   <span
                     aria-hidden
                     className="absolute top-3 left-3 grid size-9 place-items-center rounded-[0.625rem] text-white"
@@ -372,17 +373,18 @@ export default async function CriarPage() {
         />
         <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
           {visiveis.map((tool) => {
-            const { Icone, parte } = FAISCA_FERRAMENTA[tool.id]
+            const { parte } = FAISCA_FERRAMENTA[tool.id]
             const cor = FAISCA_COR[parte].cor
             const status = statusLine(tool, (b) => bandName(b, catalog))
             const corpo = (
               <>
+                {/* Marco C (C7): a imagem aprovada da ferramenta num ladrilho claro. */}
                 <span
                   aria-hidden
-                  className="grid size-14 shrink-0 place-items-center rounded-2xl text-white shadow-[inset_0_-4px_0_rgb(0_0_0/0.2)]"
-                  style={{ background: cor }}
+                  className="grid size-14 shrink-0 place-items-center rounded-2xl shadow-[inset_0_-4px_0_rgb(0_0_0/0.08)]"
+                  style={{ background: `color-mix(in oklab, ${cor} 12%, white)` }}
                 >
-                  <Icone className="size-7" />
+                  <ToolArt tool={tool.id} className="size-10" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="flex flex-wrap items-center gap-2">
@@ -489,7 +491,14 @@ export default async function CriarPage() {
             const status = statusLine(tool, (band) => bandName(band, catalog))
             const corpo = (
               <>
-                <Thumb color={ferramenta.cor} label={assinatura.nome} className="h-28 w-full" />
+                {/* Marco C (C7): a imagem aprovada da ferramenta num ladrilho claro. */}
+                <span
+                  aria-hidden
+                  className="grid h-28 w-full place-items-center rounded-[18px]"
+                  style={{ background: `color-mix(in oklab, ${ferramenta.cor} 12%, white)` }}
+                >
+                  <ToolArt tool={tool.id} className="size-20" />
+                </span>
                 <span className="mt-3 block font-extrabold text-lg">{assinatura.nome}</span>
                 <span className="mt-1 block text-muted-foreground text-sm">
                   {ferramenta.descricao}

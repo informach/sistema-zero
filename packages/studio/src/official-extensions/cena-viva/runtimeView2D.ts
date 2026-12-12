@@ -8,7 +8,7 @@
  */
 export const cenaView2DSource = `
   var W = 1180, H = 600, LEFT = 60, TOP = 40, CELL_W = 176, CELL_H = 130;
-  var VIEW = { kind: '2d', title: 'Cena Viva · palco 2D', addLabel: 'Trazer do Pinta', addAction: 'trazer', scenes: true };
+  var VIEW = { kind: '2d', addLabel: 'Trazer do Pinta', addAction: 'trazer', scenes: true };
   var V = { canvas: null, ctx: null, particles: [] };
 
   function cellX(col) { return LEFT + CELL_W * col + CELL_W / 2; }
@@ -20,7 +20,7 @@ export const cenaView2DSource = `
     canvas.height = H;
     canvas.id = 'tela';
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'Palco da Cena Viva');
+    canvas.setAttribute('aria-label', 'Palco');
     V.canvas = canvas;
     V.ctx = canvas.getContext('2d');
     return canvas;

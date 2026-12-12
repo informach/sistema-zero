@@ -165,6 +165,13 @@ import type {
   ProjectObjectiveResult,
 } from '@sistemazero/core/learning'
 import {
+  LESSON_INVESTIGATION_LABELS,
+  LESSON_INVESTIGATION_STATES,
+  LESSON_INVESTIGATION_TEXT_MAX,
+  type LessonInvestigationLabel,
+  type LessonInvestigationState,
+} from '@sistemazero/core/learning/lesson-learner-investigations'
+import {
   LESSON_LEARNER_DRAWING_HEIGHT,
   LESSON_LEARNER_DRAWING_KINDS,
   LESSON_LEARNER_DRAWING_MAX_BYTES,
@@ -312,6 +319,11 @@ export const pensaBoards = members.table(
     document: jsonb('document')
       .$type<import('@sistemazero/core/pensa').PensaBoardDocument>()
       .notNull(),
+    /**
+     * Marco C (C3b): a miniatura desenhada do quadro (`pensaBoardThumb`: os blocos e as ligações,
+     * sem texto nem imagem), gerada ao salvar para as listas. Nula no quadro salvo antes dela.
+     */
+    thumb: text('thumb'),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
   },
@@ -1892,6 +1904,10 @@ export const xpSourceTypeEnum = members.enum('xp_source_type', [
   // O complemento do desafio (G2): o que o item feito como desafio rende DEPOIS da conclusão (o baú
   // da última unidade, um quiz ou projeto aprovado depois) conta de novo. sourceId = a fonte.
   'challenge_extra',
+  // Marco B (B5, 12/12/2026): o baú da unidade da trilha que a criança abre (sourceId = a unidade;
+  // na trilha sem unidades, a própria trilha). Um por unidade e perfil, pelo índice único do
+  // ledger. Conta na missão "Abra 1 baú".
+  'track_chest',
 ])
 
 // Origem de um evento de moeda Zappy (carteira, fatia 06/2026). Faucets (ganho)
@@ -1928,6 +1944,8 @@ export const coinSourceTypeEnum = members.enum('coin_source_type', [
   'challenge_bonus',
   'challenge_extra',
   'band_gift',
+  // Marco B (B5): as moedas do baú da unidade da trilha (no teto diário, como as da trilha completa).
+  'track_chest',
 ])
 
 // Perfil agregado (1 linha por aluno POR VITRINE — XP/streak kids e adult são
@@ -8296,6 +8314,43 @@ export const editorialTrackCourses = members.table(
  * = o item vale como desafio para a faixa anterior à da trilha. Substitui `editorial_track_courses`
  * (copiada aqui na 0293; a tabela antiga sai no lote final).
  */
+/**
+ * As unidades da trilha (Marco B, B5, 12/12/2026): como os módulos do curso, cada uma com título e
+ * ordem, e o baú no fim. O item sem unidade (`editorial_track_items.unit_id` nulo) pertence à
+ * primeira unidade; a trilha sem unidade tem uma "Unidade 1" implícita (sem backfill). O id é
+ * estável (vem do editor): é a chave do baú aberto no ledger (`track_chest`, sourceId = unidade).
+ * O prêmio próprio (`chest_xp`/`chest_coins`, os dois ou nenhum) troca o padrão da faixa.
+ */
+export const editorialTrackUnits = members.table(
+  'editorial_track_units',
+  {
+    id: uuid('id').primaryKey(),
+    trackId: uuid('track_id')
+      .notNull()
+      .references(() => editorialTracks.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    position: integer('position').notNull(),
+    chestXp: integer('chest_xp'),
+    chestCoins: integer('chest_coins'),
+    // Marco B (B6): o resumo curto e a animação do ediSVG, como os do módulo do curso.
+    summary: text('summary'),
+    animation: jsonb('animation').$type<ModuleAnimation>(),
+  },
+  (t) => [
+    index('editorial_track_units_track_idx').on(t.trackId, t.position),
+    check(
+      'editorial_track_units_summary_check',
+      sql`${t.summary} is null or char_length(${t.summary}) <= 200`,
+    ),
+    check('editorial_track_units_title_check', sql`char_length(${t.title}) between 3 and 80`),
+    check('editorial_track_units_position_check', sql`${t.position} >= 0`),
+    check(
+      'editorial_track_units_chest_check',
+      sql`(${t.chestXp} is null and ${t.chestCoins} is null) or (${t.chestXp} between 0 and 500 and ${t.chestCoins} between 0 and 300)`,
+    ),
+  ],
+)
+
 export const editorialTrackItems = members.table(
   'editorial_track_items',
   {
@@ -8308,6 +8363,15 @@ export const editorialTrackItems = members.table(
     activityId: uuid('activity_id').references((): AnyPgColumn => activities.id, {
       onDelete: 'cascade',
     }),
+    // A biblioteca inteira como uma etapa (Marco B, 12/12/2026): a criança vê as atividades dela em
+    // ordem dentro da etapa.
+    libraryId: uuid('library_id').references((): AnyPgColumn => activityLibraries.id, {
+      onDelete: 'cascade',
+    }),
+    // A unidade do item (Marco B, B5); nulo = a primeira unidade da trilha.
+    unitId: uuid('unit_id').references((): AnyPgColumn => editorialTrackUnits.id, {
+      onDelete: 'set null',
+    }),
     position: integer('position').notNull(),
     challenge: boolean('challenge').notNull().default(false),
   },
@@ -8319,11 +8383,16 @@ export const editorialTrackItems = members.table(
     uniqueIndex('editorial_track_items_activity_uq')
       .on(t.trackId, t.activityId)
       .where(sql`${t.activityId} is not null`),
+    uniqueIndex('editorial_track_items_library_uq')
+      .on(t.trackId, t.libraryId)
+      .where(sql`${t.libraryId} is not null`),
     index('editorial_track_items_course_idx').on(t.courseId),
     index('editorial_track_items_activity_idx').on(t.activityId),
+    index('editorial_track_items_library_idx').on(t.libraryId),
+    index('editorial_track_items_unit_idx').on(t.unitId),
     check(
       'editorial_track_items_kind_check',
-      sql`(${t.kind} = 'course' and ${t.courseId} is not null and ${t.activityId} is null) or (${t.kind} = 'activity' and ${t.activityId} is not null and ${t.courseId} is null)`,
+      sql`(${t.kind} = 'course' and ${t.courseId} is not null and ${t.activityId} is null and ${t.libraryId} is null) or (${t.kind} = 'activity' and ${t.activityId} is not null and ${t.courseId} is null and ${t.libraryId} is null) or (${t.kind} = 'library' and ${t.libraryId} is not null and ${t.courseId} is null and ${t.activityId} is null)`,
     ),
     check('editorial_track_items_position_check', sql`${t.position} >= 0`),
   ],
@@ -8622,8 +8691,9 @@ export const creatorJourneyAdultSyncs = members.table(
 /**
  * O que a criança escreve ou fala na aula, guardado na conta (11/12/2026): a reflexão do fim da aula
  * do Explorador, a previsão de cada parte do Construtor e o "O que você aprendeu a fazer?" do fim da
- * aula do Construtor. Um registro por perfil, aula, parte e tipo (`nulls not distinct`: a reflexão e
- * o "aprendi" são da aula toda, sem parte); gravar de novo troca o texto. O responsável lê os
+ * aula do Construtor (e, do Inventor, o "Conte o que você aprendeu" em três partes: `aprendi_sei`,
+ * `aprendi_suponho` e `aprendi_verificar`, members 0328). Um registro por perfil, aula, parte e tipo
+ * (`nulls not distinct`: a reflexão e os "aprendi" são da aula toda, sem parte); gravar de novo troca o texto. O responsável lê os
  * recentes no acompanhamento do Família. É texto da criança: sai na exclusão do perfil e na purga
  * da conta e vai com a junção do perfil da escola (`learner-removal-coverage.ts`,
  * `members-merge-plan.ts`).
@@ -8702,6 +8772,52 @@ export const lessonLearnerDrawings = members.table(
     check(
       'lesson_learner_drawings_size_check',
       sql`${t.width} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_WIDTH))} and ${t.height} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_HEIGHT))} and ${t.bytes} between 1 and ${sql.raw(String(LESSON_LEARNER_DRAWING_MAX_BYTES))}`,
+    ),
+  ],
+)
+
+/**
+ * O diário de testes do Inventor na conta (proposta visual de 11/12/2026, pranchas P5 a P7 e P13):
+ * cada teste da investigação da aula (o caso que falha, o que esperava, a hipótese com Sei, Suponho
+ * ou Vou verificar, a mudança e o resultado). O id vem da tela (gravar de novo o mesmo id troca o
+ * registro, só no mesmo perfil e aula); a parte é opcional e fica nula quando saiu da aula. Até
+ * `LESSON_INVESTIGATIONS_PER_PROFILE_MAX` por perfil: passou disso, os mais antigos saem. É texto da
+ * criança: sai na exclusão do perfil e na purga da conta e vai com a junção do perfil da escola
+ * (`learner-removal-coverage.ts`, `members-merge-plan.ts`).
+ */
+export const lessonLearnerInvestigations = members.table(
+  'lesson_learner_investigations',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    sectionId: uuid('section_id'),
+    caso: text('caso').notNull(),
+    esperava: text('esperava').notNull(),
+    hipotese: text('hipotese').notNull(),
+    rotulo: text('rotulo').$type<LessonInvestigationLabel>().notNull(),
+    mudanca: text('mudanca').notNull(),
+    resultado: text('resultado').notNull(),
+    estado: text('estado').$type<LessonInvestigationState>().notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('lesson_learner_investigations_recent_idx').on(t.profileId, t.updatedAt),
+    check(
+      'lesson_learner_investigations_rotulo_check',
+      sql`${t.rotulo} in (${sqlList(LESSON_INVESTIGATION_LABELS)})`,
+    ),
+    check(
+      'lesson_learner_investigations_estado_check',
+      sql`${t.estado} in (${sqlList(LESSON_INVESTIGATION_STATES)})`,
+    ),
+    check(
+      'lesson_learner_investigations_text_check',
+      sql`char_length(${t.hipotese}) between 1 and ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.caso}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.esperava}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.mudanca}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))} and char_length(${t.resultado}) <= ${sql.raw(String(LESSON_INVESTIGATION_TEXT_MAX))}`,
     ),
   ],
 )

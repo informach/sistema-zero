@@ -1,12 +1,16 @@
 import {
   CreatorGalleryBandIntro,
+  CreatorGalleryEmpty,
   type CreatorGalleryOrder,
-  CreatorGalleryOrderSelect,
   CreatorGalleryTable,
+  creatorGalleryHasNewCard,
+  creatorGalleryLayout,
+  creatorGalleryListClass,
   sortCreatorGallery,
   useCreatorGalleryBand,
+  useCreatorGalleryLook,
 } from '@sistemazero/ui/creator-gallery-band'
-import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * Tela inicial: a galeria de desenhos do perfil. CRUD completo (criar em 3
@@ -70,6 +74,7 @@ import {
   Puzzle,
   Search,
   Shapes,
+  Sparkles,
   SquareCheckBig,
   Upload,
   X,
@@ -171,10 +176,13 @@ function suggestName(role: NewAssetRole, taken: ReadonlySet<string>): string {
 }
 
 export function GalleryScreen(): JSX.Element {
-  const presentation = useCreatorPresentation()
   // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes, Explorador com a frase e o
   // "Novo desenho", Construtor na tabela de projetos. `null` = a galeria de sempre.
   const bandVisual = useCreatorGalleryBand()
+  // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
+  // cabeçalho), o portfólio do Visionário e a tabela do Realizador. Sem faixa, a de sempre.
+  const look = useCreatorGalleryLook()
+  const cardLayout = creatorGalleryLayout(look)
   const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
   const { gallery, persistence, openAsset, takeInitialIntent, initialIntentVersion } = usePintaApp()
   const hostChrome = usePintaHostChrome()
@@ -205,6 +213,8 @@ export function GalleryScreen(): JSX.Element {
   const loading = usePintaGallery((state) => state.loading)
   const loadError = usePintaGallery((state) => state.loadError)
   const [createOpen, setCreateOpen] = useState(false)
+  // Faísca: o bloco "Começar de um modelo" abre a MESMA janela só com os modelos prontos.
+  const [onlyTemplates, setOnlyTemplates] = useState(false)
   const [creating, setCreating] = useState(false)
   // Intent do Pensa (missão de arte): abre o "Criar novo" pré-configurado. É
   // consumido no efeito (não no initializer) p/ o duplo-mount do StrictMode
@@ -217,6 +227,7 @@ export function GalleryScreen(): JSX.Element {
     const taken = takeInitialIntent()
     if (taken) {
       setIntent(taken)
+      setOnlyTemplates(false)
       setCreateOpen(true)
     }
   }, [takeInitialIntent, initialIntentVersion])
@@ -294,13 +305,14 @@ export function GalleryScreen(): JSX.Element {
   // jogos homônimos não devem fundir). A ordem das seções segue o asset mais
   // recente (a lista já vem por updatedAt desc; o Map preserva a inserção).
   // A busca filtra ANTES do agrupamento: uma seção some quando nada nela casa.
-  // O "Ordenar" é da tabela do Construtor; nas outras faixas a lista segue por mudança.
+  // O "Ordenar" é das tabelas (Construtor, Inventor e Realizador); nas outras faixas a lista
+  // segue por mudança.
   const orderedAssets = useMemo(
     () =>
-      bandVisual === 'construtor' && order !== 'recentes'
+      cardLayout === 'row' && order !== 'recentes'
         ? sortCreatorGallery(visibleAssets, order, (asset) => asset)
         : visibleAssets,
-    [bandVisual, order, visibleAssets],
+    [cardLayout, order, visibleAssets],
   )
   const { projectSections, looseAssets } = useMemo(() => {
     const byProject = new Map<string, { name: string; assets: PintaGalleryEntry[] }>()
@@ -358,7 +370,7 @@ export function GalleryScreen(): JSX.Element {
       selectable={selectionMode}
       selected={selectionMode && selectedIds.has(asset.id)}
       onToggleSelect={toggleSelection}
-      layout={bandVisual === 'faisca' ? 'block' : bandVisual === 'construtor' ? 'row' : 'card'}
+      layout={cardLayout}
     />
   )
 
@@ -555,6 +567,13 @@ export function GalleryScreen(): JSX.Element {
   // silêncio no meio do gesto.
   const openCreate = (): void => {
     if (selectionMode) exitSelection()
+    setOnlyTemplates(false)
+    setCreateOpen(true)
+  }
+  /** Faísca (decisão da dona, 12/12/2026): só os modelos prontos, sem o passo de pixel/vetor. */
+  const openTemplates = (): void => {
+    if (selectionMode) exitSelection()
+    setOnlyTemplates(true)
     setCreateOpen(true)
   }
 
@@ -586,7 +605,9 @@ export function GalleryScreen(): JSX.Element {
   // a criança vai tocar neles.
   // `min-h-40` e não a altura do cartão: numa fileira com desenhos a grade o estica até eles;
   // sozinho (a galeria vazia) ele não precisa de 326px vazios.
-  const showNewCard = ready && !searching
+  // Um só botão de começar (C3): com faixa, o cartão da grade sai (o começo é o botão grande da
+  // abertura até o Inventor e o "Criar novo" do cabeçalho do Arquiteto em diante).
+  const showNewCard = ready && !searching && creatorGalleryHasNewCard(look)
   const newCard = showNewCard ? (
     <button
       type="button"
@@ -608,21 +629,17 @@ export function GalleryScreen(): JSX.Element {
    * botão grande da abertura é o convite (e o "Criar novo" segue no cabeçalho).
    */
   const renderItems = (items: readonly PintaGalleryEntry[], label: string): JSX.Element | null => {
-    if (bandVisual === 'construtor') {
+    if (cardLayout === 'row') {
       return items.length > 0 ? (
-        <CreatorGalleryTable label={label}>{items.map(renderCard)}</CreatorGalleryTable>
+        <CreatorGalleryTable label={label} tipo={look === 'realizador'}>
+          {items.map(renderCard)}
+        </CreatorGalleryTable>
       ) : null
     }
-    const card = bandVisual ? null : newCard
+    const card = newCard
     if (!card && items.length === 0) return null
     return (
-      <div
-        className={
-          bandVisual === 'faisca'
-            ? `${GALLERY_GRID_CLASS} sz-tool-grid--blocks`
-            : GALLERY_GRID_CLASS
-        }
-      >
+      <div className={look ? creatorGalleryListClass(look) : GALLERY_GRID_CLASS}>
         {card}
         {items.map(renderCard)}
       </div>
@@ -649,8 +666,8 @@ export function GalleryScreen(): JSX.Element {
         />
       </div>
       <div className="sz-tool-toolbar__end">
-        {bandVisual === 'construtor' ? (
-          <CreatorGalleryOrderSelect value={order} onChange={setOrder} />
+        {cardLayout === 'row' ? (
+          <CreatorGalleryOrderChoice value={order} onChange={setOrder} />
         ) : null}
         {searching ? (
           <p role="status" className="font-semibold text-pin-muted text-sm">
@@ -758,20 +775,13 @@ export function GalleryScreen(): JSX.Element {
                     <ImageIcon aria-hidden="true" />
                     {COPY.gallery.importImage}
                   </Button>
-                  {/* Nas faixas, o botão grande da abertura é o começar: na Faísca ele é o
-                      "Desenhar"; no Explorador e no Construtor, o "Criar novo" (o diálogo). */}
-                  {presentation && bandVisual !== 'faisca' ? (
-                    <Button
-                      variant="pillPrimary"
-                      disabled={creating}
-                      onClick={() => void startDrawing()}
-                    >
-                      <Plus aria-hidden="true" />
-                      Desenhar
-                    </Button>
-                  ) : null}
-                  {bandVisual === 'explorador' || bandVisual === 'construtor' ? null : (
-                    <Button variant={presentation ? 'pill' : 'pillPrimary'} onClick={openCreate}>
+                  {/* Um só botão de começar por galeria (C3, 12/12/2026): até o Inventor é o
+                      botão grande da abertura (na Faísca o "Desenhar", que abre um desenho na
+                      hora; no Explorador e nas tabelas o diálogo); do Arquiteto em diante, e sem
+                      faixa, o "Criar novo" daqui. O "Desenhar" do cabeçalho saiu (era o
+                      segundo começo). */}
+                  {bandVisual ? null : (
+                    <Button variant="pillPrimary" onClick={openCreate}>
                       <Plus aria-hidden="true" />
                       {COPY.gallery.create}
                     </Button>
@@ -785,6 +795,21 @@ export function GalleryScreen(): JSX.Element {
                   visual={bandVisual}
                   disabled={creating}
                   onStart={bandVisual === 'faisca' ? () => void startDrawing() : openCreate}
+                  zappy={!(ready && assets.length === 0)}
+                  extra={
+                    bandVisual === 'faisca' ? (
+                      // O segundo bloco da Faísca, no mesmo desenho do "Desenhar".
+                      <button
+                        type="button"
+                        className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--modelo"
+                        disabled={creating}
+                        onClick={openTemplates}
+                      >
+                        <Sparkles aria-hidden="true" />
+                        {COPY.gallery.startFromTemplate}
+                      </button>
+                    ) : null
+                  }
                 />
               ) : null}
               {ready && assets.length > 0 ? (
@@ -909,7 +934,12 @@ export function GalleryScreen(): JSX.Element {
                 // Primeiro uso: o recado e o cartão "Criar novo" sozinho na grade (o convite que
                 // antes era um botão grande no meio da tela).
                 <div className="flex flex-col gap-6">
-                  <p className="font-semibold text-base text-pin-muted">{COPY.gallery.empty}</p>
+                  {look ? (
+                    // Nas faixas, o estado vazio cita o único botão de começar daquela faixa.
+                    <CreatorGalleryEmpty tool="pinta" look={look} />
+                  ) : (
+                    <p className="font-semibold text-base text-pin-muted">{COPY.gallery.empty}</p>
+                  )}
                   {renderItems([], COPY.gallery.title)}
                 </div>
               ) : projectSections.length === 0 ? (
@@ -927,7 +957,7 @@ export function GalleryScreen(): JSX.Element {
                       {renderItems(section.assets, section.name)}
                     </section>
                   ))}
-                  {(newCard && !bandVisual) || looseAssets.length > 0 ? (
+                  {newCard || looseAssets.length > 0 ? (
                     <section aria-label={COPY.gallery.looseSection}>
                       <h2 className="sz-tool-card-title mb-3 text-lg text-pin-muted">
                         {COPY.gallery.looseSection}
@@ -1042,8 +1072,9 @@ export function GalleryScreen(): JSX.Element {
 
       {/* Montado só quando aberto: o passo de estilo nasce do lastStyle ATUAL. */}
       <NewAssetDialog
-        key={String(createOpen)}
+        key={`${createOpen}-${onlyTemplates}`}
         open={createOpen}
+        onlyTemplates={onlyTemplates}
         tilesets={tilesets}
         takenNames={takenNames}
         nativeWriterVersion={persistence.nativeWriterVersion}

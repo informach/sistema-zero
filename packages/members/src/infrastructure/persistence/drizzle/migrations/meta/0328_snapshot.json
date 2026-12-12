@@ -1,5 +1,5 @@
 {
-  "id": "b398ab17-c8bc-4db3-b615-3b42e7fd6c7d",
+  "id": "5e1d3fc4-1738-44fd-8ee2-cdf9c23cc903",
   "prevId": "a769933b-5355-42d9-ba86-4ad3a3a70e11",
   "version": "7",
   "dialect": "postgresql",
@@ -16012,68 +16012,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "members.family_dependency_dirty_profiles": {
-      "name": "family_dependency_dirty_profiles",
-      "schema": "members",
-      "columns": {
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "profile_age_version": {
-          "name": "profile_age_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "received_at": {
-          "name": "received_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "family_dependency_dirty_profiles_received_idx": {
-          "name": "family_dependency_dirty_profiles_received_idx",
-          "columns": [
-            {
-              "expression": "received_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "family_dependency_dirty_profiles_version_ck": {
-          "name": "family_dependency_dirty_profiles_version_ck",
-          "value": "\"members\".\"family_dependency_dirty_profiles\".\"profile_age_version\" > 0"
-        },
-        "family_dependency_dirty_profiles_time_ck": {
-          "name": "family_dependency_dirty_profiles_time_ck",
-          "value": "isfinite(\"members\".\"family_dependency_dirty_profiles\".\"received_at\")"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.gallery_copy_attempts": {
       "name": "gallery_copy_attempts",
       "schema": "members",
@@ -23601,6 +23539,154 @@
       },
       "isRLSEnabled": false
     },
+    "members.lesson_learner_investigations": {
+      "name": "lesson_learner_investigations",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lesson_id": {
+          "name": "lesson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "section_id": {
+          "name": "section_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "caso": {
+          "name": "caso",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "esperava": {
+          "name": "esperava",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hipotese": {
+          "name": "hipotese",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rotulo": {
+          "name": "rotulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mudanca": {
+          "name": "mudanca",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resultado": {
+          "name": "resultado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "spoken": {
+          "name": "spoken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "lesson_learner_investigations_recent_idx": {
+          "name": "lesson_learner_investigations_recent_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "lesson_learner_investigations_lesson_id_lessons_id_fk": {
+          "name": "lesson_learner_investigations_lesson_id_lessons_id_fk",
+          "tableFrom": "lesson_learner_investigations",
+          "tableTo": "lessons",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "lesson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "lesson_learner_investigations_rotulo_check": {
+          "name": "lesson_learner_investigations_rotulo_check",
+          "value": "\"members\".\"lesson_learner_investigations\".\"rotulo\" in ('sei', 'suponho', 'vou-verificar')"
+        },
+        "lesson_learner_investigations_estado_check": {
+          "name": "lesson_learner_investigations_estado_check",
+          "value": "\"members\".\"lesson_learner_investigations\".\"estado\" in ('aberta', 'confirmada', 'ainda-nao')"
+        },
+        "lesson_learner_investigations_text_check": {
+          "name": "lesson_learner_investigations_text_check",
+          "value": "char_length(\"members\".\"lesson_learner_investigations\".\"hipotese\") between 1 and 280 and char_length(\"members\".\"lesson_learner_investigations\".\"caso\") <= 280 and char_length(\"members\".\"lesson_learner_investigations\".\"esperava\") <= 280 and char_length(\"members\".\"lesson_learner_investigations\".\"mudanca\") <= 280 and char_length(\"members\".\"lesson_learner_investigations\".\"resultado\") <= 280"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.lesson_learner_notes": {
       "name": "lesson_learner_notes",
       "schema": "members",
@@ -23717,7 +23803,7 @@
       "checkConstraints": {
         "lesson_learner_notes_kind_check": {
           "name": "lesson_learner_notes_kind_check",
-          "value": "\"members\".\"lesson_learner_notes\".\"kind\" in ('reflexao', 'previsao', 'aprendi')"
+          "value": "\"members\".\"lesson_learner_notes\".\"kind\" in ('reflexao', 'previsao', 'aprendi', 'aprendi_sei', 'aprendi_suponho', 'aprendi_verificar')"
         },
         "lesson_learner_notes_section_check": {
           "name": "lesson_learner_notes_section_check",
@@ -30510,32 +30596,6 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
-        },
-        "family_dependent_until": {
-          "name": "family_dependent_until",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "family_dependency_age_version": {
-          "name": "family_dependency_age_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "family_dependency_processed_hint_version": {
-          "name": "family_dependency_processed_hint_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "family_dependency_probed_at": {
-          "name": "family_dependency_probed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'1970-01-01T00:00:00Z'::timestamptz"
         }
       },
       "indexes": {
@@ -30587,84 +30647,6 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
-        },
-        "profile_allocations_family_dependency_due_idx": {
-          "name": "profile_allocations_family_dependency_due_idx",
-          "columns": [
-            {
-              "expression": "family_dependent_until",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"family_dependent_until\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "profile_allocations_dependency_probe_idx": {
-          "name": "profile_allocations_dependency_probe_idx",
-          "columns": [
-            {
-              "expression": "family_dependency_probed_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family'",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "profile_allocations_source_dependency_probe_idx": {
-          "name": "profile_allocations_source_dependency_probe_idx",
-          "columns": [
-            {
-              "expression": "source_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "family_dependency_probed_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"members\".\"profile_allocations\".\"state\" = 'active' and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family'",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
         }
       },
       "foreignKeys": {
@@ -30705,17 +30687,9 @@
           "name": "profile_allocations_version_check",
           "value": "\"members\".\"profile_allocations\".\"version\" > 0"
         },
-        "profile_allocations_dependency_hint_version_ck": {
-          "name": "profile_allocations_dependency_hint_version_ck",
-          "value": "\"members\".\"profile_allocations\".\"family_dependency_processed_hint_version\" >= 0"
-        },
         "profile_allocations_interval_check": {
           "name": "profile_allocations_interval_check",
           "value": "\"members\".\"profile_allocations\".\"ends_at\" is null or \"members\".\"profile_allocations\".\"ends_at\" >= \"members\".\"profile_allocations\".\"starts_at\""
-        },
-        "profile_allocations_family_dependency_ck": {
-          "name": "profile_allocations_family_dependency_ck",
-          "value": "(\"members\".\"profile_allocations\".\"family_dependent_until\" is null and \"members\".\"profile_allocations\".\"family_dependency_age_version\" is null)\n        or (\"members\".\"profile_allocations\".\"family_dependent_until\" is not null and \"members\".\"profile_allocations\".\"family_dependency_age_version\" is not null\n          and \"members\".\"profile_allocations\".\"family_dependency_age_version\" > 0 and isfinite(\"members\".\"profile_allocations\".\"family_dependent_until\")\n          and \"members\".\"profile_allocations\".\"source_kind\" = 'purchase' and \"members\".\"profile_allocations\".\"beneficiary_kind\" = 'family')"
         }
       },
       "isRLSEnabled": false

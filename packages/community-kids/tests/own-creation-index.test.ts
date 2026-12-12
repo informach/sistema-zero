@@ -103,8 +103,10 @@ test('Pinta causal canônico e legado usam a galeria autorizada com prova de fon
     })
     const result = await ownCreationIndex(async () => pintaRefusal, native, { pinta: true, causal })
     expect(result.status).toBe(200)
-    const body = result.body as { items: { name: string }[]; nextCursor: string }
+    const body = result.body as { items: { name: string; bytes?: number }[]; nextCursor: string }
     expect(body.items[0]?.name).toBe('Meu desenho causal')
+    // O tamanho guardado chega ao acervo (o Inventor vê).
+    expect(body.items[0]?.bytes).toBe(10)
     expect(causalIndexCursor(body.nextCursor)).toEqual({ source, epoch: '1', cursor: 'desenho' })
   }
 })

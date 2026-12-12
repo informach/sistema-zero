@@ -128,6 +128,8 @@ const COIN_TYPE_FOR_XP: Partial<Record<XpSourceType, CoinSourceTypeValue>> = {
   track_complete: 'track_complete',
   challenge_bonus: 'challenge_bonus',
   challenge_extra: 'challenge_extra',
+  // Marco B (B5): o baú da unidade da trilha.
+  track_chest: 'track_chest',
 }
 
 /** O que pode disparar prêmios de trilha: a conclusão de um item e o conteúdo pago de um curso. */

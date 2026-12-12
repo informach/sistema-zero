@@ -2,12 +2,17 @@
 
 import { AGE_BANDS, type AgeBand, isAgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
 import type { AgeBandSettingsView, LearningAreaView } from '@sistemazero/core/band-authoring'
-import type {
-  BandTrackMatrixView,
-  BandTrackStartStats,
-  BandTrackStatus,
-  BandTrackSummary,
-  BandTrackView,
+import {
+  BAND_TRACK_CHEST_MAX,
+  BAND_TRACK_MAX_UNITS,
+  BAND_TRACK_UNIT_SUMMARY_MAX,
+  type BandTrackChest,
+  type BandTrackMatrixView,
+  type BandTrackStartStats,
+  type BandTrackStatus,
+  type BandTrackSummary,
+  type BandTrackView,
+  bandTrackChestPrize,
 } from '@sistemazero/core/band-tracks'
 import { Button, buttonVariants } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
@@ -15,7 +20,7 @@ import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Switch } from '@sistemazero/ui/switch'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { ArrowDown, ArrowUp, ChevronLeft, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronLeft, Plus, X } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -24,8 +29,10 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { LoadError } from '@/components/admin/empty-state'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { useConfirm } from '@/components/admin/use-confirm'
+import { ModuleAnimationUploader } from '@/components/media/module-animation-uploader'
 import { apiGet, apiSend } from '@/lib/api'
 import {
+  addUnit,
   areaCoversBand,
   bandName,
   challengeBandOf,
@@ -33,14 +40,18 @@ import {
   itemMeta,
   itemsLabel,
   moveItem,
+  moveItemInUnit,
   newTrackForm,
   newTrackHref,
+  removeUnit,
   sortAreas,
   type TrackForm,
   type TrackFormItem,
+  type TrackFormUnit,
   trackCreateBody,
   trackForm,
   trackFormDirty,
+  trackFormGroups,
   trackFormIssue,
   trackHref,
   trackPatchBody,
@@ -49,7 +60,12 @@ import {
 import { formatDate } from '@/lib/format'
 import { canWriteRole } from '@/lib/types'
 import { errorMessage, type Load, Loading, Panel, useRead } from '../faixas-shared'
-import { ActivityPickerDialog, CoursePickerDialog } from './track-pickers'
+import {
+  ActivityPickerDialog,
+  AddStepMenu,
+  CoursePickerDialog,
+  LibraryPickerDialog,
+} from './track-pickers'
 
 type Catalog = { bands: AgeBandSettingsView[]; areas: LearningAreaView[] }
 
@@ -89,8 +105,9 @@ export function TrackEditor({
   )
   const [form, setForm] = useState<TrackForm | null>(null)
   const [busy, setBusy] = useState(false)
+  const [uploading, setUploading] = useState(0)
   const [error, setError] = useState<{ message: string; conflict: boolean } | null>(null)
-  const [picking, setPicking] = useState<'course' | 'activity' | null>(null)
+  const [picking, setPicking] = useState<'course' | 'activity' | 'library' | null>(null)
   const appended = useRef(false)
   const { confirm, confirmDialog } = useConfirm()
 
@@ -122,9 +139,11 @@ export function TrackEditor({
     if (track.load.state !== 'ready') return
     appended.current = true
     const [kind, id] = append.split(':')
-    const loose = matrix.load.data.itemsWithoutTrack.find(
-      (item) => item.kind === kind && item.id === id,
-    )
+    // Da matriz ("Itens ainda sem trilha") ou da lista "Atividades fora de trilha" (Marco B, que
+    // traz também a biblioteca inteira).
+    const loose =
+      matrix.load.data.itemsWithoutTrack.find((item) => item.kind === kind && item.id === id) ??
+      matrix.load.data.activitiesWithoutTrack?.find((item) => item.kind === kind && item.id === id)
     // Tira o pedido do endereço sem recarregar (um F5 não acrescenta de novo).
     window.history.replaceState(null, '', trackHref(trackId))
     if (!loose) {
@@ -144,6 +163,11 @@ export function TrackEditor({
           ageBand: loose.ageBand,
           allAges: false,
           challenge: false,
+          // Marco B (B5): entra na última unidade.
+          unit: form.units?.at(-1)?.id ?? null,
+          ...('activities' in loose && loose.kind === 'library'
+            ? { libraryActivities: loose.activities ?? 0 }
+            : {}),
         },
       ],
     })
@@ -203,6 +227,7 @@ export function TrackEditor({
     })
   }
   const setItems = (items: TrackFormItem[]) => set({ items })
+  const setUnits = (units: TrackFormUnit[]) => set({ units })
 
   const fail = (err: unknown) => {
     const conflict =
@@ -281,8 +306,10 @@ export function TrackEditor({
       ].join(' · ')
     : 'Nova trilha: nasce como rascunho até você publicar.'
 
+  // O envio de uma animação em andamento segura a gravação (a referência ainda não chegou).
+  const blocked = busy || uploading > 0
   const actions = !canWrite ? null : saved?.archived ? (
-    <Button onClick={() => void save(undefined, false)} disabled={busy}>
+    <Button onClick={() => void save(undefined, false)} disabled={blocked}>
       Trazer de volta
     </Button>
   ) : (
@@ -291,7 +318,7 @@ export function TrackEditor({
         <>
           <Button
             variant="outline"
-            disabled={busy}
+            disabled={blocked}
             onClick={() =>
               confirm({
                 title: 'Tirar a trilha do ar?',
@@ -306,7 +333,7 @@ export function TrackEditor({
           </Button>
           <Button
             onClick={() => void save('published')}
-            disabled={busy || !dirty || issue !== null}
+            disabled={blocked || !dirty || issue !== null}
           >
             Publicar alterações
           </Button>
@@ -316,13 +343,13 @@ export function TrackEditor({
           <Button
             variant="outline"
             onClick={() => void save()}
-            disabled={busy || !dirty || issue !== null}
+            disabled={blocked || !dirty || issue !== null}
           >
             Salvar rascunho
           </Button>
           <Button
             onClick={() => void save('published')}
-            disabled={busy || issue !== null || form.items.length === 0}
+            disabled={blocked || issue !== null || form.items.length === 0}
           >
             Publicar
           </Button>
@@ -520,96 +547,273 @@ export function TrackEditor({
             title="Itens em ordem"
             titleId="trilha-itens"
             action={
-              <div className="flex flex-wrap gap-2">
-                <Button variant="outline" disabled={!editable} onClick={() => setPicking('course')}>
-                  Acrescentar curso
-                </Button>
-                {form.audience === 'kids' ? (
-                  <Button
-                    variant="outline"
-                    disabled={!editable}
-                    onClick={() => setPicking('activity')}
-                  >
-                    Acrescentar atividade
-                  </Button>
-                ) : null}
-              </div>
+              <AddStepMenu
+                disabled={!editable}
+                withActivities={form.audience === 'kids'}
+                onChoose={setPicking}
+              />
             }
           >
-            {form.items.length === 0 ? (
+            {form.items.length === 0 && !(form.units ?? []).length ? (
               <p className="text-sm text-muted-foreground">
                 Nenhum item ainda. Uma trilha precisa de pelo menos um item para ir ao ar.
               </p>
             ) : (
-              <ol className="divide-y divide-border">
-                {form.items.map((item, index) => (
-                  <li
-                    key={`${item.kind}:${item.id}`}
-                    className="flex flex-wrap items-center gap-3 py-3"
-                  >
-                    <span
-                      aria-hidden
-                      className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-bold"
+              <div className="space-y-6">
+                {trackFormGroups(form).map((group, groupIndex, groups) => {
+                  const unit = group.unit
+                  const units = form.units ?? []
+                  return (
+                    <section
+                      key={unit?.id ?? 'unidade-implicita'}
+                      aria-label={group.title}
+                      className="space-y-3 rounded-2xl border border-border p-4"
                     >
-                      {index + 1}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-bold">{item.title}</p>
-                      <p className="text-sm text-muted-foreground">{itemMeta(item, bands)}</p>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Subir ${item.title}`}
-                        disabled={!editable || index === 0}
-                        onClick={() => setItems(moveItem(form.items, index, -1))}
-                      >
-                        <ArrowUp />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Descer ${item.title}`}
-                        disabled={!editable || index === form.items.length - 1}
-                        onClick={() => setItems(moveItem(form.items, index, 1))}
-                      >
-                        <ArrowDown />
-                      </Button>
-                    </div>
-                    {prevBand ? (
-                      <span className="inline-flex items-center gap-2 text-sm font-bold">
-                        <Switch
-                          id={`desafio-${item.kind}-${item.id}`}
-                          checked={item.challenge}
-                          disabled={!editable}
-                          onCheckedChange={(on) =>
-                            setItems(
-                              form.items.map((other, position) =>
-                                position === index ? { ...other, challenge: on } : other,
+                      <div className="flex flex-wrap items-end gap-3">
+                        {unit ? (
+                          <Field
+                            label={`Unidade ${groupIndex + 1} de ${groups.length}`}
+                            htmlFor={`unidade-titulo-${unit.id}`}
+                            className="min-w-[14rem] flex-1"
+                          >
+                            <Input
+                              id={`unidade-titulo-${unit.id}`}
+                              value={unit.title}
+                              maxLength={80}
+                              disabled={!editable}
+                              onChange={(event) =>
+                                setUnits(
+                                  units.map((other) =>
+                                    other.id === unit.id
+                                      ? { ...other, title: event.target.value }
+                                      : other,
+                                  ),
+                                )
+                              }
+                            />
+                          </Field>
+                        ) : (
+                          <p className="flex-1 font-bold">Unidade 1</p>
+                        )}
+                        {unit ? (
+                          <div className="flex items-center gap-1">
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              aria-label={`Subir a unidade ${unit.title}`}
+                              disabled={!editable || groupIndex === 0}
+                              onClick={() => setUnits(moveItem(units, groupIndex, -1))}
+                            >
+                              <ArrowUp />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              aria-label={`Descer a unidade ${unit.title}`}
+                              disabled={!editable || groupIndex === groups.length - 1}
+                              onClick={() => setUnits(moveItem(units, groupIndex, 1))}
+                            >
+                              <ArrowDown />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              aria-label={`Apagar a unidade ${unit.title}`}
+                              disabled={!editable}
+                              onClick={() => set(removeUnit(form, unit.id))}
+                            >
+                              <X />
+                            </Button>
+                          </div>
+                        ) : null}
+                      </div>
+                      {unit ? (
+                        // Marco B (B6): o resumo e a animação da unidade, como os do módulo.
+                        <div className="grid gap-3 md:grid-cols-2">
+                          <Field
+                            label="Resumo"
+                            htmlFor={`unidade-resumo-${unit.id}`}
+                            hint="Opcional. Uma frase curta que a criança vê no começo da unidade."
+                          >
+                            <Input
+                              id={`unidade-resumo-${unit.id}`}
+                              value={unit.summary ?? ''}
+                              maxLength={BAND_TRACK_UNIT_SUMMARY_MAX}
+                              disabled={!editable}
+                              onChange={(event) =>
+                                setUnits(
+                                  units.map((other) =>
+                                    other.id === unit.id
+                                      ? { ...other, summary: event.target.value || null }
+                                      : other,
+                                  ),
+                                )
+                              }
+                            />
+                          </Field>
+                          {form.audience === 'kids' ? (
+                            <Field
+                              label="Animação"
+                              htmlFor={`unidade-animacao-${unit.id}`}
+                              hint="Opcional. A animação do ediSVG aparece ao lado do caminho, no começo da unidade."
+                            >
+                              {editable ? (
+                                <ModuleAnimationUploader
+                                  inputId={`unidade-animacao-${unit.id}`}
+                                  value={unit.animation}
+                                  onChange={(animation) =>
+                                    setUnits(
+                                      (form.units ?? []).map((other) =>
+                                        other.id === unit.id ? { ...other, animation } : other,
+                                      ),
+                                    )
+                                  }
+                                  onUploadingChange={(on) =>
+                                    setUploading((count) => Math.max(0, count + (on ? 1 : -1)))
+                                  }
+                                />
+                              ) : (
+                                <p className="text-sm text-muted-foreground">
+                                  {unit.animation ? unit.animation.title : 'Sem animação.'}
+                                </p>
+                              )}
+                            </Field>
+                          ) : null}
+                        </div>
+                      ) : null}
+                      {group.indexes.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">
+                          Nenhum item nesta unidade. Mova um item para cá ou adicione uma etapa.
+                        </p>
+                      ) : (
+                        <ol className="divide-y divide-border">
+                          {group.indexes.map((index, position) => {
+                            const item = form.items[index]
+                            if (!item) return null
+                            return (
+                              <li
+                                key={`${item.kind}:${item.id}`}
+                                className="flex flex-wrap items-center gap-3 py-3"
+                              >
+                                <span
+                                  aria-hidden
+                                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-bold"
+                                >
+                                  {position + 1}
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <p className="font-bold">{item.title}</p>
+                                  <p className="text-sm text-muted-foreground">
+                                    {itemMeta(item, bands)}
+                                  </p>
+                                </div>
+                                <div className="flex items-center gap-1">
+                                  <Button
+                                    variant="ghost"
+                                    size="icon-sm"
+                                    aria-label={`Subir ${item.title}`}
+                                    disabled={!editable || position === 0}
+                                    onClick={() => setItems(moveItemInUnit(form, index, -1))}
+                                  >
+                                    <ArrowUp />
+                                  </Button>
+                                  <Button
+                                    variant="ghost"
+                                    size="icon-sm"
+                                    aria-label={`Descer ${item.title}`}
+                                    disabled={!editable || position === group.indexes.length - 1}
+                                    onClick={() => setItems(moveItemInUnit(form, index, 1))}
+                                  >
+                                    <ArrowDown />
+                                  </Button>
+                                </div>
+                                {units.length > 1 ? (
+                                  <Select
+                                    aria-label={`Unidade de ${item.title}`}
+                                    value={item.unit ?? units[0]?.id ?? ''}
+                                    disabled={!editable}
+                                    onChange={(event) =>
+                                      setItems(
+                                        form.items.map((other, at) =>
+                                          at === index
+                                            ? { ...other, unit: event.target.value }
+                                            : other,
+                                        ),
+                                      )
+                                    }
+                                    className="w-auto"
+                                  >
+                                    {units.map((option, at) => (
+                                      <option key={option.id} value={option.id}>
+                                        {`Unidade ${at + 1}: ${option.title}`}
+                                      </option>
+                                    ))}
+                                  </Select>
+                                ) : null}
+                                {prevBand ? (
+                                  <span className="inline-flex items-center gap-2 text-sm font-bold">
+                                    <Switch
+                                      id={`desafio-${item.kind}-${item.id}`}
+                                      checked={item.challenge}
+                                      disabled={!editable}
+                                      onCheckedChange={(on) =>
+                                        setItems(
+                                          form.items.map((other, at) =>
+                                            at === index ? { ...other, challenge: on } : other,
+                                          ),
+                                        )
+                                      }
+                                    />
+                                    <label htmlFor={`desafio-${item.kind}-${item.id}`}>
+                                      Desafio para {prevName}
+                                    </label>
+                                  </span>
+                                ) : null}
+                                <Button
+                                  variant="ghost"
+                                  size="icon-sm"
+                                  aria-label={`Tirar ${item.title}`}
+                                  disabled={!editable}
+                                  onClick={() =>
+                                    setItems(form.items.filter((_, at) => at !== index))
+                                  }
+                                >
+                                  <X />
+                                </Button>
+                              </li>
+                            )
+                          })}
+                        </ol>
+                      )}
+                      {form.audience === 'kids' && unit ? (
+                        <UnitChestControls
+                          unit={unit}
+                          band={form.ageBand}
+                          editable={editable}
+                          last={groupIndex === groups.length - 1}
+                          onChange={(chest) =>
+                            setUnits(
+                              units.map((other) =>
+                                other.id === unit.id ? { ...other, chest } : other,
                               ),
                             )
                           }
                         />
-                        <label htmlFor={`desafio-${item.kind}-${item.id}`}>
-                          Desafio para {prevName}
-                        </label>
-                      </span>
-                    ) : null}
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Tirar ${item.title}`}
-                      disabled={!editable}
-                      onClick={() =>
-                        setItems(form.items.filter((_, position) => position !== index))
-                      }
-                    >
-                      <X />
-                    </Button>
-                  </li>
-                ))}
-              </ol>
+                      ) : null}
+                    </section>
+                  )
+                })}
+                {form.audience === 'kids' ? (
+                  <Button
+                    variant="outline"
+                    disabled={!editable || (form.units?.length ?? 0) >= BAND_TRACK_MAX_UNITS}
+                    onClick={() => set(addUnit(form, () => crypto.randomUUID()))}
+                  >
+                    <Plus aria-hidden />
+                    Nova unidade
+                  </Button>
+                ) : null}
+              </div>
             )}
             <p className="text-xs text-muted-foreground">
               Tirar um item não apaga o progresso de ninguém. Quem já fez continua com o item
@@ -727,7 +931,20 @@ export function TrackEditor({
           }
           onClose={() => setPicking(null)}
           onPick={(item) => {
-            setItems([...form.items, item])
+            setItems([...form.items, { ...item, unit: form.units?.at(-1)?.id ?? null }])
+            setPicking(null)
+          }}
+        />
+      ) : null}
+      {picking === 'library' ? (
+        <LibraryPickerDialog
+          trackBand={form.ageBand}
+          exclude={
+            new Set(form.items.filter((item) => item.kind === 'library').map((item) => item.id))
+          }
+          onClose={() => setPicking(null)}
+          onPick={(item) => {
+            setItems([...form.items, { ...item, unit: form.units?.at(-1)?.id ?? null }])
             setPicking(null)
           }}
         />
@@ -739,7 +956,7 @@ export function TrackEditor({
           }
           onClose={() => setPicking(null)}
           onPick={(item) => {
-            setItems([...form.items, item])
+            setItems([...form.items, { ...item, unit: form.units?.at(-1)?.id ?? null }])
             setPicking(null)
           }}
         />
@@ -863,5 +1080,87 @@ function PreviousCard({
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * O baú no fim da unidade (Marco B, B5): o padrão é a soma dos baús dos módulos dos cursos da
+ * unidade (e, na unidade sem curso, o padrão da faixa do core); a equipe pode pôr um prêmio próprio,
+ * que vale no lugar do padrão da faixa e soma aos baús dos módulos. O da última é o baú da trilha.
+ */
+function UnitChestControls({
+  unit,
+  band,
+  editable,
+  last,
+  onChange,
+}: {
+  unit: TrackFormUnit
+  band: AgeBand | null
+  editable: boolean
+  last: boolean
+  onChange: (chest: BandTrackChest | null) => void
+}) {
+  const standard = bandTrackChestPrize(band, null)
+  const value = unit.chest ?? standard
+  const number = (raw: string, max: number) =>
+    Math.max(0, Math.min(max, Math.trunc(Number(raw) || 0)))
+  return (
+    <div className="space-y-3 rounded-xl bg-muted px-4 py-3">
+      <p className="text-sm font-bold">
+        {last ? 'Baú da trilha (fim da última unidade)' : 'Baú da unidade'}
+      </p>
+      <label className="flex items-center gap-3 text-sm">
+        <Switch
+          id={`bau-padrao-${unit.id}`}
+          checked={unit.chest === null}
+          disabled={!editable}
+          onCheckedChange={(on) => onChange(on ? null : { ...standard })}
+        />
+        Usar o padrão (os baús dos módulos dos cursos; sem curso, {standard.xp} XP e{' '}
+        {standard.coins} moedas)
+      </label>
+      {unit.chest ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field
+            label="XP a mais"
+            htmlFor={`bau-xp-${unit.id}`}
+            hint={`De 0 a ${BAND_TRACK_CHEST_MAX.xp}.`}
+          >
+            <Input
+              id={`bau-xp-${unit.id}`}
+              type="number"
+              min={0}
+              max={BAND_TRACK_CHEST_MAX.xp}
+              value={value.xp}
+              disabled={!editable}
+              onChange={(event) =>
+                onChange({ ...value, xp: number(event.target.value, BAND_TRACK_CHEST_MAX.xp) })
+              }
+            />
+          </Field>
+          <Field
+            label="Moedas a mais"
+            htmlFor={`bau-moedas-${unit.id}`}
+            hint={`De 0 a ${BAND_TRACK_CHEST_MAX.coins}.`}
+          >
+            <Input
+              id={`bau-moedas-${unit.id}`}
+              type="number"
+              min={0}
+              max={BAND_TRACK_CHEST_MAX.coins}
+              value={value.coins}
+              disabled={!editable}
+              onChange={(event) =>
+                onChange({
+                  ...value,
+                  coins: number(event.target.value, BAND_TRACK_CHEST_MAX.coins),
+                })
+              }
+            />
+          </Field>
+        </div>
+      ) : null}
+    </div>
   )
 }

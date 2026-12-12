@@ -1,15 +1,23 @@
 'use client'
 
-import type { LearnerTrackItemView, LearnerTrackView } from '@sistemazero/core/band-tracks'
-import { Check, Gift, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
+import {
+  bandTrackLibraryProgress,
+  bandTrackUnitLine,
+  type LearnerTrackItemView,
+  type LearnerTrackUnitView,
+  type LearnerTrackView,
+} from '@sistemazero/core/band-tracks'
+import { Check, Gift, LibraryBig, List, Map as MapIcon, Play, Route, Users } from 'lucide-react'
 import Link from 'next/link'
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { itemHref, itemStatus, nextItem } from '@/lib/band-tracks'
 import { fromTrack } from '@/lib/course-return'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import { savePlatformPreference } from '@/lib/save-platform-preference'
-import { KidsMascot } from '../mascot'
-import { figura } from './cena-art'
+import { TrackChest } from '../band-tracks/track-chest'
+import { UnitAnimationThumb } from '../band-tracks/unit-animation'
+import type { TrailArtSide } from '../trail-layout'
+import { TrailUnitBody } from '../trail-unit-body'
 import { corDa, FaiscaEstrelas } from './faisca-parts'
 
 /** Medidas do caminho: cada etapa numa linha, deslocada para os lados como numa trilha. */
@@ -150,9 +158,15 @@ export function FaiscaTrilha({
               Ainda não há etapas nesta trilha. Peça ajuda a um adulto.
             </p>
           ) : view === 'path' ? (
-            <Caminho track={track} atual={atual} compacta={compacta} inventor={inventor} />
+            <Caminho
+              track={track}
+              atual={atual}
+              compacta={compacta}
+              inventor={inventor}
+              readOnly={readOnly}
+            />
           ) : (
-            <Lista track={track} atual={atual} />
+            <Lista track={track} atual={atual} readOnly={readOnly} />
           )}
         </div>
         {lado ? (
@@ -239,25 +253,149 @@ function VerComo({
 /** O roxo da faixa Inventor (`AGE_BANDS.inventor.defaultColor`) no banner da trilha. */
 const ROXO = { '--fx-cor': '#6b3fd1', '--fx-degrau': '#4a2a9c' } as CSSProperties
 
+/**
+ * As paradas do caminho (Marco B, B5): em cada unidade, o título ("Unidade 2 de 4"), as etapas e o
+ * baú no fim; o da última unidade é o baú grande da trilha. Sem unidades na leitura (o adulto, o
+ * members de antes), só as etapas e, no Inventor, o desenho do baú de antes.
+ */
+type Parada =
+  | { readonly tipo: 'etapa'; readonly item: LearnerTrackItemView; readonly indice: number }
+  | { readonly tipo: 'unidade'; readonly unidade: LearnerTrackUnitView; readonly ordem: number }
+  | { readonly tipo: 'bau-unidade'; readonly unidade: LearnerTrackUnitView; readonly ordem: number }
+  | { readonly tipo: 'bau-desenho' }
+
+export function paradasDoCaminho(track: LearnerTrackView, inventor: boolean): Parada[] {
+  const unidades = track.units ?? []
+  if (unidades.length === 0) {
+    const etapas = track.items.map((item, indice): Parada => ({ tipo: 'etapa', item, indice }))
+    return inventor ? [...etapas, { tipo: 'bau-desenho' }] : etapas
+  }
+  return unidades.flatMap((unidade, ordem): Parada[] => [
+    { tipo: 'unidade', unidade, ordem },
+    ...track.items
+      .slice(unidade.start, unidade.start + unidade.count)
+      .map((item, k): Parada => ({ tipo: 'etapa', item, indice: unidade.start + k })),
+    { tipo: 'bau-unidade', unidade, ordem },
+  ])
+}
+
+/**
+ * O começo da unidade no caminho (Marco B, B5 e B6): "Unidade 2 de 4 · 1 de 3", o título e o
+ * resumo, como a faixa do módulo na página do curso.
+ */
+function TituloDaUnidade({
+  unidade,
+  ordem,
+  total,
+}: {
+  unidade: LearnerTrackUnitView
+  ordem: number
+  total: number
+}) {
+  return (
+    <header className="kids-carta flex flex-col gap-1 px-5 py-4">
+      <span className="font-black text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
+        {bandTrackUnitLine(ordem, total)} · {unidade.done} de {unidade.count}
+      </span>
+      <h3 id={`unidade-${unidade.id}`} className="sz-display text-xl leading-tight">
+        {unidade.title}
+      </h3>
+      {unidade.summary ? (
+        <p className="m-0 font-bold text-(--sz-ink-muted)">{unidade.summary}</p>
+      ) : null}
+    </header>
+  )
+}
+
+/**
+ * O caminho da trilha (Marco B, B5 e B6). Com unidades, cada unidade é um trecho como o módulo da
+ * página do curso: no começo, o título, "Unidade 2 de 4" e o resumo; ao lado do caminho, a
+ * animação da unidade (`TrailUnitBody`, o mesmo do curso, com o lado alternado); no fim, o baú.
+ * Sem unidades na leitura (o adulto, o members de antes), um trecho só. As figuras fixas de antes
+ * (o Zappy e o gatinho) saíram: quem enfeita o caminho é a animação de cada unidade.
+ * Com o "Menos movimento" dos Apoios, a animação fica parada (`TrailUnitBody`).
+ */
 function Caminho({
   track,
   atual,
   compacta = false,
   inventor = false,
+  readOnly = false,
 }: {
   track: LearnerTrackView
   atual: LearnerTrackItemView | null
   compacta?: boolean
   inventor?: boolean
+  readOnly?: boolean
+}) {
+  const paradas = paradasDoCaminho(track, inventor)
+  const unidades = track.units ?? []
+  const trecho = (lista: readonly Parada[]) => (
+    <Trecho
+      track={track}
+      paradas={lista}
+      atual={atual}
+      compacta={compacta}
+      inventor={inventor}
+      readOnly={readOnly}
+    />
+  )
+  if (unidades.length === 0) return trecho(paradas)
+  const trechos: { unidade: LearnerTrackUnitView; ordem: number; paradas: Parada[] }[] = []
+  for (const parada of paradas) {
+    if (parada.tipo === 'unidade')
+      trechos.push({ unidade: parada.unidade, ordem: parada.ordem, paradas: [] })
+    else trechos.at(-1)?.paradas.push(parada)
+  }
+  return (
+    <div className="flex flex-col gap-12">
+      {trechos.map(({ unidade, ordem, paradas: lista }) => {
+        const lado: TrailArtSide = ordem % 2 === 0 ? 'left' : 'right'
+        return (
+          <section
+            key={unidade.id}
+            aria-labelledby={`unidade-${unidade.id}`}
+            className="flex flex-col"
+          >
+            <TituloDaUnidade unidade={unidade} ordem={ordem} total={unidades.length} />
+            <TrailUnitBody src={unidade.animation ?? null} preferredSide={lado}>
+              {trecho(lista)}
+            </TrailUnitBody>
+          </section>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Um trecho do caminho: as etapas e o baú da unidade, em curva. */
+function Trecho({
+  track,
+  paradas,
+  atual,
+  compacta = false,
+  inventor = false,
+  readOnly = false,
+}: {
+  track: LearnerTrackView
+  paradas: readonly Parada[]
+  atual: LearnerTrackItemView | null
+  compacta?: boolean
+  inventor?: boolean
+  readOnly?: boolean
 }) {
   const linha = compacta ? LINHA_EX : LINHA
-  // O Inventor ganha uma parada a mais no fim do caminho: o baú da trilha.
-  const paradas = track.items.length + (inventor ? 1 : 0)
-  const pontos = Array.from({ length: paradas }, (_, index) => ({
-    x: LARGURA / 2 + desvioDaEtapa(index) * PASSO,
-    y: linha / 2 + index * linha,
-  }))
-  const altura = paradas * linha
+  // O baú da unidade ocupa menos que uma etapa.
+  const alturas = paradas.map((parada) => (parada.tipo === 'bau-unidade' ? linha * 0.6 : linha))
+  const unidades = track.units ?? []
+  const pontos = paradas.map((_, index) => {
+    const antes = alturas.slice(0, index).reduce((soma, altura) => soma + altura, 0)
+    return {
+      x: LARGURA / 2 + desvioDaEtapa(index) * PASSO,
+      y: antes + (alturas[index] ?? linha) / 2,
+    }
+  })
+  const altura = alturas.reduce((soma, valor) => soma + valor, 0)
   const curva = pontos
     .map((p, index) => {
       if (index === 0) return `M${p.x} ${p.y}`
@@ -285,67 +423,65 @@ function Caminho({
           strokeLinecap="round"
         />
       </svg>
-      {indiceAtual >= 0 && !compacta ? (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute hidden sm:block"
-          style={{
-            left: `${(((pontos[indiceAtual]?.x ?? 0) + (desvioDaEtapa(indiceAtual) > 0 ? -210 : 150)) / LARGURA) * 100}%`,
-            top: (pontos[indiceAtual]?.y ?? 0) - 70,
-          }}
-        >
-          <KidsMascot expression="happy" className="size-32" />
-        </div>
-      ) : null}
-      {track.items.length > 2 && !compacta ? (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute hidden opacity-90 sm:block"
-          style={{
-            left: `${(((pontos[2]?.x ?? 0) + 120) / LARGURA) * 100}%`,
-            top: (pontos[2]?.y ?? 0) - 60,
-          }}
-        >
-          <img src={figura('gato')} alt="" width={110} height={110} />
-        </div>
-      ) : null}
       <ol aria-label="Etapas da trilha" className="absolute inset-0 m-0 list-none p-0">
-        {track.items.map((item, index) => {
+        {paradas.map((parada, index) => {
           const ponto = pontos[index] ?? { x: LARGURA / 2, y: 0 }
-          return (
-            <li
-              key={`${item.kind}:${item.id}`}
-              className="absolute"
-              style={{
-                left: `${(ponto.x / LARGURA) * 100}%`,
-                top: ponto.y,
-                transform: 'translate(-50%, -50%)',
-              }}
-            >
-              <Etapa
-                item={item}
-                href={itemHref(item, fromTrack(track.id))}
-                agora={index === indiceAtual}
-                numero={index + 1}
-                compacta={compacta}
-                inventor={inventor}
-                nomeAEsquerda={desvioDaEtapa(index) > 0}
-              />
-            </li>
-          )
+          const lugar = {
+            left: `${(ponto.x / LARGURA) * 100}%`,
+            top: ponto.y,
+            transform: 'translate(-50%, -50%)',
+          }
+          if (parada.tipo === 'etapa')
+            return (
+              <li
+                key={`${parada.item.kind}:${parada.item.id}`}
+                data-trail-obstacle
+                className="absolute"
+                style={lugar}
+              >
+                <Etapa
+                  item={parada.item}
+                  href={itemHref(parada.item, fromTrack(track.id))}
+                  agora={parada.indice === indiceAtual}
+                  numero={parada.indice + 1}
+                  compacta={compacta}
+                  inventor={inventor}
+                  nomeAEsquerda={desvioDaEtapa(index) > 0}
+                />
+              </li>
+            )
+          if (parada.tipo === 'bau-unidade') {
+            const ultima = parada.ordem === unidades.length - 1
+            return (
+              <li
+                key={`bau:${parada.unidade.id}`}
+                data-trail-obstacle
+                className="absolute w-max"
+                style={lugar}
+              >
+                <TrackChest
+                  target={{
+                    trackId: track.id,
+                    trackName: track.name,
+                    unitId: parada.unidade.id,
+                    unitTitle: parada.unidade.title,
+                    last: ultima,
+                  }}
+                  chest={parada.unidade.chest}
+                  big={ultima}
+                  readOnly={readOnly}
+                />
+              </li>
+            )
+          }
+          if (parada.tipo === 'bau-desenho')
+            return (
+              <li key="bau-da-trilha" data-trail-obstacle className="absolute" style={lugar}>
+                <BauDaTrilha aberto={track.total > 0 && track.done >= track.total} />
+              </li>
+            )
+          return null
         })}
-        {inventor ? (
-          <li
-            className="absolute"
-            style={{
-              left: `${((pontos[track.items.length]?.x ?? LARGURA / 2) / LARGURA) * 100}%`,
-              top: pontos[track.items.length]?.y ?? 0,
-              transform: 'translate(-50%, -50%)',
-            }}
-          >
-            <BauDaTrilha aberto={track.total > 0 && track.done >= track.total} />
-          </li>
-        ) : null}
       </ol>
     </div>
   )
@@ -376,10 +512,13 @@ function Etapa({
       <Check className="size-14" strokeWidth={3.5} aria-hidden />
     </span>
   ) : agora ? (
-    <span className="relative grid size-36 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_9px_0_var(--sz-action-step),0_0_0_12px_rgb(27_92_243/0.18)]">
-      <Play className="size-16" fill="currentColor" aria-hidden />
-      <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
-        {status.action}
+    <span className="relative grid">
+      <AnelDoAtual degrau={9} folga={12} />
+      <span className="relative grid size-36 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_9px_0_var(--sz-action-step)]">
+        <Play className="size-16" fill="currentColor" aria-hidden />
+        <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
+          {status.action}
+        </span>
       </span>
     </span>
   ) : (
@@ -389,9 +528,11 @@ function Etapa({
   )
   const nome = (
     <span
-      className={`mt-4 block max-w-56 rounded-full px-4 py-1.5 text-center font-black text-lg leading-tight ${item.done || agora ? 'bg-white text-(--sz-ink)' : 'text-[#5f6d89]'}`}
+      // Abaixo do anel da etapa atual, o nome não encosta nele (o anel desce 21px abaixo do círculo).
+      className={`${agora ? 'mt-10' : 'mt-4'} block max-w-56 rounded-full px-4 py-1.5 text-center font-black text-lg leading-tight ${item.done || agora ? 'bg-white text-(--sz-ink)' : 'text-[#5f6d89]'}`}
     >
       {item.title}
+      <LinhaDaBiblioteca item={item} />
     </span>
   )
   const conteudo = (
@@ -415,6 +556,40 @@ function Etapa({
       {conteudo}
       <span className="sr-only">Em preparação</span>
     </span>
+  )
+}
+
+/**
+ * Marco C (C2c): o anel azul-claro da etapa atual ENVOLVE O BOTÃO INTEIRO, o círculo e o degrau de
+ * baixo, centrado no conjunto (antes era a sombra do círculo, e o botão parecia "caído" dentro
+ * dele). É um círculo: a mesma folga em cima e embaixo do conjunto (círculo + degrau) e a folga mais
+ * meio degrau dos lados. Fica atrás do botão (vem antes, os dois posicionados).
+ */
+export function anelDoAtual(degrau: number, folga: number) {
+  return {
+    top: -folga,
+    bottom: -(folga + degrau),
+    left: -(folga + degrau / 2),
+    right: -(folga + degrau / 2),
+  }
+}
+
+function AnelDoAtual({
+  degrau,
+  folga,
+  cor = 'rgb(27 92 243 / 0.18)',
+}: {
+  degrau: number
+  folga: number
+  cor?: string
+}) {
+  return (
+    <span
+      aria-hidden
+      data-anel-atual
+      className="pointer-events-none absolute rounded-full"
+      style={{ ...anelDoAtual(degrau, folga), background: cor }}
+    />
   )
 }
 
@@ -443,10 +618,13 @@ function EtapaCompacta({
       <Check className="size-11" strokeWidth={3.5} aria-hidden />
     </span>
   ) : agora ? (
-    <span className="relative grid size-28 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_8px_0_var(--sz-action-step),0_0_0_10px_rgb(27_92_243/0.18)]">
-      <Play className="size-12" fill="currentColor" aria-hidden />
-      <span className="absolute bottom-[calc(100%+1rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
-        {status.action}
+    <span className="relative grid">
+      <AnelDoAtual degrau={8} folga={10} />
+      <span className="relative grid size-28 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_8px_0_var(--sz-action-step)]">
+        <Play className="size-12" fill="currentColor" aria-hidden />
+        <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
+          {status.action}
+        </span>
       </span>
     </span>
   ) : (
@@ -456,9 +634,18 @@ function EtapaCompacta({
   )
   const nome = (
     <span
-      className={`absolute top-1/2 w-max max-w-52 -translate-y-1/2 font-black text-lg leading-tight ${nomeAEsquerda ? 'right-[calc(100%+1rem)] text-right' : 'left-[calc(100%+1rem)]'} ${item.done || agora ? 'text-(--sz-ink)' : 'text-[#5f6d89]'}`}
+      className={`absolute top-1/2 w-max max-w-52 -translate-y-1/2 font-black text-lg leading-tight ${
+        agora
+          ? nomeAEsquerda
+            ? 'right-[calc(100%+2rem)] text-right'
+            : 'left-[calc(100%+2rem)]'
+          : nomeAEsquerda
+            ? 'right-[calc(100%+1rem)] text-right'
+            : 'left-[calc(100%+1rem)]'
+      } ${item.done || agora ? 'text-(--sz-ink)' : 'text-[#5f6d89]'}`}
     >
       {numero}. {item.title}
+      <LinhaDaBiblioteca item={item} />
     </span>
   )
   const conteudo = (
@@ -504,11 +691,14 @@ function EtapaAgoraDoInventor({
 }) {
   const conteudo = (
     <span className="relative flex items-center">
-      <span className="grid size-24 place-items-center rounded-full bg-[#6b3fd1] text-white shadow-[0_8px_0_#4a2a9c,0_0_0_10px_rgb(107_63_209/0.18)]">
-        <Play className="size-11" fill="currentColor" aria-hidden />
+      <span className="relative grid">
+        <AnelDoAtual degrau={8} folga={10} cor="rgb(107 63 209 / 0.18)" />
+        <span className="relative grid size-24 place-items-center rounded-full bg-[#6b3fd1] text-white shadow-[0_8px_0_#4a2a9c]">
+          <Play className="size-11" fill="currentColor" aria-hidden />
+        </span>
       </span>
       <span
-        className={`absolute top-1/2 flex w-max max-w-72 -translate-y-1/2 items-center gap-4 rounded-3xl bg-white px-5 py-3.5 shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] ${nomeAEsquerda ? 'right-[calc(100%+1.25rem)]' : 'left-[calc(100%+1.25rem)]'}`}
+        className={`absolute top-1/2 flex w-max max-w-72 -translate-y-1/2 items-center gap-4 rounded-3xl bg-white px-5 py-3.5 shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] ${nomeAEsquerda ? 'right-[calc(100%+2rem)]' : 'left-[calc(100%+2rem)]'}`}
       >
         <span className="flex min-w-0 flex-col">
           <span className="font-black text-[#4b2a9a] text-xs uppercase tracking-[0.06em]">
@@ -545,6 +735,20 @@ function EtapaAgoraDoInventor({
   )
 }
 
+/**
+ * A etapa biblioteca inteira (Marco B): o selo roxo "12 atividades · 3 feitas" embaixo do nome. Ao
+ * abrir, a etapa mostra as atividades dela em ordem (`/trilhas/:id/biblioteca/:libraryId`).
+ */
+function LinhaDaBiblioteca({ item }: { item: LearnerTrackItemView }) {
+  if (item.kind !== 'library' || !item.library) return null
+  return (
+    <span className="mt-1 flex w-fit items-center gap-1.5 rounded-full bg-[#6b3fd1] px-3 py-0.5 font-extrabold text-sm text-white">
+      <LibraryBig className="size-4" aria-hidden />
+      {bandTrackLibraryProgress(item.library.done, item.library.total)}
+    </span>
+  )
+}
+
 /** O baú no fim do caminho do Inventor: fechado até a trilha acabar. */
 function BauDaTrilha({ aberto }: { aberto: boolean }) {
   return (
@@ -565,42 +769,109 @@ function BauDaTrilha({ aberto }: { aberto: boolean }) {
   )
 }
 
-function Lista({ track, atual }: { track: LearnerTrackView; atual: LearnerTrackItemView | null }) {
+function Lista({
+  track,
+  atual,
+  readOnly = false,
+}: {
+  track: LearnerTrackView
+  atual: LearnerTrackItemView | null
+  readOnly?: boolean
+}) {
+  const unidades = track.units ?? []
+  const linhaDoItem = (item: LearnerTrackItemView, index: number) => {
+    const status = itemStatus(item)
+    const href = itemHref(item, fromTrack(track.id))
+    const agora = atual === item
+    return (
+      <li key={`${item.kind}:${item.id}`} className="kids-carta flex items-center gap-5 p-4">
+        <span
+          aria-hidden
+          className={`grid size-16 shrink-0 place-items-center rounded-full font-black text-2xl ${item.done ? 'bg-(--sz-yellow) text-[#7a4a00]' : agora ? 'bg-(--sz-action) text-white' : 'bg-[#d7dfeb] text-[#5f6d89]'}`}
+        >
+          {item.done ? (
+            <Check className="size-8" strokeWidth={3.5} />
+          ) : agora ? (
+            <Play className="size-8" fill="currentColor" />
+          ) : (
+            index + 1
+          )}
+        </span>
+        <span className="sz-display min-w-0 flex-1 text-2xl">
+          {item.title}
+          <LinhaDaBiblioteca item={item} />
+        </span>
+        {href ? (
+          <Link
+            href={href}
+            prefetch={false}
+            aria-label={`${status.action}: ${item.title}`}
+            className="fx-botao min-h-14 px-6 text-lg"
+            style={corDa(agora ? 'aprender' : 'inicio')}
+          >
+            {status.action}
+          </Link>
+        ) : null}
+      </li>
+    )
+  }
+  if (unidades.length === 0)
+    return (
+      <ol aria-label="Etapas da trilha" className="m-0 flex list-none flex-col gap-4 p-0">
+        {track.items.map(linhaDoItem)}
+      </ol>
+    )
+  // Marco B (B5): a lista por unidade, com o título, o andamento e o baú no fim de cada uma.
   return (
-    <ol aria-label="Etapas da trilha" className="m-0 flex list-none flex-col gap-4 p-0">
-      {track.items.map((item, index) => {
-        const status = itemStatus(item)
-        const href = itemHref(item, fromTrack(track.id))
-        const agora = atual === item
+    <div className="flex flex-col gap-8">
+      {unidades.map((unidade, ordem) => {
+        const ultima = ordem === unidades.length - 1
         return (
-          <li key={`${item.kind}:${item.id}`} className="kids-carta flex items-center gap-5 p-4">
-            <span
-              aria-hidden
-              className={`grid size-16 shrink-0 place-items-center rounded-full font-black text-2xl ${item.done ? 'bg-(--sz-yellow) text-[#7a4a00]' : agora ? 'bg-(--sz-action) text-white' : 'bg-[#d7dfeb] text-[#5f6d89]'}`}
+          <section
+            key={unidade.id}
+            aria-labelledby={`unidade-${unidade.id}`}
+            className="flex flex-col gap-4"
+          >
+            <div className="flex items-center gap-4">
+              <h3 id={`unidade-${unidade.id}`} className="flex min-w-0 flex-1 flex-col">
+                <span className="font-black text-(--sz-ink-muted) text-sm uppercase tracking-[0.06em]">
+                  {bandTrackUnitLine(ordem, unidades.length)} · {unidade.done} de {unidade.count}{' '}
+                  feitos
+                </span>
+                <span className="sz-display text-2xl">{unidade.title}</span>
+                {unidade.summary ? (
+                  <span className="font-bold text-(--sz-ink-muted) text-base">
+                    {unidade.summary}
+                  </span>
+                ) : null}
+              </h3>
+              <UnitAnimationThumb animation={unidade.animation} />
+            </div>
+            <ol
+              aria-label={`Etapas de ${unidade.title}`}
+              className="m-0 flex list-none flex-col gap-4 p-0"
             >
-              {item.done ? (
-                <Check className="size-8" strokeWidth={3.5} />
-              ) : agora ? (
-                <Play className="size-8" fill="currentColor" />
-              ) : (
-                index + 1
-              )}
-            </span>
-            <span className="sz-display min-w-0 flex-1 text-2xl">{item.title}</span>
-            {href ? (
-              <Link
-                href={href}
-                prefetch={false}
-                aria-label={`${status.action}: ${item.title}`}
-                className="fx-botao min-h-14 px-6 text-lg"
-                style={corDa(agora ? 'aprender' : 'inicio')}
-              >
-                {status.action}
-              </Link>
-            ) : null}
-          </li>
+              {track.items
+                .slice(unidade.start, unidade.start + unidade.count)
+                .map((item, k) => linhaDoItem(item, unidade.start + k))}
+            </ol>
+            <div className="kids-carta flex items-center gap-5 p-4">
+              <TrackChest
+                target={{
+                  trackId: track.id,
+                  trackName: track.name,
+                  unitId: unidade.id,
+                  unitTitle: unidade.title,
+                  last: ultima,
+                }}
+                chest={unidade.chest}
+                big={ultima}
+                readOnly={readOnly}
+              />
+            </div>
+          </section>
         )
       })}
-    </ol>
+    </div>
   )
 }

@@ -12,6 +12,8 @@ import {
   challengeGroups,
   itemHref,
   itemStatus,
+  libraryActivityHref,
+  libraryActivityStates,
   mainTrack,
   nextItem,
   trackAction,
@@ -193,5 +195,63 @@ describe('trilhas no Kids', () => {
     expect(alsoIn(view, curso('a', false, { done: 0, total: 1 }), 'jogos')).toEqual([
       'Trilha livre',
     ])
+  })
+})
+
+describe('a etapa biblioteca inteira (Marco B)', () => {
+  const LIB = '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d'
+  const A1 = '11111111-1111-4111-8111-111111111111'
+  const A2 = '22222222-2222-4222-8222-222222222222'
+  const A3 = '33333333-3333-4333-8333-333333333333'
+  const biblioteca = (feitas: number) =>
+    ({
+      kind: 'library',
+      id: LIB,
+      slug: null,
+      title: 'Regras de jogo',
+      subtitle: null,
+      coverImageUrl: null,
+      ageBand: 'construtor',
+      done: feitas === 3,
+      lessons: null,
+      activity: null,
+      library: {
+        libraryId: LIB,
+        activities: [A1, A2, A3].map((id, index) => ({
+          id,
+          title: `Atividade ${index + 1}`,
+          revisionId: id,
+          done: index < feitas,
+        })),
+        done: feitas,
+        total: 3,
+      },
+    }) satisfies LearnerTrackItemView
+
+  test('a etapa abre a lista dentro da trilha; sem a trilha de origem, não abre', () => {
+    expect(itemHref(biblioteca(0), fromTrack(TRACK))).toBe(`/trilhas/${TRACK}/biblioteca/${LIB}`)
+    expect(itemHref(biblioteca(0))).toBeNull()
+    expect(itemHref({ ...biblioteca(0), trackId: TRACK } as LearnerTrackItemView, 'desafio')).toBe(
+      `/trilhas/${TRACK}/biblioteca/${LIB}`,
+    )
+  })
+
+  test('a linha "12 atividades · 3 feitas" e o botão', () => {
+    expect(itemStatus(biblioteca(0))).toEqual({
+      line: 'Biblioteca · 3 atividades',
+      action: 'Começar',
+    })
+    expect(itemStatus(biblioteca(1))).toEqual({
+      line: 'Biblioteca · 3 atividades · 1 feita',
+      action: 'Continuar',
+    })
+    expect(itemStatus(biblioteca(3)).action).toBe('Revisar')
+  })
+
+  test('cada atividade: feita, a de agora e as que faltam; abre voltando para a trilha', () => {
+    expect(libraryActivityStates(biblioteca(1).library)).toEqual(['feita', 'agora', 'ainda-nao'])
+    expect(libraryActivityHref(TRACK, LIB, { id: A2, revisionId: 'r2' })).toBe(
+      `/bibliotecas/atividade/${A2}?revisao=r2&biblioteca=${LIB}&de=trilha-${TRACK}`,
+    )
   })
 })

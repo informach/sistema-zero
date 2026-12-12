@@ -1,5 +1,5 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
-import { ChevronRight, Gamepad2, type LucideIcon } from 'lucide-react'
+import { Gamepad2, type LucideIcon, Pointer } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { type BandVisual, tamanhoFx } from '@/lib/band-visual'
@@ -21,7 +21,7 @@ const ICONE_DOS_TRABALHOS: Partial<Record<CreativeToolId, LucideIcon>> = {
  * Uma galeria da criança, vestindo a COR da oficina — a mesma do card no Criar. No
  * desenho das telas-modelo (11/09/2026) a cor é um ladrilho SÓLIDO ao lado do título
  * (ícone na tinta da oficina, escura no âmbar do Pensa), os trabalhos são pílulas
- * cinza-claras com a seta, e o link do rodapé é o azul dos links.
+ * cinza-claras com a seta, e o link (com a mãozinha de entrar, Marco C, C2b) do rodapé é o azul dos links.
  */
 export function CreatorGalleryCard({
   id,
@@ -68,7 +68,7 @@ export function CreatorGalleryCard({
             )}
           >
             {linkLabel}
-            <ChevronRight className="size-5" strokeWidth={3} aria-hidden />
+            <Pointer className="size-5" strokeWidth={2.5} aria-hidden />
           </Link>
         ) : (
           <p className="mt-3 font-bold text-(--sz-ink-muted)">
@@ -100,7 +100,7 @@ export function CreatorGalleryCard({
           className="inline-flex min-h-8 w-fit items-center gap-1 font-extrabold text-[0.9375rem] text-primary hover:underline any-pointer-coarse:min-h-11"
         >
           {linkLabel}
-          <ChevronRight className="size-4" aria-hidden />
+          <Pointer className="size-4" aria-hidden />
         </Link>
       ) : (
         <p className="mt-3 text-sm text-muted-foreground">

@@ -188,19 +188,38 @@ async function rewardTracks(
   }
   return {
     band,
-    tracks: [...published, ...next].map((track) => ({
-      id: track.id,
-      ageBand: track.ageBand,
-      nextTrackId: track.nextTrackId,
-      items: track.items
-        .filter(
-          (item) =>
-            item.distribution === null ||
-            (item.distribution.learner !== 'parents' &&
-              courseServesSession(item.distribution, session)),
-        )
-        .map((item) => ({ kind: item.kind, id: item.id, challenge: item.challenge })),
-    })),
+    tracks: [...published, ...next].map((track) => {
+      const seen = new Set<string>()
+      return {
+        id: track.id,
+        ageBand: track.ageBand,
+        nextTrackId: track.nextTrackId,
+        items: track.items
+          .filter(
+            (item) =>
+              item.distribution === null ||
+              (item.distribution.learner !== 'parents' &&
+                courseServesSession(item.distribution, session)),
+          )
+          // A etapa biblioteca inteira (Marco B) conta como as atividades dela: a trilha está
+          // completa quando todas estão feitas (a mesma régua da tela) e cada uma rende o seu.
+          .flatMap((item): (TrackItemRef & { challenge: boolean })[] =>
+            item.kind === 'library'
+              ? (item.library?.activities ?? []).map((activity) => ({
+                  kind: 'activity',
+                  id: activity.id,
+                  challenge: item.challenge,
+                }))
+              : [{ kind: item.kind, id: item.id, challenge: item.challenge }],
+          )
+          .filter((item) => {
+            const key = `${item.kind}:${item.id}`
+            if (seen.has(key)) return false
+            seen.add(key)
+            return true
+          }),
+      }
+    }),
   }
 }
 

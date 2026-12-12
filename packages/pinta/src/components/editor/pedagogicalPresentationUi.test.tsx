@@ -87,7 +87,10 @@ test('Mais ferramentas não revela instrumento negado pela aula', async () => {
   const toolbar = within(screen.getByRole('toolbar', { name: COPY.a11y.tools }))
   fireEvent.click(toolbar.getByRole('button', { name: 'Mais ferramentas' }))
   expect(toolbar.queryByRole('button', { name: COPY.tools.line }) === null).toBe(true)
-  expect(toolbar.getByRole('button', { name: COPY.tools.pencil }).style.minHeight).toBe('56px')
+  // "Botões maiores" usa o toque da faixa que o host põe no <html> (56px sem host com faixa).
+  expect(toolbar.getByRole('button', { name: COPY.tools.pencil }).style.minHeight).toBe(
+    'var(--fx-toque, 56px)',
+  )
 })
 
 test('Desenhar começa uma obra vazia sem exigir nome, tema ou escolha técnica', async () => {

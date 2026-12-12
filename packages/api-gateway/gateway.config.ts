@@ -3346,6 +3346,18 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // O diário de testes do Inventor no acompanhamento (11/12/2026): só a sessão do responsável (a
+    // política Kids fecha `/members/parents/*` à criança; o Members confere `read_progress`).
+    {
+      id: 'members-guardian-lesson-investigations',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/investigations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Os pedidos do Mural do Explorador no Família (11/12/2026): só a sessão do responsável (a
     // política Kids fecha `/members/parents/*` à criança; o Members confere `manage_consents`).
     {
@@ -3416,6 +3428,22 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 1024,
+    },
+    // Marco B (B5): o baú no fim de uma unidade da trilha (só a criança; o Members confere a
+    // trilha, a unidade feita e o ledger, um por unidade e perfil). Abre junto os baús dos módulos
+    // dos cursos da unidade.
+    {
+      id: 'members-band-track-unit-chest-claim',
+      methods: ['POST'],
+      pathPattern: '/members/band-tracks/:id/units/:unitId/chest/claim',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+      // Pode abrir os baús de vários cursos antes de responder.
+      timeoutMs: 20_000,
     },
     {
       id: 'members-course-progress',
@@ -3786,6 +3814,41 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // O diário de testes do Inventor (11/12/2026): os testes da aula, um teste pelo id da tela e os
+    // recentes do perfil todo (Início e Meu espaço). Mesma política Kids dos registros da aula (o
+    // crachá da escola não alcança: a lista dele é fechada); o Members confere aula e perfil.
+    {
+      id: 'members-lesson-investigations-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/investigations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-lesson-investigation-put',
+      methods: ['PUT'],
+      pathPattern: '/members/lessons/:lessonId/investigations/:investigationId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      // A subida do aparelho manda os testes guardados um a um, de uma vez.
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-learner-investigations-recent',
+      methods: ['GET'],
+      pathPattern: '/members/learner-investigations/recent',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     // "Mostrar uma criação" no Mural do Explorador (11/12/2026): a criança pede para um adulto, e a
     // publicação do Estúdio confere o pedido aprovado e o fecha. A política Kids já deixa a criança

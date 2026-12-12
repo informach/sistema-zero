@@ -330,6 +330,7 @@ export const FAIXAS_TABS: readonly SectionTab[] = [
   { label: 'Faixas', href: '/admin/faixas' },
   { label: 'Referencial pedagógico', href: '/admin/faixas/guia' },
   { label: 'Matriz de trilhas', href: '/admin/faixas/matriz' },
+  { label: 'Atividades fora de trilha', href: '/admin/faixas/fora-de-trilha' },
   { label: 'Recursos das ferramentas', href: '/admin/faixas/recursos' },
   { label: 'Cobertura da BNCC', href: '/admin/faixas/cobertura' },
 ]

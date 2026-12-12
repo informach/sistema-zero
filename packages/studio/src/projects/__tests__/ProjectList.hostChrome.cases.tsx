@@ -296,8 +296,21 @@ describe('ProjectList × chrome do host', () => {
  * exportar e apagar e o "Abrir" seguem em todas as faixas.
  */
 describe('ProjectList × faixa', () => {
-  async function listaNaFaixa(band: AgeBand) {
-    await persistProject(createEmptyProject('01J00000000000000000000AAA', 'Nave'))
+  async function listaNaFaixa(band: AgeBand, versoes = 0) {
+    const projeto = createEmptyProject('01J00000000000000000000AAA', 'Nave')
+    await persistProject(
+      versoes > 0
+        ? {
+            ...projeto,
+            blockVersions: Array.from({ length: versoes }, (_, i) => ({
+              id: `v${i + 1}`,
+              name: `Versão ${i + 1}`,
+              createdAt: 1_765_000_000_000 + i,
+              blocksState: { blocks: { languageVersion: 0, blocks: [] } },
+            })),
+          }
+        : projeto,
+    )
     const view = render(
       <CreatorPresentationProvider value={creatorPedagogicalPresentation('studio', band)}>
         <ProjectList onOpenProject={() => {}} theme="light" />
@@ -338,7 +351,7 @@ describe('ProjectList × faixa', () => {
     expect(screen.getByText(/Atualizado em/)).toBeTruthy()
   })
 
-  it('Construtor: "Na sua faixa: Jogo 2D", a tabela de projetos e o "Ordenar" de sempre', async () => {
+  it('Construtor: "Na sua faixa: Jogo 2D", a tabela de projetos e o "Ordenar" como Escolha', async () => {
     const { container } = await listaNaFaixa('construtor')
     expect(screen.getByText('Na sua faixa: Jogo 2D')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Novo projeto' })).toBeTruthy()
@@ -347,7 +360,14 @@ describe('ProjectList × faixa', () => {
     expect(container.querySelector('.sz-tool-table__head') != null).toBe(true)
     expect(linha?.textContent).toContain('Mudou hoje')
     expect(screen.getByRole('button', { name: 'Abrir' })).toBeTruthy()
-    expect(screen.getByRole('combobox', { name: t('projects.sort') })).toBeTruthy()
+    // Sem lista nativa: a Escolha da faixa, com os dois botões.
+    expect(screen.queryByRole('combobox', { name: t('projects.sort') })).toBeNull()
+    const ordenar = screen.getByRole('group', { name: t('projects.sort') })
+    expect(ordenar.querySelectorAll('button[aria-pressed]')).toHaveLength(2)
+    // O "Abrir" é o secundário (a única cor é o começar).
+    expect(screen.getByRole('button', { name: 'Abrir' }).className).not.toContain(
+      'sz-tool-pill--primary',
+    )
   })
 
   it('Inventor: a lista do Construtor', async () => {
@@ -355,10 +375,64 @@ describe('ProjectList × faixa', () => {
     expect(container.querySelector('[data-sz-gallery-band="construtor"]') != null).toBe(true)
   })
 
-  it('Arquiteto: a galeria de sempre', async () => {
+  it('Arquiteto: a galeria de sempre com UM começo (sai o cartão "Novo projeto" da grade)', async () => {
     const { container } = await listaNaFaixa('arquiteto')
     expect(container.querySelector('.sz-tool-band-intro')).toBeNull()
     expect(screen.getByRole('button', { name: '+ Novo projeto' })).toBeTruthy()
-    expect(container.querySelector('.sz-tool-card--new') != null).toBe(true)
+    expect(container.querySelector('.sz-tool-card--new')).toBeNull()
+  })
+
+  it('Visionário: o portfólio, e o número de versões SÓ quando o projeto tem versões', async () => {
+    const { container } = await listaNaFaixa('visionario')
+    expect(
+      container.querySelector('.sz-project-card')?.closest('.sz-tool-grid--portfolio'),
+    ).toBeTruthy()
+    expect(container.querySelector('.sz-tool-card--new')).toBeNull()
+    expect(container.querySelector('.sz-tool-meta')).toBeNull()
+    expect(screen.queryByText(/Publicado/)).toBeNull()
+    cleanup()
+    dbs.clear()
+    await listaNaFaixa('visionario', 2)
+    expect(screen.getByText('2 versões')).toBeTruthy()
+    // Nenhuma ferramenta guarda a publicação na lista: o estado "Publicado" não é inventado.
+    expect(screen.queryByText(/Publicado/)).toBeNull()
+  })
+
+  it('Realizador: a tabela com o Tipo, e o "Ordenar" na linha dos filtros', async () => {
+    const { container } = await listaNaFaixa('realizador')
+    const linha = container.querySelector('.sz-project-card--row')
+    expect(linha?.closest('.sz-tool-table--tipo') != null).toBe(true)
+    const cabeca = container.querySelector('.sz-tool-table__head--tipo')
+    expect(cabeca?.textContent).toBe('NomeTipoMudou')
+    expect(linha?.textContent).toContain('JavaScript')
+    expect(screen.getByRole('group', { name: t('projects.sort') })).toBeTruthy()
+    expect(container.querySelector('.sz-tool-card--new')).toBeNull()
+  })
+
+  it('sem projetos: o estado vazio da faixa cita o único botão de começar', async () => {
+    const faisca = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('studio', 'faisca')}>
+        <ProjectList onOpenProject={() => {}} theme="light" />
+      </CreatorPresentationProvider>,
+    )
+    await waitFor(() => {
+      expect(screen.getByText('Toque em Criar um jogo e faça o primeiro!')).toBeTruthy()
+    })
+    // O Zappy fala uma vez só (o da abertura sai) e não há cartão "Novo projeto".
+    expect(faisca.container.querySelector('.sz-tool-band-intro__zappy')).toBeNull()
+    expect(faisca.container.querySelector('.sz-tool-empty--zappy')).toBeTruthy()
+    expect(faisca.container.querySelector('.sz-tool-card--new')).toBeNull()
+    cleanup()
+    const arquiteto = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('studio', 'arquiteto')}>
+        <ProjectList onOpenProject={() => {}} theme="light" />
+      </CreatorPresentationProvider>,
+    )
+    await waitFor(() => {
+      expect(screen.getByText('Use Novo projeto para começar.')).toBeTruthy()
+    })
+    expect(arquiteto.container.querySelector('.sz-tool-empty--zappy')).toBeNull()
+    expect(arquiteto.container.querySelector('.sz-tool-card--new')).toBeNull()
+    expect(screen.getAllByRole('button', { name: '+ Novo projeto' })).toHaveLength(1)
   })
 })
