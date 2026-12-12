@@ -148,6 +148,8 @@ jobs:
             .cache/private-objective-mission/**/sdk-header-diagnostic.json
             .cache/private-objective-mission/**/diagnostic-copy.json
             .cache/private-objective-mission/**/receipt.json
+            .cache/private-objective-mission/**/execution-report.json
+            .cache/private-objective-mission/**/grade-result.json
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 3

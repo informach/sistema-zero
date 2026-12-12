@@ -614,6 +614,7 @@ if (missionMode) {
         },
         beforeExecution: () => options.authorize(submitted, options.signal),
       })
+      await writeFile(path.join(output, 'execution-report.json'), JSON.stringify(executed, null, 2))
       executionRetired = owned.confirmed()
       runtimeStopped = executed.executions?.every((entry) => entry.report.stopped) === true
       assert(executionRetired && runtimeStopped)
@@ -641,8 +642,9 @@ if (missionMode) {
         return {}
       },
     })
+    await writeFile(path.join(output, 'grade-result.json'), JSON.stringify(result, null, 2))
     assert(!revokeMission && !syntaxMission, 'An invalid context returned a verdict')
-    assert.equal(result.passed, !wrongMission)
+    assert.equal(result.passed, !wrongMission, JSON.stringify(result.results))
     assert.equal(
       result.results.find((item) => item.checkId === 'function')?.passed,
       conceptMode || !wrongMission,
