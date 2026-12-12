@@ -51,6 +51,26 @@ test('a private reference never supplies the material the learner failed to use'
   ).toBe(false)
 })
 
+test('the two equally initialized memories can both be renamed consistently', () => {
+  const renamed: unknown = JSON.parse(
+    JSON.stringify(fixture.candidate)
+      .replaceAll('temChave', 'jaPegueiMeuDesenho')
+      .replaceAll('ganhou', 'termineiMeuJogo'),
+  )
+  const prepared = prepareStudioSectionObjectives(
+    checks(),
+    renamed,
+    fixture.initial,
+    fixture.references,
+  )
+  const observed = prepared.executionChecks[0]?.rule
+  if (observed?.type !== 'behavior' || observed.expect.target.kind !== 'value')
+    throw new Error('Expected bound observation')
+  expect(observed.expect.target.path).toBe('jaPegueiMeuDesenho')
+  expect(prepared.finish().passed).toBe(false)
+  expect(prepared.finish(new Map([['minha-chave-em-execucao', true]])).passed).toBe(true)
+})
+
 test('a not-yet-created 3D piece is missing evidence in the entry snapshot, while its real solution passes', async () => {
   const raw: unknown = await Bun.file(
     new URL(

@@ -79,6 +79,12 @@ async function revision(response: Response) {
 describe('manifest import through the authoring HTTP boundary', () => {
   test('missing registry preserves compatible private examples while replace explicitly removes them', async () => {
     const f = await setup(2)
+    const sourceStudio = f.document.blocks.find(
+      (block) => 'content' in block && block.content.kind === 'studio',
+    )
+    if (!sourceStudio || !('content' in sourceStudio) || sourceStudio.content.kind !== 'studio')
+      throw new Error('Expected source Studio')
+    delete sourceStudio.content.projectExamples
     expect((await f.apply(await revision(await f.preview()))).status).toBe(200)
     const draft = f.drafts.drafts.get(f.lessonId)
     const studio = draft?.document.blocks.find((block) => block.content.kind === 'studio')
