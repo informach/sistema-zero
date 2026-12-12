@@ -324,7 +324,12 @@ function service(
   log: string[],
   behavior: Partial<Record<ProfileMergePeer, PeerBehavior>> = {},
   allowed: (profileId: string) => boolean = () => true,
-  options: { previewWaitMs?: number; guardianAuthority?: GuardianAuthorizationRepository } = {},
+  options: Partial<
+    Pick<
+      ProfileMergeServiceDeps,
+      'previewWaitMs' | 'guardianAuthority' | 'clock' | 'monotonic' | 'provisionalWork'
+    >
+  > = {},
 ) {
   const repository = fakeRepository(log)
   const guardianAuthority: GuardianAuthorizationRepository = {
@@ -350,6 +355,99 @@ function service(
 }
 
 describe('o passo seguinte', () => {
+  test.each([
+    'authority',
+    'work',
+  ] as const)('a consulta lenta de %s consome o prazo factual original com UTC parado', async (phase) => {
+    let mono = 0,
+      batches = 0,
+      workReads = 0
+    const { merges, repository } = service([], {}, () => true, {
+      clock: () => now,
+      monotonic: () => mono,
+      provisionalWork: {
+        hasWork: async () => {
+          workReads++
+          mono += 100
+          return true
+        },
+      },
+      guardianAuthority: {
+        authorize: async () => {
+          throw new Error('Unexpected individual authority')
+        },
+        authorizeBatch: async (requests, at) => {
+          batches++
+          if (phase === 'authority') mono += 100
+          return requests.map((request) => ({
+            ...request,
+            allowed: true,
+            authorizationVersion: 1,
+            validUntil: new Date(at.getTime() + 100).toISOString(),
+          }))
+        },
+      },
+    })
+    repository.candidates = async (_actor, _profileId, deps) => {
+      await deps.organizes([S, F])
+      await deps.hasWork(S)
+      return []
+    }
+    await expect(merges.candidates(ACTOR, F)).rejects.toBeInstanceOf(
+      FamilyAuthorityUnavailableError,
+    )
+    expect(batches).toBe(1)
+    expect(workReads).toBe(phase === 'authority' ? 0 : 1)
+  })
+  test.each([
+    'wall',
+    'monotonic',
+    'backwards',
+  ] as const)('a listagem não entrega autoridade vencida nem revive após %s', async (mode) => {
+    let wall = now.getTime(),
+      mono = 0,
+      workReads = 0,
+      oldHasWork: (id: string) => Promise<boolean> = async () => {
+        throw new Error('Missing captured operation')
+      }
+    const { merges, repository } = service([], {}, () => true, {
+      clock: () => new Date(wall),
+      monotonic: () => mono,
+      provisionalWork: {
+        hasWork: async () => {
+          workReads++
+          return true
+        },
+      },
+      guardianAuthority: {
+        authorize: async () => {
+          throw new Error('Unexpected individual authority')
+        },
+        authorizeBatch: async (requests, at) =>
+          requests.map((request) => ({
+            ...request,
+            allowed: true,
+            authorizationVersion: 1,
+            validUntil: new Date(at.getTime() + 100).toISOString(),
+          })),
+      },
+    })
+    repository.candidates = async (_actor, _profileId, deps) => {
+      expect(await deps.organizes([S, F])).toEqual(new Set([S, F]))
+      oldHasWork = deps.hasWork
+      if (mode === 'wall') wall += 100
+      else if (mode === 'monotonic') mono += 100
+      else wall -= 1
+      return []
+    }
+    await expect(merges.candidates(ACTOR, F)).rejects.toBeInstanceOf(
+      FamilyAuthorityUnavailableError,
+    )
+    wall = now.getTime()
+    mono = 0
+    await expect(oldHasWork(S)).rejects.toBeInstanceOf(FamilyAuthorityUnavailableError)
+    expect(workReads).toBe(0)
+  })
   test('a listagem confere toda a guarda em um lote, sem uma autorização por perfil', async () => {
     let single = 0,
       batches = 0

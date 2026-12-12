@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import {
   GuardianAuthorizationDecisionSchema,
   GuardianAuthorizationRequestSchema,
@@ -78,6 +79,7 @@ export interface ProfileMergeServiceDeps {
   allowance: ProfileAllowanceGateway
   logger: Pick<Logger, 'warn' | 'error'>
   clock?: () => Date
+  monotonic?: () => number
   /** Até quantas junções uma volta do trabalhador leva. */
   batch?: number
   /**
@@ -253,10 +255,15 @@ export class ProfileMergeService {
   }
 
   /** Os pares que o adulto pode juntar a partir de um perfil (a página do filho). */
-  candidates(actor: ProfileMergeActor, profileId: string): Promise<ProfileMergeCandidate[]> {
-    return this.deps.repository.candidates(actor, profileId, {
+  async candidates(actor: ProfileMergeActor, profileId: string): Promise<ProfileMergeCandidate[]> {
+    const window = createAuthorityWindow({
+      clock: this.clock,
+      monotonic: this.deps.monotonic,
+      unavailable: () => new FamilyAuthorityUnavailableError(),
+    })
+    const result = await this.deps.repository.candidates(actor, profileId, {
       organizes: async (ids) => {
-        const now = this.clock(),
+        const now = window.current(),
           requests = [...new Set(ids)].map((profileId) =>
             GuardianAuthorizationRequestSchema.parse({
               actor: { userId: actor.actorId, sessionId: actor.sessionId },
@@ -268,11 +275,14 @@ export class ProfileMergeService {
         if (requests.length > GUARDIAN_AUTHORIZATION_BATCH_MAX || !authorize)
           throw new FamilyAuthorityUnavailableError()
         const answers = await authorize.call(this.deps.guardianAuthority, requests, now)
+        window.current()
         if (!Array.isArray(answers) || answers.length !== requests.length)
           throw new FamilyAuthorityUnavailableError()
         const allowed = new Set<string>()
         for (const [index, raw] of answers.entries()) {
-          const answer = GuardianAuthorizationDecisionSchema.parse(raw),
+          const parsed = GuardianAuthorizationDecisionSchema.safeParse(raw)
+          if (!parsed.success) throw new FamilyAuthorityUnavailableError()
+          const answer = parsed.data,
             request = requests[index],
             deadline = Date.parse(answer.validUntil)
           if (
@@ -284,12 +294,23 @@ export class ProfileMergeService {
             deadline > now.getTime() + 2000
           )
             throw new FamilyAuthorityUnavailableError()
-          if (answer.allowed && deadline > this.clock().getTime()) allowed.add(answer.profileId)
+          if (answer.allowed) {
+            window.narrow(answer.validUntil)
+            window.current()
+            allowed.add(answer.profileId)
+          }
         }
         return allowed
       },
-      hasWork: (id) => this.deps.provisionalWork.hasWork(id),
+      hasWork: async (id) => {
+        window.current()
+        const work = await this.deps.provisionalWork.hasWork(id)
+        window.current()
+        return work
+      },
     })
+    window.current()
+    return result
   }
 
   /**

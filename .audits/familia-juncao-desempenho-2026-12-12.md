@@ -157,3 +157,19 @@ histórico com20mil linhas manteve o índice, sem Sort/Seq Scan. Log qa-cce13de9
 A contagem caiu34→25; esta amostra entre máquinas não comprova redução de latência, e o p95
 observado não foi menor que na amostra anterior. F17 segue aberto para perfilamento e restantes
 verificações da origem/hasWork, janela original e validação de desempenho no ambiente.
+
+## Janela da listagem: correção de integridade separada do desempenho
+A listagem descartava validUntil após montar o conjunto de perfis permitidos. O restante do
+SQL/consulta de trabalho podia terminar depois do prazo e ainda devolver o resultado.
+RED em três relógios controlados confirmou resolução indevida após prazo civil, tempo físico
+com UTC parado e recuo do relógio. A operação agora conserva createAuthorityWindow original,
+limitada a2s desde o começo e estreitada pelos prazos factuais das decisões permitidas.
+Confere antes/depois do produtor e da consulta de trabalho, e novamente antes da resposta.
+Expiração/recuo é terminal; nenhuma consulta seguinte nem retorno ao relógio anterior revive
+essa operação. Não se cria um novo prazo nem se reautoriza implicitamente para terminar a lista.
+Contrato inválido da fonte vira indisponibilidade, sem transformar isso em erro do usuário.
+
+23testes78asserções passaram: casos de prazo, fonte lenta, trabalho lento, não reviver e
+regressões do coordenador, sem espera real. As consultas SQL/filtragem não foram alteradas;
+ainda resta levar a disciplina de budget a consultas longas e agrupar a guarda adicional.
+Os custos da listagem e a execução PostgreSQL desta árvore ainda aguardam o próximo CI.
