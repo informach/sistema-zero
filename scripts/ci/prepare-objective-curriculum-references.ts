@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { projetoDeBlocosDoCurso } from '../../docs/aulas-interativas-tecnico/qa/corre-dino-etapas'
+import type { Block } from '../../docs/aulas-interativas-tecnico/qa/corre-dino-projetos-qa'
 import {
   aulasDino,
   gerarManifestoDino,
@@ -78,4 +79,29 @@ const publishedNave = Object.fromEntries(
     }),
   ]),
 )
+// The live introductory exercise explicitly asks to change the star speed to 6.
+// It is a separate editorial checkpoint, not the end of day 1.
+const training = structuredClone(publishedNavePrograms()[1])
+assert(training)
+let trainingChanges = 0
+const trainingStep = (block: Block) => {
+  if (block.type === 'sz_g2d_starfield') {
+    const value = block.inputs?.SPEED?.block ?? block.inputs?.SPEED?.shadow
+    assert(value?.type === 'sz_val_number' && value.fields)
+    value.fields.NUM = 6
+    trainingChanges++
+  }
+  for (const input of Object.values(block.inputs ?? {})) {
+    if (input.block) trainingStep(input.block)
+    if (input.shadow) trainingStep(input.shadow)
+  }
+  if (block.next) trainingStep(block.next.block)
+}
+for (const block of training.blocksState.blocks.blocks) trainingStep(block)
+assert.equal(trainingChanges, 1)
+publishedNave['onde-fica-cada-coisa'] = projetoDeBlocosDoCurso(training, {
+  id: 'objective-reference-nave-treino',
+  name: 'Referência privada da edição publicada — Treino Nave',
+  blockIdPrefix: 'nave-published-training',
+})
 await writeFile(resolve(target, 'published-nave-projects.json'), JSON.stringify(publishedNave))

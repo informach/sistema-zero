@@ -101,7 +101,7 @@ async function registryFor(
     }
   } else {
     assert(/^dia-[1-5]$/.test(lesson) || lesson === 'onde-fica-cada-coisa')
-    project = naveProjects[lesson === 'onde-fica-cada-coisa' ? 'dia-1' : lesson]
+    project = naveProjects[lesson]
   }
   assert(project, 'A known official editorial program is required')
   const hash = createHash('sha256').update(`${course}/${lesson}/objective-private-v1`).digest('hex')
