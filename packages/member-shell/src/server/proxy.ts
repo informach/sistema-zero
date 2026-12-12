@@ -1,3 +1,4 @@
+import { OWNED_LEARNING_PROFILE_HEADER } from '@sistemazero/core/learning-identity'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
 import { decodeJwt } from 'jose'
 import { type NextRequest, NextResponse } from 'next/server'
@@ -5,6 +6,7 @@ import { expireCookieOptions, type SessionCookieNames } from '../lib/cookies'
 import { isSameOriginRequest, requiresOriginCheck } from '../lib/csrf'
 import { isProd } from '../lib/env'
 import { kidsBffRouteSkipsSessionProof, kidsMayUseBff } from '../lib/kids-bff-policy'
+import { learningProfileSelectionFromRequest } from '../lib/learning-profile-selection'
 import {
   decodePaletteCookie,
   encodePaletteCookie,
@@ -16,6 +18,7 @@ import { refreshTokens } from './refresh'
 import { hasLiveStudyDevice } from './study-device-probe'
 
 export interface MemberProxyConfig {
+  learningProfileSelection?: true
   kidsAccess?: boolean
   /** Nomes dos cookies de sessão do app (mesmos do `createShell`). */
   cookies: SessionCookieNames
@@ -89,6 +92,18 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
       )
     }
 
+    if (cfg.learningProfileSelection) {
+      const selected = learningProfileSelectionFromRequest(req)
+      if (selected.state === 'invalid')
+        return NextResponse.json({ error: { code: 'INVALID_LEARNING_PROFILE' } }, { status: 400 })
+      if (selected.profileId === null) req.headers.delete(OWNED_LEARNING_PROFILE_HEADER)
+      else req.headers.set(OWNED_LEARNING_PROFILE_HEADER, selected.profileId)
+    }
+    const next = () =>
+      cfg.learningProfileSelection
+        ? NextResponse.next({ request: { headers: req.headers } })
+        : NextResponse.next()
+
     const isPublic = (cfg.publicPaths ?? []).some(
       (p) => pathname === p || pathname.startsWith(`${p}/`),
     )
@@ -105,7 +120,7 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
         (req.cookies.get(refreshCookie)?.value || req.cookies.get(accessCookie)?.value)
       )
     )
-      return NextResponse.next()
+      return next()
 
     const refresh = req.cookies.get(refreshCookie)?.value
     if (!refresh && !isApi) return redirectWithoutSession(req)
@@ -114,20 +129,20 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
     // O token VÁLIDO após esta etapa (do cookie ou recém-rotacionado) — alimenta o
     // gate de perfil abaixo.
     let validAccess = currentAccess
-    let response = NextResponse.next()
+    let response = next()
 
     // Access expirado → rotaciona AQUI (single-flight em globalThis, compartilhado
     // com o BFF — bundles separados, mesmo processo). Propaga a prova de origem
     // (rate limit por IP + auditoria do auth enxergam o aluno, não o host).
     if (isAccessExpired(currentAccess)) {
-      if (!refresh) return NextResponse.next()
+      if (!refresh) return next()
       const result = await refreshTokens(refresh, forwardHeadersFrom(req))
       if (result === 'invalid') {
         // Sessão morta (refresh rejeitado) → limpa e manda logar de novo. A limpeza
         // usa `set('', maxAge: 0)` com os atributos da escrita — `delete()` pelado
         // (sem `Secure`) é REJEITADO pelo browser p/ `__Host-*` em prod e os cookies
         // mortos sobreviveriam (loop /login ⇄ / até expirarem).
-        const res = isApi ? NextResponse.next() : await redirectWithoutSession(req)
+        const res = isApi ? next() : await redirectWithoutSession(req)
         if (isApi) {
           req.cookies.delete(accessCookie)
           req.cookies.delete(refreshCookie)
@@ -139,7 +154,7 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
         return isApi ? nextResponseWithCookies(req, res) : res
       }
       // Gateway/rede fora: degrada (páginas usam fallbacks) em vez de deslogar.
-      if (result === 'unavailable') return NextResponse.next()
+      if (result === 'unavailable') return next()
 
       // Tokens novos: reescreve o cookie da REQUEST (o render já os enxerga via
       // `cookies()`) e grava na RESPONSE (o browser persiste).

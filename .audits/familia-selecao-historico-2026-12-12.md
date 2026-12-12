@@ -56,3 +56,22 @@ Qualificação obrigatória: conta própria/Owned/Kids/suporte separados, seleç
 troca de SID/perfil, refresh, outra aba, cancelamento e ACK tardio, acesso independente da licença,
 catálogo, aula, progresso, criações, rascunhos, download/exportação e histórico após o corte.
 Esta auditoria não declara a interface concluída nem implantação em staging.
+
+Continuação: 3b2cd62a3d centralizou a janela física de leitura entre rascunhos e ferramentas.
+O relógio monotônico é capturado antes do RPC e segue pelo recibo privado até a assinatura;
+relógio UTC parado ou adiantado não prolonga sessão nem fonte curta. Os bytes já aceitos mantêm
+seu prazo próprio e exigem confirmação nova. Prova local: 49 testes/409 asserções. QA cloud
+48973568946 aprovou os 19 grupos, incluindo PostgreSQL16/18, tipos e interface.
+
+7104d480c3 liga a intenção HTTP nativa ao produtor real de titularidade, com captura nominal
+e proveniência original. A conta autenticada continua D e o sujeito físico continua P; não há
+sessão Kids, prévia administrativa ou matrícula inventada. A prova unitária usa produtores Core
+reais sobre respostas Auth sintéticas; a integração HTTP Auth completa desta seleção ainda falta.
+Foram 57 testes/258 asserções locais; QA48974165506 aprovou os 19 grupos.
+
+A borda agora tem configuração explícita para normalizar a seleção por URL da página ou pelo
+documento da API. O gateway exige capacidade explícita do método, SID nas mutações e recusa
+ausência do contexto de request. Cabeçalhos extras do caller não podem substituir a seleção.
+Esta configuração AINDA NÃO foi ligada no Família: faltam consumidores, layout, links, caches
+e filas. O protocolo antigo de rascunhos continua exclusivo da conta e recusa seleção P; essa
+recusa protege a integridade, mas não conclui a continuidade dos rascunhos históricos.

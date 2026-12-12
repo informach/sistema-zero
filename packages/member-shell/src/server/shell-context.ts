@@ -17,6 +17,7 @@ import { createSessionModule } from './session'
 import { createStudyAccessClient } from './study-access'
 
 export interface ShellConfig {
+  learningProfileSelection?: true
   /**
    * Base dos cookies de sessão (`sz_member` no community, `sz_kids` no kids) —
    * compile-time por app: cookies não escopam por porta em dev e os dois apps
@@ -52,7 +53,10 @@ export function createShellContext(cfg: ShellConfig) {
   const cookies = sessionCookieNames(cfg.cookieBase, prod)
   const paletteCookie = paletteCookieName(cfg.cookieBase, prod)
   const session = createSessionModule(cookies, paletteCookie, cfg.audience)
-  const gateway = createGatewayModule(session, { app: cfg.app })
+  const gateway = createGatewayModule(session, {
+    app: cfg.app,
+    learningProfileSelection: cfg.learningProfileSelection,
+  })
   const study = createStudyAccessClient(cfg.cookieBase, gateway)
   // Lote K (Sistema Zero Escola): o tablet da escola, com cookies próprios fora da sessão do app.
   // Só o Kids reexporta as rotas (`/api/escola/*`); nos outros apps elas nem existem.

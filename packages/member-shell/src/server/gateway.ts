@@ -1,4 +1,6 @@
 import 'server-only'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { OWNED_LEARNING_PROFILE_HEADER } from '@sistemazero/core/learning-identity'
 import { canonicalHmacMessage, type RegularSessionApp, signHmac } from '@sistemazero/core/security'
 import { decodeJwt } from 'jose'
 import { headers } from 'next/headers'
@@ -26,6 +28,8 @@ export interface GatewayResponse<T = unknown> {
 }
 
 export interface CallOpts {
+  /** Only native methods whose producer verifies current ownership may consume profile intent. */
+  learningProfile?: true
   signal?: AbortSignal
   method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
   body?: unknown
@@ -194,6 +198,9 @@ export async function bearerGatewayFetch<T = unknown>(
  */
 export interface GatewayModuleOptions {
   app?: RegularSessionApp
+  /** Enable only in the Family composition after its proxy normalizes per-document intent. */
+  learningProfileSelection?: true
+  requestHeaders?: () => Promise<Pick<Headers, 'get'>>
 }
 
 /** O access vence em até 30 s (ou não tem `exp`): renovar antes de mandar uma prova. */
@@ -207,6 +214,8 @@ function accessNearExpiry(token: string): boolean {
 }
 
 export function createGatewayModule(session: SessionModule, options: GatewayModuleOptions = {}) {
+  const learningProfileSelection = options.learningProfileSelection,
+    requestHeaders = options.requestHeaders ?? headers
   // O Kids abre a sessão do responsável pelo `platform`; o app da sessão regular só vale fora dele.
   const loginContext = (): Record<string, string> =>
     session.audience === 'kids' ? { platform: 'kids' } : options.app ? { app: options.app } : {}
@@ -218,6 +227,8 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
     readOnly = false,
     signedConsumer = false,
   ): Promise<Response> {
+    if (opts.headers && new Headers(opts.headers).has(OWNED_LEARNING_PROFILE_HEADER))
+      return Response.json({ error: { code: 'INVALID_LEARNING_PROFILE' } }, { status: 400 })
     if (session.audience === 'adult') {
       const verdict = access ? await session.verifyAccessTokenLocally(access) : null
       if (!verdict?.ok)
@@ -230,6 +241,45 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
           },
           { status: verdict && !verdict.ok && verdict.unavailable ? 503 : 401 },
         )
+      if (learningProfileSelection) {
+        let incoming: Pick<Headers, 'get'>
+        try {
+          incoming = await requestHeaders()
+        } catch {
+          return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+        }
+        const intent = incoming.get(OWNED_LEARNING_PROFILE_HEADER)
+        if (intent !== null) {
+          const selected = IdentityUuidSchema.safeParse(intent)
+          if (!selected.success)
+            return Response.json({ error: { code: 'INVALID_LEARNING_PROFILE' } }, { status: 400 })
+          const user = verdict.user
+          if (
+            opts.learningProfile !== true ||
+            user.status !== 'active' ||
+            !user.regularSessionId ||
+            user.kids ||
+            user.activeProfile ||
+            user.act ||
+            (user.app && user.app !== 'familia')
+          )
+            return Response.json(
+              { error: { code: 'LEARNING_PROFILE_UNSUPPORTED' } },
+              { status: 403 },
+            )
+          const expected = incoming.get('x-sz-session'),
+            writes = opts.method !== undefined && opts.method !== 'GET'
+          if (
+            (expected !== null && expected !== user.regularSessionId) ||
+            (writes && expected !== user.regularSessionId)
+          )
+            return Response.json({ error: { code: 'SESSION_CHANGED' } }, { status: 409 })
+          opts = {
+            ...opts,
+            headers: { ...opts.headers, [OWNED_LEARNING_PROFILE_HEADER]: selected.data },
+          }
+        }
+      }
     }
     if (session.audience === 'kids') {
       // ⚠️ Só a verificação LOCAL: o Gateway introspecta no Auth TODA chamada de sessão Kids
