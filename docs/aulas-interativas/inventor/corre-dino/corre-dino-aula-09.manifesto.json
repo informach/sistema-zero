@@ -60,9 +60,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "contact"
-            ],
+            "goals": ["contact"],
             "goalCopy": {
               "contact": {
                 "label": "BATEU com os desenhos ainda separados",
@@ -140,10 +138,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "screen-only",
-              "clean-track"
-            ],
+            "goals": ["screen-only", "clean-track"],
             "goalCopy": {
               "screen-only": {
                 "label": "Só voltando para a tela de início, os cactos ficaram na pista",
@@ -202,9 +197,7 @@
                 "label": "Retirar o desenho do Dino."
               }
             ],
-            "correctChoiceIds": [
-              "b"
-            ],
+            "correctChoiceIds": ["b"],
             "explanation": "Cada regra fica onde foi montada. A condição do quadro não envolve automaticamente outro relógio."
           },
           {
@@ -224,9 +217,7 @@
                 "label": "Um som dentro de Ao iniciar."
               }
             ],
-            "correctChoiceIds": [
-              "a"
-            ],
+            "correctChoiceIds": ["a"],
             "explanation": "Mudar o estado guarda o momento do jogo. O desenho da tela precisa de uma regra nesse estado."
           },
           {
@@ -246,9 +237,7 @@
                 "label": "Reiniciar o jogo."
               }
             ],
-            "correctChoiceIds": [
-              "c"
-            ],
+            "correctChoiceIds": ["c"],
             "explanation": "Reiniciar repete a preparação e refaz o grupo. Trocar o estado sozinho conserva os objetos anteriores."
           }
         ]
@@ -273,9 +262,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -1879,20 +1866,13 @@
       "title": "Quando o jogo marca a batida?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue quando o jogo reconhece a batida entre o cacto e o Dino. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-contato",
-        "fala-contato",
-        "experiencia-contato"
-      ],
+      "blockKeys": ["video-contato", "fala-contato", "experiencia-contato"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-contato",
-          "experiencia-contato"
-        ]
+        "blockIds": ["video-contato", "experiencia-contato"]
       }
     },
     {
@@ -1900,18 +1880,13 @@
       "title": "Encerre a partida na batida",
       "intent": "application",
       "objective": "Agora faça a batida terminar a partida! Coloque a colisão entre o Dino e os cactos dentro do Se jogando, mudando o estado para fim. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-batida-acaba-partida",
-        "fala-batida-acaba-partida"
-      ],
+      "blockKeys": ["video-batida-acaba-partida", "fala-batida-acaba-partida"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-batida-acaba-partida"
-        ],
+        "blockIds": ["video-batida-acaba-partida"],
         "projectChecks": [
           {
             "id": "colisao",
@@ -1956,18 +1931,13 @@
       "title": "Mostre a tela de fim",
       "intent": "application",
       "objective": "Agora mostre a tela de fim! Acrescente mais um senão se ao Se de A cada quadro do jogo, para o estado fim, com a tela de fim dentro dele. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-mapa-do-jogo",
-        "fala-mapa-do-jogo"
-      ],
+      "blockKeys": ["video-mapa-do-jogo", "fala-mapa-do-jogo"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-mapa-do-jogo"
-        ],
+        "blockIds": ["video-mapa-do-jogo"],
         "projectChecks": [
           {
             "id": "tela-fim",
@@ -1998,18 +1968,13 @@
       "title": "Dê som e imagem à batida",
       "intent": "application",
       "objective": "Agora dê som e imagem à batida! Dentro da colisão, antes de mudar para fim, exploda o cacto, trema a tela em 8 e toque o som de derrota. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-batida-sentida",
-        "fala-batida-sentida"
-      ],
+      "blockKeys": ["video-batida-sentida", "fala-batida-sentida"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-batida-sentida"
-        ],
+        "blockIds": ["video-batida-sentida"],
         "projectChecks": [
           {
             "id": "explodir",
@@ -2066,20 +2031,13 @@
       "title": "Voltar ou começar tudo de novo?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que muda na partida nova em cada jeito de o toque recomeçar. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-trocar-nao-limpa",
-        "fala-trocar-nao-limpa",
-        "experiencia-restart"
-      ],
+      "blockKeys": ["video-trocar-nao-limpa", "fala-trocar-nao-limpa", "experiencia-restart"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-trocar-nao-limpa",
-          "experiencia-restart"
-        ]
+        "blockIds": ["video-trocar-nao-limpa", "experiencia-restart"]
       }
     },
     {
@@ -2087,18 +2045,13 @@
       "title": "Prepare uma nova partida",
       "intent": "application",
       "objective": "Agora prepare uma nova partida! No evento de qualquer tecla ou toque, acrescente um senão se fim com Reiniciar o jogo. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-caminho-de-volta",
-        "fala-caminho-de-volta"
-      ],
+      "blockKeys": ["video-caminho-de-volta", "fala-caminho-de-volta"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-caminho-de-volta"
-        ],
+        "blockIds": ["video-caminho-de-volta"],
         "projectChecks": [
           {
             "id": "reiniciar",
@@ -2154,18 +2107,13 @@
       "title": "Confira o que você construiu",
       "intent": "explanation",
       "objective": "Hora de lembrar o que você construiu! As perguntas falam do começo da partida, da batida e do recomeço. Depois de clicar em Responder!, leia as explicações: se alguma resposta não estiver certa, é só clicar em Tentar de novo! e responder outra vez. Quando acertar todas, clique em Próxima parte.",
-      "blockKeys": [
-        "fala-revisao",
-        "quiz"
-      ],
+      "blockKeys": ["fala-revisao", "quiz"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "quiz"
-        ]
+        "blockIds": ["quiz"]
       }
     },
     {
@@ -2173,20 +2121,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Jogue uma partida inteira, do começo ao recomeço, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "colisao",

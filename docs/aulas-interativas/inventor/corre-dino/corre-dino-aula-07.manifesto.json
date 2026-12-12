@@ -56,11 +56,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "outside",
-              "waiting",
-              "playing"
-            ],
+            "goals": ["outside", "waiting", "playing"],
             "goalCopy": {
               "outside": {
                 "label": "Sem a pergunta, os cactos nasceram antes de começar",
@@ -135,9 +131,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -1192,20 +1186,13 @@
       "title": "A partida já começou?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que muda quando o jogo pergunta se a partida já começou. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-condicao",
-        "fala-condicao",
-        "experiencia-condicao"
-      ],
+      "blockKeys": ["video-condicao", "fala-condicao", "experiencia-condicao"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-condicao",
-          "experiencia-condicao"
-        ]
+        "blockIds": ["video-condicao", "experiencia-condicao"]
       }
     },
     {
@@ -1213,18 +1200,13 @@
       "title": "Guarde em que momento o jogo está",
       "intent": "application",
       "objective": "Agora guarde em que momento o seu jogo está! Coloque Mudar o estado do jogo para inicio no fim de Ao iniciar. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-estado-inicio",
-        "fala-estado-inicio"
-      ],
+      "blockKeys": ["video-estado-inicio", "fala-estado-inicio"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-estado-inicio"
-        ],
+        "blockIds": ["video-estado-inicio"],
         "projectChecks": [
           {
             "id": "cena-inicial",
@@ -1246,18 +1228,13 @@
       "title": "Faça a partida esperar",
       "intent": "application",
       "objective": "Agora faça a partida esperar! Coloque as ações da partida num Se o estado do jogo é jogando, logo depois da floresta, e deixe o estado em inicio. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-embrulhar",
-        "fala-embrulhar"
-      ],
+      "blockKeys": ["video-embrulhar", "fala-embrulhar"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-embrulhar"
-        ],
+        "blockIds": ["video-embrulhar"],
         "projectChecks": [
           {
             "id": "proteger-gravidade",
@@ -1458,18 +1435,13 @@
       "title": "Faça o relógio esperar a partida",
       "intent": "application",
       "objective": "Agora faça o relógio esperar a partida! Coloque a criação dos cactos num Se jogando, dentro do relógio, e termine com inicio em Ao iniciar. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-relogio",
-        "fala-relogio"
-      ],
+      "blockKeys": ["video-relogio", "fala-relogio"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-relogio"
-        ],
+        "blockIds": ["video-relogio"],
         "projectChecks": [
           {
             "id": "proteger-relogio",
@@ -1528,20 +1500,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Confira as duas perguntas de jogando e o estado em inicio, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "cena-inicial",

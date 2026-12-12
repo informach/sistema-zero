@@ -70,12 +70,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "old-speed",
-              "base-limit",
-              "variation-limit",
-              "past-limit"
-            ],
+            "goals": ["old-speed", "base-limit", "variation-limit", "past-limit"],
             "goalCopy": {
               "old-speed": {
                 "label": "Os cactos que já nasceram guardaram o número deles",
@@ -184,9 +179,7 @@
                 "label": "Sim, a faixa sempre produz uma sequência em ordem."
               }
             ],
-            "correctChoiceIds": [
-              "b"
-            ],
+            "correctChoiceIds": ["b"],
             "explanation": "Sortear escolhe um valor da faixa a cada nascimento. O mesmo valor pode ser escolhido novamente."
           },
           {
@@ -206,9 +199,7 @@
                 "label": "-9 ou -10."
               }
             ],
-            "correctChoiceIds": [
-              "c"
-            ],
+            "correctChoiceIds": ["c"],
             "explanation": "O limite vale para a base. Depois dela, a conta ainda subtrai 0 ou 1."
           },
           {
@@ -228,9 +219,7 @@
                 "label": "Ele é retirado do grupo."
               }
             ],
-            "correctChoiceIds": [
-              "a"
-            ],
+            "correctChoiceIds": ["a"],
             "explanation": "O bloco que cria os cactos lê a base na hora em que cada cacto nasce. Essa leitura dá um número ao cacto novo; os cactos antigos não mudam."
           }
         ]
@@ -255,9 +244,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -2909,10 +2896,7 @@
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-o-que-o-freio-segura",
-          "experiencia-aceleracao"
-        ]
+        "blockIds": ["video-o-que-o-freio-segura", "experiencia-aceleracao"]
       }
     },
     {
@@ -2920,18 +2904,13 @@
       "title": "Guarde a velocidade base",
       "intent": "application",
       "objective": "Agora guarde a velocidade base numa variável! Crie velocidade com -5 em Ao iniciar e use o valor dela na conta do vx dos cactos. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-numero-que-manda",
-        "fala-numero-que-manda"
-      ],
+      "blockKeys": ["video-numero-que-manda", "fala-numero-que-manda"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-numero-que-manda"
-        ],
+        "blockIds": ["video-numero-que-manda"],
         "projectChecks": [
           {
             "id": "velocidade-inicial",
@@ -3047,18 +3026,13 @@
       "title": "Prepare o relógio da dificuldade",
       "intent": "application",
       "objective": "Agora prepare o relógio da dificuldade! Crie um relógio de 5 segundos com um Se jogando, separado dos outros dois. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-relogio-da-dificuldade",
-        "fala-relogio-da-dificuldade"
-      ],
+      "blockKeys": ["video-relogio-da-dificuldade", "fala-relogio-da-dificuldade"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-relogio-da-dificuldade"
-        ],
+        "blockIds": ["video-relogio-da-dificuldade"],
         "projectChecks": [
           {
             "id": "relogio-dificuldade",
@@ -3099,18 +3073,13 @@
       "title": "Diminua a base até o limite",
       "intent": "application",
       "objective": "Agora faça a corrida acelerar até um limite! No relógio de 5 segundos, some -1 em velocidade só enquanto a base for maior que -9. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-acelerador-e-freio",
-        "fala-acelerador-e-freio"
-      ],
+      "blockKeys": ["video-acelerador-e-freio", "fala-acelerador-e-freio"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-acelerador-e-freio"
-        ],
+        "blockIds": ["video-acelerador-e-freio"],
         "projectChecks": [
           {
             "id": "acelerar-com-limite",
@@ -3198,18 +3167,13 @@
       "title": "Complete a descrição dos controles",
       "intent": "application",
       "objective": "Agora complete a descrição do seu jogo! Troque a descrição pela frase Corra com o dino e pule os cactos com espaço, seta pra cima ou tocando na tela, sem ponto no fim. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-descricao-completa",
-        "fala-descricao-completa"
-      ],
+      "blockKeys": ["video-descricao-completa", "fala-descricao-completa"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-descricao-completa"
-        ],
+        "blockIds": ["video-descricao-completa"],
         "projectChecks": [
           {
             "id": "descricao-completa",
@@ -3234,28 +3198,10 @@
                       "evite",
                       "evitar"
                     ],
-                    [
-                      "cacto",
-                      "cactos",
-                      "obstáculo",
-                      "obstáculos"
-                    ],
-                    [
-                      "espaço",
-                      "space",
-                      "spacebar"
-                    ],
-                    [
-                      "cima",
-                      "seta superior",
-                      "arrowup"
-                    ],
-                    [
-                      "toque",
-                      "tocar",
-                      "tocando",
-                      "toques"
-                    ]
+                    ["cacto", "cactos", "obstáculo", "obstáculos"],
+                    ["espaço", "space", "spacebar"],
+                    ["cima", "seta superior", "arrowup"],
+                    ["toque", "tocar", "tocando", "toques"]
                   ]
                 }
               }
@@ -3269,18 +3215,13 @@
       "title": "Confira o que você construiu",
       "intent": "explanation",
       "objective": "Hora de lembrar o que você construiu! As perguntas falam dos sorteios e da dificuldade da corrida. Depois de clicar em Responder!, leia as explicações: se alguma resposta não estiver certa, é só clicar em Tentar de novo! e responder outra vez. Quando acertar todas, clique em Próxima parte.",
-      "blockKeys": [
-        "fala-revisao",
-        "quiz"
-      ],
+      "blockKeys": ["fala-revisao", "quiz"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "quiz"
-        ]
+        "blockIds": ["quiz"]
       }
     },
     {
@@ -3288,20 +3229,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu Corre, Dino! Teste a corrida inteira, clique em Verificar projeto e depois em Enviar meu projeto, confirmando em Enviar. Se quiser, mostre o seu jogo no Mural e, por último, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "velocidade-inicial",
@@ -3618,28 +3552,10 @@
                       "evite",
                       "evitar"
                     ],
-                    [
-                      "cacto",
-                      "cactos",
-                      "obstáculo",
-                      "obstáculos"
-                    ],
-                    [
-                      "espaço",
-                      "space",
-                      "spacebar"
-                    ],
-                    [
-                      "cima",
-                      "seta superior",
-                      "arrowup"
-                    ],
-                    [
-                      "toque",
-                      "tocar",
-                      "tocando",
-                      "toques"
-                    ]
+                    ["cacto", "cactos", "obstáculo", "obstáculos"],
+                    ["espaço", "space", "spacebar"],
+                    ["cima", "seta superior", "arrowup"],
+                    ["toque", "tocar", "tocando", "toques"]
                   ]
                 }
               }

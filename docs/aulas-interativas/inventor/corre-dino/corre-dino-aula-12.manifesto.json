@@ -56,11 +56,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "positions",
-              "repeat",
-              "velocities"
-            ],
+            "goals": ["positions", "repeat", "velocities"],
             "goalCopy": {
               "positions": {
                 "label": "Cada sorteio pode dar um lugar diferente",
@@ -128,12 +124,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "colder",
-              "greater",
-              "stops",
-              "silent"
-            ],
+            "goals": ["colder", "greater", "stops", "silent"],
             "goalCopy": {
               "colder": {
                 "label": "Somar -1 leva o marcador uma casa para a esquerda: o número fica menor",
@@ -188,9 +179,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -2589,10 +2578,7 @@
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-sorteio-tira-na-hora",
-          "experiencia-random"
-        ]
+        "blockIds": ["video-sorteio-tira-na-hora", "experiencia-random"]
       }
     },
     {
@@ -2600,18 +2586,13 @@
       "title": "Sorteie onde cada cacto nasce",
       "intent": "application",
       "objective": "Agora sorteie onde cada cacto nasce! Troque o x 560 do bloco que cria os cactos por um número de 500 a 560. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-lugar-diferente",
-        "fala-lugar-diferente"
-      ],
+      "blockKeys": ["video-lugar-diferente", "fala-lugar-diferente"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-lugar-diferente"
-        ],
+        "blockIds": ["video-lugar-diferente"],
         "projectChecks": [
           {
             "id": "sortear-x",
@@ -2703,20 +2684,13 @@
       "title": "Qual número é maior?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue como os números negativos ficam na régua e qual deles é o maior. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-regua-negativos",
-        "fala-regua-negativos",
-        "experiencia-number-line"
-      ],
+      "blockKeys": ["video-regua-negativos", "fala-regua-negativos", "experiencia-number-line"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-regua-negativos",
-          "experiencia-number-line"
-        ]
+        "blockIds": ["video-regua-negativos", "experiencia-number-line"]
       }
     },
     {
@@ -2724,18 +2698,13 @@
       "title": "Sorteie uma variação na velocidade",
       "intent": "application",
       "objective": "Agora sorteie uma variação na velocidade! No vx do mesmo bloco, use a conta -5 menos um número de 0 a 1. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-velocidade-propria",
-        "fala-velocidade-propria"
-      ],
+      "blockKeys": ["video-velocidade-propria", "fala-velocidade-propria"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-velocidade-propria"
-        ],
+        "blockIds": ["video-velocidade-propria"],
         "projectChecks": [
           {
             "id": "sortear-x",
@@ -2841,20 +2810,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Jogue duas partidas e observe os cactos, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "sortear-x",

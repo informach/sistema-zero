@@ -74,10 +74,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "floating",
-              "landed"
-            ],
+            "goals": ["floating", "landed"],
             "goalCopy": {
               "floating": {
                 "label": "Sem gravidade, não parou de subir",
@@ -135,10 +132,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "first-height",
-              "other-height"
-            ],
+            "goals": ["first-height", "other-height"],
             "goalCopy": {
               "first-height": {
                 "label": "Um salto chegou ao chão",
@@ -197,9 +191,7 @@
                 "label": "Aumentar a largura da tela."
               }
             ],
-            "correctChoiceIds": [
-              "b"
-            ],
+            "correctChoiceIds": ["b"],
             "explanation": "Criar faz o Dino existir, nos bastidores. Desenhar mostra a imagem dele na tela; criar outro Dino não substitui o desenho."
           },
           {
@@ -219,9 +211,7 @@
                 "label": "A borda da tela."
               }
             ],
-            "correctChoiceIds": [
-              "a"
-            ],
+            "correctChoiceIds": ["a"],
             "explanation": "A gravidade muda o movimento vertical e traz o Dino de volta ao chão."
           },
           {
@@ -241,9 +231,7 @@
                 "label": "Duas alturas de salto."
               }
             ],
-            "correctChoiceIds": [
-              "c"
-            ],
+            "correctChoiceIds": ["c"],
             "explanation": "O impulso inicia o salto. A comparação muda esse valor e conserva a gravidade."
           }
         ]
@@ -268,9 +256,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_loops",
@@ -831,20 +817,13 @@
       "title": "O que traz o Dino de volta?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que acontece com o pulo do Dino com e sem gravidade. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-gravidade-modelo",
-        "fala-gravidade-modelo",
-        "experiencia-gravidade"
-      ],
+      "blockKeys": ["video-gravidade-modelo", "fala-gravidade-modelo", "experiencia-gravidade"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-gravidade-modelo",
-          "experiencia-gravidade"
-        ]
+        "blockIds": ["video-gravidade-modelo", "experiencia-gravidade"]
       }
     },
     {
@@ -852,18 +831,13 @@
       "title": "Deixe a gravidade pronta",
       "intent": "application",
       "objective": "Agora deixe a gravidade pronta no seu Dino! Coloque Aplicar a gravidade do mundo ao sprite depois da floresta e antes do desenho do Dino. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-aplicar-gravidade",
-        "fala-aplicar-gravidade"
-      ],
+      "blockKeys": ["video-aplicar-gravidade", "fala-aplicar-gravidade"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-aplicar-gravidade"
-        ],
+        "blockIds": ["video-aplicar-gravidade"],
         "projectChecks": [
           {
             "id": "floresta-antes-da-gravidade",
@@ -909,20 +883,13 @@
       "title": "Quanto o Dino sobe?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que o impulso muda no pulo do Dino. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-impulso-modelo",
-        "fala-impulso-modelo",
-        "experiencia-impulso"
-      ],
+      "blockKeys": ["video-impulso-modelo", "fala-impulso-modelo", "experiencia-impulso"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-impulso-modelo",
-          "experiencia-impulso"
-        ]
+        "blockIds": ["video-impulso-modelo", "experiencia-impulso"]
       }
     },
     {
@@ -930,18 +897,13 @@
       "title": "Dê os controles de pulo ao Dino",
       "intent": "application",
       "objective": "Agora dê os controles de pulo ao seu Dino! Coloque Controlar o dinossauro entre a gravidade e o desenho, com força do pulo 14, e teste espaço, seta para cima e um toque na parte de cima da tela. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-comando-de-pulo",
-        "fala-comando-de-pulo"
-      ],
+      "blockKeys": ["video-comando-de-pulo", "fala-comando-de-pulo"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-comando-de-pulo"
-        ],
+        "blockIds": ["video-comando-de-pulo"],
         "projectChecks": [
           {
             "id": "gravidade",
@@ -1001,18 +963,13 @@
       "title": "Confira o que você construiu",
       "intent": "explanation",
       "objective": "Hora de lembrar o que você construiu! As perguntas falam da tela e dos movimentos do seu Dino. Depois de clicar em Responder!, leia as explicações: se alguma resposta não estiver certa, é só clicar em Tentar de novo! e responder outra vez. Quando acertar todas, clique em Próxima parte.",
-      "blockKeys": [
-        "fala-revisao",
-        "quiz"
-      ],
+      "blockKeys": ["fala-revisao", "quiz"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "quiz"
-        ]
+        "blockIds": ["quiz"]
       }
     },
     {
@@ -1020,20 +977,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Teste os três controles de pulo, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "gravidade",

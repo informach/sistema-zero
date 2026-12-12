@@ -69,11 +69,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "stored",
-              "changed-hidden",
-              "shown"
-            ],
+            "goals": ["stored", "changed-hidden", "shown"],
             "goalCopy": {
               "stored": {
                 "label": "A caixa pontos guardou o número, e a tela continuou sem número",
@@ -236,9 +232,7 @@
                 "label": "0, porque é esse valor que ele recebeu."
               }
             ],
-            "correctChoiceIds": [
-              "c"
-            ],
+            "correctChoiceIds": ["c"],
             "explanation": "O placar precisa receber o valor da variável pontos para acompanhar a caixa pontos. Um número escrito fica sempre igual."
           },
           {
@@ -258,9 +252,7 @@
                 "label": "Em Ao iniciar."
               }
             ],
-            "correctChoiceIds": [
-              "a"
-            ],
+            "correctChoiceIds": ["a"],
             "explanation": "O relógio cuida do intervalo, e a pergunta jogando cuida da tela em que a soma acontece."
           },
           {
@@ -280,9 +272,7 @@
                 "label": "Porque o texto final contém a palavra pontos."
               }
             ],
-            "correctChoiceIds": [
-              "b"
-            ],
+            "correctChoiceIds": ["b"],
             "explanation": "Reiniciar repete Ao iniciar. O bloco que prepara a variável define o valor do começo da nova partida."
           }
         ]
@@ -307,9 +297,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -2409,10 +2397,7 @@
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-guardar-mudar-mostrar",
-          "experiencia-variavel"
-        ]
+        "blockIds": ["video-guardar-mudar-mostrar", "experiencia-variavel"]
       }
     },
     {
@@ -2420,18 +2405,13 @@
       "title": "Prepare os pontos em zero",
       "intent": "application",
       "objective": "Agora prepare os pontos do seu jogo! Crie a variável pontos com valor 0 no fim de Ao iniciar. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-caixinha-dos-pontos",
-        "fala-caixinha-dos-pontos"
-      ],
+      "blockKeys": ["video-caixinha-dos-pontos", "fala-caixinha-dos-pontos"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-caixinha-dos-pontos"
-        ],
+        "blockIds": ["video-caixinha-dos-pontos"],
         "projectChecks": [
           {
             "id": "pontos-zero",
@@ -2456,18 +2436,13 @@
       "title": "Mostre o número guardado",
       "intent": "application",
       "objective": "Agora mostre os pontos na tela! Coloque Mostrar placar no fim do Se jogando, lendo a variável pontos. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-numero-na-tela",
-        "fala-numero-na-tela"
-      ],
+      "blockKeys": ["video-numero-na-tela", "fala-numero-na-tela"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-numero-na-tela"
-        ],
+        "blockIds": ["video-numero-na-tela"],
         "projectChecks": [
           {
             "id": "mostrar-pontos",
@@ -2540,10 +2515,7 @@
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-quando-o-placar-cresce",
-          "experiencia-score"
-        ]
+        "blockIds": ["video-quando-o-placar-cresce", "experiencia-score"]
       }
     },
     {
@@ -2551,18 +2523,13 @@
       "title": "Some um ponto por segundo de partida",
       "intent": "application",
       "objective": "Agora some um ponto por segundo de partida! Crie um relógio só para os pontos, com um Se jogando e, dentro dele, Somar em variável pontos. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-relogio-dos-pontos",
-        "fala-relogio-dos-pontos"
-      ],
+      "blockKeys": ["video-relogio-dos-pontos", "fala-relogio-dos-pontos"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-relogio-dos-pontos"
-        ],
+        "blockIds": ["video-relogio-dos-pontos"],
         "projectChecks": [
           {
             "id": "relogio-pontos",
@@ -2622,18 +2589,13 @@
       "title": "Mostre os pontos na tela de fim",
       "intent": "application",
       "objective": "Agora mostre os pontos na tela de fim! Troque o subtítulo da tela de fim por um juntar texto com texto, valor de pontos e texto. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-frase-da-tela-de-fim",
-        "fala-frase-da-tela-de-fim"
-      ],
+      "blockKeys": ["video-frase-da-tela-de-fim", "fala-frase-da-tela-de-fim"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-frase-da-tela-de-fim"
-        ],
+        "blockIds": ["video-frase-da-tela-de-fim"],
         "projectChecks": [
           {
             "id": "frase-pontos",
@@ -2693,18 +2655,13 @@
       "title": "Confira o que você construiu",
       "intent": "explanation",
       "objective": "Hora de lembrar o que você construiu! As perguntas falam da variável pontos e do placar. Depois de clicar em Responder!, leia as explicações: se alguma resposta não estiver certa, é só clicar em Tentar de novo! e responder outra vez. Quando acertar todas, clique em Próxima parte.",
-      "blockKeys": [
-        "fala-revisao",
-        "quiz"
-      ],
+      "blockKeys": ["fala-revisao", "quiz"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "quiz"
-        ]
+        "blockIds": ["quiz"]
       }
     },
     {
@@ -2712,20 +2669,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Confira o placar na partida e na tela de fim, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "pontos-zero",

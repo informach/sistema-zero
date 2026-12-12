@@ -93,10 +93,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "every-frame",
-              "with-timer"
-            ],
+            "goals": ["every-frame", "with-timer"],
             "goalCopy": {
               "every-frame": {
                 "label": "Em todo quadro, os cactos nasceram colados",
@@ -154,11 +151,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "moves",
-              "left",
-              "stopped"
-            ],
+            "goals": ["moves", "left", "stopped"],
             "goalCopy": {
               "moves": {
                 "label": "Com um número positivo, o cacto foi para a direita",
@@ -227,9 +220,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -1047,20 +1038,13 @@
       "title": "Todo quadro ou de tempos em tempos?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que muda na fila de cactos com e sem uma espera entre eles. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-espaco-e-tempo",
-        "fala-espaco-e-tempo",
-        "experiencia-ritmo"
-      ],
+      "blockKeys": ["video-espaco-e-tempo", "fala-espaco-e-tempo", "experiencia-ritmo"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-espaco-e-tempo",
-          "experiencia-ritmo"
-        ]
+        "blockIds": ["video-espaco-e-tempo", "experiencia-ritmo"]
       }
     },
     {
@@ -1068,18 +1052,13 @@
       "title": "Prepare o grupo e o relógio",
       "intent": "application",
       "objective": "Agora prepare o grupo e o relógio dos cactos! Crie o grupo cactos em Ao iniciar e um relógio de 1.4 segundo, fora de A cada quadro do jogo. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-grupo-e-relogio",
-        "fala-grupo-e-relogio"
-      ],
+      "blockKeys": ["video-grupo-e-relogio", "fala-grupo-e-relogio"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-grupo-e-relogio"
-        ],
+        "blockIds": ["video-grupo-e-relogio"],
         "projectChecks": [
           {
             "id": "grupo",
@@ -1121,20 +1100,13 @@
       "title": "Para que lado anda o cacto?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que o número da velocidade faz com o cacto e com o x. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-numero-negativo",
-        "fala-numero-negativo",
-        "experiencia-velocidade"
-      ],
+      "blockKeys": ["video-numero-negativo", "fala-numero-negativo", "experiencia-velocidade"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-numero-negativo",
-          "experiencia-velocidade"
-        ]
+        "blockIds": ["video-numero-negativo", "experiencia-velocidade"]
       }
     },
     {
@@ -1142,18 +1114,13 @@
       "title": "Crie os cactos no relógio",
       "intent": "application",
       "objective": "Agora crie os cactos no relógio! Coloque No grupo criar obstáculo dentro do relógio, com x 560, vx -5 e tamanho 44. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-criar-cactos",
-        "fala-criar-cactos"
-      ],
+      "blockKeys": ["video-criar-cactos", "fala-criar-cactos"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-criar-cactos"
-        ],
+        "blockIds": ["video-criar-cactos"],
         "projectChecks": [
           {
             "id": "relogio",
@@ -1236,18 +1203,13 @@
       "title": "Mova e mostre o grupo de cactos",
       "intent": "application",
       "objective": "Agora faça os cactos aparecerem e andarem! Coloque Mover os sprites do grupo e Desenhar o grupo depois do desenho do Dino, a cada quadro. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-mover-e-desenhar",
-        "fala-mover-e-desenhar"
-      ],
+      "blockKeys": ["video-mover-e-desenhar", "fala-mover-e-desenhar"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-mover-e-desenhar"
-        ],
+        "blockIds": ["video-mover-e-desenhar"],
         "projectChecks": [
           {
             "id": "mover-grupo",
@@ -1298,20 +1260,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Espere os cactos entrarem, pule um deles, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "grupo",

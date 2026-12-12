@@ -82,11 +82,7 @@
             "freeExploration": true,
             "preset": {
               "id": "tres-caixas-som",
-              "areas": [
-                "start",
-                "loop",
-                "event"
-              ],
+              "areas": ["start", "loop", "event"],
               "cards": [
                 {
                   "id": "paint",
@@ -110,10 +106,7 @@
                 }
               ]
             },
-            "goals": [
-              "on-event",
-              "key-fires"
-            ],
+            "goals": ["on-event", "key-fires"],
             "goalCopy": {
               "on-event": {
                 "label": "Esperando a hora, sem a tecla, o som não apareceu",
@@ -159,11 +152,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "false-sound",
-              "silent-jump",
-              "every-jump"
-            ],
+            "goals": ["false-sound", "silent-jump", "every-jump"],
             "goalCopy": {
               "false-sound": {
                 "label": "Som sem pulo",
@@ -214,9 +203,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -859,20 +846,13 @@
       "title": "Uma vez, sempre ou na hora certa?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue em que momento o som do pulo aparece em cada jeito. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-area-que-espera",
-        "fala-area-que-espera",
-        "experiencia-tres-areas"
-      ],
+      "blockKeys": ["video-area-que-espera", "fala-area-que-espera", "experiencia-tres-areas"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-area-que-espera",
-          "experiencia-tres-areas"
-        ]
+        "blockIds": ["video-area-que-espera", "experiencia-tres-areas"]
       }
     },
     {
@@ -880,20 +860,13 @@
       "title": "Som na tecla ou no pulo?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue se o som do pulo deve ficar ligado à tecla ou ao pulo. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-dedo-e-pulo",
-        "fala-dedo-e-pulo",
-        "experiencia-dedo-e-pulo"
-      ],
+      "blockKeys": ["video-dedo-e-pulo", "fala-dedo-e-pulo", "experiencia-dedo-e-pulo"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-dedo-e-pulo",
-          "experiencia-dedo-e-pulo"
-        ]
+        "blockIds": ["video-dedo-e-pulo", "experiencia-dedo-e-pulo"]
       }
     },
     {
@@ -901,18 +874,13 @@
       "title": "Ligue o som ao pulo do Dino",
       "intent": "application",
       "objective": "Agora ligue o som ao pulo do seu Dino! Crie a área Quando acontecer e coloque um único Tocar efeito pulo dentro de Quando o sprite pular. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-som-no-pulo",
-        "fala-som-no-pulo"
-      ],
+      "blockKeys": ["video-som-no-pulo", "fala-som-no-pulo"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-som-no-pulo"
-        ],
+        "blockIds": ["video-som-no-pulo"],
         "projectChecks": [
           {
             "id": "som-pulo",
@@ -957,20 +925,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Teste um salto com cada controle, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "som-pulo",

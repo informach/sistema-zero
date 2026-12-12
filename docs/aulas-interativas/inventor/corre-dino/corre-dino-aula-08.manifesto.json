@@ -67,11 +67,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "missing-touch",
-              "start-key",
-              "start-tap"
-            ],
+            "goals": ["missing-touch", "start-key", "start-tap"],
             "goalCopy": {
               "missing-touch": {
                 "label": "Escutando só o Enter, o toque não começou a partida",
@@ -122,9 +118,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -1385,18 +1379,13 @@
       "title": "Desenhe a tela de início",
       "intent": "application",
       "objective": "Agora desenhe a tela de início do seu jogo! Acrescente um senão se inicio ao Se de A cada quadro do jogo, com o título e o convite para começar. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-menu",
-        "fala-menu"
-      ],
+      "blockKeys": ["video-menu", "fala-menu"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-menu"
-        ],
+        "blockIds": ["video-menu"],
         "projectChecks": [
           {
             "id": "menu",
@@ -1443,20 +1432,13 @@
       "title": "O que começa a partida?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que pode começar a partida em cada jeito de escutar. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-convite",
-        "fala-convite",
-        "experiencia-convite"
-      ],
+      "blockKeys": ["video-convite", "fala-convite", "experiencia-convite"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-convite",
-          "experiencia-convite"
-        ]
+        "blockIds": ["video-convite", "experiencia-convite"]
       }
     },
     {
@@ -1464,18 +1446,13 @@
       "title": "Ligue a entrada ao início da partida",
       "intent": "application",
       "objective": "Agora faça a partida começar! Crie o evento de qualquer tecla ou toque, com um Se inicio que muda o estado para jogando. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-entrada-ampla",
-        "fala-entrada-ampla"
-      ],
+      "blockKeys": ["video-entrada-ampla", "fala-entrada-ampla"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrada-ampla"
-        ],
+        "blockIds": ["video-entrada-ampla"],
         "projectChecks": [
           {
             "id": "entrada-menu",
@@ -1559,20 +1536,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Comece a partida por tecla e por toque, desde a abertura, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "cena-inicial",

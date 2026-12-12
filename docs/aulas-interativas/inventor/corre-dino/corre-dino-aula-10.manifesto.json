@@ -53,11 +53,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "contact",
-              "area-contrast",
-              "too-small"
-            ],
+            "goals": ["contact", "area-contrast", "too-small"],
             "goalCopy": {
               "contact": {
                 "label": "BATEU com os desenhos ainda separados",
@@ -132,9 +128,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -1964,20 +1958,13 @@
       "title": "E se a área mudar de tamanho?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que muda na batida quando a área do Dino muda de tamanho. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-caixa-decide",
-        "fala-caixa-decide",
-        "experiencia-hitbox"
-      ],
+      "blockKeys": ["video-caixa-decide", "fala-caixa-decide", "experiencia-hitbox"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-caixa-decide",
-          "experiencia-hitbox"
-        ]
+        "blockIds": ["video-caixa-decide", "experiencia-hitbox"]
       }
     },
     {
@@ -1985,18 +1972,13 @@
       "title": "Mostre a área no seu jogo",
       "intent": "application",
       "objective": "Agora mostre a área da batida no seu jogo! Coloque Mostrar a caixa de colisão do sprite logo depois do desenho do Dino. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-ligar-raio-x",
-        "fala-ligar-raio-x"
-      ],
+      "blockKeys": ["video-ligar-raio-x", "fala-ligar-raio-x"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-ligar-raio-x"
-        ],
+        "blockIds": ["video-ligar-raio-x"],
         "projectChecks": [
           {
             "id": "raio-x",
@@ -2019,18 +2001,13 @@
       "title": "Ajuste a área sem mudar o desenho",
       "intent": "application",
       "objective": "Agora ajuste a área da batida! Coloque Usar área de colisão no fim de Ao iniciar, com dino e 80%, sem mudar o tamanho 64 do desenho. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-ajustar-area",
-        "fala-ajustar-area"
-      ],
+      "blockKeys": ["video-ajustar-area", "fala-ajustar-area"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-ajustar-area"
-        ],
+        "blockIds": ["video-ajustar-area"],
         "projectChecks": [
           {
             "id": "colisao-area",
@@ -2097,18 +2074,13 @@
       "title": "Retire o contorno de teste",
       "intent": "application",
       "objective": "Agora retire o contorno de teste! Tire só Mostrar a caixa de colisão do sprite e deixe o ajuste da área em Ao iniciar. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-retirar-contorno",
-        "fala-retirar-contorno"
-      ],
+      "blockKeys": ["video-retirar-contorno", "fala-retirar-contorno"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-retirar-contorno"
-        ],
+        "blockIds": ["video-retirar-contorno"],
         "projectChecks": [
           {
             "id": "colisao-area",
@@ -2171,20 +2143,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Jogue até a batida e confira o recomeço, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "colisao-area",

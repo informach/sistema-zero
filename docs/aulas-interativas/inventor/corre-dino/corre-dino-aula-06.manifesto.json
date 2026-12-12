@@ -78,10 +78,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "invisible-stored",
-              "rule-removes"
-            ],
+            "goals": ["invisible-stored", "rule-removes"],
             "goalCopy": {
               "invisible-stored": {
                 "label": "O cacto saiu da tela e continuou no grupo",
@@ -140,9 +137,7 @@
                 "label": "Em Ao iniciar."
               }
             ],
-            "correctChoiceIds": [
-              "a"
-            ],
+            "correctChoiceIds": ["a"],
             "explanation": "O evento do Dino acompanha o salto, independentemente do controle usado. A tecla sozinha não representa todos os pulos."
           },
           {
@@ -162,9 +157,7 @@
                 "label": "Criar dentro de um relógio com intervalo."
               }
             ],
-            "correctChoiceIds": [
-              "c"
-            ],
+            "correctChoiceIds": ["c"],
             "explanation": "O relógio espera entre uma criação e outra. O desenho continua sendo atualizado em cada quadro."
           },
           {
@@ -184,9 +177,7 @@
                 "label": "Parar de desenhar o Dino."
               }
             ],
-            "correctChoiceIds": [
-              "b"
-            ],
+            "correctChoiceIds": ["b"],
             "explanation": "Limpar a tela prepara outra imagem. A regra do grupo retira os objetos antigos; sair da imagem sozinho não faz isso."
           }
         ]
@@ -211,9 +202,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_events",
@@ -1182,10 +1171,7 @@
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-visivel-guardado",
-          "experiencia-visivel-guardado"
-        ]
+        "blockIds": ["video-visivel-guardado", "experiencia-visivel-guardado"]
       }
     },
     {
@@ -1193,18 +1179,13 @@
       "title": "Retire do grupo quem já saiu",
       "intent": "application",
       "objective": "Agora tire do grupo os cactos que já saíram! Coloque Tirar do grupo quem sair da tela depois do desenho dos cactos e mantenha o relógio em 1.4. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-faxina",
-        "fala-faxina"
-      ],
+      "blockKeys": ["video-faxina", "fala-faxina"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-faxina"
-        ],
+        "blockIds": ["video-faxina"],
         "projectChecks": [
           {
             "id": "faxina",
@@ -1262,18 +1243,13 @@
       "title": "Confira o que você construiu",
       "intent": "explanation",
       "objective": "Hora de lembrar o que você construiu! As perguntas falam do som do pulo e dos cactos. Depois de clicar em Responder!, leia as explicações: se alguma resposta não estiver certa, é só clicar em Tentar de novo! e responder outra vez. Quando acertar todas, clique em Próxima parte.",
-      "blockKeys": [
-        "fala-revisao",
-        "quiz"
-      ],
+      "blockKeys": ["fala-revisao", "quiz"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "quiz"
-        ]
+        "blockIds": ["quiz"]
       }
     },
     {
@@ -1281,20 +1257,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Espere novos cactos passarem, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "faxina",

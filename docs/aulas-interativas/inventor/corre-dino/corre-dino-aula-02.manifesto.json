@@ -73,11 +73,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "frozen",
-              "trail",
-              "moving"
-            ],
+            "goals": ["frozen", "trail", "moving"],
             "goalCopy": {
               "frozen": {
                 "label": "Desenhando só no começo, a tela não mudou",
@@ -151,11 +147,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "front",
-              "covered",
-              "back-in-front"
-            ],
+            "goals": ["front", "covered", "back-in-front"],
             "goalCopy": {
               "front": {
                 "label": "Com o Dino desenhado por último, o Dino apareceu inteiro",
@@ -229,11 +221,7 @@
           "cenario": "corre-dino",
           "setup": {
             "freeExploration": true,
-            "goals": [
-              "heard-empty",
-              "says-goal",
-              "says-control"
-            ],
+            "goals": ["heard-empty", "says-goal", "says-control"],
             "goalCopy": {
               "heard-empty": {
                 "label": "Sem frase, a pessoa ouve só Imagem",
@@ -284,9 +272,7 @@
         "purpose": "submission",
         "chain": "corre-dino",
         "level": "iniciante-2d",
-        "allowedModes": [
-          "blocks"
-        ],
+        "allowedModes": ["blocks"],
         "allowLevelReveal": false,
         "allowBlocks": [
           "sz_frame_loops",
@@ -753,20 +739,13 @@
       "title": "Desenhar uma vez ou em todo quadro?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que a tela mostra em cada jeito de desenhar o Dino. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-quadros",
-        "fala-quadros",
-        "experiencia-laco"
-      ],
+      "blockKeys": ["video-quadros", "fala-quadros", "experiencia-laco"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-quadros",
-          "experiencia-laco"
-        ]
+        "blockIds": ["video-quadros", "experiencia-laco"]
       }
     },
     {
@@ -774,18 +753,13 @@
       "title": "Mostre o Dino a cada quadro",
       "intent": "application",
       "objective": "Agora faça o seu Dino aparecer! Coloque A cada quadro do jogo em Enquanto estiver rodando e, dentro dele, Desenhar o sprite dino. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-motor-e-dino",
-        "fala-motor-e-dino"
-      ],
+      "blockKeys": ["video-motor-e-dino", "fala-motor-e-dino"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-motor-e-dino"
-        ],
+        "blockIds": ["video-motor-e-dino"],
         "projectChecks": [
           {
             "id": "motor",
@@ -817,18 +791,13 @@
       "title": "Prepare uma imagem nova em cada quadro",
       "intent": "application",
       "objective": "Agora prepare uma imagem nova em cada quadro! Coloque Limpar a tela antes de Desenhar o sprite dino. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-limpeza",
-        "fala-limpeza"
-      ],
+      "blockKeys": ["video-limpeza", "fala-limpeza"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-limpeza"
-        ],
+        "blockIds": ["video-limpeza"],
         "projectChecks": [
           {
             "id": "limpar",
@@ -849,20 +818,13 @@
       "title": "Quem fica na frente?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que muda na tela quando a ordem dos desenhos muda. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-camadas",
-        "fala-camadas",
-        "experiencia-camadas"
-      ],
+      "blockKeys": ["video-camadas", "fala-camadas", "experiencia-camadas"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-camadas",
-          "experiencia-camadas"
-        ]
+        "blockIds": ["video-camadas", "experiencia-camadas"]
       }
     },
     {
@@ -870,18 +832,13 @@
       "title": "Coloque a floresta atrás do Dino",
       "intent": "application",
       "objective": "Agora deixe a floresta atrás do seu Dino! Coloque Desenhar fundo de floresta, com velocidade 5, entre a limpeza e o desenho do Dino. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-ordem-certa",
-        "fala-ordem-certa"
-      ],
+      "blockKeys": ["video-ordem-certa", "fala-ordem-certa"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-ordem-certa"
-        ],
+        "blockIds": ["video-ordem-certa"],
         "projectChecks": [
           {
             "id": "limpar-primeiro",
@@ -946,18 +903,13 @@
       "title": "Retire a borda de teste",
       "intent": "application",
       "objective": "Agora retire a borda de teste! Tire só Mostrar a borda da tela e deixe Criar dinossauro em Ao iniciar. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-retirar-borda",
-        "fala-retirar-borda"
-      ],
+      "blockKeys": ["video-retirar-borda", "fala-retirar-borda"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-retirar-borda"
-        ],
+        "blockIds": ["video-retirar-borda"],
         "projectChecks": [
           {
             "id": "sem-borda",
@@ -988,20 +940,13 @@
       "title": "O que o leitor de tela conta?",
       "intent": "exploration",
       "objective": "Sua vez! Investigue o que uma pessoa que usa leitor de tela ouve do seu jogo. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.",
-      "blockKeys": [
-        "video-descricao",
-        "fala-descricao",
-        "experiencia-descricao"
-      ],
+      "blockKeys": ["video-descricao", "fala-descricao", "experiencia-descricao"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-descricao",
-          "experiencia-descricao"
-        ]
+        "blockIds": ["video-descricao", "experiencia-descricao"]
       }
     },
     {
@@ -1009,18 +954,13 @@
       "title": "Escreva a descrição do jogo",
       "intent": "application",
       "objective": "Agora conte como se joga o seu jogo! Escreva na descrição a frase Corra com o dino e pule os cactos apertando espaço, sem ponto no fim. Depois, clique em Verificar projeto e, em seguida, em Próxima parte.",
-      "blockKeys": [
-        "video-descrever-jogo",
-        "fala-descrever-jogo"
-      ],
+      "blockKeys": ["video-descrever-jogo", "fala-descrever-jogo"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-descrever-jogo"
-        ],
+        "blockIds": ["video-descrever-jogo"],
         "projectChecks": [
           {
             "id": "descricao",
@@ -1044,20 +984,13 @@
       "title": "Teste e envie seu jogo",
       "intent": "delivery",
       "objective": "Hora de testar e enviar o seu jogo! Confira o Dino na frente da floresta, clique em Verificar projeto e depois em Enviar meu projeto. Confirme em Enviar e, quando o envio terminar, clique em Concluir aula.",
-      "blockKeys": [
-        "video-entrega",
-        "fala-entrega",
-        "projeto"
-      ],
+      "blockKeys": ["video-entrega", "fala-entrega", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-entrega",
-          "projeto"
-        ],
+        "blockIds": ["video-entrega", "projeto"],
         "projectChecks": [
           {
             "id": "desenhar",

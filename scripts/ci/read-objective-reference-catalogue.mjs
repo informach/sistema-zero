@@ -7,6 +7,10 @@ assert.equal(process.env.GITHUB_ACTIONS, 'true')
 const sql = await readFile(new URL('./objective-reference-catalogue.sql', import.meta.url), 'utf8')
 const ssh = prepareSsh(process.env)
 try {
+  const cliEnv = { ...process.env, RAILWAY_API_TOKEN: process.env.RAILWAY_TOKEN }
+  delete cliEnv.RAILWAY_TOKEN
+  delete cliEnv.RAILWAY_SSH_PRIVATE_KEY
+  delete cliEnv.RAILWAY_SSH_KNOWN_HOSTS
   const encoded = Buffer.from(sql).toString('base64')
   const response = execFileSync(
     'railway',
@@ -24,7 +28,7 @@ try {
       `printf %s '${encoded}' | base64 -d | psql -X -qAt -v ON_ERROR_STOP=1 -U postgres -d railway`,
     ],
     {
-      env: { ...process.env, RAILWAY_API_TOKEN: process.env.RAILWAY_TOKEN },
+      env: cliEnv,
       encoding: 'utf8',
       timeout: 60000,
       maxBuffer: 16 * 1024 * 1024,
