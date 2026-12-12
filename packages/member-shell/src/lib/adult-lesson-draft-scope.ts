@@ -1,6 +1,9 @@
+import { OWNED_LEARNING_PROFILE_HEADER } from '@sistemazero/core/learning-identity'
 import { type CreationSource, createSubjectLessonDraftCloud } from './canonical-creations-cloud'
 import type { FetchLike } from './creations-cloud'
 import { createStoredSyncedMarks, type SyncedMarks } from './creations-sync'
+import { creatorStorageNamespace } from './creator-storage-namespace'
+import { LEARNING_PROFILE_QUERY } from './learning-profile-selection'
 import type { LessonDraftChannel, LessonDraftRemote } from './lesson-draft-cloud'
 import { createLessonDraftCloud, type KidsLessonDraftCloud } from './lesson-draft-transport'
 
@@ -11,9 +14,10 @@ function changed(): never {
 }
 
 /** Uma montagem, uma origem. Fechar é terminal, inclusive quando A volta depois de B. */
-export function createAdultLessonDraftScope(options: {
+export function createAdultLessonDraftScope(input: {
   viewerId: string
   sessionId: string
+  selectedProfileId?: string
   lessonId: string
   fetch?: FetchLike
   createCloud?: typeof createLessonDraftCloud
@@ -25,6 +29,12 @@ export function createAdultLessonDraftScope(options: {
    */
   source?: CreationSource
 }) {
+  const options = { ...input, marks: input.marks ? { ...input.marks } : undefined },
+    namespace = creatorStorageNamespace(
+      options.viewerId,
+      'adult',
+      options.selectedProfileId ?? null,
+    )
   let active = true
   const assertCurrent = () => {
     if (!active) changed()
@@ -32,7 +42,7 @@ export function createAdultLessonDraftScope(options: {
   const marks = (tool: 'studio' | 'pinta' | 'molda' | 'pensa'): SyncedMarks => {
     const source =
       options.marks?.[tool] ??
-      createStoredSyncedMarks(`sz:creations-synced:lesson-${tool}:adult:${options.viewerId}`)
+      createStoredSyncedMarks(`sz:creations-synced:lesson-${tool}:${namespace}`)
     return {
       ...source,
       set: (...args) => {
@@ -44,14 +54,22 @@ export function createAdultLessonDraftScope(options: {
     }
   }
   // O flush final continua com a origem antiga. Nunca consulta o meta da próxima montagem.
-  const sourceFetch: FetchLike = (input, init) => {
+  const sourceFetch: FetchLike = async (input, init) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
     if (!url.startsWith('/api/')) return (options.fetch ?? fetch)(input, init)
+    const selected = new URL(url, 'https://document.invalid').searchParams.getAll(
+      LEARNING_PROFILE_QUERY,
+    )
+    if (selected.length && (selected.length !== 1 || selected[0] !== options.selectedProfileId))
+      changed()
     const headers = new Headers(
       init?.headers ?? (input instanceof Request ? input.headers : undefined),
     )
     headers.set('x-sz-viewer', options.viewerId)
     headers.set('x-sz-session', options.sessionId)
+    if (options.selectedProfileId)
+      headers.set(OWNED_LEARNING_PROFILE_HEADER, options.selectedProfileId)
+    else headers.delete(OWNED_LEARNING_PROFILE_HEADER)
     return (options.fetch ?? fetch)(input, { ...init, headers })
   }
   const scopedMarks = {
@@ -63,6 +81,7 @@ export function createAdultLessonDraftScope(options: {
   const subject = {
     lessonId: options.lessonId,
     viewerId: options.viewerId,
+    selectedProfileId: options.selectedProfileId,
     audience: 'adult' as const,
     fetch: sourceFetch,
     marks: scopedMarks,
@@ -70,6 +89,7 @@ export function createAdultLessonDraftScope(options: {
   const raw: KidsLessonDraftCloud = options.createCloud
     ? options.createCloud({
         viewerId: options.viewerId,
+        selectedProfileId: options.selectedProfileId,
         audience: 'adult',
         fetch: sourceFetch,
         marks: scopedMarks,
@@ -79,6 +99,7 @@ export function createAdultLessonDraftScope(options: {
         createSubjectLessonDraftCloud({ ...subject, source: options.source })
       : createLessonDraftCloud({
           viewerId: options.viewerId,
+          selectedProfileId: options.selectedProfileId,
           audience: 'adult',
           fetch: sourceFetch,
           marks: scopedMarks,

@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import { createAdultLessonDraftScope } from '../src/lib/adult-lesson-draft-scope'
 import { createMemorySyncedMarks } from '../src/lib/creations-sync'
 import type { LessonDraftChannel, LessonDraftRemote } from '../src/lib/lesson-draft-cloud'
@@ -12,7 +13,7 @@ function deferred<T>() {
   return { promise, resolve }
 }
 
-function fixture() {
+function fixture(selectedProfileId?: string) {
   const marks = createMemorySyncedMarks()
   const read = deferred<LessonDraftRemote | null>()
   const confirmation = deferred<void>()
@@ -58,19 +59,22 @@ function fixture() {
     }
   }
   const requests: Headers[] = []
-  const scope = createAdultLessonDraftScope({
+  const input: Parameters<typeof createAdultLessonDraftScope>[0] = {
     viewerId: 'adult-A',
     sessionId: 'sid-A',
     lessonId: 'lesson-A',
+    selectedProfileId,
     marks: { studio: marks, pinta: marks, molda: marks },
     createCloud,
     fetch: async (_input, init) => {
       requests.push(new Headers(init?.headers))
       return new Response()
     },
-  })
+  }
+  const scope = createAdultLessonDraftScope(input)
   return {
     scope,
+    input,
     marks,
     read,
     confirmation,
@@ -81,6 +85,46 @@ function fixture() {
     disposalCount: () => disposalCount,
   }
 }
+
+test('o flush conserva conta, SID e perfil originais mesmo se o objeto de opções mudar', async () => {
+  const profileId = randomUUID(),
+    f = fixture(profileId)
+  f.input.viewerId = 'adult-B'
+  f.input.sessionId = 'sid-B'
+  f.input.selectedProfileId = randomUUID()
+  f.input.lessonId = 'lesson-B'
+  const closing = f.scope.close()
+  const send = f.configuration().fetch
+  if (!send) throw new Error('Expected the captured document transport')
+  await send('/api/creations/lesson-molda/upload')
+  await expect(
+    send(`/api/creations/lesson-molda/upload?perfilDeEstudo=${randomUUID()}`),
+  ).rejects.toMatchObject({ code: 'VIEWER_MISMATCH' })
+  await send('https://storage.example/put')
+  expect(f.requests[0]?.get('x-sz-viewer')).toBe('adult-A')
+  expect(f.requests[0]?.get('x-sz-session')).toBe('sid-A')
+  expect(f.requests[0]?.get('x-learning-profile-id')).toBe(profileId)
+  expect(f.requests[1]?.has('x-learning-profile-id')).toBe(false)
+  expect(f.configuration().selectedProfileId).toBe(profileId)
+  f.flushing.resolve()
+  await closing
+})
+
+test('o flush da conta não adota intenção de perfil adicionada em cabeçalho ou URL', async () => {
+  const f = fixture(),
+    send = f.configuration().fetch
+  if (!send) throw new Error('Expected the account document transport')
+  await send('/api/creations/lesson-molda/upload', {
+    headers: { 'x-learning-profile-id': randomUUID() },
+  })
+  expect(f.requests[0]?.get('x-learning-profile-id')).toBeNull()
+  await expect(
+    send(`/api/creations/lesson-molda/upload?perfilDeEstudo=${randomUUID()}`),
+  ).rejects.toMatchObject({ code: 'VIEWER_MISMATCH' })
+  expect(f.requests).toHaveLength(1)
+  f.flushing.resolve()
+  await f.scope.close()
+})
 
 const remote: LessonDraftRemote = {
   revision: 1,

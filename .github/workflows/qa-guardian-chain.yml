@@ -276,6 +276,9 @@ jobs:
           ./tests/native-studio-upload.test.ts ./tests/native-studio-write-proof.test.ts
           ./tests/native-numbered-creation-files.test.ts
           ./tests/school-origin-lesson-creations-bff.test.ts
+          ./tests/current-owned-lesson-creations.test.ts ./tests/current-owned-lesson-window.test.ts
+          ./tests/adult-lesson-draft-scope.test.ts ./tests/creator-storage-namespace.test.ts
+          ./tests/owned-lesson-draft-cloud.test.ts
       - name: Autoridade parental original em leituras e conversas SQL
         working-directory: packages/members
         env:

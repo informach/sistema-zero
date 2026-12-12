@@ -252,6 +252,7 @@ const LESSON_TOOLS: readonly LessonTool[] = ['studio', 'pinta', 'molda']
 export interface SubjectLessonDraftInput {
   lessonId: string
   viewerId: string
+  selectedProfileId?: string
   audience?: 'kids' | 'adult'
   fetch?: FetchLike
   /** Marcas em memória nos testes (as mesmas chaves nos dois transportes). */
@@ -288,6 +289,7 @@ export function createSubjectLessonDraftCloud(
   const audience = input.audience ?? 'kids'
   const shared = {
     viewerId: input.viewerId,
+    selectedProfileId: input.selectedProfileId,
     audience,
     ...(input.fetch ? { fetch: input.fetch } : {}),
     ...(input.marks ? { marks: input.marks } : {}),

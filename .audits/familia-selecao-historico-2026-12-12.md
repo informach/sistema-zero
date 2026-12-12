@@ -161,3 +161,29 @@ passaram; nova qualificação de tipos pendente. Nenhuma asserção factual foi 
 Ramo público staging avançou de65d a0c71fe7ff6 (393arquivos,412commits alcançados pelo merge,
 sem migrations/schema novos nesse delta). Runtime Members lido continua em65d/cddf66c6.
 A integração desse novo delta público e sua qualificação ainda são pendentes.
+
+## Isolamento local do rascunho histórico em preparação
+O namespace local aceita contaD/perfilP distintos, conservando o namespace anterior quando
+não há seleção. O SID pertence à operação/montagem, sem fazer rascunhos sumirem no próximo
+login da mesma conta e perfil. Seleção local não concede autoridade no servidor.
+O escopo adulto captura uma cópia das opções e do mapa de marcas; seu flush final conserva
+D/SID/P mesmo se o chamador mutar o objeto original. Ausência de seleção também fica fixa:
+cabeçalho posterior é descartado e query divergente/repetida recusa antes do fetch.
+ACK, download, conflito e conclusão tardios continuam impedidos depois do fechamento.
+R2 não recebe os cabeçalhos documentais acrescentados no transporte relativo da API.
+
+A fila legada transporta a seleção documental separada do viewerD. O leitor do Pinta completo
+usa P/kids para conferir a chave histórica, conservando x-sz-viewer=D na chamada ao servidor.
+O teste do codec baixa gzip real, preserva o documento e recusa chaveD/adult antes de outro GET.
+A troca entre fonte legada/canônica conserva essa seleção e as mesmas marcas de sincronia.
+RED: opções mutadas mudavam o viewer paraB; cachesP/Q colidiam na mesma conta. GREEN41casos/
+175asserções em cinco arquivos (inclui os testes anteriores de fonte/cancelamento/codec).
+As provas BFF/escopo/namespace foram acrescentadas ao QA rápido. Família ainda NÃO fornece
+essa seleção ao layout/player: navegação, produtores, editores livres e catálogo histórico
+seguem pendentes. Isto não é liberação visual nem deploy nem aceite de F08.
+
+QA229665180c (já integrado com0c71fe7ff6):18grupos passaram; só tipos member-shell falhou
+porque o próprio receipt é readonly. A fixture agora retorna um novo envelope inteiro no
+caso adulterado.36provas/233asserções permanecem verdes; tipos da próxima árvore pendentes.
+Railway leitura seguinte: Members/Auth/Gateway já SUCCESS em0c71, Família ainda65d na página
+recente; há onda pública em andamento,27serviços sem falhas informadas. Nenhum deploy privado.

@@ -1,4 +1,5 @@
 import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sessionFetch as fetch } from './session-fetch'
 /**
  * "Guardado na sua conta" (18/08/2026) — o cliente comum das criações do Estúdio
@@ -624,6 +625,8 @@ export function createCreationsCloud(options: {
   maxFormatVersion?: number
   /** Perfil dono da fila: vai em `x-sz-viewer` (o BFF confere com a sessão). */
   viewerId?: string
+  /** Documentary selection for lesson drafts; server ownership remains mandatory. */
+  selectedProfileId?: string
   audience?: 'adult' | 'kids'
   pintaCausalEnabled?: boolean
   pintaPaletteWriteEnabled?: boolean
@@ -660,6 +663,16 @@ export function createCreationsCloud(options: {
   const tool = options.tool
   const optionsViewerId = options.viewerId
   const optionsAudience = options.audience ?? 'kids'
+  if (
+    options.selectedProfileId !== undefined &&
+    (optionsAudience !== 'adult' || !optionsViewerId || !tool.startsWith('lesson-'))
+  )
+    throw new TypeError('A seleção do titular exige um rascunho de aula na sessão adulta.')
+  const physicalViewerId =
+      options.selectedProfileId === undefined
+        ? optionsViewerId
+        : IdentityUuidSchema.parse(options.selectedProfileId),
+    physicalAudience = options.selectedProfileId === undefined ? optionsAudience : 'kids'
   const maxFormatVersion = options.maxFormatVersion
   const doFetch: FetchLike = options.fetch ?? ((input, init) => fetch(input, init))
   const idleMs = options.idleMs ?? IDLE_MS
@@ -1282,8 +1295,7 @@ export function createCreationsCloud(options: {
     )
     if (
       nativeLesson &&
-      (!committed?.item ||
-        committed.item.tool !== 'lesson-pinta' ||
+      (committed?.item?.tool !== 'lesson-pinta' ||
         committed.item.itemId !== meta.itemId ||
         committed.item.revision !== reserved.revision ||
         committed.item.formatVersion !== 8 ||
@@ -1431,12 +1443,12 @@ export function createCreationsCloud(options: {
     }
     let json: string
     if (tool === 'lesson-pinta' && lessonFormat === 8) {
-      if (!optionsViewerId || !expectedItemId)
+      if (!physicalViewerId || !expectedItemId)
         throw Error('O perfil e o bloco do desenho não foram confirmados.')
       const { loadPintaLessonDraft } = await import('./pinta-lesson-document')
       const document = await loadPintaLessonDraft(
         ticket,
-        { userId: optionsViewerId, blockId: expectedItemId, audience: optionsAudience },
+        { userId: physicalViewerId, blockId: expectedItemId, audience: physicalAudience },
         { signal, request: doFetch },
       )
       json = document.json

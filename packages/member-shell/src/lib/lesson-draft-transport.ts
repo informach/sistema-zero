@@ -31,6 +31,7 @@ import {
   type FetchLike,
 } from './creations-cloud'
 import { createStoredSyncedMarks, type SyncedMarks } from './creations-sync'
+import { creatorStorageNamespace } from './creator-storage-namespace'
 import {
   createLessonDraftCoordinator,
   LESSON_DRAFT_OUTDATED,
@@ -232,6 +233,7 @@ export interface KidsLessonDraftCloud extends LessonDraftCloud {
 
 export function createLessonDraftCloud(options: {
   viewerId: string
+  selectedProfileId?: string
   audience?: 'adult' | 'kids'
   fetch?: FetchLike
   /** Marcas em memória nos testes. */
@@ -249,6 +251,7 @@ export function createLessonDraftCloud(options: {
       audience: options.audience ?? 'kids',
 
       viewerId: options.viewerId,
+      selectedProfileId: options.selectedProfileId,
       idleMs: IDLE_MS[ferramenta],
       ...(options.fetch ? { fetch: options.fetch } : {}),
       ...(options.migrating ? { migrating: true } : {}),
@@ -257,7 +260,7 @@ export function createLessonDraftCloud(options: {
   const marcas = (ferramenta: Ferramenta) =>
     options.marks?.[ferramenta] ??
     createStoredSyncedMarks(
-      `sz:creations-synced:lesson-${ferramenta}:${options.audience === 'adult' ? 'adult:' : ''}${options.viewerId}`,
+      `sz:creations-synced:lesson-${ferramenta}:${creatorStorageNamespace(options.viewerId, options.audience ?? 'kids', options.selectedProfileId ?? null)}`,
     )
   const studioCloud = nuvem('studio')
   const pintaCloud = nuvem('pinta')
