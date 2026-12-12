@@ -9,7 +9,7 @@ import type { GatewayModule } from '../server/gateway'
 import { learningDeliveryRequestSelection } from '../server/learning-delivery-request'
 import type { SessionModule } from '../server/session'
 
-/** This legacy protocol admits only the account; profile intent must never silently select it. */
+/** Authenticated regular owner; selected profiles retain their physical origin after Auth validation. */
 export function createCurrentOwnedLessonAccess(deps: {
   session: Pick<SessionModule, 'getSession'>
   gateway: Pick<GatewayModule, 'gatewayFetchHmac'>
@@ -24,8 +24,6 @@ export function createCurrentOwnedLessonAccess(deps: {
     const selection = learningDeliveryRequestSelection(request)
     if (selection.state === 'denied')
       throw new CurrentOwnedLessonClientError(selection.status, selection.code)
-    if (selection.profileId !== null)
-      throw new CurrentOwnedLessonClientError(403, 'OWN_REGULAR_SESSION_REQUIRED')
     const session = readParentSession(user)
     if (!session.ok || session.parent.carrier !== 'regular')
       throw new CurrentOwnedLessonClientError(403, 'OWN_REGULAR_SESSION_REQUIRED')
@@ -42,6 +40,7 @@ export function createCurrentOwnedLessonAccess(deps: {
           signal: request.signal,
           clock: deps.clock,
           monotonic: deps.monotonic,
+          selectedProfileId: selection.profileId,
         }),
       }
     } catch (cause) {

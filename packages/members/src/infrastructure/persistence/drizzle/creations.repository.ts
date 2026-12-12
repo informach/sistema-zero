@@ -2777,7 +2777,7 @@ export function learningCreationStore(
   })
 }
 
-/** FAM115: nominal adult authority, original SQL budget, SAME legacy engine/keys/quota. */
+/** Regular own authority, original SQL budget, same physical legacy engine/keys/quota. */
 export function currentOwnedLessonCreationStore(
   db: Database,
   input: LearningCreationContext | AuthorizedLessonCreationContext,
@@ -2785,14 +2785,12 @@ export function currentOwnedLessonCreationStore(
 ): CreationsRepository {
   const lesson = input instanceof AuthorizedLessonCreationContext ? input : undefined,
     qualified = lesson ? lesson.creationContext(lesson.selection.operation) : input
-  if (
-    !(qualified instanceof LearningCreationContext) ||
-    qualified.identity.kind !== 'adult_account'
-  )
+  if (!(qualified instanceof LearningCreationContext) || qualified.adultSelfAccountId === null)
     throw new LearningIdentityUnavailableError()
   qualified.assertCurrent()
-  const context = qualified.storage
-  return new CreationSqlStore(db, 'adult', {
+  const context = qualified.accountSessionStorage
+  if (context.kind === 'learner_profile') throw new LearningIdentityUnavailableError()
+  return new CreationSqlStore(db, learningAudience(qualified.identity.kind), {
     kind: 'subject',
     context,
     clock,

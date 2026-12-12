@@ -110,3 +110,23 @@ que trocavam a meta e esperavam RPC autorizado mesmo assim. A produção não fo
 As fixtures comprovam cleanup sob o documento original e DELETE409 sem novo fetch após
 troca da meta. RED reproduzido nos quatro; GREEN23 testes/108 asserções em seis arquivos.
 Não há ainda CI completo verde desta árvore nem deploy privado em staging.
+
+## Rascunhos legados do titular: extensão em validação
+CurrentOwnedLesson admite agora conta própria ou owned_learner_profile regular, sem aceitar
+Study/Kids/suporte. O produtor Members revalida o ator nominal Auth; preserva P/criadorA/audience
+físico kids e emite recibo regular_profile. A conta adulta mantém a forma privada antiga, sem
+novo campo obrigatório. Só o perfil selecionado inclui sua identidade de origem privada.
+A BFF correlaciona P, SID, contaD, recibo, identidade, chaves e tickets antes de assinar; esse
+recibo não é enviado ao navegador. As coordenadas físicas comuns foram centralizadas no Core,
+removendo a cópia da persistência Members. Nenhuma migração/cutover/clone foi adicionado.
+A janela original, revogação e confirmação fresca após bytes demorados continuam obrigatórias.
+A checagem adulta repetida de chaves no upload não se aplica ao transporte nominal, que já
+correlaciona todas as chaves e partes; a checagem do protocolo JWT antigo segue igual.
+Pinta selado usa as coordenadas físicas privadas para conferir ticket e limpar temporários.
+RED do novo cenário Members reproduzido: schema recusava Owned. GREEN direcionado:
+36 testes233 asserções BFF/codec/clock (inclui namespace errado/identidade ausente/outro perfil),
+8 testes85 asserções Members e13 testes34 asserções Core. Configuração Família ainda OFF.
+Novo cenário real P1-02 usa admissão/ponte histórica, convite do responsável e claim com OTP
+consumido pelo repositório real, após25, seguido de CRUD/ausência de cloneD/revogação.
+Fixture de stack passa a compor a rota Owned real do Auth, antes ausente; não simula resposta.
+Esse cenário e a suíte SQL current-owned foram adicionados ao QA rápido; resultados pendentes.

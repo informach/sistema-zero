@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import { CREATION_LIMITS, creationStorageKey } from '@sistemazero/core/creations'
 import { currentOwnedLessonPath } from '@sistemazero/core/creations/current-owned-lesson'
 import { createLogger } from '@sistemazero/core/logging'
@@ -10,9 +11,9 @@ import { InMemoryCreationsRepository } from './fakes/creations-in-memory'
 import { buildApp } from './helpers'
 import { currentOwnedLessonFixture } from './support/current-owned-lesson-fixture'
 
-function fixture() {
-  const f = currentOwnedLessonFixture(),
-    store = new InMemoryCreationsRepository('adult'),
+function fixture(options: Parameters<typeof currentOwnedLessonFixture>[0] = {}) {
+  const f = currentOwnedLessonFixture(options),
+    store = new InMemoryCreationsRepository(options.profile ? 'kids' : 'adult'),
     service = new CurrentOwnedLessonService({ ...f, store: () => store }),
     app = new Elysia()
       .onError({ as: 'global' }, ({ code, error, set }) => {
@@ -42,6 +43,55 @@ function fixture() {
     )
   return { ...f, store, service, app, send }
 }
+
+test('regular owner preserves the historical profile namespace and creator through reserve, read and removal', async () => {
+  const accountId = randomUUID(),
+    profile = { id: randomUUID(), creatorAccountId: randomUUID() },
+    f = fixture({ accountId, profile }),
+    item = { tool: 'lesson-molda' as const, itemId: f.blockId }
+  const reserved = await f.send(
+    'reserve',
+    f.command({
+      ...item,
+      name: 'Histórico preservado',
+      kind: 'model',
+      itemUpdatedAt: f.clock().toISOString(),
+      bytes: 12,
+      baseRevision: 0,
+    }),
+  )
+  expect(reserved.status).toBe(200)
+  const reply = await reserved.json()
+  expect(reply.identity).toEqual({
+    kind: 'learner_profile',
+    profileId: profile.id,
+    creatorAccountSnapshotId: profile.creatorAccountId,
+  })
+  expect(reply.receipt.authority).toMatchObject({
+    actor: { userId: accountId, sessionId: f.actor.sessionId },
+    subject: { kind: 'learner_profile', profileId: profile.id },
+    sessionKind: 'regular_profile',
+  })
+  expect(reply.result.storageKey).toBe(
+    creationStorageKey(profile.id, item.tool, item.itemId, 1, 'kids'),
+  )
+  const prepared = await f.send('confirm-prepare', f.command({ ...item, revision: 1 }))
+  expect(prepared.status).toBe(200)
+  expect((await prepared.json()).result.storageKey).toBe(reply.result.storageKey)
+  expect((await f.send('confirm', f.command({ ...item, revision: 1 }))).status).toBe(200)
+  const listed = await f.send('list', f.command({ tool: item.tool }))
+  expect(listed.status).toBe(200)
+  expect((await listed.json()).result.items).toHaveLength(1)
+  const downloaded = await f.send('download', f.command(item))
+  expect(downloaded.status).toBe(200)
+  expect((await downloaded.json()).result.storageKey).toBe(reply.result.storageKey)
+  const row = await f.store.get(profile.id, item.tool, item.itemId)
+  expect(row?.accountId).toBe(profile.creatorAccountId)
+  expect(await f.store.get(accountId, item.tool, item.itemId)).toBeNull()
+  expect((await f.send('remove', f.command({ ...item, baseRevision: 1 }))).status).toBe(200)
+  f.revoke()
+  expect((await f.send('list', f.command({ tool: item.tool }))).status).toBe(403)
+})
 test('private adult facade uses the existing reserve/prepare/commit/list/delete shapes and keys', async () => {
   const f = fixture(),
     input = { tool: 'lesson-molda', itemId: f.blockId },

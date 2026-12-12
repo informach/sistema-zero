@@ -2,6 +2,11 @@ import { z } from 'zod'
 import { InstantSchema } from '../contracts'
 import { LearningDeliveryActorSchema } from '../learning-identity/delivery-actor'
 import { LearningOwnReadReceiptSchema } from '../learning-identity/own-read-authority'
+import {
+  type LearningStorageIdentity,
+  LearningStorageIdentitySchema,
+  learningStorageCoordinates,
+} from '../learning-identity/storage-identity'
 import { canonicalJson } from './content-fingerprint'
 import { LessonCreationToolSchema } from './lesson-creation-intent'
 import { CREATION_LIMITS } from './limits'
@@ -26,8 +31,18 @@ export type CurrentOwnedLessonOperation = z.infer<typeof CurrentOwnedLessonOpera
 export function currentOwnedLessonPath(operation: CurrentOwnedLessonOperation) {
   return `${CURRENT_OWNED_LESSON_BASE_PATH}/${CurrentOwnedLessonOperationSchema.parse(operation)}`
 }
-export const CurrentOwnedLessonActorSchema = LearningDeliveryActorSchema.unwrap().options[1]
+export const CurrentOwnedLessonActorSchema = z.union([
+  LearningDeliveryActorSchema.unwrap().options[1],
+  LearningDeliveryActorSchema.unwrap().options[2],
+])
 export type CurrentOwnedLessonActor = z.infer<typeof CurrentOwnedLessonActorSchema>
+/** Physical storage coordinates, independent from the account authenticating the request. */
+export function currentOwnedLessonStorageCoordinates(identity: LearningStorageIdentity) {
+  return {
+    ...learningStorageCoordinates(identity),
+    audience: identity.kind === 'adult_account' ? ('adult' as const) : ('kids' as const),
+  }
+}
 const integer = z.number().int().nonnegative().max(2_147_483_647)
 const revision = integer.positive()
 const format = revision.max(65535)
@@ -138,7 +153,7 @@ export type CurrentOwnedLessonRequest<O extends CurrentOwnedLessonOperation> = z
 >
 export const CurrentOwnedLessonResultSchemas = {
   list: z.strictObject({
-    audience: z.literal('adult'),
+    audience: z.literal('adult').optional(),
     items: z
       .array(
         z.union([
@@ -196,12 +211,15 @@ export type CurrentOwnedLessonReply<O extends CurrentOwnedLessonOperation> = {
   operation: O
   request: CurrentOwnedLessonRequest<O>
   receipt: z.infer<typeof LearningOwnReadReceiptSchema>
+  /** Only selected historical profiles need additional immutable origin coordinates. */
+  identity?: LearningStorageIdentity
   generationCreatedAt: string
   result: CurrentOwnedLessonResult<O>
   resultHash: string
 }
 const replyEnvelope = z.strictObject({
   receipt: LearningOwnReadReceiptSchema,
+  identity: LearningStorageIdentitySchema.optional(),
   generationCreatedAt: z.iso.datetime({ precision: 6 }),
   resultHash: sha,
 })
@@ -209,22 +227,30 @@ function correlateReplyActor(
   value: {
     request: { actor: CurrentOwnedLessonActor }
     receipt: z.infer<typeof LearningOwnReadReceiptSchema>
+    identity?: LearningStorageIdentity
   },
   ctx: z.RefinementCtx,
 ) {
   const actor = value.request.actor,
     authority = value.receipt.authority
   if (
-    authority.sessionKind !== 'regular' ||
-    authority.subject.kind !== 'adult_account' ||
-    authority.subject.accountId !== actor.accountId ||
     authority.actor.userId !== actor.accountId ||
     authority.actor.sessionId !== actor.sessionId ||
-    authority.jwtExpiresAt !== actor.sessionExpiresAt
+    authority.jwtExpiresAt !== actor.sessionExpiresAt ||
+    (actor.kind === 'adult_account'
+      ? authority.sessionKind !== 'regular' ||
+        authority.subject.kind !== 'adult_account' ||
+        authority.subject.accountId !== actor.accountId ||
+        value.identity !== undefined
+      : authority.sessionKind !== 'regular_profile' ||
+        authority.subject.kind !== 'learner_profile' ||
+        authority.subject.profileId !== actor.profileId ||
+        value.identity?.kind !== 'learner_profile' ||
+        value.identity.profileId !== actor.profileId)
   )
     ctx.addIssue({
       code: 'custom',
-      message: 'A resposta não corresponde à sessão adulta original.',
+      message: 'A resposta não corresponde ao titular e ao sujeito originais.',
     })
 }
 // Concrete schemas preserve each operation/result relationship across Zod versions.

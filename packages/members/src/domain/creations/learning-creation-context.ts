@@ -265,17 +265,20 @@ export class LearningCreationContext {
   }
 
   /** Private cross-service correlation only; the original source still guards every SQL effect. */
-  adultOwnReadReceipt() {
+  regularOwnReadReceipt() {
     this.assertCurrent()
     const source = this.#source
-    if (source instanceof SchoolLearningContext || source.actor.kind !== 'adult_account')
+    if (source instanceof SchoolLearningContext || source.actor.kind === 'learner_profile')
       throw new LearningIdentityUnavailableError()
     const actor = source.actor
     return LearningOwnReadReceiptSchema.parse({
       authority: {
         actor: { userId: actor.accountId, sessionId: actor.sessionId },
-        subject: { kind: 'adult_account', accountId: actor.accountId },
-        sessionKind: 'regular',
+        subject:
+          actor.kind === 'adult_account'
+            ? { kind: 'adult_account', accountId: actor.accountId }
+            : { kind: 'learner_profile', profileId: actor.profileId },
+        sessionKind: actor.kind === 'adult_account' ? 'regular' : 'regular_profile',
         jwtExpiresAt: actor.sessionExpiresAt,
       },
       checkedAt: source.checkedAt,

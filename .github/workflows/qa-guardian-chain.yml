@@ -171,6 +171,7 @@ jobs:
           tests/proposta/p1-02-legacy-access-origin-v2.test.ts
           tests/proposta/p1-02-hub-access.test.ts
           tests/proposta/p1-02-course-native.test.ts
+          tests/proposta/p1-02-current-owned-lesson.test.ts
           tests/proposta/p1-02-hub-identity.test.ts
       - name: Arquivos históricos pela BFF com Auth e Members reais
         working-directory: packages/member-shell
@@ -260,6 +261,7 @@ jobs:
           tests/db/legacy-entitlement-migration.test.ts
           tests/db/free-tool-access.test.ts tests/db/native-free-creations-application.test.ts
           tests/db/family-adult-license.test.ts
+          tests/db/current-owned-lesson.test.ts
       - name: Seleção do titular, provas privadas e arquivos na BFF
         working-directory: packages/member-shell
         run: >-

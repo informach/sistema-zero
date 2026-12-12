@@ -5,6 +5,7 @@ import {
   CurrentOwnedLessonRequestSchemas,
   canonicalCurrentOwnedLessonResult,
   currentOwnedLessonReplySchema,
+  currentOwnedLessonStorageCoordinates,
 } from '@sistemazero/core/creations/current-owned-lesson'
 import { resolveCreationPartKey } from '@sistemazero/core/creations/studio-sealed-storage'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -31,6 +32,7 @@ import { PintaLessonDraftService } from './pinta-lesson-draft.service'
 
 type Authority = LearningCreationContext | AuthorizedLessonCreationContext
 type AnyRequest = CurrentOwnedLessonRequest<CurrentOwnedLessonOperation>
+type Coordinates = ReturnType<typeof currentOwnedLessonStorageCoordinates>
 /** A current nominal façade over the historical storage engine; never a canonical cutover. */
 export class CurrentOwnedLessonService {
   constructor(
@@ -48,7 +50,7 @@ export class CurrentOwnedLessonService {
       const origin = await this.deps.actors.resolve(command.actor)
       if (
         canonicalJson(origin.actor) !== canonicalJson(command.actor) ||
-        origin.kind !== 'adult_account'
+        origin.actor.kind === 'learner_profile'
       )
         throw new LearningIdentityUnavailableError()
       const creation = LearningCreationContext.capture(origin, this.deps.clock)
@@ -75,31 +77,44 @@ export class CurrentOwnedLessonService {
       actor: command.actor,
       selection,
     })
+    const creation = authority.creationContext(selection.operation)
     if (
       canonicalJson(authority.selection) !== canonicalJson(selection) ||
-      authority.identity.kind !== 'adult_account' ||
-      authority.identity.accountId !== command.actor.accountId
+      creation.adultSelfAccountId !== command.actor.accountId ||
+      (command.actor.kind === 'adult_account'
+        ? authority.identity.kind !== 'adult_account' ||
+          authority.identity.accountId !== command.actor.accountId
+        : authority.identity.kind !== 'learner_profile' ||
+          authority.identity.profileId !== command.actor.profileId)
     )
       throw new LearningIdentityUnavailableError()
-    const creation = authority.creationContext(selection.operation)
     creation.restrictUntil(new Date(started + 2000).toISOString())
     return { authority, creation }
   }
   private async run<O extends CurrentOwnedLessonOperation>(
     operation: O,
     command: AnyRequest,
-    work: (store: CreationsRepository, authority: Authority) => Promise<unknown>,
+    work: (
+      store: CreationsRepository,
+      authority: Authority,
+      coordinates: Coordinates,
+    ) => Promise<unknown>,
   ) {
     const { authority, creation } = await this.authority(operation, command)
     authority.assertCurrent()
-    const result = await work(this.deps.store(authority), authority)
+    const result = await work(
+      this.deps.store(authority),
+      authority,
+      currentOwnedLessonStorageCoordinates(creation.identity),
+    )
     authority.assertCurrent()
     // Exact JSON transport (Dates -> instants), validated before hashing/returning.
     const wire: unknown = JSON.parse(JSON.stringify(result))
     const reply = currentOwnedLessonReplySchema(operation).parse({
       operation,
       request: command,
-      receipt: creation.adultOwnReadReceipt(),
+      receipt: creation.regularOwnReadReceipt(),
+      ...(command.actor.kind === 'owned_learner_profile' ? { identity: creation.identity } : {}),
       generationCreatedAt: creation.authCreatedAtUTC6,
       result: wire,
       resultHash: sha256Hex(canonicalCurrentOwnedLessonResult(wire)),
@@ -109,46 +124,42 @@ export class CurrentOwnedLessonService {
   }
   list(raw: unknown) {
     const c = CurrentOwnedLessonRequestSchemas.list.parse(raw)
-    return this.run('list', c, (store) =>
-      new ListCreationsService(store).execute(c.actor.accountId, c.input.tool, c.input),
+    return this.run('list', c, (store, _authority, owner) =>
+      new ListCreationsService(store).execute(owner.userId, c.input.tool, c.input),
     )
   }
   download(raw: unknown) {
     const c = CurrentOwnedLessonRequestSchemas.download.parse(raw)
-    return this.run('download', c, (store) =>
-      new GetCreationDownloadService(store).execute(
-        c.actor.accountId,
-        c.input.tool,
-        c.input.itemId,
-      ),
+    return this.run('download', c, (store, _authority, owner) =>
+      new GetCreationDownloadService(store).execute(owner.userId, c.input.tool, c.input.itemId),
     )
   }
   reserve(raw: unknown) {
     const c = CurrentOwnedLessonRequestSchemas.reserve.parse(raw)
-    return this.run('reserve', c, async (store) => {
+    return this.run('reserve', c, async (store, _authority, owner) => {
       const prepared = prepareCreationUpload({
         ...c.input,
         itemUpdatedAt: new Date(c.input.itemUpdatedAt),
       })
       const result = await store.reserveUpload({
         ...prepared,
-        userId: c.actor.accountId,
-        accountId: c.actor.accountId,
+        userId: owner.userId,
+        accountId: owner.accountId,
         now: this.deps.clock(),
       })
       return projectCreationReservation(
         result,
         prepared,
-        legacyCreationLocation(c.actor.accountId, 'adult'),
+        legacyCreationLocation(owner.userId, owner.audience),
       )
     })
   }
   confirmPrepare(raw: unknown) {
     const c = CurrentOwnedLessonRequestSchemas['confirm-prepare'].parse(raw)
-    return this.run('confirm-prepare', c, async (store) => {
+    return this.run('confirm-prepare', c, async (store, _authority, owner) => {
       const { tool, itemId, revision } = c.input,
-        row = await store.get(c.actor.accountId, tool, itemId)
-      if (!row || row.deletedAt || row.accountId !== c.actor.accountId)
+        row = await store.get(owner.userId, tool, itemId)
+      if (!row || row.deletedAt || row.accountId !== owner.accountId)
         throw new CreationRevisionMismatchError()
       const accepted = row.revision === revision && row.storageRef !== null,
         content = accepted ? row : row.pending
@@ -159,12 +170,12 @@ export class CurrentOwnedLessonService {
         formatVersion: content.formatVersion,
         storageKey: accepted
           ? row.storageRef
-          : creationStorageKey(c.actor.accountId, tool, itemId, revision, 'adult'),
+          : creationStorageKey(owner.userId, tool, itemId, revision, owner.audience),
         bytes: content.bytes,
         parts: content.parts.map((p) => ({
           ...p,
           storageKey: resolveCreationPartKey(
-            { userId: c.actor.accountId, tool, itemId, audience: 'adult' },
+            { userId: owner.userId, tool, itemId, audience: owner.audience },
             p,
           ),
         })),
@@ -173,18 +184,18 @@ export class CurrentOwnedLessonService {
   }
   confirm(raw: unknown) {
     const c = CurrentOwnedLessonRequestSchemas.confirm.parse(raw)
-    return this.run('confirm', c, (store) =>
+    return this.run('confirm', c, (store, _authority, owner) =>
       new CommitCreationUploadService(store, this.deps.clock).execute({
-        userId: c.actor.accountId,
+        userId: owner.userId,
         ...c.input,
       }),
     )
   }
   remove(raw: unknown) {
     const c = CurrentOwnedLessonRequestSchemas.remove.parse(raw)
-    return this.run('remove', c, (store) =>
+    return this.run('remove', c, (store, _authority, owner) =>
       new DeleteCreationService(store, this.deps.clock).execute(
-        c.actor.accountId,
+        owner.userId,
         c.input.tool,
         c.input.itemId,
         c.input.baseRevision,
@@ -192,7 +203,7 @@ export class CurrentOwnedLessonService {
       ),
     )
   }
-  private pinta(store: CreationsRepository, authority: Authority) {
+  private pinta(store: CreationsRepository, authority: Authority, owner: Coordinates) {
     return new PintaLessonDraftService(
       store,
       {
@@ -201,9 +212,8 @@ export class CurrentOwnedLessonService {
             !('selection' in authority) ||
             authority.selection.tool !== 'lesson-pinta' ||
             authority.selection.blockId !== request.blockId ||
-            authority.identity.kind !== 'adult_account' ||
-            authority.identity.accountId !== request.accountId ||
-            request.userId !== request.accountId
+            request.accountId !== owner.accountId ||
+            request.userId !== owner.userId
           )
             throw new LearningIdentityUnavailableError()
           authority.assertCurrent()
@@ -214,34 +224,36 @@ export class CurrentOwnedLessonService {
   }
   pintaSealPrepare(raw: unknown) {
     const c = CurrentOwnedLessonRequestSchemas['pinta-seal-prepare'].parse(raw)
-    return this.run('pinta-seal-prepare', c, (store, authority) =>
-      this.pinta(store, authority).prepare(
+    return this.run('pinta-seal-prepare', c, (store, authority, owner) => {
+      if (owner.accountId === null) throw new LearningIdentityUnavailableError()
+      return this.pinta(store, authority, owner).prepare(
         {
-          userId: c.actor.accountId,
-          accountId: c.actor.accountId,
-          subjectKind: 'adult_account',
+          userId: owner.userId,
+          accountId: owner.accountId,
+          subjectKind: owner.subjectKind,
           privileged: false,
         },
         c.input.itemId,
         c.input.revision,
         new AbortController().signal,
-      ),
-    )
+      )
+    })
   }
   pintaSealConfirm(raw: unknown) {
     const c = CurrentOwnedLessonRequestSchemas['pinta-seal-confirm'].parse(raw)
-    return this.run('pinta-seal-confirm', c, (store, authority) =>
-      this.pinta(store, authority).commit(
+    return this.run('pinta-seal-confirm', c, (store, authority, owner) => {
+      if (owner.accountId === null) throw new LearningIdentityUnavailableError()
+      return this.pinta(store, authority, owner).commit(
         {
-          userId: c.actor.accountId,
-          accountId: c.actor.accountId,
-          subjectKind: 'adult_account',
+          userId: owner.userId,
+          accountId: owner.accountId,
+          subjectKind: owner.subjectKind,
           privileged: false,
         },
         c.input.itemId,
         c.input.proof,
         new AbortController().signal,
-      ),
-    )
+      )
+    })
   }
 }

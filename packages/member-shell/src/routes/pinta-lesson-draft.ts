@@ -90,6 +90,11 @@ export function createPintaLessonDraftCommit(deps: {
       const currentPreparation = native
         ? await native.client.pintaSealPrepare({ tool: 'lesson-pinta', itemId: blockId, revision })
         : null
+      const owner = currentPreparation?.owner ?? {
+        userId: user.id,
+        accountId: actor.accountId,
+        audience: deps.session.audience,
+      }
       const prepared = currentPreparation
         ? { status: 200, body: currentPreparation.value }
         : await owned(() =>
@@ -114,9 +119,9 @@ export function createPintaLessonDraftCommit(deps: {
       const parsed = PintaLessonDraftTicketSchema.safeParse(prepared.body.ticket)
       if (
         !parsed.success ||
-        parsed.data.userId !== user.id ||
-        parsed.data.accountId !== actor.accountId ||
-        parsed.data.audience !== deps.session.audience ||
+        parsed.data.userId !== owner.userId ||
+        parsed.data.accountId !== owner.accountId ||
+        parsed.data.audience !== owner.audience ||
         parsed.data.blockId !== blockId ||
         parsed.data.revision !== revision
       )
@@ -143,11 +148,11 @@ export function createPintaLessonDraftCommit(deps: {
       if (!validResult(committed.body)) throw Error('Invalid saved receipt')
       // Only a confirmed commit releases the temporary PUT; uncertain outcomes retain every blob.
       const stage = creationStorageKey(
-        user.id,
+        owner.userId,
         'lesson-pinta',
         blockId,
         revision,
-        deps.session.audience,
+        owner.audience,
       )
       const prefix = stage.slice(0, stage.lastIndexOf('/') + 1)
       const released = Array.isArray(committed.body.releasedStorageKeys)

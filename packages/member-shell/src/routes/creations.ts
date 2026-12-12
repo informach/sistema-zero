@@ -446,8 +446,8 @@ export function createCreationsRoutes(deps: {
         : await members.reserveCreationUpload(item.tool, item.itemId, parsed.data)
       if (reserved.status !== 200 || !reserved.body)
         return response(reserved.status, reserved.body, upstreamRetryAfter(reserved))
-      if (session.audience === 'adult') {
-        const user = native?.user ?? (await session.getSession())
+      if (session.audience === 'adult' && !currentReservation) {
+        const user = await session.getSession()
         if (
           !user ||
           reserved.body.storageKey !==

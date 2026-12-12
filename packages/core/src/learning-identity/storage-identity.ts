@@ -22,6 +22,21 @@ export const LearningStorageIdentitySchema = z
   .readonly()
 export type LearningStorageIdentity = z.infer<typeof LearningStorageIdentitySchema>
 
+/** Historical physical columns. The provenance account is never the current payer or guardian. */
+export function learningStorageCoordinates(identity: LearningStorageIdentity) {
+  return identity.kind === 'adult_account'
+    ? {
+        userId: identity.accountId,
+        accountId: identity.accountId,
+        subjectKind: 'adult_account' as const,
+      }
+    : {
+        userId: identity.profileId,
+        accountId: identity.creatorAccountSnapshotId,
+        subjectKind: 'learner_profile' as const,
+      }
+}
+
 /** Original storage coordinates; does not decide presentation, permissions or license. */
 export function learningStorageIdentity(context: LearningStorageContext): LearningStorageIdentity {
   return context.kind === 'adult_account'

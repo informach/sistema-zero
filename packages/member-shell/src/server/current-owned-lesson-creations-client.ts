@@ -6,6 +6,7 @@ import {
   creationStorageKey,
 } from '@sistemazero/core/creations'
 import {
+  type CurrentOwnedLessonActor,
   CurrentOwnedLessonCommittedSchema,
   type CurrentOwnedLessonOperation,
   type CurrentOwnedLessonReply,
@@ -13,10 +14,12 @@ import {
   canonicalCurrentOwnedLessonResult,
   currentOwnedLessonPath,
   currentOwnedLessonReplySchema,
+  currentOwnedLessonStorageCoordinates,
   CurrentOwnedLessonRequestSchemas as S,
 } from '@sistemazero/core/creations/current-owned-lesson'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { awaitWithSignal } from '@sistemazero/core/http'
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import type { SessionUser } from '../lib/types'
@@ -105,6 +108,19 @@ function remoteError(response: GatewayResponse): never {
 function requireFact(condition: boolean): asserts condition {
   if (!condition) throw new CurrentOwnedLessonUnavailableError()
 }
+function storageOwner(reply: {
+  request: { actor: CurrentOwnedLessonActor }
+  identity?: LearningStorageIdentity
+}) {
+  const actor = reply.request.actor,
+    identity =
+      reply.identity ??
+      (actor.kind === 'adult_account'
+        ? { kind: 'adult_account' as const, accountId: actor.accountId }
+        : null)
+  requireFact(identity !== null)
+  return currentOwnedLessonStorageCoordinates(identity)
+}
 
 /** Receipt and server storage references stay nominal and private, never a browser response. */
 class PrivateLessonResponse<O extends CurrentOwnedLessonOperation> {
@@ -116,6 +132,10 @@ class PrivateLessonResponse<O extends CurrentOwnedLessonOperation> {
   }
   assertCurrent() {
     this.#guard()
+  }
+  get owner() {
+    this.assertCurrent()
+    return storageOwner(this.#reply)
   }
   get value() {
     this.assertCurrent()
@@ -131,11 +151,16 @@ export type CurrentOwnedLessonResponse<O extends CurrentOwnedLessonOperation> =
 export function createCurrentOwnedLessonCreationsClient(
   gateway: Pick<GatewayModule, 'gatewayFetchHmac'>,
   user: SessionUser,
-  options: { signal?: AbortSignal; clock?: () => number; monotonic?: () => number } = {},
+  options: {
+    signal?: AbortSignal
+    clock?: () => number
+    monotonic?: () => number
+    selectedProfileId?: string | null
+  } = {},
 ) {
   const snapshot = structuredClone(user),
-    resolvedActor = learningDeliveryActor(snapshot)
-  if (resolvedActor?.kind !== 'adult_account')
+    resolvedActor = learningDeliveryActor(snapshot, options.selectedProfileId ?? null)
+  if (!resolvedActor || resolvedActor.kind === 'learner_profile')
     throw new CurrentOwnedLessonClientError(403, 'OWN_REGULAR_SESSION_REQUIRED')
   const actor = resolvedActor,
     clock = options.clock ?? Date.now,
@@ -288,13 +313,14 @@ function correlate<O extends CurrentOwnedLessonOperation>(
 ) {
   const input = request.input,
     result = reply.result,
-    actor = request.actor
+    owner = storageOwner(reply)
   const matchesItem = (summary: { tool: string; itemId: string; revision: number }) => {
     requireFact(summary.tool === input.tool && 'itemId' in input && summary.itemId === input.itemId)
     if ('revision' in input) requireFact(summary.revision === input.revision)
     if ('proof' in input) requireFact(summary.revision === input.proof.ticket.revision)
   }
   if ('items' in result) {
+    requireFact(result.audience === (owner.audience === 'adult' ? 'adult' : undefined))
     requireFact(result.items.every((item) => !('tool' in item) || item.tool === input.tool))
   }
   if ('summary' in result) {
@@ -314,9 +340,9 @@ function correlate<O extends CurrentOwnedLessonOperation>(
     )
   if ('ticket' in result)
     requireFact(
-      result.ticket.userId === actor.accountId &&
-        result.ticket.accountId === actor.accountId &&
-        result.ticket.audience === 'adult' &&
+      result.ticket.userId === owner.userId &&
+        result.ticket.accountId === owner.accountId &&
+        result.ticket.audience === owner.audience &&
         'itemId' in input &&
         result.ticket.blockId === input.itemId &&
         'revision' in input &&
@@ -332,7 +358,14 @@ function correlate<O extends CurrentOwnedLessonOperation>(
   const released = candidate === null ? null : CurrentOwnedLessonCommittedSchema.parse(candidate)
   if (released && 'itemId' in input) {
     for (const key of released.releasedStorageKeys)
-      requireOwnedKey(key, actor.accountId, input.tool, input.itemId, released.item.revision - 1)
+      requireOwnedKey(
+        key,
+        owner.userId,
+        input.tool,
+        input.itemId,
+        released.item.revision - 1,
+        owner.audience,
+      )
     requireFact(
       released.previousStorageKey === null ||
         released.releasedStorageKeys.includes(released.previousStorageKey),
@@ -340,9 +373,16 @@ function correlate<O extends CurrentOwnedLessonOperation>(
   }
   if ('storageKeys' in result && 'itemId' in input) {
     for (const key of result.storageKeys)
-      requireOwnedKey(key, actor.accountId, input.tool, input.itemId, result.revision)
+      requireOwnedKey(key, owner.userId, input.tool, input.itemId, result.revision, owner.audience)
     if (result.storageKey !== null)
-      requireOwnedKey(result.storageKey, actor.accountId, input.tool, input.itemId, result.revision)
+      requireOwnedKey(
+        result.storageKey,
+        owner.userId,
+        input.tool,
+        input.itemId,
+        result.revision,
+        owner.audience,
+      )
   }
   if (
     reply.operation !== 'remove' &&
@@ -353,15 +393,15 @@ function correlate<O extends CurrentOwnedLessonOperation>(
     result.revision > 0
   ) {
     const normal = creationStorageKey(
-      actor.accountId,
+      owner.userId,
       input.tool,
       input.itemId,
       result.revision,
-      'adult',
+      owner.audience,
     )
     const sealed =
       input.tool === 'lesson-pinta'
-        ? pintaLessonDraftSealedKey(actor.accountId, input.itemId, result.revision, 'adult')
+        ? pintaLessonDraftSealedKey(owner.userId, input.itemId, result.revision, owner.audience)
         : null
     const sealedRead =
       reply.operation === 'download' &&
@@ -381,12 +421,12 @@ function correlate<O extends CurrentOwnedLessonOperation>(
             rev <= result.revision &&
             part.storageKey ===
               creationPartStorageKey(
-                actor.accountId,
+                owner.userId,
                 input.tool,
                 input.itemId,
                 part.hash,
                 rev,
-                'adult',
+                owner.audience,
               ),
         )
         if (reply.operation === 'reserve')
@@ -409,8 +449,9 @@ function requireOwnedKey(
   tool: CurrentOwnedLessonRequest<'download'>['input']['tool'],
   itemId: string,
   maxRevision: number,
+  audience: 'kids' | 'adult',
 ) {
-  const prefix = creationStorageKey(userId, tool, itemId, 1, 'adult').replace(/1[.]json[.]gz$/, '')
+  const prefix = creationStorageKey(userId, tool, itemId, 1, audience).replace(/1[.]json[.]gz$/, '')
   requireFact(key.startsWith(prefix))
   const suffix = key.slice(prefix.length)
   const main = /^([1-9][0-9]*)(?:[.]pinta-lesson)?[.]json[.]gz$/.exec(suffix)

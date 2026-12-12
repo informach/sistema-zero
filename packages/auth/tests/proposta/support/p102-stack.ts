@@ -102,6 +102,7 @@ import { DrizzleLearningEventDeliveryLifecycleRepository } from '../../../src/in
 import { DrizzleLegacyFamilyBridgeRepository } from '../../../src/infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleOwnParentSessionRepository } from '../../../src/infrastructure/persistence/drizzle/own-parent-session.repository'
 import { DrizzleOwnRegularSessionRepository } from '../../../src/infrastructure/persistence/drizzle/own-regular-session.repository'
+import { DrizzleOwnedLearningProfileRepository } from '../../../src/infrastructure/persistence/drizzle/owned-learning-profile.repository'
 import { DrizzleParentReportDeliveryRepository } from '../../../src/infrastructure/persistence/drizzle/parent-report-delivery.repository'
 import { DrizzleProfileRepository } from '../../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdmissionRepository } from '../../../src/infrastructure/persistence/drizzle/profile-admission.repository'
@@ -141,6 +142,7 @@ import { learnerStorageRoutes } from '../../../src/interfaces/http/routes/learne
 import { learningEventDeliveryLifecycleRoutes } from '../../../src/interfaces/http/routes/learning-event-delivery-lifecycle.routes'
 import { ownParentSessionRoutes } from '../../../src/interfaces/http/routes/own-parent-session.routes'
 import { ownRegularSessionRoutes } from '../../../src/interfaces/http/routes/own-regular-session.routes'
+import { ownedLearningProfileRoutes } from '../../../src/interfaces/http/routes/owned-learning-profile.routes'
 import { parentConsentsRoutes } from '../../../src/interfaces/http/routes/parent-consents.routes'
 import { parentReportDeliveryRoutes } from '../../../src/interfaces/http/routes/parent-report-delivery.routes'
 import { parentReportGamesRoutes } from '../../../src/interfaces/http/routes/parent-report-games.routes'
@@ -500,6 +502,12 @@ export async function startP102Stack(configuredUrl: string) {
       .use(
         learnerStorageRoutes({
           service: new ReadLearnerStorageService(new DrizzleLearnerStorageRepository(db, clock)),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        ownedLearningProfileRoutes({
+          reader: new DrizzleOwnedLearningProfileRepository(db, clock),
           internalToken: tokens.authInternal,
         }),
       )

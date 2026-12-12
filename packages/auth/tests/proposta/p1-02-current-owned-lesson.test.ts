@@ -6,12 +6,18 @@ import {
   currentOwnedLessonPath,
   currentOwnedLessonReplySchema,
 } from '@sistemazero/core/creations/current-owned-lesson'
+import { FAMILY_CONTINUITY_POLICY_VERSION } from '@sistemazero/core/family-continuity'
+import { sha256Hex } from '@sistemazero/core/security'
+import { eq } from 'drizzle-orm'
 import { decodeJwt } from 'jose'
 import { LoginService } from '../../src/application/login/login.service'
+import { codeMatchesHash } from '../../src/application/otp/otp-code'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
+import { DrizzleFamilyContinuityRepository } from '../../src/infrastructure/persistence/drizzle/family-continuity.repository'
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
+import { otpCodes, profiles } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { fakeHasher } from '../fakes/in-memory'
@@ -68,7 +74,7 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
       sessionId: claims.sid,
       sessionExpiresAt: new Date(exp * 1000).toISOString(),
     })
-    return { actor, tokens, issuer }
+    return { actor, tokens, issuer, email: user.email }
   }
   async function course(accountId: string) {
     const s = real(),
@@ -201,6 +207,99 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
       locker.release()
     }
   }, 10000)
+  test('real guardian invitation and own OTP preserve P/creator after25 through regular lesson CRUD; revocation denies', async () => {
+    const s = real(),
+      home = await s.household(),
+      profileId = await s.prepareHistoricalChild(home),
+      f = await owner(),
+      continuity = new DrizzleFamilyContinuityRepository(s.db, () => new Date(), {
+        maxAttempts: 5,
+        matches: codeMatchesHash,
+      })
+    await s.db
+      .update(profiles)
+      .set({ birthDate: `${new Date().getUTCFullYear() - 26}-01-01`, ageVersion: 2 })
+      .where(eq(profiles.id, profileId))
+    const invitation = await continuity.invite(
+      { userId: home.principalId, sessionId: home.session.sessionId },
+      {
+        requestId: randomUUID(),
+        profileId,
+        recipientEmail: f.email,
+      },
+    )
+    if (!invitation.token) throw new Error('Expected the real guardian invitation')
+    const code = '123456'
+    await s.db.insert(otpCodes).values({
+      id: randomUUID(),
+      userId: f.actor.accountId,
+      purpose: 'step_up',
+      codeHash: sha256Hex(code),
+      expiresAt: new Date(Date.now() + 600000),
+    })
+    expect(
+      await continuity.claim(
+        { userId: f.actor.accountId, sessionId: f.actor.sessionId },
+        {
+          token: invitation.token,
+          code,
+          policyVersion: FAMILY_CONTINUITY_POLICY_VERSION,
+          acknowledgeOwnProfile: true,
+        },
+      ),
+    ).toMatchObject({ kind: 'claimed' })
+    const actor = CurrentOwnedLessonActorSchema.parse({
+        ...f.actor,
+        kind: 'owned_learner_profile',
+        profileId,
+      }),
+      input = await course(f.actor.accountId),
+      reservation = await post('reserve', actor, input)
+    expect({ status: reservation.status, body: await reservation.clone().json() }).toMatchObject({
+      status: 200,
+    })
+    const reserved = currentOwnedLessonReplySchema('reserve').parse(await reservation.json())
+    expect(reserved.identity).toEqual({
+      kind: 'learner_profile',
+      profileId,
+      creatorAccountSnapshotId: home.principalId,
+    })
+    expect(reserved.receipt.authority).toMatchObject({
+      actor: { userId: f.actor.accountId, sessionId: f.actor.sessionId },
+      subject: { kind: 'learner_profile', profileId },
+      sessionKind: 'regular_profile',
+    })
+    expect(reserved.result.storageKey).toBe(
+      `creations/${profileId}/lesson-molda/${input.itemId}/1.json.gz`,
+    )
+    expect(
+      (await post('confirm', actor, { tool: input.tool, itemId: input.itemId, revision: 1 }))
+        .status,
+    ).toBe(200)
+    const download = await post('download', actor, { tool: input.tool, itemId: input.itemId })
+    expect(download.status).toBe(200)
+    expect(
+      currentOwnedLessonReplySchema('download').parse(await download.json()).result.storageKey,
+    ).toBe(reserved.result.storageKey)
+    const listing = await post('list', actor, { tool: input.tool })
+    expect(listing.status).toBe(200)
+    expect(
+      currentOwnedLessonReplySchema('list').parse(await listing.json()).result.items,
+    ).toHaveLength(1)
+    expect(
+      await s.membersSql`select user_id,account_id,audience,revision from members.creations where user_id=${profileId} and item_id=${input.itemId}`,
+    ).toEqual([{ user_id: profileId, account_id: home.principalId, audience: 'kids', revision: 1 }])
+    expect(
+      await s.membersSql`select 1 from members.creations where user_id=${f.actor.accountId} and item_id=${input.itemId}`,
+    ).toHaveLength(0)
+    expect(
+      (await post('remove', actor, { tool: input.tool, itemId: input.itemId, baseRevision: 1 }))
+        .status,
+    ).toBe(200)
+    await s.sql`update auth.refresh_token_families set revoked_at=now() where id=${f.actor.sessionId}`
+    expect((await post('list', actor, { tool: input.tool })).status).toBe(403)
+    expect((await post('reserve', actor, input)).status).toBe(403)
+  })
   test('actual Auth outage fails closed without falling back to a signed JWT or legacy write', async () => {
     const f = await owner(),
       input = await course(f.actor.accountId)

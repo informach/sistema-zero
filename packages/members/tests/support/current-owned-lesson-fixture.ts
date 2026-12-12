@@ -15,6 +15,7 @@ export function currentOwnedLessonFixture(
     clock?: () => Date
     leaseMs?: number
     accountId?: string
+    profile?: { id: string; creatorAccountId: string }
     curriculum?: LessonCreationCurriculum
   } = {},
 ) {
@@ -25,8 +26,10 @@ export function currentOwnedLessonFixture(
     clock = () => new Date(baseClock().getTime() + offset),
     source = freeToolActorFixture({
       clock,
-      kind: 'adult_account',
-      subjectId: options.accountId,
+      kind: options.profile ? 'owned_learner_profile' : 'adult_account',
+      subjectId: options.profile?.id ?? options.accountId,
+      authorizer: options.profile ? options.accountId : undefined,
+      creator: options.profile?.creatorAccountId,
       leaseMs: options.leaseMs,
     }),
     actor = CurrentOwnedLessonActorSchema.parse(source.actor),

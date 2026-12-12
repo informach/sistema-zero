@@ -58,7 +58,7 @@ const failure = (work: Promise<unknown>) =>
     (cause: unknown) => cause,
   )
 
-function fixture(tool: Tool = 'lesson-studio') {
+function fixture(tool: Tool = 'lesson-studio', profile?: { id: string; creatorAccountId: string }) {
   const clock = { wall: BASE, mono: 0 }
   const user: SessionUser = {
     id: randomUUID(),
@@ -77,6 +77,9 @@ function fixture(tool: Tool = 'lesson-studio') {
       'adult',
     ),
   )
+  const ownerId = profile?.id ?? user.id,
+    creatorId = profile?.creatorAccountId ?? user.id,
+    audience = profile ? ('kids' as const) : ('adult' as const)
   const calls: {
     operation: CurrentOwnedLessonOperation
     command: RequestBody
@@ -111,13 +114,13 @@ function fixture(tool: Tool = 'lesson-studio') {
     hash: HASH,
     bytes: 3,
     rev: 2,
-    storageKey: creationPartStorageKey(user.id, tool, BLOCK, HASH, 2, 'adult'),
+    storageKey: creationPartStorageKey(ownerId, tool, BLOCK, HASH, 2, audience),
   })
   let ticket: PintaLessonDraftTicket = {
     protocol: PINTA_LESSON_STORAGE_PROTOCOL,
-    userId: user.id,
-    accountId: user.id,
-    audience: 'adult',
+    userId: ownerId,
+    accountId: creatorId,
+    audience,
     blockId: BLOCK,
     revision: 2,
     formatVersion: 8,
@@ -142,12 +145,13 @@ function fixture(tool: Tool = 'lesson-studio') {
       syncedAt: new Date(BASE).toISOString(),
     }
     const common = {
-      storageKey: creationStorageKey(user.id, selected, BLOCK, 2, 'adult'),
+      storageKey: creationStorageKey(ownerId, selected, BLOCK, 2, audience),
       revision: 2,
       bytes: state.bytes,
       parts: state.parts ? [part()] : [],
     }
-    if (operation === 'list') return { audience: 'adult', items: [summary], nextCursor: null }
+    if (operation === 'list')
+      return { ...(profile ? {} : { audience: 'adult' }), items: [summary], nextCursor: null }
     if (operation === 'reserve')
       return {
         ...common,
@@ -162,7 +166,7 @@ function fixture(tool: Tool = 'lesson-studio') {
         summary,
         ...(selected === 'lesson-pinta'
           ? {
-              storageKey: pintaLessonDraftSealedKey(user.id, BLOCK, 2, 'adult'),
+              storageKey: pintaLessonDraftSealedKey(ownerId, BLOCK, 2, audience),
               pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL,
             }
           : {}),
@@ -202,11 +206,22 @@ function fixture(tool: Tool = 'lesson-studio') {
         state.transform({
           operation,
           request: command,
+          ...(profile
+            ? {
+                identity: {
+                  kind: 'learner_profile',
+                  profileId: profile.id,
+                  creatorAccountSnapshotId: profile.creatorAccountId,
+                },
+              }
+            : {}),
           receipt: {
             authority: {
               actor: { userId: command.actor.accountId, sessionId: command.actor.sessionId },
-              subject: { kind: 'adult_account', accountId: command.actor.accountId },
-              sessionKind: 'regular',
+              subject: profile
+                ? { kind: 'learner_profile', profileId: profile.id }
+                : { kind: 'adult_account', accountId: command.actor.accountId },
+              sessionKind: profile ? 'regular_profile' : 'regular',
               jwtExpiresAt: command.actor.sessionExpiresAt,
             },
             checkedAt: new Date(clock.wall).toISOString(),
@@ -320,13 +335,19 @@ function fixture(tool: Tool = 'lesson-studio') {
   ) =>
     new Request('https://family.invalid/api/creations', {
       method,
-      headers: { 'x-sz-viewer': user.id, 'x-sz-session': user.regularSessionId ?? '', ...headers },
+      headers: {
+        'x-sz-viewer': user.id,
+        'x-sz-session': user.regularSessionId ?? '',
+        ...(profile ? { 'x-learning-profile-id': profile.id } : {}),
+        ...headers,
+      },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       signal,
     })
   const context = { params: Promise.resolve({ tool, itemId: BLOCK }) }
   return {
     user,
+    owner: { userId: ownerId, accountId: creatorId, audience },
     calls,
     clock,
     state,
@@ -351,6 +372,7 @@ function fixture(tool: Tool = 'lesson-studio') {
         clock: () => clock.wall,
         monotonic: () => clock.mono,
         signal,
+        selectedProfileId: profile?.id,
       }),
     transport,
     access,
@@ -585,8 +607,14 @@ test('uncertain or denied confirmation never releases bytes or reports saved', a
   expect(await response.text()).not.toContain('syncedAt')
 })
 
-test('Pinta8 uses the real sealed complete-file codec and fresh private confirmation after long bytes', async () => {
-  const f = fixture('lesson-pinta'),
+test.each([
+  false,
+  true,
+])('Pinta8 uses the real codec and fresh private confirmation after long bytes (historical: %p)', async (historical) => {
+  const f = fixture(
+      'lesson-pinta',
+      historical ? { id: randomUUID(), creatorAccountId: randomUUID() } : undefined,
+    ),
     root = createAsset({ kind: 'pixel-sprite', name: 'Desenho', frameSize: 16 })
   const file = await writePintaLessonDocument(root, [])
   if (!file.ok) throw Error(file.reason)
@@ -598,9 +626,7 @@ test('Pinta8 uses the real sealed complete-file codec and fresh private confirma
   f.state.bytes = gzip.byteLength
   f.setTicket({
     protocol: PINTA_LESSON_STORAGE_PROTOCOL,
-    userId: f.user.id,
-    accountId: f.user.id,
-    audience: 'adult',
+    ...f.owner,
     blockId: BLOCK,
     revision: 2,
     formatVersion: 8,
@@ -609,7 +635,7 @@ test('Pinta8 uses the real sealed complete-file codec and fresh private confirma
     kind: file.document.root.kind,
     contentFingerprint: fingerprint,
   })
-  f.files.set(creationStorageKey(f.user.id, 'lesson-pinta', BLOCK, 2, 'adult'), gzip)
+  f.files.set(creationStorageKey(f.owner.userId, 'lesson-pinta', BLOCK, 2, f.owner.audience), gzip)
   let elapsed = false
   f.state.beforeRead = async () => {
     if (!elapsed) {
@@ -632,7 +658,9 @@ test('Pinta8 uses the real sealed complete-file codec and fresh private confirma
     'pinta-seal-prepare',
     'pinta-seal-confirm',
   ])
-  expect(f.files.has(pintaLessonDraftSealedKey(f.user.id, BLOCK, 2, 'adult'))).toBe(true)
+  expect(f.files.has(pintaLessonDraftSealedKey(f.owner.userId, BLOCK, 2, f.owner.audience))).toBe(
+    true,
+  )
   expect(await response.text()).not.toContain('receipt')
 })
 
@@ -767,9 +795,15 @@ test('Members current-actor denial is403 while source and local lifecycle outage
   }
 })
 
-test('all three tools preserve upload namespace and formats without invoking JWT transports', async () => {
+test.each([
+  false,
+  true,
+])('all three tools preserve upload namespace and formats without JWT transports (historical: %p)', async (historical) => {
   for (const tool of ['lesson-studio', 'lesson-pinta', 'lesson-molda'] as const) {
-    const f = fixture(tool)
+    const f = fixture(
+      tool,
+      historical ? { id: randomUUID(), creatorAccountId: randomUUID() } : undefined,
+    )
     const response = await f.routes.creationsUploadUrl.POST(
       f.request('POST', {
         name: 'Rascunho',
@@ -784,7 +818,7 @@ test('all three tools preserve upload namespace and formats without invoking JWT
       status: 200,
       body: { revision: 2, formatVersion: f.state.format, method: 'PUT' },
     })
-    expect(f.puts).toEqual([creationStorageKey(f.user.id, tool, BLOCK, 2, 'adult')])
+    expect(f.puts).toEqual([creationStorageKey(f.owner.userId, tool, BLOCK, 2, f.owner.audience)])
     expect(f.putRequests[0]).toMatchObject({ expiresInSeconds: 600, contentLength: 10 })
     expect(f.legacyCalls.count).toBe(0)
     expect(await response.text()).not.toContain('receipt')
@@ -924,17 +958,77 @@ test('browser actor or proof fields are rejected before dispatch', async () => {
   expect(f.calls).toHaveLength(0)
 })
 
-test('an adult-only legacy lesson route never substitutes the account for a selected profile', async () => {
+test('a selected historical profile never accepts a reply for the account or a malformed selection', async () => {
   for (const selected of [randomUUID(), 'invalid-profile']) {
     const f = fixture()
     const response = await f.routes.creationsList.GET(
       f.request('GET', undefined, { 'x-learning-profile-id': selected }),
       f.context,
     )
-    expect(response.status).toBe(selected === 'invalid-profile' ? 400 : 403)
-    expect(f.calls).toHaveLength(0)
+    expect(response.status).toBe(selected === 'invalid-profile' ? 400 : 503)
+    expect(f.calls).toHaveLength(selected === 'invalid-profile' ? 0 : 1)
     expect(f.gets).toHaveLength(0)
   }
+})
+
+test('a regular historical owner reads physical profile files without changing the authenticated account', async () => {
+  const profile = { id: randomUUID(), creatorAccountId: randomUUID() },
+    f = fixture('lesson-molda', profile)
+  expect((await f.routes.creationsList.GET(f.request(), f.context)).status).toBe(200)
+  const download = await f.routes.creationsDownloadUrl.GET(f.request(), f.context)
+  expect(download.status).toBe(200)
+  expect(f.calls.map((call) => call.command.actor)).toEqual(
+    Array.from({ length: 2 }, () => ({
+      kind: 'owned_learner_profile',
+      accountId: f.user.id,
+      profileId: profile.id,
+      sessionId: f.user.regularSessionId,
+      sessionExpiresAt: f.user.sessionExpiresAt,
+    })),
+  )
+  expect(f.gets).toEqual([creationStorageKey(profile.id, 'lesson-molda', BLOCK, 2, 'kids')])
+  expect(f.legacyCalls.count).toBe(0)
+  expect(f.user.id).not.toBe(profile.id)
+  expect(f.user.id).not.toBe(profile.creatorAccountId)
+})
+
+test.each([
+  'missing-origin',
+  'other-profile',
+  'account-receipt',
+  'account-key',
+  'other-key',
+] as const)('historical lesson files reject mismatched physical authority before signing: %s', async (mismatch) => {
+  const profile = { id: randomUUID(), creatorAccountId: randomUUID() },
+    f = fixture('lesson-molda', profile)
+  f.state.transform = (raw) => {
+    const reply = currentReply(raw)
+    if (mismatch === 'missing-origin') delete reply.identity
+    if (mismatch === 'other-profile')
+      reply.identity = {
+        kind: 'learner_profile',
+        profileId: randomUUID(),
+        creatorAccountSnapshotId: profile.creatorAccountId,
+      }
+    if (mismatch === 'account-receipt') {
+      reply.receipt.authority.subject = { kind: 'adult_account', accountId: f.user.id }
+      reply.receipt.authority.sessionKind = 'regular'
+    }
+    if (mismatch === 'account-key' || mismatch === 'other-key') {
+      reply.result.storageKey = creationStorageKey(
+        mismatch === 'account-key' ? f.user.id : randomUUID(),
+        'lesson-molda',
+        BLOCK,
+        2,
+        mismatch === 'account-key' ? 'adult' : 'kids',
+      )
+      reply.resultHash = digest(canonicalCurrentOwnedLessonResult(reply.result))
+    }
+    return reply
+  }
+  expect((await f.routes.creationsDownloadUrl.GET(f.request(), f.context)).status).toBe(503)
+  expect(f.gets).toHaveLength(0)
+  expect(f.legacyCalls.count).toBe(0)
 })
 
 test('cancellation during bytes never confirms or deletes another revision', async () => {
