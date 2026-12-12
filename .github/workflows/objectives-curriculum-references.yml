@@ -18,6 +18,33 @@ concurrency:
   group: objectives-curriculum-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  plan:
+    if: inputs.read_staging_catalogue == true
+    needs: [catalogue, references]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: objective-reference-catalogue
+          path: output/objective-reference-catalogue
+      - uses: actions/download-artifact@v4
+        with:
+          name: objective-curriculum-references
+          path: output/objective-curriculum-references
+      - run: bun --no-env-file scripts/ci/prepare-objective-reference-backfill.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objective-reference-backfill-plan
+          path: output/objective-reference-catalogue
+          if-no-files-found: error
+          retention-days: 7
   catalogue:
     if: inputs.read_staging_catalogue == true
     runs-on: ubuntu-24.04
