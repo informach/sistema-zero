@@ -754,6 +754,85 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ).toBe('covered')
     })
 
+    test('nova alocação não aceita versão anterior à do histórico encerrado do mesmo perfil', async () => {
+      const fixture = await seed(),
+        profileId = randomUUID(),
+        allocationId = randomUUID()
+      let age = 9
+      const current = admission(fixture, { ageVersion: () => age })
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId,
+        source: fixture.source,
+        profileId,
+      })
+      await fixture.rights.release(
+        { operationId: randomUUID(), allocationId, expectedVersion: 1 },
+        clock(),
+      )
+      const ended = await allocation(allocationId)
+      expect(ended?.state).toBe('ended')
+      age = 8
+      await expect(
+        current.service.allocate({
+          operationId: randomUUID(),
+          allocationId: randomUUID(),
+          source: fixture.source,
+          profileId,
+        }),
+      ).rejects.toBeInstanceOf(FamilyDependencyUnavailableError)
+      expect(await allocation(allocationId)).toEqual(ended)
+      expect(
+        await db()
+          .select()
+          .from(profileAllocations)
+          .where(eq(profileAllocations.profileId, profileId)),
+      ).toHaveLength(1)
+    })
+
+    test('primeira alocação também respeita a revisão já recebida do perfil antes do fato', async () => {
+      const fixture = await seed(),
+        profileId = randomUUID()
+      let age = 7
+      const current = admission(fixture, { ageVersion: () => age })
+      const inbox = new DrizzleFamilyDependencyChangesInbox(db())
+      const window = () =>
+        createAuthorityWindow({ clock, unavailable: () => new FamilyDependencyUnavailableError() })
+      await inbox.record(
+        [
+          {
+            profileId,
+            profileAgeVersion: 8,
+            claimId: randomUUID(),
+            leaseUntil: new Date(now + 300000).toISOString(),
+          },
+        ],
+        window(),
+      )
+      await expect(
+        current.service.allocate({
+          operationId: randomUUID(),
+          allocationId: randomUUID(),
+          source: fixture.source,
+          profileId,
+        }),
+      ).rejects.toBeInstanceOf(FamilyDependencyUnavailableError)
+      expect(
+        await db()
+          .select()
+          .from(profileAllocations)
+          .where(eq(profileAllocations.profileId, profileId)),
+      ).toEqual([])
+      age = 8
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId: randomUUID(),
+        source: fixture.source,
+        profileId,
+      })
+      expect(await inbox.settle(window(), 100)).toBe(1)
+    })
+
     test('fato desconhecido ou de outra família reverte a vaga e seu recibo', async () => {
       for (const options of [{ unknown: true }, { familyId: randomUUID() }]) {
         const fixture = await seed(),

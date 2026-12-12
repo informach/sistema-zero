@@ -5,6 +5,7 @@ import type { FamilyDependencySource } from '../../../domain/ports/family-depend
 import { type AccessSourceTransaction, sourceKey } from './access-source-ledger'
 import { setAccessSqlBudget } from './access-sql-budget'
 import { requiresFamilyDependencyOn } from './family-dependency-source.reader'
+import { familyDependencyRevisionFloorSql } from './family-dependency-state'
 import { lockProfileAllocation } from './profile-allocation-lock'
 import { accessGrantSources, profileAllocations } from './schema'
 
@@ -50,10 +51,15 @@ export async function reconcileFamilyDependencyOn(
     await budget()
     await lockProfileAllocation(tx, candidate.allocationId)
     await budget()
-    const [row] = await tx
-      .select()
+    const [stored] = await tx
+      .select({
+        row: profileAllocations,
+        minimumAgeVersion: familyDependencyRevisionFloorSql(profileAllocations.profileId),
+      })
       .from(profileAllocations)
       .where(eq(profileAllocations.id, candidate.allocationId))
+    if (!stored) continue
+    const row = stored.row
     if (
       row?.state !== 'active' ||
       row.version !== candidate.allocationVersion ||
@@ -68,6 +74,12 @@ export async function reconcileFamilyDependencyOn(
       continue
     const observed = dependency.reconciliation(identity, candidate)
     if (!observed) continue
+    // A fresh transport window cannot make an older revision consume a newer hint or history.
+    if (
+      observed.state === 'known' &&
+      observed.profileAgeVersion < Math.max(stored.minimumAgeVersion, candidate.hintVersion)
+    )
+      continue
     const fact =
       observed.state === 'known' && observed.familyId === row.beneficiaryId ? observed : undefined
     const at = dependency.assertCurrent()

@@ -72,13 +72,24 @@ export class PreparedFamilyDependency {
   }
 
   /** Só chamar depois de conferir, sob a trava, a compra do catálogo digital familiar atual. */
-  allocation(source: FamilyDependencySource, profileId: string, familyId: string) {
+  allocation(
+    source: FamilyDependencySource,
+    profileId: string,
+    familyId: string,
+    minimumAgeVersion: number,
+  ) {
     const now = this.window.current()
     if (source.kind !== this.source.kind || source.id !== this.source.id)
       throw new FamilyDependencyUnavailableError()
     const record = this.facts.fact(profileId)
     // A fonte pode ter mudado desde a pré-leitura: ausência de prova nunca vira isenção.
     if (!record) throw new FamilyDependencyUnavailableError()
+    if (
+      !Number.isSafeInteger(minimumAgeVersion) ||
+      minimumAgeVersion < 0 ||
+      (record.state === 'known' && record.profileAgeVersion < minimumAgeVersion)
+    )
+      throw new FamilyDependencyUnavailableError()
     if (
       record.state !== 'known' ||
       record.familyId !== familyId ||

@@ -41,7 +41,10 @@ import {
 import { accessSqlBudget, setAccessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
 import { reconcilePreparedFamilyDependencyOn } from './family-dependency-reconciliation'
-import { familyDependentSourcePredicate } from './family-dependency-state'
+import {
+  familyDependencyRevisionFloorSql,
+  familyDependentSourcePredicate,
+} from './family-dependency-state'
 import { legacySourceCurrentPredicate } from './legacy-access-source-state'
 import {
   activeProfileAllocation,
@@ -467,6 +470,8 @@ async function readGrantEvidenceBatchRows(
       source: accessGrantSources,
       allocation: profileAllocations,
       dependencyRequired: familyDependentSourcePredicate(),
+      dependencyRevisionFloor: sql<number>`case when ${familyDependentSourcePredicate()}
+        then ${familyDependencyRevisionFloorSql(targetProfile)} else 0 end`,
       legacy: entitlements,
       continuityLegacyCurrent: sql<boolean>`not exists (
           select 1 from ${accessWorkContinuity} continuity_receipt
@@ -537,6 +542,7 @@ async function readGrantEvidenceBatchRows(
       legacy,
       continuityLegacyCurrent,
       dependencyRequired,
+      dependencyRevisionFloor,
     }) => {
       const legacyCurrent =
         source.kind !== 'legacy' ||
@@ -554,7 +560,9 @@ async function readGrantEvidenceBatchRows(
         profileId: targetProfileId,
         evidence: GrantEvidenceSchema.parse({
           familyDependency: dependencyRequired
-            ? (dependency?.license(targetProfileId) ?? { state: 'unavailable' })
+            ? (dependency?.license(targetProfileId, dependencyRevisionFloor) ?? {
+                state: 'unavailable',
+              })
             : null,
           grant: AccessGrantSchema.parse({
             id: grant.id,

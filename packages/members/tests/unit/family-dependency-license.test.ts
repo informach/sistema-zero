@@ -141,6 +141,8 @@ test('snapshot conserva o relógio físico e não transforma metadados em novos 
   })
   const snapshot = new FamilyDependencySnapshot(window, frame)
   expect(snapshot.license(profileId).state).toBe('known')
+  expect(snapshot.license(profileId, 8).state).toBe('known')
+  expect(snapshot.license(profileId, 9).state).toBe('unavailable')
   tick = 2000
   expect(() => snapshot.license(profileId)).toThrow(FamilyDependencyUnavailableError)
 })

@@ -9,6 +9,7 @@ import {
 import type { AllocateAccessProfile } from '../../../domain/access-rights/source-command'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import { type AccessSourceTransaction, sourceKey } from './access-source-ledger'
+import { familyDependencyRevisionFloorSql } from './family-dependency-state'
 import { lockCurrentLegacySource } from './legacy-access-source-state'
 import { lockProfileAllocation } from './profile-allocation-lock'
 import {
@@ -68,7 +69,14 @@ export async function allocateProfileInSource(
       'PROFILE_RESERVATION_CONFLICT',
       'Identidade de alocação cancelada; use outra operação de criação.',
     )
-  const [source] = await tx.select().from(accessGrantSources).where(sourceKey(command.source))
+  const [current] = await tx
+    .select({
+      source: accessGrantSources,
+      minimumAgeVersion: familyDependencyRevisionFloorSql(sql`${command.profileId}::uuid`),
+    })
+    .from(accessGrantSources)
+    .where(sourceKey(command.source))
+  const source = current?.source
   if (source && !(await lockCurrentLegacySource(tx, source)))
     conflict(
       'PROFILE_SOURCE_UNAVAILABLE',
@@ -105,11 +113,12 @@ export async function allocateProfileInSource(
     : new Date(Math.max(...available.map((grant) => grant.endsAt?.getTime() ?? -Infinity)))
   let familyDependency: ReturnType<PreparedFamilyDependency['allocation']> | null = null
   if (isFamilyDependentPurchase(source, available)) {
-    if (!dependency) throw new FamilyDependencyUnavailableError()
+    if (!dependency || !current) throw new FamilyDependencyUnavailableError()
     familyDependency = dependency.allocation(
       command.source,
       command.profileId,
       source.beneficiaryId,
+      current.minimumAgeVersion,
     )
     if (validUntil === null || familyDependency.familyDependentUntil < validUntil)
       validUntil = familyDependency.familyDependentUntil

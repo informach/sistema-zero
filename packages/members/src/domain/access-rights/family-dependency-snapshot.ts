@@ -76,9 +76,11 @@ export class FamilyDependencySnapshot {
     return this.records.get(profileId)
   }
 
-  license(profileId: string): FamilyDependencyLicense {
+  license(profileId: string, minimumAgeVersion = 0): FamilyDependencyLicense {
+    if (!Number.isSafeInteger(minimumAgeVersion) || minimumAgeVersion < 0)
+      throw new FamilyDependencyUnavailableError()
     const record = this.fact(profileId)
-    return record?.state === 'known'
+    return record?.state === 'known' && record.profileAgeVersion >= minimumAgeVersion
       ? Object.freeze({ ...record, window: this.window.snapshot() })
       : Object.freeze({ state: 'unavailable' })
   }

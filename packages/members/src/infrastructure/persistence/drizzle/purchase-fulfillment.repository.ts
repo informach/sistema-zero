@@ -57,6 +57,7 @@ import {
   reconcilePreparedFamilyDependencyOn,
 } from './family-dependency-reconciliation'
 import { requiresFamilyDependencyOn } from './family-dependency-source.reader'
+import { familyDependencyRevisionFloorSql } from './family-dependency-state'
 import { activeProfileAllocation, allocateProfileInSource } from './profile-allocation-state'
 import {
   accessGrantSources,
@@ -912,7 +913,10 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
       const allocationIds: string[] = []
       await budget()
       const assigned = await tx
-        .select()
+        .select({
+          allocation: profileAllocations,
+          minimumAgeVersion: familyDependencyRevisionFloorSql(profileAllocations.profileId),
+        })
         .from(profileAllocations)
         .where(
           and(
@@ -922,15 +926,15 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
             inArray(profileAllocations.profileId, command.profileIds),
           ),
         )
-      const activeByProfile = new Map(assigned.map((row) => [row.profileId, row]))
+      const activeByProfile = new Map(assigned.map((row) => [row.allocation.profileId, row]))
       for (const profileId of [...command.profileIds].sort()) {
         authorization?.assertCurrent()
         const existing = activeByProfile.get(profileId)
         if (existing) {
           if (familyDependent && dependency) {
-            dependency.allocation(source, profileId, ownerId)
+            dependency.allocation(source, profileId, ownerId, existing.minimumAgeVersion)
           }
-          allocationIds.push(existing.id)
+          allocationIds.push(existing.allocation.id)
           continue
         }
         const allocationId = stableAccessId(

@@ -74,7 +74,7 @@ function setup(required = true) {
 test('a prova em lote fornece somente o prazo e a versão etária para persistir na vaga', async () => {
   const h = setup()
   const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
-  expect(prepared.allocation(h.source, h.profileId, h.familyId)).toEqual({
+  expect(prepared.allocation(h.source, h.profileId, h.familyId, 0)).toEqual({
     familyDependentUntil: new Date(h.deadline),
     familyDependencyAgeVersion: 7,
   })
@@ -85,7 +85,7 @@ test('a pré-leitura sem exigência dispensa o Auth, mas não isenta uma fonte a
   const h = setup(false)
   const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
   expect(h.reads()).toBe(0)
-  expect(() => prepared.allocation(h.source, h.profileId, h.familyId)).toThrow(
+  expect(() => prepared.allocation(h.source, h.profileId, h.familyId, 0)).toThrow(
     FamilyDependencyUnavailableError,
   )
 })
@@ -94,9 +94,9 @@ test('a prova não serve para outra fonte nem para perfil não consultado', asyn
   const h = setup()
   const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
   expect(() =>
-    prepared.allocation({ ...h.source, id: randomUUID() }, h.profileId, h.familyId),
+    prepared.allocation({ ...h.source, id: randomUUID() }, h.profileId, h.familyId, 0),
   ).toThrow(FamilyDependencyUnavailableError)
-  expect(() => prepared.allocation(h.source, randomUUID(), h.familyId)).toThrow(
+  expect(() => prepared.allocation(h.source, randomUUID(), h.familyId, 0)).toThrow(
     FamilyDependencyUnavailableError,
   )
 })
@@ -104,8 +104,19 @@ test('a prova não serve para outra fonte nem para perfil não consultado', asyn
 test('o pagador não transforma perfil de outra família em dependente', async () => {
   const h = setup()
   const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
-  expect(() => prepared.allocation(h.source, h.profileId, randomUUID())).toThrow(
+  expect(() => prepared.allocation(h.source, h.profileId, randomUUID(), 0)).toThrow(
     FamilyDependentIneligibleError,
+  )
+})
+
+test('uma prova anterior à revisão já observada não admite nem reatribui uma vaga', async () => {
+  const h = setup()
+  const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
+  expect(() => prepared.allocation(h.source, h.profileId, h.familyId, 8)).toThrow(
+    FamilyDependencyUnavailableError,
+  )
+  expect(prepared.allocation(h.source, h.profileId, h.familyId, 7).familyDependencyAgeVersion).toBe(
+    7,
   )
 })
 
@@ -113,7 +124,7 @@ test('data desconhecida não inventa prazo para a nova vaga familiar', async () 
   const h = setup()
   h.change((frame) => ({ ...frame, records: [{ state: 'unknown', profileId: h.profileId }] }))
   const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
-  expect(() => prepared.allocation(h.source, h.profileId, h.familyId)).toThrow(
+  expect(() => prepared.allocation(h.source, h.profileId, h.familyId, 0)).toThrow(
     FamilyDependentIneligibleError,
   )
 })
@@ -133,7 +144,7 @@ test('o instante exato do aniversário de25 já não admite a vaga de dependente
     ],
   }))
   const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
-  expect(() => prepared.allocation(h.source, h.profileId, h.familyId)).toThrow(
+  expect(() => prepared.allocation(h.source, h.profileId, h.familyId, 0)).toThrow(
     FamilyDependentIneligibleError,
   )
 })
@@ -168,7 +179,7 @@ test('a prova não renova o orçamento após o recebimento', async () => {
   const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
   expect(prepared.remainingMs()).toBe(500)
   h.advance(500, false)
-  expect(() => prepared.allocation(h.source, h.profileId, h.familyId)).toThrow(
+  expect(() => prepared.allocation(h.source, h.profileId, h.familyId, 0)).toThrow(
     FamilyDependencyUnavailableError,
   )
 })
@@ -181,7 +192,7 @@ test('prazo factual menor continua valendo na escrita', async () => {
   }))
   const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
   h.advance(700)
-  expect(() => prepared.allocation(h.source, h.profileId, h.familyId)).toThrow(
+  expect(() => prepared.allocation(h.source, h.profileId, h.familyId, 0)).toThrow(
     FamilyDependencyUnavailableError,
   )
 })
@@ -190,7 +201,7 @@ test('a primeira entrega usa o plano confiável sem procurar uma fonte ainda ine
   const h = setup(false)
   const prepared = await h.admission.prepareRequired(h.source, [h.profileId], h.window)
   expect(prepared.required).toBe(true)
-  expect(prepared.allocation(h.source, h.profileId, h.familyId).familyDependentUntil).toEqual(
+  expect(prepared.allocation(h.source, h.profileId, h.familyId, 0).familyDependentUntil).toEqual(
     new Date(h.deadline),
   )
   expect(h.reads()).toBe(1)
@@ -202,8 +213,10 @@ test('a extra consulta a base, mas sua prova não pode ser usada para alterar a 
   const base = { kind: 'purchase' as const, id: randomUUID() }
   const prepared = await h.admission.prepareInherited(h.source, base, [h.profileId], h.window)
   expect(h.classified).toEqual([base.id])
-  expect(prepared.allocation(h.source, h.profileId, h.familyId).familyDependencyAgeVersion).toBe(7)
-  expect(() => prepared.allocation(base, h.profileId, h.familyId)).toThrow(
+  expect(prepared.allocation(h.source, h.profileId, h.familyId, 0).familyDependencyAgeVersion).toBe(
+    7,
+  )
+  expect(() => prepared.allocation(base, h.profileId, h.familyId, 0)).toThrow(
     FamilyDependencyUnavailableError,
   )
 })
@@ -223,7 +236,7 @@ test('o corte do aniversário reduz o orçamento da escrita, inclusive com reló
     ],
   }))
   const prepared = await h.admission.prepare(h.source, [h.profileId], h.window)
-  prepared.allocation(h.source, h.profileId, h.familyId)
+  prepared.allocation(h.source, h.profileId, h.familyId, 0)
   expect(prepared.remainingMs()).toBe(700)
   h.advance(700, false)
   expect(() => prepared.assertCurrent()).toThrow(FamilyDependencyUnavailableError)
