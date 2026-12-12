@@ -71,7 +71,7 @@ Fontes: commits `main`, candidata fixada e fontes dos deployments ativos.
   alteram as mesmas interfaces. Separar dependência funcional de mera ancestralidade Git.
 - [x] Conferir estado real de produção por leitura: aplicações, executor, bindings,
   perfil/SDK e referências editoriais. Não exportar credenciais nem projetos de alunos.
-- [ ] Definir o menor pacote sustentável. Se uma separação exigir adaptar o motor ao
+- [x] Definir o menor pacote sustentável. Se uma separação exigir adaptar o motor ao
   modelo antigo de aulas/permissões, registrar essa diferença e qualificar a adaptação
   antes de considerá-la candidata. Não promover Família/Escola por consequência silenciosa.
 
@@ -176,3 +176,39 @@ A troca é pendência obrigatória antes do aceite de produção.
    inventário detectar compartilhamento da credencial entre ambientes.
 
 Não manter duas chaves configuradas após a manutenção, nem dois avaliadores.
+
+### Escopo confirmado e contraprovas adicionais
+
+- O pacote de produção adapta o avaliador novo aos serviços de aulas e missões
+  atuais da main. Dez arquivos exclusivos da biblioteca/execução Família estão
+  ausentes na main e ficam fora deste pacote, por lista explícita fixada aos blobs
+  da candidata. A integração completa deles permanece em staging. Não promover
+  suas tabelas e permissões por dependência incidental de um commit de objetivos.
+- Ensaio 49017757652: 368/407 commits aplicados antes da guarda de revisão privada.
+  A resolução conserva essa guarda; não acrescenta o contexto `observados` de uma
+  entrega diferente, inexistente na main. O ensaio não é qualificação do produto.
+- Produção consultada às 19:40 UTC: 70 seções / 506 critérios com referências
+  privadas, tanto publicados quanto em rascunho, zero referências ausentes.
+  Consulta somente de leitura, sem projetos ou progresso de alunos.
+- Contratos remotos 49017392518 passaram, incluindo promoção privada e rotação.
+  Uma contraprova adicional em 49018054218 revelou a necessidade de um propósito
+  explícito `source-analysis` na política. O servidor deve rejeitar essa identidade
+  como ambiente de um projeto, além de ocultá-la na interface. A correção desse
+  limite de autorização está em qualificação; os catálogos intermediários que
+  ainda não continham esse propósito foram removidos, sem ativação remota.
+- O inventário da chave exposta encontrou oito variáveis em cinco serviços de
+  produção: Members, Auth, Admin, comunidade adulta e Kids. Nenhum dos oito
+  serviços consultados em staging compartilha essa chave. O recibo guarda somente
+  nomes de variáveis e serviços, sem valores. A troca continua pendente.
+- Candidata efetivamente baseada na main criada em
+  `release/objectives-semantic-production-20261212`, commit inicial `9e635394e1`.
+  Contém apenas a ordem do produtor e o teto global, preservando a barreira de
+  Jornada e os nove jobs exigidos pela main. Run 49018546479: 120 testes aprovados,
+  nenhuma falha. Ainda não contém o pacote semântico reconstruído.
+- Run 49018282068: a contraprova de identidade privada e os contratos de rotação
+  passaram. Planos recalculados conservam todas as entradas anteriores. Políticas
+  com propósito privado: produção `639278c0c07d605122dd113598bb92acdaf3c016384f9ef2b72d1f62f025d3c9`,
+  staging `0fb664b010858ee797cd161dea35b997957f0302a7221db3a1d25bd932e5b4db`.
+  O manifesto privado é `37cfafc9dd2752b7d6344f74d7b83542dae8f29fc7c0d6f2296977965c7468da`.
+  Esses arquivos estão preparados; R2, seleção de catálogo e prova hospedada ainda
+  não foram executados. Não considerar o Python hospedado aceito só por esses testes.
