@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { CurrentLearningActorRequirements } from '@sistemazero/core/learning-identity/current-actor'
 import { FreeToolAccessService } from '../../src/application/creations/free-tool-access.service'
 import { FreeToolAccessUnavailableError } from '../../src/domain/creations/authorized-free-tool-context'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
@@ -31,8 +32,14 @@ function setup(
   let reads = 0,
     subjects = 0,
     shadow = 0
+  const requirements: (CurrentLearningActorRequirements | undefined)[] = []
   const service = new FreeToolAccessService({
-    actors: { resolve: async () => source },
+    actors: {
+      resolve: async (_actor, _signal, required) => {
+        requirements.push(required)
+        return source
+      },
+    },
     clock: time,
     reader: {
       read: async () => {
@@ -67,7 +74,7 @@ function setup(
       catalogAudience: audience,
     },
   })
-  return { service, source, request, calls: () => ({ reads, subjects, shadow }) }
+  return { service, source, request, requirements, calls: () => ({ reads, subjects, shadow }) }
 }
 async function failure(work: Promise<unknown>) {
   try {
@@ -82,15 +89,24 @@ test('contexto preserva P/A/B/C e não pode ser reconstruído pelo View', async 
   const f = setup(),
     result = await f.service.authorize(f.request())
   expect(result.identity).toEqual(f.source.identity)
+  expect(f.requirements).toEqual([undefined])
   expect(result.creationContext('reserve').financialOrigin).toEqual(f.source.financialOrigin)
   expect(JSON.stringify(result)).toBe('{}')
   expect(f.calls()).toEqual({ reads: 1, subjects: 0, shadow: 1 })
 })
+test('reserva adulta pede o vínculo financeiro na própria captura; recuperação dispensa esse fato', async () => {
+  const f = setup({ kind: 'adult_account' })
+  await f.service.authorize(f.request())
+  await f.service.authorize(f.request('export_own'))
+  expect(f.requirements).toEqual([{ includeFamilyMembership: true }, undefined])
+})
+
 test('recuperação própria não depende do reader comercial e não vira reserva', async () => {
   const f = setup({ license: false }),
     result = await f.service.authorize(f.request('export_own'))
   expect(result.view).toMatchObject({ mode: 'own_library', canReserve: null, blockedBy: null })
   expect(f.calls()).toEqual({ reads: 0, subjects: 1, shadow: 0 })
+  expect(f.requirements).toEqual([undefined])
   expect(() => result.creationContext('reserve')).toThrow(AccessDeniedError)
   expect(result.creationContext('export_own').identity).toEqual(f.source.identity)
 })
@@ -100,6 +116,7 @@ test('confirm_accepted qualifica identidade atual sem compra/Jornada e não vira
     result = await f.service.authorize(f.request('confirm_accepted'))
   expect(result.view).toMatchObject({ mode: 'own_library', canReserve: null })
   expect(f.calls()).toEqual({ reads: 0, subjects: 1, shadow: 0 })
+  expect(f.requirements).toEqual([undefined])
   expect(result.creationContext('confirm_accepted').identity).toEqual(f.source.identity)
   expect(() => result.creationContext('reserve')).toThrow(AccessDeniedError)
   expect(() => result.creationContext('remove_own')).toThrow(AccessDeniedError)

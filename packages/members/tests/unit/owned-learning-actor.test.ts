@@ -58,8 +58,21 @@ function fixture(leaseMs = 1000) {
           request,
           session: {
             state: 'resolved',
-            request: { purpose: 'own_regular_session', actor: { userId: accountId, sessionId } },
+            request: {
+              purpose: 'own_regular_session',
+              ...(request.includeFamilyMembership ? { includeFamilyMembership: true } : {}),
+              actor: { userId: accountId, sessionId },
+            },
             accountId,
+            ...(request.includeFamilyMembership
+              ? {
+                  familyMembership: {
+                    source: 'auth-family-adult-membership-v1',
+                    accountId,
+                    memberships: [],
+                  },
+                }
+              : {}),
             role: 'customer',
             userVersion: 2,
             checkedAt,
@@ -131,6 +144,7 @@ function fixture(leaseMs = 1000) {
     identity,
     clock,
     resolver,
+    currentActors,
     regular,
     calls: () => calls,
     advance: (ms: number) => {
@@ -141,6 +155,22 @@ function fixture(leaseMs = 1000) {
     },
   }
 }
+
+test('financial facts are per operation and reuse the ownership RPC without affecting concurrent recovery', async () => {
+  const f = fixture(),
+    [licensed, recovery] = await Promise.all([
+      f.currentActors.resolve(f.actor, undefined, { includeFamilyMembership: true }),
+      f.currentActors.resolve(f.actor),
+    ])
+  expect(licensed.familyMembership).toEqual({
+    source: 'auth-family-adult-membership-v1',
+    accountId: f.accountId,
+    memberships: [],
+  })
+  expect(recovery.familyMembership).toBeUndefined()
+  expect(licensed.identity).toEqual(recovery.identity)
+  expect(f.calls()).toBe(4)
+})
 
 test('a regular owner studies on the original physical profile without a Kids actor or a second regular RPC', async () => {
   const f = fixture(),

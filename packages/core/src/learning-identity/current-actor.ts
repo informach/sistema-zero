@@ -35,6 +35,9 @@ export class CurrentLearningActorUnavailableError extends DomainError {
     super('Não foi possível conferir a identidade atual.')
   }
 }
+/** Requested facts belong to this operation, never to mutable ambient state. */
+export type CurrentLearningActorRequirements = { includeFamilyMembership?: true }
+
 export type CurrentLearningActorFrames =
   | { kind: 'adult_account'; session: unknown; lifecycle: unknown }
   | { kind: 'owned_learner_profile'; ownership: unknown; lifecycle: unknown }

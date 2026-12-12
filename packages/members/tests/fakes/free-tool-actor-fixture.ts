@@ -1,5 +1,6 @@
 /** Fontes sintéticas de protocolo; capturador Core real. Não simula emissão Auth nem licença. */
 import { randomUUID } from 'node:crypto'
+import type { AccountFamilyMembership } from '@sistemazero/core/account-session'
 import type { UserRole } from '@sistemazero/core/identity'
 import {
   canonicalLearningEventDeliveryLifecycle,
@@ -24,6 +25,8 @@ export function freeToolActorFixture(input: {
   /** Virada, lote V5: a mesma sessão em fontes novas (cada fonte vale 2 s). */
   sessionId?: string
   familyId?: string
+  /** Explicit synthetic financial inventory, independent of child custody or test licenses. */
+  familyMemberships?: AccountFamilyMembership['memberships']
   dependency?: { profileAgeVersion: number; dependentUntil: string }
   monotonic?: () => number
 }) {
@@ -67,6 +70,7 @@ export function freeToolActorFixture(input: {
       input.monotonic,
       {
         includeTeamAccess: input.teamRole ? true : undefined,
+        ...(actor.kind !== 'learner_profile' ? { includeFamilyMembership: true } : {}),
       },
     ),
     records = adult
@@ -107,8 +111,17 @@ export function freeToolActorFixture(input: {
         lifecycle,
         session: {
           state: 'resolved',
-          request: { purpose: 'own_regular_session', actor: { userId: id, sessionId } },
+          request: {
+            purpose: 'own_regular_session',
+            includeFamilyMembership: true,
+            actor: { userId: id, sessionId },
+          },
           accountId: id,
+          familyMembership: {
+            source: 'auth-family-adult-membership-v1',
+            accountId: id,
+            memberships: input.familyMemberships ?? [],
+          },
           role: input.role ?? 'customer',
           userVersion: 1,
           checkedAt,
@@ -127,12 +140,22 @@ export function freeToolActorFixture(input: {
           state: 'resolved',
           request: {
             purpose: 'own_learning_profile',
+            includeFamilyMembership: true,
             actor: { userId: authorizer, profileId: id, sessionId },
           },
           session: {
             state: 'resolved',
-            request: { purpose: 'own_regular_session', actor: { userId: authorizer, sessionId } },
+            request: {
+              purpose: 'own_regular_session',
+              includeFamilyMembership: true,
+              actor: { userId: authorizer, sessionId },
+            },
             accountId: authorizer,
+            familyMembership: {
+              source: 'auth-family-adult-membership-v1',
+              accountId: authorizer,
+              memberships: input.familyMemberships ?? [],
+            },
             role: input.role ?? 'customer',
             userVersion: 1,
             checkedAt,

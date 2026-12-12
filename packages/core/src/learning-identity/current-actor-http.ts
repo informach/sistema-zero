@@ -1,6 +1,10 @@
 import type { DomainError } from '../errors'
 import { readJsonBodyWithLimit } from '../http'
-import { beginCurrentLearningActor, type CurrentLearningActorContext } from './current-actor'
+import {
+  beginCurrentLearningActor,
+  type CurrentLearningActorContext,
+  type CurrentLearningActorRequirements,
+} from './current-actor'
 import type { LearningDeliveryActor } from './delivery-actor'
 import { OWNED_LEARNING_PROFILE_PATH } from './owned-profile'
 
@@ -19,7 +23,13 @@ export type CurrentLearningActorHttpOptions = {
 /** One original physical actor window for all private Auth sources and parallel reads. */
 export function createCurrentLearningActorHttpSource(options: CurrentLearningActorHttpOptions) {
   return {
-    async resolve(input: LearningDeliveryActor, signal?: AbortSignal) {
+    async resolve(
+      input: LearningDeliveryActor,
+      signal?: AbortSignal,
+      requirements?: CurrentLearningActorRequirements,
+    ) {
+      const includeFamilyMembership =
+        options.includeFamilyMembership === true || requirements?.includeFamilyMembership === true
       const capture = beginCurrentLearningActor(
           input,
           options.clock,
@@ -28,7 +38,7 @@ export function createCurrentLearningActorHttpSource(options: CurrentLearningAct
           undefined,
           {
             includeTeamAccess: options.includeTeamAccess,
-            includeFamilyMembership: options.includeFamilyMembership,
+            ...(includeFamilyMembership ? { includeFamilyMembership: true } : {}),
           },
         ),
         actor = capture.actor
@@ -85,7 +95,7 @@ export function createCurrentLearningActorHttpSource(options: CurrentLearningAct
           const [ownership, lifecycle] = await Promise.all([
             post('ownership', OWNED_LEARNING_PROFILE_PATH, {
               purpose: 'own_learning_profile',
-              ...(options.includeFamilyMembership ? { includeFamilyMembership: true } : {}),
+              ...(includeFamilyMembership ? { includeFamilyMembership: true } : {}),
               actor: {
                 userId: actor.accountId,
                 profileId: actor.profileId,
@@ -104,7 +114,7 @@ export function createCurrentLearningActorHttpSource(options: CurrentLearningAct
           const [session, lifecycle] = await Promise.all([
             post('session', '/auth/internal/own-regular-session', {
               purpose: 'own_regular_session',
-              ...(options.includeFamilyMembership ? { includeFamilyMembership: true } : {}),
+              ...(includeFamilyMembership ? { includeFamilyMembership: true } : {}),
               actor: { userId: actor.accountId, sessionId: actor.sessionId },
             }),
             post(

@@ -155,6 +155,21 @@ export class LearningCreationContext {
       })
     return this.#source.financialOrigin
   }
+  /** Optional financial facts captured with this regular identity and its original clock. */
+  get familyMembership() {
+    this.assertCurrent()
+    const source = this.#source
+    if (
+      source instanceof SchoolLearningContext ||
+      source.kind === 'learner_profile' ||
+      !source.familyMembership
+    )
+      return undefined
+    return {
+      facts: source.familyMembership,
+      window: { checkedAt: source.checkedAt, validUntil: this.validUntil },
+    }
+  }
   /** Study facts and the original actor clock; no RPC or new lease inside a native transaction. */
   get familyDependency() {
     this.assertCurrent()

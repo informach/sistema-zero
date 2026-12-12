@@ -4,18 +4,25 @@ import { randomUUID } from 'node:crypto'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
 import { eq, sql } from 'drizzle-orm'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
+import { FreeToolAccessService } from '../../src/application/creations/free-tool-access.service'
 import {
   CurrentAccountFamilyMembershipSchema,
   familyAdultLicenseCoverage,
 } from '../../src/domain/access-rights/family-adult-license'
 import { purchaseSourceId } from '../../src/domain/commerce/purchase-delivery'
+import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
+import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
 import { readFamilyAdultSourceEvidenceOn } from '../../src/infrastructure/persistence/drizzle/family-adult-license.reader'
+import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
+import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
+import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import {
   accessGrantSources,
   entitlements,
   profileAllocations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 import { purchasedComponentFixture } from '../support/purchased-component.fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -118,6 +125,50 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       for (const id of [accountId, peerId]) {
         expect((await read(id)).coverage.state).toBe('covered')
         expect((await read(id, true, true)).coverage.state).toBe('covered')
+        for (const kind of ['adult_account', 'owned_learner_profile'] as const) {
+          const source = freeToolActorFixture({
+              clock,
+              kind,
+              ...(kind === 'adult_account' ? { subjectId: id } : { authorizer: id }),
+              familyMemberships: snapshot(id).facts.memberships,
+            }),
+            creation = LearningCreationContext.capture(source, clock)
+          await withLearningStorageWrite(
+            db(),
+            creation.storage,
+            clock,
+            (tx, _identity, _at, budget) =>
+              qualifyCreationSubjectGeneration(tx, creation, true, budget),
+          )
+          const reader = new DrizzleFreeToolAccessReader(db(), clock),
+            access = new FreeToolAccessService({
+              actors: { resolve: async () => source },
+              reader,
+              subjects: reader,
+              shadow: { observeTools: () => {} },
+              clock,
+            }),
+            selection = {
+              resource,
+              operation: 'reserve' as const,
+              catalogAudience: 'adult' as const,
+            },
+            authorized = await access.authorize({
+              purpose: 'free_tool_access_v1',
+              actor: source.actor,
+              selection,
+            })
+          expect(authorized.view.canReserve).toBe(true)
+          const accepted = authorized.creationContext('reserve')
+          await withLearningStorageWrite(
+            db(),
+            accepted.storage,
+            clock,
+            (tx, _identity, _at, budget) =>
+              assertFreeToolReservationOn(tx, accepted, selection, budget),
+          )
+          expect(accepted.identity).toEqual(source.identity)
+        }
       }
       expect((await read(accountId, false)).coverage.state).toBe('not_covered')
       expect(

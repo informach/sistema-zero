@@ -5,6 +5,10 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { usageStatus } from '@sistemazero/core/usage-time'
 import { AccessCheckService } from '../../../application/access-check/access-check.service'
+import {
+  type FamilyAdultSourceEvidence,
+  familyAdultLicenseCoverage,
+} from '../../../domain/access-rights/family-adult-license'
 import { FreeToolAccessUnavailableError } from '../../../domain/creations/authorized-free-tool-context'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import type { EntitlementState } from '../../../domain/entitlement/entitlement.aggregate'
@@ -14,6 +18,7 @@ import type {
 } from '../../../domain/ports/free-tool-access-reader.port'
 import type { Database } from './db'
 import type { readActiveEntitlements } from './entitlement.repository'
+import { readFamilyAdultSourceEvidenceOn } from './family-adult-license.reader'
 import { readParentControls } from './parent-controls.repository'
 import { readProfileLicenseEvidenceOn } from './profile-license-evidence'
 import { learnerToolCapabilitiesOn } from './tool-access.repository'
@@ -65,6 +70,7 @@ export async function readFreeToolAccessFactsOn(
       (access.access.grants.includes(ref) || access.access.communities.includes(ref)))
   let nextChangeAt = access?.nextChangeAt?.toISOString() ?? null
   let grantIds: readonly string[] = []
+  let adultFamilySources: readonly FamilyAdultSourceEvidence[] | undefined
   const byProfile = context.requiresProfileAllocation && !commercialExempt
   if (byProfile && context.identity.kind === 'learner_profile') {
     const coverage = await readProfileLicenseEvidenceOn(
@@ -74,6 +80,32 @@ export async function readFreeToolAccessFactsOn(
       budget,
       lockLicenses,
       context.familyDependency,
+    )
+    if (coverage.state === 'unavailable') throw new FreeToolAccessUnavailableError()
+    licenseOwned = coverage.state === 'covered'
+    if (coverage.state === 'covered') {
+      grantIds = coverage.sourceGrantIds
+      nextChangeAt =
+        coverage.validUntil === null ? null : new Date(coverage.validUntil).toISOString()
+    }
+  }
+  if (!licenseOwned && !byProfile && context.presentationAudience === 'adult') {
+    const membership = context.familyMembership,
+      accountId = context.adultSelfAccountId
+    if (!membership || !accountId) throw new FreeToolAccessUnavailableError()
+    adultFamilySources = await readFamilyAdultSourceEvidenceOn(
+      tx,
+      membership,
+      selection.resource,
+      () => window.assertCurrent(),
+      budget,
+      lockLicenses,
+    )
+    const coverage = familyAdultLicenseCoverage(
+      { accountId, resource: selection.resource, action: 'start' },
+      membership,
+      adultFamilySources,
+      new Date(window.assertCurrent()),
     )
     if (coverage.state === 'unavailable') throw new FreeToolAccessUnavailableError()
     licenseOwned = coverage.state === 'covered'
@@ -129,6 +161,7 @@ export async function readFreeToolAccessFactsOn(
       canonicalJson({
         source: byProfile ? 'free-tool-profile-allocation-v1' : 'free-tool-v1-observation',
         ...(byProfile ? { grantIds } : {}),
+        ...(adultFamilySources ? { adultFamilySources, grantIds } : {}),
         frameHash: context.sourceFrameSha256,
         selection,
         payer,

@@ -56,7 +56,16 @@ export class FreeToolAccessService {
       return new Date(now)
     }
     clock()
-    const source = await this.deps.actors.resolve(request.actor)
+    const own = ['read_own', 'export_own', 'remove_own', 'confirm_accepted'].includes(
+      request.selection.operation,
+    )
+    const source = await this.deps.actors.resolve(
+      request.actor,
+      undefined,
+      !own && request.actor.kind !== 'learner_profile'
+        ? { includeFamilyMembership: true }
+        : undefined,
+    )
     source.assertCurrent()
     clock()
     if (canonicalJson(source.actor) !== canonicalJson(request.actor))
@@ -72,9 +81,6 @@ export class FreeToolAccessService {
       },
     }
     // Confirmar só usa identidade atual: o repositório exige a intenção já aceita, sem compra nova.
-    const own = ['read_own', 'export_own', 'remove_own', 'confirm_accepted'].includes(
-      request.selection.operation,
-    )
     let facts: FreeToolAccessFacts
     if (own) {
       await this.deps.subjects.assertSubject(source, window)
