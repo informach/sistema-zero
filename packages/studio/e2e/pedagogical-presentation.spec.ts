@@ -37,8 +37,14 @@ for (const band of AGE_BANDS) {
     await page.getByRole('button', { name: 'Desfazer', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Refazer', exact: true })).toBeEnabled()
     await page.getByRole('button', { name: 'Refazer', exact: true }).click()
-    await page.getByRole('button', { name: 'Parar', exact: true }).click()
-    await page.getByRole('button', { name: 'Rodar', exact: true }).click()
+    if (['faisca', 'explorador'].includes(band)) {
+      // Cena Viva (C4): o projeto novo destas faixas se controla pelo palco; a barra de cima não
+      // repete Rodar nem Parar.
+      await expect(page.getByRole('button', { name: 'Parar', exact: true })).toHaveCount(0)
+    } else {
+      await page.getByRole('button', { name: 'Parar', exact: true }).click()
+      await page.getByRole('button', { name: 'Rodar', exact: true }).click()
+    }
     await expect(page.getByText('Salvo', { exact: true })).toBeVisible()
     await page.screenshot({ path: info.outputPath('desktop.png') })
     await page.setViewportSize({ width: 768, height: 1024 })

@@ -237,11 +237,11 @@ export function aprenderTrilhas(view: LearnerTracksView): {
   return { destaque, demais: todas.filter((track) => track.id !== destaque?.id) }
 }
 
-/** "Próxima etapa: Sequências · biblioteca inteira" (`null` com a trilha toda feita). */
+/** "A seguir: Sequências · biblioteca inteira" (`null` com a trilha toda feita). */
 export function proximaEtapa(track: Pick<LearnerTrackView, 'items'>): string | null {
   const next = track.items.find((item) => !item.done)
   if (!next) return null
-  return `Próxima etapa: ${next.title}${next.kind === 'library' ? ' · biblioteca inteira' : ''}`
+  return `A seguir: ${next.title}${next.kind === 'library' ? ' · biblioteca inteira' : ''}`
 }
 
 /** "3 de 6 etapas" (e "1 de 1 etapa"). */

@@ -77,7 +77,7 @@ describe('Aprender numa coluna só', () => {
       proximaEtapa({
         items: [{ ...learningTrackItem(1), kind: 'library', title: 'Sequências', done: false }],
       }),
-    ).toBe('Próxima etapa: Sequências · biblioteca inteira')
+    ).toBe('A seguir: Sequências · biblioteca inteira')
     expect(proximaEtapa({ items: [{ ...learningTrackItem(0), done: true }] })).toBeNull()
     expect(etapasLine(3, 6)).toBe('3 de 6 etapas')
     expect(etapasLine(1, 1)).toBe('1 de 1 etapa')
@@ -86,7 +86,7 @@ describe('Aprender numa coluna só', () => {
   test('o desafio da faixa seguinte é um cartão por trilha; o Realizador não tem', () => {
     const [desafio] = aprenderDesafios(visao('explorador'), 'explorador')
     expect(desafio).toMatchObject({ trackId: 'd', band: 'construtor', done: 0, total: 3 })
-    expect(desafio?.proxima).toBe('Próxima etapa: Contar moedas')
+    expect(desafio?.proxima).toBe('A seguir: Contar moedas')
     expect(aprenderDesafios(visao('arquiteto'), 'realizador')).toEqual([])
   })
 
