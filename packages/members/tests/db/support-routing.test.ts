@@ -382,7 +382,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       guardian = new GuardianHelpService({
         authority,
-        reader: new DrizzleGuardianConversationReader(db, clock),
+        reader: new DrizzleGuardianConversationReader(db),
         repository,
         clock,
       })

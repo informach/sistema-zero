@@ -50,7 +50,7 @@ export class DrizzleGuardianDashboardReader implements GuardianDashboardReader {
   ) {}
 
   read(authorization: GuardianActionAuthorization): Promise<GuardianDashboardFacts> {
-    return withGuardianLearningRead(this.db, authorization, this.clock, (tx, identity, beforeSql) =>
+    return withGuardianLearningRead(this.db, authorization, (tx, identity, beforeSql) =>
       readLearnerDashboardFacts(tx, identity, this.clock, beforeSql),
     )
   }

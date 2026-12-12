@@ -11,6 +11,7 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -98,7 +99,10 @@ import {
 import type { LessonBlockContent, SubmissionBlockKind } from '../../src/domain/course/lesson-block'
 import { gradeQuizAttempt, QUIZ_RETRY_COOLDOWN_MS } from '../../src/domain/course/quiz'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
-import type { GuardianActionAuthorization } from '../../src/domain/guardians/guardian-action-authorization'
+import {
+  GuardianActionAuthorization,
+  type GuardianActionAuthorizationFrame,
+} from '../../src/domain/guardians/guardian-action-authorization'
 import {
   CanonicalAccountRemovalRequiredError,
   LearnerProfileConflictError,
@@ -5957,13 +5961,24 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   }, 60_000)
 
   function guardianSelection(c: ReturnType<typeof child>): GuardianActionAuthorization {
-    return {
+    return guardianProof({
       actor: { userId: randomUUID(), sessionId: randomUUID() },
       profileId: c.profileId,
       permission: 'read_progress',
       validUntil: new Date(base + 1000).toISOString(),
       authorizationVersion: 3,
-    }
+    })
+  }
+
+  /** Explicit synthetic Auth decision, with a real original clock; never a serialized permission. */
+  function guardianProof(frame: GuardianActionAuthorizationFrame, fixtureClock = clock) {
+    return GuardianActionAuthorization.fromDecision(
+      frame,
+      createAuthorityWindow({
+        clock: fixtureClock,
+        unavailable: () => new ParentAuthorityUnavailableError(),
+      }),
+    )
   }
 
   async function seedGuardianDashboardJourney(c: ReturnType<typeof child>) {
@@ -6407,7 +6422,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       }
     const service = new GetGuardianCourseProgressService({
       authority,
-      reader: new DrizzleGuardianCourseProgressReader(current().db, now),
+      reader: new DrizzleGuardianCourseProgressReader(current().db),
       clock: now,
     })
     expect(await service.execute(selection.actor, c.profileId, fixture.courseId)).toEqual({
@@ -6450,7 +6465,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           }
         },
       },
-      reader: new DrizzleGuardianCourseProgressReader(current().db, clock),
+      reader: new DrizzleGuardianCourseProgressReader(current().db),
       clock,
     })
     expect(await service.execute(selection.actor, c.profileId, fixture.courseId)).toMatchObject({
@@ -6489,7 +6504,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           }
         },
       },
-      reader: new DrizzleGuardianCourseProgressReader(current().db, clock),
+      reader: new DrizzleGuardianCourseProgressReader(current().db),
       clock,
     })
     expect(
@@ -6516,7 +6531,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     }
     const service = new GetGuardianCourseProgressService({
       authority,
-      reader: new DrizzleGuardianCourseProgressReader(current().db, clock),
+      reader: new DrizzleGuardianCourseProgressReader(current().db),
       clock,
     })
     expect(
@@ -6547,11 +6562,14 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(),
       fixture = await sectionFixture(),
       selection = guardianSelection(c),
-      reader = new DrizzleGuardianCourseProgressReader(current().db, clock)
+      reader = new DrizzleGuardianCourseProgressReader(current().db)
     await preferences().setPalette(c.scope, 'green')
     expect(
       await rejected(() =>
-        reader.read({ ...selection, permission: 'manage_consents' }, fixture.courseId),
+        reader.read(
+          guardianProof({ ...selection, permission: 'manage_consents' }),
+          fixture.courseId,
+        ),
       ),
     ).toBeInstanceOf(ContentNotFoundError)
     await current()
@@ -6564,7 +6582,10 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await rejected(() => reader.read(selection, fixture.courseId))).toBeInstanceOf(
       ContentNotFoundError,
     )
-    const next = { ...selection, actor: { userId: randomUUID(), sessionId: randomUUID() } }
+    const next = guardianProof({
+      ...selection,
+      actor: { userId: randomUUID(), sessionId: randomUUID() },
+    })
     expect((await reader.read(next, fixture.courseId)).totalLessons).toBe(1)
     await current()
       .db.update(canonicalLearnerProfiles)
@@ -6579,8 +6600,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     let time = base
     const c = child(),
       fixture = await sectionFixture(),
-      selection = { ...guardianSelection(c) },
-      reader = new DrizzleGuardianCourseProgressReader(current().db, () => new Date(time)),
+      frame = { ...guardianSelection(c) },
+      selection = guardianProof(frame, () => new Date(time)),
+      reader = new DrizzleGuardianCourseProgressReader(current().db),
       locked = Promise.withResolvers<void>(),
       release = Promise.withResolvers<void>()
     await preferences().setPalette(c.scope, 'green')
@@ -6594,7 +6616,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     try {
       await waitForDatabaseWait('relation')
       time = base + 1001
-      selection.validUntil = new Date(base + 2000).toISOString()
+      frame.validUntil = new Date(base + 2000).toISOString()
       release.resolve()
       expect(await pending).toBeInstanceOf(ParentAuthorityUnavailableError)
     } finally {
@@ -6607,8 +6629,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   test('leitor parental converte timeout SQL real em indisponibilidade sem devolver progresso', async () => {
     const c = child(),
       fixture = await sectionFixture(),
-      selection = { ...guardianSelection(c), validUntil: new Date(base + 250).toISOString() },
-      reader = new DrizzleGuardianCourseProgressReader(current().db, clock),
+      selection = guardianProof({
+        ...guardianSelection(c),
+        validUntil: new Date(base + 250).toISOString(),
+      }),
+      reader = new DrizzleGuardianCourseProgressReader(current().db),
       locked = Promise.withResolvers<void>(),
       release = Promise.withResolvers<void>()
     await preferences().setPalette(c.scope, 'green')

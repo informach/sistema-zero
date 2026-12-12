@@ -295,11 +295,8 @@ export class DrizzleSupportRoutingRepository implements SupportRoutingRepository
     if ('guardian' in authorization) {
       if (actor.kind !== 'guardian' || actor.id !== authorization.guardian.actor.userId)
         throw helpErrors.notFound()
-      return withGuardianConversationWrite(
-        this.db,
-        authorization.guardian,
-        this.clock,
-        (tx, identity) => work(tx, identity),
+      return withGuardianConversationWrite(this.db, authorization.guardian, (tx, identity) =>
+        work(tx, identity),
       )
     }
     const current = captureLearningStorageWindow(authorization.context, this.clock)

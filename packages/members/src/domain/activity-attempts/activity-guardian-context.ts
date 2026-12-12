@@ -8,7 +8,8 @@ import {
   ParentProfileActorSchema,
 } from '@sistemazero/core/family-identity'
 import {
-  type GuardianActionAuthorization,
+  GuardianActionAuthorization,
+  type GuardianActionAuthorizationFrame,
   GuardianActionAuthorizationSchema,
 } from '../guardians/guardian-action-authorization'
 import { ParentAuthorityUnavailableError } from '../parent-controls/errors'
@@ -55,8 +56,9 @@ export class CurrentActivityGuardian {
     return this.#window.current().getTime()
   }
 
-  admit(input: GuardianActionAuthorization) {
+  admit(input: GuardianActionAuthorizationFrame) {
     this.assertCurrent()
+    if (input instanceof GuardianActionAuthorization) input.assertCurrent()
     const proof = GuardianActionAuthorizationSchema.parse(input)
     if (
       proof.permission !== this.permission ||

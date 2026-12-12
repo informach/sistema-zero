@@ -24,7 +24,7 @@ export class GetGuardianCourseProgressService {
       profileId,
       permission: 'read_progress',
     })
-    const current = captureGuardianActionWindow(authorization, 'read_progress', this.deps.clock)
+    const current = captureGuardianActionWindow(authorization, 'read_progress')
     const progress = await this.deps.reader.read(current.authorization, courseId)
     const result = ParentCourseProgressSchema.safeParse({
       profileId: current.authorization.profileId,

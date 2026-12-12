@@ -1,10 +1,11 @@
+import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import {
   GuardianAuthorizationDecisionSchema,
   type GuardianAuthorizationRequest,
   GuardianAuthorizationRequestSchema,
 } from '@sistemazero/core/family-identity'
 import { ContentNotFoundError } from '../../domain/course/course.errors'
-import { GuardianActionAuthorizationSchema } from '../../domain/guardians/guardian-action-authorization'
+import { GuardianActionAuthorization } from '../../domain/guardians/guardian-action-authorization'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
 
@@ -16,13 +17,17 @@ export async function authorizeGuardianAction(
 ) {
   const request = GuardianAuthorizationRequestSchema.parse(input)
   if (!authority) throw new ParentAuthorityUnavailableError()
+  const window = createAuthorityWindow({
+    clock,
+    unavailable: () => new ParentAuthorityUnavailableError(),
+  })
   let decision: ReturnType<typeof GuardianAuthorizationDecisionSchema.parse>
   try {
     decision = GuardianAuthorizationDecisionSchema.parse(await authority.authorize(request))
   } catch (cause) {
     throw new ParentAuthorityUnavailableError(cause)
   }
-  const now = clock().getTime(),
+  const now = window.current().getTime(),
     until = Date.parse(decision.validUntil)
   if (
     !Number.isFinite(now) ||
@@ -36,9 +41,12 @@ export async function authorizeGuardianAction(
     throw new ParentAuthorityUnavailableError()
   if (!decision.allowed) throw new ContentNotFoundError('Perfil não encontrado.')
   if (decision.authorizationVersion === null) throw new ParentAuthorityUnavailableError()
-  return GuardianActionAuthorizationSchema.parse({
-    ...request,
-    validUntil: decision.validUntil,
-    authorizationVersion: decision.authorizationVersion,
-  })
+  return GuardianActionAuthorization.fromDecision(
+    {
+      ...request,
+      validUntil: decision.validUntil,
+      authorizationVersion: decision.authorizationVersion,
+    },
+    window,
+  )
 }

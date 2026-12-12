@@ -80,7 +80,7 @@ export class GetGuardianDashboardService {
       profileId,
       permission: 'read_progress',
     })
-    const current = captureGuardianActionWindow(authorization, 'read_progress', this.deps.clock)
+    const current = captureGuardianActionWindow(authorization, 'read_progress')
     const [facts, tracks] = await Promise.all([
       this.deps.reader.read(current.authorization),
       this.childTracks(authorization.profileId, current),

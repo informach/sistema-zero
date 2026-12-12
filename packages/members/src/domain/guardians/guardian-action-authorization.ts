@@ -1,4 +1,8 @@
-import { InstantSchema, VersionSchema } from '@sistemazero/core/contracts'
+import {
+  type AuthorityWindowClock,
+  InstantSchema,
+  VersionSchema,
+} from '@sistemazero/core/contracts'
 import {
   ParentProfileActorSchema,
   type ProfileGuardianPermission,
@@ -19,26 +23,49 @@ export const GuardianActionAuthorizationSchema = z
     authorizationVersion: VersionSchema,
   })
   .readonly()
-export type GuardianActionAuthorization = z.infer<typeof GuardianActionAuthorizationSchema>
+export type GuardianActionAuthorizationFrame = z.infer<typeof GuardianActionAuthorizationSchema>
+
+/** Original physical clock captured BEFORE Auth. No serialization can recreate this authority. */
+export class GuardianActionAuthorization implements GuardianActionAuthorizationFrame {
+  readonly actor: GuardianActionAuthorizationFrame['actor']
+  readonly profileId: string
+  readonly permission: ProfileGuardianPermission
+  readonly validUntil: string
+  readonly authorizationVersion: number
+  readonly #window: AuthorityWindowClock
+
+  private constructor(frame: GuardianActionAuthorizationFrame, window: AuthorityWindowClock) {
+    window.narrow(frame.validUntil)
+    this.#window = window
+    this.actor = Object.freeze({ ...frame.actor })
+    this.profileId = frame.profileId
+    this.permission = frame.permission
+    this.validUntil = window.validUntil
+    this.authorizationVersion = frame.authorizationVersion
+    Object.freeze(this)
+  }
+
+  static fromDecision(input: unknown, original: AuthorityWindowClock) {
+    return new GuardianActionAuthorization(GuardianActionAuthorizationSchema.parse(input), original)
+  }
+
+  assertCurrent() {
+    return this.#window.current().getTime()
+  }
+
+  get remainingMs() {
+    return this.#window.remainingMs()
+  }
+}
 
 /** A guardian purpose window, never a learner session, license or creator identity. */
-export function captureGuardianActionWindow(
-  input: GuardianActionAuthorization,
-  permission: ProfileGuardianPermission,
-  clock: () => Date,
-) {
-  const authorization = GuardianActionAuthorizationSchema.parse(input),
-    started = clock().getTime(),
-    deadline = Date.parse(authorization.validUntil)
-  if (authorization.permission !== permission)
-    throw new ContentNotFoundError('Perfil não encontrado.')
-  if (!Number.isFinite(started) || deadline <= started || deadline > started + 2000)
-    throw new ParentAuthorityUnavailableError()
-  const assertCurrent = () => {
-    const now = clock().getTime()
-    if (!Number.isFinite(now) || now < started || now >= deadline)
-      throw new ParentAuthorityUnavailableError()
-    return now
+export function captureGuardianActionWindow(input: unknown, permission: ProfileGuardianPermission) {
+  if (!(input instanceof GuardianActionAuthorization)) throw new ParentAuthorityUnavailableError()
+  input.assertCurrent()
+  if (input.permission !== permission) throw new ContentNotFoundError('Perfil não encontrado.')
+  return {
+    authorization: input,
+    assertCurrent: () => input.assertCurrent(),
+    remainingMs: () => input.remainingMs,
   }
-  return { authorization, assertCurrent }
 }

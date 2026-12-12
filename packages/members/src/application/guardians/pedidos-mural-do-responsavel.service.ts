@@ -35,7 +35,7 @@ export class PedidosMuralDoResponsavelService {
       profileId,
       permission: 'manage_consents',
     })
-    return captureGuardianActionWindow(authorization, 'manage_consents', this.deps.clock)
+    return captureGuardianActionWindow(authorization, 'manage_consents')
   }
 
   /** Os pedidos que esperam o responsável, do mais antigo para o mais novo. */

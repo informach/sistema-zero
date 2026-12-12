@@ -88,7 +88,7 @@ export function createSupportRouting(input: {
   })
   const guardianHelp = new GuardianHelpService({
     authority: input.guardianAuthority,
-    reader: new DrizzleGuardianConversationReader(input.db, clock),
+    reader: new DrizzleGuardianConversationReader(input.db),
     repository,
     clock,
   })

@@ -149,6 +149,10 @@ jobs:
           packages/members/tests/unit/family-commerce-current-dependency.test.ts
           packages/members/tests/unit/activity-operation-context.test.ts
           packages/members/tests/unit/activity-guardian-context.test.ts
+          packages/members/tests/unit/guardian-action-window.test.ts
+          packages/members/tests/unit/guardian-games.test.ts
+          packages/members/tests/integration/guardian-dashboard.test.ts
+          packages/members/tests/integration/guardian-progress.test.ts
           packages/members/tests/unit/original-work-start.test.ts
           packages/members/tests/unit/learning-creation-dependency.test.ts
           packages/core/tests/current-learning-actor-window.test.ts
@@ -178,6 +182,14 @@ jobs:
           tests/db/learning-storage-budget.test.ts
           tests/db/activity-catalogue-guardian.test.ts tests/db/activity-guardian-demos.test.ts
           tests/db/activity-demo-continuity.test.ts
+      - name: Autoridade parental original em leituras e conversas SQL
+        working-directory: packages/members
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        run: >-
+          bun --no-env-file test tests/db/learning-storage-context.test.ts
+          --test-name-pattern 'parental|relatório parental|leitor parental'
       - name: Medir consultas financeiras com volume representativo
         working-directory: packages/members
         env:

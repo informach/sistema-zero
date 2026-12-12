@@ -26,17 +26,16 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 export async function withGuardianConversationWrite<T>(
   db: Database,
   input: GuardianActionAuthorization,
-  clock: () => Date,
   work: (
     tx: Transaction,
     identity: Extract<LearnerStorageIdentity, { kind: 'learner_profile' }>,
   ) => Promise<T>,
 ): Promise<T> {
-  const current = captureGuardianActionWindow(input, 'communicate', clock),
+  const current = captureGuardianActionWindow(input, 'communicate'),
     scope = current.authorization
-  return withPrivateLearningStorage(() =>
-    db.transaction(async (tx) => {
-      const remaining = Math.max(1, Date.parse(scope.validUntil) - current.assertCurrent())
+  return withPrivateLearningStorage(async () => {
+    const result = await db.transaction(async (tx) => {
+      const remaining = current.remainingMs()
       await tx.execute(sql`select set_config('statement_timeout',${`${remaining}ms`},true)`)
       const [profile] = await tx
         .select()
@@ -77,22 +76,23 @@ export async function withGuardianConversationWrite<T>(
       const result = await work(tx, identity)
       current.assertCurrent()
       return result
-    }),
-  )
+    })
+    current.assertCurrent()
+    return result
+  })
 }
 
 /** Guardian reporting only: reads durable Members identity, never materializes it or invents Study SID. */
 export async function withGuardianLearningRead<T>(
   db: Database,
   input: GuardianActionAuthorization,
-  clock: () => Date,
   work: (
     tx: Transaction,
     identity: LearnerStorageIdentity,
     beforeSql: () => Promise<void>,
   ) => Promise<T>,
 ): Promise<T> {
-  return withGuardianSubjectRead(db, input, 'read_progress', clock, work)
+  return withGuardianSubjectRead(db, input, 'read_progress', work)
 }
 
 /** Purpose is fixed by each server reader; neither a caller option nor a Study context. */
@@ -100,23 +100,19 @@ export async function withGuardianSubjectRead<T>(
   db: Database,
   input: GuardianActionAuthorization,
   permission: 'read_progress' | 'communicate',
-  clock: () => Date,
   work: (
     tx: Transaction,
     identity: LearnerStorageIdentity,
     beforeSql: () => Promise<void>,
   ) => Promise<T>,
 ): Promise<T> {
-  const current = captureGuardianActionWindow(input, permission, clock),
+  const current = captureGuardianActionWindow(input, permission),
     scope = current.authorization
   try {
-    return await db.transaction(
+    const result = await db.transaction(
       async (tx) => {
         const beforeSql = async () => {
-          const remaining = Math.max(
-            1,
-            Math.floor(Date.parse(scope.validUntil) - current.assertCurrent()),
-          )
+          const remaining = current.remainingMs()
           await tx.execute(
             sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
           )
@@ -146,6 +142,8 @@ export async function withGuardianSubjectRead<T>(
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
+    current.assertCurrent()
+    return result
   } catch (cause) {
     if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
     return withPrivateLearningStorage(() => Promise.reject(cause))

@@ -29,24 +29,15 @@ const header = (row: typeof learningConversations.$inferSelect): GuardianConvers
 
 /** Communicate authority lasts through the complete read-only snapshot. Never marks the child's inbox. */
 export class DrizzleGuardianConversationReader implements GuardianConversationReader {
-  constructor(
-    private readonly db: Database,
-    private readonly clock: () => Date,
-  ) {}
+  constructor(private readonly db: Database) {}
   private readSubject<T>(
     authority: GuardianActionAuthorization,
     work: (tx: Tx, identity: LearnerStorageIdentity) => Promise<T>,
   ) {
-    return withGuardianSubjectRead(
-      this.db,
-      authority,
-      'communicate',
-      this.clock,
-      async (tx, identity) => {
-        await assertCanonicalConversationSource(tx)
-        return work(tx, identity)
-      },
-    )
+    return withGuardianSubjectRead(this.db, authority, 'communicate', async (tx, identity) => {
+      await assertCanonicalConversationSource(tx)
+      return work(tx, identity)
+    })
   }
   list(authority: GuardianActionAuthorization, page: number) {
     return this.readSubject(authority, async (tx, identity) => {

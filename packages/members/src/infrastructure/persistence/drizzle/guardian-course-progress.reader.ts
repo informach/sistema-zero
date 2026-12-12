@@ -6,13 +6,10 @@ import { withGuardianLearningRead } from './guardian-learning-read'
 import { readQualifiedLearningCourseProgress } from './learning-course-progress.reader'
 
 export class DrizzleGuardianCourseProgressReader implements GuardianCourseProgressReader {
-  constructor(
-    private readonly db: Database,
-    private readonly clock: () => Date,
-  ) {}
+  constructor(private readonly db: Database) {}
   read(authorization: GuardianActionAuthorization, courseInput: string) {
     const courseId = IdentityUuidSchema.parse(courseInput)
-    return withGuardianLearningRead(this.db, authorization, this.clock, (tx, identity) =>
+    return withGuardianLearningRead(this.db, authorization, (tx, identity) =>
       readQualifiedLearningCourseProgress(tx, identity, courseId),
     )
   }

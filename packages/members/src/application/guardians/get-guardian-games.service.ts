@@ -64,9 +64,7 @@ export class GetGuardianGamesService {
     })
     assertCurrent()
     deadline = Math.min(deadline, Date.parse(authorization.validUntil))
-    checks.push(
-      captureGuardianActionWindow(authorization, 'read_progress', this.deps.clock).assertCurrent,
-    )
+    checks.push(captureGuardianActionWindow(authorization, 'read_progress').assertCurrent)
     const lifecycleRequest = {
       purpose: 'learning_event_delivery_lifecycle' as const,
       operationId,

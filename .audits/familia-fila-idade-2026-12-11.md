@@ -67,6 +67,32 @@ incluindo tempo real já gasto, sem reconstruir orçamento pela data civil.
 10 testes/20 asserts focados passam; acrescentadas provas SQL nativas das demos
 e catálogo do responsável à rodada cloud para verificar a composição real.
 
+b9e2835bf8/QA48908008129 passou TODOS13 jobs, incluindo as provas SQL nativas
+das demos e o plano com20mil registros. Após essa base, a revisão achou a mesma
+falha civil no transporte lógico de outros acompanhamentos: authorizeGuardianAction
+não contava o tempo do RPC e captureGuardianActionWindow começava outro relógio.
+Dois RED reais com relógio civil parado/espera80ms/lease60ms reproduziram ambas.
+
+A autorização agora conserva uma classe nominal imutável GuardianActionAuthorization
+e o relógio Core aberto antesAuth. Leitores e mensagens reutilizam essa instância
+até após COMMIT; o orçamento SQL vem do remainingMs original. JSON/cópia dos
+metadados não recria a autoridade. Removidos relógios redundantes dos leitores
+de relatório/conversas. O propósito exato, perfil, SID e versão seguem explícitos.
+A classe não integra contrato HTTP/ledger; a alteração é interna às portas Members.
+Fixtures SQL construídas como decisões sintéticas explícitas, com relógio real,
+sem casts/fallback para aceitar uma permissão desserializada.
+
+14 testes/26 asserts passaram na última execução focada; anteriormente25/115
+incluindo as integrações HTTP de dashboard/progresso/children-stats passaram
+durante a alteração. Nova rodada cloud deve requalificar tipos e SQL parental.
+O CI completo de b9 (48908393861) encontrou uma falha no teste do Admin
+profile-merge-revert-handlers: sec-fetch-site same-site esperado403 veio200.
+Diagnóstico reproduzido isoladamente: após GlobalRegistrator, HappyDOM Request
+remove o header proibido; Request nativo preserva same-site. O handler real
+consulta a origem corretamente. Falta corrigir a separação do HTTP servidor nos
+testes do Admin e repetir a bateria completa; não ignorar a falha nem chamar b9
+de completamente qualificado só porque a QA focada13 ficou verde.
+
 efc760cc89/QA48903988517: os12 outros jobs passaram; Members falhou apenas nos
 dois novos SQL da inbox. Causa exata: o Drizzle emite SET TRANSACTION vazio quando
 recebe config{}. O ramo de escrita agora omite o argumento (undefined), mantendo
