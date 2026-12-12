@@ -1,0 +1,54 @@
+name: Diagnóstico temporário de memória WASM
+on:
+  push:
+    branches: [qa/familia-continuidade-20261210]
+    paths:
+      - .github/workflows/qa-wasm-memory-20261212.yml
+      - scripts/ci/wasm-memory-probe.mjs
+  workflow_dispatch:
+    inputs:
+      kernel_run_id:
+        description: Execução que qualificou o artefato do kernel
+        required: true
+        default: '48943788669'
+      kernel_sha:
+        description: SHA do artefato qualificado
+        required: true
+        default: '8867b71741e4c642eaf76a49790a06bde06ffc1a'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  allocator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: ['1.3.11', '1.3.14', '1.4.5', node]
+        mode: [microtasks, turns]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        if: matrix.runtime != 'node'
+        with:
+          bun-version: ${{ matrix.runtime }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ inputs.kernel_sha || '8867b71741e4c642eaf76a49790a06bde06ffc1a' }}
+          run-id: ${{ inputs.kernel_run_id || '48943788669' }}
+          github-token: ${{ github.token }}
+          path: .cache/multiplayer-sim
+      - name: Medir o alocador sem estado do jogo
+        env:
+          PROBE_RUNTIME: ${{ matrix.runtime }}
+          PROBE_MODE: ${{ matrix.mode }}
+        run: |
+          if [ "$PROBE_RUNTIME" = node ]; then
+            node --expose-gc scripts/ci/wasm-memory-probe.mjs "$PROBE_MODE"
+          else
+            bun --no-env-file scripts/ci/wasm-memory-probe.mjs "$PROBE_MODE"
+          fi
