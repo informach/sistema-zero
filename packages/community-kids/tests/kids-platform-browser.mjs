@@ -261,10 +261,17 @@ await runKidsComponentBrowser(
         {
           // Marco C (C1): o Aprender numa coluna só, nas 7 faixas: as trilhas em lista, o desafio
           // por último (nenhum no Realizador) e "Para relembrar" no fim. Sem liga, missões, mapa
-          // ou o "Caminho/Lista" (ficam no Início e na página da trilha).
+          // ou o "Caminho/Lista" (ficam no Início e na página da trilha). Curso só aparece dentro de
+          // trilha: nem "Para todas as idades" nem "Seus outros cursos", mesmo com `allAges`.
           await page.goto(`${origin}/aprender-mais?band=${band}`)
-          for (const secao of ['Para todas as idades', 'Para relembrar', 'Seus outros cursos'])
-            await page.getByRole('heading', { name: secao, exact: true }).waitFor()
+          await page.getByRole('heading', { name: 'Para relembrar', exact: true }).waitFor()
+          for (const fora of ['Para todas as idades', 'Seus outros cursos'])
+            assert.equal(
+              await page.getByRole('heading', { name: fora, exact: true }).count(),
+              0,
+              `${band}: ${fora}`,
+            )
+          assert.equal(await page.getByText('Jogo da memória', { exact: true }).count(), 0)
           const titulos = await page.locator('main h2').allTextContents()
           assert.equal(titulos.at(-1), 'Para relembrar', `${band}: ${titulos.join(' | ')}`)
           const desafio = page.getByText(/^Desafio · faixa /)

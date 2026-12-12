@@ -57,17 +57,9 @@ export default async function TrilhasPage() {
       : visual
         ? { kind: 'faixa', visual }
         : { kind: 'kids' }
-  const courseSlugs = new Set(
-    [...view.official, ...view.free, ...view.review]
-      .flatMap((track) => track.items)
-      .concat([...view.allAges, ...(view.challenges?.items ?? [])])
-      .flatMap((item) => (item.slug ? [item.slug] : [])),
-  )
+  // Curso só aparece dentro de trilha: a coleção serve apenas para a aula da escola abrir em casa.
   const study =
     collection?.status === 200 && collection.body?.viewMode === 'study' ? collection.body : null
-  const extraCourses = study
-    ? study.courses.filter((course) => !courseSlugs.has(course.courseSlug))
-    : []
   // Os cursos da criança por id, para a aula da escola abrir em casa (o mesmo do "Para fazer").
   const cursosPorId = new Map(
     (study?.courses ?? []).map((course) => [course.courseId, course.courseSlug]),
@@ -138,8 +130,6 @@ export default async function TrilhasPage() {
             />
           ) : null
         }
-        cursos={extraCourses}
-        cursosFalharam={collection === null || collection.status !== 200}
       />
     </KidsBand>
   )

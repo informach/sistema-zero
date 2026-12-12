@@ -537,9 +537,11 @@ Pranchas: `XX-1-Aprender`, `EX/CO/IN/AQ-8-Inicio`, `XX-3`, `XX-7`, `VI-*`, `RE-*
   outras telas). Ordem: o título (do Arquiteto em diante com o `ComoAprender`, a faixa curta
   recolhível num `<details open>` com "Recolher/Mostrar"), o `ParaFazerDestaque` (até 3, com os
   MESMOS cartões da página `/atividades`, e "Ver tudo"), as trilhas da faixa em lista e "Para
-  relembrar" no fim em linhas compactas (nome, "Faixa X", barra e "N de M"). "Para todas as idades"
-  e "Seus outros cursos" (cursos fora das trilhas) continuam, em linhas compactas, antes do
-  "Para relembrar" (sem eles, o curso fora de trilha ficaria sem caminho).
+  relembrar" no fim em linhas compactas (nome, "Faixa X", barra e "N de M"). Curso só aparece
+  dentro de trilha (decisão da dona, 12/12): o Aprender não tem "Para todas as idades" nem "Seus
+  outros cursos"; os cursos antigos da Jornada estão numa trilha livre "para todas as idades", que
+  aparece como trilha na lista (`view.free`). A página ainda lê `/members/courses`, só para a aula
+  da escola abrir em casa no "Para fazer".
 - A lista (`aprenderTrilhas` em `lib/band-tracks.ts`): a trilha em andamento primeiro e maior (o
   bloco verde da Faísca ao Inventor; com a arte do lado do Arquiteto em diante, só a estrela no
   Visionário e no Realizador); sem nenhuma em andamento, a principal da faixa. Cada cartão: área,

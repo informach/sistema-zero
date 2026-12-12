@@ -1,15 +1,9 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
-import type {
-  LearnerTrackItemView,
-  LearnerTracksView,
-  LearnerTrackView,
-} from '@sistemazero/core/band-tracks'
+import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import type { MyCourseView } from '@sistemazero/member-shell/lib/types'
 import {
-  BookOpen,
   Check,
   ChevronDown,
   ChevronRight,
@@ -21,7 +15,6 @@ import {
   Palette,
   Play,
   Route,
-  Shapes,
   Sigma,
   Sparkles,
   SpellCheck,
@@ -593,21 +586,19 @@ function DesafioCartao({
   )
 }
 
-/** Uma linha compacta clicável (Para relembrar, para todas as idades, os outros cursos). */
+/** Uma linha compacta clicável (Para relembrar). */
 function LinhaCompacta({
   href,
   icone,
   titulo,
   faixa,
   feitos,
-  linha,
 }: {
   href: string | null
   icone: ReactNode
   titulo: string
   faixa?: string | null
   feitos?: { done: number; total: number } | null
-  linha?: string | null
 }) {
   const corpo = (
     <>
@@ -627,8 +618,6 @@ function LinhaCompacta({
             {feitos.done} de {feitos.total}
           </b>
         </span>
-      ) : linha ? (
-        <span className="shrink-0 font-bold text-(--sz-ink-muted) text-sm">{linha}</span>
       ) : null}
       {href ? <ChevronRight className="size-5 shrink-0" aria-hidden /> : null}
     </>
@@ -725,8 +714,10 @@ export function ComoAprender({ band, look }: { band: AgeBand | null; look: ParaF
 /**
  * O Aprender numa coluna só, nas 7 faixas (Marco C, C1; pranchas XX-1): o "Para fazer" (que vem
  * pronto da página), as trilhas da faixa numa lista (a em andamento primeiro e maior, o desafio da
- * faixa seguinte por último), o que é para todas as idades, os outros cursos e "Para relembrar"
- * no fim. Sem liga, sem missões, sem mapa e sem "Caminho/Lista": o mapa fica na página da trilha.
+ * faixa seguinte por último) e "Para relembrar" no fim. Curso só aparece dentro de trilha: não há
+ * lista de cursos soltos nem de "todas as idades" (os cursos antigos da Jornada estão numa trilha
+ * livre, em `view.free`). Sem liga, sem missões, sem mapa e sem "Caminho/Lista": o mapa fica na
+ * página da trilha.
  */
 export function AprenderLista({
   look,
@@ -734,8 +725,6 @@ export function AprenderLista({
   view,
   catalog,
   paraFazer,
-  cursos,
-  cursosFalharam,
 }: {
   look: ParaFazerLook
   /** A faixa de apresentação (o Realizador não tem desafio nem mascote). */
@@ -744,8 +733,6 @@ export function AprenderLista({
   catalog: AgeBandsCatalog | null
   /** O destaque "Para fazer" (`ParaFazerDestaque`), ou nada. */
   paraFazer?: ReactNode
-  cursos: readonly MyCourseView[]
-  cursosFalharam: boolean
 }) {
   const p = pecas(look)
   const adulto = band === 'realizador'
@@ -788,53 +775,6 @@ export function AprenderLista({
           Ainda não há trilhas para esta faixa. Elas aparecem aqui assim que a equipe publicar.
         </p>
       )}
-
-      {view.allAges.length ? (
-        <Lista id="aprender-todas-idades" titulo="Para todas as idades" look={look}>
-          {view.allAges.map((item: LearnerTrackItemView) => (
-            <LinhaCompacta
-              key={`${item.kind}:${item.id}`}
-              href={itemHref(item)}
-              icone={
-                item.kind === 'course' ? (
-                  <BookOpen className="size-5" />
-                ) : (
-                  <Shapes className="size-5" />
-                )
-              }
-              titulo={item.title}
-              linha={item.done ? 'Você já fez' : item.kind === 'course' ? 'Curso' : 'Atividade'}
-            />
-          ))}
-        </Lista>
-      ) : null}
-
-      {cursosFalharam ? (
-        <p role="status" className="m-0 font-bold text-(--sz-ink-muted)">
-          Não conseguimos mostrar os outros cursos agora. Abra o Aprender de novo daqui a pouco.
-        </p>
-      ) : null}
-      {cursos.length ? (
-        <Lista
-          id="aprender-cursos"
-          titulo="Seus outros cursos"
-          frase="Cursos que você tem e que não estão numa trilha."
-          look={look}
-        >
-          {cursos.map((curso) => (
-            <LinhaCompacta
-              key={curso.courseSlug}
-              href={`/cursos/${encodeURIComponent(curso.courseSlug)}?de=inicio`}
-              icone={<BookOpen className="size-5" />}
-              titulo={curso.title}
-              feitos={{
-                done: curso.progress.completedLessons,
-                total: curso.progress.totalLessons,
-              }}
-            />
-          ))}
-        </Lista>
-      ) : null}
 
       {view.review.length ? (
         <Lista

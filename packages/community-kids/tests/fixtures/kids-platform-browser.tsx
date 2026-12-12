@@ -295,16 +295,6 @@ function Fixture() {
                             ],
                           },
                         }}
-                        cursos={[
-                          {
-                            ...homeCourse(1, 'aula-2'),
-                            courseId: '33333333-3333-4333-8333-333333333333',
-                            title: 'Meu primeiro jogo',
-                            access: { accessType: 'course', expiresAt: null },
-                            progress: { completedLessons: 1, totalLessons: 4, percent: 25 },
-                          },
-                        ]}
-                        cursosFalharam={false}
                       />
                     ) : location.pathname === '/trilhas' &&
                       (band === 'faisca' || band === 'explorador' || band === 'construtor') ? (

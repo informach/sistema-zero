@@ -99,8 +99,6 @@ describe('Aprender numa coluna só', () => {
           view={visao(band)}
           catalog={null}
           paraFazer={<section id="destaque-para-fazer">Para fazer</section>}
-          cursos={[]}
-          cursosFalharam={false}
         />,
       )
       const pos = (texto: string) => html.indexOf(texto)
@@ -124,6 +122,39 @@ describe('Aprender numa coluna só', () => {
       // Sem mascote no Realizador (a arte do destaque é só a estrela).
       expect(html).toContain('Para relembrar')
     })
+
+  test('curso só aparece dentro de trilha: sem "Para todas as idades" nem cursos soltos', () => {
+    const view: LearnerTracksView = {
+      ...visao('construtor'),
+      free: [{ ...trilha('j', 'Jornada para todas as idades', 1, 3), ageBand: null }],
+      allAges: [
+        { ...learningTrackItem(1), title: 'Curso solto para todos' },
+        { ...learningTrackItem(2), kind: 'activity', title: 'Atividade solta para todos' },
+      ],
+    }
+    const html = renderToStaticMarkup(
+      <AprenderLista look={LOOKS.construtor} band="construtor" view={view} catalog={null} />,
+    )
+    // A trilha livre (cursos antigos da Jornada) continua como trilha na lista.
+    expect(html).toContain('Jornada para todas as idades')
+    for (const fora of [
+      'aprender-todas-idades',
+      'Para todas as idades<',
+      'Curso solto para todos',
+      'Atividade solta para todos',
+      'aprender-cursos',
+      'Seus outros cursos',
+      'outros cursos agora',
+    ])
+      expect([fora, html.includes(fora)]).toEqual([fora, false])
+    // A página não monta mais a lista de cursos fora de trilha.
+    const fonte = readFileSync(
+      join(import.meta.dir, '..', 'src', 'app', '(app)', 'trilhas', 'page.tsx'),
+      'utf8',
+    )
+    for (const fora of ['extraCourses', 'cursosFalharam', 'cursos={'])
+      expect([fora, fonte.includes(fora)]).toEqual([fora, false])
+  })
 
   test('"Como aprender" recolhível com os passos da faixa', () => {
     const html = renderToStaticMarkup(<ComoAprender band="visionario" look={{ kind: 'kids' }} />)
