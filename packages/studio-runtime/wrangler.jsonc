@@ -113,7 +113,7 @@
     "PUBLICATION_CLEANUP_ADULT_URL": "https://comunidade.sistemazero.com.br/api/internal/studio-publication-cleanup",
     "PUBLICATION_CLEANUP_URL": "https://kids.sistemazero.com.br/api/internal/studio-publication-cleanup",
     "STUDIO_CHECK_WARMING_ENABLED": "1",
-    "STUDIO_PYTHON_DISTRIBUTIONS_SHA256": "c961f52cc4f1930156871b9f52506f18f297af2360c5e698ae09159e9f97d1f5",
+    "STUDIO_PYTHON_DISTRIBUTIONS_SHA256": "aec26452b668081eb54a4905bcbba4c6af8012e43616af0fbcc73b6431139615",
     "STUDIO_PYTHON_PREVIEW_ORIGIN": "https://sistemazero-studio-runtime.helena-bcc.workers.dev"
   },
   "env": {
@@ -125,7 +125,7 @@
         "PUBLICATION_CLEANUP_ADULT_URL": "https://community-staging-66f2.up.railway.app/api/internal/studio-publication-cleanup",
         "PUBLICATION_CLEANUP_URL": "https://community-kids-staging.up.railway.app/api/internal/studio-publication-cleanup",
         "STUDIO_CHECK_WARMING_ENABLED": "1",
-        "STUDIO_PYTHON_DISTRIBUTIONS_SHA256": "791b5c533b7722660ef08566beb1966050fe31ed2270f258b5bdf25701738463",
+        "STUDIO_PYTHON_DISTRIBUTIONS_SHA256": "eb602b98c022d2bfc354aba523f4cc37fdfa18a50ea00fdc469e83fac3b8193c",
         "STUDIO_PYTHON_PREVIEW_ORIGIN": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev"
       },
       "r2_buckets": [

@@ -1,112 +1,152 @@
 # Objetivos por lógica — promoção para produção
 
-Plano autorizado pela Helena em 12/12/2026. Execução inline, sem subagentes.
-Última revisão: 12/12, 21:00 UTC. **Produção ainda não alterada.**
+Autorizado pela Helena em 12/12/2026. Execução inline, sem subagentes.
+Revisão de 12/12, 21:47 UTC. **Produção ainda não alterada.**
 
-## Resultado e limites do pacote
+## Pacote e continuidade
 
-Promover o avaliador semântico único para aulas e missões, com nomes livres quando
-a lógica é equivalente, observação protegida, referências privadas e cancelamento.
-Isso vale para a autoria atual e futura. Não publicar cursos nem alterar projetos,
-progresso, permissões ou conteúdo editorial como parte desta operação.
+Candidata: `release/objectives-semantic-production-20261212`, reconstruída sobre
+main `16a89d791394995343b71daf4e5e147369e3d9bf`. PR de revisão:
+https://github.com/informach/sistema-zero/pull/350 (rascunho até o aceite).
 
-A candidata `release/objectives-semantic-production-20261212` parte da main
-`16a89d791394995343b71daf4e5e147369e3d9bf`. Os 407 commits diretos da frente foram
-reconstruídos e conciliados; dez arquivos da biblioteca Família, ausentes na main,
-permanecem em staging. Nenhuma migration de banco foi adicionada ou alterada.
-PR de revisão: https://github.com/informach/sistema-zero/pull/350 (rascunho).
+O avaliador semântico único atende aulas e missões atuais e a autoria futura.
+Aceita nomes livres com lógica coerente, usa referências privadas, observa a
+instância realmente executada e cancela contextos invalidados. Não altera cursos,
+projetos, progresso, permissões ou conteúdo editorial durante a publicação.
 
-Preservar o bootstrap atual da Jornada e os nove jobs exigidos pela main. A onda
-canônica exige o produtor Arquipélago saudável e seu predecessor retirado antes
-do Members; em seguida Auth e os aplicativos dependentes. Não promover as outras
-frentes da staging por dependência incidental. Não executar verificações pesadas
-neste computador: testes, tipos, geração, imagens e navegadores rodam no GitHub.
+Os 407 commits diretos foram conciliados. Dez arquivos exclusivos da biblioteca
+Família, ausentes na main, permanecem em staging. Nenhuma migration adicionada ou
+alterada: produção conserva o bootstrap V1 da Jornada e suas 179 migrations Members.
+Não copiar o journal de staging. Não promover o restante da plataforma Família.
 
-## Evidências e achados
+Preservados os contratos do executor que já existiam na staging: documentos Python
+com COEP próprio para Firefox; espera pelos modelos 3D da Cena Viva; valor real
+observado na coluna “Aconteceu” do Construtor. As partes de interface das outras
+frentes continuam em staging. A ordem canônica exige o produtor Arquipélago
+saudável e o predecessor retirado antes do Members, seguido de Auth e aplicativos.
+
+Testes, tipos, geração, imagens e navegadores somente no GitHub. Nesta máquina,
+somente Git, arquivos exatos, formatação pontual e consultas operacionais leves.
+
+## Evidências
 
 - Reconstrução 49019205544: 407/407, `APPLIED_NOT_QUALIFIED`.
 - Controlador isolado 49018546479: 120 testes aprovados.
-- Candidata `ff9adcf0fa`: sete pacotes com tipos aprovados, geração, configuração
-  privada, contratos e PostgreSQL real com as 179 migrations da main aprovados
-  no run 49021489593. Isso não substitui o CI integral do PR.
-- Auditoria de produção: 70 seções / 506 critérios JavaScript, tanto publicados
-  quanto em rascunho, sem referências privadas ausentes. Nenhum projeto ou dado
-  de progresso foi lido. Em 20:50 UTC, zero seções com `pythonProjectChecks` em
-  produção, tanto publicadas quanto em rascunho.
-- Imagem `ff9adcf0fa`, run 49021488331: reprovada. O caso Turtle incorreto encontrou
-  função ausente durante a inicialização do módulo; a identidade já estava
-  corretamente resolvida. Não aceitar a imagem nem enfraquecer a contraprova.
-- Reprodução mínima em CPython real, run 49023944675: 31 passam e uma falha,
-  confirmando consulta prematura ao namespace parcial do módulo.
-- Correção `8a30f33786`, run 49024572766: os 36 testes de módulos passaram.
-  Registro acompanha a inicialização, distingue pendência de ausência definitiva,
-  retém a mesma solicitação e publica em checkpoint posterior. Função já definida
-  continua observável durante programas longos. Timeout da prova privada é falha
-  técnica, nunca resposta errada do aluno. Não aumentar esperas artificialmente.
-- Derivado gerado no GitHub e fixado em `ba613af64e`. Nova imagem integral em
-  qualificação: run 49024802451. O SDK original já passou; imagem ainda pendente.
-- CI integral anterior encontrou ordenação de imports; arquivo corrigido.
-  Rodadas substituídas por novos commits não contam como aceite. Exigir a mesma
-  tentativa final com todos os nove jobs, além do plano Railway exato do PR.
+- Auditoria readonly de produção: 70 seções / 506 critérios JavaScript, publicados
+  e em rascunho, sem referências privadas ausentes. Zero seções com objetivos
+  Python em 20:50 UTC. Nenhum projeto ou progresso de aluno foi lido.
+- Registro de módulos: reprodução determinística reprovada em CPython real no
+  run 49023944675; correção com 36 testes aprovados em 49024572766 e na integração
+  staging 49025624497. Ausência durante inicialização é pendência, nunca prova de
+  função inexistente. Funções já definidas podem ser observadas em programas longos.
+- Candidata `3b875a2120`: sete pacotes com tipos aprovados, PostgreSQL real, geração,
+  contratos e configuração no run 49027044308.
+- **Imagem integral aprovada: 49027044042**, origem
+  `3b875a2120d4697605f5ea3748e974219120f4e9`. SDK original, curadoria, referências
+  privadas, controles negativos, Turtle, Pygame, Raylib, saúde, encerramento e
+  objetivos Three passaram. Imagens reprovadas anteriores não serão usadas.
+- Timeout sem testemunho da instância é inconclusivo: não sintetizar objetivo
+  incorreto. As contraprovas exigem causa exata, fase `observe`, ausência de
+  veredito e retirada confirmada do container, tanto para programa sem resposta
+  quanto para módulo ainda inicializando. O prazo de dois segundos foi mantido.
+- Matriz gameplay 49029745854 em andamento: vinte amostras corretas e três por
+  controle, na mesma imagem. Os resultados devem ser vinculados ao ID da imagem.
+- Ferramentas Node de publicação/prova hospedada aprovadas em 49028984268.
+  São separadas da tipagem Worker. Verificações parciais não qualificam a aplicação.
+- CI integral anterior apontou só formatação em `projectCheckAuthoring.ts`: duas
+  linhas em branco excedentes removidas. Exigir nova tentativa final completa do
+  PR e plano Railway da mesma origem, incluindo os catálogos finais.
 
-## Distribuição Python e ativação
+## Python: uma release ativa, histórico imutável
 
-A distribuição pública ativa `cd2b4493...` não oferece as sondas de módulos
-necessárias aos objetivos executáveis novos. Um compilador privado adicional
-resolveria análise estática, mas não esse requisito. Os planos privados ensaiados
-na branch de operações não foram enviados ao R2 nem ativados e não são o plano
-final de publicação.
+Não será ativado o compilador privado adicional ensaiado na branch de operações:
+isso isoladamente não supriria as sondas de execução ausentes no SDK público
+anterior. Os planos privados não foram enviados ao R2 nem ativados; seu catálogo
+intermediário foi removido da candidata.
 
-Qualificar integralmente a distribuição pública produzida pela candidata e
-promovê-la como `python-browser / 2026-12-12-objectives-1`. Ter uma única release
-ativa para novas criações. Manter bytes e identidades anteriores imutáveis, com
-estado `retired`, para reabrir projetos salvos. Não trocar silenciosamente o SDK
-de um projeto antigo. A compatibilidade de leitura não reintroduz avaliador antigo.
+O plano público final foi preparado no GitHub a partir da imagem aprovada e dos
+metadados reais fixados em `scripts/release/objectives-python-baselines/`.
+Preparação 49029646626: nenhum upload ou seletor ativado.
 
-1. Usar exclusivamente o artefato da imagem nativa integralmente aprovada.
-2. Preparar no GitHub os dois planos a partir dos metadados públicos reais
-   fixados em `scripts/release/objectives-python-baselines/`. Nenhuma credencial
-   ou publicação nesta fase. Revisar os catálogos e hashes derivados.
-3. Versionar as políticas Members e seletores Worker finais. A prova de transição
-   só admite retirar a release ativa anterior do mesmo perfil e adicionar uma
-   nova; origens, histórico e todos os outros bindings permanecem idênticos.
-4. Subir os bytes imutáveis ao R2, verificar cada arquivo e publicar `complete.json`
-   antes do catálogo. A publicação não ativa o seletor do Worker.
-5. Integrar as correções em staging local e remoto, preservando Família e as demais
-   frentes. Qualificar matriz gameplay e prova hospedada sintética, sem crianças.
-6. Exigir PR/CI/plano aprovados. Publicar a mesma imagem em staging e conferir
-   versão/containers. Produção exige essa imagem já ativa em staging.
-7. Publicar Worker e onda Railway canônica, preservando a ordem do produtor.
-   Conferir saúde, predecessores retirados, cursos, objetivos positivos/negativos,
-   desempenho e encerramento. Registrar IDs e resultados antes do aceite.
+| Artefato | Identidade |
+| --- | --- |
+| Release | `python-browser / 2026-12-12-objectives-1` |
+| Manifesto | `9953da8f014c19df4dd430ef5605d9bba2f08eddd45bc128bd1669fd342e9f30` |
+| Distribuição (131 arquivos) | `540986555ddb5849f6772a2269068173d9d9a0ebd19beb7426fb7ee993e40867` |
+| Worker produção | `aec26452b668081eb54a4905bcbba4c6af8012e43616af0fbcc73b6431139615` |
+| Worker staging | `eb602b98c022d2bfc354aba523f4cc37fdfa18a50ea00fdc469e83fac3b8193c` |
+| Política Members produção | `bb8c02a98830e40a13f3f2fe819b8eca62b9d4c22d04e07fe3966adca1c98188` |
+| Política Members staging | `ef6f028fe85bae8e86e5a0fa07d2414919f2cd97dc34f3a6e0187f1e42dbc9fb` |
 
-## Troca obrigatória da credencial interna
+Conserva as sete capacidades anteriores, as origens e JavaScript como padrão.
+Produção mantém as três releases históricas; staging mantém as oito. Só a ativa
+anterior passa a `retired`. Seus bytes e identidades permanecem legíveis/executáveis
+para projetos salvos. Não trocar silenciosamente o SDK de um projeto antigo.
+A compatibilidade de leitura não reintroduz o avaliador antigo.
+
+Os seletores Members são hashes dos arquivos formatados, não do JSON semântico.
+Não formatar nem editar um catálogo depois de fixar o hash. O publicador recompõe
+integralmente o plano antes de conectar ao R2; sobe SDK e `complete.json` antes do
+catálogo. O deploy confere bytes e marcador remotos antes de mudar o seletor.
+Origens, histórico, secrets, buckets e namespaces anteriores não podem derivar.
+
+## Ordem operacional obrigatória
+
+1. Concluir matriz gameplay, CI final do PR e plano Railway. Revisar e mesclar por
+   merge commit. Não substituir CI/plano da origem final por rodada anterior.
+2. Integrar em staging local/remoto os arquivos de política, descritores, scripts
+   e correções; preservar Família, Multiplayer e as demais frentes. Esperar o CI
+   de staging instalar o novo arquivo de política antes de selecioná-lo.
+3. No workflow main aprovado, subir os bytes imutáveis aos dois buckets R2.
+   Isso ainda não ativa o seletor. Conferir recibos e hashes.
+4. Publicar a mesma imagem no Worker de staging, conferir containers/versão e
+   catálogo, depois fazer a prova hospedada. Produção exige essa imagem ativa em
+   staging e a versão observada ainda inalterada.
+5. Em produção, preparar a chave transitória do Worker, publicar Worker compatível
+   e conferir saúde. Atualizar as chaves primárias dos cinco consumidores com
+   `skip-deploys`; manter o catálogo Members atual durante a primeira onda.
+6. Publicar a onda canônica explícita de seis serviços: Arquipélago, Members, Auth,
+   Admin, comunidade adulta e Kids. Conferir todos os aplicativos novos e retirada
+   dos predecessores antes de ativar o catálogo Python novo. Os clientes antigos
+   não reconhecem todos os recursos novos: não antecipar essa ativação.
+7. Selecionar juntos política Members e hosts novos, com `skip-deploys`, e executar
+   a onda canônica Members/Auth na mesma main aprovada para carregar o catálogo.
+   Conferir descoberta, projetos existentes e criação na release nova.
+8. Provar o transporte hospedado de produção e fluxos/autorização dos aplicativos;
+   concluir a rotação e registrar IDs, hashes e resultados. Qualificação simulada
+   e duas amostras funcionais não são uma promessa de desempenho em todo aparelho.
+
+A prova hospedada usa os serviços canônicos e o Worker/R2 reais, com projetos e
+referências sintéticos. Confere solução correta renomeada, contraprova incorreta,
+referência nunca executada, encerramento, limpeza e bytes dos SDKs anteriores.
+Seu recibo declara que não qualifica login HTTP/SQL do Members. Autenticação,
+permissões e navegação permanecem requisitos próprios do CI e do aceite publicado.
+Não usar projetos de crianças, criar matrículas ou publicar aulas para testar.
+
+## Credencial interna: troca obrigatória
 
 Uma leitura operacional anterior imprimiu indevidamente a credencial do executor.
-O recibo foi sanitizado; nenhum valor foi versionado nem enviado ao GitHub.
-Inventário em memória: oito variáveis, cinco serviços de produção (Members, Auth,
-Admin, comunidade adulta e Kids). Os oito serviços de staging consultados não
-compartilham essa chave. Recibos externos guardam nomes, nunca valores.
+Recibo sanitizado; nenhum valor versionado ou enviado ao GitHub. Inventário em
+memória: oito variáveis em cinco serviços de produção (Members, Auth, Admin,
+comunidade adulta, Kids). Os oito serviços de staging consultados não compartilham
+essa chave. A chave nova está preparada em arquivo local cifrado pelo Windows;
+nenhuma configuração remota foi alterada.
 
-O suporte transitório a duas chaves foi implementado e testado, mas não instalado.
-Antes do aceite: instalar nova chave como `INTERNAL_TOKEN_NEXT` sem imprimir seu
-valor; publicar Worker compatível mantendo a primária; atualizar os cinco
-consumidores na onda canônica e retirar os predecessores; tornar a nova chave a
-primária e remover a transitória. Confirmar chave antiga recusada e nova aceita
-em requisição sintética sem dados. Não deixar duas chaves configuradas ao final.
+O Worker aceita duas chaves só durante a transição. Retornos a hosts fixos tentam a
+segunda apenas após 401, no mesmo endereço e prazo, sem redirecionamento. Manter a
+primária antiga até retirar todos os consumidores anteriores. Depois tornar a nova
+primária, remover `INTERNAL_TOKEN_NEXT` e provar antiga recusada/nova aceita sem
+dados de alunos. Remover também os secrets temporários do GitHub ao terminar.
+Não deixar duas chaves configuradas nem dois avaliadores.
 
-## Pendências de aceite
+## Aceite ainda pendente
 
-- [x] Inventário e reconstrução isolada sobre main.
-- [x] Auditoria de referências e ausência de migrations próprias.
-- [x] Causa do falso negativo de módulo reproduzida e teste mínimo corrigido.
-- [ ] Qualificação integral da imagem final e matriz gameplay.
-- [ ] Planos públicos Python finais revisados, objetos R2 e configuração integrados.
-- [ ] CI final do PR e plano Railway da mesma origem.
-- [ ] Integração dos novos ajustes em staging local/remoto e prova hospedada.
-- [ ] PR revisado/mesclado e publicação canônica.
-- [ ] Rotação concluída, aceite de produção e recibos finais.
+- [x] Reconstrução, auditoria readonly e correção de inicialização.
+- [x] Imagem integral e SDK aprovados; planos públicos preparados e revisados.
+- [ ] Matriz gameplay e CI/plano da origem final.
+- [ ] Integração/deploy de staging com políticas finais e prova hospedada.
+- [ ] Merge, uploads R2 e publicação canônica de produção.
+- [ ] Ativação após clientes novos, rotação, aceite e recibos finais.
 
-Recibos operacionais sem segredos:
-`D:/sistema-zero-backups/objectives-20261212/production-preparation/`.
-Não considerar este trabalho concluído enquanto qualquer pendência acima existir.
+Recibos sem segredos: `D:/sistema-zero-backups/objectives-20261212/production-preparation/`.
+Não declarar conclusão enquanto qualquer pendência existir.
