@@ -71,5 +71,22 @@
     ],
     "reason": "Apenas a tipagem dos campos que representam vínculos pertence ao commit. O import extensionAreas é contexto anterior de outra integração; a resolução conserva o catálogo de produção e acrescenta os quatro hunks do classificador.",
     "commit": "42cd1373b13240339d039ebbe9cb44411588b86b"
+  },
+  {
+    "files": [
+      {
+        "substitutions": [
+          {
+            "after": "  requiredProjectChecks,\n  type SectionPendingItem,\n  type SectionProgressRecord,\n  resolveStudioSectionExamples,",
+            "before": "<<<<<<< HEAD\n  requiredProjectChecks,\n  type SectionPendingItem,\n  type SectionProgressRecord,\n=======\n  resolveStudioSectionExamples,\n>>>>>>> a70710bc3 (feat(objectives): use private entry and solution roles for the owning lesson section)"
+          }
+        ],
+        "path": "packages/members/src/application/learning/section-progression.service.ts",
+        "sourceKind": "conflict",
+        "sourceBlob": "0afdc0e1f3ced77f73ab3ee9eb3e68e609147e77"
+      }
+    ],
+    "commit": "a70710bc33e30d5a4455a5e213e8fb104436c07a",
+    "reason": "Conciliação somente dos imports: conserva a progressão de produção e acrescenta o resolvedor privado. Os demais hunks sem conflito do commit permanecem no arquivo, sem substituir o serviço pela variante Família."
   }
 ]
