@@ -1,0 +1,110 @@
+name: Objetivos — SDK público atual nos executores novos
+on:
+  workflow_dispatch:
+  push:
+    branches: [ops/objectives-sdk-stage-compat-20261212]
+    paths: [.github/workflows/objectives-historical-sdk-compatibility.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  historical-sdk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - environment: production
+            source: 168cb5f7e5fd6890b5121e9de7c4ac633d5931e6
+            image_source: 3b875a2120d4697605f5ea3748e974219120f4e9
+            image_run: '49027044042'
+          - environment: staging
+            source: ea8af7f5bc9bc00628f64dacb1d7d265d664dd0d
+            image_source: 67b3359481a3c5c659fdd7940a471ccf4b2cdea4
+            image_run: '49033819473'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.source }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.image_run }}
+          name: studio-runtime-image-${{ matrix.image_source }}
+          path: .cache/selected-image
+      - name: Conferir a imagem e copiar somente SDK público, sem projeto ou dados de aluno
+        env:
+          SELECTED_IMAGE_SOURCE: ${{ matrix.image_source }}
+          SELECTED_IMAGE_RUN: ${{ matrix.image_run }}
+          SELECTED_SOURCE: ${{ matrix.source }}
+          SELECTED_ENVIRONMENT: ${{ matrix.environment }}
+        run: |
+          bun --no-env-file - <<'JS'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {createReadStream,readFileSync,mkdirSync,copyFileSync,writeFileSync} from 'node:fs'
+          import {dirname,resolve,sep} from 'node:path'
+          import {canonicalJson,sha256Hex} from './packages/core/src/creations/content-fingerprint'
+          const image='.cache/selected-image',root='.cache/exact-historical-sdk'
+          assert.equal(readFileSync(`${image}/source-sha.txt`,'utf8').trim(),process.env.SELECTED_IMAGE_SOURCE)
+          const checksum=/^([a-f0-9]{64})\s+[^\r\n]*runtime-image\.tar\.gz\s*$/.exec(readFileSync(`${image}/SHA256SUMS`,'utf8'))
+          assert(checksum)
+          const streamHash=createHash('sha256')
+          for await(const chunk of createReadStream(`${image}/runtime-image.tar.gz`)) streamHash.update(chunk)
+          assert.equal(streamHash.digest('hex'),checksum[1])
+          const baseline=JSON.parse(readFileSync('scripts/release/objectives-python-baselines/production.json','utf8'))
+          const sdk=baseline.worker.deployments.find(x=>x.status==='active'&&x.deployment.release.manifestSha256==='cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e')?.deployment
+          assert(sdk)
+          assert.equal(await sha256Hex(canonicalJson(sdk.distribution)),sdk.distributionSha256)
+          const directory=resolve(root,'python',sdk.distributionSha256)
+          mkdirSync(directory,{recursive:true})
+          writeFileSync(`${directory}/distribution.json`,JSON.stringify(sdk.distribution))
+          const files=[...sdk.distribution.files]
+          await Promise.all(Array.from({length:4},async()=>{
+            for(;;){
+              const file=files.shift()
+              if(!file) return
+              const destination=resolve(directory,file.path)
+              assert(destination.startsWith(`${directory}${sep}`))
+              const response=await fetch(`https://sistemazero-studio-runtime.helena-bcc.workers.dev/v1/runtimes/${sdk.release.manifestSha256}/${file.path}`,{redirect:'error',signal:AbortSignal.timeout(60000)})
+              assert(response.ok,'Historical public SDK file unavailable')
+              const bytes=new Uint8Array(await response.arrayBuffer())
+              assert.equal(bytes.length,file.bytes)
+              assert.equal(await sha256Hex(bytes),file.sha256)
+              mkdirSync(dirname(destination),{recursive:true})
+              writeFileSync(destination,bytes)
+            }
+          }))
+          for(const file of ['image-id.txt','validation-profile.json']) copyFileSync(`${image}/${file}`,`${root}/${file}`)
+          const receipt={version:1,environment:process.env.SELECTED_ENVIRONMENT,source:process.env.SELECTED_SOURCE,imageSource:process.env.SELECTED_IMAGE_SOURCE,imageRun:process.env.SELECTED_IMAGE_RUN,imageId:readFileSync(`${image}/image-id.txt`,'utf8').trim(),sdkBytesSource:'public-production-Worker',sdkManifestSha256:sdk.release.manifestSha256,sdkDistributionSha256:sdk.distributionSha256,filesVerified:sdk.distribution.files.length,learnerDataRead:false,publication:false}
+          writeFileSync(`${root}/composition.json`,JSON.stringify(receipt,null,2))
+          console.log(JSON.stringify(receipt))
+          JS
+          gzip -dc .cache/selected-image/runtime-image.tar.gz | docker image load
+          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat .cache/selected-image/image-id.txt)"
+      - name: Executar curadoria e namespace do SDK antigo nos renderizadores reais
+        env:
+          SDK_CURATION_ORIGINAL_ARTIFACT: ${{ github.workspace }}/.cache/exact-historical-sdk
+        run: bun --no-env-file packages/studio-runtime/tests/python-sdk-curation-smoke.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-sdk-compatibility-${{ matrix.environment }}-${{ github.run_id }}
+          path: |
+            .cache/exact-historical-sdk/composition.json
+            .cache/studio-python-l0/sdk-curation-docker/**/receipt.json
+            .cache/studio-python-l0/sdk-curation-docker/**/result.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
