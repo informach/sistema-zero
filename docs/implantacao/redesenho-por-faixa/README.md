@@ -524,3 +524,130 @@ XX-3 Trilha com biblioteca, XX-7 Baú aberto, ADM-1 e ADM-2.
   `unit-animation.tsx` para seguir também o "Menos movimento" dos Apoios (`useMenosMovimento`).
 - **Decisão para a dona:** a trilha antiga sem unidades também perdeu o Zappy e o gatinho do caminho
   (a regra pedia tirar as figuras fixas do mapa); para ganhar animação, basta criar as unidades.
+
+## Marco C final: Aprender, Início, criações, trilha, perfil e ferramentas (12/12/2026)
+
+Branch `qa/faixas-7-marco-c-20261212` (saída da integração com os Marcos A e B, B5/B6 e C3/C4).
+Pranchas: `XX-1-Aprender`, `EX/CO/IN/AQ-8-Inicio`, `XX-3`, `XX-7`, `VI-*`, `RE-*`.
+
+### C1. Aprender numa coluna só (7 faixas)
+
+- `app/(app)/trilhas/page.tsx` ficou só com o topo da faixa e o `AprenderLista`
+  (`components/kids/faixa/aprender-faixa.tsx`, que também guarda o `FaixaCartao`/`FaixaSecao` das
+  outras telas). Ordem: o título (do Arquiteto em diante com o `ComoAprender`, a faixa curta
+  recolhível num `<details open>` com "Recolher/Mostrar"), o `ParaFazerDestaque` (até 3, com os
+  MESMOS cartões da página `/atividades`, e "Ver tudo"), as trilhas da faixa em lista e "Para
+  relembrar" no fim em linhas compactas (nome, "Faixa X", barra e "N de M"). "Para todas as idades"
+  e "Seus outros cursos" (cursos fora das trilhas) continuam, em linhas compactas, antes do
+  "Para relembrar" (sem eles, o curso fora de trilha ficaria sem caminho).
+- A lista (`aprenderTrilhas` em `lib/band-tracks.ts`): a trilha em andamento primeiro e maior (o
+  bloco verde da Faísca ao Inventor; com a arte do lado do Arquiteto em diante, só a estrela no
+  Visionário e no Realizador); sem nenhuma em andamento, a principal da faixa. Cada cartão: área,
+  nome, barra "3 de 6 etapas", "Próxima etapa: X" ("· biblioteca inteira" na etapa biblioteca) e
+  Continuar (vai direto à próxima etapa) ou Começar/Rever (abre a trilha). O desafio da faixa
+  seguinte por último (`aprenderDesafios`: um cartão por trilha de origem, selo dourado "Desafio ·
+  faixa X", "XP em dobro", andamento), nunca no Realizador.
+- Saíram do Aprender: a liga, as missões, o mapa (`FaiscaTrilha`), o "Caminho/Lista" e a coluna do
+  dia. `explorador-aprender.tsx` e `arquiteto-aprender.tsx` foram apagados. O "Para o adulto" já só
+  existia no `FaiscaTrilha` (a página da trilha).
+- Os dados do "Para fazer" vêm do `readKidsParaFazer` (o mesmo BFF da página); os cursos por id
+  saem da leitura de cursos que o Aprender já fazia (sem uma leitura a mais).
+- Testes: `community-kids/tests/aprender-lista.test.tsx`, `para-fazer-pagina.test.tsx`,
+  `atividades-so-pela-trilha.test.ts`. E2e ajustado, não rodado: `kids-platform-browser.mjs`
+  (`/aprender-mais` nas 7 faixas, com a fixture no `AprenderLista`).
+
+### C2. "Seu dia" no Início (Explorador, Construtor, Inventor e Arquiteto)
+
+- `components/kids/home/seu-dia.tsx` (`SeuDia`): um `<aside>` só, com três partes separadas por
+  divisórias: a sequência (dias seguidos e a semana; no Arquiteto, "Sua semana" com o XP da semana),
+  as missões do dia (até 3; no Arquiteto a lista compacta "a de b") e a liga (divisão, "Você está em
+  Nº. Termina no domingo.", a escadinha `escadinhaDaLiga` em `lib/league-info.ts` com quem está logo
+  acima e logo abaixo e você destacado, a linha "Sobem até o Nº", quantos sobem e descem e "Ver
+  liga"). Parte sem dado ou escondida pelos pais some sem buraco; sem nenhuma, o cartão some.
+- O Arquiteto passou a ler as missões (`getMissionsReadonly` no `ArquitetoInicio`). A meta do dia
+  em anel do Inventor saiu da coluna (a prancha IN-8 não a tem). Saíram os cartões avulsos
+  (`MissoesCartao`, `LigaCartao`, `DiasCartao`, `MetaDoDiaCartao`, `MinhaSemana`).
+- Faísca, Visionário e Realizador: Início sem missões (não mudou).
+- Testes: `seu-dia.test.tsx`, `explorador-home.test.tsx`, `inventor-inicio.test.tsx`.
+
+### C2b. A mãozinha de entrar
+
+- `Pointer` (lucide) no lugar da seta: o `FaiscaBloco` (Início, Criar e Meu espaço da Faísca), os
+  cartões das galerias do Criar (`creator-gallery-card.tsx`, com e sem faixa) e o "Meu acervo"/"Ver
+  todas" do Início do Explorador ao Inventor. O Criar do Arquiteto e o das faixas comuns não tinham
+  seta nos cartões. Listas em linhas (Para relembrar, "Para retomar" do Arquiteto) mantêm a setinha.
+- Teste: `mao-de-entrar.test.tsx`.
+
+### C2c. O anel da etapa atual
+
+- `faisca-trilha.tsx`: o anel azul-claro (roxo no Inventor) virou um círculo próprio
+  (`AnelDoAtual`/`anelDoAtual`) atrás do botão, centrado no conjunto círculo + degrau (folga igual em
+  cima e embaixo do conjunto, folga + meio degrau dos lados). O nome embaixo (Faísca) desceu para
+  `mt-10` e o nome ao lado (compacta, cartão do Inventor) foi a `100% + 2rem`, sem encostar no anel.
+- A página do curso usa outro nó (`kids-node` com o anel animado `kids-ring`): não mudou.
+- Teste: `anel-da-etapa-atual.test.tsx`.
+
+### C3b. Miniaturas nas criações e a miniatura do Pensa
+
+- Criar > Minhas criações: o `ArchiveItems` mostra a miniatura do índice da nuvem
+  (`MiniaturaDoTrabalho`; régua em `lib/creation-thumb.ts`, a mesma `creationThumb`); na Faísca a
+  miniatura é o principal (grande, 8:5) e o nome pequeno embaixo. Sem miniatura, a imagem da
+  ferramenta (C7). O Início da Faísca também mostra a miniatura. O Meu acervo, as criações do
+  Arquiteto e o Início do Explorador ao Inventor já mostravam a `coverImageUrl`.
+- Pensa: `pensaBoardThumb` (`core/src/pensa/board-thumb.ts`): SVG em data URL com um bloco na cor do
+  papel na posição de cada registro (grupo em contorno, desenho e imagem em cinza) e as ligações;
+  sem texto, imagem ou traço; teto de 20 mil caracteres (sem as ligações se passar; `null` se ainda
+  passar). O Members gera e guarda ao salvar (`pensa_boards.thumb`, migration
+  `0330_flaky_joshua_kane`, gerada por `db:generate`; apagar zera) e devolve na lista
+  (`PensaBoardListSchema.thumb`, opcional). A miniatura chega ao Criar, ao Início, ao Meu acervo, às
+  criações do Arquiteto (`boardRead`) e à galeria do Pensa (`MiniaturaDoQuadro`, todas as faixas).
+  Quadro salvo antes da migration: o ícone, até o próximo salvamento.
+- ⚠️ A lista dos quadros é validada com `strictObject` no Kids e no Pensa: o Members com o campo
+  novo antes do Kids com o core novo faria a lista falhar. Publicar o Members e o Kids juntos (o
+  core é o mesmo commit).
+- Dados de criança: coluna nova na tabela do quadro, que já está na remoção (apaga a linha), na
+  junção (`pensa_boards`) e no inventário; a miniatura é derivada do documento, sem conteúdo.
+- Testes: `core/src/pensa/board-thumb.test.ts`, `community-kids/tests/miniaturas-das-criacoes.test.tsx`,
+  `pensa/src/board/PensaBoardApp.gallery.test.tsx`, `members/tests/db/pensa-board.repository.test.ts`
+  (opt-in, pulado aqui sem banco).
+
+### C5. Visionário e Realizador
+
+- O Aprender e o "Para fazer" dessas faixas saíram no C1 (peças comuns que o `visionario.css` e o
+  `realizador.css` vestem). A trilha (`trilhas/[id]/page.tsx`, ramo comum) ganhou o topo das pranchas
+  VI-3/RE-3 (voltar ao Aprender, nome e objetivo, sem o selo da faixa), "N de M etapas concluídas" e
+  ficou sem o "Como aprender" (que mora no Aprender). Baú e apoios já vinham do B5/A3; perfil do A4;
+  a ficha e a tentativa da atividade são telas comuns, vestidas pelo tema.
+- Realizador sem mascote nas páginas: a figura parada do Zappy (`ZappyStill`) ganhou `data-zappy` e o
+  `realizador.css` a esconde em `main[data-sz-pagina]` (o que estiver dentro de
+  `[data-zappy-assistente]` fica); o Início comum não põe o ladrilho do mascote no Realizador.
+- Teste: `visionario-realizador-c5.test.tsx`.
+
+### C6. Perfil da Faísca
+
+- `faisca-espaco.tsx`: o avatar é um círculo de 160 px (fundo claro, borda branca de 6 px e o
+  relevo da faixa), centrado na vertical com o nome, as estrelas e os botões, com folga das bordas.
+  O selo da faixa e o aviso do ranking ficam embaixo do nome (`selos`), e o "Editar perfil"
+  (`EditarPerfilBotao`, o mesmo modal) junto do "Meu personagem" e do "Meu quarto", no mesmo botão
+  branco (`editar`). Na Faísca o cartão de baixo (`ProfileClient`) não aparece mais. As outras faixas
+  não têm o cabeçalho com avatar: seguem com o cartão.
+- Teste: `perfil-cabecalho-faisca.test.tsx`.
+
+### C7. A imagem de cada ferramenta
+
+- `components/kids/tool-art.tsx` (`ToolArt`): os quatro SVGs aprovados, inline (viewBox 100×100,
+  cores próprias, decorativos). Usados no Criar da Faísca (os blocos, no ladrilho branco) e do
+  Explorador (cartões), no Criar do Construtor/Inventor (ladrilho claro no lugar do colorido), do
+  Arquiteto (a figura grande do cartão) e das faixas comuns (no lugar do bloco de cor com o nome), no
+  Início da Faísca (o bloco Criar e as criações sem miniatura), no Início do Explorador ao Inventor
+  (as escolhas da primeira vez e as criações sem miniatura), nas criações do Arquiteto sem miniatura
+  e na lista do Criar sem miniatura. Os ladrilhos coloridos do menu e os selos de canto seguem com os
+  ícones de linha.
+- Teste: `imagem-das-ferramentas.test.tsx`.
+
+### Ainda falta do Marco C
+
+- Conferência no app logado, nas 7 faixas (nada foi aberto nesta máquina) e as provas e2e
+  (`kids-platform-browser.mjs`) no CI.
+- Suítes inteiras e typecheck dos pacotes no CI (aqui: um arquivo de teste por vez e o typecheck do
+  members e do community-kids).
