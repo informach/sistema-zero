@@ -1,6 +1,11 @@
 name: Objetivos — referências de todos os cursos
 on:
   workflow_dispatch:
+    inputs:
+      read_staging_catalogue:
+        description: Conferir referências privadas do catálogo, sem alterações
+        type: boolean
+        default: false
   push:
     branches: [feat/objectives-complete-20261206]
     paths:
@@ -13,6 +18,25 @@ concurrency:
   group: objectives-curriculum-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  catalogue:
+    if: inputs.read_staging_catalogue == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-railway
+      - name: Snapshot readonly dos exemplos oficiais; nunca lê projetos de alunos
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: node scripts/ci/read-objective-reference-catalogue.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objective-reference-catalogue
+          path: output/objective-reference-catalogue
+          if-no-files-found: error
+          retention-days: 7
   references:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
