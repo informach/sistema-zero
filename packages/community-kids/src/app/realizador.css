@@ -145,3 +145,10 @@ html[data-band="realizador"] [data-sz-pagina] .kids-tabs > button[aria-pressed="
   color: var(--sz-ink);
   box-shadow: 0 0 0 1px var(--sz-line);
 }
+
+/* ── Marco C (C5): sem mascote nas páginas. A figura parada do Zappy (`ZappyStill`, marcada com
+   `data-zappy`) some das telas da plataforma; o assistente do painel de ajuda e o Pensa (editor,
+   fora de `data-sz-pagina`) continuam. ── */
+html[data-band="realizador"] main[data-sz-pagina] img[data-zappy]:not([data-zappy-assistente] *) {
+  display: none;
+}

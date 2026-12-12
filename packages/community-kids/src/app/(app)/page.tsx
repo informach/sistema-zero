@@ -250,12 +250,15 @@ export default async function HomePage() {
         ) : (
           <>
             <header className="mb-6 flex flex-wrap items-center gap-4">
-              <span
-                aria-hidden
-                className="grid size-16 place-items-center rounded-2xl bg-(--sz-kids-amarelo)"
-              >
-                <KidsMascot expression="happy" className="size-12" />
-              </span>
+              {/* Marco C (C5): o Realizador não tem mascote nas páginas. */}
+              {band === 'realizador' ? null : (
+                <span
+                  aria-hidden
+                  className="grid size-16 place-items-center rounded-2xl bg-(--sz-kids-amarelo)"
+                >
+                  <KidsMascot expression="happy" className="size-12" />
+                </span>
+              )}
               <div className="min-w-0 flex-1">
                 <h1 className="sz-display text-3xl md:text-4xl">
                   Olá{greetName ? `, ${greetName}` : ''}!
