@@ -7,6 +7,7 @@ import {
   qualificationIdentity,
   verifyQualificationBindings,
   verifyQualificationReceipt,
+  warmReleaseApplications,
 } from './runtime-qualification.mjs'
 
 const sha = 'a'.repeat(40)
@@ -86,6 +87,46 @@ test('qualification is a fresh bounded staging-only Worker without inherited rou
     [4, 1],
   )
   assert.equal(verifyQualificationBindings(metadata(result), result).length, 6)
+})
+
+test('both applications are warmed with no learner data, redirects or ambiguous POST retries', async () => {
+  const requests = []
+  const origin = 'https://sz-runtime-qualification-12345-1.helena-bcc.workers.dev'
+  const id = 'qa-release-12345-1-aaaaaaaaaaaa'
+  const request = async (url, options) => {
+    requests.push({ url, options })
+    return Response.json({ ok: true, ms: 200 })
+  }
+  assert.deepEqual(await warmReleaseApplications(origin, 'synthetic', id, request), [
+    { threeD: false, skipped: false },
+    { threeD: true, skipped: false },
+  ])
+  assert.equal(requests.length, 2)
+  for (const [index, { url, options }] of requests.entries()) {
+    assert.equal(url, `${origin}/v1/check/warm`)
+    assert.equal(options.method, 'POST')
+    assert.equal(options.redirect, 'manual')
+    assert(options.signal instanceof AbortSignal)
+    assert.deepEqual(JSON.parse(options.body), { executionId: id, threeD: index === 1 })
+  }
+  for (const response of [
+    new Response(null, { status: 401 }),
+    new Response(null, { status: 307, headers: { Location: 'https://foreign.invalid' } }),
+    Response.json({ ok: true, disabled: true }),
+    Response.json({ ok: false }),
+    new Response('invalid'),
+  ]) {
+    let calls = 0
+    await assert.rejects(
+      warmReleaseApplications(origin, 'synthetic', id, async () => {
+        calls++
+        return response
+      }),
+    )
+    assert.equal(calls, 1)
+  }
+  await assert.rejects(warmReleaseApplications('https://foreign.invalid', 'synthetic', id, request))
+  assert.equal(requests.length, 2)
 })
 test('production buckets, external namespaces, secret variables and destructive migrations are refused', () => {
   for (const mutate of [

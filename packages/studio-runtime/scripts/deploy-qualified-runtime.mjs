@@ -12,6 +12,7 @@ import {
   qualificationIdentity,
   verifyQualificationBindings,
   verifyQualificationReceipt,
+  warmReleaseApplications,
 } from './runtime-qualification.mjs'
 import { runtimeBindingPlan, verifyRuntimeBindings } from './runtime-release-bindings.mjs'
 
@@ -29,7 +30,13 @@ const isolated = target === 'qualification'
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Container operations run on GitHub only')
 assert(['staging', 'qualification', 'production'].includes(target))
 assert(/^[a-f0-9]{40}$/.test(sha))
-if (!isolated) assert(/^[a-f0-9-]{36}$/.test(previous))
+if (!isolated) {
+  assert(/^[a-f0-9-]{36}$/.test(previous))
+  assert(
+    process.env.SZ_OBJECTIVES_RUNTIME_TOKEN,
+    'A warming credential is required before mutation',
+  )
+}
 if (target === 'production') {
   assert(Boolean(candidatePath) !== Boolean(previousStage), 'Choose one qualification authority')
   if (!candidatePath) assert(/^[a-f0-9-]{36}$/.test(previousStage))
@@ -341,7 +348,6 @@ try {
     receipt.workerVersion = await latest(target, identity.name)
     await save()
   }
-  await applications(target, imageRef, true, identity?.name)
   const after = await version(target, receipt.workerVersion, identity?.name)
   assert(canonical(variables(after)) === canonical(expectedVars), 'Runtime variables changed')
   if (isolated) receipt.namespaces = verifyQualificationBindings(after.resources.bindings, config)
@@ -352,7 +358,7 @@ try {
       ? 'https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'
       : 'https://sistemazero-studio-runtime.helena-bcc.workers.dev'
   assert((await fetch(`${url}/healthz`, { signal: AbortSignal.timeout(15000) })).ok)
-  receipt.stage = 'ROLLOUT_VERIFIED'
+  receipt.stage = 'WORKER_BINDINGS_VERIFIED'
   await save()
   if (isolated) {
     await execute(
@@ -371,10 +377,24 @@ try {
     receipt.hosted = JSON.parse(
       await readFile(`${root}../../output/hosted-objectives/staging.json`, 'utf8'),
     )
+  }
+  receipt.warming = await warmReleaseApplications(
+    url,
+    isolated ? qualificationToken : process.env.SZ_OBJECTIVES_RUNTIME_TOKEN,
+    `qa-release-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}-${sha.slice(0, 12)}`,
+  )
+  await applications(target, imageRef, true, identity?.name)
+  assert.equal(
+    await latest(target, identity?.name),
+    receipt.workerVersion,
+    'Worker changed during rollout',
+  )
+  receipt.stage = 'ROLLOUT_VERIFIED'
+  await save()
+  if (isolated) {
     receipt.verifiedAt = new Date().toISOString()
     receipt.stage = 'HOSTED_VERIFIED'
     verifyQualificationReceipt(receipt, { source: sha, imageId: image, profile })
-    assert.equal(await latest(target, identity.name), receipt.workerVersion)
     await save()
   }
   console.log(JSON.stringify(receipt))

@@ -110,7 +110,13 @@ Origens, histórico, secrets, buckets e namespaces anteriores não podem derivar
    Revalidar imediatamente antes da mutação. A alternativa anterior de conferir
    a mesma imagem no Worker compartilhado permanece para releases compatíveis.
    A staging recebe sua própria imagem integral, incluindo Multiplayer, após seu
-   CI e gameplay. A rodada nativa dessa imagem é 49033819473, ainda em andamento.
+   CI e gameplay. A rodada nativa dessa imagem é 49033819473, aprovada; gameplay
+   49036924119 em andamento. O operador aquece as duas aplicações pelo endpoint
+   autenticado existente, antes de exigir instâncias saudáveis: um ambiente novo
+   pode estar em escala zero. Não enviar projetos, repetir POST ambíguo ou seguir
+   redirecionamentos com a credencial. No ambiente temporário, fazer isso depois
+   de liberar as leases da prova Python para respeitar o teto de quatro instâncias.
+   Credenciais temporárias do GitHub são separadas por ambiente e removidas ao fim.
 5. Em produção, preparar a chave transitória do Worker, publicar Worker compatível
    e conferir saúde. Atualizar as chaves primárias dos cinco consumidores com
    `skip-deploys`; manter o catálogo Members atual durante a primeira onda.

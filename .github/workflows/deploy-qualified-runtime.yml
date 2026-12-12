@@ -200,6 +200,7 @@ jobs:
           EXPECTED_WORKER_VERSION: ${{ inputs.expected_worker_version }}
           EXPECTED_STAGING_VERSION: ${{ inputs.expected_staging_version }}
           RUNTIME_QUALIFICATION_RUN: ${{ inputs.candidate_run }}
+          SZ_OBJECTIVES_RUNTIME_TOKEN: ${{ inputs.target != 'qualification' && secrets[inputs.target == 'staging' && 'SZ_STAGE_OBJECTIVES_RUNTIME_TOKEN' || 'SZ_OBJECTIVES_RUNTIME_TOKEN'] || '' }}
           RUNTIME_QUALIFICATION_RECEIPT: ${{ inputs.candidate_run != '' && format('{0}/.cache/runtime-qualification/release-qualification.json', github.workspace) || '' }}
         run: bun packages/studio-runtime/scripts/deploy-qualified-runtime.mjs
       - uses: actions/upload-artifact@v4

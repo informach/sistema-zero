@@ -160,3 +160,39 @@ export async function assertQualificationLive(receipt, expected, authority) {
     assert.equal(authority.imageRef, receipt.imageRef, 'Qualification image differs')
   await authority.applications(receipt.workerName, receipt.imageRef)
 }
+
+/** Start both scale-to-zero applications before requiring live instance health.
+ * Only the existing bounded warm endpoint is used; never retry a POST or follow
+ * a redirect with the credential. No project or learner data is submitted.
+ */
+export async function warmReleaseApplications(origin, token, executionId, request = fetch) {
+  assert(
+    /^https:\/\/(sistemazero-studio-runtime(-staging)?|sz-runtime-qualification-[0-9]{1,16}-[0-9]{1,4})\.helena-bcc\.workers\.dev$/.test(
+      origin,
+    ),
+  )
+  assert(typeof token === 'string' && token.length > 0 && token.length <= 4096)
+  assert(/^[a-z0-9][a-z0-9-]{15,95}$/.test(executionId))
+  const results = []
+  for (const threeD of [false, true]) {
+    const response = await request(`${origin}/v1/check/warm`, {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ executionId, threeD }),
+      signal: AbortSignal.timeout(90000),
+    })
+    assert(response.ok, 'Release warming failed; inspect state before repeating')
+    const text = await response.text()
+    assert(text.length <= 2048, 'Invalid warming response')
+    let result
+    try {
+      result = JSON.parse(text)
+    } catch {
+      throw Error('Invalid warming response')
+    }
+    assert(result.ok === true && result.disabled !== true, 'Warming was not available')
+    results.push({ threeD, skipped: result.skipped === true })
+  }
+  return results
+}
