@@ -23863,11 +23863,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Dois caminhos para o saldo",
-        "description": "A base do segundo período distingue simples e composto.",
+        "description": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "A base do segundo período distingue simples e composto.",
+            "observableResult": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
             "criterionKeys": ["criterio-1", "criterio-2"]
           }
         ],
@@ -23925,8 +23925,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Revisão editorial por faixa: A base do segundo período distingue simples e composto.",
-              "objective": "A base do segundo período distingue simples e composto.",
+              "rationale": "Revisão editorial por faixa: Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
+              "objective": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
               "prerequisites": ["Explicação da parte de vídeo indicada na fonte."],
               "supports": [
                 "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
@@ -23940,7 +23940,9 @@
           "sourceNamespace": "informach.educacao-financeira",
           "sourceKey": "olitef-explorador-intermediario-experiencia-juros",
           "sourceKind": "lab",
-          "skillKeys": ["A base do segundo período distingue simples e composto."],
+          "skillKeys": [
+            "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde."
+          ],
           "prerequisiteKeys": ["olitef-explorador-fundamentos-a05-p02"],
           "trackKeys": ["educacao-financeira-explorador"],
           "stage": "practice"
@@ -23978,63 +23980,298 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O capital é 100, a taxa hipotética por rodada é 10% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
+                    "prompt": "Neste modelo de brincadeira, o azul recebe sempre mais 2 fichas por rodada; o verde dobra o grupo. Começam com 2. Azul: 2→4→6. Verde: 2→4→8. Ninguém colocou fichas de fora. Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O capital é 100, a taxa hipotética por rodada é 10% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
+                      "description": "Neste modelo de brincadeira, o azul recebe sempre mais 2 fichas por rodada; o verde dobra o grupo. Começam com 2. Azul: 2→4→6. Verde: 2→4→8. Ninguém colocou fichas de fora. Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Azul",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "circle",
+                          "center": [160, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 105],
+                          "text": "2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [310, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
+                          "origin": [301, 105],
+                          "text": "4",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 100",
+                          "origin": [451, 105],
+                          "text": "6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 10%",
+                          "origin": [20, 205],
+                          "text": "Verde",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [160, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 3",
+                          "origin": [151, 245],
+                          "text": "2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 245],
+                          "text": "4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 245],
+                          "text": "8",
                           "size": 18,
                           "color": "ink"
                         }
@@ -24045,35 +24282,35 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Uma taxa sem capital."
+                          "label": "O grupo atualizado não muda o tamanho do acréscimo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Sempre o capital inicial."
+                          "label": "As duas regras dobram o grupo atualizado."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um depósito adicional que não ocorreu."
+                          "label": "O azul dobra; o verde recebe sempre o mesmo grupo."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O saldo atualizado após o primeiro período."
+                          "label": "O verde dobra o grupo atualizado; o azul recebe sempre o mesmo grupo."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O valor que falta para uma compra."
+                          "label": "O verde recebeu um depósito de fora."
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
+                      "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-2": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-3": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-4": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-5": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+                        "opcao-1": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-2": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-3": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-4": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-5": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
                       }
                     }
                   }
@@ -24081,7 +24318,7 @@
                 "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
                   "problemFamilyKey": "olitef-explorador-intermediario-experiencia-juros-caso-1",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -24096,63 +24333,389 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O capital é 200, a taxa hipotética por rodada é 5% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
+                    "prompt": "Neste modelo de brincadeira, o azul recebe sempre mais 3 fichas por rodada; o verde dobra o grupo. Começam com 3. Azul: 3→6→9. Verde: 3→6→12. Ninguém colocou fichas de fora. Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O capital é 200, a taxa hipotética por rodada é 5% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
+                      "description": "Neste modelo de brincadeira, o azul recebe sempre mais 3 fichas por rodada; o verde dobra o grupo. Começam com 3. Azul: 3→6→9. Verde: 3→6→12. Ninguém colocou fichas de fora. Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Azul",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "circle",
+                          "center": [160, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [208, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 105],
+                          "text": "3",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [310, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
+                          "origin": [301, 105],
+                          "text": "6",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 80],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 200",
+                          "origin": [451, 105],
+                          "text": "9",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 5%",
+                          "origin": [20, 205],
+                          "text": "Verde",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [160, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [208, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 3",
+                          "origin": [151, 245],
+                          "text": "3",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 245],
+                          "text": "6",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 220],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 220],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 220],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 220],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 245],
+                          "text": "12",
                           "size": 18,
                           "color": "ink"
                         }
@@ -24163,35 +24726,35 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Sempre o capital inicial."
+                          "label": "O azul dobra; o verde recebe sempre o mesmo grupo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O valor que falta para uma compra."
+                          "label": "O grupo atualizado não muda o tamanho do acréscimo."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O saldo atualizado após o primeiro período."
+                          "label": "As duas regras dobram o grupo atualizado."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Uma taxa sem capital."
+                          "label": "O verde recebeu um depósito de fora."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Um depósito adicional que não ocorreu."
+                          "label": "O verde dobra o grupo atualizado; o azul recebe sempre o mesmo grupo."
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
+                      "answerId": "opcao-5",
+                      "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-2": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-3": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-4": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-5": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+                        "opcao-1": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-2": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-3": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-4": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-5": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
                       }
                     }
                   }
@@ -24199,7 +24762,7 @@
                 "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
                   "problemFamilyKey": "olitef-explorador-intermediario-experiencia-juros-caso-2",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -24240,63 +24803,298 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O capital é 100, a taxa hipotética por rodada é 10% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
+                    "prompt": "Neste modelo de brincadeira, o azul recebe sempre mais 2 fichas por rodada; o verde dobra o grupo. Começam com 2. Azul: 2→4→6. Verde: 2→4→8. Ninguém colocou fichas de fora. Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O capital é 100, a taxa hipotética por rodada é 10% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
+                      "description": "Neste modelo de brincadeira, o azul recebe sempre mais 2 fichas por rodada; o verde dobra o grupo. Começam com 2. Azul: 2→4→6. Verde: 2→4→8. Ninguém colocou fichas de fora. Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Azul",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "circle",
+                          "center": [160, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 105],
+                          "text": "2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [310, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
+                          "origin": [301, 105],
+                          "text": "4",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 100",
+                          "origin": [451, 105],
+                          "text": "6",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 10%",
+                          "origin": [20, 205],
+                          "text": "Verde",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [160, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 3",
+                          "origin": [151, 245],
+                          "text": "2",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 245],
+                          "text": "4",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 245],
+                          "text": "8",
                           "size": 18,
                           "color": "ink"
                         }
@@ -24307,35 +25105,35 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Uma taxa sem capital."
+                          "label": "O grupo atualizado não muda o tamanho do acréscimo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Sempre o capital inicial."
+                          "label": "As duas regras dobram o grupo atualizado."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um depósito adicional que não ocorreu."
+                          "label": "O azul dobra; o verde recebe sempre o mesmo grupo."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O saldo atualizado após o primeiro período."
+                          "label": "O verde dobra o grupo atualizado; o azul recebe sempre o mesmo grupo."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "O valor que falta para uma compra."
+                          "label": "O verde recebeu um depósito de fora."
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
+                      "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-2": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-3": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-4": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-5": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+                        "opcao-1": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-2": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-3": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-4": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-5": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
                       }
                     }
                   }
@@ -24343,7 +25141,7 @@
                 "criterionKeys": ["criterio-1"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
                   "problemFamilyKey": "olitef-explorador-intermediario-experiencia-juros-caso-1",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -24358,63 +25156,389 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O capital é 200, a taxa hipotética por rodada é 5% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
+                    "prompt": "Neste modelo de brincadeira, o azul recebe sempre mais 3 fichas por rodada; o verde dobra o grupo. Começam com 3. Azul: 3→6→9. Verde: 3→6→12. Ninguém colocou fichas de fora. Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
                     "hints": [],
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe os dados",
-                      "description": "O capital é 200, a taxa hipotética por rodada é 5% e são 3 rodadas, sem aportes. No regime composto, o segundo acréscimo usa qual base?",
+                      "description": "Neste modelo de brincadeira, o azul recebe sempre mais 3 fichas por rodada; o verde dobra o grupo. Começam com 3. Azul: 3→6→9. Verde: 3→6→12. Ninguém colocou fichas de fora. Por que o verde e o azul recebem grupos diferentes na segunda rodada?",
                       "width": 600,
                       "height": 280,
                       "elements": [
                         {
+                          "shape": "text",
+                          "origin": [20, 65],
+                          "text": "Azul",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [20, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [135, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "circle",
+                          "center": [160, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [208, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [151, 105],
+                          "text": "3",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [340, 30],
-                          "width": 240,
-                          "height": 210,
+                          "origin": [285, 15],
+                          "width": 135,
+                          "height": 100,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [40, 75],
-                          "text": "Situação A",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "circle",
+                          "center": [310, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 75],
-                          "text": "Situação B",
-                          "size": 22,
+                          "origin": [301, 105],
+                          "text": "6",
+                          "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [435, 15],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 40],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 60],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 80],
+                          "radius": 7,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 130],
-                          "text": "Capital: 200",
+                          "origin": [451, 105],
+                          "text": "9",
                           "size": 18,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [360, 130],
-                          "text": "Taxa por rodada: 5%",
+                          "origin": [20, 205],
+                          "text": "Verde",
                           "size": 18,
                           "color": "ink"
                         },
                         {
+                          "shape": "rect",
+                          "origin": [135, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [160, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [184, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [208, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
                           "shape": "text",
-                          "origin": [40, 180],
-                          "text": "Rodadas: 3",
+                          "origin": [151, 245],
+                          "text": "3",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [285, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [358, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [382, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [310, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [334, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 245],
+                          "text": "6",
+                          "size": 18,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [435, 155],
+                          "width": 135,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 180],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 200],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [460, 220],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [484, 220],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [508, 220],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [532, 220],
+                          "radius": 7,
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [451, 245],
+                          "text": "12",
                           "size": 18,
                           "color": "ink"
                         }
@@ -24425,35 +25549,35 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Sempre o capital inicial."
+                          "label": "O azul dobra; o verde recebe sempre o mesmo grupo."
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O valor que falta para uma compra."
+                          "label": "O grupo atualizado não muda o tamanho do acréscimo."
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O saldo atualizado após o primeiro período."
+                          "label": "As duas regras dobram o grupo atualizado."
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Uma taxa sem capital."
+                          "label": "O verde recebeu um depósito de fora."
                         },
                         {
                           "id": "opcao-5",
-                          "label": "Um depósito adicional que não ocorreu."
+                          "label": "O verde dobra o grupo atualizado; o azul recebe sempre o mesmo grupo."
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "explanation": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
+                      "answerId": "opcao-5",
+                      "explanation": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-2": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-3": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-4": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte.",
-                        "opcao-5": "O primeiro acréscimo passa a compor o saldo; esse saldo vira a base seguinte."
+                        "opcao-1": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-2": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-3": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-4": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas.",
+                        "opcao-5": "O azul recebe sempre o mesmo grupo; o verde dobra o que já tem. No novo caso, o começo mudou, mas os combinados continuam os mesmos. Mostre a segunda rodada com as fichas."
                       }
                     }
                   }
@@ -24461,7 +25585,7 @@
                 "criterionKeys": ["criterio-2"],
                 "assets": [],
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
                   "problemFamilyKey": "olitef-explorador-intermediario-experiencia-juros-caso-2",
                   "purpose": "guided-practice",
                   "domain": "olitef",
