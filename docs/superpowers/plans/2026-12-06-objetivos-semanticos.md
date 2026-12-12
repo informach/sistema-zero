@@ -149,6 +149,15 @@ Members e os 36 testes PostgreSQL. Corte Python `dac1a7c5b5`: contratos, ciclo
 nativo e tipos Core aprovados no focal 48961127602; matriz funcional
 48961127550 aprovada (tipos/observador não fazem parte do push automático).
 
+Geração da fonte conciliada `fea251cc98`: 48961900616 APROVADA. Importados os dez
+arquivos dos artefatos sem geração local, com SHA-256 da origem e do destino iguais
+(`output/merged-fea251/import-receipt.json`). Mudaram o perfil e os três bundles
+Python; os seis restantes são idênticos. Perfil atual da conciliação:
+`dcca23be27aad602412be2564433337f5b76604a6a9bb80a7f11341653428ca3`.
+A guarda da rodada automática 48961862411 recusou corretamente o playtest antigo
+antes desta importação. Requalificar a matriz completa e a imagem exata; a imagem
+da base anterior não substitui essa prova. Nenhum deploy ou dado de aluno alterado.
+
 **Incremento qualificado — identidades de acessos/métodos por escopo:** a análise Core única
 passa a atender chamadas, acessos e bindings. Preserva o último lookup real de
 dicionário de módulo e recusa herdar uma identidade de prefixos opacos do SDK.
