@@ -73,7 +73,7 @@ export default async function AjudaPage() {
                   <BookOpen className="size-7" />
                 </span>
                 <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-1.5">
-                  <h2 id="ajuda-como-fazer" className="sz-h2 text-white">
+                  <h2 id="ajuda-como-fazer" className="sz-h2">
                     Como fazer
                   </h2>
                   <p className="m-0">

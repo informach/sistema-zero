@@ -10,6 +10,8 @@ interface ImpersonationBannerProps {
   studentName: string
   actorName: string
   mode: ImpersonationMode
+  /** Uma frase a mais no modo somente leitura (o Família lembra que nada muda sem a pessoa). */
+  readonlyNote?: string
   /** A área dos pais em suporte só oferece conferência de leitura. */
   allowWrite?: boolean
 }
@@ -30,6 +32,7 @@ export function ImpersonationBanner({
   actorName,
   mode,
   allowWrite = true,
+  readonlyNote,
 }: ImpersonationBannerProps) {
   const [busy, setBusy] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
@@ -105,6 +108,7 @@ export function ImpersonationBanner({
             <>
               Sessão de suporte somente leitura: você ({actorName}) está navegando como{' '}
               <strong className="font-semibold">{studentName}</strong>.
+              {readonlyNote ? ` ${readonlyNote}` : null}
             </>
           )}
         </p>

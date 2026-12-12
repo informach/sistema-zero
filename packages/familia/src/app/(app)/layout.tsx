@@ -64,6 +64,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               studentName={`${session.firstName} ${session.lastName}`.trim() || session.email}
               actorName={actorLabel(session.act)}
               mode={session.act.mode}
+              readonlyNote="Nada muda na conta sem a pessoa."
             />
           ) : null
         }

@@ -246,7 +246,7 @@ function RankingRow({ entry, detached = false }: { entry: RankingEntryView; deta
       <tr
         className={cn(
           entry.isMe
-            ? '[&>td:first-child]:rounded-l-[0.6rem] [&>td:first-child]:shadow-[inset_4px_0_0_var(--cta)] [&>td:last-child]:rounded-r-[0.6rem] [&>td]:bg-(--aviso-tint)'
+            ? '[&>td:first-child]:rounded-l-[0.6rem] [&>td:first-child]:shadow-[inset_3px_0_0_var(--pen-acao)] [&>td:last-child]:rounded-r-[0.6rem] [&>td]:bg-(--aviso-tint)'
             : 'border-border border-t',
         )}
       >
@@ -301,7 +301,7 @@ function LeagueSection({ league }: { league: LeagueMeView | null }) {
                     className={cn(
                       'flex flex-wrap items-center gap-x-3.5 gap-y-1 px-4 py-3',
                       index > 0 && !firstDown && 'border-border border-t',
-                      entry.isMe && 'bg-(--aviso-tint) shadow-[inset_4px_0_0_var(--cta)]',
+                      entry.isMe && 'bg-(--acao-tint) shadow-[inset_3px_0_0_var(--pen-acao)]',
                     )}
                   >
                     <span className="w-[1.8rem] font-(family-name:--font-rotulo)">
@@ -326,7 +326,7 @@ function LeagueSection({ league }: { league: LeagueMeView | null }) {
                     <span
                       className={cn(
                         'font-(family-name:--font-rotulo) text-[0.95rem]',
-                        entry.isMe ? 'text-white' : 'text-(--texto-claro-2)',
+                        entry.isMe ? 'text-foreground font-bold' : 'text-(--texto-claro-2)',
                       )}
                     >
                       {numberPt.format(entry.weeklyXp)} XP

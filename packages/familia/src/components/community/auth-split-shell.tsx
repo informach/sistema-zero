@@ -104,7 +104,7 @@ export function AuthAside({
                 {Icon ? <Icon className="size-6" /> : i + 1}
               </span>
               <span className="pt-1.5 text-(--texto-claro-2)">
-                {item.title ? <strong className="text-white">{item.title} </strong> : null}
+                {item.title ? <strong className="text-foreground">{item.title} </strong> : null}
                 {item.text}
               </span>
             </li>

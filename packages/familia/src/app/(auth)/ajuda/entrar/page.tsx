@@ -180,7 +180,7 @@ export default async function EntryHelpPage() {
           className="sz-palco flex scroll-mt-6 flex-wrap items-center gap-8 rounded-[1.2rem] p-8 md:p-10"
         >
           <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3">
-            <h2 id="ajuda-entrar-equipe" className="sz-h2 text-white">
+            <h2 id="ajuda-entrar-equipe" className="sz-h2 text-foreground">
               Ainda não conseguiu? Fale com a equipe
             </h2>
             <p className="m-0">
@@ -190,7 +190,7 @@ export default async function EntryHelpPage() {
             <p className="m-0">Quem já entrou abre e acompanha os chamados na página Ajuda.</p>
           </div>
           <div className="flex min-w-0 flex-[1_1_18rem] flex-col gap-3 rounded-2xl bg-(--topo-borda) p-6">
-            <span className="font-bold text-white">E-mail de atendimento</span>
+            <span className="font-bold text-foreground">E-mail de atendimento</span>
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
               className="inline-flex min-h-12 items-center gap-2.5 break-all font-bold text-(--sz-community-action-light) underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-(--sz-community-action-light) focus-visible:outline-offset-2"
