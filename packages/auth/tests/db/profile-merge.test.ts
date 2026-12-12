@@ -180,17 +180,17 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     later = new Date(Date.now() + 60_000)
   })
 
-  async function learnerWithTicket(birthDate = '2016-03-14') {
+  async function learnerWithTicket(birthDate = '2016-03-14', institutionId = SCHOOL) {
     const registrationId = randomUUID()
     const { profileId } = await school().ensureLearnerProfile({
       requestId: registrationId,
-      institutionId: SCHOOL,
+      institutionId,
       registrationId,
       fullName: 'Theo Almeida Costa',
       birthDate,
     })
     const { tickets } = await school().issueTickets({
-      institutionId: SCHOOL,
+      institutionId,
       institutionName: 'Escola Ipê Amarelo',
       issuedBy: STAFF,
       items: [{ registrationId, className: '5º ano B', fullName: 'Theo Almeida Costa', birthDate }],
@@ -684,7 +684,8 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     const target = await familyChild()
     const sources: string[] = []
     for (let index = 0; index < 3; index++) {
-      const student = await learnerWithTicket()
+      // Um histórico por escola: dois bilhetes da mesma escola não podem ligar o mesmo perfil.
+      const student = await learnerWithTicket('2016-03-14', randomUUID())
       await school().redeemTicket(claimsOf(), {
         code: student.code,
         birthDate: '2016-03-14',
