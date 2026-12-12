@@ -318,7 +318,7 @@ function fixture(tool: Tool = 'lesson-studio') {
     headers?: Record<string, string>,
     signal?: AbortSignal,
   ) =>
-    new Request('https://family.invalid/api', {
+    new Request('https://family.invalid/api/creations', {
       method,
       headers: { 'x-sz-viewer': user.id, 'x-sz-session': user.regularSessionId ?? '', ...headers },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -922,6 +922,19 @@ test('browser actor or proof fields are rejected before dispatch', async () => {
   )
   expect(response.status).toBe(400)
   expect(f.calls).toHaveLength(0)
+})
+
+test('an adult-only legacy lesson route never substitutes the account for a selected profile', async () => {
+  for (const selected of [randomUUID(), 'invalid-profile']) {
+    const f = fixture()
+    const response = await f.routes.creationsList.GET(
+      f.request('GET', undefined, { 'x-learning-profile-id': selected }),
+      f.context,
+    )
+    expect(response.status).toBe(selected === 'invalid-profile' ? 400 : 403)
+    expect(f.calls).toHaveLength(0)
+    expect(f.gets).toHaveLength(0)
+  }
 })
 
 test('cancellation during bytes never confirms or deletes another revision', async () => {

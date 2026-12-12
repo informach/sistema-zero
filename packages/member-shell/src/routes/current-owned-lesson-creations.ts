@@ -6,9 +6,10 @@ import {
   createCurrentOwnedLessonCreationsClient,
 } from '../server/current-owned-lesson-creations-client'
 import type { GatewayModule } from '../server/gateway'
+import { learningDeliveryRequestSelection } from '../server/learning-delivery-request'
 import type { SessionModule } from '../server/session'
 
-/** The document selects no actor. Only the current verified server session enters the private client. */
+/** This legacy protocol admits only the account; profile intent must never silently select it. */
 export function createCurrentOwnedLessonAccess(deps: {
   session: Pick<SessionModule, 'getSession'>
   gateway: Pick<GatewayModule, 'gatewayFetchHmac'>
@@ -20,6 +21,11 @@ export function createCurrentOwnedLessonAccess(deps: {
     const user = await deps.session.getSession()
     request.signal.throwIfAborted()
     if (!user) throw new CurrentOwnedLessonClientError(401, 'UNAUTHORIZED')
+    const selection = learningDeliveryRequestSelection(request)
+    if (selection.state === 'denied')
+      throw new CurrentOwnedLessonClientError(selection.status, selection.code)
+    if (selection.profileId !== null)
+      throw new CurrentOwnedLessonClientError(403, 'OWN_REGULAR_SESSION_REQUIRED')
     const session = readParentSession(user)
     if (!session.ok || session.parent.carrier !== 'regular')
       throw new CurrentOwnedLessonClientError(403, 'OWN_REGULAR_SESSION_REQUIRED')
