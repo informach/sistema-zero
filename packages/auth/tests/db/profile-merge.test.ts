@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import {
   LearnerRemovalConfirmationRecordSchema,
   learnerRemovalPeerReceiptHash,
@@ -13,6 +13,7 @@ import {
   profileMergeChoicesHash,
 } from '@sistemazero/core/profile-merge'
 import { eq } from 'drizzle-orm'
+import { ProfileMergeService } from '../../src/application/profile-merge/profile-merge.service'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import {
   AccountRemovalRequiredError,
@@ -704,6 +705,81 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       }),
     ).toEqual([])
   })
+
+  test('custo SQL e resultado factual dos candidatos com dez históricos escolares', async () => {
+    const sources: string[] = []
+    for (let index = 0; index < 10; index++) {
+      const student = await learnerWithTicket()
+      await school().redeemTicket(claimsOf(), {
+        code: student.code,
+        birthDate: '2016-03-14',
+        mode: 'take_provisional',
+      })
+      await nominateGuardian(student.provisionalId)
+      sources.push(student.provisionalId)
+    }
+    const target = await familyChild(),
+      unexpected = async (): Promise<never> => {
+        throw new Error('Candidate reads must not dispatch merge peers')
+      },
+      service = new ProfileMergeService({
+        repository: merges,
+        guardianAuthority: new DrizzleGuardianAuthorizationRepository(conn.db),
+        peers: PROFILE_MERGE_PEERS.map((peer) => ({
+          peer,
+          preview: unexpected,
+          apply: unexpected,
+          revert: unexpected,
+        })),
+        provisionalWork: { hasWork: unexpected },
+        allowance: { getAllowance: unexpected },
+        logger: { warn() {}, error() {} },
+      }),
+      options = conn.sql.options,
+      previous = options.debug,
+      samples: number[] = [],
+      counts: number[] = [],
+      statements = new Map<string, number>()
+    let queries = 0
+    options.debug = (_connection, query) => {
+      queries++
+      const fingerprint = createHash('sha256').update(query).digest('hex').slice(0, 12)
+      statements.set(fingerprint, (statements.get(fingerprint) ?? 0) + 1)
+    }
+    try {
+      const golden = await service.candidates(actor(), target)
+      expect(golden.map((candidate) => candidate.source.profileId).sort()).toEqual(sources.sort())
+      expect(golden.every((candidate) => candidate.institutionName === 'Escola Ipê Amarelo')).toBe(
+        true,
+      )
+      for (let index = 0; index < 13; index++) {
+        queries = 0
+        const started = performance.now()
+        const result = await service.candidates(actor(), target)
+        const elapsed = performance.now() - started
+        expect(result).toEqual(golden)
+        if (index >= 3) {
+          samples.push(elapsed)
+          counts.push(queries)
+        }
+      }
+      samples.sort((a, b) => a - b)
+      console.info(
+        'PROFILE_MERGE_CANDIDATES_SQL_PROFILE',
+        JSON.stringify({
+          profiles: sources.length,
+          returned: golden.length,
+          samples: samples.length,
+          queriesPerSample: counts,
+          p50Ms: samples[4],
+          p95Ms: samples[9],
+          sqlFingerprints: [...statements].sort((a, b) => b[1] - a[1]).slice(0, 5),
+        }),
+      )
+    } finally {
+      options.debug = previous
+    }
+  }, 30_000)
 
   test('H1: a coorte b só junta perfis da mesma conta, pelo dono de S', async () => {
     const { student, target } = await takenPair()
