@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T18:25:14.148096+00:00",
+  "checkedAt": "2026-12-12T18:44:18.562763+00:00",
   "matrixUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz",
   "courses": [
     {
@@ -122,11 +122,11 @@
     ]
   },
   "adminTestDeployment": {
-    "sha": "7c18cd954b1c11dbc6f8b1e8e7d29d27db7c1359",
+    "sha": "bac3dc8e8d60b334667bd3359e97f84a0f833ece",
     "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
     "service": "admin",
     "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82",
-    "id": "046da00a-411c-47b8-a1f2-1625db29db00",
+    "id": "c9fd3f46-a982-4a7b-9343-df9ec554aca1",
     "approvedByUser": true
   },
   "scope": "Cadastro em rascunho para revisão/teste da equipe; sem publicação, matrícula ou progresso de alunos."

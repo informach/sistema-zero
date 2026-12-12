@@ -1,5 +1,9 @@
 # Como ensinar matemática para olimpíadas
 
+<!-- matematica-staging:start -->
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/c0919514-7053-4e4c-94b6-a460c916da58) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/67339587-ff45-4a14-bce8-a5c3a5491144) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+<!-- matematica-staging:end -->
+
 Professores e educadores · Formação adulta
 
 Acompanhamento da preparação; não é curso de aluno.

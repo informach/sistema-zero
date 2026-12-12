@@ -131,8 +131,19 @@ def main():
         assert tokens.count() == 5
         transforms = tokens.evaluate_all('(nodes) => nodes.map(n => n.getAttribute("transform"))')
         assert all(' 50)' in t for t in transforms), transforms
+        page.reload(wait_until='domcontentloaded')
+        page.get_by_role('button', name='Reiniciar teste', exact=True).wait_for(timeout=60000)
+        page.get_by_role('button', name='Reiniciar teste', exact=True).click()
+        page.get_by_text('Minha representação com peças', exact=True).click()
+        board = page.locator('svg[role="group"]').last
+        assert board.locator('g[role="button"]').count() == 0
+        for _ in range(5):
+            page.get_by_role('button', name='Peça redonda', exact=True).click()
+        assert board.locator('g[role="button"]').count() == 5
+        checks.append({'flow': 'reset-pieces-after-reload', 'url': page.url})
         page.set_viewport_size({'width': 390, 'height': 844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        board.scroll_into_view_if_needed()
         page.screenshot(path=str(OUT / 'pecas-mobile.png'))
         page.set_viewport_size({'width': 1440, 'height': 1000})
         checks.append({'flow': 'five-pieces-one-row', 'readyMs': elapsed, 'url': page.url})

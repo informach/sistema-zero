@@ -244,6 +244,12 @@ if (action === 'probe' || action === 'area') {
     save(path, await call({ action, courseId: registered.id, slug: course.slug, ...media }))
     console.log('Capa e apoios anexados: ' + course.slug)
   }
+} else if (action === 'native-audit') {
+  const ids = catalog.libraries.map(
+    (l: any) => read(receipt('imports', importKey(l.files[0]))).libraryId,
+  )
+  save(receipt('operations', 'native-audit'), await call({ action, libraryIds: [...new Set(ids)] }))
+  console.log('Versões atuais das bibliotecas conferidas.')
 } else if (action === 'audit') {
   save(
     receipt('operations', 'audit'),

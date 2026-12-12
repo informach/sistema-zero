@@ -1,5 +1,9 @@
 # Matemática para pensar longe
 
+<!-- matematica-staging:start -->
+**Staging:** [Abrir trilha](https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/95eb0daf-c981-4721-8325-88e42fdce552) · [Curso e aulas](https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/8e945645-046c-4a8e-957a-cf3567edcd22) · [Recibo do cadastro](publicacao-staging.json). Cadastro em rascunho para teste da equipe; vídeos finais em produção.
+<!-- matematica-staging:end -->
+
 Visionário · 15–17 anos
 
 OBMEP 3; Canguru J no 1º–2º anos e S no 3º ano.

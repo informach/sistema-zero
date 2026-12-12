@@ -12,8 +12,8 @@ A interface mantém os tokens do Admin e oferece escolher variante/etapa, ouvir 
 
 ## Plano de execução
 
-- [ ] Implementar os handlers de leitura/conferência com dependência de leitura autorizada; testar recusa de sessão, versão antiga, estado fora do contrato, gabarito enviado pelo cliente e projeção sem solução.
-- [ ] Montar páginas de biblioteca e atividade com os componentes reais de campos interativos, representação e voz; manter estado somente no teste, tratar erros e mudanças de etapa.
-- [ ] Acrescentar links na trilha e no rascunho para abrir o conteúdo correto, sem depender de buscar entre milhares de atividades.
-- [ ] Conferir TypeScript, testes focais e ausência de avaliador privado no bundle; integrar em staging preservando as outras frentes.
-- [ ] Implantar o Admin manualmente, conforme autorização expressa do usuário, e executar as interações de peças, resposta objetiva, laboratório e simulado no ambiente real. Registrar limites e recibos.
+- [x] Implementar os handlers de leitura/conferência com dependência de leitura autorizada; testar recusa de sessão, versão antiga, estado fora do contrato, gabarito enviado pelo cliente e projeção sem solução.
+- [x] Montar páginas de biblioteca e atividade com os componentes reais de campos interativos, representação e voz; manter estado somente no teste, tratar erros e mudanças de etapa.
+- [x] Acrescentar links na trilha e no rascunho para abrir o conteúdo correto, sem depender de buscar entre milhares de atividades.
+- [x] Conferir TypeScript, testes focais e ausência de avaliador privado no bundle; integrar em staging preservando as outras frentes.
+- [x] Implantar o Admin manualmente, conforme autorização expressa do usuário, e executar as interações de peças, resposta objetiva, laboratório e simulado no ambiente real. Registrar limites e recibos.
