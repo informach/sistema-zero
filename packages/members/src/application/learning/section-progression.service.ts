@@ -18,18 +18,18 @@ import {
   type ProjectObjectiveResult,
   ProjectSymbolResolutionError,
   playbackLessonStructure,
+  readStudioProjectExamples,
   requiredProjectChecks,
+  resolveStudioSectionExamples,
   type SectionPendingItem,
   type SectionProgressRecord,
-  readStudioProjectExamples,
-  resolveStudioSectionExamples,
   type SectionProgressView,
   type SectionProjectLiveContext,
   SectionProjectLiveContextSchema,
   type SectionPythonProjectCheck,
+  STUDIO_PROJECT_EXAMPLE_LIMITS,
   sectionCompletionIssues,
   sectionProgressView,
-  STUDIO_PROJECT_EXAMPLE_LIMITS,
   sectionProjectChecksEnvironmentIssue,
   submissionFreshness,
   submissionUpToDateWorkspace,
@@ -98,13 +98,18 @@ export type SectionSettle = 'all' | { before: string }
 
 export class SectionProgressionService {
   constructor(
-    private readonly repository: Pick<LearningRepository, 'getStructure' | 'getSectionProgress' | 'getProgress' | 'saveSectionProgress'>,
+    private readonly repository: Pick<
+      LearningRepository,
+      'getStructure' | 'getSectionProgress' | 'getProgress' | 'saveSectionProgress'
+    >,
     private readonly progress: Pick<ProgressRepository, 'listCompletedLessonIds'>,
     private readonly quizzes: Pick<QuizAttemptRepository, 'summarizeByBlockIds'>,
     private readonly submissions: Pick<StudioSubmissionRepository, 'summarizeByBlockIds'>,
     private readonly clock: () => Date,
     private readonly actions: PlatformActionService,
-    private readonly certificates: { findByUserAndCourse(userId: string, courseId: string): Promise<unknown | null> },
+    private readonly certificates: {
+      findByUserAndCourse(userId: string, courseId: string): Promise<unknown | null>
+    },
     /** Os rascunhos da fase guardados na conta (o "envio em dia"). Sem eles, o critério deixa passar. */
     private readonly drafts?: Pick<CreationsRepository, 'getDraftStates'>,
     /**

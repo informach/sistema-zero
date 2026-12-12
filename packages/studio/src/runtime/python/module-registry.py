@@ -22,6 +22,10 @@ class _StudioModuleIdentityError(RuntimeError):
     pass
 
 
+class _StudioModulePendingError(RuntimeError):
+    pass
+
+
 def _name(value, dotted=False):
     if type(value) is not str or not 1 <= len(value) <= (1024 if dotted else 256):
         raise _StudioModuleIdentityError('O endereço do módulo é inválido.')
@@ -91,9 +95,13 @@ class _RecordedSourceLoader(SourceFileLoader):
             if record is not None:
                 record['failed'] = True
             raise
+        finally:
+            if record is not None:
+                record['initializing'] = False
 
 
 class _StudioModuleRegistry:
+    pending_error = _StudioModulePendingError
     MAX_FILES = 80
     MAX_FILE_BYTES = 1024 * 1024
     MAX_SOURCE_BYTES = 2 * 1024 * 1024
@@ -216,7 +224,8 @@ class _StudioModuleRegistry:
         # Retain the object, not only id(): a removed module's id cannot be reused
         # to impersonate it. Reimported copies and aliases to old copies stay distinct.
         record = {'object': module, 'name': name, 'file': relative,
-                  'sha256': source_sha, 'instance': self.sequence, 'failed': False}
+                  'sha256': source_sha, 'instance': self.sequence, 'failed': False,
+                  'initializing': True}
         self.records[id(module)] = record
         return record
 
@@ -232,6 +241,11 @@ class _StudioModuleRegistry:
     def invalidate_caches(self):
         PathFinder.invalidate_caches()
 
+    def finish_main(self):
+        record = self.records.get(id(self.main))
+        if record is not None:
+            record['initializing'] = False
+
     def find_spec(self, fullname, path=None, target=None):
         spec = PathFinder.find_spec(fullname, path, target)
         if spec is None:
@@ -246,7 +260,7 @@ class _StudioModuleRegistry:
                     spec.loader = _RecordedSourceLoader(loader, self, relative)
         return spec
 
-    def resolve(self, address):
+    def resolve(self, address, require_callable=False):
         if not self.available or not self.installed:
             raise _StudioModuleIdentityError('A identidade dos módulos não está disponível.')
         if type(address) is not dict or set(address) != {'path', 'modules'}:
@@ -271,6 +285,11 @@ class _StudioModuleRegistry:
                 raise _StudioModuleIdentityError('A instância usada pelo programa não pôde ser confirmada.')
             instances.append(record['instance'])
             namespace = types.ModuleType.__getattribute__(current, '__dict__')
+            if record['initializing'] and (part not in namespace or
+                    (require_callable and index == len(path) - 1 and not callable(namespace[part]))):
+                # An import may yield to graphics/input before its definitions.
+                # Retain the request; partial namespaces are not wrong answers.
+                raise _StudioModulePendingError('O módulo ainda está inicializando.')
             if index == len(path) - 1:
                 return part in namespace, namespace.get(part), instances
             if part not in namespace:

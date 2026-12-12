@@ -41,7 +41,8 @@ class Project:
             sys.modules.pop(name, None)
         sys.path[:] = [str((self.root / entrypoint).parent), str(self.root)] + self.path
         self.registry = REGISTRY(str(self.root), self.main, entrypoint, list(files))
-        self.observer = OBSERVER(self.main.__dict__, resolve_module=self.registry.resolve)
+        self.observer = OBSERVER(self.main.__dict__, resolve_module=self.registry.resolve,
+                                 pending_module_error=self.registry.pending_error)
 
     def __enter__(self):
         return self
@@ -60,7 +61,10 @@ class Project:
     def execute(self):
         source = (self.root / self.entrypoint).read_bytes()
         self.registry.record_main(source)
-        exec(compile(source, str(self.root / self.entrypoint), 'exec', dont_inherit=True), self.main.__dict__)
+        try:
+            exec(compile(source, str(self.root / self.entrypoint), 'exec', dont_inherit=True), self.main.__dict__)
+        finally:
+            self.registry.finish_main()
 
     def witness(self, name='__main__', file=None):
         file = file or self.entrypoint
@@ -80,6 +84,70 @@ class Project:
 
 
 class ModuleRegistryTests(unittest.TestCase):
+    def test_checkpoint_retries_partial_import_without_reexecuting_or_publishing_absence(self):
+        source = ('import qa_hook\ndesenhar = None\nqa_hook.checkpoint()\n'
+                  'def desenhar(a, b):\n    qa_hook.calls += 1\n    return a + b\n')
+        with Project({'src/main.py': 'import helper', 'src/helper.py': source}) as p:
+            hook = types.ModuleType('qa_hook')
+            hook.calls = 0
+            sys.modules['qa_hook'] = hook
+            probe = {'id': 'calculo', 'type': 'projectFunctionReturns',
+                     'address': p.address(['desenhar'], [p.witness('helper', 'src/helper.py')]),
+                     'args': [[2, 3]]}
+            pending = [json.dumps(probe)]
+            published = []
+
+            def publish(raw):
+                published.append(json.loads(raw))
+                pending.clear()
+
+            p.observer._requested = lambda: pending[0] if pending else ''
+            p.observer._publish = publish
+            hook.checkpoint = p.observer.checkpoint
+            p.execute()
+            self.assertEqual(published, [])
+            self.assertEqual(hook.calls, 0)
+            p.observer.checkpoint()
+            p.observer.checkpoint()
+            self.assertEqual([case['value'] for case in published[0]['cases']], [5])
+            self.assertEqual(len(published), 1)
+            self.assertEqual(hook.calls, 1)
+
+    def test_main_defers_absence_but_observes_available_function_before_program_ends(self):
+        source = ('import qa_hook\nqa_hook.before()\n'
+                  'def calcular(a, b): return a + b\nqa_hook.after()')
+        with Project({'src/main.py': source}) as p:
+            hook = types.ModuleType('qa_hook')
+            sys.modules['qa_hook'] = hook
+
+            def before():
+                with self.assertRaises(p.registry.pending_error):
+                    p.function(['calcular'])
+
+            results = []
+            hook.before = before
+            hook.after = lambda: results.append(p.function(['calcular']))
+            p.execute()
+            self.assertEqual([case['value'] for case in results[0]['cases']], [5, 0])
+            self.assertTrue(p.function(['ausente'])['missing'])
+
+    def test_completed_import_proves_missing_or_noncallable_without_deferral(self):
+        with Project({'src/main.py': 'import helper', 'src/helper.py': 'calcular = None'}) as p:
+            p.execute()
+            for name in ('calcular', 'ausente'):
+                self.assertTrue(p.function([name], [p.witness('helper', 'src/helper.py')])['missing'])
+
+    def test_checkpoint_does_not_hide_module_identity_errors(self):
+        with Project({'src/main.py': 'value = 1'}) as p:
+            p.execute()
+            address = p.address(['value'])
+            address['modules'][0]['sha256'] = '0' * 64
+            p.observer._requested = lambda: json.dumps({'type': 'projectValue', 'address': address})
+            p.observer._publish = lambda _: self.fail('Untrusted observation published')
+            with self.assertRaises(RuntimeError):
+                p.observer.checkpoint()
+            self.assertFalse(p.observer._observing)
+
     def test_missing_member_during_import_is_pending_not_absent(self):
         with Project({'src/main.py': 'import helper', 'src/helper.py':
                       'import qa_hook\nqa_hook.checkpoint()\ndef desenhar(a, b): return a + b\n'}) as p:
