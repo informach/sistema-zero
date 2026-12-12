@@ -128,7 +128,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('classificação da dependência da co
     }
     const prepared = await admission.prepare(current.source, [profileId])
     expect(factualReads).toBe(1)
-    expect(prepared.allocation(current.source, profileId, current.familyId)).toEqual({
+    expect(prepared.allocation(current.source, profileId, current.familyId, 0)).toEqual({
       familyDependentUntil: new Date('2027-12-10T03:00:00.000Z'),
       familyDependencyAgeVersion: 3,
     })

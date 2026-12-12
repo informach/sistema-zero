@@ -15,6 +15,7 @@ import { ProfileCapacityService } from '../../src/application/kids-journey/profi
 import { FamilyDependencyAdmission } from '../../src/application/profile-admission/family-dependency-admission'
 import { FamilyProfileAllocationsService } from '../../src/application/profile-admission/family-profile-allocations.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
+import type { AccessSelection } from '../../src/domain/access-rights/access-facts'
 import {
   FamilyDependencyUnavailableError,
   FamilyDependentIneligibleError,
@@ -831,6 +832,45 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         profileId,
       })
       expect(await inbox.settle(window(), 100)).toBe(1)
+    })
+
+    test('a revisão maior de um perfil não bloqueia o encerramento factual de outro perfil da mesma fonte', async () => {
+      const fixture = await seed('purchase', PURCHASE_FULFILLMENT_POLICY, ['read', 'start'], 2)
+      const high = randomUUID(),
+        other = randomUUID()
+      const cut = base + 86400000
+      let age = 9
+      const current = admission(fixture, {
+        ageVersion: () => age,
+        until: (id) => (id === high ? cutoff : new Date(cut).toISOString()),
+      })
+      const firstId = randomUUID(),
+        secondId = randomUUID()
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId: firstId,
+        source: fixture.source,
+        profileId: high,
+      })
+      age = 7
+      await current.service.allocate({
+        operationId: randomUUID(),
+        allocationId: secondId,
+        source: fixture.source,
+        profileId: other,
+      })
+      now = cut + 1
+      expect(
+        await new DrizzleFamilyDependencyReconciliationRepository(db()).reconcile(
+          fixture.source,
+          await current.dependency.prepareExisting(fixture.source),
+        ),
+      ).toBe(1)
+      expect((await allocation(firstId))?.state).toBe('active')
+      expect(await allocation(secondId)).toMatchObject({
+        state: 'ended',
+        familyDependencyAgeVersion: 7,
+      })
     })
 
     test('fato desconhecido ou de outra família reverte a vaga e seu recibo', async () => {

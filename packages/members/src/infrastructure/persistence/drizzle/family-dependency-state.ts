@@ -1,4 +1,4 @@
-import { type SQLWrapper, sql } from 'drizzle-orm'
+import { Column, is, type SQLWrapper, sql } from 'drizzle-orm'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../../domain/commerce/purchase-delivery'
 import {
   accessGrantSources,
@@ -9,14 +9,19 @@ import {
 
 /** A lower bound only: neither historical versions nor a queue hint can grant a license. */
 export function familyDependencyRevisionFloorSql(profileId: SQLWrapper) {
+  // Drizzle strips Column qualifiers in single-table projections. Keep the outer identity
+  // qualified so the correlated history filter cannot bind to its own inner profile_id.
+  const target = is(profileId, Column)
+    ? sql`${profileId.table}.${sql.identifier(profileId.name)}`
+    : profileId
   return sql<number>`(select greatest(
     coalesce(max(dependency_history.family_dependency_age_version),0),
     coalesce(max(dependency_history.family_dependency_processed_hint_version),0),
     coalesce((select dependency_revision.profile_age_version
       from ${familyDependencyDirtyProfiles} dependency_revision
-      where dependency_revision.profile_id=${profileId}),0))
+      where dependency_revision.profile_id=${target}),0))
     from ${profileAllocations} dependency_history
-    where dependency_history.profile_id=${profileId})`
+    where dependency_history.profile_id=${target})`
 }
 
 /** Static invariants must remain visible to PostgreSQL when it plans bound queries generically. */

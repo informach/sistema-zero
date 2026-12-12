@@ -35,3 +35,17 @@ alocações ativas e100 registros encerrados do perfil alvo. Mantém10 amostras
 sequenciais e EXPLAIN ANALYZE/BUFFERS e GENERIC_PLAN; exporta só métricas, aliases
 e índices. A resposta Auth dessa medição é sintética: o tempo da rede/Auth não
 está incluído e não representa um percentil de carga de staging.
+
+A primeira rodada06cc91b068 encontrou uma diferença do construtor SQL: em um
+SELECT de uma única tabela, o Drizzle removia a qualificação do Column recebido
+pela subconsulta. Assim, o filtro do histórico podia se referir ao seu próprio
+profile_id e calcular o limite de outros perfis. A função compartilhada agora
+preserva a tabela e o nome da coluna como identificadores SQL. A geração local,
+sem abrir conexão, confirmou a qualificação nos dois filtros; uma prova SQL
+adicional verifica versões9 e7 de dois perfis na mesma fonte sem contaminação.
+Também corrigidos os dois imports/chamadas apontados pelo compilador remoto.
+
+O PostgreSQL real de staging foi relido:18.7, server_version_num180007,
+Authb3 em12/12 às02:11:38UTC. A bateria Members já executava PostgreSQL18.
+A cadeia Auth agora também roda em matriz16/18, incluindo o migrador online.
+O relatório de desempenho passa a registrar a versão observada no próprio banco.

@@ -117,6 +117,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('planos reais da fila financeira com v
       at,
     )
     const sql = database.connection.sql
+    const [engine] = await sql<
+      { version: string }[]
+    >`select current_setting('server_version') as version`
+    if (!engine?.version) throw new Error('Missing measured PostgreSQL version')
     // Synthetic allocation population only. This does not impersonate an Auth age fact.
     await sql`insert into members.profile_allocations
       (id,source_kind,source_id,beneficiary_kind,beneficiary_id,profile_id,version,state,starts_at)
@@ -236,6 +240,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('planos reais da fila financeira com v
       JSON.stringify(
         {
           sha: process.env.GITHUB_SHA ?? null,
+          postgresVersion: engine.version,
           population: volume + 1 + history,
           activePopulation: volume + 1,
           targetHistory: history,
