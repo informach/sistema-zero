@@ -10,6 +10,7 @@ import {
 } from '@sistemazero/helpdesk-contracts/protected-reports'
 import { eq, sql } from 'drizzle-orm'
 import { ProtectedHubReportUnavailableError } from '../../src/domain/protected-report-errors'
+import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import {
   portalNotificationOutbox,
   protectedHubReports,
@@ -143,6 +144,40 @@ describe.skipIf(!helpdeskTestDatabaseUrl)('denúncia Hub no canal protegido', ()
     }
     expect(calls).toBe(reads)
     expect((await report(command, headers())).status).toBe(409)
+  })
+  test('a exclusão do perfil contabiliza o relato histórico do titular adulto e o conserva com contato próprio', async () => {
+    const profileId = randomUUID(),
+      command = body()
+    expect(
+      await report(command, { ...headers(), [OWNED_LEARNING_PROFILE_HEADER]: profileId }),
+    ).toEqual({ status: 201, body: { received: true } })
+    const at = Date.parse('2027-03-01T12:00:00.000Z'),
+      repository = new DrizzleLearnerRemovalPeerRepository(app.db, () => new Date(at)),
+      request = {
+        purpose: 'learner_removal_peer_v1' as const,
+        namespace: 'helpdesk' as const,
+        operationId: randomUUID(),
+        target: { kind: 'learner_profile' as const, profileId },
+        expectedPurposeHash: 'a'.repeat(64),
+      },
+      // Somente SQL do par: propósito e janela sintéticos explícitos, sem alegação de Auth real.
+      window = { validUntil: at + 2000, assertCurrent: () => at },
+      receipt = await repository.purge(request, window)
+    expect(receipt).toMatchObject({ deleted: {}, held: { safety_reports: 1 } })
+    expect(await repository.purge(request, window)).toEqual(receipt)
+    const [record] = await app.db
+      .select()
+      .from(protectedHubReports)
+      .where(eq(protectedHubReports.operationId, command.operationId))
+    if (!record) throw new Error('Evidência retida ausente.')
+    expect(record.evidence.reporter.subjectId).toBe(profileId)
+    expect(record.requesterId).toBe(adult)
+    const [ticket] = await app.db.select().from(tickets).where(eq(tickets.id, record.ticketId))
+    expect(ticket).toMatchObject({
+      requesterAccountId: adult,
+      requesterKind: 'adult_account',
+      protection: 'protected',
+    })
   })
   test('primeiro commit já afasta autor adulto de lista, detalhe, IA, notas e estatísticas', async () => {
     const command = body(),
