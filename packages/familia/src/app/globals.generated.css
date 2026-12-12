@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 14faaae5148b2ba25855179dde5fddaa8a0cdba90fde4a02cdbbc33e958c498e
+ * Fontes SHA-256: da9699ddb011e0fde83e19ebf050a3fb1129f8ce45571e10f434a77311cd37b1
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -103,6 +103,13 @@
 :root:where(:not(:has(.sz-lesson-ui))):has(.sz-lesson-ui),
 :root:has(.sz-lesson-ui) :where(.sz-community-chrome) {
   --sz-community-rem: 1.125rem;
+}
+
+/* "Texto maior" (Realizador, 12/12/2026): o botão da aula e "Como prefiro usar", em Conta, marcam o
+   <html>; as letras de toda a plataforma crescem junto. */
+html:where(:not(:has(.sz-lesson-ui)))[data-sz-texto-maior="true"],
+html[data-sz-texto-maior="true"] :where(.sz-community-chrome) {
+  font-size: 112.5%;
 }
 
 /* ============================================================
@@ -4195,4 +4202,27 @@ body:where(:has(.sz-lesson-ui))[data-print="game-card"] .game-card-print * {
     height: fit-content;
     max-width: 26rem;
   }
+}
+
+/* ============================================================
+   A AULA DO FAMÍLIA NO REALIZADOR (redesenho de 12/12/2026)
+   O adulto deixa o tema infantil: chão branco, degrau no tom da linha e títulos em Nunito 800,
+   como a aula do Realizador no Kids (`community-kids/src/app/realizador.css`). Só vale com
+   `data-sz-system="familia"` e `data-band="realizador"` no <html>: o Kids e a Escola não mudam.
+   ============================================================ */
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] {
+  --pen-chao: var(--sz-community-card);
+  --pen-chao-alt: var(--sz-community-surface-2);
+  --pen-degrau-cartao: var(--sz-community-line);
+}
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] body {
+  --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] .sz-display {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+/* "Texto maior" na aula do adulto (o botão da aula e "Como prefiro usar", em Conta). */
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-sz-texto-maior="true"] {
+  font-size: 112.5%;
 }

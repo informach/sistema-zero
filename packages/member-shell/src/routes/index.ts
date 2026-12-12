@@ -3,6 +3,7 @@ import { EXIT_REASONS, type ExitReason } from '@sistemazero/core/business-metric
 import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { PutCourseNextStepBodySchema } from '@sistemazero/core/learning-identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { StudentTestRunInputSchema } from '@sistemazero/core/studio/student-test-runs'
 import { isUsageTabId } from '@sistemazero/core/usage-time'
@@ -1125,6 +1126,37 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /**
+   * O próximo passo do adulto num curso (redesenho do Família, 12/12/2026): "Parar e anotar onde
+   * parei" e "Leve uma ideia para casa". O members decide quem anota (só a conta adulta).
+   */
+  const courseNextStep = {
+    GET: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const { slug } = await ctx.params
+      const { status, body } = await members.getCourseNextStep(slug)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+    PUT: async (req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const parsed = PutCourseNextStepBodySchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Revise a frase do próximo passo.' } },
+          { status: 400 },
+        )
+      const { status, body } = await members.putCourseNextStep(slug, parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
+
   /** Única mutação do player: marca a aula como concluída (idempotente no members). */
   const lessonComplete = {
     POST: async (req: Request, ctx: { params: Promise<{ lessonId: string }> }) => {
@@ -2214,6 +2246,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     courseRating,
     savedCourses,
     savedCourse,
+    courseNextStep,
     lessonComplete,
     gamificationMe,
     gamificationRanking,

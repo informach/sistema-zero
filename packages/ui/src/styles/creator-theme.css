@@ -2576,3 +2576,26 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     max-width: 26rem;
   }
 }
+
+/* ============================================================
+   A AULA DO FAMÍLIA NO REALIZADOR (redesenho de 12/12/2026)
+   O adulto deixa o tema infantil: chão branco, degrau no tom da linha e títulos em Nunito 800,
+   como a aula do Realizador no Kids (`community-kids/src/app/realizador.css`). Só vale com
+   `data-sz-system="familia"` e `data-band="realizador"` no <html>: o Kids e a Escola não mudam.
+   ============================================================ */
+html[data-sz-system="familia"][data-band="realizador"] {
+  --pen-chao: var(--sz-community-card);
+  --pen-chao-alt: var(--sz-community-surface-2);
+  --pen-degrau-cartao: var(--sz-community-line);
+}
+html[data-sz-system="familia"][data-band="realizador"] body {
+  --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+html[data-sz-system="familia"][data-band="realizador"] .sz-display {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+/* "Texto maior" na aula do adulto (o botão da aula e "Como prefiro usar", em Conta). */
+html[data-sz-system="familia"][data-sz-texto-maior="true"] {
+  font-size: 112.5%;
+}

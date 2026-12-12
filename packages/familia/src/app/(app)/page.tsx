@@ -27,6 +27,7 @@ import { type LearnCourse, nextTrackCourse, savedShelf } from '@/lib/learn-shelv
 import { listFamilyGrantsReadonly } from '@/server/family-access'
 import { readFamilyChildren } from '@/server/family-children'
 import {
+  getCourseNextStepReadonly,
   getMyCourse,
   getProfileAllowanceReadonly,
   getTeacherThreadsUnreadReadonly,
@@ -75,6 +76,11 @@ export default async function HomePage() {
   const nextCourse = nextTrackCourse(tracks, myCourses)
   const detail = nextCourse ? await getMyCourse(nextCourse.courseSlug).catch(() => null) : null
   const course = studyCourseOf(detail?.status === 200 ? detail.body : null)
+  // O próximo passo anotado ao parar ou no fim da aula (Realizador): melhor esforço.
+  const nextStepRead = course
+    ? await getCourseNextStepReadonly(course.slug).catch(() => null)
+    : null
+  const nextStep = nextStepRead?.status === 200 ? (nextStepRead.body?.nextStep?.text ?? null) : null
   const candidate = course ? nextLessonOf(course) : null
   // Curso cujas aulas já estão todas feitas não tem aula para continuar: o cartão sai.
   const next = candidate && !candidate.lesson.completed ? candidate : null
@@ -144,7 +150,7 @@ export default async function HomePage() {
 
   const continuar =
     next && course ? (
-      <ContinueCard course={course} next={next} />
+      <ContinueCard course={course} next={next} nextStep={nextStep} />
     ) : nextCourse && !course ? (
       // O detalhe do curso não veio: o "continuar" sai dos dados da lista, como antes.
       <section className="sz-card flex flex-col gap-3 p-5">

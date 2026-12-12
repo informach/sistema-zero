@@ -1835,6 +1835,29 @@ export const learningSavedCourses = members.table(
   ],
 )
 
+/**
+ * O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador, 12/12/2026):
+ * a frase curta que a própria conta anota ao parar a aula ou no fim dela, para retomar depois de
+ * uma pausa. Só a conta adulta, uma linha por curso; anotar de novo troca a frase. Privada.
+ */
+export const adultCourseNextSteps = members.table(
+  'adult_course_next_steps',
+  {
+    accountId: uuid('account_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    lessonId: uuid('lesson_id'),
+    text: varchar('text', { length: 280 }).notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.accountId, t.courseId] }),
+    check('adult_course_next_steps_text_ck', sql`char_length(btrim(${t.text})) between 1 and 280`),
+  ],
+)
+
 // ── Gamificação (XP/streak/badges — fatia 06/2026, vitrine v1 = kids) ───────
 export const xpSourceTypeEnum = members.enum('xp_source_type', [
   'lesson_complete',

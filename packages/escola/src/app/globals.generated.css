@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 4835709d03df86e109c5b8d16a1034bd40d407439ddeb3e7df7dec8df5646b54
+ * Fontes SHA-256: 1e8ed892d38a05f78d3fa127556fe639ebf5bd15400261f0100a06aca2da75ba
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -3892,4 +3892,27 @@ body:where(:has(.sz-lesson-ui))[data-print="game-card"] .game-card-print * {
     height: fit-content;
     max-width: 26rem;
   }
+}
+
+/* ============================================================
+   A AULA DO FAMÍLIA NO REALIZADOR (redesenho de 12/12/2026)
+   O adulto deixa o tema infantil: chão branco, degrau no tom da linha e títulos em Nunito 800,
+   como a aula do Realizador no Kids (`community-kids/src/app/realizador.css`). Só vale com
+   `data-sz-system="familia"` e `data-band="realizador"` no <html>: o Kids e a Escola não mudam.
+   ============================================================ */
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] {
+  --pen-chao: var(--sz-community-card);
+  --pen-chao-alt: var(--sz-community-surface-2);
+  --pen-degrau-cartao: var(--sz-community-line);
+}
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] body {
+  --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] .sz-display {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+/* "Texto maior" na aula do adulto (o botão da aula e "Como prefiro usar", em Conta). */
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-sz-texto-maior="true"] {
+  font-size: 112.5%;
 }

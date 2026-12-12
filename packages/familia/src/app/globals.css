@@ -101,6 +101,12 @@
   --sz-community-rem: 1.125rem;
 }
 
+/* "Texto maior" (Realizador, 12/12/2026): o botão da aula e "Como prefiro usar", em Conta, marcam o
+   <html>; as letras de toda a plataforma crescem junto. */
+html[data-sz-texto-maior="true"] {
+  font-size: 112.5%;
+}
+
 /* ============================================================
    SISTEMA ZERO — TEMA PADRÃO
    A paleta do Pen (`esboço plataforma.pen`, 11/09/2026) com o verde de destaque do adulto.

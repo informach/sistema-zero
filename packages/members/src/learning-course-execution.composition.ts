@@ -1,6 +1,7 @@
 import type { CheckAccessService } from './application/access/check-access.service'
 import type { AccessDecisionService } from './application/access-rights/access-decision.service'
 import type { KidsProfileRegistry } from './application/gamification/get-gamification.service'
+import { AdultCourseNextStepService } from './application/learning/adult-course-next-step.service'
 import { LearnerCertificateService } from './application/learning/learner-certificate.service'
 import { LearnerCertificateNameService } from './application/learning/learner-certificate-name.service'
 import { LearnerContentDownloadService } from './application/learning/learner-content-download.service'
@@ -22,6 +23,7 @@ import type { LearnerCertificateIdentityAuthority } from './domain/ports/learner
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
+import { DrizzleAdultCourseNextStepRepository } from './infrastructure/persistence/drizzle/adult-course-next-step.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLearningActivityRepository } from './infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningCertificateRepository } from './infrastructure/persistence/drizzle/learning-certificate.repository'
@@ -99,6 +101,12 @@ export function createLearningCourseExecution(input: {
       own,
       courses: input.courses,
       saved: new DrizzleLearningSavedCourseRepository(db, clock),
+    }),
+    // O próximo passo do adulto (redesenho do Família pelo perfil Realizador, 12/12/2026).
+    nextStep: new AdultCourseNextStepService({
+      own,
+      courses: input.courses,
+      steps: new DrizzleAdultCourseNextStepRepository(db, clock),
     }),
     certificates: new LearnerCertificateService({
       own,

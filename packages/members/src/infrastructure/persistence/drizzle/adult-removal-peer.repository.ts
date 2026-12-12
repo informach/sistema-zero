@@ -32,6 +32,7 @@ import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityGuardianDemoRevisions,
   activityGuardianDemos,
+  adultCourseNextSteps,
   adultJourneyGrants,
   adultJourneyReached,
   adultProfiles,
@@ -270,6 +271,12 @@ const DELETE_STEPS: Step[] = [
         eq(learningSavedCourses.subjectId, a),
         eq(learningSavedCourses.creatorAccountSnapshotId, a),
       ),
+  },
+  // O próximo passo do adulto (Realizador, 12/12/2026): só a conta adulta, por curso.
+  {
+    key: 'adult_course_next_steps',
+    table: adultCourseNextSteps,
+    where: (a) => eq(adultCourseNextSteps.accountId, a),
   },
   // "Experimentar como adulto": a demonstração é só do adulto (as revisões antes, pela FK).
   {
