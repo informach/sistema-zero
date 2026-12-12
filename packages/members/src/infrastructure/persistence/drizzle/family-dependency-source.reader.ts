@@ -7,9 +7,9 @@ import type {
 } from '../../../domain/ports/family-dependency-facts.port'
 import { sourceKey } from './access-source-ledger'
 import { setAccessSqlBudget } from './access-sql-budget'
-import { familyDependentSourcePredicate } from './family-dependency-state'
 import type { Database } from './db'
-import { accessGrantSources, profileAllocations, familyDependencyDirtyProfiles } from './schema'
+import { familyDependentSourcePredicate } from './family-dependency-state'
+import { accessGrantSources, familyDependencyDirtyProfiles, profileAllocations } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
 /** Mesma classificação na pré-leitura e, sob a trava da fonte, na seleção comercial. */

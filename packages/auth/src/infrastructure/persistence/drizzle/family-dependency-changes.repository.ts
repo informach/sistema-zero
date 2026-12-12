@@ -7,10 +7,10 @@ import {
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   FAMILY_DEPENDENCY_CHANGES_LEASE_MS,
-  FamilyDependencyChangesClaimRequestSchema,
-  FamilyDependencyChangesClaimResponseSchema,
   FamilyDependencyChangesAckRequestSchema,
   FamilyDependencyChangesAckResponseSchema,
+  FamilyDependencyChangesClaimRequestSchema,
+  FamilyDependencyChangesClaimResponseSchema,
 } from '@sistemazero/core/family-continuity'
 import { and, eq, gt, or, sql } from 'drizzle-orm'
 import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'

@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import {
-  FAMILY_DEPENDENCY_CHANGES_LEASE_MS,
   FAMILY_DEPENDENCY_CHANGES_CLAIM_PATH,
-  FamilyDependencyChangesClaimResponseSchema,
+  FAMILY_DEPENDENCY_CHANGES_LEASE_MS,
   type FamilyDependencyChangeClaim,
+  FamilyDependencyChangesClaimResponseSchema,
 } from '@sistemazero/core/family-continuity'
 import { eq, sql } from 'drizzle-orm'
 import { Elysia } from 'elysia'
@@ -14,10 +14,10 @@ import {
   familyDependencyChanges,
   profiles,
 } from '../../src/infrastructure/persistence/drizzle/schema'
-import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { familyDependencyChangesRoutes } from '../../src/interfaces/http/routes/family-dependency-changes.routes'
 import { silentLogger } from '../fakes/in-memory'
+import { familyShowcaseAuthFixture } from '../support/family-showcase-v2-fixture'
 
 const url = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 if (process.env.FAMILY_IDENTITY_TEST_REQUIRED === '1' && !url)

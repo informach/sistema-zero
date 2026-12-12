@@ -1,10 +1,10 @@
 import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
 import type {
   FamilyDependencyChangeClaim,
-  FamilyDependencyChangesClaimRequest,
-  FamilyDependencyChangesClaimResponse,
   FamilyDependencyChangesAckRequest,
   FamilyDependencyChangesAckResponse,
+  FamilyDependencyChangesClaimRequest,
+  FamilyDependencyChangesClaimResponse,
 } from '@sistemazero/core/family-continuity'
 import type { FamilyDependencySource } from './family-dependency-facts.port'
 

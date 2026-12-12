@@ -2,26 +2,26 @@
  * Only transport is in-process; no synthetic Auth fact frames and no external payment charge. */
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { GrantSource, AccessGrant, ResourceRef } from '@sistemazero/core/access-rights'
+import type { AccessGrant, GrantSource, ResourceRef } from '@sistemazero/core/access-rights'
 import {
   FAMILY_DEPENDENCY_CHANGES_ACK_PATH,
-  FamilyDependencyChangesAckRequestSchema,
   FAMILY_DEPENDENCY_CHANGES_LEASE_MS,
+  FamilyDependencyChangesAckRequestSchema,
 } from '@sistemazero/core/family-continuity'
 import { eq, inArray } from 'drizzle-orm'
 import { Elysia } from 'elysia'
-import { familyShowcaseAuthFixture } from '../../../auth/tests/support/family-showcase-v2-fixture'
-import { silentLogger } from '../../../auth/tests/fakes/in-memory'
-import { DrizzleFamilyDependencyFactsRepository } from '../../../auth/src/infrastructure/persistence/drizzle/family-dependency-facts.repository'
 import { DrizzleFamilyDependencyChangesRepository } from '../../../auth/src/infrastructure/persistence/drizzle/family-dependency-changes.repository'
+import { DrizzleFamilyDependencyFactsRepository } from '../../../auth/src/infrastructure/persistence/drizzle/family-dependency-facts.repository'
 import { persistProfileDetails } from '../../../auth/src/infrastructure/persistence/drizzle/profile-details-state'
 import {
   profiles as authProfiles,
   familyDependencyChanges,
 } from '../../../auth/src/infrastructure/persistence/drizzle/schema'
 import { buildErrorResponse } from '../../../auth/src/interfaces/http/error-handler'
-import { familyDependencyFactsRoutes } from '../../../auth/src/interfaces/http/routes/family-dependency-facts.routes'
 import { familyDependencyChangesRoutes } from '../../../auth/src/interfaces/http/routes/family-dependency-changes.routes'
+import { familyDependencyFactsRoutes } from '../../../auth/src/interfaces/http/routes/family-dependency-facts.routes'
+import { silentLogger } from '../../../auth/tests/fakes/in-memory'
+import { familyShowcaseAuthFixture } from '../../../auth/tests/support/family-showcase-v2-fixture'
 import { AllocateAccessProfileService } from '../../src/application/access-rights/allocate-access-profile.service'
 import { CurrentFamilyDependencyService } from '../../src/application/access-rights/current-family-dependency.service'
 import { FamilyDependencyReconciliationService } from '../../src/application/access-rights/family-dependency-reconciliation.service'
@@ -29,13 +29,13 @@ import { FamilyDependencyAdmission } from '../../src/application/profile-admissi
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import type { AccessSelection } from '../../src/domain/access-rights/access-facts'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
-import { createFamilyDependencyFactsHttpGateway } from '../../src/infrastructure/gateways/family-dependency-facts-http.gateway'
 import { createFamilyDependencyChangesHttpGateway } from '../../src/infrastructure/gateways/family-dependency-changes-http.gateway'
+import { createFamilyDependencyFactsHttpGateway } from '../../src/infrastructure/gateways/family-dependency-facts-http.gateway'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
-import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
+import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyDependencyChangesInbox } from '../../src/infrastructure/persistence/drizzle/family-dependency-changes.inbox'
 import { DrizzleFamilyDependencyReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
-import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
 import {
   familyDependencyDirtyProfiles,
   profileAllocations,

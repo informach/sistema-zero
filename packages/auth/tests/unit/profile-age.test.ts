@@ -85,6 +85,19 @@ describe('data de nascimento obrigatória (23/10/2026)', () => {
     expect(profile.birthDate).toBe('2016-06-01')
   })
 
+  test('corrigir a idade real para 25 ou mais preserva o perfil sem admitir novo cadastro', () => {
+    const profile = createProfile('2016-05-10')
+    const id = profile.id
+    profile.setBirthDate('1998-06-01', NOW)
+    expect(profile.birthDate).toBe('1998-06-01')
+    expect(profile.id).toBe(id)
+    expect(() => createProfile('1998-06-01')).toThrow('Novos alunos podem entrar no Kids')
+    for (const value of ['2026-02-30', '2026-08-16', 'invalida']) {
+      expect(() => profile.setBirthDate(value, NOW)).toThrow()
+      expect(profile.birthDate).toBe('1998-06-01')
+    }
+  })
+
   test('só o perfil-padrão legado nasce sem data, e a família informa depois', () => {
     const legacy = ProfileAggregate.create({ ...base(), allowMissingBirthDate: true })
     expect(legacy.birthDate).toBeNull()
@@ -108,7 +121,7 @@ describe('admissão e continuidade do Realizador no Kids', () => {
     )
     expect(() => createProfile('2001-08-16', new Date('2026-08-16T03:00:00Z'))).toThrow()
   })
-  test('perfil que completou 25 mantém a data e o acesso existente', () => {
+  test('perfil que completou 25 mantém a data histórica ao reenviá-la', () => {
     const profile = createProfile('2002-08-15')
     expect(() => profile.setBirthDate('2002-08-15', new Date('2027-08-15T12:00:00Z'))).not.toThrow()
     expect(profile.birthDate).toBe('2002-08-15')

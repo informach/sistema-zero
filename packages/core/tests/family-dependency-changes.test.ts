@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
-  FamilyDependencyChangesClaimRequestSchema,
-  FamilyDependencyChangesClaimResponseSchema,
   FamilyDependencyChangesAckRequestSchema,
   FamilyDependencyChangesAckResponseSchema,
+  FamilyDependencyChangesClaimRequestSchema,
+  FamilyDependencyChangesClaimResponseSchema,
 } from '../src/family-continuity'
 
 function fixture() {

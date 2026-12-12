@@ -1,10 +1,10 @@
 import {
-  FAMILY_DEPENDENCY_CHANGES_CLAIM_PATH,
   FAMILY_DEPENDENCY_CHANGES_ACK_PATH,
-  FamilyDependencyChangesClaimRequestSchema,
-  FamilyDependencyChangesClaimResponseSchema,
+  FAMILY_DEPENDENCY_CHANGES_CLAIM_PATH,
   FamilyDependencyChangesAckRequestSchema,
   FamilyDependencyChangesAckResponseSchema,
+  FamilyDependencyChangesClaimRequestSchema,
+  FamilyDependencyChangesClaimResponseSchema,
 } from '@sistemazero/core/family-continuity'
 import type { FamilyDependencyChangesSource } from '../../domain/ports/family-dependency-changes.port'
 import {

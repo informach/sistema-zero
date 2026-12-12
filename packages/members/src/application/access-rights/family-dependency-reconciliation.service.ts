@@ -1,18 +1,18 @@
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
 import {
-  FamilyDependencyChangesClaimResponseSchema,
+  type FamilyDependencyChangesAckRequest,
   FamilyDependencyChangesAckResponseSchema,
   type FamilyDependencyChangesClaimRequest,
-  type FamilyDependencyChangesAckRequest,
+  FamilyDependencyChangesClaimResponseSchema,
 } from '@sistemazero/core/family-continuity'
 import type { Logger } from '@sistemazero/core/logging'
 import { FamilyDependencyUnavailableError } from '../../domain/access-rights/family-dependency.errors'
-import type { FamilyDependencyReconciliationRepository } from '../../domain/ports/family-dependency-reconciliation.port'
 import type {
-  FamilyDependencyChangesSource,
   FamilyDependencyChangesInbox,
+  FamilyDependencyChangesSource,
   FamilyDependencyPriority,
 } from '../../domain/ports/family-dependency-changes.port'
+import type { FamilyDependencyReconciliationRepository } from '../../domain/ports/family-dependency-reconciliation.port'
 import { canonicalJson } from '../../domain/shared/stable-json'
 import type { FamilyDependencyAdmission } from '../profile-admission/family-dependency-admission'
 

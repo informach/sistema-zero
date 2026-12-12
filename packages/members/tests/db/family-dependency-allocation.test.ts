@@ -3,8 +3,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test
 import { randomUUID } from 'node:crypto'
 import type { AccessAction, GrantSource } from '@sistemazero/core/access-rights'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
-import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
 import { createAuthorityWindow } from '@sistemazero/core/contracts'
+import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
 import { createLogger } from '@sistemazero/core/logging'
 import { eq, sql } from 'drizzle-orm'
 import { AllocateAccessProfileService } from '../../src/application/access-rights/allocate-access-profile.service'
@@ -15,7 +15,6 @@ import { ProfileCapacityService } from '../../src/application/kids-journey/profi
 import { FamilyDependencyAdmission } from '../../src/application/profile-admission/family-dependency-admission'
 import { FamilyProfileAllocationsService } from '../../src/application/profile-admission/family-profile-allocations.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
-import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import {
   FamilyDependencyUnavailableError,
   FamilyDependentIneligibleError,
@@ -24,13 +23,14 @@ import {
   PURCHASE_FULFILLMENT_POLICY,
   purchaseSourceId,
 } from '../../src/domain/commerce/purchase-delivery'
+import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import type { FamilyDependencyFactsReader } from '../../src/domain/ports/family-dependency-facts.port'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAccessRightsOperationsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights-operations.repository'
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
-import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
-import { DrizzleFamilyDependencyReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
 import { DrizzleFamilyDependencyChangesInbox } from '../../src/infrastructure/persistence/drizzle/family-dependency-changes.inbox'
+import { DrizzleFamilyDependencyReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
+import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/persistence/drizzle/family-dependency-source.reader'
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
@@ -38,11 +38,11 @@ import { readProfileLicenseEvidenceOn } from '../../src/infrastructure/persisten
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import {
   accessRightsOperations,
-  profileAllocations,
   familyDependencyDirtyProfiles,
+  profileAllocations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
-import { purchasedComponentFixture } from '../support/purchased-component.fixture'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
+import { purchasedComponentFixture } from '../support/purchased-component.fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const base = Date.parse('2026-12-10T12:00:00.000Z')

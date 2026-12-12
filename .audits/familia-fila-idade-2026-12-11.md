@@ -4,6 +4,17 @@ Não implantado. Produtor Auth e consumidor Members candidatos; não fecha F08.
 
 ## Atualização do consumidor — qualificação remota pendente
 
+794587dca4/QA48905511211: 12 jobs passaram; Members passou126 testes e falhou
+apenas na nova integração que corrige o nascimento para idade25+. A causa foi
+a validação de admissão reaplicada à correção de uma identidade já existente.
+`create` mantém o limite de25; `setBirthDate` aceita a data real válida e não
+futura, preservando o perfil. O corte é aplicado pelos leitores de autoridade,
+não pela recusa de corrigir o dado. Regressão focada:12 testes/33 asserts passam.
+Também corrigida a organização de imports dos27 arquivos apontados pelo lint.
+O CI focado automático exige o CI completo pelo alcance de49 pacotes; essa
+recusa de escopo não é qualificação completa nem falha funcional ignorada.
+Nova rodada remota SQL necessária antes de promover qualquer mudança privada.
+
 efc760cc89/QA48903988517: os12 outros jobs passaram; Members falhou apenas nos
 dois novos SQL da inbox. Causa exata: o Drizzle emite SET TRANSACTION vazio quando
 recebe config{}. O ramo de escrita agora omite o argumento (undefined), mantendo

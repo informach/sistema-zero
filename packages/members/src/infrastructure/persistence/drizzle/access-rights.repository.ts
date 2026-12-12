@@ -39,8 +39,8 @@ import {
   sourceKey,
 } from './access-source-ledger'
 import { accessSqlBudget, setAccessSqlBudget } from './access-sql-budget'
-import { reconcilePreparedFamilyDependencyOn } from './family-dependency-reconciliation'
 import type { Database } from './db'
+import { reconcilePreparedFamilyDependencyOn } from './family-dependency-reconciliation'
 import { familyDependentSourcePredicate } from './family-dependency-state'
 import { legacySourceCurrentPredicate } from './legacy-access-source-state'
 import {

@@ -1,8 +1,8 @@
 import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
 import type { FamilyDependencyFacts } from '@sistemazero/core/family-continuity'
 import type {
-  FamilyDependencySource,
   FamilyDependencyAllocationCandidate,
+  FamilyDependencySource,
 } from '../ports/family-dependency-facts.port'
 import {
   FamilyDependencyUnavailableError,

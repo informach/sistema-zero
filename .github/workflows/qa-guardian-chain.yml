@@ -73,6 +73,7 @@ jobs:
           packages/core/tests/account-session-authentication.test.ts
           packages/core/tests/profile-merge.test.ts packages/core/tests/profile-merge-staff-revert.test.ts
           packages/auth/tests/unit/profile-merge.service.test.ts
+          packages/auth/tests/unit/profile-age.test.ts
           packages/auth/tests/unit/guardian-governance-service.test.ts
       - name: Coortes e regressões do trabalhador da junção com sessões reais
         working-directory: packages/auth

@@ -114,8 +114,8 @@ import {
   familyContinuityRemovalRoutes,
   familyContinuityRoutes,
 } from './routes/family-continuity.routes'
-import { familyDependencyFactsRoutes } from './routes/family-dependency-facts.routes'
 import { familyDependencyChangesRoutes } from './routes/family-dependency-changes.routes'
+import { familyDependencyFactsRoutes } from './routes/family-dependency-facts.routes'
 import { familyMembershipRoutes } from './routes/family-membership.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
 import { familyShowcaseRosterRoutes } from './routes/family-showcase-roster.routes'

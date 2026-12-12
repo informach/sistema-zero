@@ -1,11 +1,11 @@
 import { and, eq, sql } from 'drizzle-orm'
-import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
-import { type AccessSourceTransaction, sourceKey } from './access-source-ledger'
+import type { PreparedFamilyDependency } from '../../../domain/access-rights/prepared-family-dependency'
 import type { FamilyDependencySource } from '../../../domain/ports/family-dependency-facts.port'
+import { type AccessSourceTransaction, sourceKey } from './access-source-ledger'
 import { setAccessSqlBudget } from './access-sql-budget'
-import { lockProfileAllocation } from './profile-allocation-lock'
 import { requiresFamilyDependencyOn } from './family-dependency-source.reader'
+import { lockProfileAllocation } from './profile-allocation-lock'
 import { accessGrantSources, profileAllocations } from './schema'
 
 /** Once per native transaction, after the source lock and before any capacity checks. */
@@ -55,8 +55,7 @@ export async function reconcileFamilyDependencyOn(
       .from(profileAllocations)
       .where(eq(profileAllocations.id, candidate.allocationId))
     if (
-      !row ||
-      row.state !== 'active' ||
+      row?.state !== 'active' ||
       row.version !== candidate.allocationVersion ||
       row.sourceKind !== source.kind ||
       row.sourceId !== source.id ||

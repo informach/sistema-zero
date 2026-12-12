@@ -1,13 +1,13 @@
 import { GrantSourceSchema } from '@sistemazero/core/access-rights'
 import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
 import {
-  FamilyDependencyChangeClaimSchema,
   type FamilyDependencyChangeClaim,
+  FamilyDependencyChangeClaimSchema,
 } from '@sistemazero/core/family-continuity'
 import { and, asc, eq, sql } from 'drizzle-orm'
+import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
 import type { FamilyDependencyChangesInbox } from '../../../domain/ports/family-dependency-changes.port'
 import type { FamilyDependencySource } from '../../../domain/ports/family-dependency-facts.port'
-import { FamilyDependencyUnavailableError } from '../../../domain/access-rights/family-dependency.errors'
 import { setAccessSqlBudget } from './access-sql-budget'
 import type { Database } from './db'
 import { familyDependentSourcePredicate } from './family-dependency-state'

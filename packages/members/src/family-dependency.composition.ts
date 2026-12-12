@@ -1,13 +1,13 @@
+import type { Logger } from '@sistemazero/core/logging'
 import { CurrentFamilyDependencyService } from './application/access-rights/current-family-dependency.service'
 import { FamilyDependencyReconciliationService } from './application/access-rights/family-dependency-reconciliation.service'
-import type { Logger } from '@sistemazero/core/logging'
 import { FamilyDependencyAdmission } from './application/profile-admission/family-dependency-admission'
-import { createFamilyDependencyFactsHttpGateway } from './infrastructure/gateways/family-dependency-facts-http.gateway'
 import { createFamilyDependencyChangesHttpGateway } from './infrastructure/gateways/family-dependency-changes-http.gateway'
-import { DrizzleFamilyDependencyChangesInbox } from './infrastructure/persistence/drizzle/family-dependency-changes.inbox'
-import { DrizzleFamilyDependencyReconciliationRepository } from './infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
+import { createFamilyDependencyFactsHttpGateway } from './infrastructure/gateways/family-dependency-facts-http.gateway'
 import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
+import { DrizzleFamilyDependencyChangesInbox } from './infrastructure/persistence/drizzle/family-dependency-changes.inbox'
+import { DrizzleFamilyDependencyReconciliationRepository } from './infrastructure/persistence/drizzle/family-dependency-reconciliation.repository'
 import { DrizzleFamilyDependencySourceReader } from './infrastructure/persistence/drizzle/family-dependency-source.reader'
 
 type DependencyInput = {

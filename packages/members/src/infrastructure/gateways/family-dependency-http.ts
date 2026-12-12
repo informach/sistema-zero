@@ -1,4 +1,4 @@
-import { createAuthorityWindow, type AuthorityWindow } from '@sistemazero/core/contracts'
+import { type AuthorityWindow, createAuthorityWindow } from '@sistemazero/core/contracts'
 import { readJsonBodyWithLimit } from '@sistemazero/core/http'
 import type { z } from 'zod'
 import { FamilyDependencyUnavailableError } from '../../domain/access-rights/family-dependency.errors'

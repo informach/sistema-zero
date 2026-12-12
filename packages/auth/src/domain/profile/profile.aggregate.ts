@@ -101,7 +101,8 @@ export class ProfileAggregate {
     if (birthDate === null && !input.allowMissingBirthDate) {
       throw new ValidationError(BIRTH_DATE_REQUIRED_MESSAGE)
     }
-    assertBirthDate(birthDate, now)
+    const age = validatedBirthAge(birthDate, now)
+    if (age !== null && age >= 25) throw new ProfileAgeRestrictedError()
     return new ProfileAggregate({
       id: input.id,
       accountUserId: input.accountUserId,
@@ -231,11 +232,11 @@ export class ProfileAggregate {
    */
   setBirthDate(value: string | null, now: Date = new Date()): void {
     const next = normalizeOptional(value)
-    // Um perfil válido não perde acesso ao completar 18 anos. O formulário dos pais
-    // reenvia a data atual em toda edição; data idêntica é preservação, não cadastro novo.
+    // Corrigir a identidade existente não é admitir um novo aluno no Kids. Uma data
+    // corrigida pode encerrar a dependência; os leitores de autoridade aplicam o corte.
     if (next === this.props.birthDate) return
     if (next === null) throw new ValidationError(BIRTH_DATE_REQUIRED_MESSAGE)
-    assertBirthDate(next, now)
+    validatedBirthAge(next, now)
     this.props.birthDate = next
     this.props.updatedAt = now
   }
@@ -323,12 +324,13 @@ function normalizeOptional(value: string | null | undefined): string | null {
 export const BIRTH_DATE_REQUIRED_MESSAGE = 'Informe a data de nascimento da criança'
 
 /**
- * Data de nascimento: `YYYY-MM-DD` real, não-futura e com menos de 25 anos. A obrigatoriedade
+ * Data de nascimento: `YYYY-MM-DD` real e não-futura. A obrigatoriedade
  * (23/10/2026) é de quem chama (`create` e `setBirthDate`); `null` aqui só passa porque o perfil
- * antigo sem data continua válido. A autorização "só os pais" é da rota; aqui é só a sanidade.
+ * antigo sem data continua válido. Admissão e autorização são regras distintas da validade
+ * da data: corrigir um perfil existente precisa representar sua idade real.
  */
-function assertBirthDate(value: string | null, now: Date): void {
-  if (value === null) return
+function validatedBirthAge(value: string | null, now: Date): number | null {
+  if (value === null) return null
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     throw new ValidationError('Data de nascimento deve estar no formato AAAA-MM-DD')
   }
@@ -349,9 +351,8 @@ function assertBirthDate(value: string | null, now: Date): void {
   const birthDay = parsed.getUTCDate()
   const hadBirthday =
     currentMonth > birthMonth || (currentMonth === birthMonth && currentDay >= birthDay)
-  const age = currentYear - birthYear - (hadBirthday ? 0 : 1)
   // Sem piso: um filho mais novo também pode ter o perfil preparado pelos pais.
-  if (age >= 25) throw new ProfileAgeRestrictedError()
+  return currentYear - birthYear - (hadBirthday ? 0 : 1)
 }
 
 /** A foto é renderizada como `src` pelos apps — só http(s) (sem `javascript:`/`data:`). */

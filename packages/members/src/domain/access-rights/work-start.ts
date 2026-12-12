@@ -3,8 +3,8 @@ import {
   type ResourceRef,
   ResourceRefSchema,
 } from '@sistemazero/core/access-rights'
-import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { AuthorityWindowClock } from '@sistemazero/core/contracts'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import { AccessDeniedError } from '../entitlement/entitlement.errors'
 import type { WorkStartRow } from '../ports/access-rights-operations.port'

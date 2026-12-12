@@ -2,8 +2,8 @@ import { GrantSourceSchema } from '@sistemazero/core/access-rights'
 import { type AuthorityWindowClock, createAuthorityWindow } from '@sistemazero/core/contracts'
 import { FamilyDependencyFactsRequestSchema } from '@sistemazero/core/family-continuity'
 import { FamilyDependencyUnavailableError } from '../../domain/access-rights/family-dependency.errors'
-import { PreparedFamilyDependency } from '../../domain/access-rights/prepared-family-dependency'
 import { FAMILY_DEPENDENCY_RECONCILIATION_BATCH } from '../../domain/access-rights/family-dependency-policy'
+import { PreparedFamilyDependency } from '../../domain/access-rights/prepared-family-dependency'
 import type {
   FamilyDependencyFactsReader,
   FamilyDependencySource,

@@ -1,7 +1,7 @@
 import { type AuthorityWindowClock, AuthorityWindowSchema } from '@sistemazero/core/contracts'
 import {
-  type FamilyDependencyFacts,
   FamilyDependencyFactSchema,
+  type FamilyDependencyFacts,
 } from '@sistemazero/core/family-continuity'
 import type { LearnerStorageScope } from '@sistemazero/core/learning-identity'
 import type { FamilyDependencyLicense } from './access-facts'

@@ -17,8 +17,8 @@ import type {
 } from '../../../domain/ports/family-profile-allocations.port'
 import { lockSource, replay, sourceKey } from './access-source-ledger'
 import { setAccessSqlBudget } from './access-sql-budget'
-import { reconcilePreparedFamilyDependencyOn } from './family-dependency-reconciliation'
 import type { Database } from './db'
+import { reconcilePreparedFamilyDependencyOn } from './family-dependency-reconciliation'
 import {
   activeProfileAllocation,
   allocateProfileInSource,
