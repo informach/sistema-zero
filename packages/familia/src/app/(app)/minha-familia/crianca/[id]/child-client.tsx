@@ -98,6 +98,7 @@ export function ChildClient({
     escola: null,
     aparelhos: null,
     limites: null,
+    autorizacoes: null,
     jogo: null,
     perfil: null,
   })

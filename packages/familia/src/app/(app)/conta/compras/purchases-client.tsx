@@ -86,7 +86,12 @@ function SubscriptionStatusChip({ status }: { status: string }) {
 }
 
 /** "Minha assinatura": só aparece quando o comprador tem alguma. */
-export function SubscriptionsSection() {
+export function SubscriptionsSection({
+  criancas = null,
+}: {
+  /** Quantas crianças a família usa e quantas o plano permite (lidos no servidor). */
+  criancas?: { usadas: number; limite: number | null } | null
+} = {}) {
   const { subscriptions: subs, loading, error, refresh: load } = useMySubscriptions()
   const [confirming, setConfirming] = useState<MySubscriptionView | null>(null)
   const [canceling, setCanceling] = useState(false)
@@ -175,6 +180,7 @@ export function SubscriptionsSection() {
       <h2 id="compras-assinatura" className="sz-h3">
         {subs.length === 1 ? 'Minha assinatura' : 'Minhas assinaturas'}
       </h2>
+      <SubscriptionNumbers subs={subs} criancas={criancas} />
       <Button variant="outline" className="self-start" onClick={() => void load()}>
         Atualizar assinaturas
       </Button>
@@ -584,5 +590,43 @@ function PurchasesSkeleton() {
         </div>
       ))}
     </div>
+  )
+}
+
+/**
+ * Os três números da assinatura no alto (redesenho pelo perfil Realizador, 12/12/2026): a próxima
+ * cobrança, o valor e as crianças no plano. Com mais de uma assinatura, valem os da ativa.
+ */
+function SubscriptionNumbers({
+  subs,
+  criancas,
+}: {
+  subs: readonly MySubscriptionView[]
+  criancas: { usadas: number; limite: number | null } | null
+}) {
+  const sub = subs.find((item) => item.status === 'ACTIVE') ?? subs[0]
+  if (!sub) return null
+  const next = nextChargeDate(sub)
+  const numeros = [
+    { rotulo: 'Próxima cobrança', valor: next ? `por volta de ${dayPt.format(next)}` : '—' },
+    { rotulo: 'Valor', valor: subscriptionPriceLabel(sub) },
+    {
+      rotulo: 'Crianças no plano',
+      valor: criancas
+        ? criancas.limite === null
+          ? String(criancas.usadas)
+          : `${criancas.usadas} de ${criancas.limite}`
+        : '—',
+    },
+  ]
+  return (
+    <dl className="grid gap-3 sm:grid-cols-3">
+      {numeros.map((item) => (
+        <div key={item.rotulo} className="sz-soft flex flex-col gap-0.5 px-4 py-3">
+          <dt className="text-muted-foreground text-sm">{item.rotulo}</dt>
+          <dd className="m-0 font-extrabold text-lg">{item.valor}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

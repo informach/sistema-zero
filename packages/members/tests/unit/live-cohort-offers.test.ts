@@ -103,6 +103,8 @@ describe('turmas à venda na vitrine da família (Etapa 4)', () => {
         empty: true,
         occurrences: schedule,
         full: false,
+        // Realizador (12/12/2026): a faixa do curso da turma; sem faixa, para todas as idades.
+        ageBand: null,
       },
     ])
     // A agenda continua só de quem tem vaga.

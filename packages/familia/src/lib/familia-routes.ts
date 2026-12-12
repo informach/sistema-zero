@@ -39,8 +39,8 @@ export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, 
   `${FAMILIA_ROUTES.bibliotecaAvulsa}?${new URLSearchParams({ biblioteca: item.libraryId, slug: item.slug, plano })}`
 
 /** O ingresso de uma turma à venda (a vaga é reservada na cotação, não aqui). */
-export const ingressoDeOficinaHref = (cohortId: string) =>
-  `${FAMILIA_ROUTES.ingressoDeOficina}?${new URLSearchParams({ turma: cohortId })}`
+export const ingressoDeOficinaHref = (cohortId: string, faixa?: string | null) =>
+  `${FAMILIA_ROUTES.ingressoDeOficina}?${new URLSearchParams({ turma: cohortId, ...(faixa ? { faixa } : {}) })}`
 
 /** A turma inteira (exclusiva), para convidar outras famílias. */
 export const turmaInteiraHref = (cohortId: string) =>
