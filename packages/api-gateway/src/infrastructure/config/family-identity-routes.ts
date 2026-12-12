@@ -35,6 +35,13 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
       '/auth/profiles/:profileId/guardians/:guardianUserId',
       30,
     ),
+    // F11 (Realizador, 12/12/2026): mudar o que quem acompanha pode fazer, sem encerrar o vínculo.
+    route(
+      'auth-guardian-permissions-update',
+      'PATCH',
+      '/auth/profiles/:profileId/guardians/:guardianUserId',
+      30,
+    ),
     route('auth-guardian-invitation-issue', 'POST', '/auth/profile-guardian-invitations', 10),
     route(
       'auth-guardian-invitation-withdraw',
@@ -86,6 +93,8 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
     ),
     // P1-02/A7: consentimentos e cadastro canônico (o Auth confere guarda, SID e login recente).
     route('auth-profile-consent-review', 'GET', '/auth/profiles/:profileId/consents/review', 120),
+    // Realizador (12/12/2026): o que mudou de versão depois que a pessoa permitiu.
+    route('auth-profile-consent-changes', 'GET', '/auth/profiles/:profileId/consents/changes', 120),
     route('auth-profile-consent-record', 'POST', '/auth/profiles/:profileId/consents', 20),
     route('auth-parent-profile-details-read', 'GET', '/auth/parents/profiles/:id/details', 120),
     route('auth-parent-profile-details-edit', 'PATCH', '/auth/parents/profiles/:id/details', 20),

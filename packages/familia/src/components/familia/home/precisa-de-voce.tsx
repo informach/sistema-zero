@@ -1,10 +1,12 @@
 'use client'
 
+import { ParentConsentChangesSchema } from '@sistemazero/core/consents'
 import { PedidosMuralDoResponsavelSchema } from '@sistemazero/core/mural/pedidos'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Image as ImageIcon, Tablet } from 'lucide-react'
+import { Image as ImageIcon, ShieldCheck, Tablet } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { PURPOSE_LABELS } from '@/app/(app)/minha-familia/_components/consent-card'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 
 export interface AparelhoPendente {
@@ -20,6 +22,32 @@ interface PedidoPendente {
   titulo: string
 }
 
+interface MudancaPendente {
+  profileId: string
+  name: string
+  finalidade: string
+}
+
+/** Lê uma rota da área da família por filho; o que falha (ou 403/404) não entra na lista. */
+async function lerPorFilho<T>(
+  filhos: readonly { id: string; name: string }[],
+  caminho: (id: string) => string,
+  extrair: (filho: { id: string; name: string }, body: unknown) => T[],
+  signal: AbortSignal,
+): Promise<T[]> {
+  const listas = await Promise.all(
+    filhos.map(async (filho) => {
+      const response = await fetch(caminho(encodeURIComponent(filho.id)), {
+        cache: 'no-store',
+        signal,
+      }).catch(() => null)
+      if (!response?.ok) return []
+      return extrair(filho, await response.json().catch(() => null))
+    }),
+  )
+  return listas.flat()
+}
+
 /**
  * "Precisa de você" no Início com filhos (redesenho pelo perfil Realizador, 12/12/2026): só o que
  * depende de uma decisão da pessoa. Os aparelhos (sem autorização, vencendo ou vencidos) vêm lidos
@@ -29,45 +57,70 @@ interface PedidoPendente {
 export function PrecisaDeVoce({
   aparelhos,
   filhos,
+  titulo = 'Precisa de você',
+  esconderVazio = false,
+  aluno,
 }: {
   aparelhos: readonly AparelhoPendente[]
   filhos: readonly { id: string; name: string }[]
+  /** Na Minha família o cartão se chama "Precisa da sua atenção". */
+  titulo?: string
+  /** Na Minha família, sem nada pendente, o cartão não aparece. */
+  esconderVazio?: boolean
+  /** A aula do link que trouxe o responsável segue até a página do filho. */
+  aluno?: string
 }) {
   const [pedidos, setPedidos] = useState<readonly PedidoPendente[]>([])
+  const [mudancas, setMudancas] = useState<readonly MudancaPendente[]>([])
   const chave = filhos.map((filho) => filho.id).join(',')
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a chave resume a lista de filhos.
   useEffect(() => {
     const controller = new AbortController()
-    Promise.all(
-      filhos.map(async (filho) => {
-        const response = await fetch(
-          `/api/familia/children/${encodeURIComponent(filho.id)}/mural-pedidos`,
-          { cache: 'no-store', signal: controller.signal },
-        ).catch(() => null)
-        if (!response?.ok) return []
-        const parsed = PedidosMuralDoResponsavelSchema.safeParse(
-          await response.json().catch(() => null),
-        )
+    const { signal } = controller
+    lerPorFilho(
+      filhos,
+      (id) => `/api/familia/children/${id}/mural-pedidos`,
+      (filho, body) => {
+        const parsed = PedidosMuralDoResponsavelSchema.safeParse(body)
         if (!parsed.success || parsed.data.profileId !== filho.id) return []
         return parsed.data.pedidos.map((pedido) => ({
           profileId: filho.id,
           name: filho.name,
           titulo: pedido.titulo,
         }))
-      }),
-    ).then((lists) => {
-      if (!controller.signal.aborted) setPedidos(lists.flat())
+      },
+      signal,
+    ).then((lista) => {
+      if (!signal.aborted) setPedidos(lista)
+    })
+    // Realizador (12/12/2026): a autorização mudou depois que a pessoa permitiu.
+    lerPorFilho(
+      filhos,
+      (id) => `/api/familia/children/${id}/consents/changes`,
+      (filho, body) => {
+        const parsed = ParentConsentChangesSchema.safeParse(body)
+        if (!parsed.success || parsed.data.profileId !== filho.id) return []
+        return parsed.data.changes.map((change) => ({
+          profileId: filho.id,
+          name: filho.name,
+          finalidade: PURPOSE_LABELS[change.purpose],
+        }))
+      },
+      signal,
+    ).then((lista) => {
+      if (!signal.aborted) setMudancas(lista)
     })
     return () => controller.abort()
   }, [chave])
 
-  const total = aparelhos.length + pedidos.length
+  const total = aparelhos.length + pedidos.length + mudancas.length
+  if (esconderVazio && total === 0) return null
   return (
     <section aria-labelledby="precisa-de-voce" className="sz-card flex flex-col gap-1 p-5">
       <div className="flex flex-wrap items-center gap-2">
         <h2 id="precisa-de-voce" className="sz-h3">
-          Precisa de você
+          {titulo}
         </h2>
         {total > 0 ? (
           <span className="rounded-full bg-(--aviso-tint) px-2.5 py-0.5 font-bold text-(--aviso-texto) text-sm">
@@ -92,11 +145,32 @@ export function PrecisaDeVoce({
               </span>
               <span className="min-w-0 flex-1 basis-56">{item.title}</span>
               <Link
-                href={childHref(item.profileId, 'aparelhos')}
+                href={childHref(item.profileId, 'aparelhos', aluno)}
                 prefetch={false}
                 className="sz-btn-outline sz-btn-sm"
               >
                 {item.action}
+              </Link>
+            </li>
+          ))}
+          {mudancas.map((mudanca) => (
+            <li
+              key={`autorizacao-${mudanca.profileId}-${mudanca.finalidade}`}
+              className="flex flex-wrap items-center gap-3 border-border border-b py-3 last:border-b-0"
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-[0.6rem] bg-muted">
+                <ShieldCheck className="size-5" aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1 basis-56">
+                A autorização <strong>{mudanca.finalidade}</strong> de {mudanca.name} mudou. Leia a
+                versão nova e decida.
+              </span>
+              <Link
+                href={childHref(mudanca.profileId, 'autorizacoes', aluno)}
+                prefetch={false}
+                className="sz-btn-outline sz-btn-sm"
+              >
+                Ler e decidir
               </Link>
             </li>
           ))}

@@ -8,10 +8,11 @@ import {
 } from '@sistemazero/member-shell/lib/profile-allowance'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import Link from 'next/link'
+import { PrecisaDeVoce } from '@/components/familia/home/precisa-de-voce'
 import { mainEnrollment } from '@/lib/child-school'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoLimitCard } from '../_components/arquipelago-limit-card'
-import { AttentionList, attentionItems } from '../_components/attention-list'
+import { attentionItems } from '../_components/attention-list'
 import { AddChildCard, ChildCard } from '../_components/child-card'
 import { GuardedChildCard } from '../_components/guarded-child-card'
 import { PendingRemovals } from '../_components/learner-removal'
@@ -85,20 +86,23 @@ export function FamilyClient({
           </div>
         }
       />
-      <AttentionList
-        items={attentionItems(
-          profiles.length || guardedProfiles.length
-            ? [
-                ...profiles.filter((profile) => profile.id in access),
-                ...guardedProfiles
-                  .filter((profile) => profile.profileId in access)
-                  .map((profile) => ({ id: profile.profileId, name: profile.label })),
-              ]
-            : [],
+      <PrecisaDeVoce
+        titulo="Precisa da sua atenção"
+        esconderVazio
+        aluno={studentDestination}
+        aparelhos={attentionItems(
+          [
+            ...profiles.filter((profile) => profile.id in access),
+            ...guardedProfiles
+              .filter((profile) => profile.profileId in access)
+              .map((profile) => ({ id: profile.profileId, name: profile.label })),
+          ],
           access,
-        )}
-        photoByProfile={avatarPhotoByProfile}
-        studentDestination={studentDestination}
+        ).map((item) => ({ profileId: item.profile.id, title: item.title, action: item.action }))}
+        filhos={[
+          ...profiles.map((profile) => ({ id: profile.id, name: profile.name })),
+          ...guardedProfiles.map((profile) => ({ id: profile.profileId, name: profile.label })),
+        ]}
       />
       <PendingRemovals />
       <ParentSection title="Seus filhos" id="children-title">
