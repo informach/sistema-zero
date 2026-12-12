@@ -297,6 +297,86 @@ function wave(
 }
 
 describe('one production owner and canonical V1 barrier', () => {
+  test('mission producer retires before Members, Auth and apps regardless of CSV order', async () => {
+    const fixture = wave()
+    const result = await runProductionRelease(
+      { sha, services: 'admin,members,auth,arquipelago-api', plan },
+      fixture.ports,
+    )
+    expect(result.state).toBe('PRODUCTION_WAVE_PASSED')
+    expect(fixture.order.indexOf('REMOVED-old-arquipelago-api')).toBeLessThan(
+      fixture.order.indexOf('POST-members'),
+    )
+    expect(fixture.order.indexOf('REMOVED-old-members')).toBeLessThan(
+      fixture.order.indexOf('POST-auth'),
+    )
+    expect(fixture.order.indexOf('REMOVED-old-auth')).toBeLessThan(
+      fixture.order.indexOf('POST-admin'),
+    )
+    expect(result.deployments.map((deployment: { name: string }) => deployment.name)).toEqual([
+      'arquipelago-api',
+      'admin',
+    ])
+    expect(fixture.order.filter((event) => event === 'POST-arquipelago-api')).toHaveLength(1)
+  })
+  test('mission producer retirement failure prevents every consumer mutation', async () => {
+    const fixture = wave()
+    const retire = fixture.ports.backend.waitRetired
+    fixture.ports.backend.waitRetired = async (service) => {
+      await retire(service)
+      if (service === 'arquipelago-api') throw new Error('old mission producer still active')
+    }
+    await expect(
+      runProductionRelease(
+        { sha, services: 'members,auth,arquipelago-api,admin', plan },
+        fixture.ports,
+      ),
+    ).rejects.toThrow('old mission producer still active')
+    expect(fixture.order.filter((event) => event.startsWith('POST-'))).toEqual([
+      'POST-arquipelago-api',
+    ])
+    expect(fixture.order).not.toContain('BACKEND_BARRIER_PASSED')
+  })
+  test('mission producer unknown ACK is never repeated or treated as owned success', async () => {
+    const fixture = wave()
+    const dispatch = fixture.ports.backend.deploy
+    fixture.ports.backend.deploy = async (service) => {
+      await dispatch(service)
+      if (service === 'arquipelago-api') throw new Error('mission producer ACK unknown')
+      return service
+    }
+    await expect(
+      runProductionRelease(
+        { sha, services: 'members,auth,arquipelago-api,admin', plan },
+        fixture.ports,
+      ),
+    ).rejects.toThrow('mission producer ACK unknown')
+    expect(fixture.order.filter((event) => event.startsWith('POST-'))).toEqual([
+      'POST-arquipelago-api',
+    ])
+    expect(fixture.order).not.toContain('REMOVED-old-arquipelago-api')
+  })
+  test('mission producer timeout cannot activate Members or extend the whole-wave budget', async () => {
+    const fixture = wave()
+    let clock = 0
+    fixture.ports.now = () => clock
+    fixture.ports.backend.now = () => clock
+    fixture.ports.backend.waitRetired = async (service, _id, deadline) => {
+      if (service !== 'arquipelago-api') throw new Error('consumer activated too soon')
+      expect(deadline).toBe(60 * 60_000)
+      clock = 60 * 60_000
+      throw new Error('mission producer retirement timeout')
+    }
+    await expect(
+      runProductionRelease(
+        { sha, services: 'members,auth,arquipelago-api,admin', plan },
+        fixture.ports,
+      ),
+    ).rejects.toThrow('mission producer retirement timeout')
+    expect(fixture.order.filter((event) => event.startsWith('POST-'))).toEqual([
+      'POST-arquipelago-api',
+    ])
+  })
   test('commercial backends retire before Admin even when selected after it', async () => {
     const fixture = wave()
     const result = await runProductionRelease(
