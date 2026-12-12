@@ -1,0 +1,88 @@
+name: Objetivos — compatibilidade do SDK com a imagem integral de staging
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-composition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: bun install --frozen-lockfile
+      - name: Conferir as duas qualificações independentes, sem credenciais de publicação
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          for (const [id,sha] of [['49033819473','67b3359481a3c5c659fdd7940a471ccf4b2cdea4'],['49027044042','3b875a2120d4697605f5ea3748e974219120f4e9']]) {
+            const r=await fetch(`https://api.github.com/repos/informach/sistema-zero/actions/runs/${id}`,{headers:{Authorization:`Bearer ${process.env.GH_TOKEN}`},signal:AbortSignal.timeout(30000)})
+            assert(r.ok)
+            const run=await r.json()
+            assert(run.status==='completed'&&run.conclusion==='success'&&run.head_sha===sha&&run.path==='.github/workflows/studio-runtime-image.yml')
+          }
+          JS
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49033819473
+          name: studio-runtime-image-67b3359481a3c5c659fdd7940a471ccf4b2cdea4
+          path: .cache/qualified-stage-image
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49027044042
+          name: studio-runtime-image-3b875a2120d4697605f5ea3748e974219120f4e9
+          path: .cache/qualified-public-sdk
+      - name: Conferir bytes e preparar a composição explícita, preservando os artefatos originais
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {createReadStream,readFileSync,mkdirSync,cpSync,copyFileSync,writeFileSync} from 'node:fs'
+          const stage='.cache/qualified-stage-image', sdk='.cache/qualified-public-sdk', combination='.cache/exact-stage-sdk'
+          for(const [folder,sha] of [[stage,'67b3359481a3c5c659fdd7940a471ccf4b2cdea4'],[sdk,'3b875a2120d4697605f5ea3748e974219120f4e9']]) {
+            assert.equal(readFileSync(`${folder}/source-sha.txt`,'utf8').trim(),sha)
+            const expected=/^([a-f0-9]{64})\s+[^\r\n]*runtime-image\.tar\.gz\s*$/.exec(readFileSync(`${folder}/SHA256SUMS`,'utf8'))
+            assert(expected)
+            const hash=createHash('sha256')
+            for await(const chunk of createReadStream(`${folder}/runtime-image.tar.gz`)) hash.update(chunk)
+            assert.equal(hash.digest('hex'),expected[1])
+          }
+          const sdkHash=readFileSync(`${sdk}/python-distribution-sha.txt`,'utf8').trim()
+          assert.equal(sdkHash,'540986555ddb5849f6772a2269068173d9d9a0ebd19beb7426fb7ee993e40867')
+          mkdirSync(combination,{recursive:true})
+          cpSync(`${sdk}/python`,`${combination}/python`,{recursive:true})
+          for(const file of ['image-id.txt','validation-profile.json']) copyFileSync(`${stage}/${file}`,`${combination}/${file}`)
+          const receipt={version:1,kind:'explicit-cross-qualified-composition',source:process.env.GITHUB_SHA,imageSource:'67b3359481a3c5c659fdd7940a471ccf4b2cdea4',imageRun:'49033819473',imageId:readFileSync(`${stage}/image-id.txt`,'utf8').trim(),sdkSource:'3b875a2120d4697605f5ea3748e974219120f4e9',sdkRun:'49027044042',sdkDistributionSha256:sdkHash,originalArtifactsModified:false,publication:false,learnerDataRead:false}
+          writeFileSync(`${combination}/composition.json`,JSON.stringify(receipt,null,2))
+          console.log(JSON.stringify(receipt))
+          JS
+          gzip -dc .cache/qualified-stage-image/runtime-image.tar.gz | docker image load
+          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat .cache/qualified-stage-image/image-id.txt)"
+      - name: Curadoria, namespace, renderizadores e ciclo reais com os bytes selecionados
+        env:
+          SDK_CURATION_ORIGINAL_ARTIFACT: ${{ github.workspace }}/.cache/exact-stage-sdk
+        run: bun --no-env-file packages/studio-runtime/tests/python-sdk-curation-smoke.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-stage-sdk-composition-${{ github.run_id }}
+          path: |
+            .cache/exact-stage-sdk/composition.json
+            .cache/studio-python-l0/sdk-curation-docker/**/receipt.json
+            .cache/studio-python-l0/sdk-curation-docker/**/result.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
