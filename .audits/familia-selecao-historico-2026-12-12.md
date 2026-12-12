@@ -148,3 +148,16 @@ A correlação inclui explicitamente o scope Owned e somente adulto de conta usa
 A fixture SQL usa parâmetro text com cast text::jsonb: o cast jsonb direto ainda fazia o driver
 sem Drizzle serializar novamente uma string JSON. Nenhum serializer global foi alterado.
 A prova real completa desse ajuste ainda aguarda nova execução PostgreSQL16/18.
+
+Prova real d222a108f8/QA48987934628: histórico16/job150675616110 e18/job150675616191
+SUCCESS, incluindo CRUD Owned após25 com convite/OTP reais e revogação. Log18 em ops externo
+qa-d222a108f8-historical18.log (40 casos0falhas +BFF arquivos1caso0falhas).
+O CI completo f223/48983375572 terminou: todos os demais grupos passaram, ci-pacotes falhou
+nas quatro fixtures corrigidas em b56; agregador corretamente falhou. Não há fullgreen atual.
+QA d222 ainda encontrou três erros de tipos na fixture negativa BFF (opcionais SessionUser
+em esperado estrito e mutação de campos readonly). Esperado agora passa pelo schema real;
+o recibo adulterado é outro objeto, sem mutar valor readonly. Mesmas36 provas233 asserções
+passaram; nova qualificação de tipos pendente. Nenhuma asserção factual foi retirada.
+Ramo público staging avançou de65d a0c71fe7ff6 (393arquivos,412commits alcançados pelo merge,
+sem migrations/schema novos nesse delta). Runtime Members lido continua em65d/cddf66c6.
+A integração desse novo delta público e sua qualificação ainda são pendentes.

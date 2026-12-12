@@ -4,6 +4,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { creationPartStorageKey, creationStorageKey } from '@sistemazero/core/creations'
 import {
+  CurrentOwnedLessonActorSchema,
   type CurrentOwnedLessonOperation,
   CurrentOwnedLessonOperationSchema,
   type CurrentOwnedLessonRequest,
@@ -977,15 +978,14 @@ test('a regular historical owner reads physical profile files without changing t
   expect((await f.routes.creationsList.GET(f.request(), f.context)).status).toBe(200)
   const download = await f.routes.creationsDownloadUrl.GET(f.request(), f.context)
   expect(download.status).toBe(200)
-  expect(f.calls.map((call) => call.command.actor)).toEqual(
-    Array.from({ length: 2 }, () => ({
-      kind: 'owned_learner_profile',
-      accountId: f.user.id,
-      profileId: profile.id,
-      sessionId: f.user.regularSessionId,
-      sessionExpiresAt: f.user.sessionExpiresAt,
-    })),
-  )
+  const expectedActor = CurrentOwnedLessonActorSchema.parse({
+    kind: 'owned_learner_profile',
+    accountId: f.user.id,
+    profileId: profile.id,
+    sessionId: f.user.regularSessionId,
+    sessionExpiresAt: f.user.sessionExpiresAt,
+  })
+  expect(f.calls.map((call) => call.command.actor)).toEqual([expectedActor, expectedActor])
   expect(f.gets).toEqual([creationStorageKey(profile.id, 'lesson-molda', BLOCK, 2, 'kids')])
   expect(f.legacyCalls.count).toBe(0)
   expect(f.user.id).not.toBe(profile.id)
@@ -1011,8 +1011,11 @@ test.each([
         creatorAccountSnapshotId: profile.creatorAccountId,
       }
     if (mismatch === 'account-receipt') {
-      reply.receipt.authority.subject = { kind: 'adult_account', accountId: f.user.id }
-      reply.receipt.authority.sessionKind = 'regular'
+      reply.receipt.authority = {
+        ...reply.receipt.authority,
+        subject: { kind: 'adult_account', accountId: f.user.id },
+        sessionKind: 'regular',
+      }
     }
     if (mismatch === 'account-key' || mismatch === 'other-key') {
       reply.result.storageKey = creationStorageKey(
