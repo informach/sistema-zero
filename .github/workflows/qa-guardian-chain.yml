@@ -165,6 +165,7 @@ jobs:
           bun --no-env-file test tests/proposta/p1-02-lesson-creation-access.test.ts
           tests/proposta/p1-02-own-gamification.test.ts
           tests/proposta/p1-02-native-free-creations.test.ts
+          tests/proposta/p1-02-free-tool-access.test.ts
           tests/proposta/p1-02-learning-showcase-source.test.ts
           tests/proposta/p1-02-hub-general.test.ts
           tests/proposta/p1-02-legacy-access-origin-v2.test.ts

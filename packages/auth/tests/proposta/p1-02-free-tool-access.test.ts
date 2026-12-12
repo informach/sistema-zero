@@ -15,6 +15,7 @@ import {
 } from '../../../members/src/infrastructure/persistence/drizzle/schema'
 import {
   familyAccounts,
+  profileCreationIntents,
   refreshTokenFamilies,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -103,10 +104,15 @@ describe.skipIf(!configured)('P1-02 U2: ferramenta livre com autoridade atual re
     if (!stack) throw new Error('Stack real ausente.')
     const s = stack,
       home = await s.household(),
-      source = await s.familySource(home.familyId, [{ kind: 'journey', audience: 'kids' }], 2),
-      profileId = await s.prepareChild(home, source),
+      profileId = await s.prepareHistoricalChild(home),
       payer = await s.user()
     expect((await s.settleAdmission(profileId)).profile).toBe('ready')
+    expect(
+      await s.db
+        .select()
+        .from(profileCreationIntents)
+        .where(eq(profileCreationIntents.profileId, profileId)),
+    ).toHaveLength(0)
     const guest = await s.inviteGuardian(home, profileId, [
         'read_progress',
         'organize_activities',

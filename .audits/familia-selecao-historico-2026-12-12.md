@@ -89,3 +89,14 @@ A fixture passa a usar `prepareHistoricalChild`, com a admissão legada e revis�
 quatro domínios, e confere ausência de intenção nativa. Mantém reserva, bytes, PUT, confirmação,
 ACK e revogação; o produto continua exigindo alocação verdadeira para perfis nativos.
 O cenário agora também roda na bateria rápida PostgreSQL16/18. Sua nova execução é pendente.
+
+QA48983293920 em f2238519bd aprovou os19 grupos, incluindo o cenário de arquivos pela BFF
+nos dois PostgreSQL. O CI completo48983375572 dessa árvore está em execução.
+
+A varredura dos demais `prepareChild` encontrou o mesmo modelo contraditório em U2,
+`p1-02-free-tool-access.test.ts`: cria intenção nativa e espera licença V1 paga por C.
+O primeiro caso passa a usar a ponte histórica e confere ausência de intenção nativa;
+o caso de equipe continua usando conta própria. Essa suíte estava ausente da lista explícita
+de Proposta no CI oficial e foi adicionada ali e na matriz rápida16/18. As provas de C nulo,
+exportação própria independente de licença e revogação permanecem iguais.
+A prova estrutural do CI passou em7 testes/407 asserções; a nova execução SQL ainda é pendente.
