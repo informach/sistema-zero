@@ -58,6 +58,49 @@ export async function run(p) {
     return j
   }
   const uuid = () => crypto.randomUUID()
+  if (p.action === 'audit') {
+    const courses = []
+    for (const ref of p.courses) {
+      const c = await call('/courses/' + ref.id)
+      if (c.slug !== ref.slug) throw Error('Curso divergente')
+      const lessons = []
+      for (const l of c.modules.flatMap((m) => m.lessons)) {
+        const d = await call('/lessons/' + l.id + '/draft')
+        lessons.push({
+          id: l.id,
+          slug: l.slug,
+          published: l.isPublished,
+          revision: d.revision,
+          sections: d.document.sections.length,
+          plannedVideos: d.document.plannedVideos.length,
+          readyVideos: d.document.plannedVideos.filter((v) => v.videoId).length,
+          blockKinds: d.document.blocks.map((b) => b.content.kind),
+          attachments: d.document.attachments.map((a) => ({
+            id: a.id,
+            fileType: a.fileType,
+            sizeBytes: a.sizeBytes,
+            private: a.url.startsWith('r2priv:'),
+            zappyStudentNotebook: a.zappyStudentNotebook,
+          })),
+        })
+      }
+      courses.push({
+        id: c.id,
+        slug: c.slug,
+        status: c.status,
+        audience: c.audience,
+        learner: c.learner,
+        cover: Boolean(c.coverImageUrl),
+        lessons,
+      })
+    }
+    return {
+      environment: 'staging',
+      serviceSha: process.env.RAILWAY_GIT_COMMIT_SHA ?? null,
+      checkedAt: new Date().toISOString(),
+      courses,
+    }
+  }
   if (p.action === 'materials') {
     const course = await call('/courses/' + p.courseId)
     if (course.slug !== p.slug || course.status !== 'draft')

@@ -25,7 +25,13 @@ const call = (data: Record<string, unknown>) =>
   })
 const catalog = read(resolve(common, 'catalogo-nativo.json'))
 const action = process.argv[2]
-if (action === 'probe') {
+if (action === 'audit') {
+  const courses = catalog.courses.map(
+    (c: any) => read(resolve(cache, 'courses', c.slug + '.json'))[0],
+  )
+  save(resolve(cache, 'audit.json'), await call({ action, courses }))
+  console.log('Auditoria real dos cursos salva.')
+} else if (action === 'probe') {
   save(resolve(cache, 'probe.json'), await call({ action }))
   console.log('Inventário privado salvo.')
 } else if (action === 'area') {

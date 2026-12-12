@@ -12,4 +12,4 @@ Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da eq
 
 Público: aluno de 18 a 24 anos. Preparação única até o Ensino Médio, sem seleção de série; bibliotecas básica, intermediária e avançada.
 
-Apresentação dos vídeos: Helena ou Júlio, a definir. Nas atividades: Zappy com instruções curtas e controle Ouvir sob demanda; áudio ElevenLabs ainda não produzido. Gravação, integração nativa, ensaio e publicação são etapas seguintes.
+Apresentação dos vídeos: Helena ou Júlio, a definir; gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).

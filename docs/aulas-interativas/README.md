@@ -1,6 +1,6 @@
 # Aulas interativas
 
-O preparatório de **educação financeira** tem [índice de revisão](educacao-financeira/index.html) e [projeto e materiais](educacao-financeira/README.md). Reúne cursos em vídeo por faixa, roteiros de gravação, apostilas ilustradas em HTML/PDF/Word, bibliotecas básica, intermediária e avançada, experiências e avaliações. O aluno de 18–24 anos fica em Realizador; pais e responsáveis e professores e educadores têm pastas próprias. OLITEF é a referência interna do preparatório. A autoria está pronta para revisão e produção; gravação, áudio definitivo, integração e publicação ainda não foram realizados.
+O preparatório de **educação financeira** tem [índice de revisão](educacao-financeira/index.html) e [projeto e materiais](educacao-financeira/README.md). Reúne cursos em vídeo por faixa, roteiros de gravação, apostilas ilustradas em HTML/PDF/Word, bibliotecas básica, intermediária e avançada, experiências e avaliações. O aluno de 18–24 anos fica em Realizador; pais e responsáveis e professores e educadores têm pastas próprias. OLITEF é a referência interna do preparatório. A autoria revisada e o estado da integração estão no [relatório de revisão](educacao-financeira/revisao/REVISAO-COMPLETA.md). Os vídeos aguardam definição do apresentador e gravação.
 
 O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).
 

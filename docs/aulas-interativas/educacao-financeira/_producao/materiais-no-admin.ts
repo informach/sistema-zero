@@ -3,7 +3,11 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { r2PutObject, r2PutObjectPrivate } from '../../../../packages/admin/src/server/r2'
+import {
+  r2DigestPrivateObject,
+  r2PutObject,
+  r2PutObjectPrivate,
+} from '../../../../packages/admin/src/server/r2'
 
 const request = JSON.parse(readFileSync(process.argv[2]!, 'utf8'))
 if (process.env.RAILWAY_ENVIRONMENT_ID !== 'f634cff6-aafb-4804-8b69-172fad4e946e')
@@ -15,6 +19,14 @@ const hash = (b: Uint8Array) => createHash('sha256').update(b).digest('hex')
 const prefix = 'cursos/educacao-financeira/staging/' + request.profile
 const bookKey = prefix + '/' + hash(book) + '.pdf'
 await r2PutObjectPrivate({ key: bookKey, body: book, contentType: 'application/pdf' })
+const stored = await r2DigestPrivateObject(bookKey, book.length)
+if (
+  !stored ||
+  stored.sha256 !== hash(book) ||
+  stored.bytes !== book.length ||
+  stored.contentType !== 'application/pdf'
+)
+  throw Error('PDF privado divergente depois do envio')
 const coverResult = await r2PutObject({
   key: prefix + '/' + hash(cover) + '.png',
   body: cover,
@@ -29,7 +41,12 @@ if (!response.ok || !response.headers.get('content-type')?.startsWith('image/'))
 console.log(
   'SZ_FINANCE_MEDIA=' +
     JSON.stringify({
-      book: { url: 'r2priv:' + bookKey, sha256: hash(book), bytes: book.length },
+      book: {
+        url: 'r2priv:' + bookKey,
+        sha256: hash(book),
+        bytes: book.length,
+        readBackVerified: true,
+      },
       cover: { url: coverResult.url, sha256: hash(cover), bytes: cover.length },
     }),
 )
