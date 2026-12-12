@@ -1,22 +1,24 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CreatorPresentationSupports } from '@sistemazero/core/creator-tools'
-import { SlidersHorizontal, Square, Volume2 } from 'lucide-react'
+import type { ApoiosDeUso } from '@sistemazero/core/kids-platform'
+import { Square, Volume2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { ApoiosMenu } from './apoios-menu'
 import {
   type CreatorPresentationController,
   useCreatorPresentation,
   useCreatorPresentationController,
 } from './creator-presentation'
 
-const choices = [
-  ['words', 'Palavras junto aos ícones'],
-  ['largeControls', 'Controles maiores'],
-  ['reducedMotion', 'Reduzir movimentos'],
-  ['narration', 'Botão para ouvir a orientação'],
-] as const
-
-/** Access supports only: never an age, engine, level or entitlement selector. */
+/**
+ * O menu "Apoios" dentro das ferramentas (12/12/2026): o mesmo `ApoiosMenu` das páginas, com o
+ * desenho da faixa e valendo na hora. Com os apoios do perfil (`controller.apoios`), lê e grava o
+ * perfil, e a plataforma e as quatro ferramentas mudam juntas; sem eles (um host que ainda não os
+ * dá), grava na preferência da própria ferramenta. Ao lado, o "Ouvir orientação" quando o apoio de
+ * ouvir está ligado. Só apoios de acesso: nunca idade, motor, nível ou direito.
+ */
 export function CreatorPresentationControls() {
   const presentation = useCreatorPresentation(),
     controller = useCreatorPresentationController()
@@ -27,6 +29,7 @@ export function CreatorPresentationControls() {
       controller={controller}
       supports={presentation.supports}
       help={presentation.help}
+      band={presentation.band}
     />
   )
 }
@@ -34,40 +37,23 @@ function Controls({
   controller,
   supports,
   help,
+  band,
 }: {
   controller: CreatorPresentationController
   supports: Required<CreatorPresentationSupports>
   help: string
+  band: AgeBand | null
 }) {
-  const signature = JSON.stringify(supports),
-    [draft, setDraft] = useState<{
-      key: string
-      value: Required<CreatorPresentationSupports>
-    } | null>(null),
-    selected = draft?.key === signature ? draft.value : supports
   const [audioAvailable, setAudioAvailable] = useState(false),
     [speaking, setSpeaking] = useState(false),
     [audioError, setAudioError] = useState('')
-  const root = useRef<HTMLDivElement>(null),
-    details = useRef<HTMLDetailsElement>(null),
-    summary = useRef<HTMLElement>(null),
-    alive = useRef(true),
+  const alive = useRef(true),
     utterance = useRef<SpeechSynthesisUtterance | null>(null)
   useEffect(() => {
     alive.current = true
     setAudioAvailable('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window)
-    const close = (event: PointerEvent) => {
-      if (
-        details.current?.open &&
-        event.target instanceof Node &&
-        !root.current?.contains(event.target)
-      )
-        details.current.open = false
-    }
-    document.addEventListener('pointerdown', close)
     return () => {
       alive.current = false
-      document.removeEventListener('pointerdown', close)
       if (utterance.current) window.speechSynthesis?.cancel()
     }
   }, [])
@@ -78,14 +64,21 @@ function Controls({
       setSpeaking(false)
     }
   }, [help, supports.narration])
-  const disabled = controller.readOnly || !controller.canSave || controller.status === 'saving'
-  async function save(reset = false) {
-    const ok = await (reset ? controller.reset() : controller.save(selected))
-    if (ok && alive.current) {
-      setDraft(null)
-      if (details.current) details.current.open = false
-      summary.current?.focus()
-    }
+  const apoios: ApoiosDeUso = controller.apoios ?? {
+    largeControls: supports.largeControls,
+    reducedMotion: supports.reducedMotion,
+    words: supports.words,
+    listen: supports.narration,
+  }
+  async function mudar(patch: Partial<ApoiosDeUso>): Promise<boolean> {
+    if (controller.mudarApoios) return controller.mudarApoios(patch)
+    const next = { ...apoios, ...patch }
+    return controller.save({
+      words: next.words,
+      largeControls: next.largeControls,
+      reducedMotion: next.reducedMotion,
+      narration: next.listen,
+    })
   }
   function listen() {
     if (!audioAvailable) return
@@ -118,73 +111,24 @@ function Controls({
     window.speechSynthesis.speak(voice)
   }
   return (
-    <div ref={root} className="sz-tool-supports">
-      <details
-        ref={details}
-        onKeyDown={(event) => {
-          if (event.key === 'Escape' && details.current) {
-            event.stopPropagation()
-            details.current.open = false
-            summary.current?.focus()
-          }
-        }}
-      >
-        <summary ref={summary} className="sz-tool-btn-menu" aria-label="Apoios de uso">
-          <SlidersHorizontal aria-hidden="true" />
-        </summary>
-        <div className="sz-tool-supports__panel">
-          <fieldset disabled={disabled}>
-            <legend>Apoios de uso</legend>
-            {choices.map(([key, label]) => (
-              <label key={key}>
-                <input
-                  type="checkbox"
-                  checked={selected[key]}
-                  disabled={disabled || (key === 'narration' && !audioAvailable)}
-                  onChange={(event) =>
-                    setDraft({
-                      key: signature,
-                      value: { ...selected, [key]: event.target.checked },
-                    })
-                  }
-                />
-                <span>{label}</span>
-              </label>
-            ))}
-          </fieldset>
-          {controller.readOnly ? (
-            <p>Esta sessão permite somente consultar.</p>
-          ) : controller.status === 'loading' ? (
-            <p role="status">Lendo seus apoios…</p>
-          ) : null}
-          {controller.error ? (
-            <div role="alert">
-              <p>{controller.error}</p>
-              <button type="button" className="sz-tool-pill" onClick={controller.reload}>
-                Tentar novamente
-              </button>
-            </div>
-          ) : null}
-          <div className="sz-tool-supports__actions">
-            <button
-              type="button"
-              className="sz-tool-pill sz-tool-pill--primary"
-              disabled={disabled || JSON.stringify(selected) === signature}
-              onClick={() => void save()}
-            >
-              {controller.status === 'saving' ? 'Guardando…' : 'Guardar apoios'}
+    <div className="sz-tool-supports">
+      <ApoiosMenu
+        apoios={apoios}
+        onMudar={mudar}
+        faixa={band}
+        variante="ferramenta"
+        lado="inicio"
+        somenteLeitura={controller.readOnly}
+        ocupado={!controller.canSave}
+        aviso={controller.status === 'loading' ? 'Lendo seus apoios…' : (controller.error ?? null)}
+        extra={
+          controller.error && controller.status === 'error' ? (
+            <button type="button" className="sz-tool-pill" onClick={controller.reload}>
+              Tentar novamente
             </button>
-            <button
-              type="button"
-              className="sz-tool-pill"
-              disabled={disabled}
-              onClick={() => void save(true)}
-            >
-              Usar padrão
-            </button>
-          </div>
-        </div>
-      </details>
+          ) : null
+        }
+      />
       {supports.narration && audioAvailable ? (
         <button
           type="button"

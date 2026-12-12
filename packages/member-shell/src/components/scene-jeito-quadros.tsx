@@ -13,6 +13,7 @@ import {
   sceneNativeCast,
 } from '@sistemazero/core/learning/scene'
 import { useEffect, useState } from 'react'
+import { menosMovimentoAgora } from '../lib/use-menos-movimento'
 import { SceneButton } from './exploration-stage'
 import { FundoDoCenario } from './scene-arte'
 import { Escolha } from './scene-bench'
@@ -51,7 +52,7 @@ function useQuadroNaPrevia(tocando: boolean, fps: JeitoQuadrosFps): number {
   useEffect(() => {
     setQuadro(0)
     if (!tocando) return
-    const menos = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+    const menos = menosMovimentoAgora()
     const intervalo = jeitoQuadrosDuracao(fps) * (menos ? 4 : 1)
     const id = window.setInterval(() => setQuadro((q) => (q + 1) % 2), intervalo)
     return () => window.clearInterval(id)

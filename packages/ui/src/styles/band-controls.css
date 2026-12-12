@@ -479,6 +479,164 @@
   .sz-dias[data-faixa="realizador"] .sz-dia:not([data-ponta="true"]) {
     box-shadow: 0 0 0 1px var(--sz-line, #e3e7ef);
   }
+
+  /* ── O menu Apoios (páginas e ferramentas) ─────────────────── */
+  .sz-apoios {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+  .sz-apoios__botao {
+    display: inline-flex;
+    min-height: var(--fx-toque, 3.25rem);
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: var(--fx-raio, 1rem);
+    background: #fff;
+    color: var(--sz-ink, #0f1a33);
+    font: inherit;
+    font-weight: 900;
+    font-size: 1.0625rem;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 var(--fx-contorno, 2px) var(--sz-line, #d6deea),
+      0 var(--fx-relevo, 4px) 0 var(--fx-contorno, 2px) var(--sz-card-step, #b9c6d9);
+  }
+  .sz-apoios__botao svg {
+    width: 1.25em;
+    height: 1.25em;
+  }
+  .sz-apoios__botao[aria-expanded="true"] {
+    color: var(--sz-action, #1b5cf3);
+    box-shadow:
+      0 0 0 3px var(--sz-action, #1b5cf3),
+      0 var(--fx-relevo, 4px) 0 3px var(--sz-action-step, #1343b8);
+  }
+  .sz-apoios__botao:focus-visible {
+    outline: 3px solid var(--sz-ink, #0f1a33);
+    outline-offset: 4px;
+  }
+  .sz-apoios[data-faixa="faisca"] .sz-apoios__botao {
+    padding: 0 1.5rem;
+    font-size: 1.375rem;
+  }
+  .sz-apoios[data-faixa="explorador"] .sz-apoios__botao {
+    font-size: 1.25rem;
+  }
+  .sz-apoios[data-faixa="realizador"] .sz-apoios__botao {
+    box-shadow: 0 0 0 1px var(--sz-line, #e3e7ef);
+  }
+  .sz-apoios__painel {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    z-index: 80;
+    display: flex;
+    width: min(30rem, calc(100vw - 2rem));
+    max-height: min(80vh, 44rem);
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    overflow-y: auto;
+    border-radius: calc(var(--fx-raio, 1rem) + 0.5rem);
+    background: #fff;
+    color: var(--sz-ink, #0f1a33);
+    font-family: var(--font-nunito, Nunito), Nunito, ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
+    white-space: normal;
+    box-shadow:
+      0 0 0 var(--fx-contorno, 2px) var(--sz-line, #d6deea),
+      0 var(--fx-relevo, 4px) 0 var(--fx-contorno, 2px) var(--sz-card-step, #b9c6d9),
+      0 18px 40px rgb(16 24 40 / 0.16);
+  }
+  .sz-apoios__painel[hidden] {
+    display: none;
+  }
+  .sz-apoios__painel[data-lado="inicio"] {
+    right: auto;
+    left: 0;
+  }
+  .sz-apoios__painel:focus {
+    outline: none;
+  }
+  .sz-apoios[data-faixa="faisca"] .sz-apoios__painel {
+    width: min(32rem, calc(100vw - 2rem));
+  }
+  :is(
+      .sz-apoios[data-faixa="arquiteto"],
+      .sz-apoios[data-faixa="visionario"],
+      .sz-apoios[data-faixa="realizador"]
+    )
+    .sz-apoios__painel {
+    width: min(25rem, calc(100vw - 2rem));
+    gap: 0.5rem;
+  }
+  .sz-apoios__topo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .sz-apoios__titulo {
+    flex: 1;
+    margin: 0;
+    font-family: var(--font-baloo, "Baloo 2"), "Baloo 2", Nunito, sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .sz-apoios[data-faixa="faisca"] .sz-apoios__titulo {
+    font-size: 2rem;
+  }
+  .sz-apoios[data-faixa="realizador"] .sz-apoios__titulo {
+    font-family: var(--font-nunito, Nunito), Nunito, sans-serif;
+    font-size: 1.1875rem;
+  }
+  .sz-apoios__fechar {
+    display: grid;
+    width: var(--fx-toque, 2.75rem);
+    height: var(--fx-toque, 2.75rem);
+    flex: none;
+    place-items: center;
+    border: 0;
+    border-radius: var(--fx-raio, 1rem);
+    background: #fff;
+    color: var(--sz-ink, #0f1a33);
+    cursor: pointer;
+    box-shadow:
+      0 0 0 var(--fx-contorno, 2px) var(--sz-line, #d6deea),
+      0 var(--fx-relevo, 4px) 0 var(--fx-contorno, 2px) var(--sz-card-step, #b9c6d9);
+  }
+  .sz-apoios__fechar svg {
+    width: 45%;
+    height: 45%;
+  }
+  .sz-apoios__fechar:focus-visible {
+    outline: 3px solid var(--sz-ink, #0f1a33);
+    outline-offset: 3px;
+  }
+  .sz-apoios__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .sz-apoios__nota {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--sz-ink-muted, #46536e);
+  }
+  .sz-apoios__aviso {
+    margin: 0;
+    font-weight: 800;
+    font-size: 0.9375rem;
+  }
+  .sz-apoios__aviso:empty {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

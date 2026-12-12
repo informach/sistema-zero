@@ -171,3 +171,40 @@ pasta). Atividades e trilhas ficam com a outra frente (backend de atividades, tr
   Escola e aos playgrounds sem mexer nos `globals.css` deles), numa camada `components`.
 - Testes: `ui/tests/band-controls.test.tsx` (marcação e funções) e
   `community-kids/tests/band-controls.test.tsx` (clique, teclado e a lista com o DOM).
+
+### A3. Apoios unificados
+
+- Uma preferência só: o namespace `platform` (`core/src/kids-platform/preferences.ts`) ganhou
+  `words` (Palavras junto aos ícones) e `listen` (Botão para ouvir), opcionais (o que já estava
+  gravado continua lido igual). `core/src/kids-platform/apoios.ts`: `apoiosDeUso(platform, faixa,
+  legado)` resolve o perfil → a escolha antiga da ferramenta (só lida) → o padrão da faixa (o Ouvir
+  já vem ligado na Faísca e no Explorador); `apoiosParaFerramenta` manda "Botões maiores"
+  desligado como ausente, para a ferramenta manter o tamanho de base da faixa.
+- `ui/src/components/ui/apoios-menu.tsx` (`ApoiosMenu`): o botão "Apoios" (ou o quadrado das
+  ferramentas) e a janela com as 4 opções, cada uma com o `LinhaInterruptor` e a frase da faixa.
+  Vale na hora: o interruptor mostra a escolha, grava, e volta atrás com aviso se falhar. Esc fecha
+  e devolve o foco; clicar fora fecha.
+- Plataforma: `components/kids/apoios-da-pagina.tsx`; o `FaiscaApoios` virou um atalho para ele
+  (as telas que já o usam, inclusive as da trilha, não foram mexidas). O `PlatformSupports` resolve
+  os 4 apoios, põe `data-sz-palavras`/`data-sz-ouvir` no `<html>` (só quando a pessoa escolheu) e
+  avisa as ferramentas abertas (`member-shell/src/lib/apoios-evento.ts`, evento `sz-apoios`).
+- Ferramentas: o `CreatorPresentationControls` (Pinta, Molda, Estúdio, Pensa: os mesmos pontos de
+  montagem) é o `ApoiosMenu` no quadrado da barra, sem "Guardar apoios" nem "Usar padrão". O
+  `useCreatorToolPreference` lê os apoios do perfil na MESMA leitura das preferências, grava com
+  `savePlatform` (PUT `{ platform }`, confirmado pela resposta) e ouve a página; o
+  `useCreatorPresentationState` projeta a apresentação a partir deles. Host sem os apoios do perfil
+  cai no `save` da ferramenta, também na hora.
+- CSS: "Botões maiores" em camada (`globals.css`): cada peça com medida própria (`fx-botao` e os
+  tamanhos de cada faixa, `aq-botao`, `fx-ouvir`, os ladrilhos do menu) vai ao toque da faixa sem
+  nunca ficar menor (`max()`), e a letra sobe 2px; o botão sem peça ganha o toque com
+  especificidade zero (até 68px); o `sz-btn-gradient` das páginas lê `--fx-toque`
+  (`faixa-aula.css`); as ferramentas sobem pelo `--sz-tool-hit`. Ouvir desligado de propósito
+  esconde o `.sz-zappy-ouvir`/`.fx-ouvir`.
+- "Menos movimento": `member-shell/src/lib/use-menos-movimento.ts` (`useMenosMovimento` e
+  `menosMovimentoAgora`) lê `data-sz-reduced-motion` + `prefers-reduced-motion` e muda na hora.
+  Usado no Zappy animado (fica no pôster), nas cenas (`scene-activity`, `scene-jeito-*`,
+  `scene-walk-camera-lenta`), no confete e no pré-carregamento do mascote. A galeria do Estúdio
+  segue o atributo do `<html>` (a regra de transições do `globals.css` vale no documento inteiro).
+- Testes: `core/src/kids-platform/preferences.test.ts`, `community-kids/tests/apoios.test.tsx`,
+  `member-shell/tests/fixtures/creator-tool-preferences.fixture.tsx` (pelo
+  `creator-tool-preferences-client.test.ts`).

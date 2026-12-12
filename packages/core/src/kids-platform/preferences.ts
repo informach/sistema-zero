@@ -5,6 +5,13 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
   trackView: z.enum(['path', 'list']).optional(),
   largeControls: z.boolean().optional(),
   reducedMotion: z.boolean().optional(),
+  /**
+   * Os dois apoios que eram só das ferramentas (proposta de 12/12/2026: um menu "Apoios" só, para
+   * a plataforma e as quatro ferramentas, guardado uma vez no perfil). `words` = "Palavras junto aos
+   * ícones"; `listen` = "Botão para ouvir". Ausente = o padrão da faixa (`apoiosDeUso`).
+   */
+  words: z.boolean().optional(),
+  listen: z.boolean().optional(),
   /** Compatibilidade de dados: esta preferência antiga não autoriza participação. */
   ranking: z.boolean().optional(),
   goal: z.enum(['guided', 'explore']).optional(),

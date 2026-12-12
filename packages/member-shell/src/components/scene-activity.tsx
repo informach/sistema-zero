@@ -72,6 +72,7 @@ import {
   writeSceneDraft,
 } from '../lib/scene-controller'
 import type { LessonBlockView } from '../lib/types'
+import { useMenosMovimento } from '../lib/use-menos-movimento'
 import { DialogueBlockView, type DialogueSpeech } from './dialogue-block'
 import { ExperienceComparison } from './experience-scene'
 import { ExplorationPieces } from './exploration-pieces'
@@ -511,14 +512,13 @@ export function SceneActivityView({
     fila.current = []
   })
 
+  // "Menos movimento" do perfil (menu Apoios) ou do sistema: a cena para no quadro em que está.
+  const menosMovimento = useMenosMovimento()
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => {
-      setReduced(media.matches)
-      if (media.matches) setRunning(false)
-    }
-    update()
-    media.addEventListener('change', update)
+    setReduced(menosMovimento)
+    if (menosMovimento) setRunning(false)
+  }, [menosMovimento])
+  useEffect(() => {
     // O relógio da cena convive com a fala do Zappy (`tipo: 'relogio'`, 08/11/2026).
     const unregister = registerLessonMedia(
       owner.current,
@@ -532,7 +532,6 @@ export function SceneActivityView({
       { tipo: 'relogio' },
     )
     return () => {
-      media.removeEventListener('change', update)
       pedidoDoMovimento.current++
       unregister()
       void audio.current?.close()
