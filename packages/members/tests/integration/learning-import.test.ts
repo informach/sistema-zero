@@ -3,14 +3,29 @@ import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import {
   isLearningManifest,
+  readManifestStudioProjectExamples,
   readStudioProjectExamples,
+  remapStudioExampleSections,
   type StudioProjectExamples,
 } from '@sistemazero/core/learning'
 import { isStudioAuthoringProject } from '@sistemazero/core/studio/authoring-project'
+import { importedLearningId } from '../../src/domain/learning/learning-import'
 import { changeDraft, readDraft } from '../draft-authoring-helpers'
 import { buildApp, seedSampleCourse } from '../helpers'
 
 const actor = '11111111-1111-1111-1111-111111111111'
+function importedStudioContent(content: unknown, lessonId: string) {
+  if (typeof content !== 'object' || content === null || !('projectExamples' in content))
+    return content
+  const examples = readManifestStudioProjectExamples(content.projectExamples)
+  if (examples.kind !== 'valid') throw new Error('Invalid source example registry')
+  return {
+    ...content,
+    projectExamples: remapStudioExampleSections(examples.value, (key) =>
+      importedLearningId(lessonId, 'section', key),
+    ),
+  }
+}
 async function setup(number: 1 | 2) {
   const env = buildApp({ requireAdmin: true })
   const course = seedSampleCourse(env.courses, 'corre-dino', 'published', 'kids')
@@ -222,7 +237,7 @@ describe('manifest import through the authoring HTTP boundary', () => {
     if (!configured || !('content' in configured) || configured.content.kind !== 'studio')
       throw new Error('Estúdio ausente')
     expect(draft.document.blocks.filter((b) => b.content.kind === 'studio')).toEqual([
-      { id, content: configured.content },
+      { id, content: importedStudioContent(configured.content, f.lessonId) },
     ])
     expect(draft.document.sections.filter((s) => s.workspaceBlockId)).toHaveLength(
       f.document.sections.filter((s) => s.workspaceKey).length,
@@ -290,7 +305,7 @@ describe('manifest import through the authoring HTTP boundary', () => {
     const authored = f.document.blocks.find((b) => 'content' in b && b.content.kind === 'studio')
     if (!authored || !('content' in authored)) throw new Error('Estúdio ausente')
     const actual: unknown = studio?.content
-    expect(actual).toEqual(authored.content)
+    expect(actual).toEqual(importedStudioContent(authored.content, f.lessonId))
     expect(draft.document.sections.filter((s) => s.workspaceBlockId)).toHaveLength(
       f.document.sections.filter((s) => s.workspaceKey).length,
     )
@@ -424,7 +439,7 @@ describe('manifest import through the authoring HTTP boundary', () => {
     expect(draft.document.blocks.some((block) => block.id === omittedBlockId)).toBe(false)
     expect(draft.document.sections.some((section) => section.id === omittedSectionId)).toBe(false)
     expect(draft.document.blocks.find((block) => block.id === studioBlockId)?.content).toEqual(
-      configured.content,
+      importedStudioContent(configured.content, f.lessonId),
     )
     expect(
       draft.document.sections

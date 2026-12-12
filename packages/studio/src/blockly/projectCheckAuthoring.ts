@@ -237,6 +237,7 @@ export function studioSectionCompletionReview(
         return resolved.issues.map((issue) => ({ sectionId: section.id, message: issue.message }))
       const solution = resolved.kind === 'resolved' ? resolved.solution : undefined
       const checkpoint = resolved.kind === 'resolved' ? resolved.entry : undefined
+      const referenceProjects = [checkpoint, solution].filter((project) => project !== undefined)
       const nameOf = (id: string) => checks.find((check) => check.id === id)?.label ?? id
       // Inicial e gabarito são conferidos aqui só na ESTRUTURA; a execução é do "Testar agora".
       const structural = checks.filter(
@@ -252,6 +253,8 @@ export function studioSectionCompletionReview(
                 structural.filter((check) => !syncing(initial) || check.rule.type === 'usesBlock'),
                 project,
                 initial,
+                undefined,
+                referenceProjects,
               ).results
         return projectEntryReport(
           checks.map<ProjectObjectiveVerdictRow>((check) => ({
@@ -310,7 +313,13 @@ export function studioSectionCompletionReview(
       // O gabarito da professora precisa cumprir o que a parte exige: um objetivo obrigatório que
       // nem o gabarito cumpre é um objetivo que a criança não consegue cumprir.
       if (solution === undefined) return []
-      const { results } = evaluateStudioSectionObjectives(structural, solution, initial)
+      const { results } = evaluateStudioSectionObjectives(
+        structural,
+        solution,
+        initial,
+        undefined,
+        referenceProjects,
+      )
       return [
         ...results
           .filter((result) => !result.optional && !result.passed)

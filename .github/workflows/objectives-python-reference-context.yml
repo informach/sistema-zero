@@ -56,6 +56,7 @@ jobs:
             patches
             scripts
             .railway
+            docs
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -71,6 +72,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-project-checker.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/integration/python-section-project.test.ts tests/integration/python-project-check-authoring.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/integration/section-objectives-execution.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/integration/learning-import.test.ts tests/integration/meu-jeito-import.test.ts
       - run: bun --no-env-file test --cwd packages/admin tests/python-objective-authoring-request.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/activity-studio-objective-rules.test.ts
       - run: bun --no-env-file packages/members/tests/fixtures/python-objective-source-fence.ts
