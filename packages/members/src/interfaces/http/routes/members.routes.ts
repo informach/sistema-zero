@@ -65,7 +65,6 @@ import type { SaveCourseRatingService } from '../../../application/save-course-r
 import type { AuthorizeFreeRuntimeService } from '../../../application/studio/authorize-free-runtime.service'
 import type { StudioStudentTestsService } from '../../../application/studio/studio-student-tests.service'
 import type { StudioBuilderService } from '../../../application/studio-pro/studio-builder.service'
-import type { GetStudioUnlocksService } from '../../../application/studio-unlocks/get-studio-unlocks.service'
 import type { TeacherThreadsService } from '../../../application/teacher-threads/teacher-threads.service'
 import type { UsageTimeService } from '../../../application/usage-time/usage-time.service'
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
@@ -244,7 +243,6 @@ export interface MembersRoutesDeps {
   saveCourseRating: SaveCourseRatingService
   getGamification: GetGamificationService
   getChallenge: GetChallengeService
-  getStudioUnlocks: GetStudioUnlocksService
   getMissions: GetMissionsService
   claimMission: ClaimMissionService
   claimUnitChest: ClaimUnitChestService
@@ -760,10 +758,9 @@ export function membersRoutes(deps: MembersRoutesDeps) {
                 gamificationActor(headers, query.audience, 'read'),
                 query.audience,
               )
-            : deps.getStudioUnlocks.execute(
-                resolveUserId(headers),
-                query.audience ?? 'kids',
-                resolveAccountId(headers),
+            : ownGamification().studioUnlocks(
+                gamificationActor(headers, query.audience, 'read'),
+                query.audience,
               ),
         {
           query: t.Object({ ...AudienceQuery.properties, source: t.Optional(t.Literal('course')) }),

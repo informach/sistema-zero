@@ -26,6 +26,11 @@ import { trackChestEvents, unitChestEvents } from '../../../domain/gamification/
 import { MISSIONS_BY_SLUG } from '../../../domain/gamification/missions'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
 import {
+  type StudioBandPack,
+  studioBandUnlockPlan,
+  studioCourseUnlockPlan,
+} from '../../../domain/gamification/studio-unlock-plan'
+import {
   bandCelebrationDecision,
   bandCelebrationView,
   bandGiftSourceId,
@@ -179,6 +184,47 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     )
     context.assertCurrent()
     return result
+  }
+  async studioUnlocks(
+    context: LearningCreationContext,
+    input: { pack: StudioBandPack | null; reconcile: boolean },
+  ) {
+    const captured = structuredClone(input),
+      owner = learningSubjectCoordinates(context.identity),
+      audience = learningAudience(context.identity.kind)
+    const read = async (tx: Tx, budget: LearningStorageSqlBudget) => {
+      const gamification = new DrizzleGamificationRepository(tx, this.clock, budget),
+        unlocks = new DrizzleStudioUnlockRepository(tx)
+      const live = await gamification.listStudioUnlocksByCourse(owner.userId, audience)
+      await budget()
+      const frozen = await unlocks.listGrants(owner.userId, audience)
+      await budget()
+      const frozenBands = await unlocks.listBandGrants(owner.userId, audience)
+      const courses = studioCourseUnlockPlan(live, frozen),
+        bands = studioBandUnlockPlan(captured.pack, frozenBands)
+      return {
+        blocks: [...new Set([...bands.blocks, ...courses.blocks])],
+        courses: courses.grants,
+        bands: bands.grants,
+      }
+    }
+    const observed = await this.run(context, false, read)
+    if (!captured.reconcile || (!observed.courses.length && !observed.bands.length))
+      return { blocks: observed.blocks }
+    // Re-read after taking the native subject fences. No Auth/network call occurs under SQL locks.
+    return this.run(context, true, async (tx, budget) => {
+      const current = await read(tx, budget),
+        unlocks = new DrizzleStudioUnlockRepository(tx)
+      if (current.bands.length) {
+        await budget()
+        await unlocks.saveBandGrants(owner.userId, audience, current.bands)
+      }
+      if (current.courses.length) {
+        await budget()
+        await unlocks.saveGrants(owner.userId, audience, current.courses)
+      }
+      return { blocks: current.blocks }
+    })
   }
   courseUnlocks(context: LearningCreationContext) {
     return this.run(context, false, async (tx, budget) => {

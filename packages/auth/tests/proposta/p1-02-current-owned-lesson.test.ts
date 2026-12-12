@@ -358,6 +358,34 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
       status: 200,
       body: { blocks: ['sz_g2d_create_ship'] },
     })
+    const fullUnlocksPath = '/members/studio/unlocks?audience=adult',
+      fullUnlocks = await s.membersRequest(fullUnlocksPath, { headers }),
+      fullBody = await fullUnlocks.json()
+    expect({ status: fullUnlocks.status, body: fullBody }).toMatchObject({
+      status: 200,
+      body: { blocks: expect.arrayContaining(['sz_g2d_create_ship', 'band-only-block']) },
+    })
+    expect(fullBody.blocks).not.toContain('other-account-block')
+    const bandGrants = await s.membersSql<
+      { user_id: string; audience: string; source_band: string; write_version: string }[]
+    >`
+      select user_id,audience,source_band,xmin::text as write_version from members.studio_block_grants
+      where user_id in (${profileId}::uuid,${f.actor.accountId}::uuid) and source_band='realizador'`
+    expect([...bandGrants]).toMatchObject([
+      { user_id: profileId, audience: 'kids', source_band: 'realizador' },
+    ])
+    const unchanged = await s.membersRequest(fullUnlocksPath, { headers })
+    expect(unchanged.status).toBe(200)
+    expect([
+      ...(await s.membersSql`
+      select user_id,audience,source_band,xmin::text as write_version from members.studio_block_grants
+      where user_id in (${profileId}::uuid,${f.actor.accountId}::uuid) and source_band='realizador'`),
+    ]).toEqual([...bandGrants])
+    const courseOnly = await s.membersRequest(unlocksPath, { headers })
+    expect({ status: courseOnly.status, body: await courseOnly.json() }).toEqual({
+      status: 200,
+      body: { blocks: ['sz_g2d_create_ship'] },
+    })
     expect(
       (
         await s.membersRequest(lessonPath, {
@@ -370,6 +398,7 @@ describe.skipIf(!configured)('FAM115 real current regular session to legacy own 
     expect((await post('reserve', actor, input)).status).toBe(403)
     expect((await s.membersRequest(lessonPath, { headers })).status).toBe(403)
     expect((await s.membersRequest(unlocksPath, { headers })).status).toBe(403)
+    expect((await s.membersRequest(fullUnlocksPath, { headers })).status).toBe(403)
     expect(
       (
         await s.membersRequest(`${lessonPath}/position`, {

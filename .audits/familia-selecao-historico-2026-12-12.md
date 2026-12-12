@@ -311,3 +311,20 @@ O plano não autoriza nem grava nada. A paleta padrão ainda não usa o contexto
 a próxima integração deve revalidar dentro da transação de escrita, sem RPC sob trava,
 preservar congelados e incluir somente o pacote pessoal publicado. Não substituir D porP
 nos headers nem usar o snapshot do criador como autoridade atual.
+
+A paleta completa agora usa o mesmo produtor nativo de ator/sujeito atual. O pacote essencial
+vem da fonte publicada: adulto/Owned é Realizador; criança usa ageBand pessoal, nunca a faixa
+efetiva da turma. Suporte lê o piso existente e não reconcilia. A fonte é injetada explicitamente;
+o harness legado declara que não tem pacotes essenciais publicados, sem fingir produção.
+O plano é lido em snapshot protegido. Sem crescimento, não entra em transação de escrita.
+Com crescimento, relê o plano sob as cercas nativas e só então congela curso/faixa por união
+atômica, no mesmo namespace físico e na janela original. Nenhum RPC ocorre sob trava.
+O gravador de faixa foi compartilhado com o caminho anterior, que conserva suas próprias
+cercas de owner/exclusão. A dependência morta getStudioUnlocks saiu do controlador e dos
+respectivos argumentos de composição; o serviço antigo ainda é usado por outros consumidores.
+
+RED da rota padrão também reproduziu200 com fonte atual negando403. GREEN45casos/
+136asserções de serviço/rota e SDK5/37. O SDK agora declara current_subject também na paleta
+completa. A prova SQL foi ampliada para exigir concessão Realizador somenteP/kids, piso antigo
+preservado, ausência de blocosD, segunda leitura sem alterar xmin e celebração de curso ainda
+sem concessão de faixa. SQL/tipos desta extensão aguardam CI; o layout continua OFF.

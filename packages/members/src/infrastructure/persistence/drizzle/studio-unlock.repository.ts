@@ -61,34 +61,48 @@ export class DrizzleStudioUnlockRepository
           .limit(1)
         if (canonical?.deletedAt) throw new ForbiddenError('Este perfil foi excluído.')
       }
-      await tx
-        .insert(studioBlockGrants)
-        .values(
-          captured.grants.map((grant) => ({
-            id: randomUUID(),
-            userId: captured.owner.userId,
-            audience: captured.audience,
-            courseId: null,
-            sourceBand: grant.band,
-            sourceVersion: grant.version,
-            blocks: grant.blocks,
-            grantedAt: new Date(),
-          })),
-        )
-        .onConflictDoUpdate({
-          target: [
-            studioBlockGrants.userId,
-            studioBlockGrants.audience,
-            studioBlockGrants.sourceBand,
-            studioBlockGrants.sourceVersion,
-          ],
-          set: {
-            blocks: sql<
-              string[]
-            >`(select coalesce(jsonb_agg(distinct value), '[]'::jsonb) from jsonb_array_elements_text(${studioBlockGrants.blocks} || excluded.blocks) as items(value))`,
-          },
-        })
+      await new DrizzleStudioUnlockRepository(tx).saveBandGrants(
+        captured.owner.userId,
+        captured.audience,
+        captured.grants,
+      )
     })
+  }
+
+  /** Caller already owns the authorized transaction and its erasure/authority fences. */
+  async saveBandGrants(
+    userId: string,
+    audience: CourseAudience,
+    grants: readonly StudioBandGrant[],
+  ): Promise<void> {
+    if (!grants.length) return
+    await this.db
+      .insert(studioBlockGrants)
+      .values(
+        grants.map((grant) => ({
+          id: randomUUID(),
+          userId,
+          audience,
+          courseId: null,
+          sourceBand: grant.band,
+          sourceVersion: grant.version,
+          blocks: grant.blocks,
+          grantedAt: new Date(),
+        })),
+      )
+      .onConflictDoUpdate({
+        target: [
+          studioBlockGrants.userId,
+          studioBlockGrants.audience,
+          studioBlockGrants.sourceBand,
+          studioBlockGrants.sourceVersion,
+        ],
+        set: {
+          blocks: sql<
+            string[]
+          >`(select coalesce(jsonb_agg(distinct value), '[]'::jsonb) from jsonb_array_elements_text(${studioBlockGrants.blocks} || excluded.blocks) as items(value))`,
+        },
+      })
   }
 
   async freezeGrants(

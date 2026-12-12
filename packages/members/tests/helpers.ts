@@ -1280,7 +1280,6 @@ export function buildApp(
         accessCheck,
       ),
       getChallenge: new GetChallengeService(gamification, challengeConfig, clock),
-      getStudioUnlocks,
       getMissions,
       claimMission: new ClaimMissionService(
         gamification,
@@ -1365,6 +1364,7 @@ export function buildApp(
         },
       }),
       ownGamification: nativeOwnGamificationFixture({
+        studioUnlocks: getStudioUnlocks,
         clock,
         gamification,
         kids: kidsRegistry,

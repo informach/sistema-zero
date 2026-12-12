@@ -20,6 +20,7 @@ import {
 import { SetVacationService } from '../../src/application/gamification/set-vacation.service'
 import { toGamificationDeltaView } from '../../src/application/mappers/views'
 import type { ParentControlsService } from '../../src/application/parent-controls/parent-controls.service'
+import type { GetStudioUnlocksService } from '../../src/application/studio-unlocks/get-studio-unlocks.service'
 import { ContentNotFoundError } from '../../src/domain/course/course.errors'
 import type { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
@@ -47,6 +48,7 @@ import { currentLearningActorFixture } from '../support/learning-creation-contex
 export function nativeOwnGamificationFixture(input: {
   clock: () => Date
   gamification: GamificationRepository
+  studioUnlocks: Pick<GetStudioUnlocksService, 'execute' | 'read'>
   kids: KidsProfileRegistry
   parents: ParentControlsService
   courses: CourseRepository
@@ -139,6 +141,13 @@ export function nativeOwnGamificationFixture(input: {
     return { ...s, hasAccess, today, view }
   }
   const store: NativeOwnGamificationStore = {
+    studioUnlocks: (context, { pack, reconcile }) => {
+      if (pack) throw new Error('Esta fixture não declara pacotes essenciais publicados.')
+      const s = own(context)
+      return reconcile
+        ? input.studioUnlocks.execute(s.userId, s.audience, s.accountId)
+        : input.studioUnlocks.read(s.userId, s.audience)
+    },
     courseUnlocks: async (context) => {
       const s = own(context)
       const grants = await input.gamification.listStudioUnlocksByCourse(s.userId, s.audience)
@@ -247,6 +256,7 @@ export function nativeOwnGamificationFixture(input: {
     },
   }
   return new NativeOwnGamificationService({
+    essentialPackage: () => null,
     actors,
     store,
     // Trilhas por faixa (T4): o adulto é Realizador; a criança sem as fontes fica sem faixa.

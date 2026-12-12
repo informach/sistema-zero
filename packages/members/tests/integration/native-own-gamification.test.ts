@@ -152,6 +152,7 @@ test('negação e queda atuais propagam aos caminhos nativos, sem fallback legad
     for (const [method, path, body] of [
       ['GET', '/gamification/me', undefined],
       ['GET', '/studio/unlocks?source=course', undefined],
+      ['GET', '/studio/unlocks', undefined],
       ['GET', '/gamification/missions/me', undefined],
       ['POST', '/gamification/missions/daily-aula/claim', undefined],
       ['PUT', '/gamification/vacation', { from: null, to: null }],
@@ -259,6 +260,7 @@ test('disponibilidade Hub usa a janela original: false preserva regra; null/erro
       sessionExpiresAt: '2026-06-02T13:00:00.000Z',
     },
     service = new NativeOwnGamificationService({
+      essentialPackage: () => null,
       clock,
       actors: {
         resolve: async (delivery) =>
@@ -287,6 +289,9 @@ test('disponibilidade Hub usa a janela original: false preserva regra; null/erro
         },
       },
       store: {
+        studioUnlocks: async () => {
+          throw new Error('Não deve ler a paleta.')
+        },
         courseUnlocks: async () => {
           throw new Error('Não deve ler conquistas.')
         },

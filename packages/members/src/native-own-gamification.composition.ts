@@ -1,3 +1,4 @@
+import { studioEssentialPackage } from '@sistemazero/studio/essential-packages'
 import type { AccessShadowService } from './application/access-rights/access-shadow.service'
 import type { LearnerTracksService } from './application/band-tracks/learner-tracks.service'
 import type { ToolAccessService } from './application/creator-tools/tool-access.service'
@@ -25,6 +26,7 @@ export function createNativeOwnGamification(input: {
   tracks?: Pick<LearnerTracksService, 'unitChest'>
 }) {
   return new NativeOwnGamificationService({
+    essentialPackage: studioEssentialPackage,
     actors: createCurrentLearningActorHttpGateway({
       includeTeamAccess: true,
       baseUrl: input.env.AUTH_BASE_URL,

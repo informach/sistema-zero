@@ -1,4 +1,8 @@
-import { type BandCelebrationView, rankingVisibleByDefault } from '@sistemazero/core/age-bands'
+import {
+  type AgeBand,
+  type BandCelebrationView,
+  rankingVisibleByDefault,
+} from '@sistemazero/core/age-bands'
 import { isTeamRole } from '@sistemazero/core/identity'
 import type { KidsPlatformContext } from '@sistemazero/core/kids-platform'
 import {
@@ -14,6 +18,7 @@ import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { currentRankingSubjectKey } from '../../domain/gamification/current-ranking'
 import { UnitNotCompletedError } from '../../domain/gamification/gamification.errors'
 import { NativeOwnGamificationUnavailableError } from '../../domain/gamification/native-own-gamification.errors'
+import type { StudioBandPack } from '../../domain/gamification/studio-unlock-plan'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { HubGateway } from '../../domain/ports/hub-gateway.port'
@@ -36,6 +41,10 @@ import type { CurrentRankingService } from './current-ranking.service'
 
 export interface NativeOwnGamificationStore {
   courseUnlocks(context: LearningCreationContext): Promise<StudioUnlocksView>
+  studioUnlocks(
+    context: LearningCreationContext,
+    input: { pack: StudioBandPack | null; reconcile: boolean },
+  ): Promise<StudioUnlocksView>
   me(context: LearningCreationContext): Promise<GamificationMeView>
   vacation(
     context: LearningCreationContext,
@@ -88,6 +97,7 @@ export class NativeOwnGamificationService {
       bands: Pick<LearnerBandService, 'readingOf'>
       /** Trilhas por faixa (T8): as ferramentas de quem está na sessão. */
       tools: Pick<ToolAccessService, 'forSession'>
+      essentialPackage: (band: AgeBand | null) => StudioBandPack | null
       ranking?: Pick<CurrentRankingService, 'monthly'>
       /** Marco B (B5): a trilha como a criança vê, para o baú de cada unidade. */
       tracks?: Pick<LearnerTracksService, 'unitChest'>
@@ -98,6 +108,20 @@ export class NativeOwnGamificationService {
   async courseUnlocks(actor: LearningDeliveryActor, presentation?: CourseAudience) {
     const context = await this.current(actor, presentation)
     const result = await this.deps.store.courseUnlocks(context)
+    context.assertCurrent()
+    return result
+  }
+
+  async studioUnlocks(actor: LearningDeliveryActor, presentation?: CourseAudience) {
+    const { context, supportView } = await this.currentView(actor, presentation)
+    const band = supportView
+      ? null
+      : context.presentationAudience === 'adult'
+        ? 'realizador'
+        : (await this.deps.bands.readingOf(context.identity)).ageBand
+    context.assertCurrent()
+    const pack = supportView ? null : this.deps.essentialPackage(band)
+    const result = await this.deps.store.studioUnlocks(context, { pack, reconcile: !supportView })
     context.assertCurrent()
     return result
   }

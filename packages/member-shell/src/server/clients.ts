@@ -561,7 +561,7 @@ export function createMembersClient(
     (source?: 'course'): Promise<GatewayResponse<StudioUnlocksView>> =>
       gw.gatewayFetchReadonly('/members/studio/unlocks', {
         ...homeReadOptions,
-        learningScope: source === 'course' ? 'current_subject' : undefined,
+        learningScope: 'current_subject',
         query: { audience, ...(source ? { source } : {}) },
       }),
   )
@@ -917,7 +917,10 @@ export function createMembersClient(
      * leituras da rota, e por isso pode correr EM PARALELO com elas (o refresh é single-flight).
      */
     getStudioUnlocks(): Promise<GatewayResponse<StudioUnlocksView>> {
-      return gw.gatewayFetch('/members/studio/unlocks', { query: { audience } })
+      return gw.gatewayFetch('/members/studio/unlocks', {
+        learningScope: 'current_subject',
+        query: { audience },
+      })
     },
 
     /** Desafio do MÊS (game jam): tema global + `entered` — Server Component. */

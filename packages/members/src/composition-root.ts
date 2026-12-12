@@ -2314,7 +2314,6 @@ export async function createApplication(env: Env): Promise<Application> {
       saveCourseRating,
       getGamification,
       getChallenge,
-      getStudioUnlocks,
       authorizeFreeRuntime,
       studioStudentTests,
       getMissions,
