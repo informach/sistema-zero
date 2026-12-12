@@ -8,6 +8,8 @@ Permitir que a própria conta administrativa autora confirme a aprovação edito
 
 A alternativa de usar o fluxo de produção exigiria outra pessoa, já dispensada pela titular para homologação. Alterar diretamente os estados no banco perderia as verificações de prévia, conteúdo e versão. A implementação preserva essas verificações e usa as APIs oficiais.
 
+O mesmo ambiente permite publicar o catálogo dos cursos antes das gravações. Aulas sem vídeo real continuam identificadas como não produzidas, sem mídia fictícia. Em produção, o catálogo continua exigindo aula publicada. Trilhas que dependem de um recurso ainda não executável são registradas como impedidas.
+
 ## Execução
 
 - [ ] Implementar a política de ambiente no repositório de autoria e compor os valores reais na raiz do Members. Nenhum campo da requisição pode habilitar a exceção.

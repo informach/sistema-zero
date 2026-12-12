@@ -58,6 +58,151 @@ export async function run(p) {
     return j
   }
   const uuid = () => crypto.randomUUID()
+  if (p.action === 'publish-activities') {
+    if (process.env.RAILWAY_ENVIRONMENT_NAME !== 'staging')
+      throw Error('Publicação exclusiva de homologação')
+    const results = []
+    for (const item of p.items) {
+      const draft = await call('/activity-drafts/' + item.draftId)
+      if (
+        draft.activityId !== item.activityId ||
+        draft.content.learning?.sourceNamespace !== 'informach.educacao-financeira'
+      )
+        throw Error('Atividade fora do acervo autorizado')
+      const { preview, content } = await call('/activity-previews/' + item.preview.id)
+      if (
+        !preview.ready ||
+        draft.version !== preview.draftVersion ||
+        item.version !== draft.version
+      )
+        throw Error('Prévia desatualizada: ' + item.key)
+      const revisions = await call('/library-activities/' + item.activityId + '/revisions')
+      const current = revisions.find((r) => r.current)
+      if (current) {
+        if (current.contentSha256 !== preview.contentSha256)
+          throw Error('Revisão publicada divergente: ' + item.key)
+        results.push({
+          key: item.key,
+          draftId: draft.id,
+          activityId: item.activityId,
+          revisionId: current.id,
+          number: current.number,
+          alreadyPublished: true,
+        })
+        continue
+      }
+      const review = await call('/activity-previews/' + preview.id + '/reviews', 'POST', {
+        requestId: item.reviewRequestId,
+        previewId: preview.id,
+        contentSha256: preview.contentSha256,
+        decision: 'approved',
+        summary:
+          'Publicação de homologação autorizada pela titular. Aprovação do próprio autor real após revisão do acervo; sem segunda revisão independente e sem declaração de validação com estudantes.',
+        criteria: content.variants.flatMap((v) =>
+          content.criteria.map((c) => ({
+            variantId: v.id,
+            criterionId: c.id,
+            baseline: 'not_met',
+            solution: 'met',
+            note: 'Conferência editorial do acervo para testes em staging; respostas abertas continuam sujeitas à análise humana.',
+          })),
+        ),
+      })
+      const revision = await call('/activity-drafts/' + draft.id + '/publish', 'POST', {
+        requestId: item.publishRequestId,
+        draftId: draft.id,
+        expectedVersion: draft.version,
+        expectedCurrentRevisionId: null,
+        previewId: preview.id,
+        contentSha256: preview.contentSha256,
+        reviewId: review.id,
+      })
+      if (revision.approvedBy !== actor.id || revision.publishedBy !== actor.id)
+        throw Error('Identidade da publicação divergente')
+      results.push({
+        key: item.key,
+        draftId: draft.id,
+        activityId: item.activityId,
+        revisionId: revision.id,
+        number: revision.number,
+        reviewId: review.id,
+        alreadyPublished: false,
+      })
+    }
+    return results
+  }
+  if (p.action === 'publish-libraries') {
+    const results = []
+    for (const ref of p.libraries) {
+      const library = await call('/activity-libraries/' + ref.id)
+      if (
+        !library.slug.startsWith('educacao-financeira-') ||
+        library.activityCount !== ref.activities ||
+        library.publishedActivityCount !== ref.activities
+      )
+        throw Error('Biblioteca incompleta ou divergente')
+      results.push(
+        library.state === 'published'
+          ? library
+          : await call('/activity-libraries/' + library.id + '/state', 'POST', {
+              requestId: ref.requestId,
+              libraryId: library.id,
+              expectedVersion: library.version,
+              action: 'publish',
+            }),
+      )
+    }
+    return results
+  }
+  if (p.action === 'publish-courses') {
+    const results = []
+    for (const ref of p.courses) {
+      const course = await call('/courses/' + ref.id)
+      if (course.slug !== ref.slug || !course.slug.startsWith('educacao-financeira-'))
+        throw Error('Curso divergente')
+      const published =
+        course.status === 'published'
+          ? course
+          : await call('/courses/' + course.id, 'PATCH', {
+              slug: course.slug,
+              title: course.title,
+              status: 'published',
+              audience: course.audience,
+              learner: course.learner,
+              subtitle: course.subtitle,
+              description: course.description,
+              coverImageUrl: course.coverImageUrl,
+              version: course.version,
+            })
+      results.push({ id: published.id, slug: published.slug, status: published.status })
+    }
+    return results
+  }
+  if (p.action === 'publish-tracks') {
+    const results = []
+    for (const ref of p.tracks) {
+      const track = await call('/band-tracks/' + ref.id)
+      if (track.name !== ref.name) throw Error('Trilha divergente')
+      if (track.audience === 'adult' && track.items.some((i) => i.kind === 'library')) {
+        results.push({
+          id: track.id,
+          name: track.name,
+          status: track.status,
+          blocked: 'Execução de bibliotecas ainda não suportada no aplicativo adulto.',
+        })
+        continue
+      }
+      const result =
+        track.status === 'published'
+          ? track
+          : await call('/band-tracks/' + track.id, 'PATCH', {
+              version: track.version,
+              status: 'published',
+            })
+      results.push({ id: result.id, name: result.name, status: result.status })
+    }
+    return results
+  }
   if (p.action === 'audit') {
     const courses = []
     for (const ref of p.courses) {

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { allowsActivityAuthorApproval } from '../../src/domain/activity-library/publication-environment'
+import { isStagingPublicationEnvironment as allowsActivityAuthorApproval } from '../../src/domain/shared/staging-publication-environment'
 
 test('aprovação pelo autor é exclusiva do ambiente Railway de staging identificado', () => {
   expect(
