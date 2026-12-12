@@ -55,6 +55,12 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
   main/PR/plano. Não há reconstrução de imagem nem atualização de variáveis no
   deploy. Antes de publicar, conferir novamente a versão ativa do Worker e a
   ausência de deriva de outras frentes.
+- **Migração do Worker:** a versão ativa ainda não tem os namespaces
+  `PythonSourceAnalysisJobs` e `PythonSdkCurationJobs`. O plano operacional aceita
+  somente essas duas adições, com as migrações SQLite v5/v6 declaradas. Confere
+  namespace novo distinto e preservação exata de cada componente existente;
+  não exige igualdade integral de um conjunto que precisa crescer. Testes
+  recusam remoção, mudança de tipo/classe, duplicação e reutilização de namespace.
 - **Entrada ainda incompleta:** fonte completa sem candidato para um papel
   privado comprova objetivo não cumprido; não é ambiguidade técnica. O preparo
   não paga execução de uma regra cujo ator/alvo obrigatório está comprovadamente
