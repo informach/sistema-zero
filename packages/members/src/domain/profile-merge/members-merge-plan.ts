@@ -521,11 +521,17 @@ export const MERGE_COPIED_TOOLS = new Set([
   'lesson-studio',
   'lesson-pinta',
   'lesson-molda',
+  'lesson-pensa',
   'studio',
   'molda',
   'pinta',
 ])
-export const MERGE_LESSON_TOOLS = new Set(['lesson-studio', 'lesson-pinta', 'lesson-molda'])
+export const MERGE_LESSON_TOOLS = new Set([
+  'lesson-studio',
+  'lesson-pinta',
+  'lesson-molda',
+  'lesson-pensa',
+])
 
 /** A identidade de uma criação: a ferramenta, o item e o tipo (as três colunas são NOT NULL). */
 export interface MergeCreationIdentity {

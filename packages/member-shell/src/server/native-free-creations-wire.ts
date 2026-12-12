@@ -182,6 +182,7 @@ export const NativeFreeReplies = {
         'lesson-studio': revision,
         'lesson-pinta': revision,
         'lesson-molda': revision,
+        'lesson-pensa': revision,
       }),
     }),
   ),

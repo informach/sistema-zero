@@ -1463,3 +1463,19 @@ describe('criações guardadas na conta — HTTP', () => {
     expect(kept.item.thumb).toBe(small)
   })
 })
+
+test('Pensa da aula nunca reserva ou confirma no escritor legado', async () => {
+  const ctx = buildWithTools(),
+    blockId = '99999999-9999-4999-8999-999999999999'
+  const reserved = await reserve(ctx, 'lesson-pensa', blockId, { kind: 'board' })
+  expect(reserved.status).toBe(409)
+  expect((await json(reserved)).error.code).toBe('CREATION_REOPEN_REQUIRED')
+  const confirmed = await req(
+    ctx.app,
+    'POST',
+    `/members/creations/lesson-pensa/${blockId}/commit`,
+    { revision: 1, verifiedFormatVersion: 1 },
+  )
+  expect(confirmed.status).toBe(409)
+  expect((await json(confirmed)).error.code).toBe('CREATION_REOPEN_REQUIRED')
+})

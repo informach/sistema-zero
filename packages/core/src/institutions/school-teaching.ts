@@ -207,7 +207,12 @@ function requiredDelivery(
 }
 
 /** Os editores da aula que guardam pelo rascunho canônico do C1 (Estúdio, Pinta e Molda). */
-const SCHOOL_TABLET_LESSON_EDITORS: ReadonlySet<string> = new Set(['studio', 'pinta', 'molda'])
+const SCHOOL_TABLET_LESSON_EDITORS: ReadonlySet<string> = new Set([
+  'studio',
+  'pinta',
+  'molda',
+  'pensa',
+])
 
 /**
  * C3: se o bloco é um editor da aula (Estúdio, Pinta ou Molda) que guarda pelo rascunho do C1. A

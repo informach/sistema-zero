@@ -94,7 +94,7 @@ const ROUTES: readonly Route[] = [
   },
   {
     method: 'GET',
-    pattern: new RegExp(`^lessons/${UUID}/blocks/${UUID}/(studio|molda)-submission$`),
+    pattern: new RegExp(`^lessons/${UUID}/blocks/${UUID}/(studio|molda|pensa)-submission$`),
     upstream: 'GET',
   },
   {
@@ -102,6 +102,12 @@ const ROUTES: readonly Route[] = [
     pattern: new RegExp(`^lessons/${UUID}/blocks/${UUID}/studio-submission$`),
     upstream: 'POST',
     body: 'studio-submission',
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^lessons/${UUID}/blocks/${UUID}/pensa-submission$`),
+    upstream: 'POST',
+    body: 'pensa-submission',
   },
   {
     method: 'POST',

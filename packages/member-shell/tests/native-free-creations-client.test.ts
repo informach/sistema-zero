@@ -219,6 +219,7 @@ function reply(path: string, command: Command, now: number): unknown {
             'lesson-studio': 0,
             'lesson-pinta': 0,
             'lesson-molda': 0,
+            'lesson-pensa': 0,
           },
         },
         readReceipt,

@@ -15,6 +15,8 @@
     "./pedagogical-guide": "./src/pedagogical-guide/index.ts",
     "./age-bands": "./src/age-bands/index.ts",
     "./age-bands/vocabulary": "./src/age-bands/vocabulary.ts",
+    "./learning/pensa-block": "./src/learning/pensa-block.ts",
+    "./creations/pensa-content-fingerprint": "./src/creations/pensa-content-fingerprint.ts",
     "./learning-difficulty": "./src/learning-difficulty/index.ts",
     "./band-authoring": "./src/band-authoring/index.ts",
     "./band-tracks": "./src/band-tracks/index.ts",

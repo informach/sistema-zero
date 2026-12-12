@@ -317,8 +317,8 @@ describe('a partição da parte', () => {
     expect(r.podeDividir).toBe(false)
   })
 
-  test('Pinta e Molda (29/11/2026) são editores como o Estúdio: moram na coluna da direita', () => {
-    for (const kind of ['pinta', 'molda']) {
+  test('Pinta, Molda e Pensa são editores como o Estúdio: moram na coluna da direita', () => {
+    for (const kind of ['pinta', 'molda', 'pensa']) {
       const r = partirSecao({ blocks: [texto, { id: `${kind}-1`, kind }] })
       expect(r.toolIds).toEqual([`${kind}-1`])
       expect(r.podeDividir).toBe(true)

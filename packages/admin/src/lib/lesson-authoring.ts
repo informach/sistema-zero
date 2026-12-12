@@ -27,7 +27,7 @@ type Block = Document['blocks'][number]
 export type ProjectCopyMode = 'shared' | 'independent'
 export interface SectionStarterOptions {
   /** Molda só começa um projeto NOVO: não tem galeria nem ferramenta completa fora da aula. */
-  tool: 'studio' | 'pinta' | 'molda'
+  tool: 'studio' | 'pinta' | 'molda' | 'pensa'
   project: 'new' | 'existing' | 'external'
   workspaceBlockId: string
 }
@@ -57,6 +57,8 @@ export function lessonContentLabel(block: Block): string {
         : c.initialProject?.name || 'Projeto no Estúdio'
     case 'pinta':
       return isGalleryBlock(c) ? 'Desenho enviado pela galeria do Pinta' : 'Desenho no Pinta'
+    case 'pensa':
+      return c.initialBoard?.title || 'Quadro de ideias no Pensa'
     case 'molda':
       return c.modelName ? `Modelo 3D no Molda (${c.modelName})` : 'Modelo 3D no Molda'
     case 'quiz':
@@ -94,6 +96,7 @@ export function completionBlockLabel(content: LessonBlockContent): string {
     case 'studio':
     case 'pinta':
     case 'molda':
+    case 'pensa':
       return isGalleryBlock(content)
         ? 'Enviar a criação da galeria à equipe'
         : 'Enviar a criação à equipe'
@@ -157,6 +160,7 @@ export function sectionCompletionCandidates(document: Document, section: LessonS
         'studio',
         'pinta',
         'molda',
+        'pensa',
         'ebook',
         'video',
         'materials',
@@ -197,7 +201,8 @@ export function sectionCompletionCandidates(document: Document, section: LessonS
     const delivery =
       block.content.kind === 'studio' ||
       block.content.kind === 'pinta' ||
-      block.content.kind === 'molda'
+      block.content.kind === 'molda' ||
+      block.content.kind === 'pensa'
     return [
       {
         id,

@@ -233,15 +233,17 @@ function ResumedLessonPlayer({
       ? 'Termine as atividades desta aula para concluir'
       : missing('PINTA_GATE_NOT_SUBMITTED')
         ? 'Envie seu desenho para concluir a aula'
-        : missing('MOLDA_GATE_NOT_SUBMITTED')
-          ? 'Envie seu modelo 3D para concluir a aula'
-          : blockedByComingSoon
-            ? 'Esta aula ainda está sendo preparada'
-            : missing('QUIZ_GATE_NOT_PASSED')
-              ? 'Passe no quiz da aula para concluir'
-              : missing('STUDIO_GATE_NOT_SUBMITTED')
-                ? 'Envie seu projeto do Estúdio para concluir a aula'
-                : null
+        : missing('PENSA_GATE_NOT_SUBMITTED')
+          ? 'Envie seu quadro de ideias para concluir a aula'
+          : missing('MOLDA_GATE_NOT_SUBMITTED')
+            ? 'Envie seu modelo 3D para concluir a aula'
+            : blockedByComingSoon
+              ? 'Esta aula ainda está sendo preparada'
+              : missing('QUIZ_GATE_NOT_PASSED')
+                ? 'Passe no quiz da aula para concluir'
+                : missing('STUDIO_GATE_NOT_SUBMITTED')
+                  ? 'Envie seu projeto do Estúdio para concluir a aula'
+                  : null
 
   return (
     <LessonPlayerProvider value={playerContext}>

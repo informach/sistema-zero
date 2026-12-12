@@ -15,6 +15,7 @@ export * from './lesson-project-examples-gate'
 export * from './manifest-quiz'
 export * from './molda-block'
 export * from './objective-entry-report'
+export * from './pensa-block'
 export * from './prediction-context'
 export * from './project-execution'
 export * from './project-structure'
@@ -42,6 +43,7 @@ import type { PintaArtSlot, StudioArtSlotImport } from './art-slots'
 import { type ConhecaBlock, conhecaBlockIssue } from './conheca'
 import { type GalleryDeliveryConfig, isGalleryDeliveryConfig } from './gallery-delivery'
 import { type MoldaLessonBlock, moldaLessonBlockIssue } from './molda-block'
+import { type PensaLessonBlock, pensaLessonBlockIssue } from './pensa-block'
 import { PintaLessonModelSchema } from './pinta-lesson-model'
 import { isLearningPredictionContext, type LearningPredictionContext } from './prediction-context'
 import {
@@ -953,10 +955,10 @@ export function validateLessonSections(
       !blocks.some(
         (b) =>
           b.id === section.workspaceBlockId &&
-          (b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda'),
+          (b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda' || b.kind === 'pensa'),
       )
     )
-      return 'O espaço de trabalho deve ser um Estúdio, Pinta ou Molda desta aula.'
+      return 'O espaço de trabalho deve ser um Estúdio, Pinta, Molda ou Pensa desta aula.'
     if (section.workspaceBlockId && section.externalTool)
       return 'Escolha um espaço de trabalho incorporado ou uma ferramenta externa.'
   }
@@ -1013,6 +1015,7 @@ export interface LearningManifest {
             }
           /** Modelagem 3D (29/11/2026): sem documento, só como começa. Ver `molda-block.ts`. */
           | MoldaLessonBlock
+          | PensaLessonBlock
           /** A experiência guiada do ambiente da aula (11/12/2026). Ver `conheca.ts`. */
           | ConhecaBlock
           | import('../commerce').CommerceBlock
@@ -1103,6 +1106,7 @@ function isManifestContent(content: unknown): boolean {
         ].includes(content.initialAsset.kind) &&
         (content.gallery === undefined || isGalleryDeliveryConfig(content.gallery, 'pinta')))
     )
+  if (content.kind === 'pensa') return pensaLessonBlockIssue(content) === null
   if (content.kind === 'molda') return moldaLessonBlockIssue(content) === null
   if (content.kind === 'conheca') return conhecaBlockIssue(content) === null
   if (content.kind === 'materials')

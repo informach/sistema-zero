@@ -923,6 +923,7 @@ export interface LessonBlockView {
   pintaState?: StudioStateView | null
   /** Presente só em blocos de Molda. Mesma forma do `studioState`, em campo próprio. */
   moldaState?: StudioStateView | null
+  pensaState?: StudioStateView | null
   /**
    * Presente só em blocos de certificado, e só quando a aula NÃO tem progresso por seção (conta
    * da equipe, layout antigo): aí a tela recalcula os requisitos bloco a bloco e precisa saber se
@@ -1100,6 +1101,16 @@ export function toLessonDetailView(
       }
       // Molda: a config inteira (como começa, nome, faixa, teto, vaga) vai ao aluno; o estado vem
       // no campo PRÓPRIO `moldaState`, pela mesma razão do Pinta.
+      if (b.content.kind === 'pensa') {
+        return {
+          id: b.id,
+          blockRevision: b.contentRevision,
+          kind: b.kind,
+          sortOrder: b.sortOrder,
+          content: b.content,
+          pensaState: studioStates.get(b.id) ?? { submitted: false, submittedAt: null },
+        }
+      }
       if (b.content.kind === 'molda') {
         return {
           id: b.id,

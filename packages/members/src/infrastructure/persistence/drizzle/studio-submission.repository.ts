@@ -429,13 +429,19 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
       .where(
         and(
           eq(studioSubmissions.userId, userId),
-          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
+          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda', 'pensa']),
         ),
       )
       .orderBy(desc(studioSubmissions.submittedAt))
       .limit(limit)
     return rows.flatMap((r) => {
-      if (r.blockKind !== 'studio' && r.blockKind !== 'pinta' && r.blockKind !== 'molda') return []
+      if (
+        r.blockKind !== 'studio' &&
+        r.blockKind !== 'pinta' &&
+        r.blockKind !== 'molda' &&
+        r.blockKind !== 'pensa'
+      )
+        return []
       return [
         {
           blockId: r.blockId,

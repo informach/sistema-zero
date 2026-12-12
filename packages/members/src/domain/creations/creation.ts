@@ -37,7 +37,12 @@ export function isCreationTool(value: unknown): value is CreationTool {
 }
 
 /** Os rascunhos da fase: acesso pela aula, não pela posse do produto. */
-export const LESSON_CREATION_TOOLS = ['lesson-studio', 'lesson-pinta', 'lesson-molda'] as const
+export const LESSON_CREATION_TOOLS = [
+  'lesson-studio',
+  'lesson-pinta',
+  'lesson-molda',
+  'lesson-pensa',
+] as const
 export type LessonCreationTool = (typeof LESSON_CREATION_TOOLS)[number]
 export type ProductCreationTool = Exclude<CreationTool, LessonCreationTool>
 
@@ -47,11 +52,12 @@ export function isLessonCreationTool(tool: CreationTool): tool is LessonCreation
 
 /** O bloco de aula de cada rascunho (o `kind` do `lesson_blocks`). */
 export const LESSON_CREATION_BLOCK_KIND: Readonly<
-  Record<LessonCreationTool, 'studio' | 'pinta' | 'molda'>
+  Record<LessonCreationTool, 'studio' | 'pinta' | 'molda' | 'pensa'>
 > = {
   'lesson-studio': 'studio',
   'lesson-pinta': 'pinta',
   'lesson-molda': 'molda',
+  'lesson-pensa': 'pensa',
 }
 
 /**

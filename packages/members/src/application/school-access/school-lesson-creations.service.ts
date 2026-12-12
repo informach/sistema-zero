@@ -115,7 +115,7 @@ export function projectLessonCreationDownload(
 export const SchoolLessonCreationTargetSchema = z
   .strictObject({
     actor: SchoolLearningDeliveryActorSchema,
-    tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda']),
+    tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda', 'lesson-pensa']),
     blockId: z.uuid(),
     lessonId: z.uuid(),
   })

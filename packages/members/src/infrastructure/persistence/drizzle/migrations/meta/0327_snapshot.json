@@ -1,5 +1,5 @@
 {
-  "id": "887ada79-57e1-4b9e-8dcb-2cf8676a82af",
+  "id": "a769933b-5355-42d9-ba86-4ad3a3a70e11",
   "prevId": "07dee42b-1b97-42fc-8e93-f508167982ff",
   "version": "7",
   "dialect": "postgresql",
@@ -14033,7 +14033,7 @@
         },
         "creation_subject_erasures_prefixes_ck": {
           "name": "creation_subject_erasures_prefixes_ck",
-          "value": "(jsonb_typeof(\"members\".\"creation_subject_erasures\".\"prefixes\")='array' and octet_length(\"members\".\"creation_subject_erasures\".\"prefixes\"::text)<=1048576 and strpos(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,'@')=0 and ((\"members\".\"creation_subject_erasures\".\"subject_kind\"='learner_profile' and replace(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,\"members\".\"creation_subject_erasures\".\"subject_id\"::text,'@') ~ '^.\"(creations/@/|creations/@/(studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda)/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/learner_profile/creations/@/|subject-lesson-creations/v1/learner_profile/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/@/)\"(, \"(creations/@/|creations/@/(studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda)/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/learner_profile/creations/@/|subject-lesson-creations/v1/learner_profile/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/@/)\")*.$') or (\"members\".\"creation_subject_erasures\".\"subject_kind\"='adult_account' and replace(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,\"members\".\"creation_subject_erasures\".\"subject_id\"::text,'@') ~ '^.\"(creations/adult/@/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/adult_account/creations/adult/@/|subject-lesson-creations/v1/adult_account/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/adult/@/)\"(, \"(creations/adult/@/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/adult_account/creations/adult/@/|subject-lesson-creations/v1/adult_account/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/adult/@/)\")*.$'))) is true"
+          "value": "(jsonb_typeof(\"members\".\"creation_subject_erasures\".\"prefixes\")='array' and octet_length(\"members\".\"creation_subject_erasures\".\"prefixes\"::text)<=1048576 and strpos(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,'@')=0 and ((\"members\".\"creation_subject_erasures\".\"subject_kind\"='learner_profile' and replace(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,\"members\".\"creation_subject_erasures\".\"subject_id\"::text,'@') ~ '^.\"(creations/@/|creations/@/(studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda|lesson-pensa)/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/learner_profile/creations/@/|subject-lesson-creations/v1/learner_profile/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/@/)\"(, \"(creations/@/|creations/@/(studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda|lesson-pensa)/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/learner_profile/creations/@/|subject-lesson-creations/v1/learner_profile/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/@/)\")*.$') or (\"members\".\"creation_subject_erasures\".\"subject_kind\"='adult_account' and replace(\"members\".\"creation_subject_erasures\".\"prefixes\"::text,\"members\".\"creation_subject_erasures\".\"subject_id\"::text,'@') ~ '^.\"(creations/adult/@/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/adult_account/creations/adult/@/|subject-lesson-creations/v1/adult_account/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/adult/@/)\"(, \"(creations/adult/@/|creations/@/lesson-submissions/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/|subject-creations/v1/adult_account/creations/adult/@/|subject-lesson-creations/v1/adult_account/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z/creations/adult/@/)\")*.$'))) is true"
         },
         "creation_subject_erasures_state_ck": {
           "name": "creation_subject_erasures_state_ck",
@@ -21099,7 +21099,7 @@
         },
         "lesson_creation_objects_metadata_ck": {
           "name": "lesson_creation_objects_metadata_ck",
-          "value": "(\"members\".\"learning_lesson_creation_objects\".\"tool\" in ('lesson-pinta','lesson-studio','lesson-molda') and \"members\".\"learning_lesson_creation_objects\".\"role\" in ('staged','main','part') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'staged' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-pinta') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'part' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-studio') and \"members\".\"learning_lesson_creation_objects\".\"revision\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\"<=41943040 and \"members\".\"learning_lesson_creation_objects\".\"attempts\">=0 and \"members\".\"learning_lesson_creation_objects\".\"gzip_sha256\" ~ '^[0-9a-f]{64}$' and (\"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" is null or \"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" ~ '^[0-9a-f]{64}$')) is true"
+          "value": "(\"members\".\"learning_lesson_creation_objects\".\"tool\"::text in ('lesson-pinta','lesson-studio','lesson-molda','lesson-pensa') and \"members\".\"learning_lesson_creation_objects\".\"role\" in ('staged','main','part') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'staged' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-pinta') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'part' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-studio') and \"members\".\"learning_lesson_creation_objects\".\"revision\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\"<=41943040 and \"members\".\"learning_lesson_creation_objects\".\"attempts\">=0 and \"members\".\"learning_lesson_creation_objects\".\"gzip_sha256\" ~ '^[0-9a-f]{64}$' and (\"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" is null or \"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" ~ '^[0-9a-f]{64}$')) is true"
         },
         "lesson_creation_objects_key_ck": {
           "name": "lesson_creation_objects_key_ck",
@@ -22966,7 +22966,7 @@
         },
         "lesson_creation_intents_tool_ck": {
           "name": "lesson_creation_intents_tool_ck",
-          "value": "(\"members\".\"lesson_creation_intents\".\"tool\" in ('lesson-pinta','lesson-studio','lesson-molda') and \"members\".\"lesson_creation_intents\".\"revision\">0) is true"
+          "value": "(\"members\".\"lesson_creation_intents\".\"tool\"::text in ('lesson-pinta','lesson-studio','lesson-molda','lesson-pensa') and \"members\".\"lesson_creation_intents\".\"revision\">0) is true"
         },
         "lesson_creation_intents_window_ck": {
           "name": "lesson_creation_intents_window_ck",
@@ -23539,154 +23539,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.lesson_learner_investigations": {
-      "name": "lesson_learner_investigations",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "lesson_id": {
-          "name": "lesson_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "section_id": {
-          "name": "section_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "caso": {
-          "name": "caso",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "esperava": {
-          "name": "esperava",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "hipotese": {
-          "name": "hipotese",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "rotulo": {
-          "name": "rotulo",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "mudanca": {
-          "name": "mudanca",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "resultado": {
-          "name": "resultado",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "estado": {
-          "name": "estado",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "spoken": {
-          "name": "spoken",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "lesson_learner_investigations_recent_idx": {
-          "name": "lesson_learner_investigations_recent_idx",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "updated_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "lesson_learner_investigations_lesson_id_lessons_id_fk": {
-          "name": "lesson_learner_investigations_lesson_id_lessons_id_fk",
-          "tableFrom": "lesson_learner_investigations",
-          "tableTo": "lessons",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "lesson_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "lesson_learner_investigations_rotulo_check": {
-          "name": "lesson_learner_investigations_rotulo_check",
-          "value": "\"members\".\"lesson_learner_investigations\".\"rotulo\" in ('sei', 'suponho', 'vou-verificar')"
-        },
-        "lesson_learner_investigations_estado_check": {
-          "name": "lesson_learner_investigations_estado_check",
-          "value": "\"members\".\"lesson_learner_investigations\".\"estado\" in ('aberta', 'confirmada', 'ainda-nao')"
-        },
-        "lesson_learner_investigations_text_check": {
-          "name": "lesson_learner_investigations_text_check",
-          "value": "char_length(\"members\".\"lesson_learner_investigations\".\"hipotese\") between 1 and 280 and char_length(\"members\".\"lesson_learner_investigations\".\"caso\") <= 280 and char_length(\"members\".\"lesson_learner_investigations\".\"esperava\") <= 280 and char_length(\"members\".\"lesson_learner_investigations\".\"mudanca\") <= 280 and char_length(\"members\".\"lesson_learner_investigations\".\"resultado\") <= 280"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.lesson_learner_notes": {
       "name": "lesson_learner_notes",
       "schema": "members",
@@ -23803,7 +23655,7 @@
       "checkConstraints": {
         "lesson_learner_notes_kind_check": {
           "name": "lesson_learner_notes_kind_check",
-          "value": "\"members\".\"lesson_learner_notes\".\"kind\" in ('reflexao', 'previsao', 'aprendi', 'aprendi_sei', 'aprendi_suponho', 'aprendi_verificar')"
+          "value": "\"members\".\"lesson_learner_notes\".\"kind\" in ('reflexao', 'previsao', 'aprendi')"
         },
         "lesson_learner_notes_section_check": {
           "name": "lesson_learner_notes_section_check",
@@ -39775,7 +39627,8 @@
         "molda",
         "lesson-studio",
         "lesson-pinta",
-        "lesson-molda"
+        "lesson-molda",
+        "lesson-pensa"
       ]
     },
     "members.entitlement_source_kind": {
@@ -39818,7 +39671,8 @@
         "gift",
         "purchase",
         "molda",
-        "conheca"
+        "conheca",
+        "pensa"
       ]
     },
     "members.pensa_project_kind": {

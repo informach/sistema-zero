@@ -17,6 +17,7 @@ export function usePensaBoard(
   transport: PensaTransport,
   readOnly: boolean,
   initialId?: string | null,
+  singleBoard = false,
 ) {
   const [items, setItems] = useState<ReturnType<typeof PensaBoardListSchema.parse>>([])
   const [board, setBoard] = useState<{
@@ -25,6 +26,12 @@ export function usePensaBoard(
     revision: number
   } | null>(null)
   const [confirmed, setConfirmed] = useState<string | null>(null)
+  const confirmedRef = useRef<string | null>(null)
+  const finishing = useRef<Promise<void> | null>(null)
+  const confirmDocument = useCallback((value: string | null) => {
+    confirmedRef.current = value
+    setConfirmed(value)
+  }, [])
   const [undo, setUndo] = useState<PensaBoardDocument[]>([]),
     [redo, setRedo] = useState<PensaBoardDocument[]>([])
   const [busy, setBusy] = useState(false),
@@ -37,9 +44,10 @@ export function usePensaBoard(
     current = useRef(board)
   current.current = board
   const refresh = useCallback(async () => {
+    if (singleBoard) return
     const rows = PensaBoardListSchema.parse(await transport.request('/boards'))
     if (active.current) setItems(rows)
-  }, [transport])
+  }, [transport, singleBoard])
   useEffect(() => {
     active.current = true
     let mounted = true
@@ -50,7 +58,7 @@ export function usePensaBoard(
           const found = PensaBoardViewSchema.parse(await transport.request(`/boards/${initialId}`))
           if (mounted) {
             setBoard(found)
-            setConfirmed(JSON.stringify(found.document))
+            confirmDocument(JSON.stringify(found.document))
           }
         }
       } catch {
@@ -63,7 +71,7 @@ export function usePensaBoard(
       mounted = false
       active.current = false
     }
-  }, [transport, refresh, initialId])
+  }, [transport, refresh, initialId, confirmDocument])
   const dirty = board !== null && JSON.stringify(board.document) !== confirmed
   useEffect(() => {
     if (!dirty) return
@@ -74,6 +82,12 @@ export function usePensaBoard(
     return () => window.removeEventListener('beforeunload', prevent)
   }, [dirty])
   const save = useCallback(async () => {
+    if (lock.current) {
+      await finishing.current
+      if (lock.current || !active.current) return
+      const latest = current.current
+      return latest && JSON.stringify(latest.document) === confirmedRef.current ? latest : undefined
+    }
     const selected = current.current
     if (!selected || readOnly || lock.current || conflict) return
     const attempt = pending.current ?? {
@@ -86,6 +100,10 @@ export function usePensaBoard(
     }
     pending.current = attempt
     lock.current = true
+    let finish: () => void = () => {}
+    finishing.current = new Promise<void>((resolve) => {
+      finish = resolve
+    })
     setBusy(true)
     setError(null)
     try {
@@ -100,8 +118,9 @@ export function usePensaBoard(
       }
       setBoard(result.board)
       current.current = result.board
-      setConfirmed(JSON.stringify(result.board.document))
+      confirmDocument(JSON.stringify(result.board.document))
       await refresh().catch(() => {})
+      return result.board
     } catch {
       if (active.current)
         setError(
@@ -110,8 +129,9 @@ export function usePensaBoard(
     } finally {
       lock.current = false
       if (active.current) setBusy(false)
+      finish()
     }
-  }, [transport, readOnly, conflict, refresh])
+  }, [transport, readOnly, conflict, refresh, confirmDocument])
   useEffect(() => {
     if (!board || !dirty || readOnly || busy || error || conflict) return
     const timer = setTimeout(() => void save(), 700)
@@ -130,14 +150,14 @@ export function usePensaBoard(
     setBoard({ ...board, document: checked.data })
   }
   async function open(id: string) {
-    if (dirty || lock.current) return
+    if (dirty || lock.current || (singleBoard && id !== initialId)) return
     setLoading(true)
     setError(null)
     try {
       const found = PensaBoardViewSchema.parse(await transport.request(`/boards/${id}`))
       if (!active.current) return
       setBoard(found)
-      setConfirmed(JSON.stringify(found.document))
+      confirmDocument(JSON.stringify(found.document))
       setUndo([])
       setRedo([])
     } catch {
@@ -147,19 +167,19 @@ export function usePensaBoard(
     }
   }
   function create(document: PensaBoardDocument = emptyPensaBoard()) {
-    if (readOnly || dirty || lock.current) return
+    if (singleBoard || readOnly || dirty || lock.current) return
     setError(null)
     setBoard({
       id: crypto.randomUUID(),
       revision: 0,
       document: PensaBoardDocumentSchema.parse(document),
     })
-    setConfirmed(null)
+    confirmDocument(null)
     setUndo([])
     setRedo([])
   }
   function back() {
-    if (dirty || lock.current) return
+    if (singleBoard || dirty || lock.current) return
     setBoard(null)
     setUndo([])
     setRedo([])
@@ -191,7 +211,7 @@ export function usePensaBoard(
     )
   }
   async function remove() {
-    if (!board || readOnly || lock.current || dirty) return
+    if (singleBoard || !board || readOnly || lock.current || dirty) return
     lock.current = true
     setBusy(true)
     try {
@@ -211,7 +231,7 @@ export function usePensaBoard(
     if (!conflict || !board) return
     const doc = keepLocal ? board.document : conflict.document
     setBoard({ ...conflict, document: doc })
-    setConfirmed(JSON.stringify(conflict.document))
+    confirmDocument(JSON.stringify(conflict.document))
     setConflict(null)
     setUndo([])
     setRedo([])
@@ -232,6 +252,14 @@ export function usePensaBoard(
     open,
     back,
     save,
+    async flush() {
+      await finishing.current
+      const latest = current.current
+      if (!latest || conflict) return null
+      if (JSON.stringify(latest.document) === confirmedRef.current) return latest.document
+      const saved = await save()
+      return saved?.document ?? null
+    },
     travel,
     history,
     version,

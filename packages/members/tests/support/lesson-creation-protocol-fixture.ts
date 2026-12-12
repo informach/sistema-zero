@@ -41,7 +41,7 @@ export function lessonCreationProtocolFixture(
       blockId,
       baseRevision: 0,
       name: 'Meu projeto',
-      kind: 'project',
+      kind: tool === 'lesson-pensa' ? 'board' : 'project',
       itemUpdatedAt: clock().toISOString(),
       bytes: 12,
       formatVersion:
@@ -67,7 +67,9 @@ export function lessonCreationProtocolFixture(
                   materials: 'legacy',
                 },
               }
-            : { kind: 'molda_document' },
+            : tool === 'lesson-pensa'
+              ? { kind: 'pensa_board_document' }
+              : { kind: 'molda_document' },
       parts: [],
       limits: {
         maxItemBytes: CREATION_LIMITS.maxItemBytes,

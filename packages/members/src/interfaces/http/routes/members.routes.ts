@@ -115,6 +115,7 @@ import {
   ParentChildParams,
   ParentControlsBody,
   ParentReportPrefsBody,
+  PensaSubmissionBody,
   PintaSubmissionBody,
   PublicProfileParams,
   parseAccessRefs,
@@ -1510,6 +1511,29 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           )
           // `scene`, como no corpo do POST: o front do bloco 3D não traduz nome de ida e volta.
           return { scene: project }
+        },
+        { params: StudioSubmissionParams },
+      )
+      .post(
+        '/lessons/:lessonId/blocks/:blockId/pensa-submission',
+        ({ headers, params, body, request }) =>
+          deps.execution.submit(
+            learningRequest(headers),
+            { ...body, ...params, kind: 'pensa', project: body.board },
+            { signal: request.signal },
+          ),
+        { body: PensaSubmissionBody, params: StudioSubmissionParams },
+      )
+      .get(
+        '/lessons/:lessonId/blocks/:blockId/pensa-submission',
+        async ({ headers, params }) => {
+          const { project } = await deps.execution.ownSubmission(
+            learningRequest(headers),
+            params.lessonId,
+            params.blockId,
+            'pensa',
+          )
+          return { board: project }
         },
         { params: StudioSubmissionParams },
       )

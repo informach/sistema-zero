@@ -147,9 +147,15 @@ describe('prefixos do apagamento das criações do sujeito', () => {
     expect(plan.prefixes).toEqual(
       [
         copy(A),
-        ...['studio', 'pinta', 'molda', 'lesson-studio', 'lesson-pinta', 'lesson-molda'].map(
-          (tool) => `creations/${A}/${tool}/`,
-        ),
+        ...[
+          'studio',
+          'pinta',
+          'molda',
+          'lesson-studio',
+          'lesson-pinta',
+          'lesson-molda',
+          'lesson-pensa',
+        ].map((tool) => `creations/${A}/${tool}/`),
         `subject-creations/v1/learner_profile/creations/${A}/`,
       ].sort(),
     )
