@@ -290,7 +290,8 @@ async function canManageSource(
   now: Date,
 ): Promise<boolean> {
   if (source.custodyKind === null) return source.accountUserId === actorId
-  return (await readGuardian(db, actorId, source.id, 'organize_activities', now, true)) !== null
+  // A origem assumida pode aguardar admissão comercial; unir histórico não concede estudo.
+  return (await readGuardian(db, actorId, source.id, 'organize_activities', now, false)) !== null
 }
 
 const SOURCE_AUTHORITY_MESSAGE =
