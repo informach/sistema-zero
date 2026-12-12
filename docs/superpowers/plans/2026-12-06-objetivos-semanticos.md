@@ -87,6 +87,13 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
   sem os novos contratos de evidência do Core após a conciliação. Regenerado e
   homologado no GitHub com Bun 1.3.11 em 48978077828;
   os oito artefatos do executor continuam idênticos à imagem qualificada.
+- **Regressão real de Investigar:** o shard Chromium 1 de 48975532248 mostrou
+  `ReferenceError` do leitor privado ao abrir a investigação 2D/3D. O componente
+  `PreviewIframe` instrumentava o código, mas não passava o mesmo `checkScope`
+  ao construtor do documento. O bootstrap confiável existente passa a ser
+  inicializado antes do jogo também nesse consumidor. Não se restaura o leitor
+  anterior. Os quatro cenários reais de pausa, avanço, valores e desempenho
+  entram na qualificação focal, além da suíte geral.
 - **Credencial operacional:** secret temporário do GitHub configurado a partir
   do acesso OAuth já autenticado, sem refresh token ou segredo no repositório.
   Remover `SZ_RUNTIME_EPHEMERAL_TOKEN` ao encerrar a operação. Nenhum deploy

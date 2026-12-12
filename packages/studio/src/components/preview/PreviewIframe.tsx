@@ -965,6 +965,7 @@ export function PreviewIframe(): JSX.Element {
       models3d: models3dManifest,
       cenas3d: transporteDeCenas,
       runtimeInspection: devtoolsRuntime !== null,
+      checkScope: investigate ? investigationScope : undefined,
     })
     // O botão "Atualizar" muda `renderNonce`. Embutimos o nonce no próprio documento
     // para que o `srcDoc` mude e o iframe recarregue (re-executando o código) mesmo

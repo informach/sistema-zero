@@ -16,6 +16,31 @@ concurrency:
   group: objectives-authoring-browser-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  devtools:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Investigar e medir no documento real, com pausa e avanço de um quadro
+        working-directory: packages/studio
+        run: bunx playwright test e2e/devtools-panels.spec.ts --project=chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-devtools-browser
+          path: packages/studio/.cache/playwright-results
+          include-hidden-files: true
+          if-no-files-found: warn
   contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
