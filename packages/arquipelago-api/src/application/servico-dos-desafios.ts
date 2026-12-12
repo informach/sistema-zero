@@ -351,7 +351,7 @@ export class ServicoDosDesafios {
     )
       throw new DesafioMudouError()
     if (!(await this.feito(jogador, id)))
-      await this.exigirDisponivel(jogador, atual.desafio.metadados.ilha, atual.publicacao)
+      await this.exigirDisponivel(jogador, atual.desafio.metadados.ilha, atual.publicacao, true)
     signal?.throwIfAborted()
     const resultados = conferencia.resultados
     const passou = passouNosObrigatorios(conteudo.objetivos, resultados)
@@ -461,8 +461,10 @@ export class ServicoDosDesafios {
    * posto real, e o desafio de hoje caía numa ilha sem ponte. Para conferir desafios de outras
    * ilhas, a equipe usa o Admin (seção Jogo) ou um perfil mais adiantado.
    */
-  private async regua(jogador: Jogador): Promise<Regua> {
-    const dados = await this.deps.leituras.jogador(jogador)
+  private async regua(jogador: Jogador, atual = false): Promise<Regua> {
+    const dados = await (atual
+      ? this.deps.leituras.jogadorAtual(jogador)
+      : this.deps.leituras.jogador(jogador))
     return {
       posicao: dados.posicao,
       blocos: new Set(dados.blocos),
@@ -480,8 +482,9 @@ export class ServicoDosDesafios {
     jogador: Jogador,
     ilha: IlhaId,
     publicacao: { blocosExigidos: string[]; conteudo?: unknown },
+    atual = false,
   ): Promise<void> {
-    const regua = await this.regua(jogador)
+    const regua = await this.regua(jogador, atual)
     const { situacao } = situacaoDoDesafio({
       concluido: false,
       ilhaAberta: ilhaAberta(ilha, regua.posicao),
