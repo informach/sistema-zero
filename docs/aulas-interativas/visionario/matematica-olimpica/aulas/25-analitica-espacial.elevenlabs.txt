@@ -1,0 +1,5 @@
+[engaging, energetic, conversational voice] Um ponto do espaço tem coordenadas (x,y,z). Entre A e B, a distância é a raiz da soma dos quadrados das três diferenças. Para A é igual a (0,0,0) e B é igual a (2,3,6), obtemos raiz de 4 mais 9 mais 36 é igual a 7. Uma reta pode ser A mais t·v; t percorre reais e v é um vetor direção não nulo. Um plano ax mais by mais cz é igual a d tem vetor normal (a,b,c) não nulo. Para localizar a interseção de uma reta com o plano, substitua suas três coordenadas na equação. Pode haver um ponto, nenhum ou a reta inteira. Em paralelismo e perpendicularidade, use direções e produtos escalares, sem inferir pela perspectiva.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Identifique as condições e a pergunta antes de decidir. Na reta (x,y,z) é igual a (0,0,0) mais t(1,2,3), qual t produz um ponto no plano x mais y mais z é igual a 36? Pause para preparar sua ideia. Depois continue para conferir. t mais 2t mais 3t é igual a 36; t é igual a 6. Compare com a resolução e examine o papel de cada hipótese. Quando terminar, clique em Concluir aula.

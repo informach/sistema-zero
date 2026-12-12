@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-20-probabilidade",
+  "title": "Contar chances sem supor igualdade indevida",
+  "blocks": [
+    {
+      "key": "video-20-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-20-ideia-1",
+      "plannedVideo": "Título: Medir uma chance\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-20-ideia-2",
+      "plannedVideo": "Título: Duas escolhas, novos casos\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-20-ideia-3",
+      "plannedVideo": "Título: Casos favoráveis e possíveis\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-20-ideia-4",
+      "plannedVideo": "Título: Eventos em sequência\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-20-ideia-5",
+      "plannedVideo": "Título: Modelo e frequência\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-20-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 20-probabilidade.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "0.214285714"
+              },
+              {
+                "id": "b",
+                "label": "1.214285714"
+              },
+              {
+                "id": "c",
+                "label": "2.214285714"
+              },
+              {
+                "id": "d",
+                "label": "3.214285714"
+              },
+              {
+                "id": "e",
+                "label": "4.214285714"
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "Primeira A: 4/8. Segunda A, após A: 3/7. Multiplique."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Medir uma chance",
+      "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Duas escolhas, novos casos",
+      "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Casos favoráveis e possíveis",
+      "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Eventos em sequência",
+      "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Modelo e frequência",
+      "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-20-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-20-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1525 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-mirim-2-fase-2",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-mirim-2-fase-2",
+    "title": "Avaliação reservada · Mirim 2 · 2ª fase",
+    "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.mirim-2-fase-2",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · Mirim 2 · 2ª fase",
+        "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Tempo de referência: 90 minutos. Responda às questões nesta tentativa. Nas objetivas, você pode marcar Deixar esta questão em branco. A correção aparece somente depois de encerrar o simulado inteiro. O tempo é uma orientação de aplicação; não há encerramento automático pelo relógio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Mirim 2 · 2ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 90,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um número tem 3 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "343"
+                        },
+                        {
+                          "id": "b",
+                          "label": "340"
+                        },
+                        {
+                          "id": "c",
+                          "label": "344"
+                        },
+                        {
+                          "id": "d",
+                          "label": "341"
+                        },
+                        {
+                          "id": "e",
+                          "label": "342"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "3×100+4×10+2=342.",
+                        "b": "3×100+4×10+2=342.",
+                        "c": "3×100+4×10+2=342.",
+                        "d": "3×100+4×10+2=342.",
+                        "e": "3×100+4×10+2=342.",
+                        "blank": "Questão deixada em branco: zero ponto. 3×100+4×10+2=342."
+                      },
+                      "explanation": "3×100+4×10+2=342."
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Um número tem 3 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [40, 80],
+                          "width": 95,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [44, 124],
+                          "text": "100",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [145, 80],
+                          "width": 95,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [149, 124],
+                          "text": "100",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [250, 80],
+                          "width": 95,
+                          "height": 65,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [254, 124],
+                          "text": "100",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 210],
+                          "width": 95,
+                          "height": 65,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48, 254],
+                          "text": "10",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [145, 210],
+                          "width": 95,
+                          "height": 65,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [153, 254],
+                          "text": "10",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [250, 210],
+                          "width": 95,
+                          "height": 65,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [258, 254],
+                          "text": "10",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [355, 210],
+                          "width": 95,
+                          "height": 65,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [363, 254],
+                          "text": "10",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [65, 355],
+                          "radius": 18,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [170, 355],
+                          "radius": 18,
+                          "color": "amber",
+                          "outline": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:decimal:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 33 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "13"
+                        },
+                        {
+                          "id": "b",
+                          "label": "17"
+                        },
+                        {
+                          "id": "c",
+                          "label": "15"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "14"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=6; a terceira tem 15.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=6; a terceira tem 15.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=6; a terceira tem 15.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=6; a terceira tem 15.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=6; a terceira tem 15.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=6; a terceira tem 15."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=6; a terceira tem 15."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "igualdade",
+                  "problemFamilyKey": "mo:igualdade:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 9 minutos; outro toca agora e depois a cada 27 minutos. Quantas vezes tocarão juntos nos próximos 81 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 27 minutos. Os instantes são 27, 54, 81. São 3 coincidências.",
+                        "b": "Coincidem a cada 27 minutos. Os instantes são 27, 54, 81. São 3 coincidências.",
+                        "c": "Coincidem a cada 27 minutos. Os instantes são 27, 54, 81. São 3 coincidências.",
+                        "d": "Coincidem a cada 27 minutos. Os instantes são 27, 54, 81. São 3 coincidências.",
+                        "e": "Coincidem a cada 27 minutos. Os instantes são 27, 54, 81. São 3 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 27 minutos. Os instantes são 27, 54, 81. São 3 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 27 minutos. Os instantes são 27, 54, 81. São 3 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ciclo",
+                  "problemFamilyKey": "mo:ciclo:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 38 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "18"
+                        },
+                        {
+                          "id": "b",
+                          "label": "19"
+                        },
+                        {
+                          "id": "c",
+                          "label": "15"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "17"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=7; a terceira tem 17.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=7; a terceira tem 17.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=7; a terceira tem 17.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=7; a terceira tem 17.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=7; a terceira tem 17.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=7; a terceira tem 17."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=7; a terceira tem 17."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fila",
+                  "problemFamilyKey": "mo:fila:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 10 minutos; outro toca agora e depois a cada 30 minutos. Quantas vezes tocarão juntos nos próximos 90 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 30 minutos. Os instantes são 30, 60, 90. São 3 coincidências.",
+                        "b": "Coincidem a cada 30 minutos. Os instantes são 30, 60, 90. São 3 coincidências.",
+                        "c": "Coincidem a cada 30 minutos. Os instantes são 30, 60, 90. São 3 coincidências.",
+                        "d": "Coincidem a cada 30 minutos. Os instantes são 30, 60, 90. São 3 coincidências.",
+                        "e": "Coincidem a cada 30 minutos. Os instantes são 30, 60, 90. São 3 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 30 minutos. Os instantes são 30, 60, 90. São 3 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 30 minutos. Os instantes são 30, 60, 90. São 3 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "relogio",
+                  "problemFamilyKey": "mo:relogio:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 2 minutos; outro toca agora e depois a cada 8 minutos. Quantas vezes tocarão juntos nos próximos 32 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 8 minutos. Os instantes são 8, 16, 24, 32. São 4 coincidências.",
+                        "b": "Coincidem a cada 8 minutos. Os instantes são 8, 16, 24, 32. São 4 coincidências.",
+                        "c": "Coincidem a cada 8 minutos. Os instantes são 8, 16, 24, 32. São 4 coincidências.",
+                        "d": "Coincidem a cada 8 minutos. Os instantes são 8, 16, 24, 32. São 4 coincidências.",
+                        "e": "Coincidem a cada 8 minutos. Os instantes são 8, 16, 24, 32. São 4 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 8 minutos. Os instantes são 8, 16, 24, 32. São 4 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 8 minutos. Os instantes são 8, 16, 24, 32. São 4 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "regua",
+                  "problemFamilyKey": "mo:regua:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde metade das peças. Depois recebe 2 peças e fica com 16. Quantas peças tinha antes da retirada?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "28"
+                        },
+                        {
+                          "id": "b",
+                          "label": "27"
+                        },
+                        {
+                          "id": "c",
+                          "label": "30"
+                        },
+                        {
+                          "id": "d",
+                          "label": "29"
+                        },
+                        {
+                          "id": "e",
+                          "label": "26"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Antes de receber as 2, havia 14. Essa era a metade: o total inicial era 28.",
+                        "b": "Antes de receber as 2, havia 14. Essa era a metade: o total inicial era 28.",
+                        "c": "Antes de receber as 2, havia 14. Essa era a metade: o total inicial era 28.",
+                        "d": "Antes de receber as 2, havia 14. Essa era a metade: o total inicial era 28.",
+                        "e": "Antes de receber as 2, havia 14. Essa era a metade: o total inicial era 28.",
+                        "blank": "Questão deixada em branco: zero ponto. Antes de receber as 2, havia 14. Essa era a metade: o total inicial era 28."
+                      },
+                      "explanation": "Antes de receber as 2, havia 14. Essa era a metade: o total inicial era 28."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "mo:fracoes:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma montagem retangular tem 7 linhas com 2 quadradinhos em cada. Retiram-se dois quadradinhos de um canto. Quantos ficam?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "13"
+                        },
+                        {
+                          "id": "c",
+                          "label": "11"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Antes havia 7×2=14 quadradinhos. Depois da retirada, restam 12.",
+                        "b": "Antes havia 7×2=14 quadradinhos. Depois da retirada, restam 12.",
+                        "c": "Antes havia 7×2=14 quadradinhos. Depois da retirada, restam 12.",
+                        "d": "Antes havia 7×2=14 quadradinhos. Depois da retirada, restam 12.",
+                        "e": "Antes havia 7×2=14 quadradinhos. Depois da retirada, restam 12.",
+                        "blank": "Questão deixada em branco: zero ponto. Antes havia 7×2=14 quadradinhos. Depois da retirada, restam 12."
+                      },
+                      "explanation": "Antes havia 7×2=14 quadradinhos. Depois da retirada, restam 12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "perimetro",
+                  "problemFamilyKey": "mo:perimetro:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma montagem retangular tem 8 linhas com 2 quadradinhos em cada. Retiram-se dois quadradinhos de um canto. Quantos ficam?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "16"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Antes havia 8×2=16 quadradinhos. Depois da retirada, restam 14.",
+                        "b": "Antes havia 8×2=16 quadradinhos. Depois da retirada, restam 14.",
+                        "c": "Antes havia 8×2=16 quadradinhos. Depois da retirada, restam 14.",
+                        "d": "Antes havia 8×2=16 quadradinhos. Depois da retirada, restam 14.",
+                        "e": "Antes havia 8×2=16 quadradinhos. Depois da retirada, restam 14.",
+                        "blank": "Questão deixada em branco: zero ponto. Antes havia 8×2=16 quadradinhos. Depois da retirada, restam 14."
+                      },
+                      "explanation": "Antes havia 8×2=16 quadradinhos. Depois da retirada, restam 14."
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Uma montagem retangular tem 8 linhas com 2 quadradinhos em cada. Retiram-se dois quadradinhos de um canto. Quantos ficam?",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 70.0],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [136.25, 70.0],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 106.25],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [136.25, 106.25],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 142.5],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [136.25, 142.5],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 178.75],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [136.25, 178.75],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 215.0],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [136.25, 215.0],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 251.25],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [136.25, 251.25],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 287.5],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [136.25, 287.5],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [100.0, 323.75],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [136.25, 323.75],
+                          "width": 36.25,
+                          "height": 36.25,
+                          "color": "teal",
+                          "outline": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "area",
+                  "problemFamilyKey": "mo:area:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma construção tem duas camadas completas. Em cada camada há 7 fileiras de 2 cubinhos. Retiram-se dois cubinhos da camada de cima. Quantos ficam?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "28"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24"
+                        },
+                        {
+                          "id": "c",
+                          "label": "26"
+                        },
+                        {
+                          "id": "d",
+                          "label": "27"
+                        },
+                        {
+                          "id": "e",
+                          "label": "25"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Cada camada contém 14 cubinhos. As duas têm 28; retirando dois, ficam 26.",
+                        "b": "Cada camada contém 14 cubinhos. As duas têm 28; retirando dois, ficam 26.",
+                        "c": "Cada camada contém 14 cubinhos. As duas têm 28; retirando dois, ficam 26.",
+                        "d": "Cada camada contém 14 cubinhos. As duas têm 28; retirando dois, ficam 26.",
+                        "e": "Cada camada contém 14 cubinhos. As duas têm 28; retirando dois, ficam 26.",
+                        "blank": "Questão deixada em branco: zero ponto. Cada camada contém 14 cubinhos. As duas têm 28; retirando dois, ficam 26."
+                      },
+                      "explanation": "Cada camada contém 14 cubinhos. As duas têm 28; retirando dois, ficam 26."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "cubos",
+                  "problemFamilyKey": "mo:cubos:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um tabuleiro tem 5 linhas de 2 casas. Uma linha inteira ficou bloqueada; as outras estão livres. Quantas casas livres há?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Restam 4 linhas de 2 casas: 8.",
+                        "b": "Restam 4 linhas de 2 casas: 8.",
+                        "c": "Restam 4 linhas de 2 casas: 8.",
+                        "d": "Restam 4 linhas de 2 casas: 8.",
+                        "e": "Restam 4 linhas de 2 casas: 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Restam 4 linhas de 2 casas: 8."
+                      },
+                      "explanation": "Restam 4 linhas de 2 casas: 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 43 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "17"
+                        },
+                        {
+                          "id": "b",
+                          "label": "21"
+                        },
+                        {
+                          "id": "c",
+                          "label": "19"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20"
+                        },
+                        {
+                          "id": "e",
+                          "label": "18"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=8; a terceira tem 19.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=8; a terceira tem 19.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=8; a terceira tem 19.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=8; a terceira tem 19.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=8; a terceira tem 19.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=8; a terceira tem 19."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=8; a terceira tem 19."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "decimal",
+                  "problemFamilyKey": "mo:decimal:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 48 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20"
+                        },
+                        {
+                          "id": "b",
+                          "label": "21"
+                        },
+                        {
+                          "id": "c",
+                          "label": "22"
+                        },
+                        {
+                          "id": "d",
+                          "label": "19"
+                        },
+                        {
+                          "id": "e",
+                          "label": "23"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=9; a terceira tem 21.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=9; a terceira tem 21.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=9; a terceira tem 21.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=9; a terceira tem 21.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=9; a terceira tem 21.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=9; a terceira tem 21."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=9; a terceira tem 21."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "igualdade",
+                  "problemFamilyKey": "mo:igualdade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sinal toca agora e depois a cada 3 minutos; outro toca agora e depois a cada 12 minutos. Quantas vezes tocarão juntos nos próximos 48 minutos, sem contar agora e incluindo o último instante?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36, 48. São 4 coincidências.",
+                        "b": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36, 48. São 4 coincidências.",
+                        "c": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36, 48. São 4 coincidências.",
+                        "d": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36, 48. São 4 coincidências.",
+                        "e": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36, 48. São 4 coincidências.",
+                        "blank": "Questão deixada em branco: zero ponto. Coincidem a cada 12 minutos. Os instantes são 12, 24, 36, 48. São 4 coincidências."
+                      },
+                      "explanation": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36, 48. São 4 coincidências."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ciclo",
+                  "problemFamilyKey": "mo:ciclo:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm juntas 53 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "25"
+                        },
+                        {
+                          "id": "b",
+                          "label": "22"
+                        },
+                        {
+                          "id": "c",
+                          "label": "23"
+                        },
+                        {
+                          "id": "d",
+                          "label": "21"
+                        },
+                        {
+                          "id": "e",
+                          "label": "24"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=10; a terceira tem 23.",
+                        "b": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=10; a terceira tem 23.",
+                        "c": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=10; a terceira tem 23.",
+                        "d": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=10; a terceira tem 23.",
+                        "e": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=10; a terceira tem 23.",
+                        "blank": "Questão deixada em branco: zero ponto. Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=10; a terceira tem 23."
+                      },
+                      "explanation": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=10; a terceira tem 23."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fila",
+                  "problemFamilyKey": "mo:fila:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Decimal",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.mirim-2-fase-2",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "decimal",
+            "igualdade",
+            "ciclo",
+            "fila",
+            "relogio",
+            "regua",
+            "fracoes",
+            "perimetro",
+            "area",
+            "cubos",
+            "contagem"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "obmep-1-fase-2",
+  "titulo": "OBMEP 1 · 2ª fase",
+  "band": "inventor",
+  "questoes": 6,
+  "minutos": 180,
+  "discursivo": true,
+  "items": [
+    {
+      "topic": "fracoes",
+      "prompt": "Uma coleção tem 120 peças. Primeiro separam-se um terço delas. Depois, um quarto das que restaram. As peças de cada separação são retiradas da coleção.\n\na) Quantas peças restam depois da primeira separação?\n\nb) Quantas peças restam depois das duas separações?\n\nc) Se a coleção inicial tiver N peças, com N múltiplo de 12, que fração dela restará? Justifique sem escolher outro valor para N.",
+      "answer": "a) 120−40=80 peças.\n\nb) Um quarto de 80 é 20; restam 60 peças.\n\nc) Restam (2/3)×(3/4)N=N/2. A segunda fração usa o que sobrou, e não o total inicial.",
+      "kind": "justification",
+      "solution": "a) 120−40=80 peças.\n\nb) Um quarto de 80 é 20; restam 60 peças.\n\nc) Restam (2/3)×(3/4)N=N/2. A segunda fração usa o que sobrou, e não o total inicial.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-1-fase-2.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Considere um número inteiro n. Vamos comparar o produto n(n+1) e o número n²−1.\n\na) Para n=8, calcule os dois números.\n\nb) Prove que n(n+1) é par para todo inteiro n.\n\nc) Determine para quais restos de n na divisão por 3 o número n²−1 é divisível por 3. Justifique os três casos.",
+      "answer": "a) 8×9=72 e 8²−1=63.\n\nb) Entre n e n+1 há um par; seu produto é par, inclusive para zero ou inteiros negativos.\n\nc) Para restos 0, 1 e 2, os restos de n²−1 são 2, 0 e 0. Portanto, serve exatamente n não divisível por 3.",
+      "kind": "justification",
+      "solution": "a) 8×9=72 e 8²−1=63.\n\nb) Entre n e n+1 há um par; seu produto é par, inclusive para zero ou inteiros negativos.\n\nc) Para restos 0, 1 e 2, os restos de n²−1 são 2, 0 e 0. Portanto, serve exatamente n não divisível por 3.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-1-fase-2.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "area",
+      "prompt": "Um retângulo de 10 por 8 quadradinhos unitários tem um retângulo de 2 por 1 retirado de cada um dos quatro cantos, sem sobrepor as retiradas.\n\na) Qual era a área antes das retiradas?\n\nb) Qual área resta?\n\nc) O perímetro da figura restante mudou? Compare os segmentos retirados e acrescentados em cada canto.",
+      "answer": "a) 10×8=80 unidades quadradas.\n\nb) São quatro retiradas de área 2: restam 80−8=72 unidades quadradas.\n\nc) O perímetro continua 36. Em cada canto saem segmentos de comprimentos 2 e 1 e entram segmentos dos mesmos comprimentos.",
+      "kind": "justification",
+      "solution": "a) 10×8=80 unidades quadradas.\n\nb) São quatro retiradas de área 2: restam 80−8=72 unidades quadradas.\n\nc) O perímetro continua 36. Em cada canto saem segmentos de comprimentos 2 e 1 e entram segmentos dos mesmos comprimentos.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-1-fase-2.3",
+      "number": 3,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "contagem",
+      "prompt": "Um código usa apenas A, B e C. A ordem importa e duas letras vizinhas não podem ser iguais.\n\na) Quantos códigos têm duas letras?\n\nb) Quantos têm três letras? Organize a contagem para não repetir nem esquecer códigos.\n\nc) Para n≥1, explique por que a quantidade de códigos com n letras é 3×2^(n−1).",
+      "answer": "a) Há 3 escolhas para a primeira e 2 para a segunda: 6.\n\nb) Cada código de duas letras admite 2 terminações: 12.\n\nc) A primeira letra tem 3 escolhas. Cada posição seguinte tem exatamente 2, diferentes da vizinha anterior. As escolhas sucessivas produzem cada código uma única vez.",
+      "kind": "justification",
+      "solution": "a) Há 3 escolhas para a primeira e 2 para a segunda: 6.\n\nb) Cada código de duas letras admite 2 terminações: 12.\n\nc) A primeira letra tem 3 escolhas. Cada posição seguinte tem exatamente 2, diferentes da vizinha anterior. As escolhas sucessivas produzem cada código uma única vez.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-1-fase-2.4",
+      "number": 4,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma sacola contém 4 peças vermelhas, 5 azuis e 6 verdes. As retiradas acontecem sem olhar e sem reposição.\n\na) É possível tirar três peças sem obter duas da mesma cor? Mostre uma possibilidade.\n\nb) Qual é o menor número de retiradas que garante duas peças da mesma cor? Justifique também por que uma retirada a menos não basta.\n\nc) Qual é o menor número que garante pelo menos uma peça de cada cor? Apresente o pior caso.",
+      "answer": "a) Sim: uma peça de cada cor.\n\nb) Quatro. Com três pode haver uma de cada; a quarta repete alguma das três cores.\n\nc) Doze. Podem sair todas as 5 azuis e 6 verdes, faltando vermelho em 11 retiradas. Em 12 não pode faltar nenhuma cor: sem vermelho há só 11, sem azul só 10 e sem verde só 9.",
+      "kind": "justification",
+      "solution": "a) Sim: uma peça de cada cor.\n\nb) Quatro. Com três pode haver uma de cada; a quarta repete alguma das três cores.\n\nc) Doze. Podem sair todas as 5 azuis e 6 verdes, faltando vermelho em 11 retiradas. Em 12 não pode faltar nenhuma cor: sem vermelho há só 11, sem azul só 10 e sem verde só 9.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-1-fase-2.5",
+      "number": 5,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 20
+    },
+    {
+      "topic": "paridade",
+      "prompt": "Num tabuleiro 4×4, linhas e colunas são numeradas de 1 a 4. Casas cuja soma das coordenadas é par são claras; as outras são escuras. Um dominó cobre duas casas vizinhas por um lado.\n\na) Quantas casas de cada cor há antes de retirar casas?\n\nb) Retire (1,1) e (4,4). É possível cobrir o restante com dominós? Justifique por uma propriedade de cada dominó.\n\nc) Em outro tabuleiro igual, retire (1,1) e (1,2). Mostre uma cobertura do restante. Ter cores em igual quantidade, sozinho, é uma construção?",
+      "answer": "a) Oito claras e oito escuras.\n\nb) Não. As duas casas retiradas são claras; restam 6 claras e 8 escuras. Cada dominó cobre uma de cada.\n\nc) Cubra as duas casas restantes da primeira linha com um dominó horizontal e cada uma das outras três linhas com dois horizontais: 7 dominós. Igualdade de cores é condição necessária, mas a cobertura precisa ser exibida ou provada.",
+      "kind": "justification",
+      "solution": "a) Oito claras e oito escuras.\n\nb) Não. As duas casas retiradas são claras; restam 6 claras e 8 escuras. Cada dominó cobre uma de cada.\n\nc) Cubra as duas casas restantes da primeira linha com um dominó horizontal e cada uma das outras três linhas com dois horizontais: 7 dominós. Igualdade de cores é condição necessária, mas a cobertura precisa ser exibida ou provada.",
+      "rubric": [
+        "Item a: resposta e procedimento coerente, até 4 pontos.",
+        "Item b: relações e cálculo justificados, até 6 pontos.",
+        "Item c: argumento completo, domínio e condições conferidos, até 10 pontos. Aceitar métodos alternativos corretos."
+      ],
+      "hints": [],
+      "id": "exam.mo.obmep-1-fase-2.6",
+      "number": 6,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 20
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos."
+}

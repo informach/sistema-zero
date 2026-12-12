@@ -1,0 +1,439 @@
+{
+  "documentos": 33,
+  "paginasPDF": 4348,
+  "paginasWord": 4348,
+  "errors": 0,
+  "resultados": [
+    {
+      "arquivo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.pdf",
+      "pdf": {
+        "paginas": 26,
+        "menorIntervaloRodapePt": 128.23,
+        "errors": []
+      },
+      "word": {
+        "paginas": 26,
+        "menorIntervaloRodapePt": 88.63,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/atividades.pdf",
+      "pdf": {
+        "paginas": 59,
+        "menorIntervaloRodapePt": 162.73,
+        "errors": []
+      },
+      "word": {
+        "paginas": 59,
+        "menorIntervaloRodapePt": 129.91,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/resolucoes.pdf",
+      "pdf": {
+        "paginas": 59,
+        "menorIntervaloRodapePt": 52.09,
+        "errors": []
+      },
+      "word": {
+        "paginas": 59,
+        "menorIntervaloRodapePt": 184.51,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.pdf",
+      "pdf": {
+        "paginas": 91,
+        "menorIntervaloRodapePt": 56.62,
+        "errors": []
+      },
+      "word": {
+        "paginas": 91,
+        "menorIntervaloRodapePt": 39.71,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/atividades.pdf",
+      "pdf": {
+        "paginas": 117,
+        "menorIntervaloRodapePt": 127.75,
+        "errors": []
+      },
+      "word": {
+        "paginas": 117,
+        "menorIntervaloRodapePt": 141.82,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/resolucoes.pdf",
+      "pdf": {
+        "paginas": 114,
+        "menorIntervaloRodapePt": 106.09,
+        "errors": []
+      },
+      "word": {
+        "paginas": 114,
+        "menorIntervaloRodapePt": 240.19,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.pdf",
+      "pdf": {
+        "paginas": 19,
+        "menorIntervaloRodapePt": 175.84,
+        "errors": []
+      },
+      "word": {
+        "paginas": 19,
+        "menorIntervaloRodapePt": 283.45,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/correcao-comentada.pdf",
+      "pdf": {
+        "paginas": 33,
+        "menorIntervaloRodapePt": 204.19,
+        "errors": []
+      },
+      "word": {
+        "paginas": 33,
+        "menorIntervaloRodapePt": 335.11,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/apostila.pdf",
+      "pdf": {
+        "paginas": 111,
+        "menorIntervaloRodapePt": 47.07,
+        "errors": []
+      },
+      "word": {
+        "paginas": 111,
+        "menorIntervaloRodapePt": 111.27,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/atividades.pdf",
+      "pdf": {
+        "paginas": 177,
+        "menorIntervaloRodapePt": 142.96,
+        "errors": []
+      },
+      "word": {
+        "paginas": 177,
+        "menorIntervaloRodapePt": 194.7,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/resolucoes.pdf",
+      "pdf": {
+        "paginas": 168,
+        "menorIntervaloRodapePt": 106.09,
+        "errors": []
+      },
+      "word": {
+        "paginas": 168,
+        "menorIntervaloRodapePt": 240.19,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/cadernos-de-prova.pdf",
+      "pdf": {
+        "paginas": 32,
+        "menorIntervaloRodapePt": 166.3,
+        "errors": []
+      },
+      "word": {
+        "paginas": 32,
+        "menorIntervaloRodapePt": 306.9,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/correcao-comentada.pdf",
+      "pdf": {
+        "paginas": 58,
+        "menorIntervaloRodapePt": 204.34,
+        "errors": []
+      },
+      "word": {
+        "paginas": 58,
+        "menorIntervaloRodapePt": 335.11,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila.pdf",
+      "pdf": {
+        "paginas": 135,
+        "menorIntervaloRodapePt": 46.42,
+        "errors": []
+      },
+      "word": {
+        "paginas": 135,
+        "menorIntervaloRodapePt": 111.27,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/atividades.pdf",
+      "pdf": {
+        "paginas": 234,
+        "menorIntervaloRodapePt": 149.87,
+        "errors": []
+      },
+      "word": {
+        "paginas": 234,
+        "menorIntervaloRodapePt": 194.7,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/resolucoes.pdf",
+      "pdf": {
+        "paginas": 218,
+        "menorIntervaloRodapePt": 106.09,
+        "errors": []
+      },
+      "word": {
+        "paginas": 218,
+        "menorIntervaloRodapePt": 240.19,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.pdf",
+      "pdf": {
+        "paginas": 32,
+        "menorIntervaloRodapePt": 170.22,
+        "errors": []
+      },
+      "word": {
+        "paginas": 32,
+        "menorIntervaloRodapePt": 271.14,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/correcao-comentada.pdf",
+      "pdf": {
+        "paginas": 54,
+        "menorIntervaloRodapePt": 182.59,
+        "errors": []
+      },
+      "word": {
+        "paginas": 54,
+        "menorIntervaloRodapePt": 297.79,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.pdf",
+      "pdf": {
+        "paginas": 161,
+        "menorIntervaloRodapePt": 46.42,
+        "errors": []
+      },
+      "word": {
+        "paginas": 161,
+        "menorIntervaloRodapePt": 105.15,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/atividades.pdf",
+      "pdf": {
+        "paginas": 267,
+        "menorIntervaloRodapePt": 149.87,
+        "errors": []
+      },
+      "word": {
+        "paginas": 267,
+        "menorIntervaloRodapePt": 194.7,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/resolucoes.pdf",
+      "pdf": {
+        "paginas": 248,
+        "menorIntervaloRodapePt": 50.59,
+        "errors": []
+      },
+      "word": {
+        "paginas": 248,
+        "menorIntervaloRodapePt": 240.19,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.pdf",
+      "pdf": {
+        "paginas": 51,
+        "menorIntervaloRodapePt": 186.72,
+        "errors": []
+      },
+      "word": {
+        "paginas": 51,
+        "menorIntervaloRodapePt": 290.82,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/correcao-comentada.pdf",
+      "pdf": {
+        "paginas": 90,
+        "menorIntervaloRodapePt": 60.34,
+        "errors": []
+      },
+      "word": {
+        "paginas": 90,
+        "menorIntervaloRodapePt": 291.07,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.pdf",
+      "pdf": {
+        "paginas": 197,
+        "menorIntervaloRodapePt": 50.87,
+        "errors": []
+      },
+      "word": {
+        "paginas": 197,
+        "menorIntervaloRodapePt": 105.15,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/atividades.pdf",
+      "pdf": {
+        "paginas": 291,
+        "menorIntervaloRodapePt": 149.81,
+        "errors": []
+      },
+      "word": {
+        "paginas": 291,
+        "menorIntervaloRodapePt": 194.7,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/resolucoes.pdf",
+      "pdf": {
+        "paginas": 265,
+        "menorIntervaloRodapePt": 50.59,
+        "errors": []
+      },
+      "word": {
+        "paginas": 265,
+        "menorIntervaloRodapePt": 240.19,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.pdf",
+      "pdf": {
+        "paginas": 51,
+        "menorIntervaloRodapePt": 186.61,
+        "errors": []
+      },
+      "word": {
+        "paginas": 51,
+        "menorIntervaloRodapePt": 310.38,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.pdf",
+      "pdf": {
+        "paginas": 87,
+        "menorIntervaloRodapePt": 60.34,
+        "errors": []
+      },
+      "word": {
+        "paginas": 87,
+        "menorIntervaloRodapePt": 291.07,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.pdf",
+      "pdf": {
+        "paginas": 294,
+        "menorIntervaloRodapePt": 12.71,
+        "errors": []
+      },
+      "word": {
+        "paginas": 294,
+        "menorIntervaloRodapePt": 98.8,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/atividades.pdf",
+      "pdf": {
+        "paginas": 276,
+        "menorIntervaloRodapePt": 34.09,
+        "errors": []
+      },
+      "word": {
+        "paginas": 276,
+        "menorIntervaloRodapePt": 95.56,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/resolucoes.pdf",
+      "pdf": {
+        "paginas": 291,
+        "menorIntervaloRodapePt": 51.34,
+        "errors": []
+      },
+      "word": {
+        "paginas": 291,
+        "menorIntervaloRodapePt": 235.03,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila.pdf",
+      "pdf": {
+        "paginas": 19,
+        "menorIntervaloRodapePt": 102.66,
+        "errors": []
+      },
+      "word": {
+        "paginas": 19,
+        "menorIntervaloRodapePt": 105.15,
+        "errors": []
+      }
+    },
+    {
+      "arquivo": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila.pdf",
+      "pdf": {
+        "paginas": 23,
+        "menorIntervaloRodapePt": 75.19,
+        "errors": []
+      },
+      "word": {
+        "paginas": 23,
+        "menorIntervaloRodapePt": 117.4,
+        "errors": []
+      }
+    }
+  ],
+  "amostrasVisuais": "tmp\\matematica-olimpica\\inspecao-documentos",
+  "limite": "Medição de conteúdo e imagens em todas as páginas e amostras renderizadas para inspeção humana; não é leitura humana integral das páginas nem teste pedagógico com alunos."
+}

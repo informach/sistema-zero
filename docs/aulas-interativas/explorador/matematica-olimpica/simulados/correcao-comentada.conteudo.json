@@ -1,0 +1,816 @@
+{
+  "version": 1,
+  "stem": "correcao-comentada",
+  "title": "Correção dos simulados",
+  "subtitle": "Explorador",
+  "band": "realizador",
+  "booktype": "Avaliação reservada",
+  "pages": [
+    {
+      "title": "Mirim 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+          "size": 12
+        },
+        {
+          "type": "text",
+          "text": "15 questões · duração de referência: 90 minutos."
+        },
+        {
+          "type": "text",
+          "text": "Cada questão objetiva vale um ponto."
+        },
+        {
+          "type": "text",
+          "text": "Nome: __________________________________\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial."
+        }
+      ],
+      "id": "correcao-comentada-p0001"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/ilustracoes/exam.mo.mirim-1-fase-1.1.png",
+          "height": 135,
+          "alt": "Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é ele?"
+        },
+        {
+          "type": "text",
+          "text": "A) 542    B) 544    C) 541    D) 543    E) 540",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "5×100+4×10+2=542.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "2. 5+□=9. Qual é o número escondido?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 4    B) 5    C) 6    D) 2    E) 3",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "9−5=4.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0002"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Um sinal toca agora e depois a cada 6 minutos; outro toca agora e depois a cada 12 minutos. Quantas vezes tocarão juntos nos próximos 36 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1    B) 2    C) 5    D) 3    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36. São 3 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "4. Três caixas têm juntas 32 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 16    B) 13    C) 12    D) 15    E) 14",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=6; a terceira tem 14.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0003"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Um sinal toca agora e depois a cada 7 minutos; outro toca agora e depois a cada 14 minutos. Quantas vezes tocarão juntos nos próximos 42 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 3    B) 5    C) 2    D) 1    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 14 minutos. Os instantes são 14, 28, 42. São 3 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "6. Um sinal toca agora e depois a cada 8 minutos; outro toca agora e depois a cada 16 minutos. Quantas vezes tocarão juntos nos próximos 64 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 2    B) 6    C) 3    D) 4    E) 5",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 16 minutos. Os instantes são 16, 32, 48, 64. São 4 coincidências.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0004"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Um tabuleiro tem 6 linhas de 2 casas. Uma linha inteira ficou bloqueada; as outras estão livres. Quantas casas livres há?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 8    B) 12    C) 9    D) 10    E) 11",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Restam 5 linhas de 2 casas: 10.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "8. Quantos caminhos de (0,0) a (6,2), só para a direita ou para cima, evitam o ponto (1,1)?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 14    B) 15    C) 18    D) 16    E) 17",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Total C(8,2)=28. Pelo ponto proibido: 2×C(6,1)=12. Subtraia os proibidos.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0005"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Três caixas têm juntas 37 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 17    B) 18    C) 15    D) 14    E) 16",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=7; a terceira tem 16.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "10. Duas peças iguais e mais 2 unidades somam 8. Quanto vale cada peça?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 2    B) 5    C) 1    D) 3    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Retire 2: sobram 6; divida por duas peças: 3.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0006"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Um sinal toca agora e depois a cada 2 minutos; outro toca agora e depois a cada 4 minutos. Quantas vezes tocarão juntos nos próximos 8 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 2    B) 0    C) 1    D) 3    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 4 minutos. Os instantes são 4, 8. São 2 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "12. Três caixas têm juntas 12 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 7    B) 8    C) 6    D) 4    E) 5",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=2; a terceira tem 6.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0007"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Um sinal toca agora e depois a cada 3 minutos; outro toca agora e depois a cada 6 minutos. Quantas vezes tocarão juntos nos próximos 12 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1    B) 2    C) 0    D) 3    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 6 minutos. Os instantes são 6, 12. São 2 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "14. Um sinal toca agora e depois a cada 4 minutos; outro toca agora e depois a cada 8 minutos. Quantas vezes tocarão juntos nos próximos 16 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1    B) 0    C) 2    D) 4    E) 3",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 8 minutos. Os instantes são 8, 16. São 2 coincidências.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0008"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Um tabuleiro tem 2 linhas de 2 casas. Uma linha inteira ficou bloqueada; as outras estão livres. Quantas casas livres há?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1    B) 0    C) 2    D) 4    E) 3",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Restam 1 linhas de 2 casas: 2.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0009"
+    },
+    {
+      "title": "Mirim 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+          "size": 12
+        },
+        {
+          "type": "text",
+          "text": "15 questões · duração de referência: 90 minutos."
+        },
+        {
+          "type": "text",
+          "text": "Cada questão objetiva vale um ponto."
+        },
+        {
+          "type": "text",
+          "text": "Nome: __________________________________\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial."
+        }
+      ],
+      "id": "correcao-comentada-p0010"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Um número tem 4 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/ilustracoes/exam.mo.mirim-1-fase-2.1.png",
+          "height": 135,
+          "alt": "Um número tem 4 centenas, 6 dezenas e 2 unidades. Qual é ele?"
+        },
+        {
+          "type": "text",
+          "text": "A) 460    B) 464    C) 462    D) 463    E) 461",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "4×100+6×10+2=462.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "2. Três caixas têm juntas 42 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 16    B) 18    C) 20    D) 17    E) 19",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=8; a terceira tem 18.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0011"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Um sinal toca agora e depois a cada 9 minutos; outro toca agora e depois a cada 18 minutos. Quantas vezes tocarão juntos nos próximos 72 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 4    B) 2    C) 5    D) 6    E) 3",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 18 minutos. Os instantes são 18, 36, 54, 72. São 4 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "4. Três caixas têm juntas 47 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 19    B) 20    C) 22    D) 21    E) 18",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=9; a terceira tem 20.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0012"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Um sinal toca agora e depois a cada 10 minutos; outro toca agora e depois a cada 20 minutos. Quantas vezes tocarão juntos nos próximos 80 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 4    B) 3    C) 6    D) 2    E) 5",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 20 minutos. Os instantes são 20, 40, 60, 80. São 4 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "6. Um sinal toca agora e depois a cada 2 minutos; outro toca agora e depois a cada 6 minutos. Quantas vezes tocarão juntos nos próximos 30 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 7    B) 3    C) 6    D) 4    E) 5",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 6 minutos. Os instantes são 6, 12, 18, 24, 30. São 5 coincidências.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0013"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Há 5 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/ilustracoes/exam.mo.mirim-1-fase-2.7.png",
+          "height": 135,
+          "alt": "Há 5 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?"
+        },
+        {
+          "type": "text",
+          "text": "A) 18    B) 21    C) 17    D) 20    E) 19",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "20 pares totais menos um proibido: 19.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "8. Quantos caminhos de (0,0) a (2,3), só para a direita ou para cima, evitam o ponto (1,1)?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 3    B) 5    C) 6    D) 4    E) 2",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Total C(5,3)=10. Pelo ponto proibido: 2×C(3,2)=6. Subtraia os proibidos.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0014"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Três caixas têm juntas 52 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 23    B) 20    C) 22    D) 21    E) 24",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa C",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=10; a terceira tem 22.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "10. Três caixas têm juntas 13 peças. A segunda tem o dobro da primeira; a terceira tem 3 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 9    B) 7    C) 5    D) 8    E) 6",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+3)=5x+3. Logo x=2; a terceira tem 7.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0015"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Um sinal toca agora e depois a cada 5 minutos; outro toca agora e depois a cada 10 minutos. Quantas vezes tocarão juntos nos próximos 30 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 5    B) 2    C) 4    D) 3    E) 1",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa D",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 10 minutos. Os instantes são 10, 20, 30. São 3 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "12. Três caixas têm juntas 17 peças. A segunda tem o dobro da primeira; a terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 8    B) 7    C) 6    D) 9    E) 10",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa A",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Se a primeira tem x, o total é x+2x+(2x+2)=5x+2. Logo x=3; a terceira tem 8.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0016"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Um sinal toca agora e depois a cada 3 minutos; outro toca agora e depois a cada 9 minutos. Quantas vezes tocarão juntos nos próximos 45 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 3    B) 5    C) 6    D) 7    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa B",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 9 minutos. Os instantes são 9, 18, 27, 36, 45. São 5 coincidências.",
+          "size": 10.7
+        },
+        {
+          "type": "text",
+          "text": "14. Um sinal toca agora e depois a cada 4 minutos; outro toca agora e depois a cada 12 minutos. Quantas vezes tocarão juntos nos próximos 60 minutos, sem contar agora e incluindo o último instante?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 3    B) 7    C) 6    D) 4    E) 5",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Coincidem a cada 12 minutos. Os instantes são 12, 24, 36, 48, 60. São 5 coincidências.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0017"
+    },
+    {
+      "title": "Correção comentada",
+      "kicker": "Mirim 1 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Um tabuleiro tem 3 linhas de 2 casas. Uma linha inteira ficou bloqueada; as outras estão livres. Quantas casas livres há?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 5    B) 2    C) 3    D) 6    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Alternativa E",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "Restam 2 linhas de 2 casas: 4.",
+          "size": 10.7
+        }
+      ],
+      "id": "correcao-comentada-p0018"
+    }
+  ]
+}

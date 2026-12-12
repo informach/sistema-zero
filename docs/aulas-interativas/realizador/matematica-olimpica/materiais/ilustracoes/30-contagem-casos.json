@@ -1,0 +1,120 @@
+{
+  "kind": "illustration",
+  "title": "Uma escolha em cada etapa",
+  "description": "Árvore de possibilidades: primeiro A ou B; depois 1, 2 ou 3. Cada um dos seis caminhos produz um par diferente.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "circle",
+      "center": [100, 220],
+      "radius": 16,
+      "color": "ink",
+      "outline": false
+    },
+    {
+      "shape": "line",
+      "points": [[120, 220], [300, 130]],
+      "color": "teal",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [310, 135],
+      "text": "A",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[350, 130], [590, 75]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [610, 82],
+      "text": "A1",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[350, 130], [590, 130]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [610, 137],
+      "text": "A2",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[350, 130], [590, 185]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [610, 192],
+      "text": "A3",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[120, 220], [300, 320]],
+      "color": "teal",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [310, 325],
+      "text": "B",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[350, 320], [590, 265]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [610, 272],
+      "text": "B1",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[350, 320], [590, 320]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [610, 327],
+      "text": "B2",
+      "size": 27,
+      "color": "ink"
+    },
+    {
+      "shape": "line",
+      "points": [[350, 320], [590, 375]],
+      "color": "blue",
+      "dashed": false
+    },
+    {
+      "shape": "text",
+      "origin": [610, 382],
+      "text": "B3",
+      "size": 27,
+      "color": "ink"
+    }
+  ]
+}

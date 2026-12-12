@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Mover peças rígidas conserva o tamanho de cada peça. Girar ou refletir pode mudar o encaixe sem mudar a área. Ao preencher um alvo, todas as peças precisam caber, não pode haver sobreposição e nenhum espaço pode faltar. Conferir apenas a soma das áreas é necessário, mas não garante que o encaixe exista. Observe cantos, bordas e regiões estreitas: uma peça pode ser forçada por uma dessas restrições. Em 3D, duas peças podem parecer juntas numa vista e se sobrepor em profundidade. Compare vistas de cima, frente e lado. Desfazer uma tentativa não é perder o trabalho: registre o que ela mostrou e conserve a restrição descoberta. Termine com uma explicação do encaixe e teste um alvo diferente.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Marque a superfície contada e explique a unidade quadrada. Um retângulo tem 5 linhas e 3 colunas de quadradinhos unitários. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 5 vezes 3 é igual a 15 unidades quadradas. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. São duas camadas com 12 cubos: 24. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Marque a superfície contada e explique a unidade quadrada. De um retângulo 5 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Área total 35, menos 6: 29. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Diferencie cubos, faces e vistas; confira o que pode ficar escondido. Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Somando as alturas: 3 mais 4 mais 5 é igual a 12. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Marque a superfície contada e explique a unidade quadrada. Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base vezes altura. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Achar que áreas iguais garantem encaixe ou aceitar uma montagem espacial olhando somente uma projeção. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

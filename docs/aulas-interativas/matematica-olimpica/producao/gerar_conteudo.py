@@ -1,0 +1,259 @@
+from pathlib import Path
+from copy import deepcopy
+from collections import Counter, defaultdict
+import csv, hashlib, json, re, unicodedata
+from editorial import BANDS, CURRICULA, THEORY, SUPPLEMENTS
+from pedagogia import FAISCA, PARENTS, TEACHERS
+from bancos import TOPICS, SKILL_TOPIC, problem, J
+from linguagem import adapt_theory
+from didatica import enrich
+
+ROOT=Path(__file__).resolve().parents[4]
+BASE=ROOT/'docs/aulas-interativas'
+COMMON=BASE/'matematica-olimpica'
+OLD=BASE/'manifestos-bibliotecas/expansao-missao-saber'
+NS='sistemazero.matematica.olimpica'
+DIFF=['basic','intermediate','advanced']
+LABEL=['Básico','Intermediário','Avançado']
+AGES={'faisca':(5,6),'explorador':(7,8),'construtor':(9,10),'inventor':(11,12),'arquiteto':(13,14),'visionario':(15,17),'realizador':(18,24)}
+GRADES={'faisca':(0,1),'explorador':(2,3),'construtor':(4,5),'inventor':(6,7),'arquiteto':(8,9),'visionario':(10,12),'realizador':(2,12)}
+
+def dump(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+def write(path,text):
+    path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text.rstrip()+'\n',encoding='utf-8',newline='\n')
+def slug(s):
+    return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
+def folder(band):return BASE/band/'matematica-olimpica'
+def title(topic):return topic.replace('f-','').replace('-',' ').capitalize()
+
+SOURCES={}
+for p in (ROOT/'packages/core/src/missao-saber/snapshot/teaching').glob('*.json'):
+    SOURCES[p.stem]=json.loads(p.read_text(encoding='utf-8'))
+review=json.loads((OLD/'revisao-pedagogica.json').read_text(encoding='utf-8'))
+flagged_teaching={r['key'] for r in review['activities'] if r.get('contentNotes')}
+entries={}
+for p in sorted(OLD.rglob('*.json')):
+    if p.parent.name not in ['bibliotecas','avaliacoes-reservadas']:continue
+    d=json.loads(p.read_text(encoding='utf-8'))
+    for a in d.get('activities',[]):entries[(a['sourceNamespace'],a['key'])]=a
+template=deepcopy(entries[('informach.missao-saber.acervo','contar-e-comparar-1')]['content'])
+
+def speech(text):
+    text=text.replace('−',' menos ').replace('×',' vezes ').replace('÷',' dividido por ').replace('²',' ao quadrado').replace('³',' ao cubo').replace('π',' pi ').replace('θ',' teta ').replace('≤',' menor ou igual a ').replace('≥',' maior ou igual a ').replace('→',' para ')
+    text=re.sub(r'(\d+)\s*/\s*(\d+)',r'\1 dividido por \2',text)
+    return re.sub(r'[ \t]+',' ',text.replace('+',' mais ').replace('=',' é igual a ').replace('□',' um número escondido '))
+
+def make_part(key,title_,text,visual=None):
+    return dict(key=key,titulo=title_,fala=speech(text),naTela=visual or 'Ilustrar as relações e destacar os dados do exemplo, sem acrescentar informação à pergunta.')
+
+def make_course(band):
+    meta=deepcopy(BANDS[band]);meta.update(band=band,slug='matematica-olimpica-'+band,estado='autoria-local',pasta=str(folder(band).relative_to(ROOT)).replace('\\','/'))
+    lessons=[]
+    if band=='faisca':
+        for i,(key,t,th,example,error,topic) in enumerate(FAISCA,1):
+            related={'um-a-um':'f-contar','juntar-retirar':'f-operar','igual-diferente':'f-operar','bloco':'f-padrao','formas':'f-forma','caminho':'f-caminho','comprimento':'f-medida','pistas':'f-pistas','chance':'f-chance','mostrar':'f-contar'}
+            q=problem(related.get(key,'f-forma'),2 if key in ['igual-diferente','mostrar'] else 0,3)
+            if key=='tempo':q=J('f-tempo','Mostre: primeiro a semente, depois o broto, por último a planta. O que ajuda a ordenar?','Ordenar os três estados pelo crescimento observado e apontar uma mudança.',['Ordena os estados.','Mostra uma mudança.'])
+            if key=='montagem':q=J('f-montagem','Junte as duas peças para cobrir o quadrado. Ficou algum buraco?','Duas peças retangulares de dois quadradinhos cobrem o quadrado de quatro quadradinhos, sem sobreposição.',['Usa as duas peças.','Confere buracos e sobreposições.'])
+            from pedagogia import FAISCA_CONFERIR
+            p=[make_part('ideia','Uma descoberta para observar',th),make_part('exemplo','Veja uma possibilidade',example+' '+FAISCA_CONFERIR[key]+' Você pode mostrar sua ideia com peças, desenho ou apontamento. Quando terminar, clique em Próxima parte.')]
+            lessons.append(dict(id=key,numero=i,titulo=t,assunto=topic,teoria=th,erro=error,partes=p,experiencia='Manipulação breve com peças e representação grande; o adulto lê sem escolher a resposta.',verificacao=q,objetivo='Mostrar a relação por uma escolha, construção ou previsão.',prerequisitos='Observar o repertório antes de apresentar números, formas e instruções novos.'))
+    else:
+        skills=CURRICULA[band] if band!='realizador' else list(dict.fromkeys(k for b in ['explorador','construtor','inventor','arquiteto','visionario'] for k in CURRICULA[b]))
+        for i,k in enumerate(skills,1):
+            th=THEORY[k];adapted=adapt_theory(band,k,th['explicacao']);parts=[make_part('ideia','A ideia que organiza a solução',adapted)]
+            units=[]
+            for ix,source in enumerate(SOURCES[k][:5],1):
+                valid=[it for it in source.get('items',[]) if it.get('type') in ['numeric','choice'] and not it.get('figure') and not re.search(r'\b(figura|gráfico|grafico|tabela abaixo|ao lado|imagem|desenho abaixo)\b',it.get('prompt',''),re.I)]
+                if source['id'] in flagged_teaching:valid=[]
+                # Exemplos autorais novos evitam depender de figuras ausentes na gravação.
+                topic=SKILL_TOPIC[k][(ix-1)%len(SKILL_TOPIC[k])]
+                ex=problem(topic,0 if band=='explorador' or ix<=2 else 2 if ix==5 and band in ['inventor','arquiteto','visionario','realizador'] else 1,ix+7)
+                example=dict(pergunta=ex['prompt'],resolucao=ex['solution'],origem='autoral-novo',topic=topic)
+                intro=source['introduction'] if band!='explorador' else ['Eu vou mostrar uma maneira de começar.','Agora vamos conferir uma relação.','Olhe o que a pergunta pede.','Compare este novo caso.','Você pode mostrar como pensou.'][ix-1]
+                text=intro+' '+('Observe um exemplo. ')+example['pergunta']+' '+example['resolucao']
+                if valid:
+                    it=valid[0]
+                    extra=dict(pergunta=it['prompt'],resolucao=it['explanation'],origem='acervo-local:'+source['id']+':'+it['id'])
+                    # Adultos usam exemplos novos e contextos neutros, não a troca mecânica de nomes.
+                    if band not in ['realizador','explorador']:text+=' Agora compare outro caso. '+extra['pergunta']+' '+extra['resolucao']
+                    else:extra=None
+                else:extra=None
+                parts.append(make_part('ideia-'+str(ix),source['title'],text))
+                units.append(dict(titulo=source['title'],explicacao=source['introduction'],exemplo=example,segundoExemplo=extra,referenciaLocal='packages/core/src/missao-saber/snapshot/teaching/'+k+'.json#'+source['id']))
+            parts.append(make_part('conferir','Uma escolha sua',th['erro']+' Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.'))
+            q=problem(SKILL_TOPIC[k][0],1,17)
+            lessons.append(dict(id=k,numero=i,titulo=th['titulo'],assunto=k,teoria=adapted,erro=th['erro'],partes=parts,unidades=units,experiencia=th['tecnologia'],verificacao=q,objetivo='Explicar e aplicar '+th['titulo'].lower()+', conferindo condições e resultado.',prerequisitos='Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade.'))
+        additions=SUPPLEMENTS.get(band,[])
+        if band=='realizador':additions=list({x[0]:x for b in ['explorador','construtor','inventor','arquiteto','visionario'] for x in SUPPLEMENTS.get(b,[])}.values())
+        for k,t,th,tech in additions:
+            th=adapt_theory(band,k,th)
+            q=problem(SKILL_TOPIC[k][0],1,14)
+            lessons.append(dict(id=k,numero=len(lessons)+1,titulo=t,assunto=k,teoria=th,erro='Conferir domínio, unidade, condições e a validade da transformação usada.',partes=[make_part('ideia',t,th),make_part('aplicar','Um exemplo para conferir',q['prompt']+' '+q['solution']+' Quando terminar, clique em Concluir aula.')],unidades=[],experiencia=tech,verificacao=q,objetivo='Aplicar e justificar a relação apresentada no complemento.',prerequisitos='Conferir o domínio dos fundamentos indicados no mapa do curso.'))
+    meta['apresentador']='A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.'
+    meta['aulas']=lessons
+    return meta
+
+def adult_course(kind,rows):
+    parents=kind=='pais';loc=BASE/('pais' if parents else 'professores')/('apoiar-a-preparacao-matematica' if parents else 'ensinar-matematica-olimpica')
+    title_='Como acompanhar a preparação matemática' if parents else 'Como ensinar matemática para olimpíadas'
+    d=dict(nome='Pais e responsáveis' if parents else 'Professores e educadores',idade='Formação adulta',cor='#0b6b74' if parents else '#121a30',curso=title_,band=kind,slug=loc.name,estado='autoria-local',pasta=str(loc.relative_to(ROOT)).replace('\\','/'),anos='Formação de mediação',provas='Acompanhamento da preparação; não é curso de aluno.',apoio='Casos comentados, perguntas de reflexão e planos de ação.',evidencia='Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência do estudante.',aulas=[])
+    for i,(t,th,case,task,rubric) in enumerate(rows,1):
+        d['aulas'].append(dict(id=slug(t),numero=i,titulo=t,assunto=kind,teoria=th,erro='Não inferir capacidade, domínio ou causa de erro com uma observação isolada.',partes=[make_part('ideia',t,th),make_part('caso','Uma situação para analisar',case),make_part('aplicar','Leve a ideia para sua prática',task+' Confira sua proposta por este critério: '+rubric+' Quando terminar, clique em Concluir aula.')],unidades=[],experiencia=task,verificacao=dict(kind='justification',prompt=task,answer=rubric,solution=rubric,rubric=[rubric]),objetivo=rubric,prerequisitos='Conhecer o papel de mediação e a faixa acompanhada; não exige formação matemática avançada.'))
+    return d
+
+def export_course(c):
+    if c['band']=='pais':
+        def normalize_parent(v):
+            if isinstance(v,str):return v.replace('–',' a ').replace('—',', ')
+            if isinstance(v,list):return [normalize_parent(x) for x in v]
+            if isinstance(v,dict):return {k:normalize_parent(x) for k,x in v.items()}
+            return v
+        c=normalize_parent(c)
+    c=enrich(c)
+    for a in c['aulas']:
+        for p in a['partes']:p['fala']=speech(p['fala'])
+    out=ROOT/c['pasta'];dump(out/'curso-editorial.json',c)
+    index=[f'# {c["curso"]}',f'\n{c["nome"]} · {c["idade"]}\n',c['provas'],'\n## Como ensinar\n',c['apoio'],c['evidencia'],'\n## Aulas\n']
+    for lesson in c['aulas']:
+        number=lesson['numero'];stem=f'{number:02d}-{lesson["id"]}'
+        path=out/(c['slug']+'-'+stem) if c['band']=='pais' else out/'aulas'/stem
+        ref=str(path.relative_to(out)).replace('\\','/')
+        index.append(f'- {number}. [{lesson["titulo"]}]({ref}.roteiro.md)')
+        script=[f'# Aula {number} · {lesson["titulo"]}\n',f'**Objetivo observável:** {lesson["objetivo"]}\n',f'**Pré-requisitos e apoio:** {lesson["prerequisitos"]} {c["apoio"]}\n','**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.\n','**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.\n']
+        if c['band'] in ['inventor','arquiteto','visionario']:
+            script.append('**Evolução dos personagens:** usar Dedé e Debinha em transição ou versão adolescente adequada a esta faixa. Preservar a fisionomia reconhecível dos originais; amadurecer proporções, postura, expressão e figurino. Conferir lado a lado com as referências oficiais antes de aprovar a arte.\n')
+        if c['band'] in ['realizador','pais','professores']:
+            script.append('**Personagens adultos:** usar André e Débora como evoluções adultas do Dedé e da Debinha, mantendo fisionomia reconhecível. No Realizador aluno, representar adultos jovens de 18 a 24 anos; nos casos de mediação, ajustar ao papel da cena. A escolha do avatar docente Helena ou Júlio permanece independente.\n')
+        if lesson.get('planoDidatico'):
+            script+=['## Como ensinar nesta faixa\n']+[f'**{k.capitalize()}:** {v}\n' for k,v in lesson['planoDidatico'].items() if k not in ['perfil','objetivoDaAula']]
+        blocks=[];sections=[];audio=[]
+        for j,part in enumerate(lesson['partes'],1):
+            clip='video-'+str(number)+'-'+part['key'];text=part['fala'];anchor=' '.join(text.split('.')[0].split()[:16]).replace('"','').replace('“','').replace('”','')
+            script.extend([f'## Parte {j} · {part["titulo"]}\n',f'**Clipe:** `{clip}`\n',f'**Na tela:** No "{anchor}", apresentar a relação desta parte [na edição: {part["naTela"]}].\n',f'**Fala para ElevenLabs:**\n\n```text\n[engaging, energetic, conversational voice] {text}\n```\n'])
+            audio.append('[engaging, energetic, conversational voice] '+text)
+            blocks.append(dict(key=clip,plannedVideo='Título: '+part['titulo']+'\n\nFala integral e direção visual no roteiro '+path.name+'.roteiro.md, Parte '+str(j)+'.'))
+            sections.append(dict(key=part['key'],title=part['titulo'],objective=lesson['objetivo'],intent='explanation',blockKeys=[clip],workspaceKey=None,externalTool=None,pendingMedia=[],completion=dict(version=1,blockIds=[clip])))
+        script.extend(['## Verificação formativa\n',lesson['verificacao']['prompt'],'\n**Referência para quem acompanha:** '+lesson['verificacao']['solution'],'\n## Experiência ou aplicação breve\n',lesson['experiencia'],'\n**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.\n'])
+        # Quiz fechado somente quando há resposta verificável; as justificativas permanecem revisão humana.
+        q=lesson['verificacao']
+        if q['kind']=='numeric':
+            value=q['value'];vals=[value,value+1,value+2,value+3,value+4]
+            shift=number%5;vals=vals[shift:]+vals[:shift]
+            quiz=dict(kind='quiz',passingScore=100,questions=[dict(id='q1',prompt=q['prompt'],choices=[dict(id=chr(97+k),label=str(round(v,9))) for k,v in enumerate(vals)],correctChoiceIds=[chr(97+vals.index(value))],explanation=q['solution'])])
+            blocks.append(dict(key='verificacao',content=quiz))
+            sections.append(dict(key='revisao',title='Uma resposta para conferir',objective='Aplicar a ideia num caso novo.',intent='explanation',blockKeys=['verificacao'],workspaceKey=None,externalTool=None,pendingMedia=[],completion=dict(version=1,blockIds=[])))
+        write(path.with_suffix('.roteiro.md'),'\n'.join(script))
+        write(path.with_suffix('.elevenlabs.txt'),'\n\n[long pause]\n\n'.join(audio)+'\n')
+        dump(path.with_suffix('.manifesto.json'),dict(version=5,courseSlug=c['slug'],lessonSlug=c['slug']+'-'+stem,title=lesson['titulo'],blocks=blocks,sections=sections))
+    index+=['\n## Materiais\n','- [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)','- [Fonte editorial completa](curso-editorial.json)','\n## Estado de produção\n','Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.','\nO certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.']
+    write(out/'README.md','\n'.join(index)+'\n')
+    modules=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {c["apoio"]}\n',f'**Descrição longa:** {c["provas"]} {c["evidencia"]} Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n']
+    for start in range(0,len(c['aulas']),4):
+        group=c['aulas'][start:start+4];title_=group[0]['titulo']
+        if c['band']=='faisca':title_=['Contar e perceber padrões','Formas, caminhos e medidas','Tempo, pistas e descobertas'][start//4]
+        modules += [f'## Módulo {start//4+1} · {title_}\n',f'**Resumo:** {group[0]["objetivo"]} Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.\n']
+        for lesson in group:
+            stem=f'{lesson["numero"]:02d}-{lesson["id"]}';ref=c['slug']+'-'+stem if c['band']=='pais' else 'aulas/'+stem
+            modules.append(f'- [{lesson["titulo"]}]({ref}.roteiro.md)')
+        modules.append('')
+    write(out/'modulos.md','\n'.join(modules)+'\n')
+    write(out/'fontes.md','# Fontes internas de produção\n\nGuia de Perfis Pedagógicos Sistema Zero fornecido pelo usuário; programa e regulamento Canguru; regulamentos, provas e soluções OBMEP e Mirim; materiais teóricos do Portal da OBMEP e acervo versionado da plataforma.\n\nInventário e recortes estudados: `docs/aulas-interativas/matematica-olimpica/pesquisa/fontes.json` e `estudo-do-acervo.md`. As questões novas são autorais. Exemplos de missões com observações editoriais foram retirados; o curso mantém os exemplos autorais e as referências sem observação.\n\nMídia: avatar docente ainda a definir entre Helena e Júlio. Falas prontas para produção, sem declarar gravações realizadas.\n')
+
+AREA={
+ 'decimal':'ma-contagem-numeracao','igualdade':'ma-padroes-igualdade','ciclo':'ma-padroes-igualdade','fila':'ma-localizacao-caminhos','relogio':'ma-tempo-dinheiro','regua':'ma-medidas',
+ 'fracoes':'ma-fracoes-decimais','porcentagem':'ma-fracoes-decimais','proporcao':'ma-operacoes-calculo','perimetro':'ma-medidas','area':'ma-medidas','cubos':'ma-formas-transformacoes',
+ 'transformacoes':'ma-formas-transformacoes','conjuntos':'ma-contagem-numeracao','contagem':'ma-contagem-numeracao','caminhos':'ma-localizacao-caminhos','divisibilidade':'ma-operacoes-calculo','mdc':'ma-operacoes-calculo','paridade':'ma-padroes-igualdade','gavetas':'ma-contagem-numeracao','equacao':'ma-padroes-igualdade','potencias':'ma-operacoes-calculo','angulos':'ma-formas-transformacoes','pitagoras':'ma-medidas','circulo':'ma-medidas','coordenadas':'ma-localizacao-caminhos','semelhanca':'ma-formas-transformacoes','funcao':'ma-padroes-igualdade','polinomio':'ma-padroes-igualdade','recorrencia':'ma-padroes-igualdade','inducao':'ma-padroes-igualdade','combinatoria':'ma-contagem-numeracao','probabilidade':'ma-acaso-chances','condicional':'ma-acaso-chances','trigonometria':'ma-medidas','espacial':'ma-formas-transformacoes','analitica3d':'ma-localizacao-caminhos','funcional':'ma-padroes-igualdade','invariante':'ma-padroes-igualdade','logica':'pc-logica-decisoes','dados':'ma-dados-graficos',
+ 'f-contar':'ma-contagem-numeracao','f-operar':'ma-operacoes-calculo','f-padrao':'ma-padroes-igualdade','f-forma':'ma-formas-transformacoes','f-caminho':'ma-localizacao-caminhos','f-medida':'ma-medidas','f-pistas':'pc-logica-decisoes','f-chance':'ma-acaso-chances'}
+AREA.update({'operacoes':'ma-operacoes-calculo','medidas-unidades':'ma-medidas','calendario':'ma-tempo-dinheiro','extremos':'pc-logica-decisoes','poligonos':'ma-formas-transformacoes','quadrados-magicos':'ma-padroes-igualdade','sistemas':'ma-padroes-igualdade','algoritmos':'pc-logica-decisoes','repeticao-combinatoria':'ma-contagem-numeracao','radicais':'ma-operacoes-calculo'})
+AREA.update({'f-tempo':'ma-tempo-dinheiro','f-montagem':'ma-formas-transformacoes'})
+AREA.update({k:'ma-operacoes-calculo' for k in ['trocas-posicionais','multiplicar-decompor','divisao-euclidiana']})
+
+def interaction(q):
+    result=dict(version=1,prompt=q['prompt'],hints=q['hints'])
+    if q['kind']=='numeric':
+        result.update(kind='numeric',config=dict(answerLabel='Sua resposta',acceptedForms=['integer','decimal','fraction']),solution=dict(value=q['value'],tolerance=1e-9 if not q['value'].is_integer() else 0,misreads=[],explanation=q['solution']))
+        if q.get('unit'):result['config']['unit']=dict(symbol=q['unit'])
+    else:
+        result.update(kind='justification',config=dict(answerLabel='Mostre ou explique sua ideia',maxLength=4000),solution=dict(sampleResponse=q['solution'],rubric=q['rubric'],explanation=q['solution']))
+    return result
+
+def entry(q,band,level,key,assessment=False):
+    c=deepcopy(template);age=AGES[band];grade=GRADES[band];diff=DIFF[level]
+    c.update(title=q.get('title',title(q['topic'])+' · '+LABEL[level]),description='Resolver, conferir e explicar uma relação de '+title(q['topic']).lower()+'.',objectives=[dict(key='objetivo',observableResult=q.get('objective','Selecionar uma representação, resolver o problema e conferir sua resposta.'),criterionKeys=['resposta'])],criteria=[dict(key='resposta',statement='Resolver e conferir a resposta; justificativas abertas exigem revisão humana.',verification='interactive_check',scope='creator_action',requiresAuthorialChange=False,ruleRef='interactive-response-v1')],skillsPracticed=['planejar','testar'],curricularReferences=[],startingInstructions='Leia ou ouça a pergunta. Registre sua previsão e procure uma representação. Você pode salvar e continuar depois. Ajuda para ler ou operar é diferente de pista sobre a solução.',playtestProcedure=[],homeGuide=None,professionalGuide=None,homeGuidance=['Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.','Depois da correção, proponha outro caso e registre o apoio utilizado.'],professionalGuidance=['Conferir a relação matemática e as condições do enunciado.','Usar a rubrica para justificativas; quantidade de texto não determina correção.'],record=dict(levels=dict(from_=grade[0],to=grade[1]),suggestedAges=None if band=='realizador' else dict(from_=age[0],to=age[1]),primaryArea=AREA[q['topic']],secondaryAreas=[],ageBand=band,learningArea='matematica',pedagogicalClassifications=[dict(ageBand=band,topic=title(q['topic']),difficulty=dict(from_=diff,to=diff),status='reviewed',rationale=['Uma relação central explícita.','Combina relações ou condições e exige organizar a representação.','Exige justificar uma relação geral, limite, construção ou contraexemplo.'][level],objective='Resolver e conferir a relação deste problema.',prerequisites=['Retomar o conceito correspondente no curso.'],supports=[BANDS[band]['apoio']],rubricVersion=1)]),learning=dict(sourceNamespace=NS,sourceKey=key,sourceKind='assessment-bank' if assessment else 'deep-challenge' if level==2 else 'mission',skillKeys=[q['topic']],prerequisiteKeys=[],trackKeys=[],stage='assessment' if assessment else 'challenge' if level==2 else 'practice',gradeRange=dict(from_=grade[0],to=grade[1])))
+    def fix(obj):
+        if isinstance(obj,dict):return {('from' if k=='from_' else k):fix(v) for k,v in obj.items()}
+        if isinstance(obj,list):return [fix(v) for v in obj]
+        return obj
+    c=fix(c)
+    step=dict(key='resolver',title='Sua solução',learnerDocument=None,workspace=dict(kind='interactive',interaction=interaction(q)),learning=dict(skillKey=q['topic'],problemFamilyKey='mo:'+q['topic']+':'+diff,purpose='assessment' if assessment else 'independent-practice',domain='common',sourceItemId=key),criterionKeys=['resposta'],assets=[])
+    c['variants']=[dict(key='individual',title='Uma solução sua',modality='interactive',interactionPolicy=dict(mode='assessment' if assessment else 'practice'),audience='home',devices=['desktop','tablet','phone'],format='solve',authorialContribution='Construir uma solução, registrar o raciocínio e conferir as condições.',requiredChanges=[],baseline=None,solution=None,estimatedMinutes=12 if level==2 else 6,prerequisites=[],supports=[BANDS[band]['apoio']],alternatives=['Responder por desenho ou fala com registro fiel por quem acompanha.','Usar botões e teclado quando o gesto motor não é o objetivo.'],steps=[step])]
+    return dict(sourceNamespace=NS,key=key,contentVersion=1,content=c)
+
+def chunks(out,key,title_,acts,namespace=NS):
+    refs=[]
+    for start in range(0,len(acts),35):
+        part=start//35+1;fn=f'{key}-{part:02d}.json';data=dict(schemaVersion=1,kind='library',sourceNamespace=namespace,key=key,contentVersion=1,library=dict(slug=key,title=title_,description='Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.',curriculumFramework=None),activities=acts[start:start+35]);dump(out/fn,data);refs.append(fn)
+    return refs
+
+def curate():
+    result=defaultdict(list);excluded=[]
+    allowed=set(THEORY)
+    for r in review['activities']:
+        ident=(r['sourceNamespace'],r['key']);e=entries.get(ident)
+        if not e:continue
+        learning=e['content'].get('learning',{});skills=learning.get('skillKeys',[])
+        if r['reserved']:excluded.append(dict(identidade=ident,motivo='Banco reservado, separado da prática.'));continue
+        if not any(s in allowed for s in skills) and not r['sourceNamespace'].endswith('.pecas'):excluded.append(dict(identidade=ident,motivo='Tema fora do recorte matemático desta frente.'));continue
+        if r.get('contentNotes'):excluded.append(dict(identidade=ident,motivo='Observação editorial na versão existente; não usar automaticamente.',observacoes=r['contentNotes']));continue
+        for cl in r['classifications']:
+            band=cl['ageBand'];difficulty=cl['difficulty']['from']
+            if band in BANDS and band!='realizador':result[(band,DIFF.index(difficulty))].append(deepcopy(e))
+    dump(COMMON/'pesquisa/quarentena-e-exclusoes.json',excluded)
+    return result
+
+def main():
+    courses=[make_course(b) for b in BANDS]+[adult_course('pais',PARENTS),adult_course('professores',TEACHERS)]
+    for c in courses:export_course(c)
+    old=curate();bank=[];summary=[];refs=[]
+    for bi,band in enumerate(BANDS):
+        out=folder(band);new=[];seen=set()
+        for topic in TOPICS[band]:
+            for lv in range(3):
+                for variant in range(1,5):
+                    q=problem(topic,lv,variant+bi*7)
+                    signature=(topic,lv,q['prompt'])
+                    if signature in seen:continue
+                    seen.add(signature);key=f'mo.{band}.{topic}.{DIFF[lv]}.{variant}'
+                    q.update(id=key,band=band,difficulty=DIFF[lv],variant=variant,usage='practice')
+                    new.append(q);bank.append(q)
+        dump(out/'bibliotecas/banco-autoral.json',new)
+        compose=[]
+        for lv in range(3):
+            selected=old[(band,lv)];added=[entry(q,band,lv,q['id']) for q in new if q['difficulty']==DIFF[lv]]
+            acts=selected+added;key='matematica-'+band+'-'+['basico','intermediario','avancado'][lv]
+            files=chunks(out/'bibliotecas/importacao',key,'Matemática · '+BANDS[band]['nome']+' · '+LABEL[lv],acts)
+            compose.append(dict(id=key,faixa=band,dificuldade=DIFF[lv],existentes=len(selected),novas=len(added),atividades=[dict(namespace=a['sourceNamespace'],key=a['key']) for a in acts],arquivos=files))
+            summary.append(dict(faixa=band,dificuldade=DIFF[lv],existentes=len(selected),novas=len(added),total=len(acts)))
+            for a in acts:refs.append(dict(faixa=band,dificuldade=DIFF[lv],namespace=a['sourceNamespace'],key=a['key'],titulo=a['content']['title'],biblioteca=key))
+        dump(out/'bibliotecas/composicao.json',compose)
+        write(out/'bibliotecas/README.md',f'# Bibliotecas de matemática · {BANDS[band]["nome"]}\n\nTrês níveis de dificuldade, com perguntas autorais e seleção do acervo existente. Os arquivos em `importacao/` são manifestos nativos em partes. `composicao.json` registra cada identidade.\n\nAs atividades existentes conservam origem e chave. Importar um pacote local não comprova migração de bibliotecas persistidas; conferir a prévia antes de aplicar. Não apagar bibliotecas antigas nem retirar direitos ou tentativas. Itens reservados não entram na prática. Os exemplos didáticos dos cursos não usam as sementes dos simulados.\n\nOs tópicos ausentes no banco novo continuam cobertos por atividades curadas e pelas experiências; a matriz geral mostra as referências.\n')
+    dump(COMMON/'catalogo-cursos.json',[{k:v for k,v in c.items() if k!='aulas'}|dict(aulas=len(c['aulas']),partes=sum(len(a['partes']) for a in c['aulas'])) for c in courses])
+    dump(COMMON/'pesquisa/resumo-bibliotecas.json',summary)
+    dump(COMMON/'pesquisa/indice-atividades.json',refs)
+    # A matriz usa nomes concretos de aula e referências existentes, não marca domínio do estudante.
+    rows=[]
+    for c in courses[:7]:
+        b=c['band']
+        for a in c['aulas']:
+            ftopics={'um-a-um':['f-contar'],'juntar-retirar':['f-operar'],'igual-diferente':['f-operar'],'bloco':['f-padrao'],'formas':['f-forma'],'caminho':['f-caminho'],'montagem':['f-montagem'],'comprimento':['f-medida'],'tempo':['f-tempo'],'pistas':['f-pistas'],'chance':['f-chance'],'mostrar':['f-contar','f-padrao','f-montagem']}
+            topics=ftopics.get(a['id'],[]) if b=='faisca' else SKILL_TOPIC.get(a['id'],[])
+            matching=[r for r in refs if r['faixa']==b and (any(t in r['key'] for t in topics) or a['id'] in r['key'])]
+            rows.append(dict(faixa=b,aula=a['numero'],id=a['id'],conteudo=a['titulo'],teoria='aulas/'+f'{a["numero"]:02d}-{a["id"]}.roteiro.md',basicas=sum(r['dificuldade']=='basic' for r in matching),intermediarias=sum(r['dificuldade']=='intermediate' for r in matching),avancadas=sum(r['dificuldade']=='advanced' for r in matching),tecnologia=a['experiencia']))
+    with (COMMON/'matriz-de-cobertura.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter=';');w.writeheader();w.writerows(rows)
+    print(json.dumps(dict(cursos=len(courses),aulas=sum(len(c['aulas']) for c in courses),partes=sum(len(a['partes']) for c in courses for a in c['aulas']),novas=len(bank),curadas=sum(len(x) for x in old.values())),ensure_ascii=False))
+
+if __name__=='__main__':main()

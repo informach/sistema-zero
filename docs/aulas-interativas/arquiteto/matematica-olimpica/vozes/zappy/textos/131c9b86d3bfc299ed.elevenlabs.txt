@@ -1,0 +1,1 @@
+[engaging, conversational voice] A posição 42 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 42, 43, 44, 45, 46, 47 aparece o mesmo símbolo? Justifique sem desenhar tudo.

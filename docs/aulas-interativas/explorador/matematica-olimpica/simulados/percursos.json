@@ -1,0 +1,35 @@
+[
+  {
+    "id": "mirim-1-fase-1",
+    "titulo": "Mirim 1 · 1ª fase",
+    "band": "explorador",
+    "questoes": 15,
+    "minutos": 90,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Cada questão objetiva vale um ponto.",
+    "atividadeNativa": "exam.mo.mirim-1-fase-1"
+  },
+  {
+    "id": "mirim-1-fase-2",
+    "titulo": "Mirim 1 · 2ª fase",
+    "band": "explorador",
+    "questoes": 15,
+    "minutos": 90,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Cada questão objetiva vale um ponto.",
+    "atividadeNativa": "exam.mo.mirim-1-fase-2"
+  },
+  {
+    "id": "canguru-p",
+    "titulo": "Canguru P · 3º–4º anos",
+    "band": "construtor",
+    "questoes": 24,
+    "minutos": 100,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+    "atividadeNativa": "exam.mo.canguru-p"
+  }
+]

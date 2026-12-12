@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-53-conjuntos",
+  "title": "Conjuntos que se sobrepõem",
+  "blocks": [
+    {
+      "key": "video-53-ideia",
+      "plannedVideo": "Título: Conjuntos que se sobrepõem\n\nFala integral e direção visual no roteiro 53-conjuntos.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-53-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 53-conjuntos.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "24.0"
+              },
+              {
+                "id": "b",
+                "label": "25.0"
+              },
+              {
+                "id": "c",
+                "label": "21.0"
+              },
+              {
+                "id": "d",
+                "label": "22.0"
+              },
+              {
+                "id": "e",
+                "label": "23.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "Some e retire a interseção: 13+11−3=21."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Conjuntos que se sobrepõem",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-53-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-53-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-53-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-53-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,664 @@
+[
+  {
+    "id": "abertura",
+    "title": "Vamos descobrir juntos",
+    "kicker": "ANTES DE COMEÇAR",
+    "opening": true,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila-abertura.png",
+        "height": 245
+      },
+      {
+        "kind": "support",
+        "text": "Veja a aula\n\nAcompanhe as descobertas no vídeo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Experimente\n\nMostre sua ideia no computador.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Relembre\n\nConsulte as imagens quando quiser.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "support",
+        "text": "Você pode ouvir, apontar, montar e desenhar.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0001",
+    "title": "Um lugar para cada peça",
+    "kicker": "Aula 1 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/01-um-a-um.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Faça um par de cada vez.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0002",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 1 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/01-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Coloque 5 peças em fila e conte uma por vez. Quantas peças há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0003",
+    "title": "O que chegou e o que saiu",
+    "kicker": "Aula 2 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/02-juntar-retirar.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Mostre o que chegou e o que saiu.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0004",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 2 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/02-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Há 5 peças. Chegam mais 2. Quantas ficam?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0005",
+    "title": "Como deixar os grupos iguais",
+    "kicker": "Aula 3 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/03-igual-diferente.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Deixe os dois grupos iguais.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0006",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 3 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/03-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0007",
+    "title": "A parte que recomeça",
+    "kicker": "Aula 4 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/04-bloco.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Qual parte recomeça?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0008",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 4 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/04-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "A regra é repetir sol, lua. Quantas posições tem o bloco que se repete?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0009",
+    "title": "A forma continua quando gira",
+    "kicker": "Aula 5 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/05-formas.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Gire. O que continua igual?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0010",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 5 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/05-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Quantos lados retos tem um triângulo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0011",
+    "title": "Do começo até o destino",
+    "kicker": "Aula 6 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/06-caminho.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Mostre um caminho até a estrela.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0012",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 6 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/06-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0013",
+    "title": "Peças que formam outra figura",
+    "kicker": "Aula 7 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/07-montagem.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Encaixe sem deixar buracos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0014",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 7 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/07-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Junte as duas peças para cobrir o quadrado. Ficou algum buraco?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0015",
+    "title": "Comparar com o mesmo começo",
+    "kicker": "Aula 8 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/08-comprimento.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Alinhe os começos. Compare.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0016",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 8 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/08-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0017",
+    "title": "Antes, depois e o que se repete no dia",
+    "kicker": "Aula 9 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/09-tempo.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Mostre o que vem depois.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0018",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 9 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/09-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Mostre: primeiro a semente, depois o broto, por último a planta. O que ajuda a ordenar?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0019",
+    "title": "O que as pistas deixam escolher",
+    "kicker": "Aula 10 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/10-pistas.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Confira uma pista de cada vez.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0020",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 10 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/10-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0021",
+    "title": "Pode, não pode, vai acontecer",
+    "kicker": "Aula 11 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/11-chance.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "De qual caixa pode sair um círculo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0022",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 11 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/11-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0023",
+    "title": "Mostre como você descobriu",
+    "kicker": "Aula 12 · Observe a ideia",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/12-mostrar.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Mostre como você descobriu.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "MOSTRE SUA IDEIA\n\nMostre com peças, desenho ou apontamento.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "apostila-p0024",
+    "title": "Sua vez de descobrir",
+    "kicker": "Aula 12 · Experimente",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/12-sua-vez.png",
+        "height": 453.328125
+      },
+      {
+        "kind": "text",
+        "text": "Monte dois grupos com 5 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Como você sabe? Mostre sua ideia.",
+        "path": null,
+        "height": null
+      }
+    ]
+  }
+]

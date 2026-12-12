@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Pergunte se trocar a ordem altera o resultado e se um elemento pode ser repetido. Uma fila de pessoas distingue posições; uma comissão distingue apenas os escolhidos. Permutações de n elementos distintos têm n fatorial possibilidades. Se elementos iguais foram rotulados temporariamente, divida pelas permutações internas de cada grupo igual. Para escolher k entre n distintos sem ordem, cada conjunto foi contado k fatorial vezes nas escolhas ordenadas. Nas combinações com repetição, distribuir n objetos idênticos entre k caixas identificadas equivale a colocar k menos um separadores entre n objetos, admitindo caixas vazias; se todas precisarem receber, reserve um objeto por caixa primeiro. Restrições de vizinhança, início ou repetição exigem casos, blocos ou complementar. Não aplique uma fórmula sem definir o objeto contado.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Confira ordem, repetição e restrições antes de escolher uma contagem. Entre 7 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. C(7,2) é igual a 7 vezes 6 dividido por 2 é igual a 21. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Confira ordem, repetição e restrições antes de escolher uma contagem. Entre 8 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. C(8,2) é igual a 8 vezes 7 dividido por 2 é igual a 28. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Confira ordem, repetição e restrições antes de escolher uma contagem. Distribua 2 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Objetos e dois separadores: escolher duas posições em 4, total 6. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Confira ordem, repetição e restrições antes de escolher uma contagem. Distribua 3 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Objetos e dois separadores: escolher duas posições em 5, total 10. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Confira ordem, repetição e restrições antes de escolher uma contagem. Quantos grupos de três podem ser escolhidos entre 8 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Total C(8,3) é igual a 56. Proibidos: as duas fixas e uma entre 6, total 6. Permitidos é igual a 50. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Usar combinação numa fila, permitir repetição quando os objetos são únicos ou dividir por simetrias com órbitas de tamanhos diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

@@ -1,0 +1,538 @@
+﻿faixa;nivelDaProva;origemCumulativa;conteudo;ensino;condicao;pratica;avaliacao
+explorador;P;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Adição, subtração e interpretação de transformações;aulas/15-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/15-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/02-sequencias-iniciais.roteiro.md | aulas/12-padroes-iniciais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/03-formas-e-posicoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Translação, reflexão e posição das figuras;aulas/03-formas-e-posicoes.roteiro.md | aulas/06-orientacao-espacial.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Horas, minutos, relógios, semanas e meses;aulas/17-calendario.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Unidades de comprimento e massa;aulas/16-medidas-unidades.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Localização no plano e no espaço;aulas/06-orientacao-espacial.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Valores associados a símbolos e figuras;aulas/14-codigos.roteiro.md | aulas/09-balancas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Contagem de caminhos;aulas/10-caminhos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/11-composicao-de-figuras.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+explorador;P;P;Interpretação de texto, lógica e estratégia;aulas/04-problemas-com-desenho.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Adição, subtração e interpretação de transformações;aulas/18-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/18-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/03-padroes-iniciais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/25-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Translação, reflexão e posição das figuras;aulas/07-simetria.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Horas, minutos, relógios, semanas e meses;aulas/23-calendario.roteiro.md | aulas/02-tempo-e-medidas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Unidades de comprimento e massa;aulas/22-medidas-unidades.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Localização no plano e no espaço;aulas/06-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Valores associados a símbolos e figuras;aulas/17-codigos.roteiro.md | aulas/05-balancas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Contagem de caminhos;aulas/10-caminhos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/06-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;P;P;Interpretação de texto, lógica e estratégia;aulas/12-logica.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Adição, subtração e interpretação de transformações;aulas/18-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/18-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/03-padroes-iniciais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/25-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Translação, reflexão e posição das figuras;aulas/07-simetria.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Horas, minutos, relógios, semanas e meses;aulas/23-calendario.roteiro.md | aulas/02-tempo-e-medidas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Unidades de comprimento e massa;aulas/22-medidas-unidades.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Localização no plano e no espaço;aulas/06-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Valores associados a símbolos e figuras;aulas/17-codigos.roteiro.md | aulas/05-balancas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Contagem de caminhos;aulas/10-caminhos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/06-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;P;Interpretação de texto, lógica e estratégia;aulas/12-logica.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Cálculo com naturais e trocas até quatro ordens;aulas/19-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Multiplicador com duas ordens e produtos parciais;aulas/20-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Divisão euclidiana, quociente e resto;aulas/21-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Codificação e correspondência entre símbolos e valores;aulas/17-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Igualdades e operações que preservam equivalência;aulas/05-balancas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Triângulos, quadriláteros e hexágonos;aulas/25-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Translação, reflexão, giro e propriedades conservadas;aulas/07-simetria.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;União e interseção de conjuntos;aulas/16-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Listagem organizada, adição e multiplicação de casos;aulas/09-contagem.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Perímetros, áreas e decomposições em malhas;aulas/08-medidas.roteiro.md | aulas/06-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Implicação, negação e raciocínio verbal;aulas/12-logica.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Máximos e mínimos elementares;aulas/24-extremos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+construtor;E;E;Equilíbrio e pré-álgebra;aulas/05-balancas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Adição, subtração e interpretação de transformações;aulas/29-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/29-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/09-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/26-poligonos.roteiro.md | aulas/11-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Translação, reflexão e posição das figuras;aulas/11-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Horas, minutos, relógios, semanas e meses;aulas/31-calendario.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Unidades de comprimento e massa;aulas/30-medidas-unidades.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Localização no plano e no espaço;aulas/10-coordenadas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Valores associados a símbolos e figuras;aulas/19-codigos.roteiro.md | aulas/08-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Contagem de caminhos;aulas/14-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/13-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;P;Interpretação de texto, lógica e estratégia;aulas/17-logica.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Cálculo com naturais e trocas até quatro ordens;aulas/23-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Multiplicador com duas ordens e produtos parciais;aulas/24-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Divisão euclidiana, quociente e resto;aulas/25-divisao-euclidiana.roteiro.md | aulas/05-restos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Codificação e correspondência entre símbolos e valores;aulas/19-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Igualdades e operações que preservam equivalência;aulas/08-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Triângulos, quadriláteros e hexágonos;aulas/26-poligonos.roteiro.md | aulas/11-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Translação, reflexão, giro e propriedades conservadas;aulas/18-invariantes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;União e interseção de conjuntos;aulas/22-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Listagem organizada, adição e multiplicação de casos;aulas/14-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Perímetros, áreas e decomposições em malhas;aulas/12-medidas.roteiro.md | aulas/11-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Implicação, negação e raciocínio verbal;aulas/17-logica.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Máximos e mínimos elementares;aulas/32-extremos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;E;E;Equilíbrio e pré-álgebra;aulas/08-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Adição, subtração e interpretação de transformações;aulas/29-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/29-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/09-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/26-poligonos.roteiro.md | aulas/11-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Translação, reflexão e posição das figuras;aulas/11-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Horas, minutos, relógios, semanas e meses;aulas/31-calendario.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Unidades de comprimento e massa;aulas/30-medidas-unidades.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Localização no plano e no espaço;aulas/10-coordenadas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Valores associados a símbolos e figuras;aulas/19-codigos.roteiro.md | aulas/08-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Contagem de caminhos;aulas/14-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/13-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;P;Interpretação de texto, lógica e estratégia;aulas/17-logica.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Cálculo com naturais e trocas até quatro ordens;aulas/23-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Multiplicador com duas ordens e produtos parciais;aulas/24-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Divisão euclidiana, quociente e resto;aulas/25-divisao-euclidiana.roteiro.md | aulas/05-restos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Codificação e correspondência entre símbolos e valores;aulas/19-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Igualdades e operações que preservam equivalência;aulas/08-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Triângulos, quadriláteros e hexágonos;aulas/26-poligonos.roteiro.md | aulas/11-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Translação, reflexão, giro e propriedades conservadas;aulas/18-invariantes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;União e interseção de conjuntos;aulas/22-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Listagem organizada, adição e multiplicação de casos;aulas/14-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Perímetros, áreas e decomposições em malhas;aulas/12-medidas.roteiro.md | aulas/11-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Implicação, negação e raciocínio verbal;aulas/17-logica.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Máximos e mínimos elementares;aulas/32-extremos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;E;Equilíbrio e pré-álgebra;aulas/08-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Inteiros, sinais, racionais e reta numérica;aulas/21-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Operações aritméticas, expressões e potências;aulas/21-inteiros-racionais.roteiro.md | aulas/07-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Divisibilidade e divisão com resto;aulas/05-restos.roteiro.md | aulas/25-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Igualdade, frações e porcentagem;aulas/08-equacoes.roteiro.md | aulas/02-fracoes.roteiro.md | aulas/03-porcentagem.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Padrões, fórmulas e recorrências;aulas/09-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Ângulos, triângulos e relações planas;aulas/11-geometria-plana.roteiro.md | aulas/26-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Cubos, blocos, vistas e planificações;aulas/13-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Lógica em tabuleiros e quadrados mágicos;aulas/27-quadrados-magicos.roteiro.md | aulas/17-logica.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Princípios de contagem combinados;aulas/14-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+inventor;B;B;Garantias pelo princípio das gavetas;aulas/15-gavetas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Adição, subtração e interpretação de transformações;aulas/32-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/32-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/03-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/31-poligonos.roteiro.md | aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Translação, reflexão e posição das figuras;aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Horas, minutos, relógios, semanas e meses;aulas/34-calendario.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Unidades de comprimento e massa;aulas/33-medidas-unidades.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Localização no plano e no espaço;aulas/14-coordenadas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Valores associados a símbolos e figuras;aulas/24-codigos.roteiro.md | aulas/09-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Contagem de caminhos;aulas/04-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/18-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;P;Interpretação de texto, lógica e estratégia;aulas/21-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Cálculo com naturais e trocas até quatro ordens;aulas/36-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Multiplicador com duas ordens e produtos parciais;aulas/37-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Divisão euclidiana, quociente e resto;aulas/38-divisao-euclidiana.roteiro.md | aulas/07-restos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Codificação e correspondência entre símbolos e valores;aulas/24-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Igualdades e operações que preservam equivalência;aulas/09-equacoes.roteiro.md | aulas/10-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Triângulos, quadriláteros e hexágonos;aulas/31-poligonos.roteiro.md | aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Translação, reflexão, giro e propriedades conservadas;aulas/22-invariantes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;União e interseção de conjuntos;aulas/27-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Listagem organizada, adição e multiplicação de casos;aulas/04-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Perímetros, áreas e decomposições em malhas;aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Implicação, negação e raciocínio verbal;aulas/21-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Máximos e mínimos elementares;aulas/35-extremos.roteiro.md | aulas/13-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;E;Equilíbrio e pré-álgebra;aulas/09-equacoes.roteiro.md | aulas/10-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Inteiros, sinais, racionais e reta numérica;aulas/26-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Operações aritméticas, expressões e potências;aulas/26-inteiros-racionais.roteiro.md | aulas/06-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Divisibilidade e divisão com resto;aulas/07-restos.roteiro.md | aulas/38-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Igualdade, frações e porcentagem;aulas/09-equacoes.roteiro.md | aulas/02-fracoes.roteiro.md | aulas/11-porcentagem-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Padrões, fórmulas e recorrências;aulas/03-padroes.roteiro.md | aulas/13-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Ângulos, triângulos e relações planas;aulas/17-geometria-plana.roteiro.md | aulas/31-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Cubos, blocos, vistas e planificações;aulas/18-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Lógica em tabuleiros e quadrados mágicos;aulas/30-quadrados-magicos.roteiro.md | aulas/21-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Princípios de contagem combinados;aulas/04-contagem-casos.roteiro.md | aulas/19-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;B;B;Garantias pelo princípio das gavetas;aulas/05-gavetas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Adição, subtração e interpretação de transformações;aulas/32-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/32-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/03-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/31-poligonos.roteiro.md | aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Translação, reflexão e posição das figuras;aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Horas, minutos, relógios, semanas e meses;aulas/34-calendario.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Unidades de comprimento e massa;aulas/33-medidas-unidades.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Localização no plano e no espaço;aulas/14-coordenadas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Valores associados a símbolos e figuras;aulas/24-codigos.roteiro.md | aulas/09-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Contagem de caminhos;aulas/04-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/18-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;P;Interpretação de texto, lógica e estratégia;aulas/21-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Cálculo com naturais e trocas até quatro ordens;aulas/36-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Multiplicador com duas ordens e produtos parciais;aulas/37-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Divisão euclidiana, quociente e resto;aulas/38-divisao-euclidiana.roteiro.md | aulas/07-restos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Codificação e correspondência entre símbolos e valores;aulas/24-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Igualdades e operações que preservam equivalência;aulas/09-equacoes.roteiro.md | aulas/10-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Triângulos, quadriláteros e hexágonos;aulas/31-poligonos.roteiro.md | aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Translação, reflexão, giro e propriedades conservadas;aulas/22-invariantes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;União e interseção de conjuntos;aulas/27-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Listagem organizada, adição e multiplicação de casos;aulas/04-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Perímetros, áreas e decomposições em malhas;aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Implicação, negação e raciocínio verbal;aulas/21-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Máximos e mínimos elementares;aulas/35-extremos.roteiro.md | aulas/13-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;E;Equilíbrio e pré-álgebra;aulas/09-equacoes.roteiro.md | aulas/10-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Inteiros, sinais, racionais e reta numérica;aulas/26-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Operações aritméticas, expressões e potências;aulas/26-inteiros-racionais.roteiro.md | aulas/06-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Divisibilidade e divisão com resto;aulas/07-restos.roteiro.md | aulas/38-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Igualdade, frações e porcentagem;aulas/09-equacoes.roteiro.md | aulas/02-fracoes.roteiro.md | aulas/11-porcentagem-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Padrões, fórmulas e recorrências;aulas/03-padroes.roteiro.md | aulas/13-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Ângulos, triângulos e relações planas;aulas/17-geometria-plana.roteiro.md | aulas/31-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Cubos, blocos, vistas e planificações;aulas/18-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Lógica em tabuleiros e quadrados mágicos;aulas/30-quadrados-magicos.roteiro.md | aulas/21-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Princípios de contagem combinados;aulas/04-contagem-casos.roteiro.md | aulas/19-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;B;Garantias pelo princípio das gavetas;aulas/05-gavetas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;C;Propriedades numéricas, racionais e potências;aulas/06-estruturas-numericas.roteiro.md | aulas/26-inteiros-racionais.roteiro.md | aulas/23-reais-potencias.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;C;Razão e proporção;aulas/12-proporcao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;C;Ângulos e polígonos convexos;aulas/31-poligonos.roteiro.md | aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;C;Áreas de retângulos, triângulos e círculos;aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;C;Transformações e relações geométricas;aulas/15-semelhanca.roteiro.md | aulas/17-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;C;Equações, desigualdades e sistemas lineares;aulas/28-sistemas.roteiro.md | aulas/09-equacoes.roteiro.md | aulas/10-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;C;Combinações simples e suas aplicações;aulas/19-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;C;Dados e reconhecimento de algoritmos;aulas/25-estatistica.roteiro.md | aulas/29-algoritmos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+arquiteto;C;C;Plano cartesiano e equação da reta;aulas/14-coordenadas.roteiro.md | aulas/13-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Adição, subtração e interpretação de transformações;aulas/35-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/35-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/03-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Translação, reflexão e posição das figuras;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Horas, minutos, relógios, semanas e meses;aulas/37-calendario.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Unidades de comprimento e massa;aulas/36-medidas-unidades.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Localização no plano e no espaço;aulas/17-coordenadas-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Valores associados a símbolos e figuras;aulas/27-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Contagem de caminhos;aulas/12-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/18-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;P;Interpretação de texto, lógica e estratégia;aulas/21-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Cálculo com naturais e trocas até quatro ordens;aulas/39-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Multiplicador com duas ordens e produtos parciais;aulas/40-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Divisão euclidiana, quociente e resto;aulas/41-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Codificação e correspondência entre símbolos e valores;aulas/27-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Igualdades e operações que preservam equivalência;aulas/06-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Triângulos, quadriláteros e hexágonos;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Translação, reflexão, giro e propriedades conservadas;aulas/22-invariantes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;União e interseção de conjuntos;aulas/30-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Listagem organizada, adição e multiplicação de casos;aulas/12-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Perímetros, áreas e decomposições em malhas;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Implicação, negação e raciocínio verbal;aulas/21-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Máximos e mínimos elementares;aulas/38-extremos.roteiro.md | aulas/07-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;E;Equilíbrio e pré-álgebra;aulas/06-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Inteiros, sinais, racionais e reta numérica;aulas/29-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Operações aritméticas, expressões e potências;aulas/29-inteiros-racionais.roteiro.md | aulas/05-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Divisibilidade e divisão com resto;aulas/41-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Igualdade, frações e porcentagem;aulas/02-fracoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Padrões, fórmulas e recorrências;aulas/03-padroes.roteiro.md | aulas/09-recorrencias.roteiro.md | aulas/07-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Ângulos, triângulos e relações planas;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Cubos, blocos, vistas e planificações;aulas/18-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Lógica em tabuleiros e quadrados mágicos;aulas/42-quadrados-magicos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Princípios de contagem combinados;aulas/12-contagem-casos.roteiro.md | aulas/11-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;B;Garantias pelo princípio das gavetas;aulas/13-gavetas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;C;Propriedades numéricas, racionais e potências;aulas/05-estruturas-numericas.roteiro.md | aulas/29-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;C;Razão e proporção;aulas/04-proporcao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;C;Ângulos e polígonos convexos;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;C;Áreas de retângulos, triângulos e círculos;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;C;Transformações e relações geométricas;aulas/15-semelhanca.roteiro.md | aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;C;Equações, desigualdades e sistemas lineares;aulas/31-sistemas.roteiro.md | aulas/06-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;C;Combinações simples e suas aplicações;aulas/11-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;C;Dados e reconhecimento de algoritmos;aulas/28-estatistica.roteiro.md | aulas/32-algoritmos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;C;Plano cartesiano e equação da reta;aulas/17-coordenadas-em.roteiro.md | aulas/07-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;J;Operações com reais e radicais;aulas/34-radicais.roteiro.md | aulas/05-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;J;Funções, gráficos e equações funcionais;aulas/07-funcoes.roteiro.md | aulas/24-funcoes-funcionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;J;Polinômios de uma variável;aulas/08-polinomios.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;J;Sequências, recorrências e indução;aulas/09-recorrencias.roteiro.md | aulas/10-inducao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;J;Combinações com repetição;aulas/33-repeticao-combinatoria.roteiro.md | aulas/11-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;J;Geometria euclidiana plana;aulas/14-geometria-plana.roteiro.md | aulas/15-semelhanca.roteiro.md | aulas/16-pitagoras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;J;J;Geometria analítica plana;aulas/17-coordenadas-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Adição, subtração e interpretação de transformações;aulas/35-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/35-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/03-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Translação, reflexão e posição das figuras;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Horas, minutos, relógios, semanas e meses;aulas/37-calendario.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Unidades de comprimento e massa;aulas/36-medidas-unidades.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Localização no plano e no espaço;aulas/17-coordenadas-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Valores associados a símbolos e figuras;aulas/27-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Contagem de caminhos;aulas/12-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/18-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;P;Interpretação de texto, lógica e estratégia;aulas/21-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Cálculo com naturais e trocas até quatro ordens;aulas/39-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Multiplicador com duas ordens e produtos parciais;aulas/40-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Divisão euclidiana, quociente e resto;aulas/41-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Codificação e correspondência entre símbolos e valores;aulas/27-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Igualdades e operações que preservam equivalência;aulas/06-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Triângulos, quadriláteros e hexágonos;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Translação, reflexão, giro e propriedades conservadas;aulas/22-invariantes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;União e interseção de conjuntos;aulas/30-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Listagem organizada, adição e multiplicação de casos;aulas/12-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Perímetros, áreas e decomposições em malhas;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Implicação, negação e raciocínio verbal;aulas/21-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Máximos e mínimos elementares;aulas/38-extremos.roteiro.md | aulas/07-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;E;Equilíbrio e pré-álgebra;aulas/06-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Inteiros, sinais, racionais e reta numérica;aulas/29-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Operações aritméticas, expressões e potências;aulas/29-inteiros-racionais.roteiro.md | aulas/05-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Divisibilidade e divisão com resto;aulas/41-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Igualdade, frações e porcentagem;aulas/02-fracoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Padrões, fórmulas e recorrências;aulas/03-padroes.roteiro.md | aulas/09-recorrencias.roteiro.md | aulas/07-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Ângulos, triângulos e relações planas;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Cubos, blocos, vistas e planificações;aulas/18-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Lógica em tabuleiros e quadrados mágicos;aulas/42-quadrados-magicos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Princípios de contagem combinados;aulas/12-contagem-casos.roteiro.md | aulas/11-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;B;Garantias pelo princípio das gavetas;aulas/13-gavetas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;C;Propriedades numéricas, racionais e potências;aulas/05-estruturas-numericas.roteiro.md | aulas/29-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;C;Razão e proporção;aulas/04-proporcao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;C;Ângulos e polígonos convexos;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;C;Áreas de retângulos, triângulos e círculos;aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;C;Transformações e relações geométricas;aulas/15-semelhanca.roteiro.md | aulas/14-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;C;Equações, desigualdades e sistemas lineares;aulas/31-sistemas.roteiro.md | aulas/06-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;C;Combinações simples e suas aplicações;aulas/11-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;C;Dados e reconhecimento de algoritmos;aulas/28-estatistica.roteiro.md | aulas/32-algoritmos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;C;Plano cartesiano e equação da reta;aulas/17-coordenadas-em.roteiro.md | aulas/07-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;J;Operações com reais e radicais;aulas/34-radicais.roteiro.md | aulas/05-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;J;Funções, gráficos e equações funcionais;aulas/07-funcoes.roteiro.md | aulas/24-funcoes-funcionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;J;Polinômios de uma variável;aulas/08-polinomios.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;J;Sequências, recorrências e indução;aulas/09-recorrencias.roteiro.md | aulas/10-inducao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;J;Combinações com repetição;aulas/33-repeticao-combinatoria.roteiro.md | aulas/11-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;J;Geometria euclidiana plana;aulas/14-geometria-plana.roteiro.md | aulas/15-semelhanca.roteiro.md | aulas/16-pitagoras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;J;Geometria analítica plana;aulas/17-coordenadas-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;S;Geometria euclidiana plana e espacial;aulas/14-geometria-plana.roteiro.md | aulas/18-espaco.roteiro.md | aulas/26-espaco-volumes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;S;Geometria analítica espacial;aulas/25-analitica-espacial.roteiro.md | aulas/17-coordenadas-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;S;Trigonometria em geometria;aulas/19-trigonometria.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;S;Combinatória geral;aulas/11-combinacoes.roteiro.md | aulas/33-repeticao-combinatoria.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;S;Probabilidade;aulas/20-probabilidade-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;S;Lógica e argumentação matemática;aulas/21-logica-em.roteiro.md | aulas/23-argumentacao-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+visionario;S;S;Equações algébricas;aulas/06-equacoes-em.roteiro.md | aulas/08-polinomios.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Adição, subtração e interpretação de transformações;aulas/49-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/49-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/02-sequencias-iniciais.roteiro.md | aulas/12-padroes-iniciais.roteiro.md | aulas/26-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/03-formas-e-posicoes.roteiro.md | aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Translação, reflexão e posição das figuras;aulas/03-formas-e-posicoes.roteiro.md | aulas/06-orientacao-espacial.roteiro.md | aulas/16-simetria.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Horas, minutos, relógios, semanas e meses;aulas/51-calendario.roteiro.md | aulas/14-tempo-e-medidas.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Unidades de comprimento e massa;aulas/50-medidas-unidades.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Localização no plano e no espaço;aulas/06-orientacao-espacial.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/27-coordenadas.roteiro.md | aulas/43-coordenadas-em.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Valores associados a símbolos e figuras;aulas/48-codigos.roteiro.md | aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Contagem de caminhos;aulas/10-caminhos.roteiro.md | aulas/30-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/11-composicao-de-figuras.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;P;P;Interpretação de texto, lógica e estratégia;aulas/04-problemas-com-desenho.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Adição, subtração e interpretação de transformações;aulas/49-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/49-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/02-sequencias-iniciais.roteiro.md | aulas/12-padroes-iniciais.roteiro.md | aulas/26-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/03-formas-e-posicoes.roteiro.md | aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Translação, reflexão e posição das figuras;aulas/03-formas-e-posicoes.roteiro.md | aulas/06-orientacao-espacial.roteiro.md | aulas/16-simetria.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Horas, minutos, relógios, semanas e meses;aulas/51-calendario.roteiro.md | aulas/14-tempo-e-medidas.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Unidades de comprimento e massa;aulas/50-medidas-unidades.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Localização no plano e no espaço;aulas/06-orientacao-espacial.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/27-coordenadas.roteiro.md | aulas/43-coordenadas-em.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Valores associados a símbolos e figuras;aulas/48-codigos.roteiro.md | aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Contagem de caminhos;aulas/10-caminhos.roteiro.md | aulas/30-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/11-composicao-de-figuras.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;P;Interpretação de texto, lógica e estratégia;aulas/04-problemas-com-desenho.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Cálculo com naturais e trocas até quatro ordens;aulas/54-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Multiplicador com duas ordens e produtos parciais;aulas/55-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Divisão euclidiana, quociente e resto;aulas/56-divisao-euclidiana.roteiro.md | aulas/22-restos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Codificação e correspondência entre símbolos e valores;aulas/48-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Igualdades e operações que preservam equivalência;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Triângulos, quadriláteros e hexágonos;aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Translação, reflexão, giro e propriedades conservadas;aulas/16-simetria.roteiro.md | aulas/32-invariantes.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;União e interseção de conjuntos;aulas/53-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Listagem organizada, adição e multiplicação de casos;aulas/18-contagem.roteiro.md | aulas/30-contagem-casos.roteiro.md | aulas/07-contagem-inicial.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Perímetros, áreas e decomposições em malhas;aulas/17-medidas.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Implicação, negação e raciocínio verbal;aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Máximos e mínimos elementares;aulas/52-extremos.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;E;E;Equilíbrio e pré-álgebra;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Adição, subtração e interpretação de transformações;aulas/49-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/49-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/02-sequencias-iniciais.roteiro.md | aulas/12-padroes-iniciais.roteiro.md | aulas/26-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/03-formas-e-posicoes.roteiro.md | aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Translação, reflexão e posição das figuras;aulas/03-formas-e-posicoes.roteiro.md | aulas/06-orientacao-espacial.roteiro.md | aulas/16-simetria.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Horas, minutos, relógios, semanas e meses;aulas/51-calendario.roteiro.md | aulas/14-tempo-e-medidas.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Unidades de comprimento e massa;aulas/50-medidas-unidades.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Localização no plano e no espaço;aulas/06-orientacao-espacial.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/27-coordenadas.roteiro.md | aulas/43-coordenadas-em.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Valores associados a símbolos e figuras;aulas/48-codigos.roteiro.md | aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Contagem de caminhos;aulas/10-caminhos.roteiro.md | aulas/30-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/11-composicao-de-figuras.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;P;Interpretação de texto, lógica e estratégia;aulas/04-problemas-com-desenho.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Cálculo com naturais e trocas até quatro ordens;aulas/54-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Multiplicador com duas ordens e produtos parciais;aulas/55-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Divisão euclidiana, quociente e resto;aulas/56-divisao-euclidiana.roteiro.md | aulas/22-restos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Codificação e correspondência entre símbolos e valores;aulas/48-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Igualdades e operações que preservam equivalência;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Triângulos, quadriláteros e hexágonos;aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Translação, reflexão, giro e propriedades conservadas;aulas/16-simetria.roteiro.md | aulas/32-invariantes.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;União e interseção de conjuntos;aulas/53-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Listagem organizada, adição e multiplicação de casos;aulas/18-contagem.roteiro.md | aulas/30-contagem-casos.roteiro.md | aulas/07-contagem-inicial.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Perímetros, áreas e decomposições em malhas;aulas/17-medidas.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Implicação, negação e raciocínio verbal;aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Máximos e mínimos elementares;aulas/52-extremos.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;E;Equilíbrio e pré-álgebra;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Inteiros, sinais, racionais e reta numérica;aulas/59-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Operações aritméticas, expressões e potências;aulas/59-inteiros-racionais.roteiro.md | aulas/24-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Divisibilidade e divisão com resto;aulas/22-restos.roteiro.md | aulas/56-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Igualdade, frações e porcentagem;aulas/25-equacoes.roteiro.md | aulas/15-fracoes.roteiro.md | aulas/20-porcentagem.roteiro.md | aulas/34-porcentagem-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Padrões, fórmulas e recorrências;aulas/26-padroes.roteiro.md | aulas/41-recorrencias.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Ângulos, triângulos e relações planas;aulas/28-geometria-plana.roteiro.md | aulas/57-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Cubos, blocos, vistas e planificações;aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Lógica em tabuleiros e quadrados mágicos;aulas/60-quadrados-magicos.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Princípios de contagem combinados;aulas/30-contagem-casos.roteiro.md | aulas/38-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;B;B;Garantias pelo princípio das gavetas;aulas/13-gavetas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Adição, subtração e interpretação de transformações;aulas/49-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/49-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/02-sequencias-iniciais.roteiro.md | aulas/12-padroes-iniciais.roteiro.md | aulas/26-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/03-formas-e-posicoes.roteiro.md | aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Translação, reflexão e posição das figuras;aulas/03-formas-e-posicoes.roteiro.md | aulas/06-orientacao-espacial.roteiro.md | aulas/16-simetria.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Horas, minutos, relógios, semanas e meses;aulas/51-calendario.roteiro.md | aulas/14-tempo-e-medidas.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Unidades de comprimento e massa;aulas/50-medidas-unidades.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Localização no plano e no espaço;aulas/06-orientacao-espacial.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/27-coordenadas.roteiro.md | aulas/43-coordenadas-em.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Valores associados a símbolos e figuras;aulas/48-codigos.roteiro.md | aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Contagem de caminhos;aulas/10-caminhos.roteiro.md | aulas/30-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/11-composicao-de-figuras.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;P;Interpretação de texto, lógica e estratégia;aulas/04-problemas-com-desenho.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Cálculo com naturais e trocas até quatro ordens;aulas/54-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Multiplicador com duas ordens e produtos parciais;aulas/55-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Divisão euclidiana, quociente e resto;aulas/56-divisao-euclidiana.roteiro.md | aulas/22-restos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Codificação e correspondência entre símbolos e valores;aulas/48-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Igualdades e operações que preservam equivalência;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Triângulos, quadriláteros e hexágonos;aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Translação, reflexão, giro e propriedades conservadas;aulas/16-simetria.roteiro.md | aulas/32-invariantes.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;União e interseção de conjuntos;aulas/53-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Listagem organizada, adição e multiplicação de casos;aulas/18-contagem.roteiro.md | aulas/30-contagem-casos.roteiro.md | aulas/07-contagem-inicial.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Perímetros, áreas e decomposições em malhas;aulas/17-medidas.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Implicação, negação e raciocínio verbal;aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Máximos e mínimos elementares;aulas/52-extremos.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;E;Equilíbrio e pré-álgebra;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Inteiros, sinais, racionais e reta numérica;aulas/59-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Operações aritméticas, expressões e potências;aulas/59-inteiros-racionais.roteiro.md | aulas/24-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Divisibilidade e divisão com resto;aulas/22-restos.roteiro.md | aulas/56-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Igualdade, frações e porcentagem;aulas/25-equacoes.roteiro.md | aulas/15-fracoes.roteiro.md | aulas/20-porcentagem.roteiro.md | aulas/34-porcentagem-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Padrões, fórmulas e recorrências;aulas/26-padroes.roteiro.md | aulas/41-recorrencias.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Ângulos, triângulos e relações planas;aulas/28-geometria-plana.roteiro.md | aulas/57-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Cubos, blocos, vistas e planificações;aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Lógica em tabuleiros e quadrados mágicos;aulas/60-quadrados-magicos.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Princípios de contagem combinados;aulas/30-contagem-casos.roteiro.md | aulas/38-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;B;Garantias pelo princípio das gavetas;aulas/13-gavetas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;C;Propriedades numéricas, racionais e potências;aulas/24-estruturas-numericas.roteiro.md | aulas/59-inteiros-racionais.roteiro.md | aulas/62-reais-potencias.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;C;Razão e proporção;aulas/21-proporcao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;C;Ângulos e polígonos convexos;aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;C;Áreas de retângulos, triângulos e círculos;aulas/28-geometria-plana.roteiro.md | aulas/17-medidas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;C;Transformações e relações geométricas;aulas/36-semelhanca.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;C;Equações, desigualdades e sistemas lineares;aulas/63-sistemas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;C;Combinações simples e suas aplicações;aulas/38-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;C;Dados e reconhecimento de algoritmos;aulas/58-estatistica.roteiro.md | aulas/61-algoritmos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;C;C;Plano cartesiano e equação da reta;aulas/27-coordenadas.roteiro.md | aulas/43-coordenadas-em.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Adição, subtração e interpretação de transformações;aulas/49-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/49-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/02-sequencias-iniciais.roteiro.md | aulas/12-padroes-iniciais.roteiro.md | aulas/26-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/03-formas-e-posicoes.roteiro.md | aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Translação, reflexão e posição das figuras;aulas/03-formas-e-posicoes.roteiro.md | aulas/06-orientacao-espacial.roteiro.md | aulas/16-simetria.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Horas, minutos, relógios, semanas e meses;aulas/51-calendario.roteiro.md | aulas/14-tempo-e-medidas.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Unidades de comprimento e massa;aulas/50-medidas-unidades.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Localização no plano e no espaço;aulas/06-orientacao-espacial.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/27-coordenadas.roteiro.md | aulas/43-coordenadas-em.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Valores associados a símbolos e figuras;aulas/48-codigos.roteiro.md | aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Contagem de caminhos;aulas/10-caminhos.roteiro.md | aulas/30-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/11-composicao-de-figuras.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;P;Interpretação de texto, lógica e estratégia;aulas/04-problemas-com-desenho.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Cálculo com naturais e trocas até quatro ordens;aulas/54-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Multiplicador com duas ordens e produtos parciais;aulas/55-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Divisão euclidiana, quociente e resto;aulas/56-divisao-euclidiana.roteiro.md | aulas/22-restos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Codificação e correspondência entre símbolos e valores;aulas/48-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Igualdades e operações que preservam equivalência;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Triângulos, quadriláteros e hexágonos;aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Translação, reflexão, giro e propriedades conservadas;aulas/16-simetria.roteiro.md | aulas/32-invariantes.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;União e interseção de conjuntos;aulas/53-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Listagem organizada, adição e multiplicação de casos;aulas/18-contagem.roteiro.md | aulas/30-contagem-casos.roteiro.md | aulas/07-contagem-inicial.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Perímetros, áreas e decomposições em malhas;aulas/17-medidas.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Implicação, negação e raciocínio verbal;aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Máximos e mínimos elementares;aulas/52-extremos.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;E;Equilíbrio e pré-álgebra;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Inteiros, sinais, racionais e reta numérica;aulas/59-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Operações aritméticas, expressões e potências;aulas/59-inteiros-racionais.roteiro.md | aulas/24-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Divisibilidade e divisão com resto;aulas/22-restos.roteiro.md | aulas/56-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Igualdade, frações e porcentagem;aulas/25-equacoes.roteiro.md | aulas/15-fracoes.roteiro.md | aulas/20-porcentagem.roteiro.md | aulas/34-porcentagem-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Padrões, fórmulas e recorrências;aulas/26-padroes.roteiro.md | aulas/41-recorrencias.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Ângulos, triângulos e relações planas;aulas/28-geometria-plana.roteiro.md | aulas/57-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Cubos, blocos, vistas e planificações;aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Lógica em tabuleiros e quadrados mágicos;aulas/60-quadrados-magicos.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Princípios de contagem combinados;aulas/30-contagem-casos.roteiro.md | aulas/38-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;B;Garantias pelo princípio das gavetas;aulas/13-gavetas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;C;Propriedades numéricas, racionais e potências;aulas/24-estruturas-numericas.roteiro.md | aulas/59-inteiros-racionais.roteiro.md | aulas/62-reais-potencias.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;C;Razão e proporção;aulas/21-proporcao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;C;Ângulos e polígonos convexos;aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;C;Áreas de retângulos, triângulos e círculos;aulas/28-geometria-plana.roteiro.md | aulas/17-medidas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;C;Transformações e relações geométricas;aulas/36-semelhanca.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;C;Equações, desigualdades e sistemas lineares;aulas/63-sistemas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;C;Combinações simples e suas aplicações;aulas/38-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;C;Dados e reconhecimento de algoritmos;aulas/58-estatistica.roteiro.md | aulas/61-algoritmos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;C;Plano cartesiano e equação da reta;aulas/27-coordenadas.roteiro.md | aulas/43-coordenadas-em.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;J;Operações com reais e radicais;aulas/68-radicais.roteiro.md | aulas/24-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;J;Funções, gráficos e equações funcionais;aulas/35-funcoes.roteiro.md | aulas/64-funcoes-funcionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;J;Polinômios de uma variável;aulas/40-polinomios.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;J;Sequências, recorrências e indução;aulas/41-recorrencias.roteiro.md | aulas/42-inducao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;J;Combinações com repetição;aulas/67-repeticao-combinatoria.roteiro.md | aulas/38-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;J;Geometria euclidiana plana;aulas/28-geometria-plana.roteiro.md | aulas/36-semelhanca.roteiro.md | aulas/37-pitagoras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;J;J;Geometria analítica plana;aulas/43-coordenadas-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Contagem, ordenação e valor posicional;aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Adição, subtração e interpretação de transformações;aulas/49-operacoes.roteiro.md | aulas/01-contar-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Grupos iguais, multiplicação, divisão exata, dobro, triplo e partes;aulas/49-operacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;"Ordenação de números, letras e figuras; padrões e sequências";aulas/02-sequencias-iniciais.roteiro.md | aulas/12-padroes-iniciais.roteiro.md | aulas/26-padroes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Triângulos, quadrados, retângulos e propriedades reconhecíveis;aulas/03-formas-e-posicoes.roteiro.md | aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Translação, reflexão e posição das figuras;aulas/03-formas-e-posicoes.roteiro.md | aulas/06-orientacao-espacial.roteiro.md | aulas/16-simetria.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Horas, minutos, relógios, semanas e meses;aulas/51-calendario.roteiro.md | aulas/14-tempo-e-medidas.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Unidades de comprimento e massa;aulas/50-medidas-unidades.roteiro.md | aulas/05-medir-e-comparar.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Localização no plano e no espaço;aulas/06-orientacao-espacial.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/27-coordenadas.roteiro.md | aulas/43-coordenadas-em.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Valores associados a símbolos e figuras;aulas/48-codigos.roteiro.md | aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Contagem de caminhos;aulas/10-caminhos.roteiro.md | aulas/30-contagem-casos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;"Cubos, blocos e pirâmides; composição plana e espacial";aulas/11-composicao-de-figuras.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md | aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;P;Interpretação de texto, lógica e estratégia;aulas/04-problemas-com-desenho.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Cálculo com naturais e trocas até quatro ordens;aulas/54-trocas-posicionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Multiplicador com duas ordens e produtos parciais;aulas/55-multiplicar-decompor.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Divisão euclidiana, quociente e resto;aulas/56-divisao-euclidiana.roteiro.md | aulas/22-restos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Codificação e correspondência entre símbolos e valores;aulas/48-codigos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Igualdades e operações que preservam equivalência;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Triângulos, quadriláteros e hexágonos;aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Translação, reflexão, giro e propriedades conservadas;aulas/16-simetria.roteiro.md | aulas/32-invariantes.roteiro.md | aulas/03-formas-e-posicoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;União e interseção de conjuntos;aulas/53-conjuntos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Listagem organizada, adição e multiplicação de casos;aulas/18-contagem.roteiro.md | aulas/30-contagem-casos.roteiro.md | aulas/07-contagem-inicial.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Perímetros, áreas e decomposições em malhas;aulas/17-medidas.roteiro.md | aulas/11-composicao-de-figuras.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Implicação, negação e raciocínio verbal;aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md | aulas/46-logica-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Máximos e mínimos elementares;aulas/52-extremos.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;E;Equilíbrio e pré-álgebra;aulas/09-balancas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Inteiros, sinais, racionais e reta numérica;aulas/59-inteiros-racionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Operações aritméticas, expressões e potências;aulas/59-inteiros-racionais.roteiro.md | aulas/24-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Divisibilidade e divisão com resto;aulas/22-restos.roteiro.md | aulas/56-divisao-euclidiana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Igualdade, frações e porcentagem;aulas/25-equacoes.roteiro.md | aulas/15-fracoes.roteiro.md | aulas/20-porcentagem.roteiro.md | aulas/34-porcentagem-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Padrões, fórmulas e recorrências;aulas/26-padroes.roteiro.md | aulas/41-recorrencias.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Ângulos, triângulos e relações planas;aulas/28-geometria-plana.roteiro.md | aulas/57-poligonos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Cubos, blocos, vistas e planificações;aulas/29-espaco.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Lógica em tabuleiros e quadrados mágicos;aulas/60-quadrados-magicos.roteiro.md | aulas/19-logica.roteiro.md | aulas/39-logica-n2.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Princípios de contagem combinados;aulas/30-contagem-casos.roteiro.md | aulas/38-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;B;Garantias pelo princípio das gavetas;aulas/13-gavetas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;C;Propriedades numéricas, racionais e potências;aulas/24-estruturas-numericas.roteiro.md | aulas/59-inteiros-racionais.roteiro.md | aulas/62-reais-potencias.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;C;Razão e proporção;aulas/21-proporcao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;C;Ângulos e polígonos convexos;aulas/57-poligonos.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;C;Áreas de retângulos, triângulos e círculos;aulas/28-geometria-plana.roteiro.md | aulas/17-medidas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;C;Transformações e relações geométricas;aulas/36-semelhanca.roteiro.md | aulas/28-geometria-plana.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;C;Equações, desigualdades e sistemas lineares;aulas/63-sistemas.roteiro.md | aulas/25-equacoes.roteiro.md | aulas/33-equacoes-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;C;Combinações simples e suas aplicações;aulas/38-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;C;Dados e reconhecimento de algoritmos;aulas/58-estatistica.roteiro.md | aulas/61-algoritmos.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;C;Plano cartesiano e equação da reta;aulas/27-coordenadas.roteiro.md | aulas/43-coordenadas-em.roteiro.md | aulas/35-funcoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;J;Operações com reais e radicais;aulas/68-radicais.roteiro.md | aulas/24-estruturas-numericas.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;J;Funções, gráficos e equações funcionais;aulas/35-funcoes.roteiro.md | aulas/64-funcoes-funcionais.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;J;Polinômios de uma variável;aulas/40-polinomios.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;J;Sequências, recorrências e indução;aulas/41-recorrencias.roteiro.md | aulas/42-inducao.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;J;Combinações com repetição;aulas/67-repeticao-combinatoria.roteiro.md | aulas/38-combinacoes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;J;Geometria euclidiana plana;aulas/28-geometria-plana.roteiro.md | aulas/36-semelhanca.roteiro.md | aulas/37-pitagoras.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;J;Geometria analítica plana;aulas/43-coordenadas-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;S;Geometria euclidiana plana e espacial;aulas/28-geometria-plana.roteiro.md | aulas/29-espaco.roteiro.md | aulas/66-espaco-volumes.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;S;Geometria analítica espacial;aulas/65-analitica-espacial.roteiro.md | aulas/43-coordenadas-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;S;Trigonometria em geometria;aulas/44-trigonometria.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;S;Combinatória geral;aulas/38-combinacoes.roteiro.md | aulas/67-repeticao-combinatoria.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;S;Probabilidade;aulas/45-probabilidade-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;S;Lógica e argumentação matemática;aulas/46-logica-em.roteiro.md | aulas/47-argumentacao-em.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json
+realizador;S;S;Equações algébricas;aulas/33-equacoes-em.roteiro.md | aulas/40-polinomios.roteiro.md;ensino-no-proprio-curso;bibliotecas/composicao.json;simulados/percursos.json

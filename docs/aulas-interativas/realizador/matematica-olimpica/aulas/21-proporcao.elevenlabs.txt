@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Uma razão compara grandezas em uma ordem definida. Três peças azuis para duas verdes não é a mesma razão que duas para três. Em uma proporcionalidade direta, multiplicar uma grandeza por um fator multiplica a outra pelo mesmo fator. Em uma inversa, o produto fica constante, sob condições mantidas. Dobrar o número de torneiras só reduz o tempo pela metade se vazões forem iguais e simultâneas, sem outras limitações. Comece por uma tabela e verifique que relação permanece, em vez de montar regra de três automaticamente. Escalas comparam comprimentos correspondentes; áreas e volumes mudam pelo quadrado e pelo cubo do fator linear. Velocidade e densidade são razões com unidades próprias. Confira também se existe uma parcela fixa, que pode impedir a proporcionalidade.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Para cada 5 peças claras há 3 escuras. Se há 10 claras, quantas escuras mantêm a razão? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Dobrar uma quantidade exige dobrar a outra para conservar a razão. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Para cada 6 peças claras há 4 escuras. Se há 12 claras, quantas escuras mantêm a razão? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Dobrar uma quantidade exige dobrar a outra para conservar a razão. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 2000 cm é igual a 6000 cm é igual a 60 m. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. 3 vezes 3000 cm é igual a 9000 cm é igual a 90 m. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Mantenha as grandezas e a unidade identificadas ao comparar a razão. Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Usar regra de três sem verificar o modelo ou aplicar a escala linear diretamente à área. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

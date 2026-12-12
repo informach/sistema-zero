@@ -1,0 +1,1388 @@
+{
+  "version": 1,
+  "stem": "cadernos-de-prova",
+  "title": "Simulados de matemática",
+  "subtitle": "Arquiteto",
+  "band": "arquiteto",
+  "booktype": "Avaliação reservada",
+  "pages": [
+    {
+      "title": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+          "size": 12
+        },
+        {
+          "type": "text",
+          "text": "30 questões · duração de referência: 100 minutos."
+        },
+        {
+          "type": "text",
+          "text": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais)."
+        },
+        {
+          "type": "text",
+          "text": "Nome: __________________________________\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial."
+        }
+      ],
+      "id": "cadernos-de-prova-p0001"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Uma coleção perde um quarto das peças. Depois recebe 21 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 254    B) 250    C) 251    D) 253    E) 252",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "2. Uma coleção perde um quarto das peças. Depois recebe 24 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 290    B) 288    C) 289    D) 287    E) 286",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0002"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Dividindo 31 por 5, qual é o resto?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1    B) 3    C) 0    D) 4    E) 2",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "4. Quantos inteiros positivos menores que 107 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 8    B) 9    C) 6    D) 7    E) 5",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0003"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Uma urna contém 7 peças A, 9 peças B e 11 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 21    B) 20    C) 19    D) 23    E) 22",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "6. Resolva 3x+2=11.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 2    B) 3    C) 4    D) 1    E) 5",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0004"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Quantos inteiros positivos menores que 108 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 6    B) 5    C) 8    D) 7    E) 9",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "8. Um retângulo tem perímetro 46 cm. Seu comprimento é 9 cm maior que a largura. Qual é sua área?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 110    B) 112    C) 111    D) 114    E) 113",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0005"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Um cubo 8×8×8 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 70    B) 71    C) 74    D) 72    E) 73",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "10. Há 3 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-b.10.png",
+          "height": 135,
+          "alt": "Há 3 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?"
+        },
+        {
+          "type": "text",
+          "text": "A) 11    B) 12    C) 14    D) 10    E) 13",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0006"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Uma coleção perde um quarto das peças. Depois recebe 27 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 323    B) 324    C) 325    D) 326    E) 322",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "12. Uma coleção perde um quarto das peças. Depois recebe 30 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 358    B) 362    C) 360    D) 361    E) 359",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0007"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Quantos inteiros positivos menores que 109 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 5    B) 6    C) 8    D) 9    E) 7",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "14. Quantos inteiros positivos menores que 110 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 8    B) 7    C) 5    D) 9    E) 6",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0008"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Uma urna contém 8 peças A, 10 peças B e 12 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 22    B) 24    C) 23    D) 25    E) 21",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "16. Para x real, qual é o menor valor de x²−14x+51?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1    B) 3    C) 2    D) 4    E) 0",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0009"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Quantos inteiros positivos menores que 111 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 8    B) 6    C) 5    D) 7    E) 9",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "18. Um retângulo tem perímetro 52 cm. Seu comprimento é 10 cm maior que a largura. Qual é sua área?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 142    B) 143    C) 145    D) 144    E) 146",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0010"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "19. Um cubo 9×9×9 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 84    B) 86    C) 83    D) 85    E) 82",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "20. Há 6 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-b.20.png",
+          "height": 135,
+          "alt": "Há 6 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?"
+        },
+        {
+          "type": "text",
+          "text": "A) 31    B) 29    C) 28    D) 27    E) 30",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0011"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "21. Uma coleção perde um quarto das peças. Depois recebe 9 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 108    B) 107    C) 110    D) 109    E) 106",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "22. Uma coleção perde um quarto das peças. Depois recebe 12 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 143    B) 145    C) 144    D) 142    E) 146",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0012"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "23. Quantos inteiros positivos menores que 103 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 8    B) 6    C) 9    D) 7    E) 5",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "24. Quantos inteiros positivos menores que 104 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 9    B) 5    C) 8    D) 6    E) 7",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0013"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "25. Uma urna contém 3 peças A, 5 peças B e 7 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 13    B) 15    C) 11    D) 12    E) 14",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "26. Para x real, qual é o menor valor de x²−6x+11?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1    B) 2    C) 4    D) 0    E) 3",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0014"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "27. Quantos inteiros positivos menores que 105 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 9    B) 7    C) 8    D) 5    E) 6",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "28. Um retângulo tem perímetro 28 cm. Seu comprimento é 6 cm maior que a largura. Qual é sua área?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 41    B) 40    C) 39    D) 38    E) 42",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0015"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru B · 7º–8º anos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "29. Um cubo 4×4×4 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 22    B) 23    C) 24    D) 25    E) 26",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "30. Num grupo de 35 pessoas, 20 usam A e 23 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 14    B) 13    C) 12    D) 10    E) 11",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0016"
+    },
+    {
+      "title": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+          "size": 12
+        },
+        {
+          "type": "text",
+          "text": "30 questões · duração de referência: 100 minutos."
+        },
+        {
+          "type": "text",
+          "text": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais)."
+        },
+        {
+          "type": "text",
+          "text": "Nome: __________________________________\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial."
+        }
+      ],
+      "id": "cadernos-de-prova-p0017"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Uma coleção perde um quarto das peças. Depois recebe 33 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 398    B) 394    C) 395    D) 396    E) 397",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "2. Para cada 5 peças claras há 4 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 10    B) 9    C) 6    D) 8    E) 7",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0018"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Dividindo 21 por 4, qual é o resto?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 2    B) 3    C) 1    D) 0    E) 4",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "4. Resolva 3x+5=17.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 5    B) 2    C) 6    D) 3    E) 4",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0019"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Quantos inteiros positivos menores que 112 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 7    B) 5    C) 8    D) 6    E) 9",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "6. Um retângulo tem perímetro 58 cm. Seu comprimento é 11 cm maior que a largura. Qual é sua área?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 178    B) 180    C) 179    D) 181    E) 182",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0020"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Um círculo tem raio 14. Retira-se dele um círculo interno de raio 7. Qual é a área restante dividida por π?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 147    B) 146    C) 149    D) 145    E) 148",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "8. Um retângulo tem lados 21 e 28. Uma cópia semelhante tem diagonal 70. Qual é a área da cópia?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 2352    B) 2353    C) 2354    D) 2350    E) 2351",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0021"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Há 2 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "image",
+          "path": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/ilustracoes/exam.mo.canguru-c.9.png",
+          "height": 135,
+          "alt": "Há 2 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?"
+        },
+        {
+          "type": "text",
+          "text": "A) 5    B) 4    C) 8    D) 6    E) 7",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "10. Uma tabela tem frequências 2, 3 e 3 em categorias exclusivas. Qual é o total?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 10    B) 9    C) 6    D) 7    E) 8",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0022"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Uma coleção perde um quarto das peças. Depois recebe 36 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 430    B) 431    C) 434    D) 432    E) 433",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "12. Uma coleção perde um quarto das peças. Depois recebe 39 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 466    B) 467    C) 470    D) 469    E) 468",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0023"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Quantos inteiros positivos menores que 113 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 9    B) 8    C) 6    D) 7    E) 10",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "14. Para x real, qual é o menor valor de x²−16x+66?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 4    B) 3    C) 0    D) 1    E) 2",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0024"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Quantos inteiros positivos menores que 114 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 10    B) 9    C) 6    D) 7    E) 8",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "16. Um retângulo tem perímetro 64 cm. Seu comprimento é 12 cm maior que a largura. Qual é sua área?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 222    B) 219    C) 221    D) 220    E) 218",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0025"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Um círculo tem raio 16. Retira-se dele um círculo interno de raio 8. Qual é a área restante dividida por π?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 193    B) 194    C) 192    D) 191    E) 190",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "18. Um retângulo tem lados 24 e 32. Uma cópia semelhante tem diagonal 80. Qual é a área da cópia?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 3070    B) 3071    C) 3073    D) 3072    E) 3074",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0026"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "19. Num grupo de 38 pessoas, 20 usam A e 26 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 12    B) 13    C) 10    D) 14    E) 11",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "20. Num grupo de 39 pessoas, 20 usam A e 27 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 12    B) 11    C) 13    D) 14    E) 10",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0027"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "21. Uma coleção perde um quarto das peças. Depois recebe 15 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 181    B) 182    C) 178    D) 179    E) 180",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "22. Uma coleção perde um quarto das peças. Depois recebe 18 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 214    B) 218    C) 217    D) 216    E) 215",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0028"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "23. Quantos inteiros positivos menores que 106 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 6    B) 9    C) 8    D) 7    E) 5",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "24. Para x real, qual é o menor valor de x²−8x+18?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 2    B) 4    C) 3    D) 0    E) 1",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0029"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "25. Quantos inteiros positivos menores que 115 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 7    B) 6    C) 10    D) 9    E) 8",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "26. Um retângulo tem perímetro 34 cm. Seu comprimento é 7 cm maior que a largura. Qual é sua área?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 62    B) 59    C) 61    D) 60    E) 58",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0030"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "27. Um círculo tem raio 6. Retira-se dele um círculo interno de raio 3. Qual é a área restante dividida por π?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 25    B) 26    C) 29    D) 28    E) 27",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "28. Um retângulo tem lados 9 e 12. Uma cópia semelhante tem diagonal 30. Qual é a área da cópia?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 431    B) 432    C) 434    D) 433    E) 430",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0031"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "Canguru C · 9º ano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "29. Num grupo de 36 pessoas, 20 usam A e 24 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 14    B) 12    C) 10    D) 13    E) 11",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "30. Num grupo de 40 pessoas, 20 usam A e 28 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 14    B) 12    C) 11    D) 10    E) 13",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0032"
+    },
+    {
+      "title": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+          "size": 12
+        },
+        {
+          "type": "text",
+          "text": "20 questões · duração de referência: 150 minutos."
+        },
+        {
+          "type": "text",
+          "text": "Cada questão objetiva vale um ponto."
+        },
+        {
+          "type": "text",
+          "text": "Nome: __________________________________\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial."
+        }
+      ],
+      "id": "cadernos-de-prova-p0033"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Para x real, qual é o menor valor de x²−28x+198?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 4    B) 2    C) 3    D) 0    E) 1",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "2. Quantos inteiros positivos menores que 128 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 10    B) 8    C) 11    D) 7    E) 9",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0034"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Dividindo 7 por 3, qual é o resto?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 4    B) 0    C) 2    D) 1    E) 3",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "4. Um retângulo tem lados 30 e 40. Uma cópia semelhante tem diagonal 100. Qual é a área da cópia?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 4800    B) 4798    C) 4799    D) 4802    E) 4801",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0035"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Um círculo tem raio 18. Retira-se dele um círculo interno de raio 9. Qual é a área restante dividida por π?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 242    B) 244    C) 245    D) 243    E) 241",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "6. Um retângulo tem lados 33 e 44. Uma cópia semelhante tem diagonal 110. Qual é a área da cópia?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 5806    B) 5810    C) 5807    D) 5808    E) 5809",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0036"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "7. Num grupo de 43 pessoas, 20 usam A e 31 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 13    B) 12    C) 14    D) 11    E) 10",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "8. Uma urna tem 4 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 64/255    B) 19/255    C) 4/255    D) 49/255    E) 2/15",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0037"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "9. Uma urna contém 13 peças A, 15 peças B e 17 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 33    B) 31    C) 34    D) 35    E) 32",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "10. Num grupo de 44 pessoas, 20 usam A e 32 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 12    B) 14    C) 10    D) 11    E) 13",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0038"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "11. Para x real, qual é o menor valor de x²−30x+227?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 0    B) 4    C) 2    D) 1    E) 3",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "12. Quantos inteiros positivos menores que 129 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 8    B) 9    C) 7    D) 10    E) 11",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0039"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "13. Quantos inteiros positivos menores que 130 deixam resto 1 por 3 e resto 2 por 5?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 8    B) 7    C) 9    D) 11    E) 10",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "14. Um retângulo tem lados 15 e 20. Uma cópia semelhante tem diagonal 50. Qual é a área da cópia?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1202    B) 1198    C) 1199    D) 1200    E) 1201",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0040"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "15. Um círculo tem raio 8. Retira-se dele um círculo interno de raio 4. Qual é a área restante dividida por π?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 47    B) 50    C) 46    D) 49    E) 48",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "16. Um retângulo tem lados 18 e 24. Uma cópia semelhante tem diagonal 60. Qual é a área da cópia?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 1728    B) 1727    C) 1726    D) 1730    E) 1729",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0041"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "17. Num grupo de 45 pessoas, 20 usam A e 33 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 13    B) 10    C) 14    D) 11    E) 12",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "18. Uma urna tem 6 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 20/63    B) 3/7    C) 34/63    D) 13/63    E) 41/63",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0042"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 1ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "19. Uma urna contém 6 peças A, 8 peças B e 10 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 19    B) 18    C) 21    D) 20    E) 17",
+          "size": 11
+        },
+        {
+          "type": "text",
+          "text": "20. Num grupo de 46 pessoas, 20 usam A e 34 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "A) 12    B) 14    C) 11    D) 13    E) 10",
+          "size": 11
+        }
+      ],
+      "id": "cadernos-de-prova-p0043"
+    },
+    {
+      "title": "OBMEP 2 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+          "size": 12
+        },
+        {
+          "type": "text",
+          "text": "6 questões · duração de referência: 180 minutos."
+        },
+        {
+          "type": "text",
+          "text": "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos."
+        },
+        {
+          "type": "text",
+          "text": "Nome: __________________________________\nData: ___________________\n\nReserve esta tentativa para depois da prática. Ajuda na solução e correção somente após o encerramento. A escola deve conferir as condições de acessibilidade e regras da edição oficial."
+        }
+      ],
+      "id": "cadernos-de-prova-p0044"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Dois números reais não negativos x e y têm soma 12.\n\na) Encontre x e y quando x−y=6.\n\nb) Qual é o maior produto xy? Mostre um par que o atinge.\n\nc) Se a soma fosse S, com S>0, prove que o produto não poderia ultrapassar S²/4.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "\nSua justificativa:\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "cadernos-de-prova-p0045"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2. Um retângulo tem lados 6 cm e 8 cm. Uma segunda figura é um retângulo com lados 12 cm e 8 cm.\n\na) Calcule a diagonal do primeiro.\n\nb) Calcule a área e a diagonal do segundo.\n\nc) O segundo retângulo é semelhante ao primeiro? Justifique usando razões de lados correspondentes e explique por que dobrar apenas um lado não dobra necessariamente a diagonal.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "\nSua justificativa:\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "cadernos-de-prova-p0046"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "3. Um triângulo tem base 12 cm e altura perpendicular 8 cm. Um segmento paralelo à base une os pontos médios dos outros dois lados.\n\na) Calcule a área do triângulo inteiro.\n\nb) Calcule a área do triângulo menor e a da região entre o segmento e a base.\n\nc) Se o triângulo menor tivesse razão linear t em relação ao inteiro, com 0<t<1, qual seria sua razão de áreas? Explique a relação entre base e altura.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "\nSua justificativa:\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "cadernos-de-prova-p0047"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "4. Numa malha, parta de (0,0) até (3,2), usando somente passos unitários para a direita ou para cima.\n\na) Quantos caminhos há ao todo?\n\nb) Quantos passam por (1,1)? Explique como juntar as partes do caminho.\n\nc) Quantos evitam (1,1)? Justifique por que sua subtração não perde nem repete caminhos.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "\nSua justificativa:\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "cadernos-de-prova-p0048"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "5. Uma urna tem duas peças vermelhas e três azuis. Cada peça tem a mesma chance em cada retirada. Retiram-se duas sem reposição.\n\na) Qual é a chance de a primeira ser vermelha?\n\nb) Qual é a chance de as duas serem vermelhas?\n\nc) Qual é a chance de sair uma de cada cor, em qualquer ordem? Mostre os dois casos disjuntos.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "\nSua justificativa:\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "cadernos-de-prova-p0049"
+    },
+    {
+      "title": "Sua tentativa",
+      "kicker": "OBMEP 2 · 2ª fase",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "6. Há duas caixas com 4 e 10 peças. Uma jogada transfere uma peça de uma caixa não vazia para a outra. Caixas vazias são permitidas.\n\na) Mostre como obter 7 peças em cada caixa.\n\nb) É possível obter 8 em cada uma? Apresente uma razão que valha para qualquer quantidade de jogadas.\n\nc) Descreva todos os pares de quantidades alcançáveis e prove que cada par descrito pode ser obtido.",
+          "size": 10.7,
+          "role": "unit-start"
+        },
+        {
+          "type": "text",
+          "text": "\nSua justificativa:\n\n__________________________________________________\n\n__________________________________________________\n\n__________________________________________________",
+          "size": 10
+        }
+      ],
+      "id": "cadernos-de-prova-p0050"
+    }
+  ]
+}

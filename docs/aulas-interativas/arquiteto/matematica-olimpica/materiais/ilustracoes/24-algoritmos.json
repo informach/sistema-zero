@@ -1,0 +1,166 @@
+{
+  "kind": "illustration",
+  "title": "Desfazer na ordem inversa",
+  "description": "Procedimento direto: entrada quatro, dobrar, somar três, saída onze. A volta começa retirando três e depois dividindo por dois.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [40, 70],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [60, 135],
+      "text": "4",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [190, 70],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [210, 135],
+      "text": "× 2",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [340, 70],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [360, 135],
+      "text": "8",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [490, 70],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [510, 135],
+      "text": "+ 3",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [640, 70],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [660, 135],
+      "text": "11",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [40, 270],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [60, 335],
+      "text": "4",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [190, 270],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [210, 335],
+      "text": "÷ 2",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [340, 270],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [360, 335],
+      "text": "8",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [490, 270],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [510, 335],
+      "text": "− 3",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "rect",
+      "origin": [640, 270],
+      "width": 135,
+      "height": 100,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [660, 335],
+      "text": "11",
+      "size": 29,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [90, 220],
+      "text": "Ir →              ← Voltar",
+      "size": 28,
+      "color": "ink"
+    }
+  ]
+}

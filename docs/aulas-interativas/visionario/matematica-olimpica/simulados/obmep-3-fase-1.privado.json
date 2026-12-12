@@ -1,0 +1,832 @@
+{
+  "id": "obmep-3-fase-1",
+  "titulo": "OBMEP 3 · 1ª fase",
+  "band": "visionario",
+  "questoes": 20,
+  "minutos": 150,
+  "discursivo": false,
+  "items": [
+    {
+      "topic": "funcao",
+      "prompt": "Se f(x)=2x+6, quanto vale f(5)?",
+      "answer": "16",
+      "value": 16.0,
+      "kind": "numeric",
+      "solution": "Substituindo x=5: 2×5+6=16.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "17"
+        },
+        {
+          "id": "B",
+          "label": "16"
+        },
+        {
+          "id": "C",
+          "label": "14"
+        },
+        {
+          "id": "D",
+          "label": "15"
+        },
+        {
+          "id": "E",
+          "label": "18"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-3-fase-1.1",
+      "number": 1,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "polinomio",
+      "prompt": "P(x)=x²−2x+6. Calcule P(1).",
+      "answer": "5",
+      "value": 5.0,
+      "kind": "numeric",
+      "solution": "P(1)=1−2+6=5.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "6"
+        },
+        {
+          "id": "B",
+          "label": "4"
+        },
+        {
+          "id": "C",
+          "label": "5"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "3"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-3-fase-1.2",
+      "number": 2,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "recorrencia",
+      "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a11?",
+      "answer": "3071",
+      "value": 3071.0,
+      "kind": "numeric",
+      "solution": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=11, vale 3071.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "3071"
+        },
+        {
+          "id": "B",
+          "label": "3070"
+        },
+        {
+          "id": "C",
+          "label": "3069"
+        },
+        {
+          "id": "D",
+          "label": "3073"
+        },
+        {
+          "id": "E",
+          "label": "3072"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-3-fase-1.3",
+      "number": 3,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "combinatoria",
+      "prompt": "Entre 15 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+      "answer": "442",
+      "value": 442.0,
+      "kind": "numeric",
+      "solution": "Total C(15,3)=455. Proibidas: as duas fixas e uma das outras 13. Restam 442.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "442"
+        },
+        {
+          "id": "B",
+          "label": "440"
+        },
+        {
+          "id": "C",
+          "label": "444"
+        },
+        {
+          "id": "D",
+          "label": "443"
+        },
+        {
+          "id": "E",
+          "label": "441"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-3-fase-1.4",
+      "number": 4,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem 2 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+      "answer": "2/5",
+      "value": 0.4,
+      "kind": "numeric",
+      "solution": "Casos favoráveis=2; possíveis=5; chance=2/5.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2/5"
+        },
+        {
+          "id": "B",
+          "label": "24/35"
+        },
+        {
+          "id": "C",
+          "label": "19/35"
+        },
+        {
+          "id": "D",
+          "label": "4/35"
+        },
+        {
+          "id": "E",
+          "label": "9/35"
+        }
+      ],
+      "correctChoice": "A",
+      "id": "exam.mo.obmep-3-fase-1.5",
+      "number": 5,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "condicional",
+      "prompt": "Uma urna tem 11 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "11/39",
+      "value": 0.28205128205128205,
+      "kind": "numeric",
+      "solution": "AB tem chance 11/13×2/12; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "490/1599"
+        },
+        {
+          "id": "B",
+          "label": "412/1599"
+        },
+        {
+          "id": "C",
+          "label": "373/1599"
+        },
+        {
+          "id": "D",
+          "label": "529/1599"
+        },
+        {
+          "id": "E",
+          "label": "11/39"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-3-fase-1.6",
+      "number": 6,
+      "difficulty": "basic",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "trigonometria",
+      "prompt": "Um triângulo tem lados 4 e 6 formando ângulo de 30°. Qual é a área?",
+      "answer": "6",
+      "value": 6.0,
+      "kind": "numeric",
+      "solution": "A=ab·senθ/2; aqui (4)×(6)×(1/2)/2=6.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "4"
+        },
+        {
+          "id": "B",
+          "label": "6"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "7"
+        },
+        {
+          "id": "E",
+          "label": "5"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-3-fase-1.7",
+      "number": 7,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "espacial",
+      "prompt": "Um cubo 16×16×16 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "168",
+      "value": 168.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 14 posições cada. Total 168.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "166"
+        },
+        {
+          "id": "B",
+          "label": "169"
+        },
+        {
+          "id": "C",
+          "label": "168"
+        },
+        {
+          "id": "D",
+          "label": "170"
+        },
+        {
+          "id": "E",
+          "label": "167"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-3-fase-1.8",
+      "number": 8,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 131 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "9",
+      "value": 9.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "7"
+        },
+        {
+          "id": "B",
+          "label": "9"
+        },
+        {
+          "id": "C",
+          "label": "10"
+        },
+        {
+          "id": "D",
+          "label": "8"
+        },
+        {
+          "id": "E",
+          "label": "11"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-3-fase-1.9",
+      "number": 9,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 14 peças A, 16 peças B e 18 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "35",
+      "value": 35.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 34. A retirada seguinte garante A e, por consequência, os três tipos. Com 34, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "37"
+        },
+        {
+          "id": "B",
+          "label": "35"
+        },
+        {
+          "id": "C",
+          "label": "33"
+        },
+        {
+          "id": "D",
+          "label": "36"
+        },
+        {
+          "id": "E",
+          "label": "34"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-3-fase-1.10",
+      "number": 10,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "funcao",
+      "prompt": "As regras f(x)=2x+4 e g(x)=x+10 têm a mesma saída para qual x?",
+      "answer": "6",
+      "value": 6.0,
+      "kind": "numeric",
+      "solution": "2x+4=x+10; x=6.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "5"
+        },
+        {
+          "id": "B",
+          "label": "8"
+        },
+        {
+          "id": "C",
+          "label": "4"
+        },
+        {
+          "id": "D",
+          "label": "6"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.obmep-3-fase-1.11",
+      "number": 11,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "polinomio",
+      "prompt": "Qual é o resto de x³+4x+6 na divisão por x−2?",
+      "answer": "22",
+      "value": 22.0,
+      "kind": "numeric",
+      "solution": "Pelo teorema do resto, P(2)=8+8+6=22.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "24"
+        },
+        {
+          "id": "B",
+          "label": "23"
+        },
+        {
+          "id": "C",
+          "label": "22"
+        },
+        {
+          "id": "D",
+          "label": "20"
+        },
+        {
+          "id": "E",
+          "label": "21"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-3-fase-1.12",
+      "number": 12,
+      "difficulty": "intermediate",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "recorrencia",
+      "prompt": "Uma sequência tem a1=2 e a(n+1)=2a(n)+1. Qual é o valor de a12?",
+      "answer": "6143",
+      "value": 6143.0,
+      "kind": "numeric",
+      "solution": "Faça bn=an+1. Então b(n+1)=2bn e b1=3. Logo an=3·2^(n−1)−1; para n=12, vale 6143.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "6145"
+        },
+        {
+          "id": "B",
+          "label": "6142"
+        },
+        {
+          "id": "C",
+          "label": "6144"
+        },
+        {
+          "id": "D",
+          "label": "6141"
+        },
+        {
+          "id": "E",
+          "label": "6143"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-3-fase-1.13",
+      "number": 13,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "combinatoria",
+      "prompt": "Entre 9 pessoas, formam-se comissões de três. Duas pessoas específicas não podem participar juntas. Quantas comissões são permitidas?",
+      "answer": "77",
+      "value": 77.0,
+      "kind": "numeric",
+      "solution": "Total C(9,3)=84. Proibidas: as duas fixas e uma das outras 7. Restam 77.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "79"
+        },
+        {
+          "id": "B",
+          "label": "76"
+        },
+        {
+          "id": "C",
+          "label": "77"
+        },
+        {
+          "id": "D",
+          "label": "78"
+        },
+        {
+          "id": "E",
+          "label": "75"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-3-fase-1.14",
+      "number": 14,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "probabilidade",
+      "prompt": "Uma urna tem 12 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "24/91",
+      "value": 0.26373626373626374,
+      "kind": "numeric",
+      "solution": "AB tem chance 12/14×2/13; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2050/8463"
+        },
+        {
+          "id": "B",
+          "label": "2323/8463"
+        },
+        {
+          "id": "C",
+          "label": "2414/8463"
+        },
+        {
+          "id": "D",
+          "label": "24/91"
+        },
+        {
+          "id": "E",
+          "label": "2141/8463"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.obmep-3-fase-1.15",
+      "number": 15,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "condicional",
+      "prompt": "Uma urna tem 13 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+      "answer": "26/105",
+      "value": 0.24761904761904763,
+      "kind": "numeric",
+      "solution": "AB tem chance 13/15×2/14; BA tem a mesma chance. Some os casos disjuntos.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "2572/11235"
+        },
+        {
+          "id": "B",
+          "label": "2992/11235"
+        },
+        {
+          "id": "C",
+          "label": "26/105"
+        },
+        {
+          "id": "D",
+          "label": "2887/11235"
+        },
+        {
+          "id": "E",
+          "label": "2677/11235"
+        }
+      ],
+      "correctChoice": "C",
+      "id": "exam.mo.obmep-3-fase-1.16",
+      "number": 16,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "trigonometria",
+      "prompt": "Dois lados de um triângulo medem 8 e 4 e formam ângulo de 30°. Um triângulo semelhante tem lados correspondentes três vezes maiores. Qual é a área do maior?",
+      "answer": "72",
+      "value": 72.0,
+      "kind": "numeric",
+      "solution": "Área menor=(8)(4)sen30°/2=8. Fator de área=3²=9; área maior=72.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "70"
+        },
+        {
+          "id": "B",
+          "label": "71"
+        },
+        {
+          "id": "C",
+          "label": "74"
+        },
+        {
+          "id": "D",
+          "label": "73"
+        },
+        {
+          "id": "E",
+          "label": "72"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-3-fase-1.17",
+      "number": 17,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "espacial",
+      "prompt": "Um cubo 17×17×17 é pintado em todas as faces e dividido em cubinhos unitários. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "answer": "180",
+      "value": 180.0,
+      "kind": "numeric",
+      "solution": "Precisam estar nas arestas, excluindo vértices: 12 arestas com 15 posições cada. Total 180.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "178"
+        },
+        {
+          "id": "B",
+          "label": "182"
+        },
+        {
+          "id": "C",
+          "label": "179"
+        },
+        {
+          "id": "D",
+          "label": "181"
+        },
+        {
+          "id": "E",
+          "label": "180"
+        }
+      ],
+      "correctChoice": "E",
+      "id": "exam.mo.obmep-3-fase-1.18",
+      "number": 18,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "divisibilidade",
+      "prompt": "Quantos inteiros positivos menores que 132 deixam resto 1 por 3 e resto 2 por 5?",
+      "answer": "9",
+      "value": 9.0,
+      "kind": "numeric",
+      "solution": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "11"
+        },
+        {
+          "id": "B",
+          "label": "10"
+        },
+        {
+          "id": "C",
+          "label": "8"
+        },
+        {
+          "id": "D",
+          "label": "9"
+        },
+        {
+          "id": "E",
+          "label": "7"
+        }
+      ],
+      "correctChoice": "D",
+      "id": "exam.mo.obmep-3-fase-1.19",
+      "number": 19,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    },
+    {
+      "topic": "gavetas",
+      "prompt": "Uma urna contém 15 peças A, 17 peças B e 19 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+      "answer": "37",
+      "value": 37.0,
+      "kind": "numeric",
+      "solution": "Para evitar A, podem sair todas as B e C: 36. A retirada seguinte garante A e, por consequência, os três tipos. Com 36, ainda é possível faltar A.",
+      "hints": [
+        "Represente as quantidades e identifique a pergunta.",
+        "Procure a relação que permanece ou organize os casos."
+      ],
+      "unit": null,
+      "choices": [
+        {
+          "id": "A",
+          "label": "36"
+        },
+        {
+          "id": "B",
+          "label": "37"
+        },
+        {
+          "id": "C",
+          "label": "38"
+        },
+        {
+          "id": "D",
+          "label": "39"
+        },
+        {
+          "id": "E",
+          "label": "35"
+        }
+      ],
+      "correctChoice": "B",
+      "id": "exam.mo.obmep-3-fase-1.20",
+      "number": 20,
+      "difficulty": "advanced",
+      "usage": "assessment",
+      "points": 1
+    }
+  ],
+  "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+  "regra": "Cada questão objetiva vale um ponto."
+}

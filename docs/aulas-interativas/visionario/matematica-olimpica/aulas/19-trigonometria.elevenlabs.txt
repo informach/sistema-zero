@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Em um triângulo retângulo, para um ângulo agudo, seno compara cateto oposto e hipotenusa; cosseno compara adjacente e hipotenusa; tangente compara oposto e adjacente. As razões não mudam quando o triângulo é ampliado, por semelhança. Identifique o ângulo antes de escolher os lados. Os valores de trinta, quarenta e cinco e sessenta graus podem ser construídos com triângulos especiais. Em triângulos gerais, a lei dos cossenos estende Pitágoras e a lei dos senos relaciona lados e senos dos ângulos opostos. A área também pode ser metade do produto de dois lados pelo seno do ângulo entre eles. Graus e radianos são unidades diferentes: uma volta tem trezentos e sessenta graus ou dois pi radianos. Confira a unidade antes de avaliar uma função trigonométrica.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Explicite domínio, dados e conclusão desejada antes de escolher um método. Identifique os dados, a condição e a pergunta antes de decidir. Num triângulo retângulo, os catetos são 15 e 20. Qual é o seno do ângulo oposto ao cateto 15? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A hipotenusa é 5a. Seno é igual a oposto/hipotenusa é igual a 3 dividido por 5. Identifique quais transformações preservaram as condições do problema. Compare outro caso: Num triângulo retângulo de catetos 3 e 4, o seno do ângulo oposto ao cateto 3 é: Pause para tentar. Ao continuar, confira: Hipotenusa 5; seno é igual a oposto/hipotenusa.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Escolha uma estratégia e justifique por que ela é adequada aos dados. Identifique os dados, a condição e a pergunta antes de decidir. Num triângulo retângulo, os catetos são 18 e 24. Qual é o seno do ângulo oposto ao cateto 18? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A hipotenusa é 5a. Seno é igual a oposto/hipotenusa é igual a 3 dividido por 5. Compare com a resolução e examine o papel de cada hipótese.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Procure uma representação alternativa ou uma maneira de conferir o resultado. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo tem lados 4 e 10 formando ângulo de 30°. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A é igual a ab·sen teta /2; aqui (4) vezes (10) vezes (1 dividido por 2)/2 é igual a 10. Compare o alcance dos métodos; uma representação numérica ou gráfica não substitui toda demonstração. Compare outro caso: Num triângulo, dois lados medem 5 e 8 e o ângulo entre eles é 60°. Quanto mede o terceiro lado? Pause para tentar. Ao continuar, confira: a ao quadrado é igual a 25 mais 64 menos 2 vezes 5 vezes 8 vezes 1 dividido por 2 é igual a 49.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Antes de conferir, teste uma fronteira ou uma hipótese que poderia deixar de valer. Identifique os dados, a condição e a pergunta antes de decidir. Um triângulo tem lados 6 e 12 formando ângulo de 30°. Qual é a área? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A é igual a ab·sen teta /2; aqui (6) vezes (12) vezes (1 dividido por 2)/2 é igual a 18. Registre o limite da conclusão e o que precisaria ser provado para ampliá-la. Compare outro caso: Um triângulo tem lados 6 e 10 com ângulo de 30° entre eles. Qual é a sua área? Pause para tentar. Ao continuar, confira: ½ vezes 6 vezes 10 vezes ½ é igual a 15.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma demonstração ou uma refutação, de acordo com a pergunta. Identifique os dados, a condição e a pergunta antes de decidir. Dois lados de um triângulo medem 5 e 7. Qual é a maior área possível? Justifique e diga quando ocorre. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. A é igual a 5·7·sen teta /2 menor ou igual a 35 dividido por 2. O máximo é 17,5, quando o ângulo entre os lados é 90°. Confira o argumento completo, inclusive domínio e casos especiais, e selecione outro contexto para aplicar a ideia.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Trocar o cateto oposto ao mudar o ângulo, ou misturar graus e radianos na mesma conta. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

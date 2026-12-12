@@ -1,0 +1,187 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-arquiteto",
+  "lessonSlug": "matematica-olimpica-arquiteto-06-estruturas-numericas",
+  "title": "Fatores, primos, representações e relações",
+  "blocks": [
+    {
+      "key": "video-6-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-6-ideia-1",
+      "plannedVideo": "Título: Fatorar para enxergar\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-6-ideia-2",
+      "plannedVideo": "Título: MDC e MMC\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-6-ideia-3",
+      "plannedVideo": "Título: Restos e congruências\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-6-ideia-4",
+      "plannedVideo": "Título: Dígitos e representações\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-6-ideia-5",
+      "plannedVideo": "Título: Provar com inteiros\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 7."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "49.0"
+              },
+              {
+                "id": "b",
+                "label": "50.0"
+              },
+              {
+                "id": "c",
+                "label": "51.0"
+              },
+              {
+                "id": "d",
+                "label": "52.0"
+              },
+              {
+                "id": "e",
+                "label": "48.0"
+              }
+            ],
+            "correctChoiceIds": ["e"],
+            "explanation": "MMC(16,24)=48."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Fatorar para enxergar",
+      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "MDC e MMC",
+      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Restos e congruências",
+      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Dígitos e representações",
+      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Provar com inteiros",
+      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-6-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-6-conferir"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

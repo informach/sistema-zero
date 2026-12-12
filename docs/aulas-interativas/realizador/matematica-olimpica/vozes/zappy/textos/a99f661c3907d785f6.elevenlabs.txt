@@ -1,0 +1,1 @@
+[engaging, conversational voice] Prove por indução que 1 mais 2 mais ... mais n é igual a n(n mais 1)/2 para todo inteiro n maior ou igual a 1. Explicite base, hipótese e passo.

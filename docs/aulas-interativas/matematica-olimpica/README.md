@@ -1,0 +1,64 @@
+# Matemática olímpica do Sistema Zero
+
+Pacote editorial local para preparação Canguru, OBMEP e Mirim, organizado por perfil pedagógico. A jornada é curso teórico → prática básica → intermediária → avançada → avaliação.
+
+O conteúdo completo de ensino foi escrito para os vídeos. A prática principal acontece no computador, nas bibliotecas interativas. Apostilas e cadernos PDF/Word são apoios opcionais de consulta e impressão; a trilha não exige papel.
+
+## Comece pela faixa
+
+| Público | Aulas | Curso e roteiros | Word e PDF | Trilha |
+| --- | ---: | --- | --- | --- |
+| Faísca · 5–6 anos | 12 | [Abrir](../faisca/matematica-olimpica/README.md) | [Word](../faisca/matematica-olimpica/materiais/apostila.docx) · [PDF](../faisca/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../faisca/matematica-olimpica/trilha.md) |
+| Explorador · 7–8 anos | 18 | [Abrir](../explorador/matematica-olimpica/README.md) | [Word](../explorador/matematica-olimpica/materiais/apostila.docx) · [PDF](../explorador/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../explorador/matematica-olimpica/trilha.md) |
+| Construtor · 9–10 anos | 25 | [Abrir](../construtor/matematica-olimpica/README.md) | [Word](../construtor/matematica-olimpica/materiais/apostila.docx) · [PDF](../construtor/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../construtor/matematica-olimpica/trilha.md) |
+| Inventor · 11–12 anos | 32 | [Abrir](../inventor/matematica-olimpica/README.md) | [Word](../inventor/matematica-olimpica/materiais/apostila.docx) · [PDF](../inventor/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../inventor/matematica-olimpica/trilha.md) |
+| Arquiteto · 13–14 anos | 38 | [Abrir](../arquiteto/matematica-olimpica/README.md) | [Word](../arquiteto/matematica-olimpica/materiais/apostila.docx) · [PDF](../arquiteto/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../arquiteto/matematica-olimpica/trilha.md) |
+| Visionário · 15–17 anos | 42 | [Abrir](../visionario/matematica-olimpica/README.md) | [Word](../visionario/matematica-olimpica/materiais/apostila.docx) · [PDF](../visionario/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../visionario/matematica-olimpica/trilha.md) |
+| Realizador · 18–24 anos | 68 | [Abrir](../realizador/matematica-olimpica/README.md) | [Word](../realizador/matematica-olimpica/materiais/apostila.docx) · [PDF](../realizador/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../realizador/matematica-olimpica/trilha.md) |
+| Pais e responsáveis · Formação adulta | 8 | [Abrir](../pais/apoiar-a-preparacao-matematica/README.md) | [Word](../pais/apoiar-a-preparacao-matematica/materiais/apostila.docx) · [PDF](../pais/apoiar-a-preparacao-matematica/materiais/apostila.pdf) | Formação de mediação |
+| Professores e educadores · Formação adulta | 10 | [Abrir](../professores/ensinar-matematica-olimpica/README.md) | [Word](../professores/ensinar-matematica-olimpica/materiais/apostila.docx) · [PDF](../professores/ensinar-matematica-olimpica/materiais/apostila.pdf) | Formação de mediação |
+
+## O que foi preparado
+
+- Nove cursos, 253 aulas e 1214 partes de vídeo com fala completa planejada.
+- 21 bibliotecas por faixa e dificuldade: 622 atividades existentes e 2190 novas, sendo 2169 questões e 21 oficinas de peças. As questões incluem variantes de famílias; não são 2169 estratégias diferentes.
+- 311 das atividades existentes são laboratórios interativos; as outras 311 compõem o acervo de perguntas.
+- 16 simulados autorais com 306 questões, gabaritos separados e percursos por matrícula. Faísca tem avaliação formativa de base.
+- 33 pares de documentos Word/PDF, com apostilas, cadernos de prática, resoluções e simulados. As questões novas têm versão digital principal e versão de apoio para impressão; os laboratórios e as peças são praticados na plataforma.
+- 253 ilustrações de aula e imagens de apoio a questões; Dedé e Debinha oficiais no Faísca e uma referência de evolução adolescente/adulta.
+- Quatro laboratórios HTML locais e 21 oficinas já no formato nativo de peças, incluídas nas bibliotecas.
+- Catálogos de texto do Zappy para geração com a voz do Zap no ElevenLabs; 4383 falas únicas por faixa antes de eventual unificação entre faixas.
+
+## Direção pedagógica e de arte
+
+- [Como a didática muda por perfil](PERFIS-E-DIDATICA.md).
+- [Personagens e continuidade entre idades](IDENTIDADE-E-PERSONAGENS.md).
+- [Prévia da evolução adolescente e adulta](assets/personagens/evolucao-adolescente-adulta-v1.png).
+- [Experiências executáveis](experiencias/index.html).
+
+## Pesquisa e cobertura
+
+- [Estudo do acervo oficial e decisões de ensino](pesquisa/estudo-do-acervo.md).
+- [Inventário das fontes](pesquisa/fontes.json).
+- [Programa cumulativo Canguru → cursos e retomadas](programa-para-curso.csv).
+- [Aula → prática nos três níveis](matriz-de-cobertura.csv).
+- [Bibliotecas por faixa](pesquisa/resumo-bibliotecas.json).
+- [Verificação matemática e editorial](pesquisa/verificacao-editorial.json).
+
+A matriz do programa agrupa itens relacionados e preserva a cumulatividade. As linhas de retomada indicam fundamentos que devem ser ensinados ou retomados conforme o diagnóstico; não fingem que uma aula está no curso quando ela não está. Para OBMEP e Mirim, o regulamento remete à BNCC: a seleção temática desta trilha é uma curadoria pedagógica apoiada nas provas, sem atribuir ao IMPA uma lista exclusiva inventada.
+
+## Produção e integração
+
+O conteúdo, os roteiros e os arquivos são locais. O avatar docente continua a definir entre Helena e Júlio. Os vídeos e os áudios ElevenLabs não foram gerados; a prévia HTML usa voz do navegador. Importação remota e publicação não foram feitas. Os simulados não têm dificuldade ou corte calibrados com alunos.
+
+[Orientações para produção, importação e validação](PRODUCAO-E-VALIDACAO.md). As fontes tipográficas estão em `assets/fontes/`; o PDF incorpora fontes. Para manter a mesma tipografia ao editar Word, disponibilizar as fontes do pacote no computador de edição.
+
+O pacote preserva a frente OLITEF e as identidades dos itens existentes. Não substitui nem apaga bibliotecas persistidas.
+
+## Diagramação a serviço da atividade
+
+As resoluções de enfileirar mantêm todas as peças numa fila única. A apresentação pode mostrá-las espalhadas. Sequências conservam a ordem, e pergunta, figura e resolução são paginadas juntas quando formam uma unidade. Doze atividades de contagem do Faísca incluem organização manipulável antes da resposta numérica.
+O painel auxiliar de representação oferece peças, giro, desfazer, arrasto, toque e teclado, com ampliação opcional. [Prévia do componente](experiencias/representacao.html).
+[Verificação dos documentos e rodapés](pesquisa/verificacao-documentos.json). A medição de todas as páginas é complementada por inspeção visual de amostras; não equivale a uma leitura humana de cada página.
+
+[Revisão completa e integração em staging](REVISAO-E-INTEGRACAO.md).

@@ -1,0 +1,25 @@
+[engaging, energetic, conversational voice] Para reconhecer uma regra, compare o que permanece com o que muda. Uma sequência pode repetir um bloco, acrescentar uma quantidade ou construir uma figura com novas bordas. Registre posição e quantidade em colunas diferentes. A passagem de um termo para o seguinte permite continuar a sequência; uma regra ligada à posição permite calcular um termo distante sem desenhar todos os anteriores. Em ciclos, descubra o tamanho do bloco e distribua as posições em grupos completos, observando a sobra. Se a sobra for zero, a posição cai no último elemento do bloco. Explique o significado de cada parcela de uma conta. Ao propor uma regra, confira-a em todas as figuras dadas; exemplos confirmam a compatibilidade, mas uma demonstração exige explicar a construção.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Comece dizendo o que esta situação pede. Escolha desenho, tabela ou conta para acompanhá-la. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 5 mais 3 vezes 3 é igual a 14. Se alguma operação ou palavra for nova, retome-a com o exemplo antes de avançar.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo? Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Existem três saltos: 6 mais 3 vezes 3 é igual a 15. Compare o raciocínio com o modelo. Apoio de leitura continua disponível.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Resolva este caso em etapas e mantenha um registro que permita retomar depois. Marque o bloco declarado e relacione a posição ao lugar dentro dele. Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 23? Explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo. Confira a unidade e as condições; você pode explicar por fala ou esquema antes da escrita.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Observe uma mudança na pergunta e decida quais partes do método permanecem úteis. Marque o bloco declarado e relacione a posição ao lugar dentro dele. Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 24? Explique. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo. Diga por que a resposta atende à situação, além de conferir a conta.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Prepare uma justificativa para este novo caso, com o apoio necessário. Marque o bloco declarado e relacione a posição ao lugar dentro dele. A posição 25 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 25, 26, 27, 28, 29, 30 aparece o mesmo símbolo? Justifique sem desenhar tudo. Pause o vídeo para preparar sua ideia. Quando quiser conferir, continue. Nas posições 25 e 28. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo. Combine uma retomada em outro contexto e observe se consegue escolher o método. A experiência anterior não dispensa essa verificação.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Contar n saltos do primeiro ao enésimo termo, quando existem n menos 1, ou usar resto zero como primeira posição. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.

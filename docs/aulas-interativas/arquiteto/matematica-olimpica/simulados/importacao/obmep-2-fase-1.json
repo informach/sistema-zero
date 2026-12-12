@@ -1,0 +1,1634 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-obmep-2-fase-1",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-obmep-2-fase-1",
+    "title": "Avaliação reservada · OBMEP 2 · 1ª fase",
+    "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.obmep-2-fase-1",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · OBMEP 2 · 1ª fase",
+        "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Tempo de referência: 150 minutos. Responda às questões nesta tentativa. Nas objetivas, você pode marcar Deixar esta questão em branco. A correção aparece somente depois de encerrar o simulado inteiro. O tempo é uma orientação de aplicação; não há encerramento automático pelo relógio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "OBMEP 2 · 1ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 150,
+            "prerequisites": [],
+            "supports": [
+              "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para x real, qual é o menor valor de x²−28x+198?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "0"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Complete o quadrado: (x−14)²+2. O quadrado é não negativo e zera em x=14; mínimo 2.",
+                        "b": "Complete o quadrado: (x−14)²+2. O quadrado é não negativo e zera em x=14; mínimo 2.",
+                        "c": "Complete o quadrado: (x−14)²+2. O quadrado é não negativo e zera em x=14; mínimo 2.",
+                        "d": "Complete o quadrado: (x−14)²+2. O quadrado é não negativo e zera em x=14; mínimo 2.",
+                        "e": "Complete o quadrado: (x−14)²+2. O quadrado é não negativo e zera em x=14; mínimo 2.",
+                        "blank": "Questão deixada em branco: zero ponto. Complete o quadrado: (x−14)²+2. O quadrado é não negativo e zera em x=14; mínimo 2."
+                      },
+                      "explanation": "Complete o quadrado: (x−14)²+2. O quadrado é não negativo e zera em x=14; mínimo 2."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "equacao",
+                  "problemFamilyKey": "mo:equacao:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 128 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "11"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "potencias",
+                  "problemFamilyKey": "mo:potencias:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dividindo 7 por 3, qual é o resto?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "0"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "7=3×2+1; 1 é menor que 3.",
+                        "b": "7=3×2+1; 1 é menor que 3.",
+                        "c": "7=3×2+1; 1 é menor que 3.",
+                        "d": "7=3×2+1; 1 é menor que 3.",
+                        "e": "7=3×2+1; 1 é menor que 3.",
+                        "blank": "Questão deixada em branco: zero ponto. 7=3×2+1; 1 é menor que 3."
+                      },
+                      "explanation": "7=3×2+1; 1 é menor que 3."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem lados 30 e 40. Uma cópia semelhante tem diagonal 100. Qual é a área da cópia?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4800"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4798"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4799"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4802"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4801"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "A diagonal original é 50; o fator linear é dois. Área original=1200; a cópia tem área quatro vezes maior: 4800.",
+                        "b": "A diagonal original é 50; o fator linear é dois. Área original=1200; a cópia tem área quatro vezes maior: 4800.",
+                        "c": "A diagonal original é 50; o fator linear é dois. Área original=1200; a cópia tem área quatro vezes maior: 4800.",
+                        "d": "A diagonal original é 50; o fator linear é dois. Área original=1200; a cópia tem área quatro vezes maior: 4800.",
+                        "e": "A diagonal original é 50; o fator linear é dois. Área original=1200; a cópia tem área quatro vezes maior: 4800.",
+                        "blank": "Questão deixada em branco: zero ponto. A diagonal original é 50; o fator linear é dois. Área original=1200; a cópia tem área quatro vezes maior: 4800."
+                      },
+                      "explanation": "A diagonal original é 50; o fator linear é dois. Área original=1200; a cópia tem área quatro vezes maior: 4800."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pitagoras",
+                  "problemFamilyKey": "mo:pitagoras:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um círculo tem raio 18. Retira-se dele um círculo interno de raio 9. Qual é a área restante dividida por π?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "242"
+                        },
+                        {
+                          "id": "b",
+                          "label": "244"
+                        },
+                        {
+                          "id": "c",
+                          "label": "245"
+                        },
+                        {
+                          "id": "d",
+                          "label": "243"
+                        },
+                        {
+                          "id": "e",
+                          "label": "241"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Área restante=π(18)²−π(9)²=243π.",
+                        "b": "Área restante=π(18)²−π(9)²=243π.",
+                        "c": "Área restante=π(18)²−π(9)²=243π.",
+                        "d": "Área restante=π(18)²−π(9)²=243π.",
+                        "e": "Área restante=π(18)²−π(9)²=243π.",
+                        "blank": "Questão deixada em branco: zero ponto. Área restante=π(18)²−π(9)²=243π."
+                      },
+                      "explanation": "Área restante=π(18)²−π(9)²=243π."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "circulo",
+                  "problemFamilyKey": "mo:circulo:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem lados 33 e 44. Uma cópia semelhante tem diagonal 110. Qual é a área da cópia?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5806"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5810"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5807"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5808"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5809"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "A diagonal original é 55; o fator linear é dois. Área original=1452; a cópia tem área quatro vezes maior: 5808.",
+                        "b": "A diagonal original é 55; o fator linear é dois. Área original=1452; a cópia tem área quatro vezes maior: 5808.",
+                        "c": "A diagonal original é 55; o fator linear é dois. Área original=1452; a cópia tem área quatro vezes maior: 5808.",
+                        "d": "A diagonal original é 55; o fator linear é dois. Área original=1452; a cópia tem área quatro vezes maior: 5808.",
+                        "e": "A diagonal original é 55; o fator linear é dois. Área original=1452; a cópia tem área quatro vezes maior: 5808.",
+                        "blank": "Questão deixada em branco: zero ponto. A diagonal original é 55; o fator linear é dois. Área original=1452; a cópia tem área quatro vezes maior: 5808."
+                      },
+                      "explanation": "A diagonal original é 55; o fator linear é dois. Área original=1452; a cópia tem área quatro vezes maior: 5808."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "semelhanca",
+                  "problemFamilyKey": "mo:semelhanca:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 43 pessoas, 20 usam A e 31 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "13"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "14"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 39. Interseção=20+31−39=12.",
+                        "b": "A união tem 39. Interseção=20+31−39=12.",
+                        "c": "A união tem 39. Interseção=20+31−39=12.",
+                        "d": "A união tem 39. Interseção=20+31−39=12.",
+                        "e": "A união tem 39. Interseção=20+31−39=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 39. Interseção=20+31−39=12."
+                      },
+                      "explanation": "A união tem 39. Interseção=20+31−39=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 4 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "64/255"
+                        },
+                        {
+                          "id": "b",
+                          "label": "19/255"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4/255"
+                        },
+                        {
+                          "id": "d",
+                          "label": "49/255"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2/15"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Primeira A: 4/10. Segunda A, após A: 3/9. Multiplique.",
+                        "b": "Primeira A: 4/10. Segunda A, após A: 3/9. Multiplique.",
+                        "c": "Primeira A: 4/10. Segunda A, após A: 3/9. Multiplique.",
+                        "d": "Primeira A: 4/10. Segunda A, após A: 3/9. Multiplique.",
+                        "e": "Primeira A: 4/10. Segunda A, após A: 3/9. Multiplique.",
+                        "blank": "Questão deixada em branco: zero ponto. Primeira A: 4/10. Segunda A, após A: 3/9. Multiplique."
+                      },
+                      "explanation": "Primeira A: 4/10. Segunda A, após A: 3/9. Multiplique."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna contém 13 peças A, 15 peças B e 17 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "33"
+                        },
+                        {
+                          "id": "b",
+                          "label": "31"
+                        },
+                        {
+                          "id": "c",
+                          "label": "34"
+                        },
+                        {
+                          "id": "d",
+                          "label": "35"
+                        },
+                        {
+                          "id": "e",
+                          "label": "32"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Para evitar A, podem sair todas as B e C: 32. A retirada seguinte garante A e, por consequência, os três tipos. Com 32, ainda é possível faltar A.",
+                        "b": "Para evitar A, podem sair todas as B e C: 32. A retirada seguinte garante A e, por consequência, os três tipos. Com 32, ainda é possível faltar A.",
+                        "c": "Para evitar A, podem sair todas as B e C: 32. A retirada seguinte garante A e, por consequência, os três tipos. Com 32, ainda é possível faltar A.",
+                        "d": "Para evitar A, podem sair todas as B e C: 32. A retirada seguinte garante A e, por consequência, os três tipos. Com 32, ainda é possível faltar A.",
+                        "e": "Para evitar A, podem sair todas as B e C: 32. A retirada seguinte garante A e, por consequência, os três tipos. Com 32, ainda é possível faltar A.",
+                        "blank": "Questão deixada em branco: zero ponto. Para evitar A, podem sair todas as B e C: 32. A retirada seguinte garante A e, por consequência, os três tipos. Com 32, ainda é possível faltar A."
+                      },
+                      "explanation": "Para evitar A, podem sair todas as B e C: 32. A retirada seguinte garante A e, por consequência, os três tipos. Com 32, ainda é possível faltar A."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 44 pessoas, 20 usam A e 32 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "12"
+                        },
+                        {
+                          "id": "b",
+                          "label": "14"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 40. Interseção=20+32−40=12.",
+                        "b": "A união tem 40. Interseção=20+32−40=12.",
+                        "c": "A união tem 40. Interseção=20+32−40=12.",
+                        "d": "A união tem 40. Interseção=20+32−40=12.",
+                        "e": "A união tem 40. Interseção=20+32−40=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 40. Interseção=20+32−40=12."
+                      },
+                      "explanation": "A união tem 40. Interseção=20+32−40=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:dados:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para x real, qual é o menor valor de x²−30x+227?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "0"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Complete o quadrado: (x−15)²+2. O quadrado é não negativo e zera em x=15; mínimo 2.",
+                        "b": "Complete o quadrado: (x−15)²+2. O quadrado é não negativo e zera em x=15; mínimo 2.",
+                        "c": "Complete o quadrado: (x−15)²+2. O quadrado é não negativo e zera em x=15; mínimo 2.",
+                        "d": "Complete o quadrado: (x−15)²+2. O quadrado é não negativo e zera em x=15; mínimo 2.",
+                        "e": "Complete o quadrado: (x−15)²+2. O quadrado é não negativo e zera em x=15; mínimo 2.",
+                        "blank": "Questão deixada em branco: zero ponto. Complete o quadrado: (x−15)²+2. O quadrado é não negativo e zera em x=15; mínimo 2."
+                      },
+                      "explanation": "Complete o quadrado: (x−15)²+2. O quadrado é não negativo e zera em x=15; mínimo 2."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "equacao",
+                  "problemFamilyKey": "mo:equacao:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 129 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "11"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "potencias",
+                  "problemFamilyKey": "mo:potencias:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 130 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "7"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112, 127. Total 9."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem lados 15 e 20. Uma cópia semelhante tem diagonal 50. Qual é a área da cópia?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1202"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1198"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1199"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1200"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1201"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "A diagonal original é 25; o fator linear é dois. Área original=300; a cópia tem área quatro vezes maior: 1200.",
+                        "b": "A diagonal original é 25; o fator linear é dois. Área original=300; a cópia tem área quatro vezes maior: 1200.",
+                        "c": "A diagonal original é 25; o fator linear é dois. Área original=300; a cópia tem área quatro vezes maior: 1200.",
+                        "d": "A diagonal original é 25; o fator linear é dois. Área original=300; a cópia tem área quatro vezes maior: 1200.",
+                        "e": "A diagonal original é 25; o fator linear é dois. Área original=300; a cópia tem área quatro vezes maior: 1200.",
+                        "blank": "Questão deixada em branco: zero ponto. A diagonal original é 25; o fator linear é dois. Área original=300; a cópia tem área quatro vezes maior: 1200."
+                      },
+                      "explanation": "A diagonal original é 25; o fator linear é dois. Área original=300; a cópia tem área quatro vezes maior: 1200."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "pitagoras",
+                  "problemFamilyKey": "mo:pitagoras:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um círculo tem raio 8. Retira-se dele um círculo interno de raio 4. Qual é a área restante dividida por π?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "47"
+                        },
+                        {
+                          "id": "b",
+                          "label": "50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "46"
+                        },
+                        {
+                          "id": "d",
+                          "label": "49"
+                        },
+                        {
+                          "id": "e",
+                          "label": "48"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Área restante=π(8)²−π(4)²=48π.",
+                        "b": "Área restante=π(8)²−π(4)²=48π.",
+                        "c": "Área restante=π(8)²−π(4)²=48π.",
+                        "d": "Área restante=π(8)²−π(4)²=48π.",
+                        "e": "Área restante=π(8)²−π(4)²=48π.",
+                        "blank": "Questão deixada em branco: zero ponto. Área restante=π(8)²−π(4)²=48π."
+                      },
+                      "explanation": "Área restante=π(8)²−π(4)²=48π."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "circulo",
+                  "problemFamilyKey": "mo:circulo:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem lados 18 e 24. Uma cópia semelhante tem diagonal 60. Qual é a área da cópia?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1728"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1727"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1726"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1730"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1729"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "A diagonal original é 30; o fator linear é dois. Área original=432; a cópia tem área quatro vezes maior: 1728.",
+                        "b": "A diagonal original é 30; o fator linear é dois. Área original=432; a cópia tem área quatro vezes maior: 1728.",
+                        "c": "A diagonal original é 30; o fator linear é dois. Área original=432; a cópia tem área quatro vezes maior: 1728.",
+                        "d": "A diagonal original é 30; o fator linear é dois. Área original=432; a cópia tem área quatro vezes maior: 1728.",
+                        "e": "A diagonal original é 30; o fator linear é dois. Área original=432; a cópia tem área quatro vezes maior: 1728.",
+                        "blank": "Questão deixada em branco: zero ponto. A diagonal original é 30; o fator linear é dois. Área original=432; a cópia tem área quatro vezes maior: 1728."
+                      },
+                      "explanation": "A diagonal original é 30; o fator linear é dois. Área original=432; a cópia tem área quatro vezes maior: 1728."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "semelhanca",
+                  "problemFamilyKey": "mo:semelhanca:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 45 pessoas, 20 usam A e 33 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "13"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "14"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 41. Interseção=20+33−41=12.",
+                        "b": "A união tem 41. Interseção=20+33−41=12.",
+                        "c": "A união tem 41. Interseção=20+33−41=12.",
+                        "d": "A união tem 41. Interseção=20+33−41=12.",
+                        "e": "A união tem 41. Interseção=20+33−41=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 41. Interseção=20+33−41=12."
+                      },
+                      "explanation": "A união tem 41. Interseção=20+33−41=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 6 peças A e 2 peças B, todas igualmente prováveis em cada retirada. Duas são retiradas sem reposição. Qual é a chance de sair uma de cada tipo, em qualquer ordem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20/63"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3/7"
+                        },
+                        {
+                          "id": "c",
+                          "label": "34/63"
+                        },
+                        {
+                          "id": "d",
+                          "label": "13/63"
+                        },
+                        {
+                          "id": "e",
+                          "label": "41/63"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "AB tem chance 6/8×2/7; BA tem a mesma chance. Some os casos disjuntos.",
+                        "b": "AB tem chance 6/8×2/7; BA tem a mesma chance. Some os casos disjuntos.",
+                        "c": "AB tem chance 6/8×2/7; BA tem a mesma chance. Some os casos disjuntos.",
+                        "d": "AB tem chance 6/8×2/7; BA tem a mesma chance. Some os casos disjuntos.",
+                        "e": "AB tem chance 6/8×2/7; BA tem a mesma chance. Some os casos disjuntos.",
+                        "blank": "Questão deixada em branco: zero ponto. AB tem chance 6/8×2/7; BA tem a mesma chance. Some os casos disjuntos."
+                      },
+                      "explanation": "AB tem chance 6/8×2/7; BA tem a mesma chance. Some os casos disjuntos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "probabilidade",
+                  "problemFamilyKey": "mo:probabilidade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna contém 6 peças A, 8 peças B e 10 peças C. Sem olhar, qual é o menor número de retiradas que garante pelo menos uma peça de cada tipo?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "19"
+                        },
+                        {
+                          "id": "b",
+                          "label": "18"
+                        },
+                        {
+                          "id": "c",
+                          "label": "21"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20"
+                        },
+                        {
+                          "id": "e",
+                          "label": "17"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Para evitar A, podem sair todas as B e C: 18. A retirada seguinte garante A e, por consequência, os três tipos. Com 18, ainda é possível faltar A.",
+                        "b": "Para evitar A, podem sair todas as B e C: 18. A retirada seguinte garante A e, por consequência, os três tipos. Com 18, ainda é possível faltar A.",
+                        "c": "Para evitar A, podem sair todas as B e C: 18. A retirada seguinte garante A e, por consequência, os três tipos. Com 18, ainda é possível faltar A.",
+                        "d": "Para evitar A, podem sair todas as B e C: 18. A retirada seguinte garante A e, por consequência, os três tipos. Com 18, ainda é possível faltar A.",
+                        "e": "Para evitar A, podem sair todas as B e C: 18. A retirada seguinte garante A e, por consequência, os três tipos. Com 18, ainda é possível faltar A.",
+                        "blank": "Questão deixada em branco: zero ponto. Para evitar A, podem sair todas as B e C: 18. A retirada seguinte garante A e, por consequência, os três tipos. Com 18, ainda é possível faltar A."
+                      },
+                      "explanation": "Para evitar A, podem sair todas as B e C: 18. A retirada seguinte garante A e, por consequência, os três tipos. Com 18, ainda é possível faltar A."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "gavetas",
+                  "problemFamilyKey": "mo:gavetas:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 46 pessoas, 20 usam A e 34 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "12"
+                        },
+                        {
+                          "id": "b",
+                          "label": "14"
+                        },
+                        {
+                          "id": "c",
+                          "label": "11"
+                        },
+                        {
+                          "id": "d",
+                          "label": "13"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 42. Interseção=20+34−42=12.",
+                        "b": "A união tem 42. Interseção=20+34−42=12.",
+                        "c": "A união tem 42. Interseção=20+34−42=12.",
+                        "d": "A união tem 42. Interseção=20+34−42=12.",
+                        "e": "A união tem 42. Interseção=20+34−42=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 42. Interseção=20+34−42=12."
+                      },
+                      "explanation": "A união tem 42. Interseção=20+34−42=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:dados:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equacao",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.obmep-2-fase-1",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "equacao",
+            "potencias",
+            "divisibilidade",
+            "pitagoras",
+            "circulo",
+            "semelhanca",
+            "contagem",
+            "probabilidade",
+            "gavetas",
+            "dados"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

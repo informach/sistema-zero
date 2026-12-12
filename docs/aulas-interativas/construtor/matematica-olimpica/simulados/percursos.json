@@ -1,0 +1,46 @@
+[
+  {
+    "id": "mirim-2-fase-1",
+    "titulo": "Mirim 2 · 1ª fase",
+    "band": "construtor",
+    "questoes": 15,
+    "minutos": 90,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Cada questão objetiva vale um ponto.",
+    "atividadeNativa": "exam.mo.mirim-2-fase-1"
+  },
+  {
+    "id": "mirim-2-fase-2",
+    "titulo": "Mirim 2 · 2ª fase",
+    "band": "construtor",
+    "questoes": 15,
+    "minutos": 90,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Cada questão objetiva vale um ponto.",
+    "atividadeNativa": "exam.mo.mirim-2-fase-2"
+  },
+  {
+    "id": "canguru-p",
+    "titulo": "Canguru P · 3º–4º anos",
+    "band": "construtor",
+    "questoes": 24,
+    "minutos": 100,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+    "atividadeNativa": "exam.mo.canguru-p"
+  },
+  {
+    "id": "canguru-e",
+    "titulo": "Canguru E · 5º–6º anos",
+    "band": "inventor",
+    "questoes": 24,
+    "minutos": 100,
+    "discursivo": false,
+    "nota": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "regra": "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+    "atividadeNativa": "exam.mo.canguru-e"
+  }
+]

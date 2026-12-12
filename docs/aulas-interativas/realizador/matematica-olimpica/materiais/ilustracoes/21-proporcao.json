@@ -1,0 +1,190 @@
+{
+  "kind": "illustration",
+  "title": "Dobrar lados não é dobrar área",
+  "description": "Um quadrado 2 por 2 e outro 4 por 4. O lado dobra; a quantidade de quadradinhos unitários passa de quatro para dezesseis.",
+  "width": 800,
+  "height": 440,
+  "elements": [
+    {
+      "shape": "rect",
+      "origin": [110, 220],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [165, 220],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [110, 275],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [165, 275],
+      "width": 55,
+      "height": 55,
+      "color": "teal",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [420, 110],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [475, 110],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [530, 110],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [585, 110],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [420, 165],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [475, 165],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [530, 165],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [585, 165],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [420, 220],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [475, 220],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [530, 220],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [585, 220],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [420, 275],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [475, 275],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [530, 275],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "rect",
+      "origin": [585, 275],
+      "width": 55,
+      "height": 55,
+      "color": "blue",
+      "outline": true
+    },
+    {
+      "shape": "text",
+      "origin": [110, 180],
+      "text": "2 × 2",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [430, 75],
+      "text": "4 × 4",
+      "size": 30,
+      "color": "ink"
+    },
+    {
+      "shape": "text",
+      "origin": [85, 390],
+      "text": "O lado dobra. O que acontece por dentro?",
+      "size": 25,
+      "color": "ink"
+    }
+  ]
+}

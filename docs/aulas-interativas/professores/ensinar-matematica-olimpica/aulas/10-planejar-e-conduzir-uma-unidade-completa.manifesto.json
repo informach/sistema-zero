@@ -1,0 +1,64 @@
+{
+  "version": 5,
+  "courseSlug": "ensinar-matematica-olimpica",
+  "lessonSlug": "ensinar-matematica-olimpica-10-planejar-e-conduzir-uma-unidade-completa",
+  "title": "Planejar e conduzir uma unidade completa",
+  "blocks": [
+    {
+      "key": "video-10-ideia",
+      "plannedVideo": "Título: Planejar e conduzir uma unidade completa\n\nFala integral e direção visual no roteiro 10-planejar-e-conduzir-uma-unidade-completa.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-10-caso",
+      "plannedVideo": "Título: Uma situação para analisar\n\nFala integral e direção visual no roteiro 10-planejar-e-conduzir-uma-unidade-completa.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-10-aplicar",
+      "plannedVideo": "Título: Leve a ideia para sua prática\n\nFala integral e direção visual no roteiro 10-planejar-e-conduzir-uma-unidade-completa.roteiro.md, Parte 3."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Planejar e conduzir uma unidade completa",
+      "objective": "O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-ideia"]
+      }
+    },
+    {
+      "key": "caso",
+      "title": "Uma situação para analisar",
+      "objective": "O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-caso"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-caso"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Leve a ideia para sua prática",
+      "objective": "O plano é executável, respeita o perfil e inclui revisão das intervenções.",
+      "intent": "explanation",
+      "blockKeys": ["video-10-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-10-aplicar"]
+      }
+    }
+  ]
+}

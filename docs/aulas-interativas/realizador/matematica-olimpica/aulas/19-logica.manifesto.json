@@ -1,0 +1,136 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-realizador",
+  "lessonSlug": "matematica-olimpica-realizador-19-logica",
+  "title": "Pistas, certezas e contraexemplos",
+  "blocks": [
+    {
+      "key": "video-19-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-19-ideia-1",
+      "plannedVideo": "Título: O que as pistas permitem concluir\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-19-ideia-2",
+      "plannedVideo": "Título: Convencer com um argumento\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-19-ideia-3",
+      "plannedVideo": "Título: Pistas e conclusões\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-19-ideia-4",
+      "plannedVideo": "Título: Condições sem inversão\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-19-ideia-5",
+      "plannedVideo": "Título: Argumentos e contraexemplos\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-19-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 19-logica.roteiro.md, Parte 7."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "O que as pistas permitem concluir",
+      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Convencer com um argumento",
+      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Pistas e conclusões",
+      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Condições sem inversão",
+      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Argumentos e contraexemplos",
+      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-19-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-19-conferir"]
+      }
+    }
+  ]
+}

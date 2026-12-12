@@ -1,0 +1,2448 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-canguru-c",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-canguru-c",
+    "title": "Avaliação reservada · Canguru C · 9º ano",
+    "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.canguru-c",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · Canguru C · 9º ano",
+        "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20",
+              "questao-21",
+              "questao-22",
+              "questao-23",
+              "questao-24",
+              "questao-25",
+              "questao-26",
+              "questao-27",
+              "questao-28",
+              "questao-29",
+              "questao-30"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-21",
+            "statement": "Questão 21: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-22",
+            "statement": "Questão 22: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-23",
+            "statement": "Questão 23: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-24",
+            "statement": "Questão 24: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-25",
+            "statement": "Questão 25: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-26",
+            "statement": "Questão 26: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-27",
+            "statement": "Questão 27: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-28",
+            "statement": "Questão 28: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-29",
+            "statement": "Questão 29: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-30",
+            "statement": "Questão 30: Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Tempo de referência: 100 minutos. Responda às questões nesta tentativa. Nas objetivas, você pode marcar Deixar esta questão em branco. A correção aparece somente depois de encerrar o simulado inteiro. O tempo é uma orientação de aplicação; não há encerramento automático pelo relógio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Canguru C · 9º ano",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 100,
+            "prerequisites": [],
+            "supports": [
+              "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 33 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "398"
+                        },
+                        {
+                          "id": "b",
+                          "label": "394"
+                        },
+                        {
+                          "id": "c",
+                          "label": "395"
+                        },
+                        {
+                          "id": "d",
+                          "label": "396"
+                        },
+                        {
+                          "id": "e",
+                          "label": "397"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+33=5N/6. A diferença é N/12=33; N=396.",
+                        "b": "Se N é o inicial, 3N/4+33=5N/6. A diferença é N/12=33; N=396.",
+                        "c": "Se N é o inicial, 3N/4+33=5N/6. A diferença é N/12=33; N=396.",
+                        "d": "Se N é o inicial, 3N/4+33=5N/6. A diferença é N/12=33; N=396.",
+                        "e": "Se N é o inicial, 3N/4+33=5N/6. A diferença é N/12=33; N=396.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+33=5N/6. A diferença é N/12=33; N=396."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+33=5N/6. A diferença é N/12=33; N=396."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "mo:fracoes:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para cada 5 peças claras há 4 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+                        "b": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+                        "c": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+                        "d": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+                        "e": "Dobrar uma quantidade exige dobrar a outra para conservar a razão.",
+                        "blank": "Questão deixada em branco: zero ponto. Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      },
+                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "proporcao",
+                  "problemFamilyKey": "mo:proporcao:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dividindo 21 por 4, qual é o resto?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1"
+                        },
+                        {
+                          "id": "d",
+                          "label": "0"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "21=4×5+1; 1 é menor que 4.",
+                        "b": "21=4×5+1; 1 é menor que 4.",
+                        "c": "21=4×5+1; 1 é menor que 4.",
+                        "d": "21=4×5+1; 1 é menor que 4.",
+                        "e": "21=4×5+1; 1 é menor que 4.",
+                        "blank": "Questão deixada em branco: zero ponto. 21=4×5+1; 1 é menor que 4."
+                      },
+                      "explanation": "21=4×5+1; 1 é menor que 4."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Resolva 3x+5=17.",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "3x=12; x=4. Conferir na equação inicial.",
+                        "b": "3x=12; x=4. Conferir na equação inicial.",
+                        "c": "3x=12; x=4. Conferir na equação inicial.",
+                        "d": "3x=12; x=4. Conferir na equação inicial.",
+                        "e": "3x=12; x=4. Conferir na equação inicial.",
+                        "blank": "Questão deixada em branco: zero ponto. 3x=12; x=4. Conferir na equação inicial."
+                      },
+                      "explanation": "3x=12; x=4. Conferir na equação inicial."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "equacao",
+                  "problemFamilyKey": "mo:equacao:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 112 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "potencias",
+                  "problemFamilyKey": "mo:potencias:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem perímetro 58 cm. Seu comprimento é 11 cm maior que a largura. Qual é sua área?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "178"
+                        },
+                        {
+                          "id": "b",
+                          "label": "180"
+                        },
+                        {
+                          "id": "c",
+                          "label": "179"
+                        },
+                        {
+                          "id": "d",
+                          "label": "181"
+                        },
+                        {
+                          "id": "e",
+                          "label": "182"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Soma dos lados=29. Com diferença 11, a largura é 9, o comprimento 20; área=180.",
+                        "b": "Soma dos lados=29. Com diferença 11, a largura é 9, o comprimento 20; área=180.",
+                        "c": "Soma dos lados=29. Com diferença 11, a largura é 9, o comprimento 20; área=180.",
+                        "d": "Soma dos lados=29. Com diferença 11, a largura é 9, o comprimento 20; área=180.",
+                        "e": "Soma dos lados=29. Com diferença 11, a largura é 9, o comprimento 20; área=180.",
+                        "blank": "Questão deixada em branco: zero ponto. Soma dos lados=29. Com diferença 11, a largura é 9, o comprimento 20; área=180."
+                      },
+                      "explanation": "Soma dos lados=29. Com diferença 11, a largura é 9, o comprimento 20; área=180."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "angulos",
+                  "problemFamilyKey": "mo:angulos:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um círculo tem raio 14. Retira-se dele um círculo interno de raio 7. Qual é a área restante dividida por π?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "147"
+                        },
+                        {
+                          "id": "b",
+                          "label": "146"
+                        },
+                        {
+                          "id": "c",
+                          "label": "149"
+                        },
+                        {
+                          "id": "d",
+                          "label": "145"
+                        },
+                        {
+                          "id": "e",
+                          "label": "148"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Área restante=π(14)²−π(7)²=147π.",
+                        "b": "Área restante=π(14)²−π(7)²=147π.",
+                        "c": "Área restante=π(14)²−π(7)²=147π.",
+                        "d": "Área restante=π(14)²−π(7)²=147π.",
+                        "e": "Área restante=π(14)²−π(7)²=147π.",
+                        "blank": "Questão deixada em branco: zero ponto. Área restante=π(14)²−π(7)²=147π."
+                      },
+                      "explanation": "Área restante=π(14)²−π(7)²=147π."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "circulo",
+                  "problemFamilyKey": "mo:circulo:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem lados 21 e 28. Uma cópia semelhante tem diagonal 70. Qual é a área da cópia?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2352"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2353"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2354"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2350"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2351"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "A diagonal original é 35; o fator linear é dois. Área original=588; a cópia tem área quatro vezes maior: 2352.",
+                        "b": "A diagonal original é 35; o fator linear é dois. Área original=588; a cópia tem área quatro vezes maior: 2352.",
+                        "c": "A diagonal original é 35; o fator linear é dois. Área original=588; a cópia tem área quatro vezes maior: 2352.",
+                        "d": "A diagonal original é 35; o fator linear é dois. Área original=588; a cópia tem área quatro vezes maior: 2352.",
+                        "e": "A diagonal original é 35; o fator linear é dois. Área original=588; a cópia tem área quatro vezes maior: 2352.",
+                        "blank": "Questão deixada em branco: zero ponto. A diagonal original é 35; o fator linear é dois. Área original=588; a cópia tem área quatro vezes maior: 2352."
+                      },
+                      "explanation": "A diagonal original é 35; o fator linear é dois. Área original=588; a cópia tem área quatro vezes maior: 2352."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "coordenadas",
+                  "problemFamilyKey": "mo:coordenadas:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 2 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Para cada símbolo há 3 molduras; 2×3=6.",
+                        "b": "Para cada símbolo há 3 molduras; 2×3=6.",
+                        "c": "Para cada símbolo há 3 molduras; 2×3=6.",
+                        "d": "Para cada símbolo há 3 molduras; 2×3=6.",
+                        "e": "Para cada símbolo há 3 molduras; 2×3=6.",
+                        "blank": "Questão deixada em branco: zero ponto. Para cada símbolo há 3 molduras; 2×3=6."
+                      },
+                      "explanation": "Para cada símbolo há 3 molduras; 2×3=6."
+                    },
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe e mostre sua ideia",
+                      "description": "Há 2 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [170, 80],
+                          "width": 60,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [230, 80],
+                          "width": 60,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 80],
+                          "width": 60,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [170, 140],
+                          "width": 60,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [230, 140],
+                          "width": 60,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 140],
+                          "width": 60,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [100, 400],
+                          "text": "Uma possibilidade por casa. Confira as regras.",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma tabela tem frequências 2, 3 e 3 em categorias exclusivas. Qual é o total?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Somando as três frequências: 8.",
+                        "b": "Somando as três frequências: 8.",
+                        "c": "Somando as três frequências: 8.",
+                        "d": "Somando as três frequências: 8.",
+                        "e": "Somando as três frequências: 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Somando as três frequências: 8."
+                      },
+                      "explanation": "Somando as três frequências: 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:dados:basic",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 36 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "430"
+                        },
+                        {
+                          "id": "b",
+                          "label": "431"
+                        },
+                        {
+                          "id": "c",
+                          "label": "434"
+                        },
+                        {
+                          "id": "d",
+                          "label": "432"
+                        },
+                        {
+                          "id": "e",
+                          "label": "433"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+36=5N/6. A diferença é N/12=36; N=432.",
+                        "b": "Se N é o inicial, 3N/4+36=5N/6. A diferença é N/12=36; N=432.",
+                        "c": "Se N é o inicial, 3N/4+36=5N/6. A diferença é N/12=36; N=432.",
+                        "d": "Se N é o inicial, 3N/4+36=5N/6. A diferença é N/12=36; N=432.",
+                        "e": "Se N é o inicial, 3N/4+36=5N/6. A diferença é N/12=36; N=432.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+36=5N/6. A diferença é N/12=36; N=432."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+36=5N/6. A diferença é N/12=36; N=432."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "mo:fracoes:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 39 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "466"
+                        },
+                        {
+                          "id": "b",
+                          "label": "467"
+                        },
+                        {
+                          "id": "c",
+                          "label": "470"
+                        },
+                        {
+                          "id": "d",
+                          "label": "469"
+                        },
+                        {
+                          "id": "e",
+                          "label": "468"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+39=5N/6. A diferença é N/12=39; N=468.",
+                        "b": "Se N é o inicial, 3N/4+39=5N/6. A diferença é N/12=39; N=468.",
+                        "c": "Se N é o inicial, 3N/4+39=5N/6. A diferença é N/12=39; N=468.",
+                        "d": "Se N é o inicial, 3N/4+39=5N/6. A diferença é N/12=39; N=468.",
+                        "e": "Se N é o inicial, 3N/4+39=5N/6. A diferença é N/12=39; N=468.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+39=5N/6. A diferença é N/12=39; N=468."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+39=5N/6. A diferença é N/12=39; N=468."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "proporcao",
+                  "problemFamilyKey": "mo:proporcao:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 113 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para x real, qual é o menor valor de x²−16x+66?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "0"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Complete o quadrado: (x−8)²+2. O quadrado é não negativo e zera em x=8; mínimo 2.",
+                        "b": "Complete o quadrado: (x−8)²+2. O quadrado é não negativo e zera em x=8; mínimo 2.",
+                        "c": "Complete o quadrado: (x−8)²+2. O quadrado é não negativo e zera em x=8; mínimo 2.",
+                        "d": "Complete o quadrado: (x−8)²+2. O quadrado é não negativo e zera em x=8; mínimo 2.",
+                        "e": "Complete o quadrado: (x−8)²+2. O quadrado é não negativo e zera em x=8; mínimo 2.",
+                        "blank": "Questão deixada em branco: zero ponto. Complete o quadrado: (x−8)²+2. O quadrado é não negativo e zera em x=8; mínimo 2."
+                      },
+                      "explanation": "Complete o quadrado: (x−8)²+2. O quadrado é não negativo e zera em x=8; mínimo 2."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "equacao",
+                  "problemFamilyKey": "mo:equacao:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 114 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "potencias",
+                  "problemFamilyKey": "mo:potencias:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem perímetro 64 cm. Seu comprimento é 12 cm maior que a largura. Qual é sua área?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "222"
+                        },
+                        {
+                          "id": "b",
+                          "label": "219"
+                        },
+                        {
+                          "id": "c",
+                          "label": "221"
+                        },
+                        {
+                          "id": "d",
+                          "label": "220"
+                        },
+                        {
+                          "id": "e",
+                          "label": "218"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Soma dos lados=32. Com diferença 12, a largura é 10, o comprimento 22; área=220.",
+                        "b": "Soma dos lados=32. Com diferença 12, a largura é 10, o comprimento 22; área=220.",
+                        "c": "Soma dos lados=32. Com diferença 12, a largura é 10, o comprimento 22; área=220.",
+                        "d": "Soma dos lados=32. Com diferença 12, a largura é 10, o comprimento 22; área=220.",
+                        "e": "Soma dos lados=32. Com diferença 12, a largura é 10, o comprimento 22; área=220.",
+                        "blank": "Questão deixada em branco: zero ponto. Soma dos lados=32. Com diferença 12, a largura é 10, o comprimento 22; área=220."
+                      },
+                      "explanation": "Soma dos lados=32. Com diferença 12, a largura é 10, o comprimento 22; área=220."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "angulos",
+                  "problemFamilyKey": "mo:angulos:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um círculo tem raio 16. Retira-se dele um círculo interno de raio 8. Qual é a área restante dividida por π?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "193"
+                        },
+                        {
+                          "id": "b",
+                          "label": "194"
+                        },
+                        {
+                          "id": "c",
+                          "label": "192"
+                        },
+                        {
+                          "id": "d",
+                          "label": "191"
+                        },
+                        {
+                          "id": "e",
+                          "label": "190"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "a": "Área restante=π(16)²−π(8)²=192π.",
+                        "b": "Área restante=π(16)²−π(8)²=192π.",
+                        "c": "Área restante=π(16)²−π(8)²=192π.",
+                        "d": "Área restante=π(16)²−π(8)²=192π.",
+                        "e": "Área restante=π(16)²−π(8)²=192π.",
+                        "blank": "Questão deixada em branco: zero ponto. Área restante=π(16)²−π(8)²=192π."
+                      },
+                      "explanation": "Área restante=π(16)²−π(8)²=192π."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "circulo",
+                  "problemFamilyKey": "mo:circulo:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem lados 24 e 32. Uma cópia semelhante tem diagonal 80. Qual é a área da cópia?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3070"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3071"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3073"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3072"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3074"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "A diagonal original é 40; o fator linear é dois. Área original=768; a cópia tem área quatro vezes maior: 3072.",
+                        "b": "A diagonal original é 40; o fator linear é dois. Área original=768; a cópia tem área quatro vezes maior: 3072.",
+                        "c": "A diagonal original é 40; o fator linear é dois. Área original=768; a cópia tem área quatro vezes maior: 3072.",
+                        "d": "A diagonal original é 40; o fator linear é dois. Área original=768; a cópia tem área quatro vezes maior: 3072.",
+                        "e": "A diagonal original é 40; o fator linear é dois. Área original=768; a cópia tem área quatro vezes maior: 3072.",
+                        "blank": "Questão deixada em branco: zero ponto. A diagonal original é 40; o fator linear é dois. Área original=768; a cópia tem área quatro vezes maior: 3072."
+                      },
+                      "explanation": "A diagonal original é 40; o fator linear é dois. Área original=768; a cópia tem área quatro vezes maior: 3072."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "coordenadas",
+                  "problemFamilyKey": "mo:coordenadas:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 38 pessoas, 20 usam A e 26 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "12"
+                        },
+                        {
+                          "id": "b",
+                          "label": "13"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14"
+                        },
+                        {
+                          "id": "e",
+                          "label": "11"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 34. Interseção=20+26−34=12.",
+                        "b": "A união tem 34. Interseção=20+26−34=12.",
+                        "c": "A união tem 34. Interseção=20+26−34=12.",
+                        "d": "A união tem 34. Interseção=20+26−34=12.",
+                        "e": "A união tem 34. Interseção=20+26−34=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 34. Interseção=20+26−34=12."
+                      },
+                      "explanation": "A união tem 34. Interseção=20+26−34=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 39 pessoas, 20 usam A e 27 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "12"
+                        },
+                        {
+                          "id": "b",
+                          "label": "11"
+                        },
+                        {
+                          "id": "c",
+                          "label": "13"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 35. Interseção=20+27−35=12.",
+                        "b": "A união tem 35. Interseção=20+27−35=12.",
+                        "c": "A união tem 35. Interseção=20+27−35=12.",
+                        "d": "A união tem 35. Interseção=20+27−35=12.",
+                        "e": "A união tem 35. Interseção=20+27−35=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 35. Interseção=20+27−35=12."
+                      },
+                      "explanation": "A união tem 35. Interseção=20+27−35=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:dados:intermediate",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              },
+              {
+                "key": "questao-21",
+                "title": "Questão 21",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 15 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "181"
+                        },
+                        {
+                          "id": "b",
+                          "label": "182"
+                        },
+                        {
+                          "id": "c",
+                          "label": "178"
+                        },
+                        {
+                          "id": "d",
+                          "label": "179"
+                        },
+                        {
+                          "id": "e",
+                          "label": "180"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+15=5N/6. A diferença é N/12=15; N=180.",
+                        "b": "Se N é o inicial, 3N/4+15=5N/6. A diferença é N/12=15; N=180.",
+                        "c": "Se N é o inicial, 3N/4+15=5N/6. A diferença é N/12=15; N=180.",
+                        "d": "Se N é o inicial, 3N/4+15=5N/6. A diferença é N/12=15; N=180.",
+                        "e": "Se N é o inicial, 3N/4+15=5N/6. A diferença é N/12=15; N=180.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+15=5N/6. A diferença é N/12=15; N=180."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+15=5N/6. A diferença é N/12=15; N=180."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "fracoes",
+                  "problemFamilyKey": "mo:fracoes:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.21"
+                },
+                "criterionKeys": ["questao-21"],
+                "assets": []
+              },
+              {
+                "key": "questao-22",
+                "title": "Questão 22",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma coleção perde um quarto das peças. Depois recebe 18 peças e fica com cinco sextos do total inicial. Quantas peças tinha no início?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "214"
+                        },
+                        {
+                          "id": "b",
+                          "label": "218"
+                        },
+                        {
+                          "id": "c",
+                          "label": "217"
+                        },
+                        {
+                          "id": "d",
+                          "label": "216"
+                        },
+                        {
+                          "id": "e",
+                          "label": "215"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Se N é o inicial, 3N/4+18=5N/6. A diferença é N/12=18; N=216.",
+                        "b": "Se N é o inicial, 3N/4+18=5N/6. A diferença é N/12=18; N=216.",
+                        "c": "Se N é o inicial, 3N/4+18=5N/6. A diferença é N/12=18; N=216.",
+                        "d": "Se N é o inicial, 3N/4+18=5N/6. A diferença é N/12=18; N=216.",
+                        "e": "Se N é o inicial, 3N/4+18=5N/6. A diferença é N/12=18; N=216.",
+                        "blank": "Questão deixada em branco: zero ponto. Se N é o inicial, 3N/4+18=5N/6. A diferença é N/12=18; N=216."
+                      },
+                      "explanation": "Se N é o inicial, 3N/4+18=5N/6. A diferença é N/12=18; N=216."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "proporcao",
+                  "problemFamilyKey": "mo:proporcao:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.22"
+                },
+                "criterionKeys": ["questao-22"],
+                "assets": []
+              },
+              {
+                "key": "questao-23",
+                "title": "Questão 23",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 106 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97. Total 7."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "divisibilidade",
+                  "problemFamilyKey": "mo:divisibilidade:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.23"
+                },
+                "criterionKeys": ["questao-23"],
+                "assets": []
+              },
+              {
+                "key": "questao-24",
+                "title": "Questão 24",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para x real, qual é o menor valor de x²−8x+18?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "0"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "a": "Complete o quadrado: (x−4)²+2. O quadrado é não negativo e zera em x=4; mínimo 2.",
+                        "b": "Complete o quadrado: (x−4)²+2. O quadrado é não negativo e zera em x=4; mínimo 2.",
+                        "c": "Complete o quadrado: (x−4)²+2. O quadrado é não negativo e zera em x=4; mínimo 2.",
+                        "d": "Complete o quadrado: (x−4)²+2. O quadrado é não negativo e zera em x=4; mínimo 2.",
+                        "e": "Complete o quadrado: (x−4)²+2. O quadrado é não negativo e zera em x=4; mínimo 2.",
+                        "blank": "Questão deixada em branco: zero ponto. Complete o quadrado: (x−4)²+2. O quadrado é não negativo e zera em x=4; mínimo 2."
+                      },
+                      "explanation": "Complete o quadrado: (x−4)²+2. O quadrado é não negativo e zera em x=4; mínimo 2."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "equacao",
+                  "problemFamilyKey": "mo:equacao:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.24"
+                },
+                "criterionKeys": ["questao-24"],
+                "assets": []
+              },
+              {
+                "key": "questao-25",
+                "title": "Questão 25",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos inteiros positivos menores que 115 deixam resto 1 por 3 e resto 2 por 5?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "b": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "c": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "d": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "e": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8.",
+                        "blank": "Questão deixada em branco: zero ponto. Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                      },
+                      "explanation": "Os números são da forma 15k+7; no intervalo, são 7, 22, 37, 52, 67, 82, 97, 112. Total 8."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "potencias",
+                  "problemFamilyKey": "mo:potencias:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.25"
+                },
+                "criterionKeys": ["questao-25"],
+                "assets": []
+              },
+              {
+                "key": "questao-26",
+                "title": "Questão 26",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem perímetro 34 cm. Seu comprimento é 7 cm maior que a largura. Qual é sua área?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "62"
+                        },
+                        {
+                          "id": "b",
+                          "label": "59"
+                        },
+                        {
+                          "id": "c",
+                          "label": "61"
+                        },
+                        {
+                          "id": "d",
+                          "label": "60"
+                        },
+                        {
+                          "id": "e",
+                          "label": "58"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "a": "Soma dos lados=17. Com diferença 7, a largura é 5, o comprimento 12; área=60.",
+                        "b": "Soma dos lados=17. Com diferença 7, a largura é 5, o comprimento 12; área=60.",
+                        "c": "Soma dos lados=17. Com diferença 7, a largura é 5, o comprimento 12; área=60.",
+                        "d": "Soma dos lados=17. Com diferença 7, a largura é 5, o comprimento 12; área=60.",
+                        "e": "Soma dos lados=17. Com diferença 7, a largura é 5, o comprimento 12; área=60.",
+                        "blank": "Questão deixada em branco: zero ponto. Soma dos lados=17. Com diferença 7, a largura é 5, o comprimento 12; área=60."
+                      },
+                      "explanation": "Soma dos lados=17. Com diferença 7, a largura é 5, o comprimento 12; área=60."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "angulos",
+                  "problemFamilyKey": "mo:angulos:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.26"
+                },
+                "criterionKeys": ["questao-26"],
+                "assets": []
+              },
+              {
+                "key": "questao-27",
+                "title": "Questão 27",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um círculo tem raio 6. Retira-se dele um círculo interno de raio 3. Qual é a área restante dividida por π?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "25"
+                        },
+                        {
+                          "id": "b",
+                          "label": "26"
+                        },
+                        {
+                          "id": "c",
+                          "label": "29"
+                        },
+                        {
+                          "id": "d",
+                          "label": "28"
+                        },
+                        {
+                          "id": "e",
+                          "label": "27"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "a": "Área restante=π(6)²−π(3)²=27π.",
+                        "b": "Área restante=π(6)²−π(3)²=27π.",
+                        "c": "Área restante=π(6)²−π(3)²=27π.",
+                        "d": "Área restante=π(6)²−π(3)²=27π.",
+                        "e": "Área restante=π(6)²−π(3)²=27π.",
+                        "blank": "Questão deixada em branco: zero ponto. Área restante=π(6)²−π(3)²=27π."
+                      },
+                      "explanation": "Área restante=π(6)²−π(3)²=27π."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "circulo",
+                  "problemFamilyKey": "mo:circulo:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.27"
+                },
+                "criterionKeys": ["questao-27"],
+                "assets": []
+              },
+              {
+                "key": "questao-28",
+                "title": "Questão 28",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo tem lados 9 e 12. Uma cópia semelhante tem diagonal 30. Qual é a área da cópia?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "431"
+                        },
+                        {
+                          "id": "b",
+                          "label": "432"
+                        },
+                        {
+                          "id": "c",
+                          "label": "434"
+                        },
+                        {
+                          "id": "d",
+                          "label": "433"
+                        },
+                        {
+                          "id": "e",
+                          "label": "430"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "A diagonal original é 15; o fator linear é dois. Área original=108; a cópia tem área quatro vezes maior: 432.",
+                        "b": "A diagonal original é 15; o fator linear é dois. Área original=108; a cópia tem área quatro vezes maior: 432.",
+                        "c": "A diagonal original é 15; o fator linear é dois. Área original=108; a cópia tem área quatro vezes maior: 432.",
+                        "d": "A diagonal original é 15; o fator linear é dois. Área original=108; a cópia tem área quatro vezes maior: 432.",
+                        "e": "A diagonal original é 15; o fator linear é dois. Área original=108; a cópia tem área quatro vezes maior: 432.",
+                        "blank": "Questão deixada em branco: zero ponto. A diagonal original é 15; o fator linear é dois. Área original=108; a cópia tem área quatro vezes maior: 432."
+                      },
+                      "explanation": "A diagonal original é 15; o fator linear é dois. Área original=108; a cópia tem área quatro vezes maior: 432."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "coordenadas",
+                  "problemFamilyKey": "mo:coordenadas:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.28"
+                },
+                "criterionKeys": ["questao-28"],
+                "assets": []
+              },
+              {
+                "key": "questao-29",
+                "title": "Questão 29",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 36 pessoas, 20 usam A e 24 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "13"
+                        },
+                        {
+                          "id": "e",
+                          "label": "11"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 32. Interseção=20+24−32=12.",
+                        "b": "A união tem 32. Interseção=20+24−32=12.",
+                        "c": "A união tem 32. Interseção=20+24−32=12.",
+                        "d": "A união tem 32. Interseção=20+24−32=12.",
+                        "e": "A união tem 32. Interseção=20+24−32=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 32. Interseção=20+24−32=12."
+                      },
+                      "explanation": "A união tem 32. Interseção=20+24−32=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "contagem",
+                  "problemFamilyKey": "mo:contagem:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.29"
+                },
+                "criterionKeys": ["questao-29"],
+                "assets": []
+              },
+              {
+                "key": "questao-30",
+                "title": "Questão 30",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num grupo de 40 pessoas, 20 usam A e 28 usam B. Exatamente quatro não usam nenhum. Quantas usam ambos?",
+                    "hints": [
+                      "Represente as quantidades e identifique a pergunta.",
+                      "Procure a relação que permanece ou organize os casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "11"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "a": "A união tem 36. Interseção=20+28−36=12.",
+                        "b": "A união tem 36. Interseção=20+28−36=12.",
+                        "c": "A união tem 36. Interseção=20+28−36=12.",
+                        "d": "A união tem 36. Interseção=20+28−36=12.",
+                        "e": "A união tem 36. Interseção=20+28−36=12.",
+                        "blank": "Questão deixada em branco: zero ponto. A união tem 36. Interseção=20+28−36=12."
+                      },
+                      "explanation": "A união tem 36. Interseção=20+28−36=12."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "dados",
+                  "problemFamilyKey": "mo:dados:advanced",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.30"
+                },
+                "criterionKeys": ["questao-30"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-fracoes-decimais",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Fracoes",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.canguru-c",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "fracoes",
+            "proporcao",
+            "divisibilidade",
+            "equacao",
+            "potencias",
+            "angulos",
+            "circulo",
+            "coordenadas",
+            "contagem",
+            "dados"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

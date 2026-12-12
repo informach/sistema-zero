@@ -1,0 +1,2020 @@
+[
+  {
+    "id": "resolucoes-p0001",
+    "title": "No computador, você investiga",
+    "kicker": "Apoio opcional · Consulte ou imprima",
+    "opening": false,
+    "items": [
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/01-um-a-um.png",
+        "height": 346.65625
+      },
+      {
+        "kind": "text",
+        "text": "Abra o desafio no computador. Use este caderno quando quiser relembrar ou praticar no papel.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "PARA CONFERIR\n\nConsulte as resoluções depois de tentar. A resposta comentada ajuda a rever o raciocínio; as justificativas abertas precisam de leitura da rubrica.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0002",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 1 a 1 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 01",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Coloque 3 peças em fila e conte uma por vez. Quantas peças há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCada peça é contada uma vez; o último número é 3.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0003",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 2 a 2 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 02",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.basic.2-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Coloque 4 peças em fila e conte uma por vez. Quantas peças há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCada peça é contada uma vez; o último número é 4.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0004",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 3 a 3 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 03",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.basic.3-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Coloque 5 peças em fila e conte uma por vez. Quantas peças há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCada peça é contada uma vez; o último número é 5.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0005",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 4 a 4 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 04",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.basic.4-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Coloque 6 peças em fila e conte uma por vez. Quantas peças há?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nCada peça é contada uma vez; o último número é 6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0006",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 5 a 5 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 05",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Há 3 peças. Chegam mais 2. Quantas ficam?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n3+2=5. Mostre as duas peças novas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0007",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 6 a 6 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 06",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.basic.2-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Há 4 peças. Chegam mais 2. Quantas ficam?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n4+2=6. Mostre as duas peças novas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0008",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 7 a 7 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 07",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.basic.3-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Há 5 peças. Chegam mais 2. Quantas ficam?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n5+2=7. Mostre as duas peças novas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0009",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 8 a 8 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 08",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.basic.4-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Há 6 peças. Chegam mais 2. Quantas ficam?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n6+2=8. Mostre as duas peças novas.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0010",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 9 a 9 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 09",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-padrao.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "A regra é repetir sol, lua. Quantas posições tem o bloco que se repete?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nO bloco tem sol e lua: duas posições.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0011",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 10 a 10 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-forma.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Quantos lados retos tem um triângulo?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nUm triângulo é formado por três lados retos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0012",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 11 a 11 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-caminho.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma peça começa no lugar 1 de uma fila. Avança 3 espaços. Em que lugar chega?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA partida é o lugar 1; depois de 3 movimentos, chega a 4.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0013",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 12 a 12 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 12",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-caminho.basic.2-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma peça começa no lugar 1 de uma fila. Avança 4 espaços. Em que lugar chega?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA partida é o lugar 1; depois de 4 movimentos, chega a 5.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0014",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 13 a 13 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-caminho.basic.3-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA partida é o lugar 1; depois de 5 movimentos, chega a 6.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0015",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 14 a 14 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 14",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-caminho.basic.4-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma peça começa no lugar 1 de uma fila. Avança 6 espaços. Em que lugar chega?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA partida é o lugar 1; depois de 6 movimentos, chega a 7.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0016",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 15 a 15 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-medida.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita cobre 3 blocos iguais e outra cobre 5. Quantos blocos a segunda cobre a mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n5−3=2, usando a mesma unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0017",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 16 a 16 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 16",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-medida.basic.2-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita cobre 4 blocos iguais e outra cobre 6. Quantos blocos a segunda cobre a mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n6−4=2, usando a mesma unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0018",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 17 a 17 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 17",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-medida.basic.3-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita cobre 5 blocos iguais e outra cobre 7. Quantos blocos a segunda cobre a mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n7−5=2, usando a mesma unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0019",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 18 a 18 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 18",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-medida.basic.4-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita cobre 6 blocos iguais e outra cobre 8. Quantos blocos a segunda cobre a mais?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n8−6=2, usando a mesma unidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0020",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 19 a 19 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 19",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-pistas.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Entre círculo, quadrado e triângulo, escolha uma figura com três lados retos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTriângulo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Identifica três lados retos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0021",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 20 a 20 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 20",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-chance.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma caixa tem somente três peças com estrela. Tirar uma peça com lua é certo, possível ou impossível?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nImpossível, pois nenhuma peça tem lua.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Relaciona a conclusão ao conteúdo da caixa.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0022",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 21 a 21 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 21",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-tempo.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Mostre o que vem primeiro: a semente ou o broto?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nA semente vem antes do broto no crescimento mostrado.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Ordena os dois estados.; Aponta uma mudança que sustenta a ordem.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0023",
+    "title": "Básico · Resoluções",
+    "kicker": "Faísca · Questões 22 a 22 · basic",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Básico · Desafio 22",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-montagem.basic.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Junte as duas peças para cobrir o quadrado. Confira os buracos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAs duas peças com dois quadradinhos formam o quadrado de quatro quadradinhos, sem buracos nem sobreposição.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Usa as duas peças.; Confere o interior e a borda.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0024",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 1 a 1 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 01",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.intermediate.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Você tem 3 peças. Espalhe-as sem colocar nem tirar nenhuma. Quantas peças há agora?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMudar a posição não muda a quantidade de peças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0025",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 2 a 2 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 02",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.intermediate.2-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Você tem 4 peças. Espalhe-as sem colocar nem tirar nenhuma. Quantas peças há agora?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMudar a posição não muda a quantidade de peças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0026",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 3 a 3 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 03",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.intermediate.3-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Você tem 5 peças. Espalhe-as sem colocar nem tirar nenhuma. Quantas peças há agora?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMudar a posição não muda a quantidade de peças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0027",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 4 a 4 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 04",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.intermediate.4-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Você tem 6 peças. Espalhe-as sem colocar nem tirar nenhuma. Quantas peças há agora?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nMudar a posição não muda a quantidade de peças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0028",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 5 a 5 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 05",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.intermediate.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Há 6 peças. Saem 2 e chega 1. Quantas ficam?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n6−2+1=5. Acompanhe cada mudança.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0029",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 6 a 6 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 06",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.intermediate.2-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Há 7 peças. Saem 2 e chega 1. Quantas ficam?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n7−2+1=6. Acompanhe cada mudança.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0030",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 7 a 7 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 07",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.intermediate.3-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Há 8 peças. Saem 2 e chega 1. Quantas ficam?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n8−2+1=7. Acompanhe cada mudança.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0031",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 8 a 8 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 08",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.intermediate.4-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Há 9 peças. Saem 2 e chega 1. Quantas ficam?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\n9−2+1=8. Acompanhe cada mudança.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0032",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 9 a 9 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 09",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-padrao.intermediate.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "A regra é repetir sol, lua, lua. Qual figura fica na posição 5? Mostre o bloco.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nlua",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mantém a regra declarada.; Conta posições sem pular o primeiro termo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0033",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 10 a 10 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-padrao.intermediate.2-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "A regra é repetir sol, lua, lua. Qual figura fica na posição 6? Mostre o bloco.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nlua",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mantém a regra declarada.; Conta posições sem pular o primeiro termo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0034",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 11 a 11 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-padrao.intermediate.3-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "A regra é repetir sol, lua, lua. Qual figura fica na posição 7? Mostre o bloco.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nsol",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mantém a regra declarada.; Conta posições sem pular o primeiro termo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0035",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 12 a 12 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 12",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-padrao.intermediate.4-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "A regra é repetir sol, lua, lua. Qual figura fica na posição 8? Mostre o bloco.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nlua",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mantém a regra declarada.; Conta posições sem pular o primeiro termo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0036",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 13 a 13 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-forma.intermediate.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Gire um quadrado. Quantos lados ele tem depois do giro?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nO giro muda a posição e conserva os quatro lados.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0037",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 14 a 14 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 14",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-caminho.intermediate.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma peça avança três espaços e volta um, na mesma fila. Quantos espaços à frente da partida termina?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTrês para a frente e um para trás deixam avanço de dois.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0038",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 15 a 15 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-medida.intermediate.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma fita cobre seis blocos pequenos. Cada bloco grande ocupa o mesmo que dois pequenos. Quantos grandes cobrem a fita?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAgrupar os seis pequenos em pares produz três grandes.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0039",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 16 a 16 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 16",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-pistas.intermediate.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma peça deve ter quatro lados e todos do mesmo tamanho. Entre um círculo, um quadrado e um retângulo de lados 2 e 4, qual serve?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nQuadrado; satisfaz as duas condições.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Verifica quatro lados.; Verifica igualdade dos lados.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0040",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 17 a 17 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 17",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-chance.intermediate.1-resolucao.png",
+        "height": 353
+      },
+      {
+        "kind": "text",
+        "text": "Uma caixa tem duas peças com estrela e uma com lua. Sair estrela é certo ou apenas possível?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nÉ possível, mas não é certo: também pode sair lua.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Reconhece a possibilidade.; Mostra um resultado que impede a certeza.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0041",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 18 a 18 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 18",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-tempo.intermediate.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Coloque em ordem: planta maior, semente, broto. Mostre o que mudou.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nSemente, broto, planta maior. O crescimento relaciona as três imagens.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Ordena três estados.; Mostra uma transformação.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0042",
+    "title": "Intermediário · Resoluções",
+    "kicker": "Faísca · Questões 19 a 19 · intermediate",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Intermediário · Desafio 19",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-montagem.intermediate.1-resolucao.png",
+        "height": 380
+      },
+      {
+        "kind": "text",
+        "text": "Uma peça não encaixou. Gire e teste. O que mudou?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nO giro muda a posição das partes e pode permitir um encaixe. O tamanho e a forma da peça permanecem.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Testa outra orientação.; Confere o encaixe sem alterar a peça.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0043",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 1 a 1 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 01",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.advanced.1-resolucao.png",
+        "height": 353
+      },
+      {
+        "kind": "text",
+        "text": "Monte dois grupos com 3 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nFormar 3 pares, um objeto de cada grupo, sem sobrar peças.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Faz correspondência um a um.; Mostra que não sobrou objeto.; Mantém a quantidade ao mudar a disposição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0044",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 2 a 2 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 02",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.advanced.2-resolucao.png",
+        "height": 353
+      },
+      {
+        "kind": "text",
+        "text": "Monte dois grupos com 4 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nFormar 4 pares, um objeto de cada grupo, sem sobrar peças.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Faz correspondência um a um.; Mostra que não sobrou objeto.; Mantém a quantidade ao mudar a disposição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0045",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 3 a 3 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 03",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.advanced.3-resolucao.png",
+        "height": 353
+      },
+      {
+        "kind": "text",
+        "text": "Monte dois grupos com 5 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nFormar 5 pares, um objeto de cada grupo, sem sobrar peças.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Faz correspondência um a um.; Mostra que não sobrou objeto.; Mantém a quantidade ao mudar a disposição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0046",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 4 a 4 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 04",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-contar.advanced.4-resolucao.png",
+        "height": 353
+      },
+      {
+        "kind": "text",
+        "text": "Monte dois grupos com 6 peças cada, um em fila e outro espalhado. Mostre como conferir que são iguais, sem confiar no comprimento da fila.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nFormar 6 pares, um objeto de cada grupo, sem sobrar peças.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Faz correspondência um a um.; Mostra que não sobrou objeto.; Mantém a quantidade ao mudar a disposição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0047",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 5 a 5 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 05",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.advanced.1-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Há 5 peças em um grupo e 3 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTransferir uma peça: ambos ficam com 4. O grupo maior perde uma e o menor ganha uma.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mostra uma transferência.; Confere as duas quantidades.; Explica as duas mudanças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0048",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 6 a 6 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 06",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.advanced.2-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Há 6 peças em um grupo e 4 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTransferir uma peça: ambos ficam com 5. O grupo maior perde uma e o menor ganha uma.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mostra uma transferência.; Confere as duas quantidades.; Explica as duas mudanças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0049",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 7 a 7 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 07",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.advanced.3-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Há 7 peças em um grupo e 5 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTransferir uma peça: ambos ficam com 6. O grupo maior perde uma e o menor ganha uma.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mostra uma transferência.; Confere as duas quantidades.; Explica as duas mudanças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0050",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 8 a 8 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 08",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-operar.advanced.4-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Há 8 peças em um grupo e 6 em outro. Você pode transferir peças. Deixe os grupos iguais e mostre por que funciona.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nTransferir uma peça: ambos ficam com 7. O grupo maior perde uma e o menor ganha uma.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mostra uma transferência.; Confere as duas quantidades.; Explica as duas mudanças.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0051",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 9 a 9 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 09",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-padrao.advanced.1-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Crie um bloco com três posições e dois tipos de figura. Repita-o três vezes e esconda uma figura do meio. Mostre como a regra permite descobri-la.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPor exemplo, sol, lua, lua; três repetições mantêm o bloco. A figura escondida deve coincidir com a posição correspondente do bloco.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Define bloco de três posições.; Repete sem mudar a regra.; Justifica a figura escondida pela posição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0052",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 10 a 10 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 10",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-forma.advanced.1-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Um colega diz que um quadrado deixa de ser quadrado quando uma ponta fica para baixo. Mostre uma maneira de conferir a ideia.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nGirar uma peça quadrada e comparar seus lados e cantos; eles permanecem os mesmos.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Usa a mesma peça antes e depois.; Compara lados ou cantos.; Distingue forma de posição.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0053",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 11 a 11 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 11",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-caminho.advanced.1-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Crie dois caminhos diferentes para a mesma peça chegar ao mesmo destino numa malha pequena. Mostre o começo e o fim.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPor exemplo: direita e cima; ou cima e direita. Ambos chegam à casa diagonalmente vizinha.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Marca a mesma partida.; Mostra duas ordens diferentes de passos.; Confere o mesmo destino.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0054",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 12 a 12 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 12",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-medida.advanced.1-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Duas fitas parecem diferentes porque uma começa mais à frente. Como conferir qual é mais comprida?",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nAlinhar os começos e comparar as pontas, ou medir ambas com a mesma unidade.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Alinha o início ou escolhe a mesma unidade.; Não compara só a posição final.; Mostra uma conferência.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0055",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 13 a 13 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 13",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-pistas.advanced.1-resolucao.png",
+        "height": 353
+      },
+      {
+        "kind": "text",
+        "text": "A pista diz somente: a peça tem quatro lados. Há um quadrado e um retângulo de lados diferentes. Mostre se dá para escolher uma única peça.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. As duas respeitam a pista; falta uma informação para decidir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Apresenta as duas possibilidades.; Verifica a pista em ambas.; Reconhece que os dados não garantem unicidade.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0056",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 14 a 14 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 14",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-chance.advanced.1-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Monte duas caixas: em uma, sair estrela deve ser certo; na outra, deve ser possível, mas não certo. Mostre como conferir.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nPrimeira caixa só com estrelas; segunda com estrela e pelo menos um outro símbolo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Constrói uma situação de certeza.; Constrói uma de possibilidade sem certeza.; Explica a diferença usando os conteúdos.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0057",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 15 a 15 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 15",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-tempo.advanced.1-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Uma planta está maior em uma imagem. Só isso conta quantos dias passaram? Mostre o que falta saber.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nNão. As imagens mostram uma ordem de crescimento, mas não medem quantos dias decorreram. Faltam datas ou um registro de passagem do tempo.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Distingue ordem e duração.; Aponta um dado que ajudaria a medir o intervalo.",
+        "path": null,
+        "height": null
+      }
+    ]
+  },
+  {
+    "id": "resolucoes-p0058",
+    "title": "Avançado · Resoluções",
+    "kicker": "Faísca · Questões 16 a 16 · advanced",
+    "opening": false,
+    "items": [
+      {
+        "kind": "text",
+        "text": "Avançado · Desafio 16",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "image",
+        "text": "",
+        "path": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/ilustracoes/atividades/mo.faisca.f-montagem.advanced.1-resolucao.png",
+        "height": 331
+      },
+      {
+        "kind": "text",
+        "text": "Use quatro quadradinhos. Faça duas montagens com contornos diferentes. Mostre o que ficou igual.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Confira o raciocínio\n\nUm quadrado dois por dois e uma fila com quatro quadradinhos têm a mesma quantidade de unidades e contornos diferentes.",
+        "path": null,
+        "height": null
+      },
+      {
+        "kind": "text",
+        "text": "Observe: Mantém quatro unidades.; Constrói contornos diferentes.; Mostra a quantidade conservada.",
+        "path": null,
+        "height": null
+      }
+    ]
+  }
+]

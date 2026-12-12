@@ -1,0 +1,97 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-visionario",
+  "lessonSlug": "matematica-olimpica-visionario-28-estatistica",
+  "title": "Média, mediana e conclusões sustentadas pelos dados",
+  "blocks": [
+    {
+      "key": "video-28-ideia",
+      "plannedVideo": "Título: Média, mediana e conclusões sustentadas pelos dados\n\nFala integral e direção visual no roteiro 28-estatistica.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-28-aplicar",
+      "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 28-estatistica.roteiro.md, Parte 2."
+    },
+    {
+      "key": "verificacao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "As medidas são 6, 8 e 13. Qual é a mediana?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "11.0"
+              },
+              {
+                "id": "b",
+                "label": "12.0"
+              },
+              {
+                "id": "c",
+                "label": "8.0"
+              },
+              {
+                "id": "d",
+                "label": "9.0"
+              },
+              {
+                "id": "e",
+                "label": "10.0"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "Os valores estão em ordem; a mediana é o central."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "Média, mediana e conclusões sustentadas pelos dados",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-ideia"]
+      }
+    },
+    {
+      "key": "aplicar",
+      "title": "Um exemplo para conferir",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "explanation",
+      "blockKeys": ["video-28-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-28-aplicar"]
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "Uma resposta para conferir",
+      "objective": "Aplicar a ideia num caso novo.",
+      "intent": "explanation",
+      "blockKeys": ["verificacao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": []
+      }
+    }
+  ]
+}

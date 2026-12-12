@@ -1,0 +1,136 @@
+{
+  "version": 5,
+  "courseSlug": "matematica-olimpica-inventor",
+  "lessonSlug": "matematica-olimpica-inventor-09-padroes",
+  "title": "Do desenho à generalização",
+  "blocks": [
+    {
+      "key": "video-9-ideia",
+      "plannedVideo": "Título: A ideia que organiza a solução\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-9-ideia-1",
+      "plannedVideo": "Título: Descobrir e verificar uma regra\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-9-ideia-2",
+      "plannedVideo": "Título: Do desenho à generalização\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 3."
+    },
+    {
+      "key": "video-9-ideia-3",
+      "plannedVideo": "Título: Da repetição à regra\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 4."
+    },
+    {
+      "key": "video-9-ideia-4",
+      "plannedVideo": "Título: Posição e termo\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 5."
+    },
+    {
+      "key": "video-9-ideia-5",
+      "plannedVideo": "Título: Padrões de diferenças\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 6."
+    },
+    {
+      "key": "video-9-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 09-padroes.roteiro.md, Parte 7."
+    }
+  ],
+  "sections": [
+    {
+      "key": "ideia",
+      "title": "A ideia que organiza a solução",
+      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia"]
+      }
+    },
+    {
+      "key": "ideia-1",
+      "title": "Descobrir e verificar uma regra",
+      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia-1"]
+      }
+    },
+    {
+      "key": "ideia-2",
+      "title": "Do desenho à generalização",
+      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia-2"]
+      }
+    },
+    {
+      "key": "ideia-3",
+      "title": "Da repetição à regra",
+      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia-3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia-3"]
+      }
+    },
+    {
+      "key": "ideia-4",
+      "title": "Posição e termo",
+      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia-4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia-4"]
+      }
+    },
+    {
+      "key": "ideia-5",
+      "title": "Padrões de diferenças",
+      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-ideia-5"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-ideia-5"]
+      }
+    },
+    {
+      "key": "conferir",
+      "title": "Uma escolha sua",
+      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "intent": "explanation",
+      "blockKeys": ["video-9-conferir"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-9-conferir"]
+      }
+    }
+  ]
+}
