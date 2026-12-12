@@ -37,6 +37,7 @@ import { DrizzleFamilyDependencySourceReader } from '../../src/infrastructure/pe
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
+import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import { DrizzleProfileCapacityRepository } from '../../src/infrastructure/persistence/drizzle/profile-capacity.repository'
 import { readProfileLicenseEvidenceOn } from '../../src/infrastructure/persistence/drizzle/profile-license-evidence'
@@ -1067,7 +1068,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await withLearningStorageWrite(db(), creation.storage, clock, (tx, _identity, _at, budget) =>
         qualifyCreationSubjectGeneration(tx, creation, true, budget),
       )
-      const inspect = async () => {
+      const access = (operation: 'inspect' | 'reserve' = 'inspect') => {
         const source = capture(),
           reader = new DrizzleFreeToolAccessReader(db(), clock),
           service = new FreeToolAccessService({
@@ -1077,19 +1078,31 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             clock,
             shadow: { observeTools: () => {} },
           })
-        return service.inspect({
-          purpose: 'free_tool_access_v1',
-          actor: source.actor,
-          selection: {
-            resource: { kind: 'free_tool', tool: 'pinta' },
-            catalogAudience: 'adult',
-            operation: 'inspect',
+        return {
+          service,
+          request: {
+            purpose: 'free_tool_access_v1' as const,
+            actor: source.actor,
+            selection: {
+              resource: { kind: 'free_tool' as const, tool: 'pinta' as const },
+              catalogAudience: 'adult' as const,
+              operation,
+            },
           },
-        })
+        }
       }
-      expect((await inspect()).view.canReserve).toBe(true)
+      const currentAccess = access('reserve'),
+        authorized = await currentAccess.service.authorize(currentAccess.request),
+        accepted = authorized.creationContext('reserve')
+      expect(authorized.view.canReserve).toBe(true)
+      await withLearningStorageWrite(db(), accepted.storage, clock, (tx, _identity, _at, budget) =>
+        assertFreeToolReservationOn(tx, accepted, currentAccess.request.selection, budget),
+      )
       now = Date.parse(cutoff)
-      expect((await inspect()).view.canReserve).toBe(false)
+      const expiredAccess = access()
+      expect((await expiredAccess.service.inspect(expiredAccess.request)).view.canReserve).toBe(
+        false,
+      )
       expect((await allocation(allocationId))?.state).toBe('active')
     })
 

@@ -72,16 +72,33 @@ export async function readFreeToolAccessFactsOn(
   let grantIds: readonly string[] = []
   let adultFamilySources: readonly FamilyAdultSourceEvidence[] | undefined
   const byProfile = context.requiresProfileAllocation && !commercialExempt
-  if (byProfile && context.identity.kind === 'learner_profile') {
-    const coverage = await readProfileLicenseEvidenceOn(
-      tx,
-      { profileId: context.identity.profileId, resource: selection.resource, action: 'start' },
-      () => window.assertCurrent(),
-      budget,
-      lockLicenses,
-      context.familyDependency,
-    )
-    if (coverage.state === 'unavailable') throw new FreeToolAccessUnavailableError()
+  const byOwnedProfile = context.storage.kind === 'owned_learner_profile' && !commercialExempt
+  let profileUnavailable = false
+  if (
+    (byProfile || (byOwnedProfile && !licenseOwned)) &&
+    context.identity.kind === 'learner_profile'
+  ) {
+    const profileId = context.identity.profileId,
+      readCoverage = (lock: boolean) =>
+        readProfileLicenseEvidenceOn(
+          tx,
+          { profileId, resource: selection.resource, action: 'start' },
+          () => window.assertCurrent(),
+          budget,
+          lock,
+          context.familyDependency,
+        )
+    // Pick a positive funding path before taking its locks. A negative dependent path must not
+    // hold source locks while the independent adult-family path acquires a different source set.
+    let coverage = await readCoverage(lockLicenses && !byOwnedProfile)
+    if (byOwnedProfile && lockLicenses && coverage.state === 'covered') {
+      coverage = await readCoverage(true)
+      if (coverage.state !== 'covered') throw new FreeToolAccessUnavailableError()
+    }
+    if (coverage.state === 'unavailable') {
+      if (byProfile) throw new FreeToolAccessUnavailableError()
+      profileUnavailable = true
+    }
     licenseOwned = coverage.state === 'covered'
     if (coverage.state === 'covered') {
       grantIds = coverage.sourceGrantIds
@@ -115,6 +132,7 @@ export async function readFreeToolAccessFactsOn(
         coverage.validUntil === null ? null : new Date(coverage.validUntil).toISOString()
     }
   }
+  if (!licenseOwned && profileUnavailable) throw new FreeToolAccessUnavailableError()
   let dailyLimitReached = false
   if (context.identity.kind === 'learner_profile' && context.usesParentalControls) {
     await budget()
@@ -160,7 +178,7 @@ export async function readFreeToolAccessFactsOn(
     observationHash: sha256Hex(
       canonicalJson({
         source: byProfile ? 'free-tool-profile-allocation-v1' : 'free-tool-v1-observation',
-        ...(byProfile ? { grantIds } : {}),
+        ...(byProfile || byOwnedProfile ? { grantIds, profileUnavailable } : {}),
         ...(adultFamilySources ? { adultFamilySources, grantIds } : {}),
         frameHash: context.sourceFrameSha256,
         selection,
