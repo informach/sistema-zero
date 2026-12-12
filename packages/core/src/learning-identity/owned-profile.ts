@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { ResolvedOwnRegularSessionSchema } from '../account-session'
 import { AuthorityWindowSchema, InstantSchema, VersionSchema } from '../contracts'
+import { FamilyDependencyFactSchema } from '../family-continuity/dependency-facts'
 import { IdentityUuidSchema } from '../identity'
 import { LearnerStorageIdentitySchema } from './storage-identity'
 
@@ -31,6 +32,7 @@ export const ResolvedOwnedLearningProfileSchema = z
     identity: LearnerStorageIdentitySchema,
     ownershipVersion: VersionSchema,
     profileAgeVersion: VersionSchema,
+    familyDependency: FamilyDependencyFactSchema,
     adultSince: InstantSchema,
     authCreatedAtUTC6: z.iso.datetime({ precision: 6 }),
     checkedAt: InstantSchema,
@@ -44,6 +46,11 @@ export const ResolvedOwnedLearningProfileSchema = z
       scope.request.actor.userId !== scope.session.accountId ||
       scope.request.actor.sessionId !== scope.session.request.actor.sessionId ||
       scope.identity.profileId !== scope.request.actor.profileId ||
+      scope.familyDependency.profileId !== scope.identity.profileId ||
+      (scope.familyDependency.state === 'known' &&
+        (scope.familyDependency.profileAgeVersion !== scope.profileAgeVersion ||
+          (Date.parse(scope.familyDependency.dependentUntil) > start &&
+            Date.parse(scope.validUntil) > Date.parse(scope.familyDependency.dependentUntil)))) ||
       scope.session.checkedAt !== scope.checkedAt ||
       scope.session.validUntil !== scope.validUntil ||
       Date.parse(scope.adultSince) > start ||

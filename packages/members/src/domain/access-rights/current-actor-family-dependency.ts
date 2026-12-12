@@ -15,7 +15,13 @@ export function currentActorFamilyDependency(
     return operation.assertCurrent()
   }
   assertCurrent()
-  if (source.frames.kind !== 'learner_profile') return undefined
+  const facts =
+    source.frames.kind === 'learner_profile'
+      ? source.frames.study
+      : source.frames.kind === 'owned_learner_profile'
+        ? source.frames.ownership
+        : null
+  if (!facts) return undefined
   return new FamilyDependencySnapshot(
     {
       current: () => new Date(assertCurrent()),
@@ -34,6 +40,6 @@ export function currentActorFamilyDependency(
           Math.max(1, Math.floor(Date.parse(operation.validUntil) - assertCurrent())),
         ),
     },
-    source.frames.study,
+    facts,
   )
 }

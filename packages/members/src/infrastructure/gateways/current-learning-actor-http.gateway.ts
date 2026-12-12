@@ -1,5 +1,8 @@
 import { randomUUID } from 'node:crypto'
-import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import {
+  type LearningDeliveryActor,
+  OWNED_LEARNING_PROFILE_PATH,
+} from '@sistemazero/core/learning-identity'
 import {
   beginCurrentLearningActor,
   type CurrentLearningActorContext,
@@ -33,7 +36,7 @@ export function createCurrentLearningActorHttpGateway(options: {
         actor = capture.actor
       const aborted = new AbortController()
       const post = async (
-        kind: 'session' | 'study' | 'origin' | 'lifecycle',
+        kind: 'session' | 'study' | 'origin' | 'ownership' | 'lifecycle',
         path: string,
         body: unknown,
       ): Promise<unknown> => {
@@ -51,6 +54,7 @@ export function createCurrentLearningActorHttpGateway(options: {
             headers: {
               'content-type': 'application/json',
               'x-internal-token': options.internalToken,
+              'x-consumer-id': 'members',
             },
             body: JSON.stringify(body),
             signal: AbortSignal.any([
@@ -71,6 +75,24 @@ export function createCurrentLearningActorHttpGateway(options: {
       }
       const read = async (): Promise<CurrentLearningActorContext> => {
         capture.assertCurrent()
+        if (actor.kind === 'owned_learner_profile') {
+          const [ownership, lifecycle] = await Promise.all([
+            post('ownership', OWNED_LEARNING_PROFILE_PATH, {
+              purpose: 'own_learning_profile',
+              actor: {
+                userId: actor.accountId,
+                profileId: actor.profileId,
+                sessionId: actor.sessionId,
+              },
+            }),
+            post(
+              'lifecycle',
+              '/auth/internal/learning-event-delivery-lifecycle',
+              capture.lifecycleRequest,
+            ),
+          ])
+          return capture.accept({ kind: 'owned_learner_profile', ownership, lifecycle }, read)
+        }
         if (actor.kind === 'adult_account') {
           const [session, lifecycle] = await Promise.all([
             post('session', '/auth/internal/own-regular-session', {

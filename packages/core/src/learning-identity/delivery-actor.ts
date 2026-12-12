@@ -23,6 +23,13 @@ export const LearningDeliveryActorSchema = z
       sessionId: IdentityUuidSchema,
       sessionExpiresAt: InstantSchema,
     }),
+    z.strictObject({
+      kind: z.literal('owned_learner_profile'),
+      accountId: IdentityUuidSchema,
+      profileId: IdentityUuidSchema,
+      sessionId: IdentityUuidSchema,
+      sessionExpiresAt: InstantSchema,
+    }),
   ])
   .readonly()
 export type LearningDeliveryActor = z.infer<typeof LearningDeliveryActorSchema>

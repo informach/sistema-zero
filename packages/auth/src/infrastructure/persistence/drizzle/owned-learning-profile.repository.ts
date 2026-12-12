@@ -17,6 +17,7 @@ import type { OwnedLearningProfileReader } from '../../../domain/ports/owned-lea
 import { StudyAuthorityUnavailableError } from '../../../domain/study-access/errors'
 import { readAuthSnapshot } from './auth-read-snapshot'
 import type { Database } from './db'
+import { familyDependencyFact } from './family-dependency-fact'
 import { readLearnerStorageProvenance } from './learner-storage-provenance'
 import { readCurrentRegularSession } from './regular-session-state'
 import { profileAdultOwners, profileCreationIntents, profiles } from './schema'
@@ -101,6 +102,7 @@ export class DrizzleOwnedLearningProfileRepository implements OwnedLearningProfi
           identity: provenance.identity,
           ownershipVersion: row.owner.version,
           profileAgeVersion: row.profile.ageVersion,
+          familyDependency: familyDependencyFact(row.profile.id, row.profile, window.now),
           adultSince: milestones.autonomyAt,
           authCreatedAtUTC6: provenance.authCreatedAtUTC6,
           checkedAt,

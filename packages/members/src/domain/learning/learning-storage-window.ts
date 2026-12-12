@@ -44,11 +44,11 @@ function captureStorageWindow(
       ? { kind: 'adult_account', accountId: context.accountId }
       : context.scope.identity,
   )
-  if (context.kind === 'learner_profile')
+  if (context.kind !== 'adult_account')
     window.narrowFrame({ checkedAt: context.scope.checkedAt, validUntil: context.scope.validUntil })
   if (context.executionWindow) window.narrowFrame(context.executionWindow)
   const authCreatedAtUTC6 =
-    context.kind === 'learner_profile'
+    context.kind !== 'adult_account'
       ? 'generationCreatedAt' in context.scope
         ? context.scope.generationCreatedAt
         : context.scope.authCreatedAtUTC6

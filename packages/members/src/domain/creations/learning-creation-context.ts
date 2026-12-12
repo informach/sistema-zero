@@ -5,7 +5,10 @@ import {
   LearningOwnReadReceiptSchema,
   SchoolLearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
-import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
+import {
+  type CurrentLearningActorContext,
+  currentLearningStorageContext,
+} from '@sistemazero/core/learning-identity/current-actor'
 import { z } from 'zod'
 import { currentActorFamilyDependency } from '../access-rights/current-actor-family-dependency'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
@@ -158,9 +161,9 @@ export class LearningCreationContext {
   get commercialExempt() {
     this.assertCurrent()
     if (this.#source instanceof SchoolLearningContext) return false
-    return this.#source.kind === 'adult_account'
-      ? isTeamRole(this.#source.currentRole)
-      : this.#source.teamAccess !== undefined
+    return this.#source.kind === 'learner_profile'
+      ? this.#source.teamAccess !== undefined
+      : isTeamRole(this.#source.currentRole)
   }
   get validUntil() {
     this.assertCurrent()
@@ -177,24 +180,12 @@ export class LearningCreationContext {
         },
       })
     }
-    const frame = this.#source.frames,
-      executionWindow = {
+    return AccountSessionLearningStorageContextSchema.parse({
+      ...currentLearningStorageContext(this.#source),
+      executionWindow: {
         checkedAt: this.#source.checkedAt,
         validUntil: new Date(this.#deadline).toISOString(),
-      }
-    if (this.#source.kind === 'learner_profile') {
-      if (frame.kind !== 'learner_profile') throw new LearningIdentityUnavailableError()
-      return AccountSessionLearningStorageContextSchema.parse({
-        kind: 'learner_profile',
-        scope: frame.study,
-        executionWindow,
-      })
-    }
-    if (frame.kind !== 'adult_account') throw new LearningIdentityUnavailableError()
-    return AccountSessionLearningStorageContextSchema.parse({
-      kind: 'adult_account',
-      accountId: this.#source.identity.accountId,
-      executionWindow,
+      },
     })
   }
   /** Only account-authenticated entry points may use the regular course authorizer. */

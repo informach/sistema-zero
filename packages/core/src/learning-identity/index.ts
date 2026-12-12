@@ -3,6 +3,7 @@ import { AuthorityWindowSchema, InstantSchema, VersionSchema } from '../contract
 import { FamilyDependencyFactSchema } from '../family-continuity/dependency-facts'
 import { LearnerProfileActorSchema, VerifiedActorSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
+import { ResolvedOwnedLearningProfileSchema } from './owned-profile'
 import { ResolvedSchoolLearningScopeSchema } from './school-scope'
 import { LearnerStorageIdentitySchema } from './storage-identity'
 
@@ -74,6 +75,11 @@ export const LearningExecutionWindowSchema = AuthorityWindowSchema
 /** Account-authenticated study and adult sessions. A school badge is a different principal. */
 export const AccountSessionLearningStorageContextSchema = z
   .discriminatedUnion('kind', [
+    z.strictObject({
+      kind: z.literal('owned_learner_profile'),
+      scope: ResolvedOwnedLearningProfileSchema,
+      executionWindow: LearningExecutionWindowSchema.optional(),
+    }),
     z.strictObject({
       kind: z.literal('adult_account'),
       accountId: IdentityUuidSchema,

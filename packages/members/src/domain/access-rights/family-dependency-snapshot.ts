@@ -1,13 +1,17 @@
 import { type AuthorityWindowClock, AuthorityWindowSchema } from '@sistemazero/core/contracts'
 import {
+  type FamilyDependencyFact,
   FamilyDependencyFactSchema,
   type FamilyDependencyFacts,
 } from '@sistemazero/core/family-continuity'
-import type { LearnerStorageScope } from '@sistemazero/core/learning-identity'
 import type { FamilyDependencyLicense } from './access-facts'
 import { FamilyDependencyUnavailableError } from './family-dependency.errors'
 
 type FinancialRecords = Pick<FamilyDependencyFacts, 'records' | 'checkedAt' | 'validUntil'>
+type FinancialProfileRecord = Pick<FinancialRecords, 'checkedAt' | 'validUntil'> &
+  Readonly<{
+    familyDependency?: FamilyDependencyFact
+  }>
 /** A bound view of the source's existing physical clock, including its remaining SQL budget. */
 export type FamilyDependencyWindow = Pick<
   AuthorityWindowClock,
@@ -38,7 +42,7 @@ export class FamilyDependencySnapshot {
 
   constructor(
     private readonly window: FamilyDependencyWindow,
-    facts: FinancialRecords | Extract<LearnerStorageScope, { state: 'resolved' }> | null,
+    facts: FinancialRecords | FinancialProfileRecord | null,
   ) {
     if (facts) {
       const valid = AuthorityWindowSchema.safeParse({

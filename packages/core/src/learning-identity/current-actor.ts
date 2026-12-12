@@ -4,6 +4,8 @@ import { DomainError } from '../errors'
 import type { LearnerCustody } from '../family-identity'
 import { sha256Hex } from '../security/hash'
 import {
+  type AccountSessionLearningStorageContext,
+  AccountSessionLearningStorageContextSchema,
   canonicalLearningEventDeliveryLifecycle,
   type LearnerStorageScope,
   LearnerStorageScopeSchema,
@@ -18,6 +20,7 @@ import {
   type LearnerLegacyAccessOriginV2Scope,
   LearnerLegacyAccessOriginV2ScopeSchema,
 } from './legacy-access-origin-v2'
+import { OwnedLearningProfileScopeSchema, type ResolvedOwnedLearningProfile } from './owned-profile'
 
 export class CurrentLearningActorDeniedError extends DomainError {
   readonly code = 'CURRENT_LEARNING_ACTOR_DENIED'
@@ -33,8 +36,14 @@ export class CurrentLearningActorUnavailableError extends DomainError {
 }
 export type CurrentLearningActorFrames =
   | { kind: 'adult_account'; session: unknown; lifecycle: unknown }
+  | { kind: 'owned_learner_profile'; ownership: unknown; lifecycle: unknown }
   | { kind: 'learner_profile'; study: unknown; origin: unknown; lifecycle: unknown }
 export type CurrentLearningActorAcceptedFrames =
+  | Readonly<{
+      kind: 'owned_learner_profile'
+      ownership: ResolvedOwnedLearningProfile
+      lifecycle: LearningEventDeliveryLifecycle
+    }>
   | Readonly<{
       kind: 'adult_account'
       session: ResolvedOwnRegularSession
@@ -49,6 +58,17 @@ export type CurrentLearningActorAcceptedFrames =
 type CommonProjection = Readonly<{ generationCreatedAt: string; authorizerAccountId: string }>
 type Projection = CommonProjection &
   (
+    | Readonly<{
+        kind: 'owned_learner_profile'
+        identity: Extract<LearningStorageIdentity, { kind: 'learner_profile' }>
+        currentRole: ResolvedOwnRegularSession['role']
+        financialOrigin: Readonly<{ state: 'known'; accountId: string; familyId: null }>
+        authorizationVersion: number
+        currentUserVersion: number
+        profileAgeVersion: number
+        custody: null
+        registrationKind: 'owned_profile'
+      }>
     | Readonly<{
         kind: 'adult_account'
         identity: Extract<LearningStorageIdentity, { kind: 'adult_account' }>
@@ -92,6 +112,23 @@ export type CurrentLearningActorContext = Projection &
     assertCurrent(): number
     recapture(): Promise<CurrentLearningActorContext>
   }>
+
+/** Authentication form and physical storage identity remain separate. No license is projected. */
+export function currentLearningStorageContext(
+  source: CurrentLearningActorContext,
+): AccountSessionLearningStorageContext {
+  source.assertCurrent()
+  const frame = source.frames
+  if (source.kind !== frame.kind) throw new CurrentLearningActorUnavailableError()
+  const executionWindow = { checkedAt: source.checkedAt, validUntil: source.validUntil }
+  return AccountSessionLearningStorageContextSchema.parse(
+    frame.kind === 'adult_account'
+      ? { kind: 'adult_account', accountId: frame.session.accountId, executionWindow }
+      : frame.kind === 'owned_learner_profile'
+        ? { kind: 'owned_learner_profile', scope: frame.ownership, executionWindow }
+        : { kind: 'learner_profile', scope: frame.study, executionWindow },
+  )
+}
 function freeze<T>(value: T): T {
   if (value !== null && typeof value === 'object') {
     for (const child of Object.values(value)) freeze(child)
@@ -178,7 +215,10 @@ export function beginCurrentLearningActor(
       subjects: [
         actor.kind === 'adult_account'
           ? { kind: 'adult_account' as const, accountId: actor.accountId }
-          : { kind: 'learner_profile' as const, profileId: actor.actor.profileId },
+          : {
+              kind: 'learner_profile' as const,
+              profileId: actor.kind === 'learner_profile' ? actor.actor.profileId : actor.profileId,
+            },
       ],
     }),
   )
@@ -202,6 +242,18 @@ export function beginCurrentLearningActor(
     if (study.state !== 'resolved') return fail(true)
     narrow(study)
     return study
+  }
+  const ownershipFrame = (input: unknown) => {
+    if (actor.kind !== 'owned_learner_profile') return fail()
+    const ownership = OwnedLearningProfileScopeSchema.parse(input)
+    const expected = {
+      purpose: 'own_learning_profile',
+      actor: { userId: actor.accountId, profileId: actor.profileId, sessionId: actor.sessionId },
+    }
+    if (canonicalJson(ownership.request) !== canonicalJson(expected)) return fail()
+    if (ownership.state !== 'resolved') return fail(true)
+    narrow(ownership)
+    return ownership
   }
   const originFrame = (input: unknown) => {
     if (actor.kind !== 'learner_profile') return fail()
@@ -231,14 +283,17 @@ export function beginCurrentLearningActor(
       if (
         record.profile?.status !== 'active' ||
         record.profile.admissionState !== 'ready' ||
-        record.profile.registrationKind === 'unproven'
+        (record.profile.registrationKind === 'unproven' && actor.kind !== 'owned_learner_profile')
       )
         return fail(true)
     } else return fail()
     return lifecycle
   }
   /** A schema-valid, echoed denial is terminal when observed; later/irrelevant sources cannot replace it. */
-  const observe = (kind: 'session' | 'study' | 'origin' | 'lifecycle', input: unknown): unknown => {
+  const observe = (
+    kind: 'session' | 'study' | 'origin' | 'ownership' | 'lifecycle',
+    input: unknown,
+  ): unknown => {
     try {
       assertCurrent()
       const frame =
@@ -248,7 +303,9 @@ export function beginCurrentLearningActor(
             ? studyFrame(input)
             : kind === 'origin'
               ? originFrame(input)
-              : lifecycleFrame(input)
+              : kind === 'ownership'
+                ? ownershipFrame(input)
+                : lifecycleFrame(input)
       assertCurrent()
       return freeze(frame)
     } catch (error) {
@@ -282,6 +339,36 @@ export function beginCurrentLearningActor(
           registrationKind: 'adult_account',
         }
         frames = { kind: 'adult_account', session, lifecycle }
+      } else if (
+        actor.kind === 'owned_learner_profile' &&
+        inputFrames.kind === 'owned_learner_profile'
+      ) {
+        const ownership = ownershipFrame(inputFrames.ownership)
+        if (record?.kind !== 'learner_profile' || record.profileId !== actor.profileId)
+          return fail()
+        const profile = record.profile
+        if (profile?.status !== 'active' || profile.admissionState !== 'ready') return fail(true)
+        if (
+          profile.createdAt !== ownership.authCreatedAtUTC6 ||
+          profile.creatorAccountSnapshotId !== ownership.identity.creatorAccountSnapshotId ||
+          (ownership.identity.creatorAccountSnapshotId === null &&
+            canonicalJson(profile.provenance) !== canonicalJson(ownership.identity.provenance))
+        )
+          return fail()
+        projection = {
+          kind: 'owned_learner_profile',
+          identity: ownership.identity,
+          generationCreatedAt: profile.createdAt,
+          authorizerAccountId: actor.accountId,
+          currentRole: ownership.session.role,
+          financialOrigin: { state: 'known', accountId: actor.accountId, familyId: null },
+          authorizationVersion: ownership.ownershipVersion,
+          currentUserVersion: ownership.session.userVersion,
+          profileAgeVersion: ownership.profileAgeVersion,
+          custody: null,
+          registrationKind: 'owned_profile',
+        }
+        frames = { kind: 'owned_learner_profile', ownership, lifecycle }
       } else if (actor.kind === 'learner_profile' && inputFrames.kind === 'learner_profile') {
         const study = studyFrame(inputFrames.study),
           origin = originFrame(inputFrames.origin)
