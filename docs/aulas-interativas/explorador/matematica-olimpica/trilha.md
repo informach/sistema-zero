@@ -1,4 +1,4 @@
-# Trilha de matemática — Explorador
+# Trilha de matemática: Explorador
 
 Mirim 1; Canguru P somente para matrícula no 3º ano.
 

@@ -2,7 +2,7 @@
 
 **Título do curso:** Matemática olímpica para retomar e avançar
 
-**Descrição curta:** Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos.
+**Descrição curta:** Retome os fundamentos e avance conforme sua escolaridade e seus objetivos.
 
 **Descrição longa:** Nível definido pela equivalência escolar e pelas condições do regulamento vigente. Interpretar, selecionar um método, justificar e reconhecer limites da resposta, sem usar rapidez como medida de capacidade. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 

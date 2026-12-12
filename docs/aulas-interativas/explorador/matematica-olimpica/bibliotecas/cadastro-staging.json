@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T18:44:18.562763+00:00",
+  "checkedAt": "2026-12-12T21:02:35.710148+00:00",
   "libraries": [
     {
       "id": "3367b0ab-7e6b-5439-98a4-166534fbb645",
@@ -8,6 +8,8 @@
       "title": "Matemática · Explorador · Avançado",
       "profile": "explorador",
       "kind": "bibliotecas",
+      "state": "published",
+      "version": 2,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/3367b0ab-7e6b-5439-98a4-166534fbb645/testar",
       "files": [
         {
@@ -25,343 +27,441 @@
           "activityId": "c474f8ad-71eb-5f6b-a192-0f12cc0e2c58",
           "draftId": "bdfb7364-f17e-5814-897b-7b6a85c21027",
           "previewId": "999ced05-2a91-4feb-b335-795c6b7a2df0",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "af947bcf-a67a-4764-a49e-4a6a0e19b5d1",
+          "reviewId": "e872015f-7f74-41c4-8451-4204f70912ab"
         },
         {
           "key": "investigacao.sequencias-iniciais",
           "activityId": "476b3af1-ef0c-51d8-b862-2a38d15e8250",
           "draftId": "01490691-e40e-55ae-95b2-680fe0c402e5",
           "previewId": "bb6b83b0-a58c-4ae4-a959-81666bc70428",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "84ef6489-d204-48ee-94ff-61bc29724c03",
+          "reviewId": "9fd12035-726c-4430-bd3c-7867d4077d98"
         },
         {
           "key": "problemas-com-desenho-4",
           "activityId": "b518648e-e1b3-5cbf-b0d8-2676933e3c83",
           "draftId": "9391f124-42a7-5d56-b0bd-88cc3b21845e",
           "previewId": "55125527-9c40-492d-ba0e-c5a6fea20f9b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "8edb6a5d-28dc-4181-b0d2-1f592d57c48c",
+          "reviewId": "740318d1-edc8-4bb6-922b-4108b062fa13"
         },
         {
           "key": "laboratorio.l01.duas-quantidades",
           "activityId": "9cfa4d4f-3663-5ab0-9893-34e5539bb085",
           "draftId": "0af999dc-7e23-57aa-a01c-810e26740c15",
           "previewId": "a0d278fd-4d89-4e93-a15f-b710965699ab",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4f5cd1d6-679e-4bda-a770-1535b8a001b0",
+          "reviewId": "b6a3d2f7-21a6-4139-9df5-b36e96ad1eb8"
         },
         {
           "key": "mo.explorador.decimal.advanced.1",
           "activityId": "ea8600b8-8f16-52e4-816b-33e8764dc688",
           "draftId": "83027baa-8bfc-5876-8cb5-c40819612ed1",
           "previewId": "49574ccb-59f0-4626-b851-e522ab878aa2",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "e0e6574f-a88c-4b1d-bb51-d9792b730c77",
+          "reviewId": "61f0012c-7fd4-418f-be47-14c913efeade"
         },
         {
           "key": "mo.explorador.decimal.advanced.2",
           "activityId": "c6ed94a7-ae5d-58e6-854f-240073fd4c81",
           "draftId": "f5ac0d5f-3db7-567f-a658-2303aa069b47",
           "previewId": "b0f83b48-ca59-40f9-b7e9-abec8ecde306",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "576dcb30-27da-43ee-84b5-28d18f1fafb7",
+          "reviewId": "45a19eff-67a7-4ff0-ba0e-d4e13424cd7a"
         },
         {
           "key": "mo.explorador.decimal.advanced.3",
           "activityId": "2e39dfc9-e8d5-5bef-9ebe-7bde40536f88",
           "draftId": "1a6a7a6e-3725-524e-8956-010b5ff45fde",
           "previewId": "09373680-49b6-4af3-b387-32a7ebe1cbc8",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "8adc92bf-f0cc-43cf-a1d2-3bd3e6c2e0f1",
+          "reviewId": "22301bb8-1bab-45b9-b7da-97ee9ede99c9"
         },
         {
           "key": "mo.explorador.decimal.advanced.4",
           "activityId": "1c05ea7b-2e3e-536f-9057-3f794845511a",
           "draftId": "10db455a-50ef-5b1c-9711-acec2986c76a",
           "previewId": "13ba47d5-a3a4-4b28-bdf8-0f6fb4173eae",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f1349a25-6c78-4221-bfa4-d5ba4fa18849",
+          "reviewId": "efe177d0-ca48-49bf-b6db-269b0e2f8519"
         },
         {
           "key": "mo.explorador.igualdade.advanced.1",
           "activityId": "0e5f7c58-f5b8-5d5d-80a9-c4c3752136d6",
           "draftId": "79b099a9-595c-54b0-bfb8-b6ed3988c3f8",
           "previewId": "b53e3112-dde8-4bea-bc35-49a4ef17b9eb",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "7e7627e0-c5fc-4a24-8bdb-359ca954fb22",
+          "reviewId": "fc6431c3-7131-49bb-a6ac-1145922668b8"
         },
         {
           "key": "mo.explorador.igualdade.advanced.2",
           "activityId": "d08acc7b-de20-51cf-b4dc-4272a5b85671",
           "draftId": "3e3f11a9-3931-5f71-a3ee-d3df649b90ec",
           "previewId": "cfeae49b-98dd-48e7-bcaa-53bdc4c49e04",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "993bf27a-c639-4fe4-9d96-b6530d8329a6",
+          "reviewId": "ca52e1d2-e0da-4b1e-a7fa-d0982e828349"
         },
         {
           "key": "mo.explorador.igualdade.advanced.3",
           "activityId": "43dd7b41-c974-5669-9cd8-a79f1fd2b80c",
           "draftId": "7980ba67-d0e6-5325-a5c3-0a3161bb7d6f",
           "previewId": "d706edd4-cea9-4a91-bba1-111754f26919",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "b1f752c4-9756-49da-b169-2bfba3ff4e68",
+          "reviewId": "85b0eeb8-d008-4c5f-a1d7-b955cd5502b0"
         },
         {
           "key": "mo.explorador.igualdade.advanced.4",
           "activityId": "fda992cc-570f-519f-b293-3a03b4a552ab",
           "draftId": "59f55279-7d36-5868-a837-7ddf09258651",
           "previewId": "b94b31a1-012d-4579-9ae7-2d0a6415bfa5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d6b1a967-5624-44ba-98d9-97b1d518cd9e",
+          "reviewId": "1b13f4e4-b60a-463f-adec-580af17c195f"
         },
         {
           "key": "mo.explorador.ciclo.advanced.1",
           "activityId": "7f9d9d94-2ed7-5007-80ef-af9c0c60b5a4",
           "draftId": "c3a5bf49-db27-5ffe-a7d2-0f6e4f4ba0f3",
           "previewId": "f70790b0-4842-4408-8205-a4d0ac01248d",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "5b166492-9dfe-4772-8475-80978fc30d82",
+          "reviewId": "517b822e-d71d-4509-827a-c342813e242c"
         },
         {
           "key": "mo.explorador.ciclo.advanced.2",
           "activityId": "aba08bba-892a-5d3d-9362-9156736d3300",
           "draftId": "655a247b-c470-51fa-8cb3-2fcdc405b151",
           "previewId": "00767e3d-9931-4e0c-982f-78b404ca6db9",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "70b5bb34-d31c-467a-87b0-72183f256c91",
+          "reviewId": "37aedffc-c20d-4479-bd23-85683068daff"
         },
         {
           "key": "mo.explorador.ciclo.advanced.3",
           "activityId": "1159f4bf-c96c-5e66-bfb0-274bbea710a1",
           "draftId": "33938b02-9dc6-53e1-a896-5e0df96e2b7d",
           "previewId": "aa71b0d7-5232-40fa-9c3c-0f1a980ad290",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "5fe41578-5125-4aca-903b-9724050e07e8",
+          "reviewId": "bc00382d-fd82-4b68-9b0f-898bb5b08373"
         },
         {
           "key": "mo.explorador.ciclo.advanced.4",
           "activityId": "0a713e93-0086-5595-8b74-06f3c8fb3a5d",
           "draftId": "9ebf0613-adfe-5701-bf5a-b41a97325480",
           "previewId": "9778c34c-c5eb-4cb6-87a3-e66249ea37ea",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "728be585-010b-42bd-ac34-230332b6603a",
+          "reviewId": "ebd880dd-2360-4456-b4b0-adabd776e4f1"
         },
         {
           "key": "mo.explorador.fila.advanced.1",
           "activityId": "b0444251-f05e-592e-b330-b42c2d04aefd",
           "draftId": "f63e77f2-46af-5dfa-85b7-8b8e94f70316",
           "previewId": "9220a2d4-9a3d-450d-a4ef-8003a1a4d4b0",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "8ecf7eb7-45f4-4e5f-a788-1dba9feac091",
+          "reviewId": "5731cdbb-89a0-49c0-b6da-954c184a482b"
         },
         {
           "key": "mo.explorador.relogio.advanced.1",
           "activityId": "c5e4113e-f02b-57b6-a6a0-b50ac2dea181",
           "draftId": "2541324f-3384-5dd5-b859-f026addea19b",
           "previewId": "328af11a-c67b-4db8-a986-f92d725a54d4",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "5cd4b3d7-0642-40fb-b133-3f7d4ce602a4",
+          "reviewId": "c477948a-d968-4804-bec9-93303b65322e"
         },
         {
           "key": "mo.explorador.relogio.advanced.2",
           "activityId": "f6045e00-36a0-503b-a2dd-cdd2dbdf40a7",
           "draftId": "69094c26-e2aa-5151-b163-92dc285c0fa9",
           "previewId": "61ab8681-838f-4b6f-808b-ccf898724816",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "50c91d76-7807-43f2-9a0b-e65184679d33",
+          "reviewId": "476da586-1cbd-4f77-8a59-8a5fe78a76c9"
         },
         {
           "key": "mo.explorador.relogio.advanced.3",
           "activityId": "e28f92fc-3055-54d4-824c-ac98786fda46",
           "draftId": "304507a3-2158-5e30-88b4-0ba78cebcf1b",
           "previewId": "4e895e44-396e-40c7-8114-d848e3c03735",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "e7e2a282-ea36-4710-9379-f1ba75d8eb40",
+          "reviewId": "76745940-6708-4000-8cd6-6eeab438d83a"
         },
         {
           "key": "mo.explorador.relogio.advanced.4",
           "activityId": "51c6dbee-4ab6-58d3-bed9-7d1be0ead1c7",
           "draftId": "4e7a3673-ac2b-5ec9-9fd2-4492d317be27",
           "previewId": "17e24c92-d05a-421f-ab40-925c207f0d02",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "2368f5d6-6996-4648-92dc-1709f538e321",
+          "reviewId": "dbbe36f7-5ba7-492a-ac34-c9ce37faf209"
         },
         {
           "key": "mo.explorador.regua.advanced.1",
           "activityId": "909bf674-83ac-51b8-a075-7b433c926bf0",
           "draftId": "d419a138-1a7e-5abc-a9b1-fe4e741abfde",
           "previewId": "9ad75248-db69-4cb4-a69e-484314b9b108",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1eb032c9-50f1-4860-865a-c1f496a3c972",
+          "reviewId": "cdda36ff-7c5e-4c18-95f1-0a07768e0c04"
         },
         {
           "key": "mo.explorador.contagem.advanced.1",
           "activityId": "bdedfda7-548c-5c3a-8fe5-2ec43d8c210e",
           "draftId": "60fb6534-929c-5382-9c47-33af62ee6dd6",
           "previewId": "47cb674e-d311-432b-b7cd-57961a07ea61",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "b7ed88a5-a4dc-46f1-9bb1-be018222bcec",
+          "reviewId": "134f779f-a8c3-4f45-8706-552dd14b797f"
         },
         {
           "key": "mo.explorador.contagem.advanced.2",
           "activityId": "3d48bdee-0cb1-5534-90d5-907b3eb80bdb",
           "draftId": "cf2aa19e-5b74-5eb1-ba4d-505c8d16aba8",
           "previewId": "f8f7b488-ccf7-4caf-886c-854d8461236b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "78264ef0-89d5-420a-ab92-b86521334761",
+          "reviewId": "8c09cf5d-f681-47d2-aa1c-73605bb0b6cc"
         },
         {
           "key": "mo.explorador.contagem.advanced.3",
           "activityId": "1cc6c9e8-b9e9-5c78-a2d0-8dacb390abad",
           "draftId": "4aaca42d-8a84-5732-84de-3e8b9af990f7",
           "previewId": "726db6e9-eaf7-47a2-a31d-3efca581c476",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f3a6ff68-41ab-4b6f-9874-fe64bf2953c6",
+          "reviewId": "cc53d4c8-4ec8-4809-bc96-0a3a9aa9a17e"
         },
         {
           "key": "mo.explorador.contagem.advanced.4",
           "activityId": "7f51c235-e954-5605-922b-d7c311c2c62a",
           "draftId": "be49ce06-7c75-5ce1-b4ca-7ecdc64e4465",
           "previewId": "30cedb0c-7ae1-440a-adf8-bb482984db17",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "2b4f8a0c-9061-47a2-aea0-13f2e52d28dc",
+          "reviewId": "6a685d26-259f-4ca8-b50c-b48114e4856f"
         },
         {
           "key": "mo.explorador.caminhos.advanced.1",
           "activityId": "4402b113-5cef-5506-82f2-0ec07b375356",
           "draftId": "092f20dd-9923-5424-8c28-0475edc6b41d",
           "previewId": "a7e94681-e844-4272-a3ce-5ee728b30ce4",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "acefa7b8-aede-4d2e-b30c-886d5d84e41f",
+          "reviewId": "6d3f032b-f87b-4de5-8ac6-96ef927cc83f"
         },
         {
           "key": "mo.explorador.caminhos.advanced.2",
           "activityId": "b772688b-a666-5627-90fe-7c0581473357",
           "draftId": "7ca230cf-f700-5b8d-8502-ebf2bbd40b8b",
           "previewId": "00f7c3fb-ceb3-458d-96a0-c1720a8b38c5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "c96497a0-6007-4321-af31-4ff064f647d0",
+          "reviewId": "f0ce0a0a-7634-4075-9334-4a91bc1ddbf9"
         },
         {
           "key": "mo.explorador.caminhos.advanced.3",
           "activityId": "f04c21e5-068f-5148-9d22-494fdf7825a5",
           "draftId": "ad0fed7e-47aa-5f7c-a742-dc3e5596a220",
           "previewId": "9aa0f79f-6c9a-4d9e-9b6e-5bb71def316d",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "7de36e9d-d71f-4aed-ac88-fb410f6df164",
+          "reviewId": "ec8f900f-c771-4366-8433-e9f0f358a30a"
         },
         {
           "key": "mo.explorador.transformacoes.advanced.1",
           "activityId": "475cd4ab-aed9-58bf-b87a-28dd9f62b290",
           "draftId": "7e5f79a0-11ba-5f1d-9ac3-24623be1d47b",
           "previewId": "d2354f33-fc37-4676-abbc-c2afb621ffe3",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d4293dd7-f099-45ef-bac5-8033334bb773",
+          "reviewId": "5a9e2362-d879-40f0-af0f-d438faa6ce21"
         },
         {
           "key": "mo.explorador.cubos.advanced.1",
           "activityId": "b4f17255-3b02-52a9-aa6a-cbc61323d912",
           "draftId": "fad303f8-415e-5242-8e9e-ca6840053a8f",
           "previewId": "b01346fe-23a7-45bc-b7e4-7d51dbab0f4b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "74575a74-04ba-4d1e-96bc-0cdd2fd9a057",
+          "reviewId": "78a66573-95a4-4218-a028-c4f95b33a1fa"
         },
         {
           "key": "mo.explorador.logica.advanced.1",
           "activityId": "ed1636ba-4ce8-530a-bdd7-2a0f793be2c0",
           "draftId": "b0468a8f-71f2-5e2d-b3f9-67c39e0d4734",
           "previewId": "f372934f-dd2f-45b8-b0c5-4bb794a6e84c",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "7394df84-3e1f-49fb-8e0f-190bb875ea9d",
+          "reviewId": "466d28d5-809f-4d65-9f3a-5c0e78f21070"
         },
         {
           "key": "mo.explorador.dados.advanced.1",
           "activityId": "842647ad-c494-5d69-84e5-f99cee21a61b",
           "draftId": "435b60e2-46bd-508f-afa8-59d31b877fa2",
           "previewId": "6cf3ffd6-01fe-479e-a273-8d217fb3f2ac",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "89ec9c05-f382-4e1d-b410-c6922fd463d7",
+          "reviewId": "8e6b4ca0-4a2e-47fe-879f-c50d803d2d3a"
         },
         {
           "key": "mo.explorador.dados.advanced.2",
           "activityId": "2b65aba1-98d8-53d4-a24c-ff200daea75b",
           "draftId": "5bf3786b-69cf-5a61-8bc6-3e363795b4ad",
           "previewId": "025ac966-9cc0-4614-873a-399ff9022379",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d2796fae-792e-4206-9f77-f4d75df81015",
+          "reviewId": "596fcf1e-160a-475a-b7df-bc92bcdb6e61"
         },
         {
           "key": "mo.explorador.dados.advanced.3",
           "activityId": "e3ae34b4-96d9-59a4-a8ed-58968d604dc5",
           "draftId": "b4f08445-6bb8-5949-a134-2bf8bdd9f940",
           "previewId": "88fa6254-a09a-4bd7-947e-2c98dcb3ccd3",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "bd4f274c-6be2-4fcd-a3fe-beb62307d0cc",
+          "reviewId": "139c4154-1f08-413e-afc8-b3a6d31065f7"
         },
         {
           "key": "mo.explorador.dados.advanced.4",
           "activityId": "955f9078-d819-55bb-a613-06a5d573d3b1",
           "draftId": "6bd08fb9-2d7d-5c38-9fc3-1f821fe2f5aa",
           "previewId": "9b1bf67e-2568-4dc1-878e-44bc02dc541b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "54fb4674-965a-424e-bad1-b47f32253140",
+          "reviewId": "aa2301fb-e626-46a0-866d-0c9860a30df2"
         },
         {
           "key": "mo.explorador.operacoes.advanced.1",
           "activityId": "e205184f-f676-524d-8b0c-05d9c214dcb9",
           "draftId": "3a930a54-307f-59f0-b9bf-9285a86609c8",
           "previewId": "94dc6d3d-5fad-469b-8a50-1dd5f3e6415b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "7f3b2aa0-f5ec-492d-b6b7-e651480566e7",
+          "reviewId": "12088867-1062-4864-922f-75be50c8f5c3"
         },
         {
           "key": "mo.explorador.operacoes.advanced.2",
           "activityId": "0b1652e9-b5e1-5bf7-935f-516a89ccb1dd",
           "draftId": "c781b6c1-a996-5812-acee-fc13d263b550",
           "previewId": "20a0c7ef-71dc-4d65-89ef-ed3efcb4ba00",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "160c4c6c-1e97-4278-ac24-cde10e3ced1e",
+          "reviewId": "a05035a0-1eac-4e37-834d-68dfe40fb521"
         },
         {
           "key": "mo.explorador.operacoes.advanced.3",
           "activityId": "3026eb16-6847-5de3-a85a-2f339e5214fe",
           "draftId": "2fe5dd06-cfeb-5c92-8d38-c16dad817e9f",
           "previewId": "048b9dfe-4a6e-44a1-9cf3-d81f08606e5c",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "99d908e7-4cc9-4aa7-89eb-c2ffa5d6a6b6",
+          "reviewId": "233afdb5-6666-48c0-8aa6-08fdddebfca2"
         },
         {
           "key": "mo.explorador.operacoes.advanced.4",
           "activityId": "fccdaecb-4a48-57ae-a91f-a761c0c95312",
           "draftId": "f7a8fb21-b15f-5102-86c2-3b7ab646d622",
           "previewId": "b764280c-0930-4df1-a21f-658d1ad16245",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "9256df50-8220-4062-a2ac-485aa7c4cba7",
+          "reviewId": "d95f950d-bf8f-4d1e-b9b4-847ee15acb0d"
         },
         {
           "key": "mo.explorador.medidas-unidades.advanced.1",
           "activityId": "aa8413b6-aa78-5a3a-b83c-ec546f1e5e10",
           "draftId": "76b9cb0a-b7ce-54ed-8afb-b931b3fdf810",
           "previewId": "6c099e45-d1dd-49f3-a581-4b0dfd3fda22",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "3a74cfb1-0708-488e-91d5-6f25c489afea",
+          "reviewId": "e849e7b2-b8b5-435a-a7c1-623939894505"
         },
         {
           "key": "mo.explorador.calendario.advanced.1",
           "activityId": "f398c517-b58e-51ed-b7fe-360bf87d8830",
           "draftId": "2f0eca69-19ce-5bd6-aab0-dafbc233e459",
           "previewId": "7be0d7cf-1032-4587-bb3b-c0807635711c",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "8b5a5a10-c035-459e-8756-8d0466adaa41",
+          "reviewId": "a9b2084c-f710-4b0c-9aa0-ff5443265292"
         },
         {
           "key": "mo.explorador.extremos.advanced.1",
           "activityId": "72ec92a6-b7a0-537a-9263-fe302dedbf75",
           "draftId": "7185cbc3-bb2c-5ef7-8c12-05fe21ffe8c0",
           "previewId": "a90dd38b-99f2-4859-b45a-b89b49ee721b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "5ddbf146-26ac-4770-9ef7-797ce904852a",
+          "reviewId": "86d516d2-0139-4b14-997a-70c21cf79a62"
         },
         {
           "key": "mo.explorador.area.advanced.1",
           "activityId": "4c4ef828-0c68-5aae-8f33-018089cb014f",
           "draftId": "6c5447ff-675f-50d3-8a83-c9f804b1674d",
           "previewId": "9d62f6da-8956-417c-9622-161b060a0863",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "5702e84e-e480-4f4c-851b-c9cf59a8f77c",
+          "reviewId": "3d95f528-31b9-407c-ba7f-b33b97a9c698"
         },
         {
           "key": "mo.explorador.gavetas.advanced.1",
           "activityId": "f716e3bd-e76f-5ba6-bea3-b1477ee28794",
           "draftId": "34055b73-8527-50e4-b28c-19bca6d3ac40",
           "previewId": "a81c6ec6-192f-4523-98ec-f0d373cd8f82",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4ab6b245-022d-401e-ac0e-4e52eb81f0c5",
+          "reviewId": "1732229f-bfff-45bb-b0e8-1e1d84061f9b"
         },
         {
           "key": "mo.explorador.gavetas.advanced.2",
           "activityId": "e3e9dfa4-523e-5038-920f-d4b668dc2418",
           "draftId": "68f80b6d-03b1-5de7-8ce6-e6154a48315e",
           "previewId": "48747c4d-b60b-40b3-b175-e6125620abc0",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "249cc9b3-e769-4816-8a3d-13764a26a0ec",
+          "reviewId": "fd96b84a-a7a7-4912-bad1-2089de816b84"
         },
         {
           "key": "mo.explorador.gavetas.advanced.3",
           "activityId": "0dfe42e7-0862-5948-bab7-2826b75d6c66",
           "draftId": "839a726e-5916-59c4-ab80-622987840935",
           "previewId": "71fb1056-015a-4aed-8c83-2fbe07ece4d5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1736320b-5fc6-4377-8cea-abc9ca6013ed",
+          "reviewId": "b20ae4a2-744d-4c7e-8750-2ac9a4fc7a0e"
         },
         {
           "key": "mo.explorador.gavetas.advanced.4",
           "activityId": "caeec5f1-b259-562a-9984-546951fcd6ab",
           "draftId": "5a3003d3-f40b-5c4e-ab37-26c28cbf4ae9",
           "previewId": "8126aed1-660a-4d84-bf35-74de41771fb5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "cced6696-8e73-4f6e-a2b3-8dcb795b65bf",
+          "reviewId": "1612fe0f-3803-488c-b301-5318fc2f65f9"
         },
         {
           "key": "mo.explorador.oficina-pecas.advanced",
           "activityId": "6eece74e-0cb8-51ad-9af5-32fdda476651",
           "draftId": "e8366391-983f-5b4b-8edb-270d00ef39ec",
           "previewId": "3515bfe7-6b4e-4530-a830-059c74ed77cf",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "49a3f51e-f74a-45c9-a676-7b301fe04c43",
+          "reviewId": "133a2bed-445f-4cd5-8585-3e8454617b7d"
         }
       ]
     },
@@ -371,6 +471,8 @@
       "title": "Matemática · Explorador · Básico",
       "profile": "explorador",
       "kind": "bibliotecas",
+      "state": "published",
+      "version": 2,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/e8ea2fc2-5720-5c85-9fa5-282f31aa7515/testar",
       "files": [
         {
@@ -392,574 +494,738 @@
           "activityId": "59764142-55cd-583d-a94e-5bd7f7adc92d",
           "draftId": "1bd43bdc-f243-59ff-bdd7-b1f67fd98a72",
           "previewId": "64c7afec-9ede-46a9-af9b-1168b941e79c",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "408cd18e-b07b-4463-a699-90315f6a4174",
+          "reviewId": "f45a25ac-a1be-4d00-bac0-3932de52dace"
         },
         {
           "key": "contar-e-comparar-2",
           "activityId": "78985642-6129-536b-9541-a5e54364951a",
           "draftId": "4279a196-7687-597b-9b32-095e5b64ba71",
           "previewId": "4e2993f1-40ed-4333-87ee-45f1c6eef220",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "9e5b3f26-4de9-451d-b8bb-fc4f515536bc",
+          "reviewId": "c2d5649a-260e-401e-874e-a856a9fdef03"
         },
         {
           "key": "formas-e-posicoes-2",
           "activityId": "afa8c81d-bf57-5313-a489-d8071a88737d",
           "draftId": "48516be8-b122-5cbf-a450-9ef4ae5b37d2",
           "previewId": "001ab1eb-1a1e-4c37-8600-39654a25fbb0",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "41ab3ee0-52b6-42af-b0ce-36ff83b51571",
+          "reviewId": "51a85ad3-b950-44f4-b976-4be59c6ce6f3"
         },
         {
           "key": "formas-e-posicoes-recuperacao-1",
           "activityId": "98c41b17-de6f-5afc-9b45-70c2f5c051ce",
           "draftId": "c232857f-708d-5b8b-9261-7f5581d0b268",
           "previewId": "054de60e-09db-416f-9e21-4ff74626926e",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "41c85091-b9b5-4c98-b472-b89b8a0c00da",
+          "reviewId": "a90ff813-1399-4965-9aa7-cc1f7d540b59"
         },
         {
           "key": "formas-e-posicoes-recuperacao-2",
           "activityId": "d8ac697e-f363-599a-9bee-018cd0470127",
           "draftId": "76ecb406-70d3-5a03-bd2e-373dd065772f",
           "previewId": "cb95f10e-b92a-44bc-97d8-1475fc5d02f0",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "06441469-426c-4a74-879f-83544f4bea71",
+          "reviewId": "a77c7de1-7cfb-4d13-8b8e-3fcd91fb4992"
         },
         {
           "key": "sequencias-iniciais-2",
           "activityId": "97864e03-2915-5ae6-853b-a21a200896a8",
           "draftId": "e591295e-319a-54bc-b4c0-8d530fd6db61",
           "previewId": "4c4697a5-5ce0-48cc-be31-f786b86299b8",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4ba20e84-641b-4eb6-9556-b06b5ab9e61f",
+          "reviewId": "1673b430-90df-4ed5-b575-cf17dd61801d"
         },
         {
           "key": "laboratorio.l01.bolinhas-tracinhos",
           "activityId": "a7685902-510d-5b80-958d-3d3f80709378",
           "draftId": "05a64773-5184-5ffc-8759-d5d4af056b8f",
           "previewId": "62f61c0e-2818-436e-bcdc-16a90cd810b1",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "fe170296-47ed-4539-8896-d3ea3bdaeb28",
+          "reviewId": "aa1fc8e4-ec38-4920-8e57-2c08aabc651c"
         },
         {
           "key": "laboratorio.l01.dezenas-ate-cem",
           "activityId": "12a065e1-8291-5fff-a2d5-f3f32e596b36",
           "draftId": "96ce7252-184a-503a-9531-3700fc554648",
           "previewId": "22725fa3-3db5-47c7-9a29-62d126bc49d0",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6bacd614-8800-44bd-ad02-bb709648cb3e",
+          "reviewId": "84a7029e-d83c-4cfb-91da-099e9c05bbdb"
         },
         {
           "key": "laboratorio.l01.dobro-metade-grupos",
           "activityId": "3ad6b478-f9dd-5b71-acb0-719711ee09aa",
           "draftId": "aeb5b1c1-9cd7-5400-b6e0-7db697a89452",
           "previewId": "04866230-4f2b-4a79-823e-15fe5d2e2cd5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f9733c9c-1df1-4ad2-b066-290657151359",
+          "reviewId": "ec2c6b8a-abbc-4c28-884d-d95c947075a8"
         },
         {
           "key": "laboratorio.l01.mais-menos",
           "activityId": "8b5ce4f5-7931-556f-b254-601590b88bc1",
           "draftId": "59d27d3d-7d73-5158-9bce-c734dad823ea",
           "previewId": "25882755-368c-436c-8c24-491c177f9da1",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6b93bf17-b671-4d47-a921-2b8e2160fd7f",
+          "reviewId": "804425a2-a98b-444d-9351-48adf3490da8"
         },
         {
           "key": "laboratorio.l01.representar-e-conferir",
           "activityId": "c97c2abe-df33-5998-a9c0-3a20c64b11a1",
           "draftId": "c6d88656-301d-5d35-bc55-3b150ce1c0cb",
           "previewId": "e332a241-f640-4c0a-b27a-3a3f32a702a3",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "74da7288-4609-4fb8-95c7-2d2c65f337b2",
+          "reviewId": "09104141-755c-4a91-b8b3-07eaaf224b69"
         },
         {
           "key": "laboratorio.l05.formas-planas",
           "activityId": "efd103c1-4f5d-5119-9fa9-e0b8245bd8cd",
           "draftId": "eca3d1c5-4fd1-51bf-aae0-6f44c446c93c",
           "previewId": "c7554d80-d659-48d0-aa11-21656bd35a95",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "838dac70-1f56-430b-b735-411c7da972ec",
+          "reviewId": "4ed0ac21-8a87-4c98-bcb5-cc67f98a913f"
         },
         {
           "key": "laboratorio.l05.montar",
           "activityId": "308f32b7-8754-5945-9546-56328bcc6b81",
           "draftId": "23d8a9ff-4d70-5c2c-8540-c1612cdc22e8",
           "previewId": "67f33a3e-4d24-4112-8fb7-b68b91fdab76",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "a25db9f2-f101-463d-8824-0d7b44e07506",
+          "reviewId": "f6fe3ccb-c77e-4e5b-8913-d08b3177ccd7"
         },
         {
           "key": "laboratorio.l07.passos",
           "activityId": "9373e4a1-9f9b-5624-8009-f8a7ebd79136",
           "draftId": "86be4c5d-db39-52e5-8847-90ec4af4c425",
           "previewId": "dbf4c8c1-d701-488c-875e-2d9a3c3cd19d",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "55433162-4c47-4eb6-bdc2-5061614d3376",
+          "reviewId": "5b4b66e8-52e8-450b-9cf1-1d2cfaad68c9"
         },
         {
           "key": "laboratorio.l08.massas",
           "activityId": "56cff824-7031-5385-984d-779512a4fd20",
           "draftId": "67e5f7f2-e635-50cf-a86b-dd4ba084a39c",
           "previewId": "7cddf39a-eec7-4694-a53c-019f34fb29b3",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1e7d5ceb-5d47-4c3d-8a99-50cbed4822f0",
+          "reviewId": "1c144665-3495-4c6e-b10b-cd7051670f34"
         },
         {
           "key": "laboratorio.l19.solidos-basicos",
           "activityId": "539e98a3-20e4-50fd-985a-7672601c10ff",
           "draftId": "76690f45-fdd7-5752-99b8-481a67bbc2a4",
           "previewId": "1800365a-a253-4139-a129-2feb345f75aa",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6b95e340-1065-45c5-bd91-f68d6890f26f",
+          "reviewId": "02c32e84-981c-48e1-9e31-bf7e0e2f7a36"
         },
         {
           "key": "mo.explorador.decimal.basic.1",
           "activityId": "4e893292-f63b-56b1-9cf6-d7bfe8ee33fe",
           "draftId": "aebf5630-3cfb-564f-8eab-5119070883c5",
           "previewId": "f0bd007e-6784-4d30-9e8e-35f47f80d45d",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4aabe977-3950-42d5-ada5-b5e0a418a573",
+          "reviewId": "7c4bd16f-a7dc-4747-8916-cbc39a59d447"
         },
         {
           "key": "mo.explorador.decimal.basic.2",
           "activityId": "260937f1-d959-5581-a061-1d3f6fb45cc3",
           "draftId": "e3a4d832-236f-5970-9ce4-970e54801921",
           "previewId": "20c77b37-3c9a-4839-b79e-603dda1890fb",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "85716f1d-2d1e-416c-9092-89ceeeac9c45",
+          "reviewId": "8d56657e-7eb1-4bc3-933f-fdda35fcb820"
         },
         {
           "key": "mo.explorador.decimal.basic.3",
           "activityId": "0f74c264-409c-57c1-9c01-c9cec9ce86af",
           "draftId": "5623c733-0aec-5404-96cd-592fe8416448",
           "previewId": "147cb007-7ecb-46b1-af72-9703b8610529",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "16ee9c66-96a2-4ff1-b757-1442d66144a5",
+          "reviewId": "7e8b7ddb-4f5c-429b-851a-13537e0b1cb0"
         },
         {
           "key": "mo.explorador.decimal.basic.4",
           "activityId": "3b05de1a-651b-5e5f-91a4-908ad22a81bf",
           "draftId": "f309f712-3b51-52a3-9dca-15e919aa53e3",
           "previewId": "9ae5261e-c090-448d-be97-a2642afb1222",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4d3a042d-5e5e-4895-91dc-367d84f68ee5",
+          "reviewId": "54604ccd-352a-45ad-8f97-95b52b46dae0"
         },
         {
           "key": "mo.explorador.igualdade.basic.1",
           "activityId": "9daaaa4f-91e2-5647-afc6-b85b4174fbb8",
           "draftId": "ba13661c-ef77-5ded-a03e-39a3c729d9fb",
           "previewId": "87803136-ef91-44e5-855e-c15e6d60de4f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "9c4afd8a-c66e-4820-b367-f8934efcbbb1",
+          "reviewId": "9b06b346-1969-4221-a63d-2b3857272bf2"
         },
         {
           "key": "mo.explorador.igualdade.basic.2",
           "activityId": "8cd7dfb6-838b-5e3a-8287-fa888a4a2138",
           "draftId": "4b275e58-86d7-59f0-98c1-a59a31313407",
           "previewId": "48bc7170-abe3-4216-9ea2-02354d4ca420",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1e4c5c4e-c636-47ab-80d3-684808ee1aa5",
+          "reviewId": "4e58ac47-9b1d-4b5e-a36c-92906858a61d"
         },
         {
           "key": "mo.explorador.igualdade.basic.3",
           "activityId": "1e721e3c-b7bc-57a5-a90e-d1f0aba3827a",
           "draftId": "8729b703-ff58-577c-9717-5e4bef7022d0",
           "previewId": "ec7aaa9c-c719-4536-9569-cc565b13dbad",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d7059328-7409-4aa8-9b92-79a9d4884471",
+          "reviewId": "11d3e12f-fe48-47d8-b7a8-074541d57a0f"
         },
         {
           "key": "mo.explorador.igualdade.basic.4",
           "activityId": "e4ab8408-6646-5a6b-93cc-4c6999afbc90",
           "draftId": "42aab9f0-19da-535b-b612-8ac1f1ac1e99",
           "previewId": "62877ffa-7fda-4752-a3b6-2221b126fff7",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "c2384fd4-269d-4b4e-9d7a-1dc3c3f0b8e0",
+          "reviewId": "db8e9b0a-da29-49d6-ae1b-0e65d0e293e7"
         },
         {
           "key": "mo.explorador.ciclo.basic.1",
           "activityId": "7b1b0a1a-2555-5462-9bef-64dd6d87f734",
           "draftId": "123f2a20-9b7a-56a2-8e4e-7fd32cd05647",
           "previewId": "6d62ffed-4853-41d5-8554-0978e2dea9a2",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4740c197-b225-4629-b97f-c18cb99dd9b8",
+          "reviewId": "19a549b1-19e6-409d-a750-cd2ee001b7cd"
         },
         {
           "key": "mo.explorador.ciclo.basic.2",
           "activityId": "bc6aa8eb-4ad7-5465-89c1-c4fe5a39d20f",
           "draftId": "140d44ab-6dd9-50a1-a492-4ca6fc0b2031",
           "previewId": "54c0274e-38a0-4ad5-906f-2e7432410fc8",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4ba04645-52cb-412a-9e4f-1f9cfe168c49",
+          "reviewId": "2ab6adb8-7fe5-4779-952b-0132dfd27fa4"
         },
         {
           "key": "mo.explorador.ciclo.basic.3",
           "activityId": "c72de21b-d2f4-5f7d-8374-882ae44279a6",
           "draftId": "fd636b1f-31d8-52f1-addb-a5a7f51b7f32",
           "previewId": "211f81e0-730d-4dfd-8867-29db335db823",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "9ead6df4-20bf-412b-996b-bd06d0336749",
+          "reviewId": "d16fbada-411c-4354-a84f-853498d8aeed"
         },
         {
           "key": "mo.explorador.ciclo.basic.4",
           "activityId": "450ed036-6fd0-57ac-947d-ee3a619fcce0",
           "draftId": "eeeb2cf1-fde8-5eda-be85-f7a4917bc51f",
           "previewId": "ff974a5d-d776-40d9-9492-3778204e5637",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4ae25a05-8259-43d6-ad5c-24269341afca",
+          "reviewId": "248252e4-f3f7-479e-9416-9af6a13cb2fe"
         },
         {
           "key": "mo.explorador.fila.basic.1",
           "activityId": "91ff21a1-690a-54aa-9071-84702ea09c31",
           "draftId": "9feccd90-ca13-5367-bed7-7dc852b96a12",
           "previewId": "ee6b3d4b-3553-4368-9291-b342d822aa2b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d22e4015-3cf3-4960-8f5a-4746e95876c8",
+          "reviewId": "66d6e5a7-4176-49ce-9448-1a5871418f68"
         },
         {
           "key": "mo.explorador.fila.basic.2",
           "activityId": "c59686df-b5c7-578d-a796-d03b200e9431",
           "draftId": "f237fdaa-364b-589a-9686-6fc543529a07",
           "previewId": "0a1ca02b-ddc3-4ac5-8bf1-ee7a46bbdd56",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "7c385b2f-57f8-4efb-89a4-107d0dc2a859",
+          "reviewId": "d59ed143-b9b8-40c8-8586-b194704fd0ad"
         },
         {
           "key": "mo.explorador.fila.basic.3",
           "activityId": "26383e39-c3ed-547f-9112-e3ca64ed710d",
           "draftId": "85d22259-aae9-5d9c-b922-bf11c72d69b9",
           "previewId": "7c814eed-b98f-483c-a8e0-b144b90fe850",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d4c64c80-283c-47e8-8ab8-284bf9720008",
+          "reviewId": "5e3dc72c-8afc-44a2-bd2f-266f2cc2a812"
         },
         {
           "key": "mo.explorador.fila.basic.4",
           "activityId": "e569f2bd-bb6f-5459-a7bf-560d53116ab6",
           "draftId": "f05b0f78-4dc8-54d0-add7-6bac6141928f",
           "previewId": "7d67a6bf-5e31-4b5a-9a95-03957eb38d6f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "9e3070c0-cb11-46a2-8c34-cf36a5ebf18c",
+          "reviewId": "05397b0f-056d-4b5d-b11e-9649d940bff9"
         },
         {
           "key": "mo.explorador.relogio.basic.1",
           "activityId": "ff7e614f-74fc-54f0-bf0c-c375f4ffbee5",
           "draftId": "9031b996-344b-507e-b043-4c2547bac72c",
           "previewId": "5d175b04-03b7-4ad1-8b0b-0fd8422d7971",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f1ac25f7-f483-4678-917f-b3cc2f08c910",
+          "reviewId": "02a27b46-c06e-4634-a667-0d4da16cf8da"
         },
         {
           "key": "mo.explorador.relogio.basic.2",
           "activityId": "f9fd142f-957b-5e69-8e88-2009fb76ae4d",
           "draftId": "392889a7-afd2-571c-bf67-19e8390dcad4",
           "previewId": "405bfa83-5efe-45ab-9ff5-d90dc5b9ea24",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4b9647f6-fe47-49cf-a326-f52fc38ce232",
+          "reviewId": "c16e9e6f-1fc2-4795-ba4b-c34d3fd8ccac"
         },
         {
           "key": "mo.explorador.relogio.basic.3",
           "activityId": "5a4a4909-8a46-54b3-8b60-f3bd217c0112",
           "draftId": "6bcc68a7-aed0-5cc6-8963-e8ea33bee75b",
           "previewId": "03fd24c4-dca8-47c7-8a78-64f1de8bac2e",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "174e48f0-0b4a-4dcd-9e9e-a7e13d9ce244",
+          "reviewId": "f1068787-b5ae-4924-a9eb-0504ded5b4bd"
         },
         {
           "key": "mo.explorador.relogio.basic.4",
           "activityId": "59438a05-ae5e-5b98-a1bf-84c473cd1d01",
           "draftId": "2b4e7428-1512-59c1-a48b-545ff666b6d7",
           "previewId": "c440400d-0efe-4d05-9a63-aa8e2e2c02f1",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "b886ac77-38d3-4de8-b8ca-5cb3b3f42331",
+          "reviewId": "b666bc97-c76f-4d84-ab6e-3279e237634e"
         },
         {
           "key": "mo.explorador.regua.basic.1",
           "activityId": "76e68ec7-f2ce-501f-a09e-e6c7e4f5570a",
           "draftId": "c9c634dd-ae12-5f78-b3d9-5ee3c417c7b8",
           "previewId": "5e3f8fb7-5e7c-4501-b2fd-3e98180f9f6b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "c1e50493-c790-4996-b88c-10a06a9ba113",
+          "reviewId": "340edab1-1078-4606-a8a7-6eb32a5e69e2"
         },
         {
           "key": "mo.explorador.regua.basic.2",
           "activityId": "d110bc4b-df9f-5084-9bc5-6b278c3ea48e",
           "draftId": "5b3c103a-2c31-5deb-8d9c-ba4103cafc87",
           "previewId": "174fcd4a-6bab-4ee9-890f-12d3bfa8f346",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "509557be-3bea-41bd-a9f6-d6fab04fbc69",
+          "reviewId": "39b14af1-541a-4424-a9c1-d1c7d19347ae"
         },
         {
           "key": "mo.explorador.regua.basic.3",
           "activityId": "11dfa3ef-ec03-54e2-89df-9e080a5ec428",
           "draftId": "c3c2811b-7019-51d2-8fb2-5e342671316c",
           "previewId": "623acabc-f4f2-4aa4-88a7-877cf4ace7e1",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "8c0454ee-0fe4-4b9f-b610-d07b0881efc9",
+          "reviewId": "e8666dfd-33aa-4c50-8f79-4f81dcb39af1"
         },
         {
           "key": "mo.explorador.regua.basic.4",
           "activityId": "b224a419-bee4-5648-9054-f326c51e47a7",
           "draftId": "aca4dd4a-28ed-55e2-898e-324758e36b77",
           "previewId": "f122a148-d814-4737-83da-dd3ee514fa55",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "e82f631b-dff6-4b11-b328-5befb69ece22",
+          "reviewId": "7f524c52-5cba-4e3f-bb7d-216f705ceb20"
         },
         {
           "key": "mo.explorador.contagem.basic.1",
           "activityId": "3759f8e2-eb22-547d-9121-b544c77883a6",
           "draftId": "c4e2b700-844f-549c-84b5-07809806b3c8",
           "previewId": "3d434085-0293-46e2-9cea-49ca747f9946",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "df7de596-f32f-4ac8-840a-075f1379a8a7",
+          "reviewId": "3a4f1e56-aacc-4fa4-a690-42c1bcb1a39b"
         },
         {
           "key": "mo.explorador.contagem.basic.2",
           "activityId": "8b4cbbe4-8709-5716-a43f-a72077810eca",
           "draftId": "483cebb0-efbf-5248-b4d6-2ed90fceb45f",
           "previewId": "312ce21a-418d-44bb-abef-56f75edf71a2",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "57763942-2573-433c-8da0-074375a7c8ba",
+          "reviewId": "90e936b0-d0ac-4d6c-943c-c0589894a8be"
         },
         {
           "key": "mo.explorador.contagem.basic.3",
           "activityId": "f88f2812-0f83-5f1a-94f6-1c44c84a2b7a",
           "draftId": "686a3b26-93d6-544d-bda4-1b561e44649d",
           "previewId": "df9c490c-117b-4edb-803c-4ae77964c3a7",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "3c802451-f52a-43d3-be27-624a39e15a6d",
+          "reviewId": "34029180-23fd-435c-bbab-08ee419e782c"
         },
         {
           "key": "mo.explorador.contagem.basic.4",
           "activityId": "78180c2b-f6fc-5408-ace7-7519419b6d13",
           "draftId": "287a0d60-f4df-5b65-89cc-dc26b9343947",
           "previewId": "15708b7e-52ef-42d6-845c-5617f8d08cfe",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "ae26299d-601a-4ab2-99c0-a5fb453166f8",
+          "reviewId": "d1e47976-b779-4925-85b3-f07d99f5f919"
         },
         {
           "key": "mo.explorador.caminhos.basic.1",
           "activityId": "668edcc1-96b0-5ce7-a5a7-6b95cb055e21",
           "draftId": "05812e5d-4137-543b-8d26-f829211a862b",
           "previewId": "d2cabe9d-29f2-4644-88ee-ef922b2b2a61",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "b823ded5-a2b8-4f0b-91c8-b9e1a9a566a3",
+          "reviewId": "a32edc7a-06fe-4075-b972-a0196541c5c5"
         },
         {
           "key": "mo.explorador.caminhos.basic.2",
           "activityId": "b09200bf-e835-5584-8826-8df112c1556a",
           "draftId": "a8907c92-e6ae-5b48-aa22-c69b14e951b4",
           "previewId": "acba8d14-441d-4546-bdcf-d8070a350761",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "bc645cdb-0653-4c9e-9981-d62e80779db7",
+          "reviewId": "e8d87574-4a94-422c-bbcd-b21b3c9cc4bb"
         },
         {
           "key": "mo.explorador.caminhos.basic.3",
           "activityId": "e982b86e-c290-5b24-b525-beeb9d3461b4",
           "draftId": "4c4b742f-e038-5e0d-9cf5-d8fd674dc866",
           "previewId": "0792d18f-a616-46ea-80c2-b09c10d14994",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "a635f6a7-ba40-42e7-ab60-add2b3101aac",
+          "reviewId": "5ee9ba44-05cf-4c04-bc39-5cc7a6a7502c"
         },
         {
           "key": "mo.explorador.transformacoes.basic.1",
           "activityId": "1e00459b-2fe2-5ccf-a2da-d7b57bb02590",
           "draftId": "0c80a234-3e6b-5bd5-8db6-f0333d8d6dce",
           "previewId": "6e78fbd8-7f9e-42d8-99c9-b6f15ed5f94f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "fb0bcd07-35ff-4b97-8969-bac281651200",
+          "reviewId": "3c47cb6a-837c-46a7-b210-5992106bf804"
         },
         {
           "key": "mo.explorador.cubos.basic.1",
           "activityId": "5a19f9ea-73b3-566b-850a-87146c49162a",
           "draftId": "cf259615-24f6-5ea8-bd0b-1f9f17b8806d",
           "previewId": "5e35ff16-545c-423a-b3a7-ae6dddc7460f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "b529060e-79f0-41e3-bf5b-ea0cbc665669",
+          "reviewId": "336c4225-2eb6-4157-af78-739f8e775930"
         },
         {
           "key": "mo.explorador.cubos.basic.2",
           "activityId": "bff7997d-47e3-5c3c-90ee-ae9da8713c96",
           "draftId": "7e8f1322-7184-5d51-accc-e1f2dfe0aa1d",
           "previewId": "00f434eb-26b9-4d05-af47-bdffb27a27fe",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "fc45e5d5-62cf-4b35-b583-913313272f43",
+          "reviewId": "d570c842-efb2-4819-8765-a5a91d6e125b"
         },
         {
           "key": "mo.explorador.cubos.basic.3",
           "activityId": "9796bb7b-4832-52c0-879a-257c68ff4de6",
           "draftId": "de13e61f-4c5b-5ac7-9893-a4f9767384e8",
           "previewId": "040144a6-1858-45ee-a6bd-664b7263a306",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "67d2e8c6-6ec6-45e7-9cbe-2c7e74294bb4",
+          "reviewId": "d1f16470-4918-4993-adb5-2c4812f1e518"
         },
         {
           "key": "mo.explorador.cubos.basic.4",
           "activityId": "e217a60e-3d14-5f51-83c6-0fc04292d8c1",
           "draftId": "1f32ef75-d87e-5cb8-bf70-28a966735e80",
           "previewId": "7fa50b6f-0716-4d53-b92d-5f7133939afb",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "0d17ae9b-9ccb-4699-9499-9d2d62620f6d",
+          "reviewId": "9197154c-92f6-4692-80c7-399bf3ede254"
         },
         {
           "key": "mo.explorador.logica.basic.1",
           "activityId": "8e8de307-9c03-53f2-bb7a-e73a72bbd8b0",
           "draftId": "cc59f09d-0883-5848-aec8-6fe167093ecb",
           "previewId": "4aa283a1-ec1d-4c57-8a06-ab2a7e797b64",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f06f22b3-d6f6-4b53-be0e-dad9b2c398d6",
+          "reviewId": "d44b7d4d-d1d7-4aa3-b8cc-b37944b38120"
         },
         {
           "key": "mo.explorador.dados.basic.1",
           "activityId": "6b890ec3-8c60-5075-8dd0-2725f4a54596",
           "draftId": "bd3b94dd-0331-5847-9ded-ba6b6d47f22a",
           "previewId": "99e8c583-338c-4d32-a9fe-b9fda1f7ce9d",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "049f4249-8569-45ff-b69a-1f610d954898",
+          "reviewId": "556ea409-0c07-45a6-8492-4ee6386a50cf"
         },
         {
           "key": "mo.explorador.dados.basic.2",
           "activityId": "2bcc62fc-1316-5748-912e-aaf5d3063638",
           "draftId": "b0c974f1-7229-53c4-b37c-356ba7538d91",
           "previewId": "12d5b596-5493-41c3-a5b3-ea1832e20a18",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "aeeb8d06-3d5b-40fd-9a28-24f1bec10f4d",
+          "reviewId": "821d80c2-da62-4078-9176-cfaa000c7eab"
         },
         {
           "key": "mo.explorador.dados.basic.3",
           "activityId": "2208a840-04e7-585a-a057-ee132026c056",
           "draftId": "9ca7c9cd-fa8c-589b-a3e8-640efbb6105b",
           "previewId": "0f0a2467-4cf9-46c6-a9af-48e9a3c046c0",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1a9f6f00-31ea-4edb-8d92-6f39a9628fa7",
+          "reviewId": "48babe5a-7419-44ca-9b56-1275e68a5915"
         },
         {
           "key": "mo.explorador.dados.basic.4",
           "activityId": "6aefef98-553f-50e5-8077-6617ddd15e5f",
           "draftId": "1176a618-29ad-53c6-a136-6c3772f5b930",
           "previewId": "8a8d8c25-767a-4483-82d1-5ff903201f52",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1b33d9c9-fd00-4ac1-9833-b34bf8309e98",
+          "reviewId": "157830f8-a444-4648-bd02-0657140e26d5"
         },
         {
           "key": "mo.explorador.operacoes.basic.1",
           "activityId": "9e8dffa8-d2e0-56fd-a670-65cfc15265e5",
           "draftId": "e16fa0c4-ba35-537f-b641-b23e461f547b",
           "previewId": "8927de3b-5fed-4fe7-be96-1bbd76bbb010",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "ed2dd756-c6d3-4a24-babb-6fdf50b83f92",
+          "reviewId": "31b30a30-cb73-4772-b96c-6c4f78cae466"
         },
         {
           "key": "mo.explorador.operacoes.basic.2",
           "activityId": "2387b6c0-0d42-5dae-b33a-93cb05ac136a",
           "draftId": "f1c2e0a9-d69f-5980-85e5-a83254580b55",
           "previewId": "20ab0153-5aba-414e-83de-35b4109f75a0",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "c8d6d969-6ae5-46dd-a214-0e20052e86cb",
+          "reviewId": "42cca6ca-3082-44c4-b08c-8d523f7f8812"
         },
         {
           "key": "mo.explorador.operacoes.basic.3",
           "activityId": "d8c04ddf-2d99-514b-90b4-9fcd9f5aa002",
           "draftId": "724acfc7-f047-594c-8f2e-78f0d454e5a1",
           "previewId": "d9d3a4f9-7925-44e4-b189-c1aeabeea8c9",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "a25836e4-ee92-489f-8ac9-195bce5b9114",
+          "reviewId": "b9f349d4-06e0-4d08-ae41-131e2eb5ad64"
         },
         {
           "key": "mo.explorador.operacoes.basic.4",
           "activityId": "472238ce-1b45-5b4b-835c-9c5e0295c48e",
           "draftId": "e269451d-9457-597c-911a-cbfb3ad139e7",
           "previewId": "798dabc2-03c2-49d6-8cfa-c0b65d74159b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "41426f06-6b9a-4968-82a6-fed242819871",
+          "reviewId": "87471923-b01c-4149-b92c-875f9b0cd114"
         },
         {
           "key": "mo.explorador.medidas-unidades.basic.1",
           "activityId": "74c08c51-5eda-51d9-9b99-4a0227edde7e",
           "draftId": "2c1b8e7c-b550-5ef1-b60c-6285db8f19a3",
           "previewId": "3cb897e9-41b3-4255-904a-5e886fdb4c4b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d69292a5-0412-4932-8f21-2a0835b25778",
+          "reviewId": "5c6bece4-dfad-4d1f-a344-c9a918bbb261"
         },
         {
           "key": "mo.explorador.medidas-unidades.basic.2",
           "activityId": "29e6e95f-5327-5c4d-a5cd-ce22419dec1a",
           "draftId": "3c02821f-185a-5460-81cb-8cee12ec9899",
           "previewId": "b66482b9-4592-4dee-af91-9700a5f48453",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "8affbef8-faf8-4207-b7c8-9b6de095f0df",
+          "reviewId": "f889d06f-47f9-4acd-802a-5cc5bb99e777"
         },
         {
           "key": "mo.explorador.medidas-unidades.basic.3",
           "activityId": "64cf654f-79fa-5940-a2bb-b92176cd0310",
           "draftId": "bed313ce-6f09-5f35-b81b-5ee9eafdf5c4",
           "previewId": "3d855497-8f26-4bd5-8af4-f2571d6f175f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "bfc0fb60-97b7-4c03-9163-57535d7668e6",
+          "reviewId": "2929898e-a0f8-4ab1-8e80-7064f50b5eeb"
         },
         {
           "key": "mo.explorador.medidas-unidades.basic.4",
           "activityId": "48265271-f370-5eea-b4ad-7dd66ca8e656",
           "draftId": "6169d920-ba2e-5784-b2d7-7931be241072",
           "previewId": "2a99b4d7-94f3-42da-b8d5-75b2babfd99e",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "ff26f0cb-52ae-4555-8e22-e8f83c5be690",
+          "reviewId": "0c90dee8-f54a-45b3-8d8a-f05da988863b"
         },
         {
           "key": "mo.explorador.calendario.basic.1",
           "activityId": "b6439554-dcaa-5abf-a892-451b5657c876",
           "draftId": "4430857a-ef9f-520d-ab4f-567e378d4c25",
           "previewId": "829a17d2-cd71-4adf-bc7e-65366fc56046",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1234cdb0-c95e-482d-9f8b-1dba943b10ee",
+          "reviewId": "4c86ef0c-98c3-4100-96c0-b63fc67eee88"
         },
         {
           "key": "mo.explorador.calendario.basic.2",
           "activityId": "0255d8e6-9c58-5f24-90e0-d077a9dc3841",
           "draftId": "cbdbed64-47ca-5d53-bd60-956c1a506c32",
           "previewId": "452aa22b-68cb-40cf-a68b-41e7d540bfa4",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4c81aa8a-2173-4114-9cf0-52f592c6341d",
+          "reviewId": "07bc0a14-10e6-48b4-8d54-85cb2b36bdaa"
         },
         {
           "key": "mo.explorador.calendario.basic.3",
           "activityId": "c6711867-18df-5c3b-bf18-46c3b96c6d31",
           "draftId": "b4deffbc-0633-51ef-8853-28a3f1053a0d",
           "previewId": "ecde053e-9ef0-4fa7-a2ed-d5b783c37da9",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1e4ea6cf-bdf3-47d2-ac52-739fa2c36dee",
+          "reviewId": "ffab70c0-5ed3-40e7-876b-aaf1ac9f0bf2"
         },
         {
           "key": "mo.explorador.calendario.basic.4",
           "activityId": "656e26ee-e10e-5035-975b-33c5152a109d",
           "draftId": "7258d420-65f8-5793-a921-9176e1c33e39",
           "previewId": "4a23a911-1ac2-4b9e-8996-ca54648efcd5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "a8d3b07b-46e7-4f37-bf33-6817327f0857",
+          "reviewId": "cde74a7c-3d88-4a6c-bde3-8cc005b71c67"
         },
         {
           "key": "mo.explorador.extremos.basic.1",
           "activityId": "d6ab4080-cce4-5e41-8053-7d443438eb60",
           "draftId": "8c544531-b1f3-5c28-a8bd-20e2a98082cc",
           "previewId": "13512ec6-18ba-468d-ae65-af0e96f27c6b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "31584f96-0740-475d-b057-564322b7ef85",
+          "reviewId": "f2c498cb-b446-4a84-912f-9d12a2660cd6"
         },
         {
           "key": "mo.explorador.extremos.basic.2",
           "activityId": "64e297d7-64c5-5b7a-975e-75f8c0e0a3c9",
           "draftId": "220bd04a-63eb-5e3f-bf52-1df1d4e8de75",
           "previewId": "cf737805-e080-4633-b950-d4de8d1732f1",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1ec0c486-f41f-4775-bac1-3fd28b527669",
+          "reviewId": "3ec138c2-be7c-44e6-b948-7c36c076bab9"
         },
         {
           "key": "mo.explorador.extremos.basic.3",
           "activityId": "94a3c087-660a-5c26-9c33-ace4a4c21116",
           "draftId": "ab27dc8e-eb26-54ec-afd8-e8385adc56d2",
           "previewId": "3b683f54-35aa-4002-9b83-345c17e6762d",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "9da7c854-4ec9-48d3-b22b-93c2ebade1cd",
+          "reviewId": "f827336d-91b9-4781-8e19-71f2ecde7b16"
         },
         {
           "key": "mo.explorador.extremos.basic.4",
           "activityId": "c249fadb-9db6-540c-94cb-968e164a565a",
           "draftId": "b20cf82f-c578-5107-af30-f237ec2f7c84",
           "previewId": "212bc7f6-ad98-4b2a-8da3-36feef467efc",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1073e1dd-3d16-4975-b20c-03ae5f9e3db8",
+          "reviewId": "865af420-0ff9-4a1a-a2af-e4b244867618"
         },
         {
           "key": "mo.explorador.area.basic.1",
           "activityId": "1a6db2b0-12a2-5484-8e9f-7da31b640f5c",
           "draftId": "2cdd75d5-1476-5636-a79e-3f4da86152a3",
           "previewId": "dee7342f-438c-4f0b-9ce5-b62acb65474c",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "c78f44cf-99ef-45b5-8ba7-41b2c4144e4a",
+          "reviewId": "701c38ef-f8cb-45f2-b32e-ef84e0c3479f"
         },
         {
           "key": "mo.explorador.area.basic.2",
           "activityId": "c4cfde67-67b1-53cf-bd1b-d6ec0d02e4d0",
           "draftId": "a328fd39-c904-535d-9f30-8533655ee102",
           "previewId": "64167d4b-bb31-486d-b403-0c4367a217d4",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "9e3083f4-e5a4-46ac-b0f4-ada7dd26c9ec",
+          "reviewId": "49fc9403-a6e6-4c1f-8c89-236111fa5cdc"
         },
         {
           "key": "mo.explorador.area.basic.3",
           "activityId": "f413d479-a6c7-5c0a-8d48-c20223e90fbb",
           "draftId": "711f9c54-f325-5a9a-a27d-12e4b7307cd0",
           "previewId": "50b13e5e-ee19-40a5-b503-d8a376f04ffd",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f89034a0-ce47-4854-8d96-9103521f95f4",
+          "reviewId": "6f4cbdd2-51e8-41c3-a594-64b629a5ef81"
         },
         {
           "key": "mo.explorador.area.basic.4",
           "activityId": "121c7f98-9bf4-52ff-b68b-622d9dfbe4eb",
           "draftId": "52bc0735-0602-56d8-9c83-0a82f3494a42",
           "previewId": "7d1d7ad0-59ac-4d1f-a257-d290d3ba21e5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "3f66f0df-3002-4fb3-ac57-67e13ad479f9",
+          "reviewId": "6f0c2c91-da4a-4ad4-8fdf-19302074a13a"
         },
         {
           "key": "mo.explorador.gavetas.basic.1",
           "activityId": "7897ecda-b8eb-565b-80b5-d4216e0c7bfc",
           "draftId": "7f4eeb50-d179-5cfc-a04a-fcd50defbfa2",
           "previewId": "7f390316-be08-4c9f-8223-06a97701bdeb",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d82d1f1d-969e-4388-a484-05a26b349c30",
+          "reviewId": "47ebc77c-ba28-4fd9-b7c2-f45169a09912"
         },
         {
           "key": "mo.explorador.gavetas.basic.2",
           "activityId": "48e295f5-d895-58d7-926a-edc3bee0489f",
           "draftId": "01cc1ad9-56dd-5371-b18b-d6ab81b1b474",
           "previewId": "e6cfaff4-ad56-405f-85e2-8d47e627631f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "15c42379-56e7-404a-aa5e-2e12bb211d71",
+          "reviewId": "ba6be3ea-09fd-467a-9efd-44f2648b4b08"
         },
         {
           "key": "mo.explorador.gavetas.basic.3",
           "activityId": "849a942e-beea-5ab4-862d-c274e0b7a7c5",
           "draftId": "3ad46944-4e45-5e49-88ce-c5855fac06c5",
           "previewId": "8d94b1a8-855e-4669-9a94-56e5509ffb20",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "ebb04a6a-fc0b-4b68-bbee-325cd468d7c0",
+          "reviewId": "24f411af-dc26-4830-a001-8f4b29c14802"
         },
         {
           "key": "mo.explorador.gavetas.basic.4",
           "activityId": "e40157bf-2a18-5743-9816-1dee9cb5e7a9",
           "draftId": "b27af741-ee5d-5143-bd3d-527c29950113",
           "previewId": "c06a6d75-efa4-4075-9040-354bbcc4395a",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6c7f833d-d342-48ea-8dc8-0d5d8b402fe5",
+          "reviewId": "e1b595cf-809a-40fd-b43c-075d263a0a13"
         },
         {
           "key": "mo.explorador.oficina-pecas.basic",
           "activityId": "f72b176c-5a80-5cf4-bdcc-93e85719cd88",
           "draftId": "8ff3dce7-aca0-5b88-b8d6-25e4d96fb42e",
           "previewId": "69f0e1f2-7948-45ad-8779-efe6d2e3fd51",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "7efe6341-6dfa-4c04-b9e5-e7611ef673f8",
+          "reviewId": "46ec1243-03cd-4174-a3e6-d5c71c4db840"
         }
       ]
     },
@@ -969,6 +1235,8 @@
       "title": "Matemática · Explorador · Intermediário",
       "profile": "explorador",
       "kind": "bibliotecas",
+      "state": "published",
+      "version": 2,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/a12c90ed-b5ab-55aa-9285-1519efb1f91a/testar",
       "files": [
         {
@@ -990,686 +1258,909 @@
           "activityId": "65ee0bac-5576-505e-be31-e7c46aa1bdce",
           "draftId": "d88f0e8c-c7f3-5f90-ad81-c9c1248ef7dd",
           "previewId": "d41dd89c-3e19-4366-a05a-f211e4f92529",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "ca6e3f0f-a06b-426f-9d2b-361a519bb6a5",
+          "reviewId": "c9610658-bb87-4608-a1ee-85508bd3c85a"
         },
         {
           "key": "contar-e-comparar-4",
           "activityId": "bd04bd8e-8842-5ed4-82b2-fb8a52dee7cb",
           "draftId": "5461d5c3-3283-5d11-90a7-95d9cc0e996e",
           "previewId": "4935fab2-19f2-44a1-8636-8f0b4c903173",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f285e97d-0ee2-4d63-b478-324c0bd64652",
+          "reviewId": "74df2dc1-1ce6-42d1-bb38-74d02ebbf890"
         },
         {
           "key": "contar-e-comparar-recuperacao-1",
           "activityId": "7eb9f2fc-cebd-5295-b361-ca92b4ae0262",
           "draftId": "6d7e7836-84a6-59ef-b2fa-2d8fb793b055",
           "previewId": "50a467fe-68f4-4a67-9d38-f045cc197761",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d48cca96-dbc9-455e-8dc4-7b2b0dd8bc5f",
+          "reviewId": "baa8a2ae-e272-43e0-9119-ddcd757ee36d"
         },
         {
           "key": "contar-e-comparar-recuperacao-2",
           "activityId": "2809f5e5-b07c-53af-8850-c928be940b53",
           "draftId": "dfa6df2d-b943-50a0-8354-62695c02a022",
           "previewId": "8158d1ec-7515-4bdb-ad9b-6bcfe3323302",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "99f0dbf9-140a-4ca4-b280-1982499df9db",
+          "reviewId": "09ac4fec-7293-4295-9a95-8d2f9e43c8ba"
         },
         {
           "key": "formas-e-posicoes-1",
           "activityId": "27b5d7da-9730-5444-85a4-375dbdda0f86",
           "draftId": "2efe76f2-00b1-506f-acdc-5b7894d3a508",
           "previewId": "31b19cdb-1f6f-47c6-921a-c0260ba4fd36",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "8d293cb3-cbbe-4139-b0e1-44b504966a5e",
+          "reviewId": "2cb4a7bc-bd95-43b6-9c64-a09a787f33f3"
         },
         {
           "key": "formas-e-posicoes-3",
           "activityId": "2bf647c3-2397-5585-89ff-2814881d2c62",
           "draftId": "df3707f9-7e15-55ca-84aa-7cabd12251d7",
           "previewId": "b079010c-28c4-4275-9ad3-934d6944ac24",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "ebabfeae-2e12-47ba-9436-d83477d899d9",
+          "reviewId": "634f401c-24bb-4046-8091-4825b4af5380"
         },
         {
           "key": "formas-e-posicoes-4",
           "activityId": "891d2347-1872-50b1-bce4-c798e63a7e24",
           "draftId": "16ac1d41-951d-5181-90d4-5d4db00a28ac",
           "previewId": "d9211a1c-d0ed-42f5-960b-cfeb1319f584",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "01884720-267c-4b5a-a007-bc04b757d42e",
+          "reviewId": "de99f071-cced-445f-9e51-66964fbbf4eb"
         },
         {
           "key": "investigacao.contar-e-comparar",
           "activityId": "aa565ffb-aea4-560d-b2d5-a02603fff535",
           "draftId": "ba27ac78-b07b-50fb-98e5-b6cdb0518317",
           "previewId": "715181df-4394-41d1-99cb-0d3707d28952",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "fd950a31-7a79-4f15-99b8-e1aef0db1daa",
+          "reviewId": "15f0deab-7742-4ed0-be56-e82ebb0cb286"
         },
         {
           "key": "investigacao.medir-e-comparar",
           "activityId": "468e59de-eb8f-5909-8cee-1d3454119875",
           "draftId": "692b9e4d-3e6d-5ab3-977e-102e39ae2193",
           "previewId": "288173a2-e526-4d65-92b3-48709216b400",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4f1a10c6-af61-4c23-bcdb-3c19d618cff0",
+          "reviewId": "e220ea45-0236-4f3d-9abe-bcf3a0755ff2"
         },
         {
           "key": "medir-e-comparar-1",
           "activityId": "71686264-61bb-5d74-9c39-55147c2dbd77",
           "draftId": "2b300d0f-c9a6-5b4e-bace-28d40408d145",
           "previewId": "860c6a31-1fee-4189-9368-06efc156f3c4",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "09c7f1b3-8950-41f4-9edf-219a38b7b59b",
+          "reviewId": "1ba4ae32-986e-466c-9243-1a908b45650c"
         },
         {
           "key": "medir-e-comparar-2",
           "activityId": "88c4f9f9-4b4c-5d8a-b8be-11ae43a5ff25",
           "draftId": "c133899c-fb65-50ec-a85c-bb589823d752",
           "previewId": "89ef4d4b-9a85-41f3-8954-6867f6fae9a1",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4b8e8b8e-fb5a-4f0f-8b06-e8ac92b6d949",
+          "reviewId": "8b1893c7-47f5-49cb-863b-ed960ddc28f7"
         },
         {
           "key": "medir-e-comparar-3",
           "activityId": "39b8fe0e-6dba-50f5-9475-fba395544ac2",
           "draftId": "aa671c4a-78b2-5012-8601-30c9542d6773",
           "previewId": "ece44047-857e-4e4a-9e00-70b3d046f2e1",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "fa748ef9-b72f-42fc-b9f5-9162b949f35b",
+          "reviewId": "b237b2c5-a575-41b9-870f-a09043795cfc"
         },
         {
           "key": "medir-e-comparar-4",
           "activityId": "a8870fb5-7832-589d-8b77-61aa2b6d9220",
           "draftId": "76949bda-b851-58b5-8558-dde174938828",
           "previewId": "522733fc-64db-4968-8ee7-c5b39daa968a",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4345956f-4681-4d5f-9496-2691aed0a3f5",
+          "reviewId": "777eb494-6e8f-4958-a470-340035d59aa9"
         },
         {
           "key": "medir-e-comparar-recuperacao-1",
           "activityId": "98bcbfda-83c9-50e3-9661-e4122bafcba4",
           "draftId": "0dab75f3-2d12-5072-b8f9-e44f15417afa",
           "previewId": "12af4cdf-14e5-4b91-ad03-fd026714d56a",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "e8575d33-4264-412a-89d6-237b1a17893a",
+          "reviewId": "72fd8159-9451-42d5-8c38-0bb5f4990141"
         },
         {
           "key": "medir-e-comparar-recuperacao-2",
           "activityId": "816c48a8-5320-5987-a518-c0595c33977b",
           "draftId": "88666c01-81db-5095-ab9c-daf17c2733d3",
           "previewId": "8e7d05ae-42fd-467a-b1b6-c98d92ff343f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "ebc9ebfe-77a7-4876-b464-47c2477a4516",
+          "reviewId": "f71d4a33-12c6-4414-8513-cb83a66d2548"
         },
         {
           "key": "problemas-com-desenho-1",
           "activityId": "b332bbde-9fe5-5254-9fa7-67b7ebf0ae8b",
           "draftId": "6e3c7a71-0c1d-5f11-9c7a-b9dad1ca8fa3",
           "previewId": "5e7bfcd2-8ce3-40dd-8fc9-f024eef8128b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "074d7daf-dd3f-4204-ac53-28c98e36165e",
+          "reviewId": "414fc208-661b-4d6b-86db-cf9ca0057a38"
         },
         {
           "key": "problemas-com-desenho-2",
           "activityId": "7f93b18c-a53b-53d8-a4f3-48f84c649708",
           "draftId": "28900cb7-4787-5211-9e5f-648ed653046d",
           "previewId": "92ab2655-50f1-481e-ab1f-abc05f3c0d4e",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "401e15a1-e336-494a-895b-015ca088340c",
+          "reviewId": "3d668bcb-77a3-47bf-b233-68302851a312"
         },
         {
           "key": "problemas-com-desenho-3",
           "activityId": "b907cb5b-09b4-5a6a-bb34-f83f836ac95c",
           "draftId": "52580fa5-6e5f-5525-aad5-8ac8af1b3ee3",
           "previewId": "b537bb66-5194-4890-a1ea-5387ff9a139a",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "dab31ced-a408-4b70-90ac-d1d185e14be5",
+          "reviewId": "29059154-89f1-49dc-bd8d-674b1f5fdaef"
         },
         {
           "key": "problemas-com-desenho-5",
           "activityId": "bade2ae5-b620-577b-b3d5-676aacf2aa66",
           "draftId": "03d47780-695d-5dc2-b38e-4b74f2374fa8",
           "previewId": "67358f03-ef60-4e1c-ae16-b01301a00f7a",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "de057fde-9c8c-4eaa-8afd-d50131568056",
+          "reviewId": "bf36303c-1af8-4316-b2ec-3b9589e8c2e3"
         },
         {
           "key": "problemas-com-desenho-recuperacao-1",
           "activityId": "50020d8b-037d-5bd9-8f7b-956045871535",
           "draftId": "094d667c-c791-54e9-9c29-7ccbada567c5",
           "previewId": "777463e4-3558-40bd-ad42-d3bbfd346084",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "489b609c-7447-417e-bf3b-e52cbafabdcd",
+          "reviewId": "6e3e6b38-fb43-43f1-9ad1-d5c14dde4ddc"
         },
         {
           "key": "problemas-com-desenho-recuperacao-2",
           "activityId": "f8f64333-409b-5202-8798-b7c2b1cda64d",
           "draftId": "3724fcbd-6f39-5c33-b8f8-18ec93cceb1a",
           "previewId": "7e7d5339-0768-49a0-a9a4-aa8549d10eb5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d4569c38-4e68-46c3-9e21-737bb6d8b355",
+          "reviewId": "b5a59fb2-5339-4829-a1ee-f0389f8564ea"
         },
         {
           "key": "sequencias-iniciais-4",
           "activityId": "d7e567f9-ff00-5628-9a8f-1d3358e026ad",
           "draftId": "12a8a9ff-6932-5dd9-9b3b-05453a417563",
           "previewId": "3c5ba8b1-5f5e-46cb-b7e7-7bc975185af5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "7708c676-999a-4903-83d9-fd8e69c03046",
+          "reviewId": "787b24bf-bf75-414e-8ab2-59806dd89a4d"
         },
         {
           "key": "sequencias-iniciais-recuperacao-1",
           "activityId": "60eb7024-f8d8-5d3a-9ff5-fe9dd0598fad",
           "draftId": "f82bec1f-ac97-5d9b-84fd-61c5d0551010",
           "previewId": "1699cfe1-0e23-4458-bbe5-f4a8534d49be",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "adae557f-6efb-43ac-bda3-04ce4f85f189",
+          "reviewId": "54fcb87a-e0c5-4490-adef-693057c1c312"
         },
         {
           "key": "sequencias-iniciais-recuperacao-2",
           "activityId": "1c850595-45cc-5205-8291-652355e6b5d9",
           "draftId": "5023ceda-eced-5f9e-9280-aff6bb06d234",
           "previewId": "70ae17c6-a192-4778-86ef-b9a0154fe298",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "a8180164-1da5-4871-a410-31bbf2b06072",
+          "reviewId": "40c2d4d3-2c5d-4fb7-8ac2-aeb2a05912ae"
         },
         {
           "key": "laboratorio.l01.juntar-tirar",
           "activityId": "781dedb3-00f6-5b70-9f97-9e4994e4e879",
           "draftId": "0b299308-4e6a-530f-8fdb-797fc7ec35f6",
           "previewId": "d6d16808-c2a9-4d2d-a7f7-535f2e5eb14f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "b8475f95-61e0-4904-ad96-5ec25923d97e",
+          "reviewId": "98cb5a44-b546-45cf-904f-6457b72fc3f8"
         },
         {
           "key": "laboratorio.l01.passos-e-explicacao",
           "activityId": "57a32b99-7eb8-5c3a-b86b-0e4760d1afc7",
           "draftId": "d693c3d5-efbd-5c21-afaa-3b762a4d2668",
           "previewId": "33e89de5-4d7b-4579-bccb-d733ea725172",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "649b2370-de15-4415-813b-179fa7460771",
+          "reviewId": "69cf5bd4-f796-449b-8535-6f38b67a9ddf"
         },
         {
           "key": "laboratorio.l04.horas-e-calendario",
           "activityId": "31da7f99-a038-57dd-9a13-56bab62277df",
           "draftId": "a769d10f-c6e5-543d-88dd-906456aadf7d",
           "previewId": "edd50040-2141-4f4b-ab0d-5efd9c7cd310",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "3c818eef-b79e-43ae-b5cf-fe58751bf3c6",
+          "reviewId": "62108c01-0da2-434c-afdb-df383a4a6504"
         },
         {
           "key": "laboratorio.l04.unidades-e-regua",
           "activityId": "8e5fb4de-603c-5656-9168-ec0b2c0b1c58",
           "draftId": "3675a4b1-6784-5b50-9626-db6a36d1dbbf",
           "previewId": "f952c429-7aa2-4d25-9fc1-102a07b6517a",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f97e5115-9161-4217-99d6-6e60cb8b83f7",
+          "reviewId": "deb3e2c4-bdfc-458f-975b-bff28dd5c81e"
         },
         {
           "key": "laboratorio.l09.escadas-de-pecas",
           "activityId": "17e6b3e7-e5ec-5c6e-b1d7-337e19fb9aae",
           "draftId": "c5d7857e-670c-5fdc-bb17-bd1112727256",
           "previewId": "a26d8b4e-4bdd-4e5e-8f89-4fedb149dbdd",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1d5a038c-6844-4ed7-b40f-ae13144c4ed1",
+          "reviewId": "e21ca9fb-417a-4b83-8bcd-24c889fc139c"
         },
         {
           "key": "laboratorio.l09.lacunas",
           "activityId": "a6ac3d53-18f0-5912-b617-c1d2835ba926",
           "draftId": "a51e20df-25d4-5a2a-8810-b2e18fc6af0f",
           "previewId": "8761c5b4-1bb1-4300-b442-58fc4eb96392",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "1885e7ab-a5e7-4ccd-b179-2a8fdb21d775",
+          "reviewId": "c74be4b6-834f-4fab-a8d2-876b163c080a"
         },
         {
           "key": "laboratorio.l15.testar-casos-visuais",
           "activityId": "74ade31c-4e40-5e1d-9772-95ad5577751d",
           "draftId": "15890c7b-fde2-5d00-9277-2db8d68c1b8b",
           "previewId": "9f323dc5-6099-45ce-a05f-d1a9cef8d5c6",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "dcb93d74-7033-45b3-b2f5-05cdf6e38319",
+          "reviewId": "dc792af7-4176-4d71-84d4-624d945ab6dd"
         },
         {
           "key": "laboratorio.l16.moedas-preco-troco",
           "activityId": "163995ca-a9a9-598f-a26b-22acfdf67fd9",
           "draftId": "cf4cfbec-43f5-5a88-99d9-136b7225d797",
           "previewId": "72b8fdaf-0f5f-43e7-8ab6-8fe4ff04f7c9",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4804f736-3517-4a75-88c1-5f232bbd382e",
+          "reviewId": "db955d7e-a1f0-436e-838c-8c9b7945dff0"
         },
         {
           "key": "mo.explorador.decimal.intermediate.1",
           "activityId": "3653c496-4550-50e6-b350-cf329b825271",
           "draftId": "d04e1ecd-e6a6-5e0f-b5bf-0e03d672a82c",
           "previewId": "d91759e6-9b32-41fb-8500-4f179c3aad52",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "e79591a2-eddd-4629-a0e8-ad1621d7e12f",
+          "reviewId": "793bd286-4182-4c01-b4fe-88d9ea13a5e5"
         },
         {
           "key": "mo.explorador.decimal.intermediate.2",
           "activityId": "bcce50cb-9ea6-5518-825c-97e1ffbf2e45",
           "draftId": "afcf52bf-df1f-50f8-a1ed-aef8b28815da",
           "previewId": "18d14969-ee10-4074-9aef-059a5436c47d",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d2f4dc23-76ac-4901-914e-b943df40e4cd",
+          "reviewId": "0446d4ca-aba5-4884-94d4-2c644cc98bd0"
         },
         {
           "key": "mo.explorador.decimal.intermediate.3",
           "activityId": "eb009913-5722-5460-91b7-f7ed2062b0fb",
           "draftId": "b3e3d12d-8c44-5590-8cb1-5f4bbde66d68",
           "previewId": "e78d73f9-7650-474b-ad14-e795ab575905",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "b87b20fb-9045-4f68-9dfb-4045755ca9b8",
+          "reviewId": "db33a649-bad6-4e95-b431-f8de856ed8ec"
         },
         {
           "key": "mo.explorador.decimal.intermediate.4",
           "activityId": "f88510e4-1e80-5815-82da-9e3c9d5e0ea8",
           "draftId": "8a845642-b78a-58fd-bb33-caa5615770c3",
           "previewId": "6283b6b1-cbd8-4652-9b27-caee309d8cbd",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "b147b2f5-03ad-4763-9a80-c3e08c795991",
+          "reviewId": "503699a0-6e89-4b3f-a3f5-c3a4056f8ef1"
         },
         {
           "key": "mo.explorador.igualdade.intermediate.1",
           "activityId": "674d48cd-f26c-5bdc-9db8-1cdb0590235f",
           "draftId": "3ff286a1-51e6-5265-81d0-283dedf74d0c",
           "previewId": "be93262d-b082-4b51-a537-a6598306f656",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "85e2d750-fa3d-44dd-8662-b60d25a7a981",
+          "reviewId": "4ffbff8f-52b1-4c60-a13d-cd802385c5e7"
         },
         {
           "key": "mo.explorador.igualdade.intermediate.2",
           "activityId": "377bf369-ce07-5024-a271-3991f53a5a58",
           "draftId": "4e11b3bc-06fe-5121-b68e-d4c74fed9ccf",
           "previewId": "e3f78ba6-f3b2-48c2-9668-64d7d771c5bc",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "321731d2-7ab0-4ffa-92d8-11c92f862f57",
+          "reviewId": "e09f2755-ccac-4b9e-a130-4c53d7710d5e"
         },
         {
           "key": "mo.explorador.igualdade.intermediate.3",
           "activityId": "ac2d75c4-4408-50c7-bc2e-ad6fe5b5f4df",
           "draftId": "a1dd19b1-ee2a-584f-9842-4cbd56586470",
           "previewId": "746616b6-fa33-4f42-b2a2-502423572593",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "8b4709ac-a5f4-42ff-8ca9-889b7793cfa1",
+          "reviewId": "100712ce-93bd-4212-9968-e03e13bf00c2"
         },
         {
           "key": "mo.explorador.igualdade.intermediate.4",
           "activityId": "d6d79830-358b-56ca-8964-fbba797b9f67",
           "draftId": "959aaacf-03c3-5a92-a04a-7404d4c1d721",
           "previewId": "af41dfa3-ca04-4e17-8849-e9bb2152a798",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "d438cc8e-d7c8-41b8-90c8-15fc649dce0d",
+          "reviewId": "036def8e-50a6-4d9b-b406-7cc54269817d"
         },
         {
           "key": "mo.explorador.ciclo.intermediate.1",
           "activityId": "9e6b7c6b-86cd-5cdc-b043-2a79af56f80e",
           "draftId": "c09870e1-db12-5ede-adf7-30692fa85e96",
           "previewId": "eab858b2-4cc0-4b3b-b0ab-02d4e4302126",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "23f95458-dbd4-4ac8-b65c-5e7b9552872f",
+          "reviewId": "2dd33a10-857f-4b37-a0f8-75bbe6170f78"
         },
         {
           "key": "mo.explorador.ciclo.intermediate.2",
           "activityId": "f73db8f7-c9d0-5bb6-bf5a-a7a3e20d15fd",
           "draftId": "3adee55a-6f6c-513b-926d-6e1ac33b90b9",
           "previewId": "b43d499f-bba3-4b86-9483-3cd7596499e1",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "c8c4300c-310d-44af-aeeb-8abe20b9bf29",
+          "reviewId": "3172a4a2-ff8e-44a2-9286-8988ea9f5793"
         },
         {
           "key": "mo.explorador.ciclo.intermediate.3",
           "activityId": "dae3e263-8475-55f2-911e-958d8ad45f29",
           "draftId": "96c0f3f4-3a08-5b53-9189-656f36b4e041",
           "previewId": "5d8b9b23-5ca2-4c81-8d31-54da367cd036",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "62793e69-5a76-4687-958a-3ed38f7d337b",
+          "reviewId": "3ee4bb82-52d7-44e8-8d14-2b65b3db7e63"
         },
         {
           "key": "mo.explorador.ciclo.intermediate.4",
           "activityId": "633dab35-80d7-5c39-aa2b-faf9b05b6d50",
           "draftId": "19b8c793-769b-5dc2-91d5-61ce88222948",
           "previewId": "f11d7236-dc3b-4166-bcc0-7895133aa33d",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "92241869-873f-4e38-a86a-46c59fb08ad3",
+          "reviewId": "71c216d4-6d5c-4af4-9d5f-ae9fe59476cb"
         },
         {
           "key": "mo.explorador.fila.intermediate.1",
           "activityId": "829d4dad-6e6e-5450-a6ba-e379b5e32628",
           "draftId": "4a6fc96c-0669-5a01-aab9-aa038b3a751c",
           "previewId": "4c66dce0-83af-4325-b452-46129b7c4875",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "e52f4b35-32ce-489c-a686-1351fb5c9f8d",
+          "reviewId": "bc6704e6-65bf-44be-ad86-cf9245aa4721"
         },
         {
           "key": "mo.explorador.fila.intermediate.2",
           "activityId": "b4d1f3f4-0316-5b2f-af39-a8377655659a",
           "draftId": "6a2a49e6-df53-5441-8cb3-ac215e4f2096",
           "previewId": "63456960-bd0d-4259-874d-5846d526dad2",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "8161d3ba-d0b7-498c-ad44-7c72aaab1629",
+          "reviewId": "477f32d5-a1d2-4658-8bea-ab1a614b4ed5"
         },
         {
           "key": "mo.explorador.fila.intermediate.3",
           "activityId": "0dc89a82-9bc1-59a1-91e4-031a87f0b84e",
           "draftId": "5c84b3ea-4ba0-54ce-b5db-b383fae9f72d",
           "previewId": "e7703619-a01d-47aa-9af3-37c53d3ce08f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "95c2d9cb-7155-4c22-9c27-9fa0923e42bd",
+          "reviewId": "1295112f-0587-40ca-bc63-4c16143f378e"
         },
         {
           "key": "mo.explorador.fila.intermediate.4",
           "activityId": "922b41cc-ffdd-5380-95e5-2fcf652a1773",
           "draftId": "6b0f9ba9-2e88-5869-875f-df29bf70e3d0",
           "previewId": "0c3f01fd-0ffe-47f0-a03e-0aa7a7c2eb3c",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4000ea2f-e18d-4004-91cc-0089bb496e3b",
+          "reviewId": "c714abc4-8e0d-4719-80f3-2369935ba3d6"
         },
         {
           "key": "mo.explorador.relogio.intermediate.1",
           "activityId": "12da963d-e715-57c9-b0ab-333be871dedf",
           "draftId": "ff0a9d1f-4d95-52ed-a837-946d8f14cc33",
           "previewId": "033fa2f6-bba9-43c2-9c83-d40deabc2fcc",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6621c40b-2849-4261-b9a9-507cc078fb80",
+          "reviewId": "badf52e5-0be7-4538-84c4-949ca30016c4"
         },
         {
           "key": "mo.explorador.relogio.intermediate.2",
           "activityId": "748c4ed6-90a3-5fe5-93ac-0c26fca702f8",
           "draftId": "a26267d8-35ea-5052-908e-17d206da727b",
           "previewId": "21387176-46e5-4d66-85e1-82c633d90f4e",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "bbefe74b-e465-4f9d-a6b6-0966d9f8caff",
+          "reviewId": "e0dc25fe-f824-4c07-b5b8-817fb84f5813"
         },
         {
           "key": "mo.explorador.relogio.intermediate.3",
           "activityId": "e7b492ae-756a-5d7c-84bc-c8f79ce2ed9f",
           "draftId": "7c7426e0-f45d-5e11-a07e-0477bbe58efc",
           "previewId": "01df6bb3-7b1d-4ece-a66c-e698645d7656",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "7c059917-71e7-4223-b9bb-14c1df371583",
+          "reviewId": "2bbb9f6d-fa67-4aef-b1b5-eb86df588651"
         },
         {
           "key": "mo.explorador.relogio.intermediate.4",
           "activityId": "39ab05e8-3748-5ae6-a96d-4b5798c230b0",
           "draftId": "1de746d3-6574-594c-b48b-c465eaca1d28",
           "previewId": "a7721fc4-c69a-4703-b4e0-3d9ca4d63a96",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "41e64312-b0d5-4064-b8c5-3e73d62170f4",
+          "reviewId": "c1f72100-e5eb-467e-95f0-d3ac68a1e641"
         },
         {
           "key": "mo.explorador.regua.intermediate.1",
           "activityId": "03420aad-9936-5690-a650-b353c427b1a9",
           "draftId": "2351f839-7c2d-5e94-ac0e-7f50bd3ad753",
           "previewId": "4d99604a-f8a1-4c44-a8fd-86f8735fc241",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "3cf2956e-ce42-41a2-b88b-462939fbefa6",
+          "reviewId": "27f3aedf-7be9-41a3-b038-73170c49c08b"
         },
         {
           "key": "mo.explorador.regua.intermediate.2",
           "activityId": "3b7d829e-02ac-5d22-b901-71176c64833c",
           "draftId": "9c052dbf-4d00-5a79-b368-e1a5ca76db58",
           "previewId": "535866e7-1ef4-41c2-b755-89025e1eddfe",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "52389def-a4d7-4ce6-8735-f16b67c5dee2",
+          "reviewId": "b2303428-3d59-43fd-abd2-12e399020dab"
         },
         {
           "key": "mo.explorador.regua.intermediate.3",
           "activityId": "c4bb9c45-6276-5839-80e8-94090ce8fb5f",
           "draftId": "bd92a481-bfa8-59f7-93fa-522f3d510c9f",
           "previewId": "31fabeb9-0feb-4bbb-8bbb-fa6face3311b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6ab8098b-d77c-4761-97fd-99f19d57fcc8",
+          "reviewId": "68790e74-04c6-4f38-a9cd-add90339669e"
         },
         {
           "key": "mo.explorador.regua.intermediate.4",
           "activityId": "3ba60595-1872-5218-8ddb-dcf783367fda",
           "draftId": "47d4402a-56c3-52a4-8ca2-d66d825ff1ad",
           "previewId": "61e03a87-9ecc-44c8-96f2-16e6abb0c96b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6900c2f0-2a0b-4b7f-9a06-017c4a58c476",
+          "reviewId": "b79efca8-ceab-4be2-9050-ac54bd0747d4"
         },
         {
           "key": "mo.explorador.contagem.intermediate.1",
           "activityId": "d2ab1037-ad37-5be4-888c-036a55cf6ab8",
           "draftId": "79c0219f-1fe1-598b-9f54-87e400abe221",
           "previewId": "53fff8ed-177b-4a4d-879d-172e7cc5ce2d",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "11ffe6a7-d74c-4110-87e7-d798a8db720c",
+          "reviewId": "5e6cdb2c-5328-41bc-b3d2-af226d7d359f"
         },
         {
           "key": "mo.explorador.contagem.intermediate.2",
           "activityId": "ddd2d451-c6d8-5af1-b835-2ab7ee33041d",
           "draftId": "89b539db-74cf-5a96-94fd-aaed5e10f9e1",
           "previewId": "f3dc5160-0cdb-4c9e-9763-a6909adb043c",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "9e5f37cd-5ebb-44c5-9783-0ec8a0a840da",
+          "reviewId": "3f07f2a1-eaf6-4ee8-8912-ed7fa0d547bb"
         },
         {
           "key": "mo.explorador.contagem.intermediate.3",
           "activityId": "b9e8152a-d192-5c71-8abf-056a4e3ba4ea",
           "draftId": "a7eb6249-42b3-5307-9b30-c93de6593ad1",
           "previewId": "0a0e1c05-38c8-4de4-bd63-ecb83429804b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "5f77a370-4ac2-4032-ab5a-5d122dd81e5a",
+          "reviewId": "98b0aba9-211e-4db3-b567-c1cf95432e2d"
         },
         {
           "key": "mo.explorador.contagem.intermediate.4",
           "activityId": "ca4b414b-e145-576a-af38-89703bdfeab7",
           "draftId": "c91cd751-d8b3-5be4-b2f5-78344e49ee1d",
           "previewId": "a403d129-4815-42b7-8541-8891668e75dd",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "c0cc99bf-87ca-46cc-b611-1bb1105f41c3",
+          "reviewId": "02977b27-68ab-4634-b762-8b848f761de7"
         },
         {
           "key": "mo.explorador.caminhos.intermediate.1",
           "activityId": "8e7fb266-b5a0-5b54-8bf2-7c44ee270722",
           "draftId": "595f3ef8-9cf6-5df6-8db7-60d551407040",
           "previewId": "850ebd45-ef4f-4759-8342-1d96fb6c1e44",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "786ea361-7208-43ac-8021-a723cd85c514",
+          "reviewId": "48e75d60-10f0-42ca-8efa-e8929ca672e6"
         },
         {
           "key": "mo.explorador.caminhos.intermediate.2",
           "activityId": "9bf7a84c-29fc-5fa4-bc56-7c5249f08f29",
           "draftId": "6d8feb83-82a4-5442-96bf-939ec28af97d",
           "previewId": "283a4442-d38b-445a-b76f-78ce1f6f5e22",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "7893a37e-9778-4aa2-ae64-59c4dbe6f1e8",
+          "reviewId": "237750e2-a524-4881-bbbb-224d4aeec245"
         },
         {
           "key": "mo.explorador.caminhos.intermediate.3",
           "activityId": "1113186f-c4db-5fde-9f9d-1a08df30e025",
           "draftId": "80dec946-408a-571f-91c9-0dbd9d88c23f",
           "previewId": "bf5ba89a-a82b-4925-b90f-ab12ae7cf233",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "dfc4161e-637d-40fe-958a-1af482f2b317",
+          "reviewId": "aff6219d-b72e-4c48-9ac4-e16174cb2c7d"
         },
         {
           "key": "mo.explorador.transformacoes.intermediate.1",
           "activityId": "0b7d8ea6-aabf-5988-9eda-f726f67d9829",
           "draftId": "09f0646a-0448-5285-96b8-cd2e7a2fd072",
           "previewId": "d3a625a8-5203-446e-aec4-0db9ef6a4046",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "fa18d75e-a862-4876-8455-36611e36a767",
+          "reviewId": "83e74239-ad85-4b00-90c7-1c7dd6759f29"
         },
         {
           "key": "mo.explorador.transformacoes.intermediate.2",
           "activityId": "fa139cab-9642-5558-9e49-009c01d09d04",
           "draftId": "e82c84b1-6a5d-5d4d-b25b-71261208e394",
           "previewId": "8683b5eb-39f0-44d3-b586-f34d1ee763e6",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f74673e0-4548-43bd-9c91-8dd9223ca192",
+          "reviewId": "3790a9e4-4df4-415d-a3d9-85409dd3d40c"
         },
         {
           "key": "mo.explorador.transformacoes.intermediate.3",
           "activityId": "c3bcd3e0-5e10-512f-8895-67996e2ec1c8",
           "draftId": "690f6570-ef8a-5e08-9bb3-d4c9a966786d",
           "previewId": "960bef11-5ffe-4983-8068-9a739b45db2e",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "a54b237f-85ff-4c91-816a-b3e33952d29f",
+          "reviewId": "98dd5871-15f8-408f-b762-9f9b92ac51c2"
         },
         {
           "key": "mo.explorador.transformacoes.intermediate.4",
           "activityId": "bd12abf2-5a08-5c3c-9d63-05a5f40891f0",
           "draftId": "874d6e2d-eebc-5aaf-aee7-7d697b8d2184",
           "previewId": "b3be20b3-47d6-4040-8691-2836c80470b9",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "f8e0effc-86e3-401c-ac47-91ce6198edf3",
+          "reviewId": "df51901b-74c8-4479-987b-616099102c90"
         },
         {
           "key": "mo.explorador.cubos.intermediate.1",
           "activityId": "a9c19f30-eee0-5226-8beb-a5f8f62fab55",
           "draftId": "30e119c7-964b-5533-81a4-96ffe06e1cab",
           "previewId": "669957ea-90d0-4af8-ba1c-3993dd1e2f5f",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "dbf57a7f-acea-4fb0-a146-99ea5b57d09c",
+          "reviewId": "494ef4ea-5742-4446-85cd-78d686a176d8"
         },
         {
           "key": "mo.explorador.cubos.intermediate.2",
           "activityId": "3189ae8e-3375-5579-a973-3bf0f00d58ff",
           "draftId": "5688f3f7-7aed-53ea-afca-f7868ca09c61",
           "previewId": "b813ad69-615f-4ae1-90ef-6e2a319c0f11",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "36ec0301-0a86-4d74-a6bf-9ff133d5d146",
+          "reviewId": "5a175842-cdc7-4b75-9c8c-4285fb208895"
         },
         {
           "key": "mo.explorador.cubos.intermediate.3",
           "activityId": "63ec8cde-0841-5e35-8ca1-7f4b3f89e895",
           "draftId": "df486485-0e10-554b-9740-81fd9117be44",
           "previewId": "8b23ef2e-5e51-435f-a8ca-e865e7672064",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "03a9b45c-0c4f-4eb7-9443-12565fb48bda",
+          "reviewId": "c66445af-28c4-435b-b9aa-64548f37f0fe"
         },
         {
           "key": "mo.explorador.cubos.intermediate.4",
           "activityId": "4de967d5-ac2c-57a6-af84-61bf542e9af6",
           "draftId": "8a7ffd97-f9e5-5a25-abaa-2ffc4c882fcf",
           "previewId": "5d728c59-ae73-461c-9103-751c736115fd",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "0a67e900-c3fb-420d-8bad-7926acad863f",
+          "reviewId": "d6d4eec0-2c7b-4b6f-ae18-fdd1fad37e4f"
         },
         {
           "key": "mo.explorador.logica.intermediate.1",
           "activityId": "73b1efca-fd5e-55f3-9c52-af5b9ee8215a",
           "draftId": "c50595e2-feff-51e2-a3d5-341ec5bab4bb",
           "previewId": "81a66210-ea15-4d55-8a10-a7910b6a7777",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6699eb89-b45d-4e8c-b5f7-e3778e9169d9",
+          "reviewId": "6008ae23-ee41-407d-b7e5-534b595350af"
         },
         {
           "key": "mo.explorador.dados.intermediate.1",
           "activityId": "ec94f6e1-ca61-50f3-bf64-b5222fd0a1bb",
           "draftId": "e6c6b633-542f-594b-b9da-73833488fff8",
           "previewId": "540f1c9e-4cb6-4437-bec4-f7f00ecb5db2",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "43d0650d-34a7-497b-a454-22264871b63f",
+          "reviewId": "e7e1baa0-01d2-4df0-a7db-cb9f3b09f94e"
         },
         {
           "key": "mo.explorador.dados.intermediate.2",
           "activityId": "dc84bea5-720b-5fe0-b6f1-398e0b2883ac",
           "draftId": "d63e857c-33fd-5262-bbc6-d3338ae4e4af",
           "previewId": "2a12c400-9e55-4dc5-abc5-a70a552f3080",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "033ff877-16af-41ee-b68f-a5ee7bd61050",
+          "reviewId": "fd9bbe2f-2853-40a7-8dfc-d95bf2462e5f"
         },
         {
           "key": "mo.explorador.dados.intermediate.3",
           "activityId": "2fd35b55-76fc-5e06-a52a-2bde87ac79a7",
           "draftId": "83d081b5-5017-51d9-918b-015ce1c432ce",
           "previewId": "6ce6b803-3463-4918-9a87-5bb8d826ef93",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "96ab76b0-fc20-427c-b8c0-5c33e052f071",
+          "reviewId": "3e4995a7-988b-49fd-9372-103e7700622b"
         },
         {
           "key": "mo.explorador.dados.intermediate.4",
           "activityId": "b83aad2c-bac0-5df3-946d-ae3e6e8a0370",
           "draftId": "2875db23-cf05-5f29-955c-3ba0966dcfcf",
           "previewId": "4bcf745f-a5f0-46ab-92c7-cc3f26533886",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "370c37d7-80c4-4a77-b316-21d9e517ca26",
+          "reviewId": "6dc6b1ce-b207-4ee3-8452-e4213d462793"
         },
         {
           "key": "mo.explorador.operacoes.intermediate.1",
           "activityId": "c88b5ff4-8d5e-507b-a791-be40f5ab53ec",
           "draftId": "b104660a-9e33-5360-a9d9-a9db0aaba51f",
           "previewId": "b7e29012-7597-4b4f-801a-94e3d7d3a8a2",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "5c2ca3a1-c2d2-41a3-899b-c32b29a145bc",
+          "reviewId": "9608bb97-768a-474a-a072-8042c28e635b"
         },
         {
           "key": "mo.explorador.operacoes.intermediate.2",
           "activityId": "1b2cbe06-7777-524a-ac56-1afd3d16c4c0",
           "draftId": "2c088a32-af30-5f9c-b482-2c4e27ef20a9",
           "previewId": "5d162d5e-d00d-4376-bed5-4b9c563fdaf9",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "c23283bf-591c-4860-9c7c-86f67873105d",
+          "reviewId": "aa3a8e89-94f4-4f98-98b2-62576351d3a7"
         },
         {
           "key": "mo.explorador.operacoes.intermediate.3",
           "activityId": "62514afd-f42e-5af5-95c7-cfe21354b174",
           "draftId": "64814e69-42b6-557d-ad3b-8f5af2044673",
           "previewId": "607b12fe-9723-48ce-9337-358edcadba7b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "ae54487c-f1aa-4211-b78b-fc1ce6b29128",
+          "reviewId": "13370fa5-58f4-4350-a140-187343f9c1ed"
         },
         {
           "key": "mo.explorador.operacoes.intermediate.4",
           "activityId": "7bfe931c-e565-54cc-a4f5-5b91dc7a54bf",
           "draftId": "4de628b9-10e6-58b2-be0b-d831c4d0b182",
           "previewId": "205fef47-83b8-4dc4-8867-8cd216efcdcc",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "ab40c2b2-47c9-4bb0-b0e5-cf575c7142b8",
+          "reviewId": "da6416e8-6a42-4c22-bfda-41fb19dc4385"
         },
         {
           "key": "mo.explorador.medidas-unidades.intermediate.1",
           "activityId": "e167c341-b3d9-51b0-ba3a-dbd4d0727c1b",
           "draftId": "84dee855-16d6-5260-be6e-5efde4dd2e35",
           "previewId": "f98fb515-f6a2-44c5-b4f5-87a5fb6dc6db",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6e9bbfcb-d9db-4c30-bb6e-6bb07b5e50fc",
+          "reviewId": "d03aac6f-eb13-4679-9c6b-4144d04291c7"
         },
         {
           "key": "mo.explorador.medidas-unidades.intermediate.2",
           "activityId": "29abddde-2143-5fa9-9e77-a92effd049ac",
           "draftId": "fcf0b218-d31b-5bc3-a2fa-a43e25f43500",
           "previewId": "bd7f75d7-d591-4ab9-9762-e88e85919c51",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "2e042258-e928-4bfb-8dba-a8f27e20e970",
+          "reviewId": "9e20f61d-4b19-4bb0-80b3-1aa2eb78d03b"
         },
         {
           "key": "mo.explorador.medidas-unidades.intermediate.3",
           "activityId": "0502b1a2-6d7f-5a4b-8482-ca3e78513503",
           "draftId": "19b15074-44aa-5875-a09d-d266999c7939",
           "previewId": "431cbb45-f55d-4fc7-8f88-43c6b61b672e",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6d5aed44-fe50-4fa0-bd3c-b18092c46066",
+          "reviewId": "0684829b-346b-4b73-9d6a-f27790e304e8"
         },
         {
           "key": "mo.explorador.medidas-unidades.intermediate.4",
           "activityId": "688b4ef8-fdc3-54f4-bcc4-3bbbb041990b",
           "draftId": "cbfd111f-632e-535e-98da-03a22bb88fb6",
           "previewId": "975352fd-d49b-497e-8090-a581f39d3b96",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "43548ce4-7897-46dd-8c51-a53a8714eef4",
+          "reviewId": "ea6cd6f5-92a5-404e-bf22-9ef1a19ad041"
         },
         {
           "key": "mo.explorador.calendario.intermediate.1",
           "activityId": "60815dd7-6277-5b13-b02a-4f40ee629245",
           "draftId": "5545ef04-c05e-511a-ba64-61bd7fe7c7c8",
           "previewId": "3be6a28c-c1d1-429b-917e-29a5360b1b2a",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "3154ac98-6e83-4369-8612-68061009a1fc",
+          "reviewId": "52a30c79-7383-46e9-8941-9b5c9165169b"
         },
         {
           "key": "mo.explorador.calendario.intermediate.2",
           "activityId": "4e855ffa-2ad2-528c-8bc2-a0d4bf8424ce",
           "draftId": "362fc07a-ef9a-54f8-9883-05eef64d6c2e",
           "previewId": "69b43814-ba82-475f-8100-2f82c8c90867",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "33bc1be2-eb6d-4ad2-a34b-7ae04c2ff39b",
+          "reviewId": "ab4b9b1e-bdd4-4840-be5e-fa69f723b45e"
         },
         {
           "key": "mo.explorador.calendario.intermediate.3",
           "activityId": "4172dbae-8b0e-5099-9124-bd8724679eff",
           "draftId": "c92d84be-60ca-5f1f-a42a-f32fd6dcaa9b",
           "previewId": "f34f5e59-d5e8-40c1-bc87-86a269c9e3e5",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "75c95fe5-a195-42bc-a946-926f9c5b58cf",
+          "reviewId": "fdbe93b4-a77e-4a38-8f8d-802079af56e9"
         },
         {
           "key": "mo.explorador.calendario.intermediate.4",
           "activityId": "32b50c0b-221d-5ba9-b825-ba3da5598722",
           "draftId": "d09d460d-4f9d-565c-a0b9-774fda5287a6",
           "previewId": "3e5d6ce3-4fe4-492b-b60b-290a0f93d3ee",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "4eacf13a-fd5c-43d9-abdf-006cc1920600",
+          "reviewId": "85b451f6-94a9-4600-bdb2-8c4ffb34799d"
         },
         {
           "key": "mo.explorador.extremos.intermediate.1",
           "activityId": "5c334aa4-d877-5bfa-8838-d843098e4c6a",
           "draftId": "cedf6491-27ed-5318-ae50-3b58155fc3bd",
           "previewId": "2440808a-8c57-422c-8061-8ddb5171cf16",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "9e118104-84ae-4b11-92f0-9880a6cbf576",
+          "reviewId": "c7ae0511-2266-4962-bb01-a5f47f3ad14b"
         },
         {
           "key": "mo.explorador.area.intermediate.1",
           "activityId": "9cbbd2db-849b-51ac-afd2-209fa05ea37d",
           "draftId": "de7e039e-e28f-506e-9e49-1c2e6d7a5a11",
           "previewId": "cda4ae40-31c1-4d90-8d9f-c17f70a890c2",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "bd7ef115-5032-419c-ab59-424f0c0baa53",
+          "reviewId": "f3d14072-ae6b-410e-bd1f-adb65640d0ab"
         },
         {
           "key": "mo.explorador.area.intermediate.2",
           "activityId": "fa137493-9f71-5acb-ad53-bdb781bec5a3",
           "draftId": "46d03060-d138-505a-b7c5-633d10144fa8",
           "previewId": "59aa8d61-632f-43ec-b3a0-ff84e6d382b3",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "55bbe78a-e03b-4f4e-b8e4-3a05e36b6869",
+          "reviewId": "57c1bf58-8d37-4d17-8ce4-f5e83664161f"
         },
         {
           "key": "mo.explorador.area.intermediate.3",
           "activityId": "e04c6929-5251-5941-9ad2-1c12d8355408",
           "draftId": "605644cf-775c-5b24-a452-c6bef623d36a",
           "previewId": "1cb04179-319e-4ea9-a1e8-71c306cb1523",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6f4740a9-6199-4c13-9ae4-4bdc199f5378",
+          "reviewId": "f6c9d475-1ba8-4bf1-8320-735a509bf817"
         },
         {
           "key": "mo.explorador.area.intermediate.4",
           "activityId": "d284f156-24f9-5d29-9e7a-94cfa9423f38",
           "draftId": "f96cf378-0690-5a98-bcea-f429c8de9166",
           "previewId": "a25ab88c-6646-463e-aa66-f7ecfae96bf9",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "c11aaa44-421c-4ff5-a25a-1fbed251e920",
+          "reviewId": "26fd2203-45d7-491c-9f60-e874ae13a5a9"
         },
         {
           "key": "mo.explorador.gavetas.intermediate.1",
           "activityId": "c4a168d5-f1da-51c7-8c86-4966d6b612e9",
           "draftId": "c123dbf0-70c9-53fc-b3dc-4413aaa25a09",
           "previewId": "10ba74d9-0706-4676-a8f2-4696815cca13",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "98084ad2-a356-4092-a8c1-cd67d7bf2a61",
+          "reviewId": "2842845d-be03-47e5-be47-d1a43062ae06"
         },
         {
           "key": "mo.explorador.gavetas.intermediate.2",
           "activityId": "5350f2d8-3770-5b3f-b7f0-e2332b52665a",
           "draftId": "c10521ae-f135-5ab7-8736-68a826103f78",
           "previewId": "b453b552-78cd-4ade-af21-2688ed0332ad",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "e501a6a4-5fe2-4c96-b25b-f7ea3312b916",
+          "reviewId": "76602480-44e4-471f-aa70-e06c53097b32"
         },
         {
           "key": "mo.explorador.gavetas.intermediate.3",
           "activityId": "e4428c64-231b-5fe6-8635-f97cb87b63d8",
           "draftId": "90c3de4e-2565-5721-97f7-2c4a4555b6d6",
           "previewId": "d69d5b87-47a8-4722-ae46-2524be085f4e",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "148af55e-720b-4d10-a1f7-00bd5b3248e0",
+          "reviewId": "36b79f2f-81fc-4b53-aef8-b7f6c2bd46d7"
         },
         {
           "key": "mo.explorador.gavetas.intermediate.4",
           "activityId": "333fe859-2d88-51b4-92b5-c5a037279876",
           "draftId": "45a4f846-b333-5ea4-ae05-fc0bd1a4e9d6",
           "previewId": "54fff115-8bb8-4577-a22c-03e9a1f673ad",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "e8549727-a926-4165-885a-b1fca5040711",
+          "reviewId": "e7fdff2c-aaf1-4e0d-9dd3-e14e9f041c58"
         },
         {
           "key": "mo.explorador.oficina-pecas.intermediate",
           "activityId": "8b18fa8c-f3a0-56c0-a725-ec64d0f1ef35",
           "draftId": "96ebbac7-f446-5760-9335-1cc9e04c8519",
           "previewId": "fc3678dd-2015-49fc-bcb8-7d57353f835e",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "52eb65d2-80c7-4f2a-b121-3913eca36003",
+          "reviewId": "4c54a9f8-422b-4f4e-84af-490abe1e6a72"
+        }
+      ]
+    },
+    {
+      "id": "0aab5423-e038-5c4f-89f3-9ca7bc736bbb",
+      "slug": "avaliacao-canguru-p-explorador",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos · Explorador",
+      "profile": "explorador",
+      "kind": "simulados",
+      "state": "published",
+      "version": 2,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/0aab5423-e038-5c4f-89f3-9ca7bc736bbb/testar",
+      "files": [
+        {
+          "path": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.json",
+          "sourceInputHash": "b488605f05612d7932f2687e6396c027ca5c1ddebcd3e72bb037cabba186c3e2"
+        }
+      ],
+      "items": [
+        {
+          "key": "exam.mo.canguru-p.explorador",
+          "activityId": "da86899e-4edd-597d-8058-8102bb01b93d",
+          "draftId": "b510a31a-ef89-5db7-8cf7-80ceee007ecf",
+          "previewId": "ce07cb30-b474-4720-9029-1401c6133e1d",
+          "draftVersion": 1,
+          "revisionId": "cf690caa-128c-4d36-833f-8b68eaca96bf",
+          "reviewId": "454ed9ef-f073-4f61-a596-d5dfbdb624a1"
         }
       ]
     },
@@ -1679,6 +2170,8 @@
       "title": "Avaliação reservada · Mirim 1 · 1ª fase",
       "profile": "explorador",
       "kind": "simulados",
+      "state": "published",
+      "version": 2,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/cab502bf-4653-5847-afdb-8819da1635f4/testar",
       "files": [
         {
@@ -1692,7 +2185,9 @@
           "activityId": "6a5bcf55-fa7a-5318-9232-bf05465395a7",
           "draftId": "3a3d0069-1730-52bd-ac8a-7de396e54444",
           "previewId": "1c154899-03f3-4c14-b374-6b92690fbf61",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "44342db9-7a0e-4e4a-9770-a895637cdbea",
+          "reviewId": "de0726e4-991e-45c7-bded-95eca19c99b4"
         }
       ]
     },
@@ -1702,6 +2197,8 @@
       "title": "Avaliação reservada · Mirim 1 · 2ª fase",
       "profile": "explorador",
       "kind": "simulados",
+      "state": "published",
+      "version": 2,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/3d6b3662-8555-5ff0-8199-d18b2b62801b/testar",
       "files": [
         {
@@ -1715,7 +2212,9 @@
           "activityId": "3f3f8497-4126-5c48-8e1d-743d317834f7",
           "draftId": "2949856f-4169-5cf8-981a-b201b20003d3",
           "previewId": "a2405100-07f5-45a0-894a-1a5dd9985d9b",
-          "draftVersion": 1
+          "draftVersion": 1,
+          "revisionId": "6762dec9-3e63-4833-9d7f-392f67d0d4e6",
+          "reviewId": "6e529f6e-030d-4a4f-a615-1d3414b895aa"
         }
       ]
     }

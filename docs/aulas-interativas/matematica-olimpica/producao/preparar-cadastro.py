@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 import re
+import copy
+from linguagem import COURSE_INTROS
 
 ROOT = Path(__file__).resolve().parents[4]
 COMMON = ROOT / 'docs/aulas-interativas/matematica-olimpica'
@@ -39,8 +41,8 @@ def prepare():
             'folder': course['pasta'], 'audience': 'adult' if course['band'] == 'professores' else 'kids',
             'learner': 'parents' if course['band'] == 'pais' else 'child',
             'ageBand': None if mediation else course['band'], 'modules': modules,
-            'subtitle': course['apoio'][:300],
-            'description': course['provas'] + ' ' + course['evidencia'] + ' Curso em produção: vídeos planejados; cadastro para revisão em staging.',
+            'subtitle': COURSE_INTROS[course['band']],
+            'description': course['provas'] + ' ' + COURSE_INTROS[course['band']] + ' Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.',
         })
         for kind in ('bibliotecas', 'simulados'):
             for file in sorted((folder / kind / 'importacao').glob('*.json')):
@@ -63,6 +65,31 @@ def prepare():
                 items.append({'kind': 'library', 'slug': slug})
             for exam in read(ROOT / course['folder'] / 'simulados/percursos.json'):
                 slug = exams[exam['atividadeNativa']]
+                if libraries[slug]['profile'] != profile:
+                    # A etapa de biblioteca filtra a faixa do aluno. A mesma prova precisa de
+                    # uma edição própria para cada público, com a origem das questões mantida.
+                    original = libraries[slug]
+                    manifest = copy.deepcopy(read(ROOT / original['files'][0]))
+                    slug = f'{slug}-{profile}'
+                    manifest['key'] += f'-{profile}'
+                    manifest['library']['slug'] = slug
+                    manifest['library']['title'] += f' · {profile.capitalize()}'
+                    for activity in manifest['activities']:
+                        activity['key'] += f'.{profile}'
+                        content = activity['content']
+                        content['record']['ageBand'] = profile
+                        for classification in content['record'].get('pedagogicalClassifications', []):
+                            classification['ageBand'] = profile
+                            classification['supports'] = [next(c['apoio'] for c in read(COMMON / 'catalogo-cursos.json') if c['band'] == profile)]
+                            classification['rationale'] = 'Edição da mesma prova para esta faixa. Escolha pela escolaridade; dificuldade ainda sem calibração com estudantes.'
+                        content['learning']['sourceKey'] = activity['key']
+                        if profile == 'realizador':
+                            content['record']['suggestedAges'] = None
+                            content['description'] += ' Para estudantes adultos e EJA: escolha a prova conforme sua escolaridade e as regras de participação. O treino de base pode usar questões de anos anteriores.'
+                    destination = ROOT / course['folder'] / 'simulados/importacao' / f'adaptado-{exam["id"]}.json'
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+                    libraries[slug] = {'slug': slug, 'title': manifest['library']['title'], 'profile': profile, 'kind': 'simulados', 'files': [relative(destination)], 'items': len(manifest['activities'])}
                 if not any(item['slug'] == slug for item in items):
                     items.append({'kind': 'library', 'slug': slug})
         tracks.append({

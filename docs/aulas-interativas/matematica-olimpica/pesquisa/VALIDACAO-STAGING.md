@@ -1,4 +1,6 @@
-# Cadastro e teste em staging — 12/12/2026
+# Cadastro e testes iniciais em staging: 12/12/2026
+
+**Registro da primeira etapa.** O estado atual está em [Matemática publicada em staging](PUBLICACAO-STAGING.md). Os números e impedimentos abaixo documentam o cadastro inicial, anterior à autorização de publicação.
 
 **Claim:** preparação matemática cadastrada em rascunho, organizada nas sete faixas da matriz e disponível para teste interativo da equipe no Admin. Pais/responsáveis e professores/educadores têm cursos e trilhas separados.
 
@@ -41,7 +43,7 @@ Comandos executados na worktree `sistema-zero-matematica-staging-20261212`, salv
 
 ## Automated Coverage
 
-**Support detected:** sim — Bun, testes isolados de interface e Playwright. O workflow `.github/workflows/ci.yml` continua sendo o gate completo de build, banco, E2E e deploy automático.
+**Support detected:** sim: Bun, testes isolados de interface e Playwright. O workflow `.github/workflows/ci.yml` continua sendo o gate completo de build, banco, E2E e deploy automático.
 
 **Specs adicionados:** `packages/admin/tests/activity-try.test.ts`, com fixtures de handlers e bundle. Cobrem a recusa da leitura não autorizada, projeção sem solução/proveniência, conferência pela definição salva, versão antiga, etapa de outra variante, gabarito no comando, estado inválido, excesso de bytes e rascunho arquivado. O grafo de 503 módulos do cliente foi conferido sem avaliador nem catálogo privado. A avaliação acontece exclusivamente no servidor; o modo de teste não recebe dependência de escrita de tentativa ou progresso.
 

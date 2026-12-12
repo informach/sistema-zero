@@ -2,7 +2,7 @@
 
 **Título do curso:** A arquitetura de uma boa solução
 
-**Descrição curta:** Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la.
+**Descrição curta:** Conecte álgebra, geometria e contagem para resolver problemas com autonomia.
 
 **Descrição longa:** OBMEP 2; Canguru B no 8º ano e C no 9º ano. Combinar relações, justificar exclusões, procurar contraexemplos e revisar soluções. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 

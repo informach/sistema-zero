@@ -1,4 +1,4 @@
-# Matemática olímpica por faixa — produção editorial
+# Matemática olímpica por faixa: produção editorial
 
 Solicitação de 12/12/2026. Escopo autorizado: estudar fontes oficiais; produzir cursos teóricos completos, prática graduada, simulados e arquivos Word/PDF adaptados ao Guia de Perfis Pedagógicos de 06/12/2026. Não publicar nem modificar dados remotos nesta entrega.
 

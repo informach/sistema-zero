@@ -2,7 +2,7 @@
 
 O cadastro usa as APIs oficiais de autoria, a identidade real de uma pessoa administradora ativa e o ambiente explícito de staging. Não executa SQL de escrita, não publica aulas/bibliotecas/trilhas e não altera produção. O único SQL é a consulta de autoridade do operador.
 
-O catálogo `catalogo-staging.json` deriva dos nove cursos, dos módulos e dos manifestos existentes. Mantém as identidades das atividades; as oficinas distribuídas nas bibliotecas não são importadas outra vez como atividades novas. Simulados compartilhados entre percursos conservam suas identidades. A prova aplicável continua dependendo da matrícula escolar.
+O catálogo `catalogo-staging.json` deriva dos nove cursos, dos módulos e dos manifestos existentes. Mantém as identidades das atividades; as oficinas distribuídas nas bibliotecas não são importadas outra vez como atividades novas. As provas compartilhadas têm edições de acesso por faixa, com origem e conteúdo matemático preservados. A prova aplicável continua dependendo da matrícula escolar.
 
 ## Preparação
 
@@ -34,3 +34,9 @@ O curso dos pais usa `learner: parents` no catálogo Kids, conforme o contrato d
 Abrir a [matriz de trilhas](https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz), linha Matemática. Nos itens, usar **Abrir curso e aulas** ou **Testar atividades da biblioteca**. No teste, escolher variante/etapa, usar as peças, laboratórios ou respostas e clicar em **Conferir esta etapa**. A conferência privada lê a versão salva; não aceita um gabarito no pedido. O modo de teste não cria tentativa, progresso ou pontuação de aluno, nem substitui a revisão de outra pessoa para publicar. Vídeos finais, escolha de avatar e voz ElevenLabs definitiva continuam como produção de mídia pendente.
 
 A prova de navegador real é `python docs/aulas-interativas/matematica-olimpica/producao/conferir-cadastro-staging.py`, com Chrome autenticado no Admin e CDP em `localhost:9229`. Ela navega pela matriz, pelos nove cursos e pelas atividades de teste. Escreve evidências somente no cache; não publica nem altera conteúdos.
+
+## Publicação em staging
+
+A publicação foi expressamente autorizada pela titular e usa a política de homologação já integrada na plataforma. Executar `bun docs/aulas-interativas/matematica-olimpica/producao/publicar-staging.ts <ação>` com `activities`, `courses`, `libraries` e `tracks`. Publicar as atividades antes das bibliotecas e conferir as referências antes das trilhas. IDs de operação e recibos por atividade permitem retomada sem duplicação.
+
+Depois, executar `cadastrar-staging.ts audit`, `registrar-cadastro.py` e `conferir-publicacao-staging.py`. O último requer a sessão real do Admin em Chrome/CDP. Vídeos planejados continuam pendentes e não são tratados como aulas gravadas. O estado atual está no [relatório de publicação](../pesquisa/PUBLICACAO-STAGING.md).

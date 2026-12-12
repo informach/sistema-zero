@@ -1,4 +1,4 @@
-# Trilha de matemática — Construtor
+# Trilha de matemática: Construtor
 
 Mirim 2; Canguru P no 4º ano e E no 5º ano.
 

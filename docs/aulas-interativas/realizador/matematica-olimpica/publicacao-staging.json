@@ -1,7 +1,8 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T18:44:18.562763+00:00",
-  "state": "registered-draft-for-team-testing",
+  "checkedAt": "2026-12-12T21:02:35.710148+00:00",
+  "state": "published-for-staging-homologation",
+  "courseStatus": "published",
   "courseId": "399d70d8-31f7-4c59-a0fa-d56b49d91d8b",
   "courseSlug": "matematica-olimpica-realizador",
   "courseUrl": "https://admin-staging-f8fe.up.railway.app/admin/membros/cursos/399d70d8-31f7-4c59-a0fa-d56b49d91d8b",
@@ -9,6 +10,7 @@
   "learner": "child",
   "profile": "realizador",
   "trackId": "cb6070a2-8578-48ef-a692-f631c02dc9cc",
+  "trackStatus": "published",
   "trackUrl": "https://admin-staging-f8fe.up.railway.app/admin/faixas/trilhas/cb6070a2-8578-48ef-a692-f631c02dc9cc",
   "modules": [
     {
@@ -779,6 +781,6 @@
     "Escolher o avatar docente.",
     "Produzir os vídeos finais e associar às partes planejadas.",
     "Produzir e revisar a voz definitiva do Zappy.",
-    "Revisão editorial por outra pessoa antes de publicar para alunos."
+    "Revisão independente e ensaio com alunos antes de avaliar promoção para produção."
   ]
 }

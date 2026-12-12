@@ -2,7 +2,7 @@
 
 **Título do curso:** Detetives dos números e das formas
 
-**Descrição curta:** Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
+**Descrição curta:** Aprenda a desenhar o problema, perceber padrões e explicar suas descobertas.
 
 **Descrição longa:** Mirim 1; Canguru P somente para matrícula no 3º ano. Escolher uma estratégia, mostrar a contagem e explicar com fala, desenho ou apontamento. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 

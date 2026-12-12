@@ -5,7 +5,7 @@ import csv, hashlib, json, re, unicodedata
 from editorial import BANDS, CURRICULA, THEORY, SUPPLEMENTS
 from pedagogia import FAISCA, PARENTS, TEACHERS
 from bancos import TOPICS, SKILL_TOPIC, problem, J
-from linguagem import adapt_theory
+from linguagem import adapt_theory, COURSE_INTROS, FAISCA_MODULES
 from didatica import enrich
 
 ROOT=Path(__file__).resolve().parents[4]
@@ -107,7 +107,7 @@ def adult_course(kind,rows):
 def export_course(c):
     if c['band']=='pais':
         def normalize_parent(v):
-            if isinstance(v,str):return v.replace('–',' a ').replace('—',', ')
+            if isinstance(v,str):return v.replace('–',' a ').replace(chr(0x2014),', ')
             if isinstance(v,list):return [normalize_parent(x) for x in v]
             if isinstance(v,dict):return {k:normalize_parent(x) for k,x in v.items()}
             return v
@@ -150,11 +150,12 @@ def export_course(c):
         dump(path.with_suffix('.manifesto.json'),dict(version=5,courseSlug=c['slug'],lessonSlug=c['slug']+'-'+stem,title=lesson['titulo'],blocks=blocks,sections=sections))
     index+=['\n## Materiais\n','- [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)','- [Fonte editorial completa](curso-editorial.json)','\n## Estado de produção\n','Conteúdo e manifestos locais. Gravação de voz, vídeos, importação no Admin, ensaio com alunos e publicação não foram executados. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.','\nO certificado, a carga horária oficial e o ministrante não foram inventados. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.']
     write(out/'README.md','\n'.join(index)+'\n')
-    modules=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {c["apoio"]}\n',f'**Descrição longa:** {c["provas"]} {c["evidencia"]} Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n']
+    modules=[f'# {c["curso"]}\n',f'**Título do curso:** {c["curso"]}\n',f'**Descrição curta:** {COURSE_INTROS[c["band"]]}\n',f'**Descrição longa:** {c["provas"]} {c["evidencia"]} Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.\n',f'**Para quem:** {c["nome"]}, {c["idade"]}.\n']
     for start in range(0,len(c['aulas']),4):
         group=c['aulas'][start:start+4];title_=group[0]['titulo']
         if c['band']=='faisca':title_=['Contar e perceber padrões','Formas, caminhos e medidas','Tempo, pistas e descobertas'][start//4]
-        modules += [f'## Módulo {start//4+1} · {title_}\n',f'**Resumo:** {group[0]["objetivo"]} Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.\n']
+        summary = FAISCA_MODULES[start//4] if c['band']=='faisca' else group[0]['objetivo']+' Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.'
+        modules += [f'## Módulo {start//4+1} · {title_}\n',f'**Resumo:** {summary}\n']
         for lesson in group:
             stem=f'{lesson["numero"]:02d}-{lesson["id"]}';ref=c['slug']+'-'+stem if c['band']=='pais' else 'aulas/'+stem
             modules.append(f'- [{lesson["titulo"]}]({ref}.roteiro.md)')

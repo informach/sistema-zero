@@ -2,7 +2,7 @@
 
 **Título do curso:** Construindo soluções matemáticas
 
-**Descrição curta:** Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação.
+**Descrição curta:** Use desenhos e números para comparar soluções e enfrentar novos desafios.
 
 **Descrição longa:** Mirim 2; Canguru P no 4º ano e E no 5º ano. Relacionar duas condições, conferir o resultado e aplicar a ideia em outro problema. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 

@@ -1,8 +1,8 @@
 # Matemática olímpica do Sistema Zero
 
-Preparação Canguru, OBMEP e Mirim, organizada por perfil pedagógico e cadastrada em rascunho no staging. A jornada é curso teórico → prática básica → intermediária → avançada → avaliação.
+Preparação Canguru, OBMEP e Mirim, organizada por perfil pedagógico e publicada no staging para homologação. A jornada é curso teórico → prática básica → intermediária → avançada → avaliação.
 
-Na [matriz de trilhas do staging](https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz), abrir a linha Matemática e escolher a faixa. Os itens dão acesso ao curso e ao teste das bibliotecas. Pais e educadores têm formações separadas. [Recibos do cadastro](pesquisa/cadastro-staging.json), [validação em staging](pesquisa/VALIDACAO-STAGING.md) e [procedimento de cadastro](producao/CADASTRO-STAGING.md). Vídeos e voz definitiva continuam em produção; o cadastro não publica conteúdo para alunos.
+Na [matriz de trilhas do staging](https://admin-staging-f8fe.up.railway.app/admin/faixas/matriz), abrir a linha Matemática e escolher a faixa. Os itens dão acesso ao curso e ao teste das bibliotecas. Pais e educadores têm formações separadas. [Recibos do cadastro](pesquisa/cadastro-staging.json), [publicação em staging](pesquisa/PUBLICACAO-STAGING.md) e [procedimento de cadastro](producao/CADASTRO-STAGING.md). Vídeos e voz definitiva continuam em produção; as aulas em vídeo continuam em produção.
 
 O conteúdo completo de ensino foi escrito para os vídeos. A prática principal acontece no computador, nas bibliotecas interativas. Apostilas e cadernos PDF/Word são apoios opcionais de consulta e impressão; a trilha não exige papel.
 
@@ -51,7 +51,7 @@ A matriz do programa agrupa itens relacionados e preserva a cumulatividade. As l
 
 ## Produção e integração
 
-O conteúdo, os roteiros e os arquivos são locais. O avatar docente continua a definir entre Helena e Júlio. Os vídeos e os áudios ElevenLabs não foram gerados; a prévia HTML usa voz do navegador. Importação remota e publicação não foram feitas. Os simulados não têm dificuldade ou corte calibrados com alunos.
+O conteúdo, os roteiros e os arquivos são locais. O avatar docente continua a definir entre Helena e Júlio. Os vídeos e os áudios ElevenLabs não foram gerados; a prévia HTML usa voz do navegador. Catálogos, bibliotecas e trilhas foram publicados em staging pelas APIs oficiais. Os simulados não têm dificuldade ou corte calibrados com alunos.
 
 [Orientações para produção, importação e validação](PRODUCAO-E-VALIDACAO.md). As fontes tipográficas estão em `assets/fontes/`; o PDF incorpora fontes. Para manter a mesma tipografia ao editar Word, disponibilizar as fontes do pacote no computador de edição.
 

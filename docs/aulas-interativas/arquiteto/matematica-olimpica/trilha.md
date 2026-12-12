@@ -1,4 +1,4 @@
-# Trilha de matemática — Arquiteto
+# Trilha de matemática: Arquiteto
 
 OBMEP 2; Canguru B no 8º ano e C no 9º ano.
 
