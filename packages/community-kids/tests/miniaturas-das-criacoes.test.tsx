@@ -14,13 +14,14 @@ const MINIATURA = 'data:image/png;base64,iVBORw0KGgo='
 const QUADRO = 'data:image/svg+xml,%3Csvg%2F%3E'
 
 describe('as miniaturas das criações', () => {
-  test('com a miniatura guardada, a imagem; sem ela, o ícone da ferramenta', () => {
+  test('com a miniatura guardada, a imagem; sem ela, a imagem da ferramenta', () => {
     const com = renderToStaticMarkup(<MiniaturaDoTrabalho thumb={MINIATURA} tool="pinta" />)
     expect(com).toContain(`src="${MINIATURA}"`)
     expect(com).toContain('data-miniatura="imagem"')
     const sem = renderToStaticMarkup(<MiniaturaDoTrabalho thumb={null} tool="pinta" />)
     expect(sem).toContain('data-miniatura="icone"')
-    expect(sem).toContain('lucide-palette')
+    // Marco C (C7): a imagem aprovada da ferramenta.
+    expect(sem).toContain('data-tool-art="pinta"')
     // O que não é imagem em data URL não vira <img>.
     const estranha = renderToStaticMarkup(
       <MiniaturaDoTrabalho thumb="https://exemplo.com/x.png" tool="molda" />,

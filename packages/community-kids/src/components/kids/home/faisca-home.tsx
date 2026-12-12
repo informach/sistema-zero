@@ -28,6 +28,7 @@ import {
   ZappyFala,
 } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
+import { ToolArt } from '../tool-art'
 import { HomeRetry } from './home-retry'
 
 /**
@@ -276,11 +277,16 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
                       data-miniatura="imagem"
                     />
                   ) : (
-                    <span
-                      className="fx-peca size-24 rounded-[1.6rem]"
-                      style={{ color: FAISCA_COR[parte].cor }}
-                    >
-                      <Icone className="size-14" aria-hidden />
+                    <span className="fx-peca size-24 rounded-[1.6rem]">
+                      {creation.tool ? (
+                        <ToolArt tool={creation.tool} className="size-14" />
+                      ) : (
+                        <Icone
+                          className="size-14"
+                          style={{ color: FAISCA_COR[parte].cor }}
+                          aria-hidden
+                        />
+                      )}
                     </span>
                   )}
                 </span>
@@ -318,10 +324,10 @@ function DesenhoFerramentas() {
   return (
     <span aria-hidden className="grid grid-cols-2 gap-3.5">
       {(['pinta', 'molda', 'estudio-completo', 'pensa'] as const).map((id) => {
-        const { Icone, parte } = FAISCA_FERRAMENTA[id]
+        // Marco C (C7): a imagem aprovada de cada ferramenta no ladrilho branco.
         return (
-          <span key={id} className="fx-peca size-20" style={{ color: FAISCA_COR[parte].cor }}>
-            <Icone className="size-11" />
+          <span key={id} className="fx-peca size-20">
+            <ToolArt tool={id} className="size-12" />
           </span>
         )
       })}

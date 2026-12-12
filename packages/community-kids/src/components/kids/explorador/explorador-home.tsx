@@ -1,6 +1,6 @@
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Blocks, Lightbulb, Palette, Play, Pointer } from 'lucide-react'
+import { Blocks, Play, Pointer } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
@@ -17,6 +17,7 @@ import { HipoteseEmAberto } from '../inventor/hipotese-em-aberto'
 import { PartesEmGrade } from '../inventor/inventor-inicio'
 import { OQueJaFez } from '../inventor/o-que-ja-fez'
 import { KidsMascot } from '../mascot'
+import { ToolArt } from '../tool-art'
 import {
   ExploradorNumeros,
   type ParteDaAula,
@@ -416,8 +417,8 @@ function PrimeiraVez({
           ferramenta="pinta"
           arte={
             <span className="grid size-full place-items-center">
-              <span className="fx-peca size-32" style={{ color: FAISCA_COR.pinta.cor }}>
-                <Palette className="size-16" aria-hidden />
+              <span className="fx-peca size-32">
+                <ToolArt tool="pinta" className="size-20" />
               </span>
             </span>
           }
@@ -502,8 +503,8 @@ function PrimeiraVezConstrutor({
           baixa
           arte={
             <span className="grid size-full place-items-center">
-              <span className="fx-peca size-24" style={{ color: FAISCA_COR.pinta.cor }}>
-                <Palette className="size-12" aria-hidden />
+              <span className="fx-peca size-24">
+                <ToolArt tool="pinta" className="size-16" />
               </span>
             </span>
           }
@@ -518,8 +519,8 @@ function PrimeiraVezConstrutor({
             baixa
             arte={
               <span className="grid size-full place-items-center">
-                <span className="fx-peca size-24" style={{ color: FAISCA_COR.pensa.cor }}>
-                  <Lightbulb className="size-12" aria-hidden />
+                <span className="fx-peca size-24">
+                  <ToolArt tool="pensa" className="size-16" />
                 </span>
               </span>
             }
@@ -634,11 +635,12 @@ export function Miniatura({ creation }: { creation: HomeCreation }) {
           <img src={creation.coverImageUrl} alt="" className="size-full bg-white object-contain" />
         ) : (
           <span className="grid size-full place-items-center bg-(--sz-surface-2)">
-            <span
-              className="fx-peca size-20 rounded-[1.4rem]"
-              style={{ color: FAISCA_COR[parte].cor }}
-            >
-              <Icone className="size-10" aria-hidden />
+            <span className="fx-peca size-20 rounded-[1.4rem]">
+              {creation.tool ? (
+                <ToolArt tool={creation.tool} className="size-12" />
+              ) : (
+                <Icone className="size-10" style={{ color: FAISCA_COR[parte].cor }} aria-hidden />
+              )}
             </span>
           </span>
         )}

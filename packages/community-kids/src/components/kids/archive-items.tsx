@@ -7,7 +7,7 @@ import { type ReactNode, useState } from 'react'
 import { z } from 'zod'
 import { cn } from '@/lib/cn'
 import { creationThumb } from '@/lib/creation-thumb'
-import { TOOL_SIGNATURE } from '@/lib/tool-signature'
+import { ToolArt } from './tool-art'
 
 const Page = z.object({
   items: z.array(
@@ -35,7 +35,7 @@ const FERRAMENTA: Record<string, CreativeToolId> = {
 
 /**
  * Marco C (C3b): a miniatura do trabalho (a que a ferramenta guardou no índice da nuvem, ou a do
- * quadro do Pensa); sem ela (trabalho antigo), o ícone da ferramenta na cor dela.
+ * quadro do Pensa); sem ela (trabalho antigo), a imagem da ferramenta.
  */
 export function MiniaturaDoTrabalho({
   thumb,
@@ -47,21 +47,18 @@ export function MiniaturaDoTrabalho({
   className?: string
 }) {
   const imagem = creationThumb(thumb)
-  const assinatura = tool ? TOOL_SIGNATURE[tool] : null
-  const Icone = assinatura?.icone
+  // Sem miniatura: a imagem aprovada da ferramenta (Marco C, C7) num ladrilho claro.
   return (
     <span
       aria-hidden
       data-miniatura={imagem ? 'imagem' : 'icone'}
       className={cn('grid shrink-0 place-items-center overflow-hidden', className)}
-      style={
-        imagem ? { background: '#fff' } : { background: assinatura?.fundo, color: assinatura?.fg }
-      }
+      style={{ background: imagem ? '#fff' : 'var(--sz-surface-2, #eef1f8)' }}
     >
       {imagem ? (
         <img src={imagem} alt="" className="size-full object-contain" />
-      ) : Icone ? (
-        <Icone className="size-1/2 max-h-12 max-w-12" />
+      ) : tool ? (
+        <ToolArt tool={tool} className="size-3/5 max-h-16 max-w-16" />
       ) : null}
     </span>
   )
