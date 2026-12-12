@@ -1,6 +1,6 @@
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Blocks, ChevronRight, Lightbulb, Palette, Play } from 'lucide-react'
+import { Blocks, Lightbulb, Palette, Play, Pointer } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
@@ -608,7 +608,7 @@ function SuasCriacoes({
           className="ml-auto inline-flex min-h-11 items-center gap-1 font-black text-(--sz-action) text-lg"
         >
           {construtor ? 'Meu acervo' : 'Ver todas'}{' '}
-          <ChevronRight className="size-5" strokeWidth={3} aria-hidden />
+          <Pointer className="size-5" strokeWidth={2.5} aria-hidden />
         </Link>
       </div>
       <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-3">
