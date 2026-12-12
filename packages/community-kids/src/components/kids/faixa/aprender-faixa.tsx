@@ -5,7 +5,7 @@ import type {
   LearnerTrackView,
 } from '@sistemazero/core/band-tracks'
 import type { MyCourseView } from '@sistemazero/member-shell/lib/types'
-import { BookOpen, Check, Library, Route, Shapes, Star, Zap } from 'lucide-react'
+import { BookOpen, Check, Route, Shapes, Star, Zap } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import {
@@ -348,24 +348,18 @@ export function AprenderDaFaixa({
       <FaixaSecao
         visual={visual}
         id="faixa-atividades"
-        titulo="Atividades"
+        titulo="Para fazer"
         frase={
           visual === 'faisca'
-            ? 'Jogos e desafios para fazer junto.'
-            : 'Abra uma biblioteca ou continue o que começou.'
+            ? 'O que a escola e a família pediram.'
+            : 'O que a escola e a família pediram e o que você começou.'
         }
       >
-        <FaixaCartao
-          visual={visual}
-          href="/bibliotecas"
-          titulo="Minhas bibliotecas"
-          icone={icone(Library)}
-          parte="estudio"
-        />
+        {/* Marco B (B2): as atividades só pela trilha; a lista das bibliotecas saiu do Aprender. */}
         <FaixaCartao
           visual={visual}
           href="/atividades"
-          titulo="Para fazer e continuar"
+          titulo="Para fazer"
           icone={icone(Shapes)}
           parte="criar"
         />

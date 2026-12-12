@@ -238,3 +238,165 @@ describe('o que quem aprende vê (T6b)', () => {
     expect(view.free[0]?.items.map((course) => course.id)).toEqual(['farol', 'cade'])
   })
 })
+
+test('a etapa biblioteca inteira (Marco B): as atividades em ordem com o feito; feita com todas', async () => {
+  const biblioteca = item('regras', {
+    kind: 'library',
+    slug: null,
+    ageBand: 'faisca',
+    library: {
+      libraryId: 'regras',
+      activities: [
+        { id: 'placar', title: 'Placar', revisionId: 'r1' },
+        { id: 'vidas', title: 'Vidas', revisionId: 'r2' },
+      ],
+    },
+  })
+  const { service } = montar('faisca', {
+    async published() {
+      return [trilha('faisca', 'faisca', [item('moedas'), biblioteca])]
+    },
+  })
+  const view = await service.forLearner(CRIANCA, KIDS)
+  const etapa = view.official[0]?.items[1]
+  expect(etapa).toMatchObject({
+    kind: 'library',
+    done: false,
+    lessons: null,
+    activity: null,
+    library: {
+      libraryId: 'regras',
+      activities: [
+        { id: 'placar', title: 'Placar', revisionId: 'r1', done: true },
+        { id: 'vidas', title: 'Vidas', revisionId: 'r2', done: false },
+      ],
+      done: 1,
+      total: 2,
+    },
+  })
+  expect([view.official[0]?.done, view.official[0]?.total]).toEqual([0, 2])
+  // O curso não traz o campo `library`.
+  expect('library' in (view.official[0]?.items[0] ?? {})).toBe(false)
+  const { service: tudo } = montar('faisca', {
+    async published() {
+      return [trilha('faisca', 'faisca', [biblioteca])]
+    },
+    async completedActivities() {
+      return new Set(['placar', 'vidas'])
+    },
+  })
+  const feita = await tudo.forLearner(CRIANCA, KIDS)
+  expect([feita.official[0]?.items[0]?.done, feita.official[0]?.done]).toEqual([true, 1])
+})
+
+test('as unidades da trilha (Marco B, B5): itens agrupados, andamento e o baú de cada unidade', async () => {
+  const U1 = '00000000-0000-4000-8000-0000000000c1'
+  const U2 = '00000000-0000-4000-8000-0000000000c2'
+  const { service } = montar('faisca', {
+    async published() {
+      return [
+        {
+          ...trilha('faisca', 'faisca', [
+            item('moedas', { unitId: U2 }),
+            item('farol', { unitId: U1 }),
+            item('placar', { kind: 'activity', unitId: U2 }),
+          ]),
+          units: [
+            { id: U1, title: 'Primeiros passos', position: 0, chest: null },
+            { id: U2, title: 'Placar e vidas', position: 1, chest: { xp: 20, coins: 10 } },
+          ],
+        },
+      ]
+    },
+    async courseUnitChests() {
+      return new Map([['farol', { units: 2, opened: 2 }]])
+    },
+    async openedTrackChests() {
+      return new Set([U1])
+    },
+  })
+  const view = await service.forLearner(CRIANCA, KIDS)
+  const track = view.official[0]
+  expect(track?.items.map((entry) => entry.id)).toEqual(['farol', 'moedas', 'placar'])
+  expect(track?.units).toEqual([
+    {
+      id: U1,
+      title: 'Primeiros passos',
+      start: 0,
+      count: 1,
+      done: 1,
+      chest: { state: 'aberto', xp: 50, coins: 30 },
+    },
+    {
+      id: U2,
+      title: 'Placar e vidas',
+      start: 1,
+      count: 2,
+      done: 1,
+      chest: { state: 'fechado', xp: 20, coins: 10 },
+    },
+  ])
+  const plano = await service.unitChest(CRIANCA, KIDS, 'faisca', U2)
+  expect(plano.plan).toEqual({
+    courseSlugs: ['moedas'],
+    pendingModules: 0,
+    allModules: 0,
+    extra: { xp: 20, coins: 10 },
+  })
+  // O adulto não tem unidades na leitura (sem baú).
+  const adulto = await service.forLearner(ADULTO, FAMILIA)
+  expect(adulto.official[0]?.units).toBeUndefined()
+})
+
+test('o resumo e a animação da unidade (Marco B, B6) chegam à criança; a implícita não tem', async () => {
+  const U1 = '00000000-0000-4000-8000-0000000000d1'
+  const sha = 'b'.repeat(64)
+  const animation = {
+    format: 'edi-animation' as const,
+    version: 1 as const,
+    url: 'https://media.example.com/admin/module-animation/u/animation.edi-animation.json',
+    title: 'Nave',
+    sha256: sha,
+    bytes: 900,
+    poster: {
+      url: 'https://media.example.com/admin/module-animation/u/poster.png',
+      width: 300,
+      height: 200,
+      sha256: sha,
+    },
+  }
+  const { service } = montar('faisca', {
+    async published() {
+      return [
+        {
+          ...trilha('faisca', 'faisca', [item('farol', { unitId: U1 })]),
+          units: [
+            {
+              id: U1,
+              title: 'Primeiros passos',
+              position: 0,
+              chest: null,
+              summary: 'Mover o herói.',
+              animation,
+            },
+          ],
+        },
+        trilha('livre', 'faisca', [item('cade')]),
+      ]
+    },
+    async courseUnitChests() {
+      return new Map()
+    },
+    async openedTrackChests() {
+      return new Set()
+    },
+  })
+  const view = await service.forLearner(CRIANCA, KIDS)
+  expect(view.official[0]?.units?.[0]).toMatchObject({ summary: 'Mover o herói.', animation })
+  const implicita = view.official[1]?.units?.[0]
+  expect([
+    implicita?.title,
+    'summary' in (implicita ?? {}),
+    'animation' in (implicita ?? {}),
+  ]).toEqual(['Unidade 1', false, false])
+})

@@ -523,6 +523,25 @@ export interface SchoolActivitiesSystemRepository {
    * encerradas que ele recebeu (as abertas primeiro, até `activities` por matrícula).
    */
   familySchool(profileId: string, limits: { activities: number }): Promise<FamilySchoolRecord[]>
+  /**
+   * Marco B (B3): as atividades ABERTAS que o perfil recebeu, em todas as matrículas ativas (também
+   * as só de sala), com a escola, a turma, quem passou e os recados da professora ainda não lidos
+   * por ele. O perfil já conferido (a sessão da própria criança, em casa). Prazo mais perto primeiro.
+   */
+  learnerHomeActivities(profileId: string, limit: number): Promise<LearnerHomeActivityRecord[]>
+}
+
+/** Marco B (B3): uma atividade da escola como a criança lê em casa. */
+export interface LearnerHomeActivityRecord {
+  activityId: string
+  institutionName: string
+  className: string
+  content: ActivityContentSnapshot
+  dueAt: string | null
+  mayContinueAtHome: boolean
+  teacherName: string | null
+  unreadMessages: number
+  receivedAt: string
 }
 
 /**

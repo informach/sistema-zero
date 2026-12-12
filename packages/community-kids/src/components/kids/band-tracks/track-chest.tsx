@@ -1,0 +1,328 @@
+'use client'
+
+import {
+  bandTrackUnitLine,
+  type LearnerTrackChestView,
+  type LearnerTrackUnitView,
+} from '@sistemazero/core/band-tracks'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
+import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
+import { Archive } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { useRef, useState } from 'react'
+import { toast } from 'sonner'
+import { cn } from '@/lib/cn'
+import { ChestClosedFallback, ChestIcon } from '../chest-icon'
+import { ChestReward } from '../chest-reward'
+import { UnitAnimationThumb } from './unit-animation'
+
+/**
+ * O baú no fim de uma unidade da trilha (Marco B, B5). O da última unidade é o baú grande da
+ * trilha. `unitId` é o da unidade ou, na "Unidade 1" implícita, o da trilha.
+ */
+export interface TrackChestTarget {
+  readonly trackId: string
+  readonly trackName: string
+  readonly unitId: string
+  readonly unitTitle: string
+  /** A última unidade: o baú grande, "Baú da trilha". */
+  readonly last: boolean
+}
+
+type ChestClaim = { xpAwarded?: number; coinsAwarded?: number }
+
+/** "+80 XP e 15 moedas". */
+export function chestPrizeLine(chest: Pick<LearnerTrackChestView, 'xp' | 'coins'>): string {
+  const moedas = chest.coins === 1 ? '1 moeda' : `${chest.coins} moedas`
+  return chest.coins > 0 ? `+${chest.xp} XP e ${moedas}` : `+${chest.xp} XP`
+}
+
+/** O endereço do BFF que abre o baú da unidade. */
+export function chestClaimPath(target: TrackChestTarget): string {
+  return `/api/members/band-tracks/${encodeURIComponent(target.trackId)}/units/${encodeURIComponent(target.unitId)}/chest/claim`
+}
+
+/** O nome e a linha do baú em cada estado (no Realizador, sóbrio: "Recompensa"). */
+export function chestLabels(
+  target: TrackChestTarget,
+  chest: LearnerTrackChestView,
+  sober: boolean,
+): { title: string; line: string } {
+  const de = target.last ? 'da trilha' : 'da unidade'
+  const nome = `${sober ? 'Recompensa' : 'Baú'} ${de}`
+  if (chest.state === 'aberto')
+    return { title: sober ? `${nome}: recebida` : 'Baú aberto', line: chestPrizeLine(chest) }
+  if (chest.state === 'pronto') return { title: nome, line: chestPrizeLine(chest) }
+  return {
+    title: nome,
+    line: sober
+      ? `Disponível ao concluir ${target.last ? 'a trilha' : 'a unidade'}`
+      : target.last
+        ? 'Abre no fim da trilha'
+        : 'Abre quando a unidade terminar',
+  }
+}
+
+/**
+ * O baú no fim de cada unidade da trilha (Marco B, B5, pranchas XX-3 e XX-7); o da última é o
+ * grande. Fechado, pronto (com o botão "Abrir") ou aberto. Abrir chama o servidor, que confere
+ * tudo de novo e abre junto os baús dos módulos dos cursos da unidade; o ledger garante um prêmio
+ * só (abrir de novo em outra aba devolve zero e não faz festa). No Realizador o diálogo é sóbrio:
+ * "Unidade concluída" com XP e moedas, sem mascote nem festa.
+ */
+export function TrackChest({
+  target,
+  chest,
+  sober = false,
+  big = false,
+  readOnly = false,
+}: {
+  target: TrackChestTarget
+  chest: LearnerTrackChestView
+  /** O Realizador: sem mascote, sem festa. */
+  sober?: boolean
+  /** O baú do fim da trilha, maior. */
+  big?: boolean
+  readOnly?: boolean
+}) {
+  const router = useRouter()
+  const [abrindo, setAbrindo] = useState(false)
+  const [abertoAgora, setAbertoAgora] = useState(false)
+  const [premio, setPremio] = useState<{ xp: number; coins: number } | null>(null)
+  const raiz = useRef<HTMLDivElement>(null)
+  const estado = abertoAgora ? 'aberto' : chest.state
+  const { title, line } = chestLabels(target, { ...chest, state: estado }, sober)
+
+  async function abrir() {
+    if (abrindo || estado !== 'pronto' || readOnly) return
+    setAbrindo(true)
+    try {
+      const res = await fetch(chestClaimPath(target), { method: 'POST' })
+      const body = res.ok ? ((await res.json().catch(() => null)) as ChestClaim | null) : null
+      if (!body) {
+        toast.error('Não consegui abrir o baú agora. Tente de novo!')
+        return
+      }
+      setAbertoAgora(true)
+      if ((body.xpAwarded ?? 0) > 0 || (body.coinsAwarded ?? 0) > 0)
+        setPremio({ xp: body.xpAwarded ?? 0, coins: body.coinsAwarded ?? 0 })
+      router.refresh()
+    } catch {
+      toast.error('Não consegui abrir o baú agora. Tente de novo!')
+    } finally {
+      setAbrindo(false)
+    }
+  }
+
+  const fechar = () => {
+    setPremio(null)
+    raiz.current?.focus()
+  }
+
+  return (
+    <>
+      <div
+        ref={raiz}
+        tabIndex={-1}
+        data-chest-state={estado}
+        className={cn('flex items-center gap-3 outline-none', big && 'gap-4')}
+      >
+        <span
+          aria-hidden
+          className={cn(
+            'grid shrink-0 place-items-center rounded-full bg-white shadow-[0_0_0_2px_var(--sz-line)]',
+            big ? 'size-24' : 'size-14',
+            estado === 'fechado' && 'opacity-60 [border:2px_dashed_#aebbd0] shadow-none',
+            estado === 'pronto' && 'shadow-[0_0_0_6px_rgb(255_192_46/0.35)]',
+          )}
+        >
+          {sober ? (
+            <Archive className={big ? 'size-10 text-[#0e7c86]' : 'size-6 text-[#0e7c86]'} />
+          ) : estado === 'aberto' ? (
+            <ChestIcon open className={big ? 'size-16' : 'size-10'} />
+          ) : (
+            <ChestClosedFallback className={big ? 'size-16' : 'size-10'} />
+          )}
+        </span>
+        <span className="flex min-w-0 flex-col">
+          <span className={cn('font-black leading-tight', big ? 'text-lg' : 'text-base')}>
+            {title}
+          </span>
+          <span className="font-bold text-(--sz-ink-muted) text-sm">{line}</span>
+        </span>
+        {estado === 'pronto' && !readOnly ? (
+          <button
+            type="button"
+            onClick={() => void abrir()}
+            disabled={abrindo}
+            aria-label={`Abrir: ${title}, ${line}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-(--sz-yellow) px-4 font-black text-(--sz-ink) shadow-[0_5px_0_#b98100] disabled:cursor-wait"
+          >
+            {abrindo ? 'Abrindo…' : 'Abrir'}
+          </button>
+        ) : null}
+      </div>
+      {premio && sober ? (
+        <SoberReward target={target} xp={premio.xp} coins={premio.coins} onClose={fechar} />
+      ) : premio ? (
+        <ChestReward
+          unitNumber={0}
+          xp={premio.xp}
+          coins={premio.coins}
+          onClose={fechar}
+          label={target.last ? 'Baú da trilha aberto' : 'Baú da unidade aberto'}
+          message={
+            target.last
+              ? `Você terminou a trilha ${target.trackName}. Olha o que estava lá dentro:`
+              : `Você terminou ${target.unitTitle}. Olha o que estava lá dentro:`
+          }
+        />
+      ) : null}
+    </>
+  )
+}
+
+/** O baú aberto no Realizador (prancha RE-7): "Etapa concluída", XP e moedas, sem festa. */
+function SoberReward({
+  target,
+  xp,
+  coins,
+  onClose,
+}: {
+  target: TrackChestTarget
+  xp: number
+  coins: number
+  onClose: () => void
+}) {
+  const cardRef = useModalA11y<HTMLDivElement>({ open: true, onClose })
+  const titulo = target.last ? 'Trilha concluída' : 'Unidade concluída'
+  const nome = target.last ? target.trackName : target.unitTitle
+  return (
+    <div
+      className="sz-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={titulo}
+    >
+      <div
+        ref={cardRef}
+        tabIndex={-1}
+        className="w-full max-w-md rounded-2xl bg-card p-6 shadow-xl outline-none"
+      >
+        <div className="flex items-start gap-3">
+          <span
+            aria-hidden
+            className="grid size-11 place-items-center rounded-xl bg-[#e6f4f5] text-[#0e7c86]"
+          >
+            <Archive className="size-6" />
+          </span>
+          <div>
+            <h2 className="font-black text-xl">{titulo}</h2>
+            <p className="text-(--sz-ink-muted) text-sm">{nome}</p>
+          </div>
+        </div>
+        <p className="mt-4">
+          Você recebeu a recompensa desta {target.last ? 'trilha' : 'unidade'}.
+        </p>
+        <dl className="mt-3 divide-y divide-border rounded-xl border border-border">
+          <div className="flex justify-between px-4 py-3">
+            <dt>XP</dt>
+            <dd className="font-black">+{xp}</dd>
+          </div>
+          <div className="flex justify-between px-4 py-3">
+            <dt>Moedas</dt>
+            <dd className="font-black">+{coins}</dd>
+          </div>
+        </dl>
+        <p className="mt-3 text-(--sz-ink-muted) text-sm">
+          Inclui as recompensas dos módulos dos cursos desta unidade.
+        </p>
+        <button
+          type="button"
+          onClick={onClose}
+          className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#0e7c86] font-black text-white"
+        >
+          Continuar a trilha
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** Os baús das unidades de uma trilha (Marco B, B5): o alvo de cada um. */
+export function unitChestTargets(track: {
+  id: string
+  name: string
+  units?: readonly { id: string; title: string }[]
+}): TrackChestTarget[] {
+  const units = track.units ?? []
+  return units.map((unit, index) => ({
+    trackId: track.id,
+    trackName: track.name,
+    unitId: unit.id,
+    unitTitle: unit.title,
+    last: index === units.length - 1,
+  }))
+}
+
+/**
+ * As unidades de uma trilha numa lista (Marco B, B5): o título, "Unidade 2 de 4", o andamento e o
+ * baú no fim de cada uma. Usada onde o caminho não tem paradas para elas (o mapa do Arquiteto e a
+ * lista do Visionário e do Realizador). Sem unidades na leitura (o adulto), não aparece.
+ */
+export function TrackChestList({
+  track,
+  sober = false,
+  readOnly = false,
+  className,
+}: {
+  track: {
+    id: string
+    name: string
+    units?: readonly LearnerTrackUnitView[]
+  }
+  sober?: boolean
+  readOnly?: boolean
+  className?: string
+}) {
+  const units = track.units ?? []
+  if (units.length === 0) return null
+  const targets = unitChestTargets(track)
+  return (
+    <section aria-labelledby={`baus-${track.id}`} className={cn('flex flex-col gap-3', className)}>
+      <h2 id={`baus-${track.id}`} className="sz-display text-xl">
+        {sober ? 'Unidades e recompensas' : 'Unidades e baús'}
+      </h2>
+      <ol className="m-0 flex list-none flex-col gap-4 p-0">
+        {units.map((unit, index) => {
+          const target = targets[index]
+          return (
+            <li key={unit.id} className="flex flex-col gap-2">
+              <span className="font-black text-(--sz-ink-muted) text-xs uppercase tracking-[0.06em]">
+                {bandTrackUnitLine(index, units.length)} · {unit.done} de {unit.count} feitos
+              </span>
+              <span className="flex items-center gap-3">
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="font-black text-lg leading-tight">{unit.title}</span>
+                  {unit.summary ? (
+                    <span className="font-bold text-(--sz-ink-muted) text-sm">{unit.summary}</span>
+                  ) : null}
+                </span>
+                <UnitAnimationThumb animation={unit.animation} className="size-16" />
+              </span>
+              {target ? (
+                <TrackChest
+                  target={target}
+                  chest={unit.chest}
+                  sober={sober}
+                  big={target.last}
+                  readOnly={readOnly}
+                />
+              ) : null}
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}

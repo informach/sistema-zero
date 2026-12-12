@@ -5,6 +5,7 @@ import {
   learningAreaCoversBand,
 } from '@sistemazero/core/band-authoring'
 import {
+  BAND_TRACK_LOOSE_ACTIVITIES_LIMIT,
   BAND_TRACK_MESSAGES,
   type BandTrackAudience,
   BandTrackCreateSchema,
@@ -16,6 +17,7 @@ import {
   bandTrackAudienceIssue,
   bandTrackChallengeIssue,
   bandTrackStartStats,
+  bandTrackUnitIssue,
 } from '@sistemazero/core/band-tracks'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
@@ -104,11 +106,12 @@ export class BandTrackService {
   }
 
   async matrix(): Promise<BandTrackMatrixView> {
-    const [tracks, itemsWithoutTrack] = await Promise.all([
+    const [tracks, itemsWithoutTrack, activitiesWithoutTrack] = await Promise.all([
       this.deps.tracks.summaries(),
       this.deps.tracks.itemsWithoutTrack(MATRIX_UNASSIGNED_LIMIT),
+      this.deps.tracks.activitiesWithoutTrack(BAND_TRACK_LOOSE_ACTIVITIES_LIMIT),
     ])
-    return { tracks, itemsWithoutTrack }
+    return { tracks, itemsWithoutTrack, activitiesWithoutTrack }
   }
 
   /** A cobertura da BNCC e das competências socioemocionais pelas trilhas publicadas da faixa. */
@@ -150,6 +153,7 @@ export class BandTrackService {
       status: 'draft',
       featured: false,
       archived: false,
+      units: track.units,
     }
     await this.assertRecord(null, track.audience, record, ALL_CHANGED)
     return this.deps.tracks.create(track.audience, record, actor.userId, this.now())
@@ -170,15 +174,30 @@ export class BandTrackService {
       goals: patch.goals ?? current.goals,
       items:
         patch.items ??
-        current.items.map(({ kind, id: itemId, challenge }) => ({ kind, id: itemId, challenge })),
+        current.items.map(({ kind, id: itemId, challenge, unitId }) => ({
+          kind,
+          id: itemId,
+          challenge,
+          unit: unitId ?? null,
+        })),
       status: patch.status ?? current.status,
       featured: patch.featured ?? current.featured,
       archived: patch.archived ?? current.archived,
+      // Marco B (B5): as unidades de agora quando o patch não as manda (os ids ficam).
+      units:
+        patch.units ??
+        (current.units ?? []).map(({ id: unitId, title, chest, summary, animation }) => ({
+          id: unitId,
+          title,
+          chest,
+          summary: summary ?? null,
+          animation: animation ?? null,
+        })),
     }
     await this.assertRecord(id, current.audience, record, {
       band: record.ageBand !== current.ageBand,
       area: record.areaSlug !== current.areaSlug,
-      items: patch.items !== undefined,
+      items: patch.items !== undefined || patch.units !== undefined,
       next: record.nextTrackId !== current.nextTrackId,
       publish: record.status === 'published' && current.status !== 'published',
     })
@@ -227,6 +246,8 @@ export class BandTrackService {
     if (changed.items || changed.band) {
       const challengeIssue = bandTrackChallengeIssue(band, record.items)
       if (challengeIssue) throw bandTrackInvalid(challengeIssue)
+      const unitIssue = bandTrackUnitIssue(record.units ?? [], record.items)
+      if (unitIssue) throw bandTrackInvalid(unitIssue)
       await this.assertItems(audience, band, record.items)
     }
     if (
@@ -262,7 +283,14 @@ export class BandTrackService {
         throw bandTrackInvalid(
           'As atividades da biblioteca são jogadas no Kids: não entram na trilha dos adultos.',
         )
-      else if (checkBand && ref.ageBand !== band)
+      else if (ref.kind === 'library') {
+        // A etapa biblioteca inteira (Marco B): na trilha com faixa, a criança vê só as atividades
+        // da faixa da trilha; sem nenhuma no ar, a etapa ficaria vazia.
+        if (checkBand && !ref.liveBands.includes(band))
+          throw bandTrackInvalid(
+            'A biblioteca não tem atividade no ar nesta faixa: publique uma antes de pôr a biblioteca inteira.',
+          )
+      } else if (checkBand && ref.ageBand !== band)
         throw bandTrackInvalid('Uma das atividades é de outra faixa (ou não está no ar com faixa).')
     }
   }

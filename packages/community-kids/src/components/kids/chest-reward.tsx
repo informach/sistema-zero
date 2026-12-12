@@ -16,11 +16,17 @@ export function ChestReward({
   xp,
   coins,
   onClose,
+  label,
+  message,
 }: {
   unitNumber: number
   xp: number
   coins: number
   onClose: () => void
+  /** Marco B (B4): o nome do diálogo dos baús da trilha (no lugar de "Baú do Módulo N aberto"). */
+  label?: string
+  /** Marco B (B4): a frase dos baús da trilha (no lugar de "Você terminou o Módulo N"). */
+  message?: string
 }) {
   const cardRef = useModalA11y<HTMLDivElement>({ open: true, onClose })
   return (
@@ -28,7 +34,7 @@ export function ChestReward({
       className="sz-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
       role="dialog"
       aria-modal="true"
-      aria-label={`Baú do Módulo ${unitNumber} aberto`}
+      aria-label={label ?? `Baú do Módulo ${unitNumber} aberto`}
     >
       <KidsConfetti />
       <div
@@ -43,7 +49,7 @@ export function ChestReward({
         />
         <h2 className="sz-display mt-3 text-2xl">Baú aberto!</h2>
         <p className="mt-1 text-muted-foreground text-sm">
-          Você terminou o Módulo {unitNumber}. Olha o que estava lá dentro:
+          {message ?? `Você terminou o Módulo ${unitNumber}. Olha o que estava lá dentro:`}
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
           <span className="kid-pop inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 [background-image:var(--sz-gradient)] [font-family:var(--font-display)] font-bold text-(--sz-primary-fg) text-base">

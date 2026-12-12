@@ -4837,6 +4837,17 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
     expect(daOutra.enrollments.map((e) => e.institutionName)).toEqual([outraEscola?.name ?? ''])
     expect(daOutra.enrollments[0]?.activities.every((a) => a.activityId !== aberta.id)).toBe(true)
+    // Marco B (B3): em casa, a criança lê só as abertas, com a turma e o recado não lido (o SQL).
+    const emCasa = await activities.learnerHomeActivities(FAMILIA, PERFIL)
+    expect(emCasa.map((a) => [a.activityId, a.className, a.mayContinueAtHome])).toEqual([
+      [aberta.id, quinto.name, true],
+    ])
+    expect(emCasa[0]?.unreadMessages).toBeGreaterThanOrEqual(0)
+    expect(
+      (await outra.activities.learnerHomeActivities(FAMILIA, outra.PERFIL)).every(
+        (a) => a.activityId !== aberta.id,
+      ),
+    ).toBe(true)
     // A matrícula encerrada some da leitura da família.
     await withStaff(connection.db, (tx) =>
       tx.execute(sql`

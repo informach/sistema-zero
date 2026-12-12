@@ -129,7 +129,8 @@ export function homeModel(
   const nextAction: HomeAction | null =
     next && nextHref
       ? {
-          kind: next.kind,
+          // A etapa biblioteca inteira (Marco B) entra no Início como atividade.
+          kind: next.kind === 'library' ? 'activity' : next.kind,
           title: next.title,
           href: nextHref,
           description: next.subtitle,

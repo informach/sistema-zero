@@ -150,25 +150,16 @@ export function ArquitetoAprender({
             ))}
           </section>
         ) : null}
+        {/* Marco B (B2): as atividades só pela trilha; a lista das bibliotecas saiu do Aprender. */}
         <section aria-labelledby="aq-atividades" className="aq-carta flex flex-col gap-2.5 p-5">
           <h2 id="aq-atividades" className="sz-display text-[1.3125rem]">
-            Explorar atividades
+            Para fazer
           </h2>
-          <Link href="/bibliotecas" prefetch={false} className="aq-lin bg-(--chao-alt)">
-            <FlaskConical className="size-5 shrink-0 text-[#0e7c86]" aria-hidden />
-            <span className="min-w-0 flex-1">
-              <b className="block font-extrabold">Minhas bibliotecas</b>
-              <span className="font-bold text-(--sz-ink-muted) text-sm">
-                Escolha uma atividade para fazer
-              </span>
-            </span>
-            <ChevronRight className="size-5 shrink-0" aria-hidden />
-          </Link>
           <Link href="/atividades" prefetch={false} className="aq-lin bg-(--chao-alt)">
             <BookOpen className="size-5 shrink-0 text-[#b55a00]" aria-hidden />
             <span className="min-w-0 flex-1">
-              <b className="block font-extrabold">Para fazer e continuar</b>
-              <span className="font-bold text-(--sz-ink-muted) text-sm">O que você já começou</span>
+              <b className="block font-extrabold">Da escola, da família e o que você começou</b>
+              <span className="font-bold text-(--sz-ink-muted) text-sm">O que falta fazer</span>
             </span>
             <ChevronRight className="size-5 shrink-0" aria-hidden />
           </Link>

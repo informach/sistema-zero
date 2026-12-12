@@ -203,7 +203,7 @@ export function LooseItemRow({ item }: { item: LearnerTrackItemView }) {
         />
       }
       title={item.title}
-      line={`${item.kind === 'course' ? 'Curso' : 'Atividade'}${item.done ? ' · você já fez' : ''}`}
+      line={`${item.kind === 'course' ? 'Curso' : item.kind === 'library' ? 'Biblioteca' : 'Atividade'}${item.done ? ' · você já fez' : ''}`}
       done={item.done}
     />
   )

@@ -282,9 +282,13 @@ await runKidsComponentBrowser(
             'Para todas as idades',
             'Para relembrar',
             'Seus outros cursos',
-            'Atividades',
+            'Para fazer',
           ])
             await page.getByRole('heading', { name: secao, exact: true }).waitFor()
+          // Marco B (B2): a atividade só abre pela trilha; o Aprender leva ao "Para fazer" e não
+          // mais à lista das bibliotecas.
+          assert.ok((await page.locator('main a[href="/atividades"]').count()) > 0)
+          assert.equal(await page.locator('main a[href="/bibliotecas"]').count(), 0)
           assert.equal(
             await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),
             false,
