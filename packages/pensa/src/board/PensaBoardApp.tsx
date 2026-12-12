@@ -563,7 +563,7 @@ function BoardWorkspace({
                       updatedAt={Date.parse(item.updatedAt)}
                       openLabel={`Abrir quadro ${item.title}`}
                       onOpen={() => void state.open(item.id)}
-                      thumb={<CardIcon size={32} />}
+                      thumb={<MiniaturaDoQuadro thumb={item.thumb} linha size={32} />}
                       actions={
                         <button
                           type="button"
@@ -591,12 +591,18 @@ function BoardWorkspace({
                       actions={[]}
                     >
                       <span className="sz-tool-cover pz-board__thumb">
-                        <CardIcon size={56} />
+                        <MiniaturaDoQuadro thumb={item.thumb} size={56} />
                       </span>
                     </CreatorGalleryBlock>
                   ) : (
                     <article key={item.id} className="pz-card pz-board__cover">
-                      <CardIcon size={32} />
+                      {item.thumb ? (
+                        <span className="sz-tool-cover pz-board__thumb">
+                          <MiniaturaDoQuadro thumb={item.thumb} size={32} />
+                        </span>
+                      ) : (
+                        <CardIcon size={32} />
+                      )}
                       <h2 className="pz-title">{item.title}</h2>
                       <p className="pz-muted">
                         {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
@@ -652,7 +658,7 @@ function BoardWorkspace({
                       updatedAt={Date.parse(item.updatedAt)}
                       openLabel={`Abrir quadro ${item.title}`}
                       onOpen={() => void state.open(item.id)}
-                      thumb={<CardIcon size={24} />}
+                      thumb={<MiniaturaDoQuadro thumb={item.thumb} linha size={24} />}
                       actions={
                         <button
                           type="button"
@@ -672,9 +678,9 @@ function BoardWorkspace({
               >
                 {galleryItems.map((item) => (
                   <article key={item.id} className="pz-card pz-board__cover">
-                    {look === 'visionario' ? (
+                    {look === 'visionario' || item.thumb ? (
                       <span className="sz-tool-cover pz-board__thumb">
-                        <CardIcon size={56} />
+                        <MiniaturaDoQuadro thumb={item.thumb} size={56} />
                       </span>
                     ) : (
                       <CardIcon size={32} />
@@ -1044,4 +1050,30 @@ function download(document: PensaBoardDocument) {
   anchor.download = 'minhas-ideias.pensa.json'
   anchor.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+/**
+ * Marco C (C3b): a miniatura desenhada do quadro (os blocos nas posições das ideias e as ligações,
+ * gerada pelo Members ao salvar). O quadro salvo antes dela mostra o ícone, como antes.
+ */
+function MiniaturaDoQuadro({
+  thumb,
+  size,
+  linha = false,
+}: {
+  thumb: string | null | undefined
+  size: number
+  /** A miniatura pequena das linhas da tabela. */
+  linha?: boolean
+}) {
+  return thumb?.startsWith('data:image/') ? (
+    <img
+      src={thumb}
+      alt=""
+      className={linha ? 'pz-board__thumb-linha' : 'pz-board__thumb-img'}
+      data-miniatura-do-quadro
+    />
+  ) : (
+    <CardIcon size={size} />
+  )
 }
