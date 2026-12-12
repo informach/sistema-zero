@@ -154,7 +154,7 @@ Uma compra tem custo total menor à vista, mas usaria um recurso necessário a u
 - C. A disponibilidade para a despesa e as condições completas das alternativas.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -364,7 +364,7 @@ Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas difer
 - C. A taxa e as datas de cada fluxo, com uma data de referência.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Somar parcelas sem considerar a data quando a questão pede equivalência; converter taxa composta por multiplicação simples.
+Justifique a resposta anterior com os dados, a regra e uma condição relevante. Mude uma condição e explique o que precisaria ser conferido de novo.
 
 Resposta por fala, desenho, demonstração ou escrita.
 

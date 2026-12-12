@@ -130,11 +130,9 @@ A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para expli
 - C. B só mudou porque recebeu um depósito adicional informado.
 
 ### Situação 2
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.
 
-- A. A usou 100 como base; B usou o novo saldo 110.
-- B. As duas usaram sempre a mesma base.
-- C. B só mudou porque recebeu um depósito adicional informado.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Quando os juros entram na base
 
@@ -146,11 +144,9 @@ A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para expli
 - C. B só mudou porque recebeu um depósito adicional informado.
 
 ### Situação 2
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.
 
-- A. A usou 100 como base; B usou o novo saldo 110.
-- B. As duas usaram sempre a mesma base.
-- C. B só mudou porque recebeu um depósito adicional informado.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Uma parcela faz parte de um compromisso
 
@@ -162,7 +158,7 @@ Uma compra tem custo total menor à vista, mas usaria um recurso necessário a u
 - C. Somente o valor da menor parcela anunciada.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.
+Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -176,11 +172,9 @@ Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O qu
 - C. O poder de compra das 10 fichas diminuiu.
 
 ### Situação 2
-Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?
+Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção. Mude uma condição e explique o que precisaria ser conferido de novo.
 
-- A. A cesta ficou necessariamente mais barata.
-- B. O poder de compra das 10 fichas diminuiu.
-- C. A quantidade de fichas aumentou.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## A taxa de referência e o Copom
 

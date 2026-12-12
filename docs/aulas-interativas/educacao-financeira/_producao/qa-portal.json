@@ -26,17 +26,17 @@
       "detail": null
     },
     {
-      "name": "Percurso móvel realizador-responsaveis",
+      "name": "Percurso móvel inventor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Percurso móvel faisca",
       "passed": true,
       "detail": null
     },
     {
       "name": "Percurso móvel realizador-educadores",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "Percurso móvel construtor",
       "passed": true,
       "detail": null
     },
@@ -51,12 +51,12 @@
       "detail": null
     },
     {
-      "name": "Percurso móvel faisca",
+      "name": "Percurso móvel construtor",
       "passed": true,
       "detail": null
     },
     {
-      "name": "Percurso móvel inventor",
+      "name": "Percurso móvel realizador-responsaveis",
       "passed": true,
       "detail": null
     },

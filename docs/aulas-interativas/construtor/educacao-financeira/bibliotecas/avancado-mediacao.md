@@ -77,34 +77,40 @@ Use os fatores 1.1 e 0.9. As bases das duas mudanças são diferentes.
 **Situação 1:** A usou 100 como base; B usou o novo saldo 110.
 Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
 
-**Situação 2:** A usou 100 como base; B usou o novo saldo 110.
+**Situação 2:** A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
 Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Quando os juros entram na base
 
 **Situação 1:** A usou 100 como base; B usou o novo saldo 110.
 Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
 
-**Situação 2:** A usou 100 como base; B usou o novo saldo 110.
+**Situação 2:** A usou 100 como base; B usou o novo saldo 110. Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
 Não foi informado aporte. A diferença é a base do cálculo do segundo acréscimo.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Uma parcela faz parte de um compromisso
 
 **Situação 1:** A disponibilidade para a despesa e as condições completas das alternativas.
 Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
 
-**Situação 2:** A disponibilidade para a despesa e as condições completas das alternativas.
+**Situação 2:** A disponibilidade para a despesa e as condições completas das alternativas. Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
 Menor custo e disponibilidade no prazo são critérios diferentes; não há uma escolha responsável só pela etiqueta.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O mesmo dinheiro compra a mesma coisa?
 
 **Situação 1:** O poder de compra das 10 fichas diminuiu.
 As mesmas fichas compram menos itens equivalentes.
 
-**Situação 2:** O poder de compra das 10 fichas diminuiu.
+**Situação 2:** O poder de compra das 10 fichas diminuiu. As mesmas fichas compram menos itens equivalentes.
 As mesmas fichas compram menos itens equivalentes.
+
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## A taxa de referência e o Copom
 

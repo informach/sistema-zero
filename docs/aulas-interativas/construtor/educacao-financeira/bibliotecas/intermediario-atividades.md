@@ -114,11 +114,9 @@ A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para expli
 - C. A usou 100 como base; B usou o novo saldo 110.
 
 ### Situação 2
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.
 
-- A. B só mudou porque recebeu um depósito adicional informado.
-- B. As duas usaram sempre a mesma base.
-- C. A usou 100 como base; B usou o novo saldo 110.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Quando os juros entram na base
 
@@ -130,11 +128,9 @@ A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para expli
 - C. As duas usaram sempre a mesma base.
 
 ### Situação 2
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.
 
-- A. A usou 100 como base; B usou o novo saldo 110.
-- B. B só mudou porque recebeu um depósito adicional informado.
-- C. As duas usaram sempre a mesma base.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Uma parcela faz parte de um compromisso
 
@@ -158,11 +154,9 @@ Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O qu
 - C. A cesta ficou necessariamente mais barata.
 
 ### Situação 2
-Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?
+Use os dados da situação anterior para explicar a resposta. Mostre uma condição que merece atenção.
 
-- A. A quantidade de fichas aumentou.
-- B. A cesta ficou necessariamente mais barata.
-- C. O poder de compra das 10 fichas diminuiu.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## A taxa de referência e o Copom
 

@@ -7,260 +7,260 @@ Material de correção para depois da tentativa.
 **Situação 1:** O dinheiro facilita trocas e comparação de preços.
 O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Saldo e meio de pagamento são informações diferentes.
-Saldo e meio de pagamento são informações diferentes. Observe a função dos termos e as condições da situação.
+**Situação 2:** O dinheiro facilita trocas e comparação de preços. O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação.
+O dinheiro facilita trocas e comparação de preços. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Dinheiro, conta, Pix e instituições
 
 **Situação 1:** Um Pix movimenta valores entre contas.
 Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Crédito usado cria compromisso de pagamento.
-Crédito usado cria compromisso de pagamento. Observe a função dos termos e as condições da situação.
+**Situação 2:** Um Pix movimenta valores entre contas. Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação.
+Um Pix movimenta valores entre contas. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O que importa nesta escolha?
 
 **Situação 1:** A necessidade depende da situação e da finalidade.
 A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** O brinde precisa ser avaliado junto do custo completo.
-O brinde precisa ser avaliado junto do custo completo. Observe a função dos termos e as condições da situação.
+**Situação 2:** A necessidade depende da situação e da finalidade. A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.
+A necessidade depende da situação e da finalidade. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Entradas, saídas e saldo
 
 **Situação 1:** O saldo compara entradas e saídas do mesmo período.
 O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Uma despesa recorrente pode mudar de valor.
-Uma despesa recorrente pode mudar de valor. Observe a função dos termos e as condições da situação.
+**Situação 2:** O saldo compara entradas e saídas do mesmo período. O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação.
+O saldo compara entradas e saídas do mesmo período. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Comparar o que realmente se compra
 
 **Situação 1:** Para comparar preço por unidade, considere quantidade e custo.
 Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Frete pode alterar a comparação entre duas ofertas.
-Frete pode alterar a comparação entre duas ofertas. Observe a função dos termos e as condições da situação.
+**Situação 2:** Para comparar preço por unidade, considere quantidade e custo. Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.
+Para comparar preço por unidade, considere quantidade e custo. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Quanto falta e em quanto tempo?
 
 **Situação 1:** O valor já guardado reduz o que falta para uma meta.
 O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Um plano pode ser revisto se preço ou recursos mudarem.
-Um plano pode ser revisto se preço ou recursos mudarem. Observe a função dos termos e as condições da situação.
+**Situação 2:** O valor já guardado reduz o que falta para uma meta. O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação.
+O valor já guardado reduz o que falta para uma meta. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Uma parte de qual total?
 
 **Situação 1:** Metade corresponde a 50% de um total.
 Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** A quantidade correspondente a uma porcentagem depende da base.
-A quantidade correspondente a uma porcentagem depende da base. Observe a função dos termos e as condições da situação.
+**Situação 2:** Metade corresponde a 50% de um total. Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.
+Metade corresponde a 50% de um total. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Desconto, aumento e nova base
 
 **Situação 1:** O preço final é o preço inicial menos o desconto.
 O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Mudanças sucessivas podem usar bases diferentes.
-Mudanças sucessivas podem usar bases diferentes. Observe a função dos termos e as condições da situação.
+**Situação 2:** O preço final é o preço inicial menos o desconto. O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação.
+O preço final é o preço inicial menos o desconto. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O valor inicial como referência
 
 **Situação 1:** No regime simples, a taxa incide sobre o capital inicial.
 No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Montante é capital mais juros acumulados.
-Montante é capital mais juros acumulados. Observe a função dos termos e as condições da situação.
+**Situação 2:** No regime simples, a taxa incide sobre o capital inicial. No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.
+No regime simples, a taxa incide sobre o capital inicial. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Quando os juros entram na base
 
 **Situação 1:** O saldo atualizado vira base do período seguinte.
 O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Um aporte é dinheiro novo colocado na aplicação.
-Um aporte é dinheiro novo colocado na aplicação. Observe a função dos termos e as condições da situação.
+**Situação 2:** O saldo atualizado vira base do período seguinte. O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação.
+O saldo atualizado vira base do período seguinte. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Uma parcela faz parte de um compromisso
 
 **Situação 1:** A soma das parcelas ajuda a conhecer o custo nominal total.
 A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Amortização é devolução do principal.
-Amortização é devolução do principal. Observe a função dos termos e as condições da situação.
+**Situação 2:** A soma das parcelas ajuda a conhecer o custo nominal total. A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.
+A soma das parcelas ajuda a conhecer o custo nominal total. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O mesmo dinheiro compra a mesma coisa?
 
 **Situação 1:** Inflação se refere ao nível geral de preços de um período.
 Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Rendimento nominal positivo não garante maior poder de compra.
-Rendimento nominal positivo não garante maior poder de compra. Observe a função dos termos e as condições da situação.
+**Situação 2:** Inflação se refere ao nível geral de preços de um período. Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação.
+Inflação se refere ao nível geral de preços de um período. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## A taxa de referência e o Copom
 
 **Situação 1:** O Copom define a meta da Selic no Banco Central.
 O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** A Selic influencia juros, mas não fixa sozinha cada preço.
-A Selic influencia juros, mas não fixa sozinha cada preço. Observe a função dos termos e as condições da situação.
+**Situação 2:** O Copom define a meta da Selic no Banco Central. O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.
+O Copom define a meta da Selic no Banco Central. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Produção não conta toda a história
 
 **Situação 1:** O PIB se refere à produção de bens e serviços finais num território e período.
 O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** O PIB sozinho não mostra a distribuição da renda.
-O PIB sozinho não mostra a distribuição da renda. Observe a função dos termos e as condições da situação.
+**Situação 2:** O PIB se refere à produção de bens e serviços finais num território e período. O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação.
+O PIB se refere à produção de bens e serviços finais num território e período. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Guardar, investir e ter um objetivo
 
 **Situação 1:** Poupar é separar recursos para outro momento.
 Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Investir envolve condições e riscos que precisam ser conhecidos.
-Investir envolve condições e riscos que precisam ser conhecidos. Observe a função dos termos e as condições da situação.
+**Situação 2:** Poupar é separar recursos para outro momento. Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.
+Poupar é separar recursos para outro momento. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Risco, retorno, prazo e liquidez
 
 **Situação 1:** Liquidez envolve obter dinheiro no momento e nas condições necessários.
 Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Crédito, mercado e liquidez são fatores diferentes de risco.
-Crédito, mercado e liquidez são fatores diferentes de risco. Observe a função dos termos e as condições da situação.
+**Situação 2:** Liquidez envolve obter dinheiro no momento e nas condições necessários. Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação.
+Liquidez envolve obter dinheiro no momento e nas condições necessários. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## O que fica combinado na renda fixa?
 
 **Situação 1:** Na renda fixa, a regra da remuneração é conhecida na contratação.
 Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** No pós-fixado, a regra é conhecida e o resultado acompanha uma referência.
-No pós-fixado, a regra é conhecida e o resultado acompanha uma referência. Observe a função dos termos e as condições da situação.
+**Situação 2:** Na renda fixa, a regra da remuneração é conhecida na contratação. Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.
+Na renda fixa, a regra da remuneração é conhecida na contratação. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## CDI, IPCA e comparações de rendimento
 
 **Situação 1:** IPCA e IGP-M são índices de inflação com métodos diferentes.
 IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** 100% do CDI significa acompanhar a referência contratada, não dobrar o capital.
-100% do CDI significa acompanhar a referência contratada, não dobrar o capital. Observe a função dos termos e as condições da situação.
+**Situação 2:** IPCA e IGP-M são índices de inflação com métodos diferentes. IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação.
+IPCA e IGP-M são índices de inflação com métodos diferentes. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Poupar é uma ação; poupança é um produto
 
 **Situação 1:** Poupar é uma ação; caderneta de poupança é um produto.
 Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** A data de aniversário influencia o crédito de rendimento da poupança.
-A data de aniversário influencia o crédito de rendimento da poupança. Observe a função dos termos e as condições da situação.
+**Situação 2:** Poupar é uma ação; caderneta de poupança é um produto. Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.
+Poupar é uma ação; caderneta de poupança é um produto. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Os títulos do Tesouro e seus objetivos
 
 **Situação 1:** Em títulos públicos federais, o devedor é o Tesouro Nacional.
 Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Os títulos podem ter regras e fluxos de pagamento diferentes.
-Os títulos podem ter regras e fluxos de pagamento diferentes. Observe a função dos termos e as condições da situação.
+**Situação 2:** Em títulos públicos federais, o devedor é o Tesouro Nacional. Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação.
+Em títulos públicos federais, o devedor é o Tesouro Nacional. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Quem recebe o empréstimo?
 
 **Situação 1:** CDB representa um empréstimo ao banco emissor.
 CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Debênture é dívida; ação é participação societária.
-Debênture é dívida; ação é participação societária. Observe a função dos termos e as condições da situação.
+**Situação 2:** CDB representa um empréstimo ao banco emissor. CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.
+CDB representa um empréstimo ao banco emissor. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Proteção tem cobertura e limite
 
 **Situação 1:** Cobertura depende de produto, instituição e regras.
 Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Créditos cobertos do mesmo conglomerado são considerados em conjunto.
-Créditos cobertos do mesmo conglomerado são considerados em conjunto. Observe a função dos termos e as condições da situação.
+**Situação 2:** Cobertura depende de produto, instituição e regras. Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação.
+Cobertura depende de produto, instituição e regras. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Emprestar e ser sócio são papéis diferentes
 
 **Situação 1:** Uma ação representa participação numa empresa.
 Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Retorno considera variação de preço e distribuições, quando houver.
-Retorno considera variação de preço e distribuições, quando houver. Observe a função dos termos e as condições da situação.
+**Situação 2:** Uma ação representa participação numa empresa. Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.
+Uma ação representa participação numa empresa. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Bolsa, índices e diferentes fundos
 
 **Situação 1:** B3 é a instituição; Ibovespa é um índice.
 B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** É preciso conhecer os ativos de um fundo, não apenas seu nome.
-É preciso conhecer os ativos de um fundo, não apenas seu nome. Observe a função dos termos e as condições da situação.
+**Situação 2:** B3 é a instituição; Ibovespa é um índice. B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.
+B3 é a instituição; Ibovespa é um índice. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Ofertas, pressão e proteção dos dados
 
 **Situação 1:** Custo completo inclui condições como frete e recorrência.
 Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** Uma pressão por segredo ou código de segurança exige interromper e verificar.
-Uma pressão por segredo ou código de segurança exige interromper e verificar. Observe a função dos termos e as condições da situação.
+**Situação 2:** Custo completo inclui condições como frete e recorrência. Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação.
+Custo completo inclui condições como frete e recorrência. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Como pensar e conferir suas respostas
 
 **Situação 1:** A operação deve responder ao que a pergunta pede.
 A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.
 
-**Situação 2:** É útil rever o conceito e tentar outra situação depois de um erro.
-É útil rever o conceito e tentar outra situação depois de um erro. Observe a função dos termos e as condições da situação.
+**Situação 2:** A operação deve responder ao que a pergunta pede. A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.
+A operação deve responder ao que a pergunta pede. Observe a função dos termos e as condições da situação.
 
-**Observar:** Relacionar os dados à regra usada, por fala, representação ou escrita. Explicar o erro indicado com um exemplo ou uma condição pertinente. Nos perfis iniciais, aceitar apontar e comparar cartões com leitura apoiada.
+**Observar:** Relacionar a decisão aos dados apresentados. Explicar a regra ou função que sustenta a escolha. Aceitar fala ou demonstração com apoio para registrar.
 
 ## Instituições e supervisão
 

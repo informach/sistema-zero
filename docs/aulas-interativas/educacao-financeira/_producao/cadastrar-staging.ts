@@ -122,7 +122,7 @@ if (action === 'audit') {
     save(receipt, await call({ action, tracks: [track] }))
     console.log('Trilha cadastrada: ' + t.key)
   }
-} else if (action === 'materials') {
+} else if (action === 'materials' || action === 'upload-media') {
   const env = variaveis('staging', 'admin')
   for (const c of catalog.courses) {
     const request = resolve(cache, 'media-request.json')
@@ -143,6 +143,11 @@ if (action === 'audit') {
     if (result.status !== 0 || !line)
       throw Error('Upload falhou: ' + c.slug + ' ' + result.stderr?.slice(-700))
     const media = JSON.parse(line.slice('SZ_FINANCE_MEDIA='.length))
+    save(resolve(cache, 'media', c.slug + '.json'), media)
+    if (action === 'upload-media') {
+      console.log('Mídia enviada e bytes conferidos: ' + c.slug)
+      continue
+    }
     const receipt = read(resolve(cache, 'courses', c.slug + '.json'))[0]
     save(
       resolve(cache, 'materials', c.slug + '.json'),
@@ -152,6 +157,6 @@ if (action === 'audit') {
   }
 } else {
   throw Error(
-    'Use probe, area, courses, libraries, previews, tracks ou materials; nenhuma ação publica conteúdo.',
+    'Use probe, area, courses, libraries, previews, tracks, materials, upload-media ou audit; nenhuma ação publica conteúdo.',
   )
 }

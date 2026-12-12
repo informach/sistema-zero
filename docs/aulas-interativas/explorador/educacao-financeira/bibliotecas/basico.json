@@ -36,8 +36,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-6 dc 3 ca 34 e 6150 f 8 ca 323",
-            "feedback": "zappy-educacao-financeira-b 9 fac 791 bfba 3 b 2 ac 945"
+            "instruction": "zappy-educacao-financeira-6dc3ca34e6150f8ca323",
+            "feedback": "zappy-educacao-financeira-b9fac791bfba3b2ac945"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Para que existe dinheiro?",
@@ -47,14 +47,14 @@
             {
               "key": "olitef-explorador-basico-autoral-dinheiro-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Para que existe dinheiro?",
-              "voiceKey": "zappy-educacao-financeira-0 b 2 a 4 ccda 4 c 2 d 93 ee 420",
+              "voiceKey": "zappy-educacao-financeira-0b2a4ccda4c2d93ee420",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-dinheiro-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -75,7 +75,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-b9fac791bfba3b2ac945"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-dinheiro-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-dinheiro-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -122,8 +145,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-3 f 7 a 8 dab 6 c 580 fc 9239 c",
-            "feedback": "zappy-educacao-financeira-3 c 07 d 892 be 5766582 f 96"
+            "instruction": "zappy-educacao-financeira-3f7a8dab6c580fc9239c",
+            "feedback": "zappy-educacao-financeira-3c07d892be5766582f96"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Dinheiro, conta, Pix e instituições?",
@@ -133,14 +156,14 @@
             {
               "key": "olitef-explorador-basico-autoral-pagamentos-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Dinheiro, conta, Pix e instituições?",
-              "voiceKey": "zappy-educacao-financeira-fd 4 fa 29 bdd 9 bcf 47 c 2 cf",
+              "voiceKey": "zappy-educacao-financeira-fd4fa29bdd9bcf47c2cf",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-pagamentos-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -161,7 +184,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-3c07d892be5766582f96"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-pagamentos-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-pagamentos-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -208,8 +254,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-2 b 4 e 18863 d 03 a 683749 f",
-            "feedback": "zappy-educacao-financeira-9 cd 81 d 8049767803 baa 2"
+            "instruction": "zappy-educacao-financeira-2b4e18863d03a683749f",
+            "feedback": "zappy-educacao-financeira-9cd81d8049767803baa2"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: O que importa nesta escolha?",
@@ -219,14 +265,14 @@
             {
               "key": "olitef-explorador-basico-autoral-necessidades-q1-etapa-1",
               "instruction": "Pense nesta pergunta: O que importa nesta escolha?",
-              "voiceKey": "zappy-educacao-financeira-d 5 d 763273 aeda 1 c 96 faf",
+              "voiceKey": "zappy-educacao-financeira-d5d763273aeda1c96faf",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-necessidades-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -247,7 +293,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-9cd81d8049767803baa2"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-necessidades-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-necessidades-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -294,8 +363,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-75 cd 6 f 6583996 c 5 dd 790",
-            "feedback": "zappy-educacao-financeira-8928 b 22 a 160443727 f 96"
+            "instruction": "zappy-educacao-financeira-75cd6f6583996c5dd790",
+            "feedback": "zappy-educacao-financeira-8928b22a160443727f96"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Entradas, saídas e saldo?",
@@ -305,14 +374,14 @@
             {
               "key": "olitef-explorador-basico-autoral-orcamento-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Entradas, saídas e saldo?",
-              "voiceKey": "zappy-educacao-financeira-fd 265 cc 2 cf 0053410 dfa",
+              "voiceKey": "zappy-educacao-financeira-fd265cc2cf0053410dfa",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-orcamento-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -333,7 +402,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-8928b22a160443727f96"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-orcamento-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-orcamento-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -380,8 +472,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-93671896 d 1870896 ea 08",
-            "feedback": "zappy-educacao-financeira-13804 ba 239779 f 923 e 21"
+            "instruction": "zappy-educacao-financeira-93671896d1870896ea08",
+            "feedback": "zappy-educacao-financeira-13804ba239779f923e21"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Comparar o que realmente se compra?",
@@ -391,14 +483,14 @@
             {
               "key": "olitef-explorador-basico-autoral-precos-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Comparar o que realmente se compra?",
-              "voiceKey": "zappy-educacao-financeira-fdb 12 c 34 f 303 d 3 b 3960 d",
+              "voiceKey": "zappy-educacao-financeira-fdb12c34f303d3b3960d",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-precos-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -419,7 +511,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-13804ba239779f923e21"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-precos-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-precos-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -466,8 +581,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-3 d 2 c 2 ca 687 ac 9 b 6246 b 5",
-            "feedback": "zappy-educacao-financeira-c 1104 ee 67 bf 1 a 2 ff 59 a 7"
+            "instruction": "zappy-educacao-financeira-3d2c2ca687ac9b6246b5",
+            "feedback": "zappy-educacao-financeira-c1104ee67bf1a2ff59a7"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Quanto falta e em quanto tempo?",
@@ -477,14 +592,14 @@
             {
               "key": "olitef-explorador-basico-autoral-metas-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Quanto falta e em quanto tempo?",
-              "voiceKey": "zappy-educacao-financeira-0 fe 03667 a 7 f 53 a 683 ef 6",
+              "voiceKey": "zappy-educacao-financeira-0fe03667a7f53a683ef6",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-metas-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -505,7 +620,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-c1104ee67bf1a2ff59a7"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-metas-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-metas-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -552,8 +690,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-bb 3882 de 824 aeaa 4 d 0 e 6",
-            "feedback": "zappy-educacao-financeira-69 f 4 cd 5941 ec 3651 af 46"
+            "instruction": "zappy-educacao-financeira-bb3882de824aeaa4d0e6",
+            "feedback": "zappy-educacao-financeira-69f4cd5941ec3651af46"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Uma parte de qual total?",
@@ -563,14 +701,14 @@
             {
               "key": "olitef-explorador-basico-autoral-porcentagem-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Uma parte de qual total?",
-              "voiceKey": "zappy-educacao-financeira-ca 223 e 0722 e 15 d 30717 f",
+              "voiceKey": "zappy-educacao-financeira-ca223e0722e15d30717f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-porcentagem-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -591,7 +729,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-69f4cd5941ec3651af46"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-porcentagem-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-porcentagem-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -638,8 +799,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-77 fe 2 e 3 a 6 adec 43 cec 16",
-            "feedback": "zappy-educacao-financeira-baaef 940 e 75 dfe 9 ad 278"
+            "instruction": "zappy-educacao-financeira-77fe2e3a6adec43cec16",
+            "feedback": "zappy-educacao-financeira-baaef940e75dfe9ad278"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Desconto, aumento e nova base?",
@@ -649,14 +810,14 @@
             {
               "key": "olitef-explorador-basico-autoral-descontos-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Desconto, aumento e nova base?",
-              "voiceKey": "zappy-educacao-financeira-aa 680 d 58 f 890 dfd 2 b 6 ea",
+              "voiceKey": "zappy-educacao-financeira-aa680d58f890dfd2b6ea",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-descontos-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -677,7 +838,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-baaef940e75dfe9ad278"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-descontos-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-descontos-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -724,8 +908,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-ca 92 dcb 6 d 3427 f 1 bdcad",
-            "feedback": "zappy-educacao-financeira-6 af 1 a 928 cc 176 cab 558 b"
+            "instruction": "zappy-educacao-financeira-ca92dcb6d3427f1bdcad",
+            "feedback": "zappy-educacao-financeira-6af1a928cc176cab558b"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: O valor inicial como referência?",
@@ -735,14 +919,14 @@
             {
               "key": "olitef-explorador-basico-autoral-juros-simples-q1-etapa-1",
               "instruction": "Pense nesta pergunta: O valor inicial como referência?",
-              "voiceKey": "zappy-educacao-financeira-56 e 7476 ff 71 a 8 f 2 ef 69 a",
+              "voiceKey": "zappy-educacao-financeira-56e7476ff71a8f2ef69a",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-juros-simples-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -763,7 +947,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-6af1a928cc176cab558b"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-juros-simples-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-juros-simples-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -810,8 +1017,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-35 ee 898 aa 881 a 245 c 170",
-            "feedback": "zappy-educacao-financeira-e 7 d 507 f 51 dd 20 c 039 eab"
+            "instruction": "zappy-educacao-financeira-35ee898aa881a245c170",
+            "feedback": "zappy-educacao-financeira-e7d507f51dd20c039eab"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Quando os juros entram na base?",
@@ -821,14 +1028,14 @@
             {
               "key": "olitef-explorador-basico-autoral-juros-compostos-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Quando os juros entram na base?",
-              "voiceKey": "zappy-educacao-financeira-c 0548 cba 76 e 540 cbb 056",
+              "voiceKey": "zappy-educacao-financeira-c0548cba76e540cbb056",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-juros-compostos-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -849,7 +1056,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-e7d507f51dd20c039eab"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-juros-compostos-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-juros-compostos-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -896,8 +1126,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-2 c 5 c 7 b 41 fae 76433 f 553",
-            "feedback": "zappy-educacao-financeira-c 789 fc 49 ce 24 d 16 cc 94 b"
+            "instruction": "zappy-educacao-financeira-2c5c7b41fae76433f553",
+            "feedback": "zappy-educacao-financeira-c789fc49ce24d16cc94b"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Uma parcela faz parte de um compromisso?",
@@ -907,14 +1137,14 @@
             {
               "key": "olitef-explorador-basico-autoral-credito-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Uma parcela faz parte de um compromisso?",
-              "voiceKey": "zappy-educacao-financeira-b 7 a 31 f 6 e 8 f 9 d 39 eb 5133",
+              "voiceKey": "zappy-educacao-financeira-b7a31f6e8f9d39eb5133",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-credito-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -935,7 +1165,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-c789fc49ce24d16cc94b"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-credito-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-credito-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -982,8 +1235,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-4 c 0 a 18 b 84894 e 144 e 6 e 9",
-            "feedback": "zappy-educacao-financeira-14 ce 322 bdb 8 c 2 b 5871 fd"
+            "instruction": "zappy-educacao-financeira-4c0a18b84894e144e6e9",
+            "feedback": "zappy-educacao-financeira-14ce322bdb8c2b5871fd"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa?",
@@ -993,14 +1246,14 @@
             {
               "key": "olitef-explorador-basico-autoral-inflacao-q1-etapa-1",
               "instruction": "Pense nesta pergunta: O mesmo dinheiro compra a mesma coisa?",
-              "voiceKey": "zappy-educacao-financeira-9 a 5 d 5 eb 76 b 9 ca 14631 a 5",
+              "voiceKey": "zappy-educacao-financeira-9a5d5eb76b9ca14631a5",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-inflacao-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1021,7 +1274,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-14ce322bdb8c2b5871fd"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-inflacao-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-inflacao-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1068,8 +1344,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-28 b 8 c 1 a 92 c 11333 b 19 b 1",
-            "feedback": "zappy-educacao-financeira-c 420875 b 6 c 89913 dc 66 d"
+            "instruction": "zappy-educacao-financeira-28b8c1a92c11333b19b1",
+            "feedback": "zappy-educacao-financeira-c420875b6c89913dc66d"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: A taxa de referência e o Copom?",
@@ -1079,14 +1355,14 @@
             {
               "key": "olitef-explorador-basico-autoral-selic-q1-etapa-1",
               "instruction": "Pense nesta pergunta: A taxa de referência e o Copom?",
-              "voiceKey": "zappy-educacao-financeira-da 0557 c 5 abb 32 f 800 a 66",
+              "voiceKey": "zappy-educacao-financeira-da0557c5abb32f800a66",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-selic-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1107,7 +1383,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-c420875b6c89913dc66d"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-selic-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-selic-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1154,8 +1453,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-44 f 02 d 2 d 4 dfe 44 dcb 878",
-            "feedback": "zappy-educacao-financeira-49 a 2 d 4 ff 5 f 8944227438"
+            "instruction": "zappy-educacao-financeira-44f02d2d4dfe44dcb878",
+            "feedback": "zappy-educacao-financeira-49a2d4ff5f8944227438"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Produção não conta toda a história?",
@@ -1165,14 +1464,14 @@
             {
               "key": "olitef-explorador-basico-autoral-pib-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Produção não conta toda a história?",
-              "voiceKey": "zappy-educacao-financeira-44 c 1529 c 9 b 27486 e 424 b",
+              "voiceKey": "zappy-educacao-financeira-44c1529c9b27486e424b",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-pib-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1193,7 +1492,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-49a2d4ff5f8944227438"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-pib-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-pib-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1240,8 +1562,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-5 a 2338 baa 95 c 23 f 57 ad 6",
-            "feedback": "zappy-educacao-financeira-77 b 75 b 295205 a 3986 f 38"
+            "instruction": "zappy-educacao-financeira-5a2338baa95c23f57ad6",
+            "feedback": "zappy-educacao-financeira-77b75b295205a3986f38"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Guardar, investir e ter um objetivo?",
@@ -1251,14 +1573,14 @@
             {
               "key": "olitef-explorador-basico-autoral-poupar-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Guardar, investir e ter um objetivo?",
-              "voiceKey": "zappy-educacao-financeira-5 c 7 d 0188 f 707 e 5 c 78 dbe",
+              "voiceKey": "zappy-educacao-financeira-5c7d0188f707e5c78dbe",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-poupar-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1279,7 +1601,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-77b75b295205a3986f38"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-poupar-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-poupar-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1326,8 +1671,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7 a 986 aa 22 a 2 ec 8449 ce 9",
-            "feedback": "zappy-educacao-financeira-18 ed 26 b 007 e 072 b 5 d 84 c"
+            "instruction": "zappy-educacao-financeira-7a986aa22a2ec8449ce9",
+            "feedback": "zappy-educacao-financeira-18ed26b007e072b5d84c"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Risco, retorno, prazo e liquidez?",
@@ -1337,14 +1682,14 @@
             {
               "key": "olitef-explorador-basico-autoral-risco-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Risco, retorno, prazo e liquidez?",
-              "voiceKey": "zappy-educacao-financeira-7 bfe 0 aed 401 eaf 7937 a 2",
+              "voiceKey": "zappy-educacao-financeira-7bfe0aed401eaf7937a2",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-risco-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1365,7 +1710,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-18ed26b007e072b5d84c"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-risco-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-risco-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1412,8 +1780,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-d 792 d 2 b 5 f 094901 b 16 f 2",
-            "feedback": "zappy-educacao-financeira-74 d 44 bef 164 d 0161 bcb 6"
+            "instruction": "zappy-educacao-financeira-d792d2b5f094901b16f2",
+            "feedback": "zappy-educacao-financeira-74d44bef164d0161bcb6"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: O que fica combinado na renda fixa?",
@@ -1423,14 +1791,14 @@
             {
               "key": "olitef-explorador-basico-autoral-renda-fixa-q1-etapa-1",
               "instruction": "Pense nesta pergunta: O que fica combinado na renda fixa?",
-              "voiceKey": "zappy-educacao-financeira-1208 e 721713 e 1891 d 068",
+              "voiceKey": "zappy-educacao-financeira-1208e721713e1891d068",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-renda-fixa-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1451,7 +1819,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-74d44bef164d0161bcb6"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-renda-fixa-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-renda-fixa-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1498,8 +1889,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-96 bc 4 d 09 d 40 ddc 17 c 9 da",
-            "feedback": "zappy-educacao-financeira-310 dbb 168504 d 648 a 635"
+            "instruction": "zappy-educacao-financeira-96bc4d09d40ddc17c9da",
+            "feedback": "zappy-educacao-financeira-310dbb168504d648a635"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: CDI, IPCA e comparações de rendimento?",
@@ -1509,14 +1900,14 @@
             {
               "key": "olitef-explorador-basico-autoral-indexadores-q1-etapa-1",
               "instruction": "Pense nesta pergunta: CDI, IPCA e comparações de rendimento?",
-              "voiceKey": "zappy-educacao-financeira-04915350 e 98 a 84 c 07037",
+              "voiceKey": "zappy-educacao-financeira-04915350e98a84c07037",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-indexadores-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1537,7 +1928,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-310dbb168504d648a635"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-indexadores-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-indexadores-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1584,8 +1998,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-efba 5 d 0491 d 0 a 60 f 11 b 5",
-            "feedback": "zappy-educacao-financeira-dfc 46724887621 fa 0542"
+            "instruction": "zappy-educacao-financeira-efba5d0491d0a60f11b5",
+            "feedback": "zappy-educacao-financeira-dfc46724887621fa0542"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Poupar é uma ação",
@@ -1596,21 +2010,21 @@
             {
               "key": "olitef-explorador-basico-autoral-poupanca-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Poupar é uma ação",
-              "voiceKey": "zappy-educacao-financeira-6 f 208 d 4 b 76536 e 84 be 91",
+              "voiceKey": "zappy-educacao-financeira-6f208d4b76536e84be91",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-poupanca-q1-etapa-2",
               "instruction": "poupança é um produto?",
-              "voiceKey": "zappy-educacao-financeira-8 b 0643 ec 16 e 7 f 5064 b 6 a",
+              "voiceKey": "zappy-educacao-financeira-8b0643ec16e7f5064b6a",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-poupanca-q1-etapa-3",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1631,7 +2045,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-dfc46724887621fa0542"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-poupanca-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-poupanca-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1678,8 +2115,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-5188 cefdb 218 c 5567 b 39",
-            "feedback": "zappy-educacao-financeira-83 d 468 e 89 d 912 c 3 a 2 f 25"
+            "instruction": "zappy-educacao-financeira-5188cefdb218c5567b39",
+            "feedback": "zappy-educacao-financeira-83d468e89d912c3a2f25"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos?",
@@ -1689,14 +2126,14 @@
             {
               "key": "olitef-explorador-basico-autoral-titulos-publicos-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Os títulos do Tesouro e seus objetivos?",
-              "voiceKey": "zappy-educacao-financeira-6 b 224013 b 97 d 3 c 4900 e 2",
+              "voiceKey": "zappy-educacao-financeira-6b224013b97d3c4900e2",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-titulos-publicos-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1717,7 +2154,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-83d468e89d912c3a2f25"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-titulos-publicos-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-titulos-publicos-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1764,8 +2224,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-43 cb 8617 ad 0 a 196 ad 72 d",
-            "feedback": "zappy-educacao-financeira-888 b 288 c 0 f 99 d 4 fea 216"
+            "instruction": "zappy-educacao-financeira-43cb8617ad0a196ad72d",
+            "feedback": "zappy-educacao-financeira-888b288c0f99d4fea216"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Quem recebe o empréstimo?",
@@ -1775,14 +2235,14 @@
             {
               "key": "olitef-explorador-basico-autoral-cdb-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Quem recebe o empréstimo?",
-              "voiceKey": "zappy-educacao-financeira-dd 64 e 81 b 83 de 988 ceb 99",
+              "voiceKey": "zappy-educacao-financeira-dd64e81b83de988ceb99",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-cdb-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1803,7 +2263,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-888b288c0f99d4fea216"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-cdb-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-cdb-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1850,8 +2333,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-7 c 05949 f 7 a 1 a 24579 f 87",
-            "feedback": "zappy-educacao-financeira-35 b 5 a 9 c 88 b 75439 a 8 cc 6"
+            "instruction": "zappy-educacao-financeira-7c05949f7a1a24579f87",
+            "feedback": "zappy-educacao-financeira-35b5a9c88b75439a8cc6"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Proteção tem cobertura e limite?",
@@ -1861,14 +2344,14 @@
             {
               "key": "olitef-explorador-basico-autoral-garantias-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Proteção tem cobertura e limite?",
-              "voiceKey": "zappy-educacao-financeira-0 bea 358 a 234882 de 5 e 52",
+              "voiceKey": "zappy-educacao-financeira-0bea358a234882de5e52",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-garantias-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1889,7 +2372,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-35b5a9c88b75439a8cc6"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-garantias-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-garantias-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -1936,8 +2442,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-0 abf 2983 f 7 c 5 ba 746571",
-            "feedback": "zappy-educacao-financeira-89 dfe 9 c 200 d 5 f 589363 f"
+            "instruction": "zappy-educacao-financeira-0abf2983f7c5ba746571",
+            "feedback": "zappy-educacao-financeira-89dfe9c200d5f589363f"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes?",
@@ -1947,14 +2453,14 @@
             {
               "key": "olitef-explorador-basico-autoral-acoes-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Emprestar e ser sócio são papéis diferentes?",
-              "voiceKey": "zappy-educacao-financeira-58 d 1 f 657 b 634 d 3 ca 9 acf",
+              "voiceKey": "zappy-educacao-financeira-58d1f657b634d3ca9acf",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-acoes-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -1975,7 +2481,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-89dfe9c200d5f589363f"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-acoes-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-acoes-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -2022,8 +2551,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-0 e 569 fba 3367 ca 4 b 1138",
-            "feedback": "zappy-educacao-financeira-eb 11 c 330 e 3 d 3429 f 2 b 3 b"
+            "instruction": "zappy-educacao-financeira-0e569fba3367ca4b1138",
+            "feedback": "zappy-educacao-financeira-eb11c330e3d3429f2b3b"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Bolsa, índices e diferentes fundos?",
@@ -2033,14 +2562,14 @@
             {
               "key": "olitef-explorador-basico-autoral-bolsa-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Bolsa, índices e diferentes fundos?",
-              "voiceKey": "zappy-educacao-financeira-34661 a 518 a 98 ab 25 d 808",
+              "voiceKey": "zappy-educacao-financeira-34661a518a98ab25d808",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-bolsa-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2061,7 +2590,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-eb11c330e3d3429f2b3b"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-bolsa-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-bolsa-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -2108,8 +2660,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-f 0 bd 124919 a 65 ab 0 e 554",
-            "feedback": "zappy-educacao-financeira-19 f 143 aa 16712 b 4130 a 3"
+            "instruction": "zappy-educacao-financeira-f0bd124919a65ab0e554",
+            "feedback": "zappy-educacao-financeira-19f143aa16712b4130a3"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Ofertas, pressão e proteção dos dados?",
@@ -2119,14 +2671,14 @@
             {
               "key": "olitef-explorador-basico-autoral-digital-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Ofertas, pressão e proteção dos dados?",
-              "voiceKey": "zappy-educacao-financeira-7 c 3 f 64 e 3783 c 63 b 846 d 0",
+              "voiceKey": "zappy-educacao-financeira-7c3f64e3783c63b846d0",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-digital-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2147,7 +2699,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-19f143aa16712b4130a3"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-digital-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-digital-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -2194,8 +2769,8 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-86259 f 5065 a 5919 dedee",
-            "feedback": "zappy-educacao-financeira-9 f 26 ed 4 ef 8 e 36 d 9206 f 7"
+            "instruction": "zappy-educacao-financeira-86259f5065a5919dedee",
+            "feedback": "zappy-educacao-financeira-9f26ed4ef8e36d9206f7"
           },
           "spokenInstructionChunks": [
             "Pense nesta pergunta: Como pensar e conferir suas respostas?",
@@ -2205,14 +2780,14 @@
             {
               "key": "olitef-explorador-basico-autoral-prova-q1-etapa-1",
               "instruction": "Pense nesta pergunta: Como pensar e conferir suas respostas?",
-              "voiceKey": "zappy-educacao-financeira-afb 1 d 27 f 330 a 9 d 6 c 956 f",
+              "voiceKey": "zappy-educacao-financeira-afb1d27f330a9d6c956f",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             },
             {
               "key": "olitef-explorador-basico-autoral-prova-q1-etapa-2",
               "instruction": "Escolha a explicação.",
-              "voiceKey": "zappy-educacao-financeira-6 f 8286 a 466 cbe 9 feb 964",
+              "voiceKey": "zappy-educacao-financeira-6f8286a466cbe9feb964",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2233,7 +2808,30 @@
           "source": "Autoria Sistema Zero; conteúdo alinhado ao tópico do curso. Não é questão oficial.",
           "reservedForAssessment": false,
           "promptAudioText": "Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões.",
-          "zappyVoiceKeys": {}
+          "zappyVoiceKeys": {
+            "instruction": "zappy-educacao-financeira-0c5bf04cd4ca3285e0a3",
+            "feedback": "zappy-educacao-financeira-9f26ed4ef8e36d9206f7"
+          },
+          "spokenInstructionChunks": [
+            "Na situação anterior, mostre o que ajudou você a escolher.",
+            "Você pode falar e usar os cartões."
+          ],
+          "didacticSequence": [
+            {
+              "key": "olitef-explorador-basico-autoral-prova-q2-etapa-1",
+              "instruction": "Na situação anterior, mostre o que ajudou você a escolher.",
+              "voiceKey": "zappy-educacao-financeira-7db515ed68bbbdcbe012",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            },
+            {
+              "key": "olitef-explorador-basico-autoral-prova-q2-etapa-2",
+              "instruction": "Você pode falar e usar os cartões.",
+              "voiceKey": "zappy-educacao-financeira-bc0486a40a2e99a769ee",
+              "keepPreviousDataVisible": true,
+              "requiresWrittenResponse": false
+            }
+          ]
         }
       ],
       "evidence": {
@@ -2281,15 +2879,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-8 bd 81 d 9 f 0 a 803 c 6 d 2592"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-8bd81d9f0a803c6d2592"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-01-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2311,8 +2909,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-e 5 bd 650519 a 53 e 8 a 25 de"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-e5bd650519a53e8a25de"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2321,7 +2919,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-01-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2373,15 +2971,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-6 dafdaa 015 cfd 35 de 98 b"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-6dafdaa015cfd35de98b"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-02-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2403,8 +3001,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-e 6 c 19 bd 9 bfaee 7 a 54 b 5 d"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-e6c19bd9bfaee7a54b5d"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2413,7 +3011,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-02-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2465,15 +3063,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-84 e 660 fcf 23 dacb 2 ceba"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-84e660fcf23dacb2ceba"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-03-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2495,8 +3093,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-fc 8 ccf 2 bc 8816 f 829308"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-fc8ccf2bc8816f829308"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2505,7 +3103,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-03-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2557,15 +3155,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-cd 36 d 356065 ad 399 f 7 fa"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-cd36d356065ad399f7fa"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-04-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2587,8 +3185,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-e 4 c 560 dc 8 a 97448 c 9 e 71"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-e4c560dc8a97448c9e71"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2597,7 +3195,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-04-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2649,15 +3247,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-bbd 131 b 73 aa 5 b 95 a 88 c 1"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-bbd131b73aa5b95a88c1"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-05-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2679,8 +3277,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-4 ad 635 b 285 a 770 b 3481 b"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-4ad635b285a770b3481b"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2689,7 +3287,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-05-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2741,15 +3339,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-fda 42 cfc 9 c 748229423 e"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-fda42cfc9c748229423e"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-06-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2771,8 +3369,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-c 5355 cb 3 a 720 da 4 e 3589"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-c5355cb3a720da4e3589"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2781,7 +3379,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-06-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2833,15 +3431,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-eab 23302 e 91 c 1695756 b"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-eab23302e91c1695756b"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-07-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2863,8 +3461,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-b 7 edfa 9 c 3 c 7 af 87 a 037 e"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-b7edfa9c3c7af87a037e"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2873,7 +3471,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-07-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2925,15 +3523,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-3 d 0 d 91 b 53065 e 33 be 72 f"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-3d0d91b53065e33be72f"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-08-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -2955,8 +3553,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-34 d 255 d 590 a 389283812"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-34d255d590a389283812"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -2965,7 +3563,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-08-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3017,15 +3615,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-03890747312 ebff 875 ee"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-03890747312ebff875ee"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-09-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3047,8 +3645,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-a 23930 abd 3 e 618 e 192 eb"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-a23930abd3e618e192eb"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3057,7 +3655,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-09-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3109,15 +3707,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-bcc 36 d 2 cb 857 a 3 cf 29 ca"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-bcc36d2cb857a3cf29ca"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-10-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3139,8 +3737,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-33080790 b 0 cc 5762 e 27 c"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-33080790b0cc5762e27c"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3149,7 +3747,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-10-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3201,15 +3799,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-99538 c 91562 d 8 d 1217 d 0"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-99538c91562d8d1217d0"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-11-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3231,8 +3829,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-474 e 198 a 54 a 5 a 01 fbcda"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-474e198a54a5a01fbcda"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3241,7 +3839,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-11-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3293,15 +3891,15 @@
           },
           "promptAudioText": "Qual relação está correta?",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
-            "feedback": "zappy-educacao-financeira-092 ea 355215 d 00818 b 35"
+            "instruction": "zappy-educacao-financeira-79a656f4dc592dad9da3",
+            "feedback": "zappy-educacao-financeira-092ea355215d00818b35"
           },
           "spokenInstructionChunks": ["Qual relação está correta?"],
           "didacticSequence": [
             {
               "key": "olitef-explorador-basico-autoral-distincao-12-q1-etapa-1",
               "instruction": "Qual relação está correta?",
-              "voiceKey": "zappy-educacao-financeira-79 a 656 f 4 dc 592 dad 9 da 3",
+              "voiceKey": "zappy-educacao-financeira-79a656f4dc592dad9da3",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3323,8 +3921,8 @@
           "source": "Autoria Sistema Zero; distinção explicada na parte de vídeo indicada; não é questão oficial.",
           "promptAudioText": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
           "zappyVoiceKeys": {
-            "instruction": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
-            "feedback": "zappy-educacao-financeira-b 1 cc 06 fc 735 c 0 b 2 b 5936"
+            "instruction": "zappy-educacao-financeira-cd89bee8909728af6995",
+            "feedback": "zappy-educacao-financeira-b1cc06fc735c0b2b5936"
           },
           "spokenInstructionChunks": [
             "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções."
@@ -3333,7 +3931,7 @@
             {
               "key": "olitef-explorador-basico-autoral-distincao-12-q2-etapa-1",
               "instruction": "Mostre, com dois cartões ou exemplos, a diferença entre a afirmação correta e uma das outras opções.",
-              "voiceKey": "zappy-educacao-financeira-cd 89 bee 8909728 af 6995",
+              "voiceKey": "zappy-educacao-financeira-cd89bee8909728af6995",
               "keepPreviousDataVisible": true,
               "requiresWrittenResponse": false
             }
@@ -3410,7 +4008,7 @@
     "control": "Ouvir",
     "autoplay": false,
     "voiceProvider": "ElevenLabs",
-    "productionState": "textos-prontos-sem-mp 3",
+    "productionState": "textos-prontos-sem-mp3",
     "nativeReference": "packages/member-shell/src/components/zappy-ouvir-button.tsx"
   },
   "didacticContract": {

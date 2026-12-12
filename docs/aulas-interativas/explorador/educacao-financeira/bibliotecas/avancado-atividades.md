@@ -86,11 +86,9 @@ O plano atingia uma meta de 8 com 2 iniciais e depósitos de 2. O preço aumento
 - C. Manter a conclusão anterior porque a vontade não mudou.
 
 ### Situação 2
-O plano atingia uma meta de 8 com 2 iniciais e depósitos de 2. O preço aumentou 2, e os depósitos ficaram iguais. O que o plano exige?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.
 
-- A. Tratar o aumento de preço como juro recebido.
-- B. Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar.
-- C. Manter a conclusão anterior porque a vontade não mudou.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Uma parte de qual total?
 
@@ -118,43 +116,37 @@ Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mu
 - C. Na primeira mudança saíram 2; na segunda entraram 2.
 
 ### Situação 2
-Um preço cai de 10 para 8. Depois volta para 10. Qual grupo representa o que mudou?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.
 
-- A. A compra final custa 2.
-- B. Na primeira mudança saíram 2; na segunda entraram 2.
-- C. Na primeira mudança saíram 8; na segunda entraram 10.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## O valor inicial como referência
 
 ### Situação 1
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+No combinado de brincadeira, a regra acrescenta sempre 2 fichas por rodada, sem novos depósitos. A tabela mostra 3→5→7. O que ficou igual?
 
-- A. As duas usaram sempre a mesma base.
-- B. A usou 100 como base; B usou o novo saldo 110.
-- C. B só mudou porque recebeu um depósito adicional informado.
+- A. Entraram 2 fichas em cada rodada.
+- B. O total de fichas ficou parado.
+- C. O segundo acréscimo dobrou em relação ao primeiro.
 
 ### Situação 2
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+Agora comece com 4 fichas e acrescente sempre 3 por rodada. Mostre duas rodadas e conte o que permaneceu igual.
 
-- A. A usou 100 como base; B usou o novo saldo 110.
-- B. B só mudou porque recebeu um depósito adicional informado.
-- C. As duas usaram sempre a mesma base.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Quando os juros entram na base
 
 ### Situação 1
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+O grupo segue a regra de dobrar: 3→6→12, sem novos depósitos. Uma pessoa diz que entrou a mesma quantidade nas duas mudanças. Como conferir?
 
-- A. A usou 100 como base; B usou o novo saldo 110.
-- B. As duas usaram sempre a mesma base.
-- C. B só mudou porque recebeu um depósito adicional informado.
+- A. Entraram 3 na primeira e 6 na segunda; o acréscimo mudou.
+- B. O total mudou, mas entraram sempre 3.
+- C. A mudança só pode ser explicada por alguém colocar fichas de fora.
 
 ### Situação 2
-A tabela A mostra 100→110→120. A tabela B mostra 100→110→121. Para explicar a segunda passagem, qual informação é relevante?
+Em outro modelo, comece com 1 ficha e dobre o grupo a cada rodada. Mostre duas rodadas. Compare com colocar apenas 1 ficha em cada rodada.
 
-- A. B só mudou porque recebeu um depósito adicional informado.
-- B. A usou 100 como base; B usou o novo saldo 110.
-- C. As duas usaram sempre a mesma base.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Uma parcela faz parte de um compromisso
 
@@ -166,7 +158,7 @@ Uma compra tem custo total menor à vista, mas usaria um recurso necessário a u
 - C. Somente o valor da menor parcela anunciada.
 
 ### Situação 2
-Na situação anterior, mostre quais dados sustentam a resposta. Explique também este cuidado: Escolher só pela parcela; dividir o acréscimo total pelo número de meses e chamá-lo de taxa efetiva.
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.
 
 Resposta por fala, desenho, demonstração ou escrita.
 
@@ -180,11 +172,9 @@ Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O qu
 - C. A quantidade de fichas aumentou.
 
 ### Situação 2
-Antes,10 fichas compravam 5 itens. Agora compram apenas 2 dos mesmos itens. O que mudou nesta comparação?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.
 
-- A. A quantidade de fichas aumentou.
-- B. O poder de compra das 10 fichas diminuiu.
-- C. A cesta ficou necessariamente mais barata.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## A taxa de referência e o Copom
 
@@ -336,11 +326,9 @@ O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual f
 - C. Na próxima vez sempre será maior.
 
 ### Situação 2
-O cartão de uma participação valia 5. Depois pode aparecer com 4 ou 6. Qual frase respeita as duas possibilidades?
+Na situação anterior, mostre o que ajudou você a escolher. Você pode falar e usar os cartões. Mude uma condição e explique o que precisaria ser conferido de novo.
 
-- A. É impossível que uma participação perca valor.
-- B. O valor pode diminuir ou aumentar.
-- C. Na próxima vez sempre será maior.
+Resposta por fala, desenho, demonstração ou escrita.
 
 ## Bolsa, índices e diferentes fundos
 
