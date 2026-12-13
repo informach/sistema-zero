@@ -1,10 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
-import {
-  AccountSessionLearningStorageContextSchema,
-  type LearningStorageContext,
-} from '@sistemazero/core/learning-identity'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { currentLearningStorageContext } from '@sistemazero/core/learning-identity/current-actor'
 import { AdultCourseNextStepService } from '../../src/application/learning/adult-course-next-step.service'
 import type { LearningCourseRequest } from '../../src/application/learning/learning-course-authorization'
 import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
@@ -47,15 +45,7 @@ function setup(kind: 'adult_account' | 'learner_profile' = 'adult_account') {
   const actor = source.actor
   if (actor.kind !== 'adult_account' && actor.kind !== 'learner_profile')
     throw new Error('Fixture inesperada.')
-  // The public branch has no owned-profile capture API. Project only its actual
-  // accepted regular/Study frame through the existing strict storage contract.
-  const frame = source.frames
-  const executionWindow = { checkedAt: source.checkedAt, validUntil: source.validUntil }
-  const context = AccountSessionLearningStorageContextSchema.parse(
-    frame.kind === 'adult_account'
-      ? { kind: 'adult_account', accountId: frame.session.accountId, executionWindow }
-      : { kind: 'learner_profile', scope: frame.study, executionWindow },
-  )
+  const context = currentLearningStorageContext(source)
   const own = new LearningOwnIdentityService({
     clock,
     regular: {
@@ -75,6 +65,12 @@ function setup(kind: 'adult_account' | 'learner_profile' = 'adult_account') {
     },
     storage: {
       resolve: async () => context,
+      capture: async () => ({
+        context,
+        currentActor: source,
+        assertCurrent: () => source.assertCurrent(),
+        remainingMs: () => source.remainingMs,
+      }),
     },
   })
   return {
