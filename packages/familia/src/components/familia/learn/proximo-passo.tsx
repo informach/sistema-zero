@@ -19,19 +19,29 @@ const TEXTO_MAIOR = 'sz:familia:texto-maior'
 export function TextoMaiorButton() {
   const [on, setOn] = useState(false)
   useEffect(() => {
-    const salvo = window.localStorage.getItem(TEXTO_MAIOR) === '1'
-    setOn(salvo || document.documentElement.dataset.szTextoMaior === 'true')
+    const html = document.documentElement
+    const sync = () => setOn(html.dataset.szTextoMaior === 'true')
+    const observer = new MutationObserver(sync)
+    observer.observe(html, { attributes: true, attributeFilter: ['data-sz-texto-maior'] })
+    let salvo = html.dataset.szTextoMaior === 'true'
+    try {
+      salvo = window.localStorage.getItem(TEXTO_MAIOR) === '1' || salvo
+    } catch {
+      // A política do navegador pode negar até a leitura; conserva a escolha da conta.
+    }
+    if (salvo) html.dataset.szTextoMaior = 'true'
+    sync()
+    return () => observer.disconnect()
   }, [])
-  useEffect(() => {
-    if (on) document.documentElement.dataset.szTextoMaior = 'true'
-    else delete document.documentElement.dataset.szTextoMaior
-  }, [on])
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={() => {
-        const next = !on
+        const html = document.documentElement
+        const next = html.dataset.szTextoMaior !== 'true'
+        if (next) html.dataset.szTextoMaior = 'true'
+        else delete html.dataset.szTextoMaior
         setOn(next)
         try {
           window.localStorage.setItem(TEXTO_MAIOR, next ? '1' : '0')

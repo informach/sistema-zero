@@ -5,7 +5,7 @@ import {
   CourseNextStepResponseSchema,
   type PutCourseNextStepBody,
 } from '@sistemazero/core/learning-identity'
-import { CourseNotFoundError } from '../../domain/course/course.errors'
+import { CourseNotFoundError, LessonNotFoundError } from '../../domain/course/course.errors'
 import { isSavedCourseVisible } from '../../domain/learning/saved-course'
 import type { AdultCourseNextStepRepository } from '../../domain/ports/adult-course-next-step-repository.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -23,7 +23,7 @@ export class AdultCourseNextStepService {
   constructor(
     private readonly deps: {
       own: Pick<LearningOwnIdentityService, 'resolve'>
-      courses: Pick<CourseRepository, 'findCourseBySlug'>
+      courses: Pick<CourseRepository, 'findCourseBySlug' | 'findLesson'>
       steps: AdultCourseNextStepRepository
     },
   ) {}
@@ -37,6 +37,7 @@ export class AdultCourseNextStepService {
     if (own.sessionKind === 'regular' && own.role && isTeamRole(own.role))
       throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
     const course = await this.deps.courses.findCourseBySlug(slug)
+    own.assertCurrent()
     if (!course || !isSavedCourseVisible(course, { kind: own.context.kind }))
       throw new CourseNotFoundError()
     return { own, course }
@@ -68,6 +69,12 @@ export class AdultCourseNextStepService {
       await this.deps.steps.remove(own.context, course.id)
       own.assertCurrent()
       return CourseNextStepResponseSchema.parse({ nextStep: null })
+    }
+    if (body.lessonId !== null) {
+      const lesson = await this.deps.courses.findLesson(body.lessonId)
+      own.assertCurrent()
+      if (!lesson || lesson.courseId !== course.id || !lesson.isPublished)
+        throw new LessonNotFoundError()
     }
     const row = await this.deps.steps.put(own.context, {
       courseId: course.id,
