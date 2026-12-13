@@ -26,6 +26,34 @@ test('isolated qualification requires the same actual SDK image job as staging p
   expect(proof?.run).toContain('d.distributionSha256')
 })
 
+test('both staging SDK publication paths use the Node bundle required by native remote R2', () => {
+  const { steps } = workflow('deploy-qualified-runtime').jobs.release!
+  const bundle = steps.findIndex((step) =>
+    step.run?.startsWith(
+      'bun build packages/studio-runtime/scripts/publish-objectives-python-runtime.ts',
+    ),
+  )
+  expect(bundle).toBeGreaterThan(0)
+  expect(steps[bundle]!.if).toContain("inputs.target == 'qualification'")
+  expect(steps[bundle]!.if).toContain("inputs.target == 'staging'")
+  expect(steps[bundle]!.run).toContain('--target=node --external wrangler')
+  const publishers = steps.filter(
+    (step) =>
+      step.name?.startsWith('Publicar o SDK, marcador') ||
+      step.name?.startsWith('Disponibilizar somente o SDK qualificado'),
+  )
+  expect(publishers).toHaveLength(2)
+  for (const step of publishers) {
+    expect(steps.indexOf(step)).toBeGreaterThan(bundle)
+    expect(step.run).toContain(
+      'node packages/studio-runtime/.publish-objectives-python-runtime.mjs',
+    )
+    expect(step.run).not.toContain(
+      'bun --no-env-file packages/studio-runtime/scripts/publish-objectives-python-runtime.ts',
+    )
+  }
+})
+
 test('staging publishes the pinned qualified SDK before changing the Worker; production retains its main gate', () => {
   const { steps } = workflow('deploy-qualified-runtime').jobs.release!
   const proof = steps.findIndex((step) => step.id === 'staging_sdk')

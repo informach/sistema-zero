@@ -1,7 +1,7 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T20:59:00.725Z",
-  "membersServiceSha": "514bdf4d514f33ed98a4a7c426fed39bfaeb34af",
+  "checkedAt": "2026-12-13T01:33:48.184Z",
+  "membersServiceSha": "ea8af7f5bc9bc00628f64dacb1d7d265d664dd0d",
   "courses": [
     {
       "profile": "faisca",
@@ -14,7 +14,8 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "252a9b2a7f55f5467357fbedaf86eece4183792adf66af1038a7d5dd0dfbc5ef"
+      "privateBookSha256": "252a9b2a7f55f5467357fbedaf86eece4183792adf66af1038a7d5dd0dfbc5ef",
+      "publishedPendingLessons": 6
     },
     {
       "profile": "explorador",
@@ -27,7 +28,8 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "ed75faac03ee88868b7dcc3b1960701c6a5469bb24772fdae7ac8fdfeb2ecbfb"
+      "privateBookSha256": "ed75faac03ee88868b7dcc3b1960701c6a5469bb24772fdae7ac8fdfeb2ecbfb",
+      "publishedPendingLessons": 13
     },
     {
       "profile": "construtor",
@@ -40,7 +42,8 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "4a9b2a38a4bc93bf70d26336e04c6ccddf93184b77015f3fd6378fea71bf3646"
+      "privateBookSha256": "4a9b2a38a4bc93bf70d26336e04c6ccddf93184b77015f3fd6378fea71bf3646",
+      "publishedPendingLessons": 13
     },
     {
       "profile": "inventor",
@@ -53,7 +56,8 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "204fae6216ee13ddfcd520502c9841da3f98d8d9a3567845144adfa79d890554"
+      "privateBookSha256": "204fae6216ee13ddfcd520502c9841da3f98d8d9a3567845144adfa79d890554",
+      "publishedPendingLessons": 13
     },
     {
       "profile": "arquiteto",
@@ -66,7 +70,8 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "8babb906855ee3d41c49b8513717fa56815141c8f71f42c0b7f9e4a2faa894a2"
+      "privateBookSha256": "8babb906855ee3d41c49b8513717fa56815141c8f71f42c0b7f9e4a2faa894a2",
+      "publishedPendingLessons": 14
     },
     {
       "profile": "visionario",
@@ -79,7 +84,8 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "7bdf22912484390d48ac7fe2ae3c0b99a65c664137d6d8518a6662e3c6939236"
+      "privateBookSha256": "7bdf22912484390d48ac7fe2ae3c0b99a65c664137d6d8518a6662e3c6939236",
+      "publishedPendingLessons": 14
     },
     {
       "profile": "realizador",
@@ -92,7 +98,8 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "f13ef5aa12640efd15b96a7a525d17bddb570a3bcf32e0e40e46089c44f22f99"
+      "privateBookSha256": "f13ef5aa12640efd15b96a7a525d17bddb570a3bcf32e0e40e46089c44f22f99",
+      "publishedPendingLessons": 14
     },
     {
       "profile": "realizador-responsaveis",
@@ -105,7 +112,8 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "1654b23c5d89549bb439096425d7ea9ba839eb726d58b6cb5f0d9a8ceaa1a996"
+      "privateBookSha256": "1654b23c5d89549bb439096425d7ea9ba839eb726d58b6cb5f0d9a8ceaa1a996",
+      "publishedPendingLessons": 20
     },
     {
       "profile": "realizador-educadores",
@@ -118,7 +126,8 @@
       "readyVideos": 0,
       "hasCover": true,
       "privateBooks": 1,
-      "privateBookSha256": "a867b9199617ccb65258365ce70c0b45369e47274e99b2d1ff8ca58b5bf3c667"
+      "privateBookSha256": "a867b9199617ccb65258365ce70c0b45369e47274e99b2d1ff8ca58b5bf3c667",
+      "publishedPendingLessons": 20
     }
   ],
   "libraries": [
@@ -1408,8 +1417,1156 @@
     "editorialReviewByDifferentPersonRequired": true,
     "adultLibraryExecutionSupported": false
   },
+  "pendingLessonsReadback": {
+    "environment": "staging",
+    "courses": [
+      {
+        "courseId": "20a2f5ac-1890-4318-84c6-be995c866e3a",
+        "slug": "educacao-financeira-realizador-educadores",
+        "lessons": [
+          {
+            "lessonId": "6b789027-a557-4956-9a4d-2854a63c416e",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "50660d69-f810-4090-8913-776687fa864a",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "e3229050-35a9-4d0a-baa9-cd7d631286db",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "53265b97-2885-4745-bc67-64303427fad7",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "77d6314e-d4cf-4dbc-8b13-c2883b6ed640",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "6fc6b057-18e6-4d9b-83e3-a60573a9d691",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "d02ab776-4f40-41d3-9e5a-065f9fd5745d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "7d3db602-975b-4cdc-ab4d-b2b0598dfb7c",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "09e4b937-6a8f-485a-9701-ba82f5fe024a",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "4c9b0701-11ca-4e37-bf3b-ff9e29472e63",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "f67991f8-016b-4eaf-8e10-63e7eda79526",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "70ed4ae1-dec6-40bd-a3cc-31d4da44cbb1",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "96018acf-2085-49e6-9797-7988f1c8d399",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "9c9714fe-8cd9-4fbf-89f7-57790315e303",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "adecde84-83a5-45ea-8ecc-19ed0c80d049",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "35cfcff6-4ff2-4a32-9a2d-01b132231a62",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "8bd54760-673e-4986-a8e0-647faa91b0cc",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "ec4a043b-eee7-4fbe-8d33-fbc86fb10f7f",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "43ff695f-310e-4189-ace4-a8432849ac9c",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "a802775c-8694-43b9-9765-2d8cb02c10c2",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:35:55.990Z"
+      },
+      {
+        "courseId": "48c71547-8572-463f-a22e-f02e856d232d",
+        "slug": "matematica-olimpica-faisca",
+        "lessons": [
+          {
+            "lessonId": "d39fd78d-f431-4f73-b8df-c470923d45ce",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "28f30aef-50aa-4997-b289-6821df93608d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "47f494a6-3c66-444a-a3de-bdf34ec48b3e",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "d2285b88-ca14-4b4a-bd0a-8bd39c04f49d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "7e8d3a82-f0a1-4e69-a982-0dbbb5adb48b",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "daa73a74-a468-4766-b1f3-3d39aab8df32",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "a8366608-d14d-4672-aa8a-456f29845813",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "24bb0a31-47c5-4eb1-98c1-36c13850fa2e",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "5210792c-e0e6-4d38-b017-0d00622b1cc5",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "3e4b77bc-27a7-4774-993e-20002443ad26",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "d8b8f45b-feb3-4ba2-a0e9-4cf2a535d451",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "2148f647-fa8e-410a-86a6-c30913cdb57a",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:36:00.654Z"
+      },
+      {
+        "courseId": "576c67a0-e92c-492d-acb3-8b9ead08a91c",
+        "slug": "educacao-financeira-faisca",
+        "lessons": [
+          {
+            "lessonId": "5c72c126-2b5a-456e-81a7-e6d337f1eb50",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "285f9da5-e7b2-4a23-968d-98bd99370e2a",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "897fb0e7-85ad-4e8d-929e-9eb8123bc42d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "22c1370a-9737-471b-b515-e6c05e486fa8",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "b4bcea1e-0ad3-4ebb-a090-ef5b1551ed38",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "8a0a42fd-1f03-45c1-8cd7-cce8fa917454",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:36:04.953Z"
+      },
+      {
+        "courseId": "6a6be9b9-a445-4341-8e92-1e4826824812",
+        "slug": "educacao-financeira-inventor",
+        "lessons": [
+          {
+            "lessonId": "e18f5652-f4a4-4908-b9e3-5a653ae48e3b",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "57e2e5b7-2e87-474a-82a8-9485c581b23d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "7ff96082-613d-4dca-9167-2e0279cd22df",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "000d41a5-6f92-4cbb-befd-0ea841c5563e",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "70a9f94c-51b5-42c3-92c0-28f5476200c0",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "133df0c7-0754-489d-ae17-944ef4b85f51",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "f16c4632-7ceb-4478-8e1d-502cf6415f85",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "aae23b88-f31d-48b7-b0e0-bd3d1abdef78",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "53152e72-1b2f-4a5d-b879-798b1d4df34e",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "e968d3a8-d9b4-415e-8693-c192c142a451",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "8b3528c8-5a18-4071-9bfe-c875447ef076",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "e75a103d-0343-451e-8e2c-849c5186868d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "f3448058-272d-4944-81d6-7e35af9bc4b0",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:36:09.974Z"
+      },
+      {
+        "courseId": "87bb5df8-9234-4b78-9789-e9ae0609f240",
+        "slug": "educacao-financeira-visionario",
+        "lessons": [
+          {
+            "lessonId": "e4830d96-9dd6-4153-b1e1-334845ea32c5",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "6dcf1acd-34a3-4352-9cf9-6812b07b5f88",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "8e4a65b8-a32b-4988-a135-6d64e6d50e93",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "55f1614b-0f7c-424d-af25-8b2281620272",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "a83d7ca5-6b54-44bb-93d5-1ee880c95358",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "efbec834-df14-43ad-8779-235afbefb353",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "4a8e14e9-e446-48ee-b68d-4b52572d2eef",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "0a763db1-26bb-4971-9c60-19d7cb73a183",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "2a476d7f-58c3-4e94-a647-695a1a2516b5",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "bf829647-4f35-4859-9c6d-bd650f122c7f",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "a4ec468b-1236-440a-92c6-99cda62bdbbf",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "c635cfae-e518-42b8-8b7f-bae502aab44e",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "ae33db53-0d20-42c4-8e9d-f082ffd24715",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "a439a175-5a91-413d-ba88-e5e2c40e03f0",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:36:15.447Z"
+      },
+      {
+        "courseId": "a5b2b98b-447e-4d40-867d-f106009c8791",
+        "slug": "educacao-financeira-arquiteto",
+        "lessons": [
+          {
+            "lessonId": "5d16871c-92b5-47e9-b1a5-d97d2b16b8f1",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "d0fa055c-3dd8-4261-ba96-63d7843f0e00",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "6b400d29-05c9-4771-abb7-c1e66331c122",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "bef74edf-b6d5-4366-81ad-b84d2ec0f28e",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "8313a169-1185-4e08-956f-137822a02373",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "01471627-d715-4884-a731-2e27c8d75b19",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "99a508e1-991d-4d38-a0be-844d2a31799d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "c4938b53-5cb2-4d3a-bcdb-74da5a8db7ad",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "2bd5aa9e-7a01-46c3-abe1-5c3f58002e43",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "e6a24aae-761d-4641-9cac-56ad0ad505a9",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "dbb82fa8-ceed-48ce-988b-80cbe045a881",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "d571fe77-4c53-437b-9535-a085b24f7a9a",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "a880b43d-0b8a-44f8-9fbd-bd4577b302d3",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "5181e868-491e-4ae4-90c8-df4729987e3d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:36:20.899Z"
+      },
+      {
+        "courseId": "a7720008-6d24-40f4-a35d-2428355590a0",
+        "slug": "educacao-financeira-construtor",
+        "lessons": [
+          {
+            "lessonId": "999f7b4f-58cc-4e83-88ec-402a921ce49d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "97be8395-fbb1-4ab3-8b90-4f1f013a6ea3",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "f8fcb94a-8c62-4721-858c-a7ba1ad7f7a6",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "5ed1131b-1ab2-4533-a706-5ca9d509072f",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "169966e9-b94d-4cb5-bc57-0f8e6872a034",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "bdcb6192-3c24-4f45-9d7c-c536f901904f",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "51015176-0e03-4ef7-8af3-9b8bf4ac26ba",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "521ee448-b042-4700-bd77-19b649599ebe",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "2c7afcf5-ccf3-4025-95fe-e4192d593c0e",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "3bb062ea-1e8c-42d1-b65b-e2e1410b611b",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "8880de7e-663a-4ca3-bc8f-26f346413ce7",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "92fdd64d-8f02-494b-9142-2471f1bb46bd",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "3967edf1-8b18-4f2e-b3c7-d27d42a16cbe",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:36:26.230Z"
+      },
+      {
+        "courseId": "ca65b558-d700-4b92-a256-c8fd04b83d32",
+        "slug": "educacao-financeira-realizador-responsaveis",
+        "lessons": [
+          {
+            "lessonId": "e822f68a-0d41-4d67-8ec8-72d4ee203e47",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "90cd6418-6b66-47fe-b0da-9706d440c371",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "e796ae85-dfe5-426c-a352-eb9866ee0333",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "a0a40926-ef6a-468a-a12f-82e1f735317f",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "ac1b8e08-1786-4b88-b760-b9f0028ce72f",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "444685b1-7b77-4a0b-af50-ac8f203649e0",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "ea9c7e68-e8b1-4fc3-9094-e5c226e5545c",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "82601614-ab75-4e96-bfa4-48aa4cbfd300",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "f99a3095-71d8-4892-949b-cde48f5ce8e2",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "a71b558d-b30c-45f9-94ff-d0f8f19f733a",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "19b4ee29-3c76-4b6f-9585-2f23c2c1740c",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "f041543c-c5e7-404d-a373-ca91c41c4990",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "60b9fd92-3d09-4be5-a96f-c4d87355fd20",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "2c65bbd6-534b-4546-91fd-6df2d0b1adab",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "4601071b-dc41-4d1a-b5f6-630108554ced",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "106a5529-2117-428e-8521-2757c9db7414",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "9d8c1616-b504-426a-a339-bc9f29cab760",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "5e69b61c-6de8-45f8-9b9f-58914b5516a4",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "f59b504b-d7e8-4e12-9784-0174c5624fc1",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "5b7f4034-2378-4717-bb47-0b35f5848b50",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:36:32.362Z"
+      },
+      {
+        "courseId": "ea44aac1-ed30-4e4c-93fb-a9beb9d53201",
+        "slug": "educacao-financeira-explorador",
+        "lessons": [
+          {
+            "lessonId": "b760e3d8-3abe-4f4f-a673-042d4bcb5847",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "b39da872-1cb0-4d6f-9626-ae07903bad3d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "c0142e95-f7b6-4f90-b207-89bf289535b2",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "f3b01601-7b39-40ec-9fc8-d9d9aca97213",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "6c28325a-7e74-4da9-ad00-3530dcc1df46",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "630d7e99-5e87-43ab-982d-3beb6a9d9047",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "e0ad329b-8f8d-4745-86af-82dedc6c266e",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "eb41a580-2d1c-4b49-ace0-eeb47b5c48b3",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "344e95ac-213a-46e4-9a44-7dac601fff4d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "9fd44668-9267-4891-86bc-9880a12abb45",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "4d8193c7-75e8-4ce5-a09c-fe66f33468a9",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "25952d4f-f862-42f8-ae71-40e0514e18cb",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "f03ac0af-205e-469b-96d3-b4bd4f763ffd",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:36:37.837Z"
+      },
+      {
+        "courseId": "f7ce1dc5-2739-47e2-9a6d-693458eaf84e",
+        "slug": "educacao-financeira-realizador",
+        "lessons": [
+          {
+            "lessonId": "725c5c2e-4266-4a36-8aec-5dc194724b21",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "b7acdd44-1cbb-48b5-8ced-7c5dddf2ab15",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "cc3f8a64-b3fa-41e6-8ef7-75f39641aabb",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "b1db6ed2-28fb-4ee0-b5d2-f0b27e95496d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "cdc13f62-c156-4a3f-b9e1-14b1c60bec09",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "05243a74-b6c1-4418-9309-d397bd9055c0",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "1fc79b7d-f2ac-45ec-a8c1-6205004f8492",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "e8c43e67-f372-4af4-a25c-0bf88520ffbb",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "74ec4239-7854-4e74-b42a-a4d7743218b2",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "6df1dac7-cb86-41ae-8b8c-8bb08eb19d48",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "8406c1f2-f3aa-4fe5-91b8-b306c1866225",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "76fd4af6-77a8-4c9a-88be-c5e7e832f81f",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "c445749d-0f81-420b-9eee-c8019b0d034d",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          },
+          {
+            "lessonId": "eed7e758-3ca5-439d-a50f-143df0264e87",
+            "publishedPending": true,
+            "originalDraftPreserved": true,
+            "plannedVideos": 2,
+            "recordedVideos": 0
+          }
+        ],
+        "sequentialLock": false,
+        "checkedAt": "2026-12-13T01:36:42.945Z"
+      }
+    ]
+  },
+  "kidsLearnerReadback": {
+    "courses": [
+      {
+        "slug": "educacao-financeira-faisca",
+        "visibleLessonLinks": 6,
+        "pageErrors": [],
+        "url": "https://community-kids-staging.up.railway.app/cursos/educacao-financeira-faisca",
+        "lastLessonOpen": true,
+        "pendingMessage": true
+      },
+      {
+        "slug": "matematica-olimpica-faisca",
+        "visibleLessonLinks": 12,
+        "pageErrors": [],
+        "url": "https://community-kids-staging.up.railway.app/cursos/matematica-olimpica-faisca",
+        "lastLessonOpen": true,
+        "pendingMessage": true
+      }
+    ],
+    "checkedAt": "2026-12-13T01:33:22Z",
+    "realKidsSession": true,
+    "libraries": [
+      {
+        "tier": "basico",
+        "readable": true,
+        "denied": false,
+        "url": "https://community-kids-staging.up.railway.app/bibliotecas/atividade/0384f08d-003e-5944-b953-195543b47b3b?revisao=4de78942-3d75-4f5c-a769-33f1eb9997cd&biblioteca=f7e581d9-7ee0-5531-b5a5-c6eb699735d2"
+      },
+      {
+        "tier": "intermediario",
+        "readable": true,
+        "denied": false,
+        "url": "https://community-kids-staging.up.railway.app/bibliotecas/atividade/03ea7332-4dcd-5974-97f9-c4b3ed8089c8?revisao=ecdf3246-ab6a-4a75-b9db-c471d7baaa65&biblioteca=3867f7ae-bc2e-53b8-aee8-b84aece89c9a"
+      },
+      {
+        "tier": "avancado",
+        "readable": true,
+        "denied": false,
+        "url": "https://community-kids-staging.up.railway.app/bibliotecas/atividade/07a6ad16-9b21-5534-be43-1141652f90b6?revisao=1b4d32cb-69d5-4851-bafe-1ae3259f1fd9&biblioteca=ff2e3a6f-b8ee-56d6-bc51-28c8dd4c2737"
+      },
+      {
+        "tier": "desafio",
+        "readable": true,
+        "denied": false,
+        "url": "https://community-kids-staging.up.railway.app/bibliotecas/atividade/953b6f65-0323-5248-a678-bbda7bed2f67?revisao=d6d9c304-4638-48b7-9822-1feb324aac1f&biblioteca=1aa4acc2-a6c8-59ec-a4a0-14264c2f43a4"
+      }
+    ],
+    "mobile": [
+      {
+        "slug": "educacao-financeira-faisca",
+        "horizontalOverflow": false
+      },
+      {
+        "slug": "matematica-olimpica-faisca",
+        "horizontalOverflow": false
+      }
+    ],
+    "mathActivity": {
+      "exactReportedUrlChecked": true,
+      "readable": true,
+      "existingAttemptResumed": false,
+      "actionShown": "Continuar de onde parei"
+    },
+    "learningCompletionSubmitted": false,
+    "existingPlayers": [
+      {
+        "subject": "matematica",
+        "playerOpened": true,
+        "pageErrors": [],
+        "libraryMutationRequests": [],
+        "answersSubmitted": false
+      },
+      {
+        "subject": "financeiro",
+        "playerOpened": true,
+        "pageErrors": [],
+        "libraryMutationRequests": [],
+        "answersSubmitted": false
+      }
+    ],
+    "mathInteractiveLoaded": true,
+    "temporaryQaDeviceDisconnected": true
+  },
+  "adminTestAccess": {
+    "kind": "manual_grant",
+    "scope": "digital_catalog/family",
+    "profiles": 2,
+    "expiresAt": ["2027-12-11T22:09:20.595362Z"],
+    "automaticAdminRolePolicy": false
+  },
   "catalogueReadback": {
-    "checkedAt": "2026-12-12T20:59:15.253353+00:00",
+    "checkedAt": "2026-12-12T21:52:16.868725+00:00",
     "libraries": [
       {
         "id": "f7e581d9-7ee0-5531-b5a5-c6eb699735d2",

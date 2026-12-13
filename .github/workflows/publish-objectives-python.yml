@@ -41,7 +41,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - run: bun install --frozen-lockfile
+      - name: Empacotar o publicador para Node, mantendo Wrangler como dependência nativa
+        run: bun build packages/studio-runtime/scripts/publish-objectives-python-runtime.ts --target=node --external wrangler --outfile packages/studio-runtime/.publish-objectives-python-runtime.mjs
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -54,7 +59,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: bcc0f2d44140e05b69152cba326132f8
           QUALIFICATION_RUN: ${{ steps.qualification.outputs.run }}
           QUALIFICATION_SHA: ${{ steps.qualification.outputs.sha }}
-        run: bun --no-env-file packages/studio-runtime/scripts/publish-objectives-python-runtime.ts
+        run: node packages/studio-runtime/.publish-objectives-python-runtime.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

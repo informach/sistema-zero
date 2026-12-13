@@ -35,3 +35,7 @@ levaram45.159–46.148ms cada, média45.577ms:20execuções mais a preparação 
 cabem nesse watchdog. Somente o job de20amostras passa a ter20min de
 orquestração; prazos de execução/navegação, amostras, recursos e critérios
 continuam iguais. A nova matriz completa precisa passar;17/20não qualifica.
+
+A matriz posterior49051647396 concluiu20/20e todos os controles. Mesmo assim,
+a comparação49052395715 encontrou regressão49,1% e bloqueou essa imagem.
+O acompanhamento atual está em familia-runtime-admission-performance-2026-12-13.md.
