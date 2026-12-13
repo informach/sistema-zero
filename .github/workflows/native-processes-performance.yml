@@ -47,7 +47,7 @@ jobs:
       - name: Compare fresh independent worlds without changing clocks or criteria
         env:
           # Explicit diagnostic overlay; never a release image or a qualification receipt.
-          SZ_NATIVE_PROCESS_POLICIES: shared-only
+          SZ_NATIVE_PROCESS_POLICIES: shader-threads
         run: |
           export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/studio-runtime-image/image-id.txt)"
           bun packages/studio-runtime/tests/native-processes-performance.mjs '${{ matrix.scenario }}' 2

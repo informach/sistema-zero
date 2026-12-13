@@ -1,0 +1,36 @@
+# Admissão3D: correção e desempenho precisam passar juntos
+
+A imagem8396e4f0d9/49047884175 passou na matriz nativa completa49051647396:
+20corretos e três amostras de cada um dos quatro controles. O CI completo8396
+também passou em49047886949. Isso não autoriza sua promoção enquanto houver
+regressão de desempenho.
+
+A comparação pareada49052395715 usou imagens preservadas, quatro pares em
+ordens alternadas, o mesmo runner e4CPU/3GiB por container, sem reconstrução.
+35d: média29.660ms, faixa29.350–30.365ms, pico547.876.864bytes.
+8396serial: média44.220ms, faixa44.029–44.519ms, pico327.589.888bytes.
+Todos os veredictos corresponderam, mas o tempo cresceu49,1%. **Promoção bloqueada.**
+
+Os timings da candidata mostram14.063,5ms de preparação e27.208,6ms de ações
+somadas por lote. O custo fixo de executar todos os mundos em sequência domina.
+Não se reduz prazo, duração de tecla, observação ou critério para compensar isso.
+
+O diagnóstico49053552008 comparou a imagem serial com uma variante explícita
+de dois contextos isolados no mesmo navegador: cinco cenários, dois pares por
+cenário, todos os veredictos e nenhum erro genérico. Na VM do cenário correto,
+49.071/50.260ms viraram37.096/37.886ms. Nos outros cenários, cerca de32s.
+É uma exploração com script montado e hashes próprios; não é imagem elegível,
+nem comparação conclusiva com a baseline35d de dois navegadores.
+
+A investigação seguinte mede o limite de threads do renderizador sem modificar
+o jogo. O [SwiftShader lê ThreadCount de SwiftShader.ini](https://github.com/google/swiftshader/blob/master/src/System/SwiftConfig.cpp)
+e, por padrão, dimensiona o scheduler pelos processadores disponíveis. O
+[configurador abre o caminho relativo recebido](https://github.com/google/swiftshader/blob/master/src/System/Configurator.cpp).
+Essas fontes justificam uma hipótese, não provam a versão/configuração da imagem.
+O diagnóstico registra suporte no binário real, diretório e contagens de threads
+dos processosGPU. Ausência dessa prova não pode virar afirmação de configuração aplicada.
+
+Os arquivosINI e os scripts alternativos pertencem somente ao diagnóstico
+sintético em GitHub. Nenhuma mudança de renderizador ou de concorrência nova
+foi aplicada ao runtime de produto. A solução escolhida ainda precisa de perfil
+oficial, imagem nova, matriz completa, comparação pareada sem regressão e CI exato.

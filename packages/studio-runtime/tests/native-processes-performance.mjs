@@ -58,20 +58,58 @@ await writeFile(optionsFile, JSON.stringify(options))
 const outputDirectory = resolve(root, '.cache/native-processes')
 await mkdir(outputDirectory, { recursive: true })
 const policySelection = process.env.SZ_NATIVE_PROCESS_POLICIES
-assert(policySelection === undefined || policySelection === 'shared-only')
-const policies =
-  policySelection === 'shared-only' ? ['baseline', 'shared2'] : ['baseline', 'shared2', 'isolated2']
+assert([undefined, 'shared-only', 'shader-threads'].includes(policySelection))
+const shaderThreads = policySelection === 'shader-threads'
+const policies = shaderThreads
+  ? ['baseline', 'shared2', 'shared2threads1', 'shared2threads2']
+  : policySelection === 'shared-only'
+    ? ['baseline', 'shared2']
+    : ['baseline', 'shared2', 'isolated2']
+// Only synthetic GitHub diagnostics use this telemetry. No learner values are captured.
+const gpuProbe = String.raw`
+async function captureDiagnosticGpuWorkers(index) {
+  const processes = [];
+  for (const pid of await fs.readdir('/proc')) {
+    if (!/^\d+$/.test(pid)) continue;
+    try {
+      const command = await fs.readFile('/proc/' + pid + '/cmdline', 'utf8');
+      if (!command.includes('\0--type=gpu-process\0')) continue;
+      const cwd = await fs.readlink('/proc/' + pid + '/cwd');
+      const exe = await fs.readlink('/proc/' + pid + '/exe');
+      const library = await fs.readFile(path.join(path.dirname(exe), 'libvk_swiftshader.so'));
+      const ids = await fs.readdir('/proc/' + pid + '/task');
+      const names = await Promise.all(ids.map(id => fs.readFile('/proc/' + pid + '/task/' + id + '/comm', 'utf8').catch(() => '')));
+      processes.push({
+        cwdIsWorkspace: cwd === root,
+        configurationSupported: library.includes(Buffer.from('SwiftShader.ini')) && library.includes(Buffer.from('ThreadCount')),
+        totalThreads: ids.length,
+        namedPoolThreads: names.filter(name => name.startsWith('Thread<')).length
+      });
+    } catch {
+      processes.push({ inspectionUnavailable: true });
+    }
+  }
+  await fs.writeFile(path.join(root, 'gpu-workers-' + index + '.json'), JSON.stringify(processes));
+}
+`
+function decorateDiagnostic(script) {
+  if (!shaderThreads) return script
+  const anchor = "  await measure('models-ready', index, () => waitForModels(page, probe))"
+  return `${replaceOnce(script, anchor, `${anchor}\n  await captureDiagnosticGpuWorkers(index)`)}\n${gpuProbe}`
+}
 function replaceOnce(value, before, after) {
   assert.equal(value.split(before).length - 1, 1, `Unique anchor: ${before.slice(0, 60)}`)
   return value.replace(before, after)
 }
 function variant(policy) {
-  if (policy === 'baseline') return source
-  if (policy === 'shared2')
-    return replaceOnce(
-      source,
-      'const concurrency = renders3d ? 1 : CONCURRENCY',
-      'const concurrency = renders3d ? 2 : CONCURRENCY',
+  if (policy === 'baseline') return decorateDiagnostic(source)
+  if (policy.startsWith('shared2'))
+    return decorateDiagnostic(
+      replaceOnce(
+        source,
+        'const concurrency = renders3d ? 1 : CONCURRENCY',
+        'const concurrency = renders3d ? 2 : CONCURRENCY',
+      ),
     )
   const size = 2
   let result = replaceOnce(source, 'let browser\n', 'const browsers = []\nlet browser\n')
@@ -110,7 +148,7 @@ function variant(policy) {
     'const context = await browser.newContext({',
     'const context = await activeBrowser.newContext({',
   )
-  return result
+  return decorateDiagnostic(result)
 }
 const expected = (id) =>
   scenario === 'sem-movimento'
@@ -130,6 +168,13 @@ const results = []
 for (let sample = 0; sample < count; sample++) {
   const order = sample % 2 ? [...policies].reverse() : policies
   for (const policy of order) {
+    const configuredThreads =
+      policy === 'shared2threads1' ? 1 : policy === 'shared2threads2' ? 2 : null
+    const configuration = resolve(directory, 'SwiftShader.ini')
+    if (configuredThreads === null) await rm(configuration, { force: true })
+    else await writeFile(configuration, `[Processor]\nThreadCount=${configuredThreads}\n`)
+    for (let index = 0; index < options.objectives.length; index++)
+      await rm(resolve(directory, `gpu-workers-${index}.json`), { force: true })
     const script = resolve(outputDirectory, `${policy}.mjs`)
     await writeFile(script, variant(policy))
     const syntax = await command(['node', '--check', script])
@@ -176,6 +221,15 @@ for (let sample = 0; sample < count; sample++) {
     }))
     const noGenericErrors =
       observations.length === 5 && observations.every((item) => !item.error && !item.errors?.length)
+    const gpuWorkers = shaderThreads
+      ? await Promise.all(
+          options.objectives.map((_, index) =>
+            readFile(resolve(directory, `gpu-workers-${index}.json`), 'utf8')
+              .then(JSON.parse)
+              .catch(() => null),
+          ),
+        )
+      : undefined
     const matchesGolden =
       run.exit === 0 &&
       Number.isSafeInteger(memoryPeakBytes) &&
@@ -188,6 +242,8 @@ for (let sample = 0; sample < count; sample++) {
       diagnosticOnly: true,
       sourceHash: hash,
       scriptSha256: createHash('sha256').update(variant(policy)).digest('hex'),
+      configuredThreads,
+      ...(gpuWorkers ? { gpuWorkers } : {}),
       scenario,
       sample,
       order,
@@ -230,6 +286,7 @@ const summary = Object.fromEntries(
         allGolden: rows.every((r) => r.matchesGolden),
         timings: rows.map((r) => r.elapsedMs),
         memoryPeaks: rows.map((r) => r.memoryPeakBytes),
+        ...(shaderThreads ? { gpuWorkers: rows.map((r) => r.gpuWorkers) } : {}),
       },
     ]
   }),
