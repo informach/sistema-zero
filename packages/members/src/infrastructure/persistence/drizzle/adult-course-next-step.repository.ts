@@ -5,13 +5,14 @@ import type {
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
 import { and, eq } from 'drizzle-orm'
+import { LessonNotFoundError } from '../../../domain/course/course.errors'
 import type {
   AdultCourseNextStep,
   AdultCourseNextStepRepository,
 } from '../../../domain/ports/adult-course-next-step-repository.port'
 import type { Database } from './db'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
-import { adultCourseNextSteps as steps } from './schema'
+import { lessons, adultCourseNextSteps as steps } from './schema'
 
 /** Só a conta adulta tem a frase de retomada; o perfil da criança não chega aqui. */
 function accountOf(identity: LearningStorageIdentity): string {
@@ -47,34 +48,55 @@ export class DrizzleAdultCourseNextStepRepository implements AdultCourseNextStep
         .from(steps)
         .where(and(eq(steps.accountId, accountOf(identity)), eq(steps.courseId, courseId)))
         .limit(1)
-      return (row as AdultCourseNextStep | undefined) ?? null
+      return row ?? null
     })
   }
 
   put(context: LearningStorageContext, value: Omit<AdultCourseNextStep, 'updatedAt'>) {
     const courseId = IdentityUuidSchema.parse(value.courseId)
     const lessonId = value.lessonId === null ? null : IdentityUuidSchema.parse(value.lessonId)
-    return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity) => {
-      const accountId = accountOf(identity)
-      const updatedAt = this.clock()
-      const [row] = await tx
-        .insert(steps)
-        .values({
-          accountId,
-          courseId,
-          lessonId,
-          text: value.text,
-          spoken: value.spoken,
-          updatedAt,
-        })
-        .onConflictDoUpdate({
-          target: [steps.accountId, steps.courseId],
-          set: { lessonId, text: value.text, spoken: value.spoken, updatedAt },
-        })
-        .returning(columns)
-      if (!row) throw new Error('O próximo passo não foi gravado.')
-      return row as AdultCourseNextStep
-    })
+    return withLearningStorageWrite(
+      this.db,
+      context,
+      this.clock,
+      async (tx, identity, _at, budget) => {
+        const accountId = accountOf(identity)
+        if (lessonId !== null) {
+          await budget()
+          const [lesson] = await tx
+            .select({ id: lessons.id })
+            .from(lessons)
+            .where(
+              and(
+                eq(lessons.id, lessonId),
+                eq(lessons.courseId, courseId),
+                eq(lessons.isPublished, true),
+              ),
+            )
+            .for('share')
+          if (!lesson) throw new LessonNotFoundError()
+        }
+        await budget()
+        const updatedAt = this.clock()
+        const [row] = await tx
+          .insert(steps)
+          .values({
+            accountId,
+            courseId,
+            lessonId,
+            text: value.text,
+            spoken: value.spoken,
+            updatedAt,
+          })
+          .onConflictDoUpdate({
+            target: [steps.accountId, steps.courseId],
+            set: { lessonId, text: value.text, spoken: value.spoken, updatedAt },
+          })
+          .returning(columns)
+        if (!row) throw new Error('O próximo passo não foi gravado.')
+        return row
+      },
+    )
   }
 
   async remove(context: LearningStorageContext, courseInput: string) {

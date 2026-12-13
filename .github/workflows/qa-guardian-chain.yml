@@ -216,6 +216,7 @@ jobs:
           packages/core/tests/hub-access.test.ts
           packages/hub/tests/unit/hub-access-http.gateway.test.ts
           packages/members/tests/unit/owned-profile-course-license.test.ts
+          packages/members/tests/unit/adult-course-next-step.service.test.ts
           packages/members/tests/unit/lesson-creation-access.test.ts
           packages/members/tests/unit/learning-course-authorization.test.ts
           packages/members/tests/unit/learner-certificate.test.ts
@@ -291,6 +292,7 @@ jobs:
           tests/db/learning-certificate-namespace.test.ts
           tests/db/learning-certificate-issuance.test.ts
           tests/db/pensa-board.repository.test.ts
+          tests/db/learning-saved-courses.test.ts
       - name: Seleção do titular, provas privadas e arquivos na BFF
         working-directory: packages/member-shell
         run: >-
