@@ -58,13 +58,18 @@ await writeFile(optionsFile, JSON.stringify(options))
 const outputDirectory = resolve(root, '.cache/native-processes')
 await mkdir(outputDirectory, { recursive: true })
 const policySelection = process.env.SZ_NATIVE_PROCESS_POLICIES
-assert([undefined, 'shared-only', 'shader-threads'].includes(policySelection))
-const shaderThreads = policySelection === 'shader-threads'
-const policies = shaderThreads
-  ? ['baseline', 'shared2', 'shared2threads1', 'shared2threads2']
-  : policySelection === 'shared-only'
-    ? ['baseline', 'shared2']
-    : ['baseline', 'shared2', 'isolated2']
+assert(
+  [undefined, 'shared-only', 'shader-threads', 'trusted-shader-threads'].includes(policySelection),
+)
+const trustedShader = policySelection === 'trusted-shader-threads'
+const shaderThreads = policySelection === 'shader-threads' || trustedShader
+const policies = trustedShader
+  ? ['baseline', 'shared2', 'shared2trusted1', 'shared2trusted2']
+  : shaderThreads
+    ? ['baseline', 'shared2', 'shared2threads1', 'shared2threads2']
+    : policySelection === 'shared-only'
+      ? ['baseline', 'shared2']
+      : ['baseline', 'shared2', 'isolated2']
 // Only synthetic GitHub diagnostics use this telemetry. No learner values are captured.
 const gpuProbe = `
 async function captureDiagnosticGpuWorkers(index) {
@@ -89,6 +94,7 @@ async function captureDiagnosticGpuWorkers(index) {
       const names = await Promise.all(ids.map(id => fs.readFile('/proc/' + pid + '/task/' + id + '/comm', 'utf8').catch(() => '')));
       processes.push({
         cwdIsWorkspace: cwd === root,
+        cwdIsTrustedRuntime: cwd === '/opt/sz-runtime',
         configurationSupported: library.includes(Buffer.from('SwiftShader.ini')) && library.includes(Buffer.from('ThreadCount')),
         totalThreads: ids.length,
         namedPoolThreads: names.filter(name => name.startsWith('Thread<')).length
@@ -112,14 +118,18 @@ function replaceOnce(value, before, after) {
 }
 function variant(policy) {
   if (policy === 'baseline') return decorateDiagnostic(source)
-  if (policy.startsWith('shared2'))
-    return decorateDiagnostic(
-      replaceOnce(
-        source,
-        'const concurrency = renders3d ? 1 : CONCURRENCY',
-        'const concurrency = renders3d ? 2 : CONCURRENCY',
-      ),
+  if (policy.startsWith('shared2')) {
+    let script = replaceOnce(
+      source,
+      'const concurrency = renders3d ? 1 : CONCURRENCY',
+      'const concurrency = renders3d ? 2 : CONCURRENCY',
     )
+    if (policy.startsWith('shared2trusted')) {
+      const anchor = "  browser = await measure('browser-start', 0, () =>"
+      script = replaceOnce(script, anchor, `  process.chdir('/opt/sz-runtime')\n${anchor}`)
+    }
+    return decorateDiagnostic(script)
+  }
   const size = 2
   let result = replaceOnce(source, 'let browser\n', 'const browsers = []\nlet browser\n')
   const launchStart = result.indexOf('  browser = await chromium.launch({')
@@ -178,10 +188,17 @@ for (let sample = 0; sample < count; sample++) {
   const order = sample % 2 ? [...policies].reverse() : policies
   for (const policy of order) {
     const configuredThreads =
-      policy === 'shared2threads1' ? 1 : policy === 'shared2threads2' ? 2 : null
+      policy === 'shared2threads1' || policy === 'shared2trusted1'
+        ? 1
+        : policy === 'shared2threads2' || policy === 'shared2trusted2'
+          ? 2
+          : null
     const configuration = resolve(directory, 'SwiftShader.ini')
     if (configuredThreads === null) await rm(configuration, { force: true })
     else await writeFile(configuration, `[Processor]\nThreadCount=${configuredThreads}\n`)
+    const trustedConfiguration = resolve(outputDirectory, 'SwiftShader.ini')
+    if (policy.startsWith('shared2trusted'))
+      await writeFile(trustedConfiguration, `[Processor]\nThreadCount=${configuredThreads}\n`)
     for (let index = 0; index < options.objectives.length; index++)
       await rm(resolve(directory, `gpu-workers-${index}.json`), { force: true })
     const script = resolve(outputDirectory, `${policy}.mjs`)
@@ -207,6 +224,12 @@ for (let sample = 0; sample < count; sample++) {
       `type=bind,src=${directory},dst=/workspace`,
       '--mount',
       `type=bind,src=${script},dst=/opt/sz-runtime/check-objectives.mjs,readonly`,
+      ...(policy.startsWith('shared2trusted')
+        ? [
+            '--mount',
+            `type=bind,src=${trustedConfiguration},dst=/opt/sz-runtime/SwiftShader.ini,readonly`,
+          ]
+        : []),
       '--workdir',
       '/workspace',
       '--entrypoint',

@@ -59,3 +59,19 @@ dos resultados. Não há compartilhamento de estado entre contextos. Impacto5,
 confiança4, esforço2: score10. Os diagnósticos de shared2 motivam a candidata;
 não provam ganho sobre35d. São obrigatórias imagem nova, matriz completa,
 comparação pareada e CI exato antes de qualquer promoção.
+
+Imagem nova49058094161/42f4892d56:ID
+sha256:0f4cb29cb2f998fb322258e60f592a192f60c1b573adfca7d2d1097f8e043f95.
+Os quatro controles nativos49060686409 passaram3amostras cada; o correto20
+ainda estava em andamento. A comparação49060688924 teve quatro pares e todos
+os veredictos corretos: baseline30.724ms, candidata32.066,5ms (+4,37%).
+Picos541.388.800→447.553.536bytes (-17,33%). Ainda não é uma candidata aceita
+para publicação: a regressão de tempo precisa de resolução.
+
+A próxima investigação separa a configuração efetiva do renderizador do diretório
+do projeto. A hipótese é que o arquivo no workspace não é o caminho efetivo
+permitido ao processoGPU. O diagnóstico monta umINI de confiança somente leitura
+na raiz imutável do runtime e muda apenas o diretório de lançamento do navegador,
+mantendo a raiz absoluta do projeto, mundos, passos, relógios e critérios. CDP
+deve demonstrar mudança real das threads; se não demonstrar, não se conclui que
+a configuração foi aplicada. Nada disso entra no produto sem evidência própria.
