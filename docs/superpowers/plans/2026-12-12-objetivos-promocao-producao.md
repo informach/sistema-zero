@@ -1,13 +1,16 @@
 # Objetivos por lógica — promoção para produção
 
 Autorizado pela Helena em 12/12/2026. Execução inline, sem subagentes.
-Revisão de 12/12, 21:47 UTC. **Produção ainda não alterada.**
+Revisão de 13/12, 02:00 UTC. Main integrada; uploads R2 e prova hospedada em execução.
+**Nenhum aplicativo ou Worker de produção publicado por esta onda até este checkpoint.**
 
 ## Pacote e continuidade
 
 Candidata: `release/objectives-semantic-production-20261212`, reconstruída sobre
 main `16a89d791394995343b71daf4e5e147369e3d9bf`. PR de revisão:
-https://github.com/informach/sistema-zero/pull/350 (rascunho até o aceite).
+https://github.com/informach/sistema-zero/pull/350, mesclado em
+`16cc7f338b894e55aa072d82c7436b0ab3d806c2`. Árvore idêntica à origem aprovada
+`773bad6eacfe2281801dda23e4a8dcb93e112fc8`.
 
 O avaliador semântico único atende aulas e missões atuais e a autoria futura.
 Aceita nomes livres com lógica coerente, usa referências privadas, observa a
@@ -49,8 +52,22 @@ somente Git, arquivos exatos, formatação pontual e consultas operacionais leve
   incorreto. As contraprovas exigem causa exata, fase `observe`, ausência de
   veredito e retirada confirmada do container, tanto para programa sem resposta
   quanto para módulo ainda inicializando. O prazo de dois segundos foi mantido.
-- Matriz gameplay 49029745854 em andamento: vinte amostras corretas e três por
-  controle, na mesma imagem. Os resultados devem ser vinculados ao ID da imagem.
+- Imagem final de produção 49045491622 aprovada, ID
+  `sha256:6513c89b5a90c301b57010dae5a5e0d34f8dfeb7f469ccee81bf084af20db249`;
+  perfil `d8735f6b160ea997a4fd8b4e851922a46a1117352b8a38651479d9e330b2ca9e`.
+- Matriz oficial final 49051926777 aprovada: vinte amostras corretas e três por
+  controle (32 ao todo), vinculadas ao ID exato da imagem. A rodada anterior
+  49048242043 registrou um timeout técnico na navegação correta; não é prova de
+  erro do aluno e não grava reprovação/progresso. Não foi reproduzido em três
+  ensaios instrumentados iniciais nem em vinte adicionais (49051450113), e a
+  repetição oficial completa passou sem alterar código, regras ou orçamentos.
+  Preservar todos os recibos; não afirmar causa determinada para a falha isolada.
+- CI integral final 49045497073 e plano Railway 49045497145 aprovados na mesma
+  origem final. Qualificação adicional 49045492591 e ferramentas 49045494000
+  aprovadas. Python 3.14.2 está fixado também no segundo setup antes do Studio.
+- Imagem integral própria de staging 49044117872 e gameplay 49046614556 aprovados.
+  Compatibilidade do SDK público novo nessa imagem aprovada em 49047860825;
+  bytes reais do SDK histórico ativo, nas duas imagens finais, em 49048329490.
 - Ferramentas Node de publicação/prova hospedada aprovadas em 49028984268.
   São separadas da tipagem Worker. Verificações parciais não qualificam a aplicação.
 - CI integral anterior apontou só formatação em `projectCheckAuthoring.ts`: duas
@@ -108,9 +125,9 @@ exigindo sua própria qualificação nova, perfil e gameplay; o teste hospedado
 confere a combinação real. Esta distinção evita republicar SDK idêntico como uma
 segunda release só porque mudou o executor de navegação JavaScript.
 
-1. Matriz gameplay 49029745854 aprovada: 20 amostras corretas, três renomeadas e três de cada uma
-   das três soluções incompletas. Concluir CI final do PR e plano Railway. Revisar e mesclar por
-   merge commit. Não substituir CI/plano da origem final por rodada anterior.
+1. Matriz gameplay final 49051926777 e CI/plano da origem final aprovados. PR350
+   integrado por merge commit, com igualdade de árvore conferida. A imagem anterior
+   49027044042 permanece somente como prova dos bytes imutáveis do SDK.
 2. Integrar em staging local/remoto os arquivos de política, descritores, scripts
    e correções; preservar Família, Multiplayer e as demais frentes. Esperar o CI
    de staging instalar o novo arquivo de política antes de selecioná-lo.
@@ -126,8 +143,8 @@ segunda release só porque mudou o executor de navegação JavaScript.
    Revalidar imediatamente antes da mutação. A alternativa anterior de conferir
    a mesma imagem no Worker compartilhado permanece para releases compatíveis.
    A staging recebe sua própria imagem integral, incluindo Multiplayer, após seu
-   CI e gameplay. A rodada nativa dessa imagem é 49033819473, aprovada; gameplay
-   49036924119 em andamento. O operador aquece as duas aplicações pelo endpoint
+   CI e gameplay. A rodada nativa dessa imagem é 49044117872 e o gameplay
+   49046614556, ambos aprovados. O operador aquece as duas aplicações pelo endpoint
    autenticado existente, antes de exigir instâncias saudáveis: um ambiente novo
    pode estar em escala zero. Não enviar projetos, repetir POST ambíguo ou seguir
    redirecionamentos com a credencial. No ambiente temporário, fazer isso depois
@@ -175,16 +192,28 @@ Não deixar duas chaves configuradas nem dois avaliadores.
 
 ## Aceite ainda pendente
 
-O CI completo 49030668132 passou nos demais grupos, mas a inspeção de símbolos
-Python falhou em cinco casos porque o runner usava Python anterior ao SDK. Fixar
-Python 3.14.2, a mesma versão já aprovada nos ensaios nativos; não acrescentar
-compatibilidade artificial ao código. Conferir a curadoria também na qualificação
-operacional curta e depois exigir nova tentativa integral da origem final.
+O problema da versão Python dos runners foi corrigido; CI final aprovado em
+49045497073. Upload de produção: 49053256287. Prova hospedada temporária:
+49053258694. Execução ainda pendente de recibos finais; não tratar jobs iniciados
+como conclusão nem confundir upload com ativação para os alunos.
+
+A sincronização automática 49053233162 recusou a divergência de staging sem
+sobrescrever commits. A integração explícita preserva os 36 arquivos conflitantes
+da staging, que já continham a solução semântica e as extensões mais novas de
+Família, Multiplayer, formato V2, modelos e CI paralelo. Os 228 arquivos novos do
+pacote de produto já existiam na staging; os únicos arquivos novos de runtime
+com bytes diferentes eram gerados com o contexto Multiplayer, já qualificados
+na imagem própria. Não substituir por versões reduzidas de produção. A resolução
+não altera nenhum arquivo de aplicativo/runtime: acrescenta somente o workflow
+de qualificação exclusivo da candidata de produção e este checkpoint documental.
+O merge registra a ancestralidade de main sem squash e deixa o CI de staging
+conferir novamente o resultado.
 
 - [x] Reconstrução, auditoria readonly e correção de inicialização.
 - [x] Imagem integral e SDK aprovados; planos públicos preparados e revisados.
 - [x] Matriz gameplay na imagem imutável de produção.
-- [ ] CI/plano da origem final e operador isolado qualificado.
+- [x] CI/plano da origem final e merge aprovado em main.
+- [ ] Operador isolado qualificado com recibo hospedado.
 - [ ] Integração/deploy de staging com políticas finais e prova hospedada.
 - [ ] Merge, uploads R2 e publicação canônica de produção.
 - [ ] Ativação após clientes novos, rotação, aceite e recibos finais.
