@@ -140,7 +140,7 @@ describe.skipIf(!url)('Pensa livre: SQL privado, revisões e concorrência', () 
         clock,
       )
     const ids = Array.from({ length: 101 }, () => crypto.randomUUID())
-    const row = (id: string) => ({
+    const row = (id: string): typeof pensaBoards.$inferInsert => ({
       id,
       subjectKind: 'learner_profile',
       subjectId: profileId,
@@ -151,14 +151,13 @@ describe.skipIf(!url)('Pensa livre: SQL privado, revisões e concorrência', () 
       document: emptyPensaBoard(),
       updatedAt: now,
     })
-    await connection.db
-      .insert(pensaBoards)
-      .values([
-        ...ids.map(row),
-        { ...row(crypto.randomUUID()), subjectGeneration: '2021-01-01T00:00:00.123456Z' },
-        { ...row(crypto.randomUUID()), subjectKind: 'adult_account' },
-        { ...row(crypto.randomUUID()), deletedAt: now },
-      ])
+    const rows: (typeof pensaBoards.$inferInsert)[] = [
+      ...ids.map(row),
+      { ...row(crypto.randomUUID()), subjectGeneration: '2021-01-01T00:00:00.123456Z' },
+      { ...row(crypto.randomUUID()), subjectKind: 'adult_account' },
+      { ...row(crypto.randomUUID()), deletedAt: now },
+    ]
+    await connection.db.insert(pensaBoards).values(rows)
     await connection.db
       .update(pensaBoards)
       .set({ updatedAt: sql`${pensaBoards.updatedAt}+interval '123456 microseconds'` })
