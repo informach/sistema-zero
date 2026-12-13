@@ -428,6 +428,13 @@
       "when": 1796738788462,
       "tag": "0060_goofy_robbie_robertson",
       "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1797112755311,
+      "tag": "0061_cooing_vulture",
+      "breakpoints": true
     }
   ]
 }

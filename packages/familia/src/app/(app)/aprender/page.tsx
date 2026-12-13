@@ -1,3 +1,4 @@
+import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { requireStudyCourses, studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import { BookOpen } from 'lucide-react'
@@ -35,6 +36,10 @@ export const dynamic = 'force-dynamic'
  * trilhas do members) também: sem leitura, só elas somem. Os cursos para pais
  * (catálogo Kids, proposta Família #32) entram na prateleira "Para pais".
  */
+// O Aprender do adulto fala como o Realizador do Kids (Guia de Perfis Pedagógicos): começa pelo que
+// a pessoa quer desenvolver.
+const realizador = kidsPlatformPresentation('realizador')
+
 export default async function CatalogPage() {
   const collection = await listMyCourses()
   if (collection.status !== 200)
@@ -98,15 +103,17 @@ export default async function CatalogPage() {
   return (
     <>
       <PageBand
-        title="Aprender"
-        lead="Siga uma trilha ou abra direto o curso que interessa. Cada pessoa avança no próprio ritmo."
+        kicker="Aprender"
+        title={realizador.startTitle}
+        lead={`${realizador.startDescription} Cada pessoa no seu ritmo.`}
+        ouvir={[realizador.startTitle, realizador.startDescription]}
         actions={
           <Link href={FAMILIA_ROUTES.certificados} prefetch={false} className="sz-btn-outline">
             Meus certificados
           </Link>
         }
       >
-        <LearnTabs current="cursos" />
+        <LearnTabs current="cursos" temCrianca={family.length > 0} />
       </PageBand>
       <PageBody>
         {!catalogAvailable ? (
@@ -125,7 +132,7 @@ export default async function CatalogPage() {
             role="status"
             className="sz-card flex flex-col items-center gap-3 px-6 py-8 text-center"
           >
-            <p className="text-muted-foreground">Cursos para pais indisponíveis agora.</p>
+            <p className="text-muted-foreground">Os cursos para você estão indisponíveis agora.</p>
             <a href="/aprender" className="sz-btn-outline">
               Tentar novamente
             </a>

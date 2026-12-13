@@ -229,9 +229,12 @@ export class GetLeagueService {
         : this.auth
           ? this.auth.getProfileIdentities(ids).catch(() => new Map<string, ProfileIdentity>())
           : Promise.resolve(new Map<string, ProfileIdentity>()),
-      audience === 'kids' && this.selfOnly
+      this.selfOnly
         ? this.selfOnly
-            .selfOnly(rows.filter((r) => !r.isMe).map((r) => r.id))
+            .selfOnly(
+              rows.filter((r) => !r.isMe).map((r) => r.id),
+              audience === 'adult' ? 'adult_account' : 'learner_profile',
+            )
             .catch((): ReadonlySet<string> => new Set())
         : Promise.resolve<ReadonlySet<string>>(new Set()),
     ])

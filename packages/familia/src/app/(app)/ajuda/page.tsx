@@ -1,10 +1,10 @@
 import { CustomerHelpdeskPortal } from '@sistemazero/member-shell/components/customer-helpdesk-portal'
 import type { CustomerTicketPage } from '@sistemazero/member-shell/lib/customer-helpdesk'
-import { ArrowRight, BookOpen, MessageCircleQuestion, Search } from 'lucide-react'
-import Form from 'next/form'
+import { ArrowRight, BookOpen, MessageCircleQuestion } from 'lucide-react'
 import Link from 'next/link'
 import { HelpCollectionGrid, HelpTutorialRows } from '@/components/community/help/help-presentation'
 import { PageBand, PageBody, SectionHeader } from '@/components/community/page'
+import { AjudaBusca } from '@/components/familia/ajuda-busca'
 import { gatewayFetchReadonly } from '@/server/gateway'
 import { shell } from '@/server/shell-context'
 
@@ -55,31 +55,7 @@ export default async function AjudaPage() {
         title="Em que a gente pode ajudar"
         lead="Procure um passo a passo no Como fazer ou fale com a equipe da Sistema Zero."
       >
-        <Form
-          action="/como-fazer"
-          prefetch={false}
-          role="search"
-          // A busca é a folha clara no meio do palco, como no Canvas: o campo e o botão numa peça só.
-          className="mt-2 flex max-w-[46rem] flex-wrap items-center gap-2 rounded-[1.1rem] bg-white p-2 pl-4 text-(--escuro) shadow-[0_5px_0_var(--texto-claro-2)] focus-within:outline focus-within:outline-3 focus-within:outline-(--ring) focus-within:outline-offset-3"
-        >
-          <label className="flex min-h-[3.2rem] min-w-0 flex-[1_1_16rem] items-center gap-3">
-            <Search
-              className="size-6 flex-none text-[color-mix(in_oklab,var(--escuro)_65%,white)]"
-              aria-hidden
-            />
-            <span className="sr-only">Buscar um passo a passo</span>
-            <input
-              type="search"
-              name="q"
-              maxLength={120}
-              placeholder="O que você quer fazer? Ex.: trocar a senha"
-              className="min-h-[3rem] w-full min-w-0 border-0 bg-transparent text-(--escuro) text-[1.05rem] outline-none placeholder:text-[color-mix(in_oklab,var(--escuro)_62%,white)]"
-            />
-          </label>
-          <button type="submit" className="sz-btn min-h-[3.2rem] flex-[1_0_auto] sm:flex-none">
-            Buscar no Como fazer
-          </button>
-        </Form>
+        <AjudaBusca tutorials={helpTutorials} collections={helpCollections} />
       </PageBand>
 
       <PageBody>
@@ -97,7 +73,7 @@ export default async function AjudaPage() {
                   <BookOpen className="size-7" />
                 </span>
                 <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-1.5">
-                  <h2 id="ajuda-como-fazer" className="sz-h2 text-white">
+                  <h2 id="ajuda-como-fazer" className="sz-h2">
                     Como fazer
                   </h2>
                   <p className="m-0">

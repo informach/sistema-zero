@@ -27,6 +27,7 @@ import {
   accountDeletionFences,
   activityGuardianDemoRevisions,
   activityGuardianDemos,
+  adultCourseNextSteps,
   adultJourneyGrants,
   adultJourneyReached,
   adultProfiles,
@@ -588,6 +589,8 @@ export class DrizzleUserDataPurgeRepository
             eq(learningSavedCourses.subjectId, accountId),
           ),
         )
+      // O próximo passo do adulto (Realizador, 12/12/2026): a frase de retomada de cada curso.
+      await tx.delete(adultCourseNextSteps).where(eq(adultCourseNextSteps.accountId, accountId))
       // "Experimentar como adulto": a demonstração é só desta conta (as revisões antes, pela FK).
       await eraseActivityDemoLedgersOn(tx, accountId, privateBudget)
       const demoIds = tx

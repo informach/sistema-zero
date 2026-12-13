@@ -1,3 +1,4 @@
+import type { AgeBand } from '../age-bands'
 import type { InteractiveBlock, PublicInteractiveBlock } from '../learning'
 import type { WorkshopDeliveryMode } from '../learning-context'
 import type { LiveContentPlanChoice, LiveSessionContentPlan } from './content-plan'
@@ -113,6 +114,10 @@ export interface LiveCourseSummary extends LiveCourseRef {
   cohortSource?: 'recorded'
   /** Aulas publicadas, na ordem do curso: uma por encontro. */
   lessons: { id: string; title: string }[]
+  /** A faixa do curso (trilhas por faixa); `null` = sem faixa. Ausente nos leitores antigos. */
+  ageBand?: AgeBand | null
+  /** O curso vale para todas as idades: nenhuma criança fica de fora pela faixa. */
+  allAges?: boolean
 }
 export interface LiveCohort {
   id: string
@@ -392,6 +397,12 @@ export interface LiveCohortOffer {
   occurrences: { startsAt: string; endsAt: string }[]
   /** Sem lugar agora (as reservas em andamento contam; podem liberar). */
   full: boolean
+  /**
+   * A faixa da oficina, a do curso (redesenho do Família, 12/12/2026): a família vê desligada a
+   * criança de outra faixa, com o motivo. `null` ou ausente = para todas as idades. A cotação
+   * continua sendo a trava.
+   */
+  ageBand?: AgeBand | null
   /**
    * A turma com mínimo de crianças pagas (`workshop-formation.ts`): o estado, o mínimo, o prazo de
    * decisão e quantas já pagaram. Ausente = a turma não depende de formação.

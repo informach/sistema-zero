@@ -403,6 +403,22 @@ function ConsentCard({
               sua guarda atual, você pode registrar uma negativa ou retirar sua própria decisão.
             </p>
           ) : null}
+          {review.versionChange && review.policy ? (
+            // Realizador (12/12/2026): o que mudou vem antes do texto completo.
+            <div role="status" className="space-y-2 rounded-xl bg-(--aviso-tint) p-4 text-sm">
+              <p className="font-bold">Esta autorização mudou. Leia a versão nova e decida.</p>
+              {review.versionChange.changeSummary ? (
+                <>
+                  <p className="font-semibold">O que mudou nesta versão</p>
+                  <p className="whitespace-pre-wrap">{review.versionChange.changeSummary}</p>
+                </>
+              ) : null}
+              <p className="text-muted-foreground">
+                Você tinha permitido na versão {review.versionChange.previousTextVersion}. Até você
+                decidir de novo, esta autorização fica pendente.
+              </p>
+            </div>
+          ) : null}
           {review.policy ? (
             <div className="space-y-3">
               <p className="text-xs font-semibold text-muted-foreground">
@@ -418,7 +434,7 @@ function ConsentCard({
               anteriores continuam no histórico.
             </p>
           )}
-          {own && review.policy && own.policyId !== review.policy.id ? (
+          {own && review.policy && own.policyId !== review.policy.id && !review.versionChange ? (
             <p className="text-sm text-muted-foreground">
               Sua decisão anterior se refere ao texto {own.textVersion}, regras {own.policyVersion}.
               Um novo aceite exige a leitura do texto atual.

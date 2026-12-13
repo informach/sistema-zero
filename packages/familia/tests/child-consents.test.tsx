@@ -2,7 +2,10 @@ import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ChildConsents } from '../src/app/(app)/minha-familia/_components/child-consents'
-import { ChildLimits } from '../src/app/(app)/minha-familia/_components/child-limits'
+import {
+  ChildAuthorizations,
+  ChildLimits,
+} from '../src/app/(app)/minha-familia/_components/child-limits'
 
 // Autorizações por finalidade na aba Limites (P1-02 A7): o cartão só lê o Auth quando a linha abre,
 // grava pelo BFF de consentimentos e não mostra botão numa sessão recusada (suporte).
@@ -113,7 +116,14 @@ describe('autorizações da criança', () => {
       if (url.endsWith('/usage')) return Response.json({}, { status: 503 })
       return Response.json(review())
     })
-    render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
+    // Redesenho do Realizador (12/12/2026): Limites e Autorizações são abas vizinhas; as duas
+    // leituras seguem independentes.
+    render(
+      <>
+        <ChildLimits profileId={PERFIL} name="Gabriel" />
+        <ChildAuthorizations profileId={PERFIL} name="Gabriel" />
+      </>,
+    )
     expect(screen.getByText('Abrindo os limites…')).toBeTruthy()
     await open(/Conversa com o Zappy/)
     await screen.findByText('O Zappy conversa sobre a aula.')

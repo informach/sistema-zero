@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type {
   FamilyAccountWorkshopOrderRequest,
   FamilyAccountWorkshopQuoteView,
@@ -23,6 +24,11 @@ import {
   useRef,
   useState,
 } from 'react'
+import {
+  statsFor,
+  useChildrenStats,
+} from '@/app/(app)/minha-familia/_components/use-children-stats'
+import { useBandNames } from '@/components/familia/band-names-provider'
 import { apiSend } from '@/lib/api'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
@@ -52,6 +58,8 @@ type Props = {
   cohortId: string | null
   initialOrderId: string | null
   initialPayer: PayerForm
+  /** A faixa da oficina (o curso da turma); `null` = para todas as idades. */
+  cohortBand?: AgeBand | null
 }
 
 type Child = { id: string; name: string }
@@ -102,8 +110,17 @@ function WorkshopPurchase({
   initialOrderId,
   initialPayer,
   isViewerCurrent,
+  cohortBand = null,
 }: Props & { isViewerCurrent(): boolean }) {
   const id = useId()
+  // Realizador (12/12/2026): a criança de outra faixa aparece desligada, com o motivo.
+  const bandNames = useBandNames()
+  const stats = useChildrenStats(cohortBand !== null)
+  const outraFaixa = (childId: string) => {
+    if (!cohortBand) return false
+    const band = statsFor(stats, childId)?.band.band ?? null
+    return band !== null && band !== cohortBand
+  }
   const [children, setChildren] = useState<ChildrenState>({ kind: 'loading' })
   const [profileId, setProfileId] = useState('')
   const [quoteState, setQuoteState] = useState<QuoteState>({ kind: 'idle' })
@@ -287,21 +304,37 @@ function WorkshopPurchase({
           <div className="flex flex-col gap-3">
             <fieldset className="flex flex-col gap-2" disabled={locked || sending}>
               <legend className="sr-only">Escolha a criança</legend>
-              {children.children.map((child) => (
-                <label key={child.id} className="flex items-center gap-3">
-                  <input
-                    type="radio"
-                    name={`${id}-crianca`}
-                    className="size-5"
-                    checked={profileId === child.id}
-                    onChange={() => {
-                      setProfileId(child.id)
-                      setQuoteState({ kind: 'idle' })
-                    }}
-                  />
-                  <span className="font-bold">{child.name}</span>
-                </label>
-              ))}
+              {children.children.map((child) => {
+                const fora = outraFaixa(child.id)
+                return (
+                  <label
+                    key={child.id}
+                    className={
+                      fora ? 'flex items-center gap-3 opacity-60' : 'flex items-center gap-3'
+                    }
+                  >
+                    <input
+                      type="radio"
+                      name={`${id}-crianca`}
+                      className="size-5"
+                      disabled={fora}
+                      checked={profileId === child.id}
+                      onChange={() => {
+                        setProfileId(child.id)
+                        setQuoteState({ kind: 'idle' })
+                      }}
+                    />
+                    <span className="flex flex-col">
+                      <span className="font-bold">{child.name}</span>
+                      {fora && cohortBand ? (
+                        <span className="text-muted-foreground text-sm">
+                          Esta oficina é da faixa {bandNames.label(cohortBand)}.
+                        </span>
+                      ) : null}
+                    </span>
+                  </label>
+                )
+              })}
             </fieldset>
             {quoteState.kind === 'ready' && quoteState.profileId === profileId ? null : (
               <Button

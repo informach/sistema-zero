@@ -2,6 +2,7 @@ import {
   ConsentDecisionSchema,
   ConsentSelectionSchema,
   consentContextKey,
+  ParentConsentChangesSchema,
   ParentConsentReviewSchema,
   RecordConsentCommandSchema,
 } from '@sistemazero/core/consents'
@@ -9,9 +10,10 @@ import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/co
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { NextResponse } from 'next/server'
 import { isSameOriginRequest } from '../lib/csrf'
-import type { GatewayResponse } from '../server/gateway'
+import type { CallOpts, GatewayResponse } from '../server/gateway'
 import type { SessionModule } from '../server/session'
 import { readParentDocumentSession } from './parent-document-session'
+import { createParentReportRoute } from './parent-report-source'
 
 type ConsentGateway = (
   path: string,
@@ -175,4 +177,25 @@ export function createParentConsentRoutes(
       return response(parsed.data, 201)
     },
   }
+}
+
+/**
+ * As autorizações da criança que mudaram depois que esta pessoa permitiu (o "Precisa de você" do
+ * Família, redesenho do Realizador, 12/12/2026). Mesmo transporte das outras leituras da área.
+ */
+export function createParentConsentChangesRoute(
+  session: Pick<SessionModule, 'getSession'>,
+  gateway: (path: string, options: CallOpts) => Promise<GatewayResponse>,
+) {
+  return createParentReportRoute(session, gateway, (params: { id: string }) => {
+    const profile = IdentityUuidSchema.safeParse(params.id)
+    if (!profile.success) return null
+    return {
+      path: `/auth/profiles/${profile.data}/consents/changes`,
+      parse(body: unknown) {
+        const parsed = ParentConsentChangesSchema.safeParse(body)
+        return parsed.success && parsed.data.profileId === profile.data ? parsed.data : null
+      },
+    }
+  })
 }

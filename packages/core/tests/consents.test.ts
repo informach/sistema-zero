@@ -301,3 +301,49 @@ test('vista parental mantém texto no escopo, recência e decisão efetiva sem i
     }).success,
   ).toBe(true)
 })
+
+describe('"O que mudou nesta versão" (Realizador, 12/12/2026)', () => {
+  test('o resumo é opcional, aparado e vazio vira nulo; longo demais é recusado', async () => {
+    const {
+      CreateConsentPolicyCommandSchema,
+      CONSENT_CHANGE_SUMMARY_MAX,
+      ParentConsentChangesSchema,
+    } = await import('../src/consents')
+    const base = {
+      requestId: randomUUID(),
+      purpose: 'conversational_ai',
+      contextKind: 'platform',
+      policyVersion: '2',
+      textVersion: '2',
+      textBody: 'Texto completo.',
+    }
+    expect(CreateConsentPolicyCommandSchema.parse(base).changeSummary).toBeNull()
+    expect(
+      CreateConsentPolicyCommandSchema.parse({ ...base, changeSummary: '  Agora com voz.  ' })
+        .changeSummary,
+    ).toBe('Agora com voz.')
+    expect(
+      CreateConsentPolicyCommandSchema.parse({ ...base, changeSummary: '   ' }).changeSummary,
+    ).toBeNull()
+    expect(
+      CreateConsentPolicyCommandSchema.safeParse({
+        ...base,
+        changeSummary: 'a'.repeat(CONSENT_CHANGE_SUMMARY_MAX + 1),
+      }).success,
+    ).toBe(false)
+    const profileId = randomUUID()
+    expect(
+      ParentConsentChangesSchema.parse({
+        profileId,
+        changes: [
+          {
+            purpose: 'conversational_ai',
+            previousPolicyVersion: '1',
+            policyVersion: '2',
+            changeSummary: null,
+          },
+        ],
+      }).changes,
+    ).toHaveLength(1)
+  })
+})

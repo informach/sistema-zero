@@ -6,7 +6,8 @@ import { useRouter } from 'next/navigation'
 import { useId, useState } from 'react'
 import { HelpCollectionGrid, HelpTutorialRows } from './help/help-presentation'
 
-const normalize = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+/** Sem acento e em minúscula: a mesma régua da busca do Como fazer e da Ajuda. */
+export const normalize = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 /**
  * A biblioteca "Como fazer" (direção de arte de 18/10/2026): a busca por palavra, as coleções em

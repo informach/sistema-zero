@@ -4,7 +4,10 @@ import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/rou
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
 import { createParentLessonDrawingsRoutes } from '@sistemazero/member-shell/routes/lesson-drawing'
 import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
-import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
+import {
+  createParentConsentChangesRoute,
+  createParentConsentRoutes,
+} from '@sistemazero/member-shell/routes/parent-consents'
 import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
 import { createParentDashboardRoutes } from '@sistemazero/member-shell/routes/parent-dashboard'
 import { createParentGamesRoutes } from '@sistemazero/member-shell/routes/parent-games'
@@ -31,6 +34,11 @@ export const familyProfileCreation = createFamilyProfileCreationRoutes({
 })
 /** Autorizações por propósito: o Auth confere a guarda atual e o login recente do responsável. */
 export const familyConsents = createParentConsentRoutes(shell.session, shell.gateway.gatewayFetch)
+/** O que mudou de versão depois que a pessoa permitiu (Realizador, 12/12/2026). */
+export const familyConsentChanges = createParentConsentChangesRoute(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
 /** Cadastro canônico: só o responsável principal, sessão atual, login recente e versões (CAS). */
 export const familyProfileDetails = createParentProfileDetailsRoutes(
   shell.session,

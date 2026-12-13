@@ -84,7 +84,7 @@ export function familyShowcaseLockNote(items: readonly FamilyShowcaseItem[]): st
     names.length > 0
       ? `Os projetos de ${new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(names)}`
       : 'Os projetos das crianças da família'
-  return `Só os adultos da sua família veem esta aba. ${whose} não aparecem para outros pais.`
+  return `Só os adultos da sua família veem esta aba. ${whose} não aparecem para outras famílias.`
 }
 
 /** A capa sem imagem: um degradê estável por jogo (decorativo, nunca diz o que o jogo é). */

@@ -88,7 +88,7 @@ describe('boas-vindas do adulto', () => {
     })
   })
 
-  test('nome novo vai antes do apelido; "para mim e meu filho agora" segue para as crianças', async () => {
+  test('nome novo vai antes do apelido; quem marca acompanhar uma criança segue para o cadastro', async () => {
     const order: string[] = []
     const route = createWelcomeRoute({
       getSession: async () => adult,
@@ -104,7 +104,7 @@ describe('boas-vindas do adulto', () => {
     const response = await route.POST(
       request({ lastName: 'Almeida Costa', welcomeAudience: 'me_and_child_now' }),
     )
-    expect(((await response.json()) as { next: string }).next).toBe('/minha-familia/criancas')
+    expect(((await response.json()) as { next: string }).next).toBe('/minha-familia/nova-crianca')
     expect(order).toEqual(['nome:Mariana Almeida Costa', 'apelido:me_and_child_now'])
   })
 
@@ -159,6 +159,6 @@ describe('boas-vindas do adulto', () => {
     expect(welcomeDestination('just_me')).toBe('/')
     expect(welcomeDestination('child_later')).toBe('/')
     expect(welcomeDestination(null)).toBe('/')
-    expect(welcomeDestination('me_and_child_now')).toBe('/minha-familia/criancas')
+    expect(welcomeDestination('me_and_child_now')).toBe('/minha-familia/nova-crianca')
   })
 })

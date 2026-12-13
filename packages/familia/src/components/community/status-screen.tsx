@@ -38,7 +38,7 @@ export function StatusScreen({
           {big ? (
             <span
               aria-hidden="true"
-              className="text-(--menu-ativo) text-[6.5rem] leading-none [font-family:var(--font-rotulo)] [text-shadow:0.3rem_0.3rem_0_var(--cta)]"
+              className="text-(--menu-ativo) text-[6.5rem] leading-none [font-family:var(--font-rotulo)] [text-shadow:0.3rem_0.3rem_0_var(--acao-tint)]"
             >
               {big}
             </span>

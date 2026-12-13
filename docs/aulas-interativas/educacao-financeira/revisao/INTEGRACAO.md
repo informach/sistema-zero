@@ -25,3 +25,9 @@ Novos pushes mantêm seu próprio CI global na fila; não herdam uma declaraçã
 As 254 posições de vídeo estão planejadas, com 198 partes originais e reutilização explícita dos fundamentos adultos. A escolha entre Helena e Júlio e a gravação continuam pendentes. A apostila é consulta opcional, não uma aula obrigatória em texto.
 
 Publicar bibliotecas em produção exige a revisão de outra pessoa real. Em staging, a titular autorizou a aprovação pela própria conta autora, preservando a auditoria e as verificações de conteúdo. As duas trilhas completas de responsáveis e educadores permanecem em rascunho porque a execução de suas bibliotecas no aplicativo adulto ainda depende de suporte da plataforma; seus catálogos de cursos são publicados separadamente. O aluno Realizador de 18 a 24 anos está no Kids, com preparação única até o N3, sem seleção de série. Publicar o catálogo não cria vídeos nem torna as 127 aulas não gravadas executáveis.
+
+## Correção do acesso pelo Kids
+
+A [conferência no aplicativo do aluno](ACESSO-PELO-ALUNO.md) registra a lacuna da revisão anterior, a concessão de homologação dos dois perfis administrativos e os testes reais da Faísca. As 127 aulas financeiras e doze de matemática da Faísca agora têm avisos publicados de preparação; os documentos integrais de produção foram preservados. A publicação de avisos não representa vídeos gravados. O recibo distingue a conferência do Admin da leitura e navegação reais no Kids.
+
+Verificação da correção de acesso: [CI focado 49052533066](https://github.com/informach/sistema-zero/actions/runs/49052533066) e [publicação 49052532272](https://github.com/informach/sistema-zero/actions/runs/49052532272), aprovados na fonte `7ee34b7b5b27a3e2fe959722e2882597a8c59673`. São 60 testes aprovados, zero falha, e tipos Members conferidos. O teste real do Kids tem o escopo descrito no registro de acesso.

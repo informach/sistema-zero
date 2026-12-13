@@ -33,11 +33,25 @@ export function ChildWeekSection({ profiles }: { profiles: readonly ChildWeekPro
   const stats = useChildrenStats(profiles.length > 0)
   if (!profiles.length) return null
   return (
-    <div className="flex flex-col gap-6">
-      {profiles.map((profile) => (
-        <ChildWeekCard key={profile.id} profile={profile} stats={stats} />
-      ))}
-    </div>
+    <section aria-labelledby="semana-dos-filhos" className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="semana-dos-filhos" className="sz-h2">
+          {profiles.length === 1 ? 'Seu filho esta semana' : 'Seus filhos esta semana'}
+        </h2>
+        <Link
+          href="/minha-familia"
+          prefetch={false}
+          className="sz-link inline-flex min-h-[2.4rem] items-center"
+        >
+          Ir para Minha família
+        </Link>
+      </div>
+      <div className={profiles.length > 1 ? 'grid items-start gap-5 xl:grid-cols-2' : 'grid'}>
+        {profiles.map((profile) => (
+          <ChildWeekCard key={profile.id} profile={profile} stats={stats} />
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -90,7 +104,10 @@ function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: C
   const inProgress = dashboard?.counts.coursesInProgress ?? 0
   const titleId = `semana-${profile.id}`
   return (
-    <section aria-labelledby={titleId} className="sz-card flex flex-col gap-5 p-5 sm:p-7">
+    <section
+      aria-labelledby={titleId}
+      className="sz-card @container flex flex-col gap-5 p-5 sm:p-6"
+    >
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex min-w-0 flex-1 basis-64 items-center gap-4">
           <UserAvatar firstName={profile.name} avatarUrl={profile.photoUrl} size="lg" />
@@ -114,7 +131,7 @@ function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: C
           className="sz-btn min-h-12 gap-2 px-5"
         />
       </div>
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 @2xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="sz-soft flex flex-col gap-3 rounded-2xl p-4 sm:p-5">
           <span className="sz-kicker">Praticou esta semana</span>
           {practiced.length ? (
@@ -234,6 +251,17 @@ function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: C
           </Link>
         </div>
       </div>
+      {dashboard?.skills.highlight ? (
+        <div className="flex flex-col gap-1 rounded-[0.75rem] bg-(--acao-tint) px-4 py-3">
+          <span className="font-bold text-(--acao-texto) text-xs uppercase tracking-[0.1em]">
+            Para conversar hoje
+          </span>
+          <span>
+            Pergunte como foi a aula “{dashboard.skills.highlight.lessonTitle}”: o que{' '}
+            {profile.name} testou e o que mudaria na próxima vez.
+          </span>
+        </div>
+      ) : null}
     </section>
   )
 }

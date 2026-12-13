@@ -29,7 +29,7 @@ await runFamiliaComponentBrowser(
             },
             400,
           )
-        return send({ ok: true, next: '/minha-familia/criancas' })
+        return send({ ok: true, next: '/minha-familia/nova-crianca' })
       }
       return send({ error: { code: 'NOT_FOUND' } }, 404)
     },
@@ -56,8 +56,11 @@ await runFamiliaComponentBrowser(
 
     await nickname.fill('Lua Criadora')
     assert.equal(await nickname.getAttribute('aria-invalid'), null, 'o erro sai ao corrigir')
-    await page.getByRole('radio', { name: /Para mim e meu filho agora/ }).check()
-    await page.getByRole('button', { name: 'Pular esta pergunta' }).waitFor()
+    await page.getByText('Acompanhar uma criança', { exact: true }).click()
+    assert.equal(
+      await page.getByRole('checkbox', { name: /Acompanhar uma criança/ }).isChecked(),
+      true,
+    )
 
     await page.setViewportSize({ width: 390, height: 844 })
     assert.equal(
@@ -68,7 +71,7 @@ await runFamiliaComponentBrowser(
     await page.screenshot({ path: join(artifacts, 'boas-vindas-390.png'), fullPage: true })
 
     await Promise.all([
-      page.waitForURL((url) => url.pathname === '/minha-familia/criancas'),
+      page.waitForURL((url) => url.pathname === '/minha-familia/nova-crianca'),
       page.getByRole('button', { name: 'Continuar' }).click(),
     ])
     assert.equal(posts.length, 1)

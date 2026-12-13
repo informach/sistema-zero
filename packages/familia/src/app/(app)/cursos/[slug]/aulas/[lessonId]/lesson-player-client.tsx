@@ -16,7 +16,6 @@ import { LessonActionEvidence } from '@sistemazero/member-shell/components/lesso
 import { CreatorBackButton } from '@sistemazero/member-shell/components/lesson-ui/back-button'
 import { CreatorLessonBlocks } from '@sistemazero/member-shell/components/lesson-ui/blocks'
 import { LessonCelebration } from '@sistemazero/member-shell/components/lesson-ui/celebration'
-import { ZappyAnimated } from '@sistemazero/member-shell/components/lesson-ui/mascot-animated'
 import { createAdultLessonDraftScope } from '@sistemazero/member-shell/lib/adult-lesson-draft-scope'
 import { creationSourceFromServer } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
@@ -37,7 +36,7 @@ import { toast } from 'sonner'
 import type { RatingViewer } from '@/components/community/course-rating-flow'
 import { useAdultGamification } from '@/components/community/gamification-provider'
 import { LessonOutlineContent } from '@/components/community/lesson-outline-content'
-import { lessonZappy } from '@/components/community/lesson-zappy'
+import { ProximoPasso, TextoMaiorButton } from '@/components/familia/learn/proximo-passo'
 import { type ApiError, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { CourseDetailView, LessonDetailView } from '@/lib/types'
@@ -228,17 +227,13 @@ function ResumedLessonPlayer({
     () => ({
       lessonId: lesson.id,
       creatorBand: 'realizador',
-      dialogueMascot: lessonZappy,
+      // A aula do adulto no Realizador (redesenho de 12/12/2026): sem a figura do Zappy, que é do
+      // tema infantil. O texto da fala continua, num balão sem mascote.
       showActivityRequirement: false,
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,
-      videoGateMascot: <ZappyAnimated expression="happy" className="size-20 sm:size-24" />,
       videoGateAudioUrl: videoGateVoice.url,
       renderInstruction: (text, pose = 'speaking', speech) => (
-        <DialogueBlockView
-          content={{ kind: 'dialogue', text, pose }}
-          speech={speech}
-          mascot={<ZappyAnimated expression={pose} className="size-16 sm:size-20" />}
-        />
+        <DialogueBlockView content={{ kind: 'dialogue', text, pose }} speech={speech} />
       ),
       courseSlug: course.slug,
       viewerWatermark,
@@ -322,7 +317,21 @@ function ResumedLessonPlayer({
                 compact
               />
             </div>
+            <div className="hidden items-center gap-2 md:flex">
+              <TextoMaiorButton />
+            </div>
           </div>
+          {/* Realizador (12/12/2026): pausar com o próximo passo anotado, para retomar depois. */}
+          {lesson.completed ? null : (
+            <div className="mx-auto flex w-full max-w-[860px] justify-end">
+              <ProximoPasso
+                courseSlug={course.slug}
+                lessonId={lesson.id}
+                viewerId={viewerId}
+                variant="parar"
+              />
+            </div>
+          )}
           <LessonSections
             kids
             key={`${viewerId}:${lesson.id}`}
@@ -336,6 +345,14 @@ function ResumedLessonPlayer({
               <CreatorLessonBlocks blocks={blocks} enableStudioShare={creationSharingEnabled} />
             )}
           />
+          {lesson.completed ? (
+            <ProximoPasso
+              courseSlug={course.slug}
+              lessonId={lesson.id}
+              viewerId={viewerId}
+              variant="fim"
+            />
+          ) : null}
         </div>
 
         {/* A alça usa a mesma largura responsiva da gaveta e permanece visível fechada. */}

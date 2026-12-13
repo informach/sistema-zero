@@ -26,8 +26,16 @@ describe('endereços dos cursos para pais e das abas do filho', () => {
     expect(parentCourseHref('ajudar', 'l1')).toBe('/cursos/ajudar/aulas/l1')
   })
 
-  test('a aba do filho: as seis conhecidas (a Escola do lote F), o nome antigo e o padrão', () => {
-    expect(CHILD_TABS).toEqual(['progresso', 'escola', 'aparelhos', 'limites', 'jogo', 'perfil'])
+  test('a aba do filho: as sete conhecidas (Escola do lote F, Autorizações do Realizador), o nome antigo e o padrão', () => {
+    expect(CHILD_TABS).toEqual([
+      'progresso',
+      'escola',
+      'aparelhos',
+      'limites',
+      'autorizacoes',
+      'jogo',
+      'perfil',
+    ])
     expect(childTabOf('jogo')).toBe('jogo')
     expect(childTabOf('acesso')).toBe('aparelhos')
     expect(childTabOf('qualquer')).toBe('progresso')
@@ -51,7 +59,7 @@ describe('o Resumo de quem ainda não tem criança na família', () => {
       />,
     )
     expect(
-      screen.getByRole('link', { name: 'Abrir os cursos para pais' }).getAttribute('href'),
+      screen.getByRole('link', { name: 'Abrir os cursos para você' }).getAttribute('href'),
     ).toBe('/aprender')
     expect(screen.getByText('Ainda não há nenhuma criança na sua família.')).toBeTruthy()
     expect(screen.queryByRole('link', { name: 'Ir para a área da criança' }) === null).toBe(true)

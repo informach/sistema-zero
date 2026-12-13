@@ -214,7 +214,7 @@ export function LearnCatalog({
           ) : null}
           {bandTracks.length > 0 ? <TracksForYou tracks={bandTracks} /> : null}
           {forParents.length > 0 ? (
-            <Shelf id="para-pais" title="Para pais" count={forParents.length}>
+            <Shelf id="para-voce" title="Cursos para você" count={forParents.length}>
               {shelfItems(forParents)}
             </Shelf>
           ) : null}

@@ -11,6 +11,7 @@ export type ParentSectionId =
   | 'recados'
   | 'cursos'
   | 'oficinas'
+  | 'duplas'
   | 'conta'
   | 'ajuda'
 
@@ -23,22 +24,32 @@ export function isParentHelpContext(context: string): boolean {
 
 /** As partes de "Minha família" (a navegação do topo da área). */
 export const PARENT_SECTIONS: readonly { id: ParentSectionId; label: string; href: string }[] = [
-  { id: 'inicio', label: 'Resumo', href: BASE },
-  { id: 'familia', label: 'Crianças', href: `${BASE}/criancas` },
-  { id: 'recados', label: 'Recados', href: `${BASE}/recados` },
+  // Redesenho do Realizador (12/12/2026): Resumo e Crianças viram uma tela só, no endereço da área.
+  { id: 'familia', label: 'Crianças', href: BASE },
+  { id: 'recados', label: 'Recados das crianças', href: `${BASE}/recados` },
   { id: 'oficinas', label: 'Oficinas', href: `${BASE}/oficinas` },
+  { id: 'duplas', label: 'Duplas', href: `${BASE}/duplas` },
 ]
 
 /**
  * As abas da página de cada filho. Sem `aba`, abre no Progresso. Lote F: `escola` só aparece para o
  * filho com matrícula ativa numa escola (sem ela, a página abre no Progresso).
  */
-export type ChildTab = 'progresso' | 'escola' | 'aparelhos' | 'limites' | 'jogo' | 'perfil'
+export type ChildTab =
+  | 'progresso'
+  | 'escola'
+  | 'aparelhos'
+  | 'limites'
+  | 'autorizacoes'
+  | 'jogo'
+  | 'perfil'
 export const CHILD_TABS: readonly ChildTab[] = [
   'progresso',
   'escola',
   'aparelhos',
   'limites',
+  // Redesenho do Realizador (12/12/2026): as autorizações saem de Limites e ganham a própria aba.
+  'autorizacoes',
   'jogo',
   'perfil',
 ]

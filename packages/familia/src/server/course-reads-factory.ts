@@ -38,7 +38,7 @@ export function createCourseReads<Course, Lesson>(deps: CourseReadDeps<Course, L
     const catalog = await deps.listParentCatalog().catch(() => null)
     if (catalog?.status !== 200 || !Array.isArray(catalog.body?.courses))
       throw new Error(
-        'Não foi possível consultar o catálogo dos cursos para pais. Tente novamente.',
+        'Não foi possível consultar o catálogo dos cursos para adultos. Tente novamente.',
       )
     return catalog.body.courses.some((course) => course.courseSlug === slug)
   }

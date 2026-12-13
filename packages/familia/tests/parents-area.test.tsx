@@ -13,7 +13,6 @@ import {
 } from '../src/app/(app)/minha-familia/crianca/[id]/child-client'
 import { FamilyClient } from '../src/app/(app)/minha-familia/criancas/family-client'
 import { PARENT_SECTIONS } from '../src/app/(app)/minha-familia/parent-routes'
-import { ParentsClient } from '../src/app/(app)/minha-familia/parents-client'
 import type { ProfileView } from '../src/lib/types'
 
 /**
@@ -89,14 +88,14 @@ function renderFamily({
   access?: Record<string, StudyGrantView[] | null>
   allowance?: ProfileAllowance
 } = {}) {
+  // Redesenho do Realizador (12/12/2026): Resumo e Crianças viraram uma tela só (`FamilyClient`).
   return render(
-    <ParentsClient
-      accountId="parent"
+    <FamilyClient
       parentName="Helena"
-      initialProfiles={profiles}
+      profiles={profiles}
       avatarPhotoByProfile={{}}
       profileAllowance={allowance}
-      initialAccess={access}
+      access={access ?? {}}
     />,
   )
 }
@@ -125,8 +124,8 @@ function renderFamilyPage({
   )
 }
 
-describe('o Resumo e as Crianças', () => {
-  test('o menu de "Minha família" leva às partes e o Resumo leva às Crianças', async () => {
+describe('Minha família: as crianças numa tela só', () => {
+  test('o menu de "Minha família" leva às partes e acende Crianças', async () => {
     install()
     renderFamily({ access: { [profileId]: [grant()] } })
     const nav = screen.getByRole('navigation', { name: 'Minha família' })
@@ -137,11 +136,11 @@ describe('o Resumo e as Crianças', () => {
     expect(within(nav).getByRole('link', { name: 'Responsáveis' }).getAttribute('href')).toBe(
       '/minha-familia/responsaveis',
     )
-    expect(within(nav).getByRole('link', { name: 'Resumo' }).getAttribute('aria-current')).toBe(
+    expect(within(nav).getByRole('link', { name: 'Crianças' }).getAttribute('aria-current')).toBe(
       'page',
     )
-    expect(screen.getByRole('link', { name: /Ver as crianças/ }).getAttribute('href')).toBe(
-      '/minha-familia/criancas',
+    expect(within(nav).getByRole('link', { name: 'Duplas' }).getAttribute('href')).toBe(
+      '/minha-familia/duplas',
     )
     // A área da criança é a entrega do aparelho (fecha a área adulta), nunca um link para o Kids.
     expect(screen.queryByRole('link', { name: 'Ir para a área da criança' }) === null).toBe(true)
@@ -264,13 +263,14 @@ describe('a página do filho', () => {
     expect(window.location.search).toBe('?aba=aparelhos')
   })
 
-  test('as cinco abas: Progresso, Aparelhos, Limites, No jogo e Perfil', () => {
+  test('as abas: Progresso, Aparelhos, Limites, Autorizações, No jogo e Perfil', () => {
     install()
     renderChild('progresso')
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
       'Progresso',
       'Aparelhos',
       'Limites',
+      'Autorizações',
       'No jogo',
       'Perfil',
     ])

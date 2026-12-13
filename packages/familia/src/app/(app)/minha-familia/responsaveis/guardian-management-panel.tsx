@@ -70,6 +70,11 @@ export function GuardianManagementPanel({
     [delivery, setDelivery] = useState<string | null>(null),
     [copied, setCopied] = useState(false),
     [confirmation, setConfirmation] = useState<Confirmation | null>(null),
+    [editing, setEditing] = useState<{
+      userId: string
+      permissions: ProfileGuardianPermission[]
+      requestId: string
+    } | null>(null),
     mounted = useRef(true),
     formId = useId(),
     canManage =
@@ -249,6 +254,33 @@ export function GuardianManagementPanel({
       if (mounted.current) setWorking(false)
     }
   }
+  /** F11 (Realizador, 12/12/2026): muda o que a pessoa pode fazer sem encerrar o vínculo. */
+  async function savePermissions(row: Guardian) {
+    if (!editing || working || editing.permissions.length === 0) return
+    setWorking(true)
+    setError(null)
+    try {
+      await apiSend(`/api/familia/children/${profile.profileId}/guardians/${row.userId}`, 'PATCH', {
+        permissions: editing.permissions,
+        expectedVersion: row.authorizationVersion,
+        requestId: editing.requestId,
+      })
+      if (!mounted.current) return
+      setEditing(null)
+      setNotice(`O que ${row.label} pode fazer foi atualizado. O vínculo continua.`)
+      await read()
+    } catch (cause) {
+      if (!mounted.current) return
+      const code = guardianErrorCode(cause)
+      if (code === 'GUARDIAN_VERSION_CONFLICT') {
+        setEditing(null)
+        await read()
+      }
+      setError(code)
+    } finally {
+      if (mounted.current) setWorking(false)
+    }
+  }
   async function copy() {
     if (!delivery) return
     try {
@@ -367,8 +399,83 @@ export function GuardianManagementPanel({
                         ? 'Responsável principal'
                         : 'Responsável convidado'}
                     </p>
-                    <PermissionList permissions={guardian.permissions} />
+                    {editing?.userId === guardian.userId ? (
+                      <fieldset className="mt-2 space-y-2">
+                        <legend className="mb-2 text-sm font-semibold">
+                          O que {guardian.label} pode fazer
+                        </legend>
+                        {profile.guardian.permissions.map((permission) => (
+                          <label
+                            key={permission}
+                            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-border p-3 text-sm"
+                          >
+                            <input
+                              type="checkbox"
+                              className="size-4 shrink-0 accent-primary"
+                              checked={editing.permissions.includes(permission)}
+                              onChange={(event) =>
+                                setEditing({
+                                  ...editing,
+                                  permissions: event.target.checked
+                                    ? [...editing.permissions, permission]
+                                    : editing.permissions.filter((item) => item !== permission),
+                                })
+                              }
+                            />
+                            {PERMISSION_LABELS[permission]}
+                          </label>
+                        ))}
+                        {guardian.permissions.some(
+                          (permission) => !editing.permissions.includes(permission),
+                        ) ? (
+                          <p className="text-sm text-muted-foreground">
+                            Tirar uma permissão pede que essa pessoa decida de novo as autorizações
+                            que já tinha dado.
+                          </p>
+                        ) : null}
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          <Button
+                            type="button"
+                            className={PRIMARY_ACTION}
+                            disabled={working || editing.permissions.length === 0}
+                            onClick={() => void savePermissions(guardian)}
+                          >
+                            Salvar
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            disabled={working}
+                            onClick={() => setEditing(null)}
+                          >
+                            Cancelar
+                          </Button>
+                        </div>
+                      </fieldset>
+                    ) : (
+                      <PermissionList permissions={guardian.permissions} />
+                    )}
                   </div>
+                  {guardian.role === 'companion' &&
+                  guardian.state !== 'revoked' &&
+                  editing?.userId !== guardian.userId ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={working}
+                      onClick={() =>
+                        setEditing({
+                          userId: guardian.userId,
+                          permissions: guardian.permissions.filter((permission) =>
+                            profile.guardian.permissions.includes(permission),
+                          ),
+                          requestId: crypto.randomUUID(),
+                        })
+                      }
+                    >
+                      Mudar o que pode fazer
+                    </Button>
+                  ) : null}
                   {guardian.role === 'companion' && guardian.state !== 'revoked' ? (
                     <Button
                       type="button"

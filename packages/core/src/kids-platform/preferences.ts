@@ -48,6 +48,16 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
    */
   leagueSelfOnly: z.boolean().optional(),
   age25NoticeDismissed: z.boolean().optional(),
+  /**
+   * "Como prefiro usar" do adulto no Família (redesenho pelo perfil Realizador, 12/12/2026; guia:
+   * áudio, letra maior e recursos de acesso). `largeText` = letras maiores em toda a plataforma,
+   * `captions` = legendas ligadas nos vídeos, `voiceInput` = falar em vez de escrever. Os outros
+   * dois apoios são os de sempre: `listen` (o botão Ouvir) e `reducedMotion`. No adulto,
+   * `leagueSelfOnly` é sair do ranking e da liga: a pessoa se vê, os outros não.
+   */
+  largeText: z.boolean().optional(),
+  captions: z.boolean().optional(),
+  voiceInput: z.boolean().optional(),
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>
 

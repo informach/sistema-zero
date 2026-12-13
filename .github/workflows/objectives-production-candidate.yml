@@ -1,0 +1,206 @@
+name: Objetivos — qualificar candidata isolada de produção
+on:
+  push:
+    branches: [release/objectives-semantic-production-20261212]
+    paths:
+      - scripts/ci/production-release.mjs
+      - scripts/ci/production-release.test.ts
+      - scripts/ci/kids-journey-rollout.mjs
+      - scripts/ci/kids-journey-rollout.test.ts
+      - .github/workflows/objectives-production-candidate.yml
+      - packages/**
+  workflow_dispatch:
+    inputs:
+      qualification_run:
+        type: string
+        default: ''
+      qualification_sha:
+        type: string
+        default: ''
+      release_tools_only:
+        description: Conferir somente ferramentas operacionais; não qualifica a aplicação inteira
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lint-diagnostics:
+    if: github.event_name == 'workflow_dispatch' && inputs.release_tools_only == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Identificar o erro exato sem misturar centenas de avisos anteriores
+        continue-on-error: true
+        run: |
+          mkdir -p output/release-lint
+          node node_modules/@biomejs/biome/bin/biome ci --diagnostic-level=error --reporter=json . > output/release-lint/diagnostics.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-release-lint-${{ github.run_id }}
+          path: output/release-lint
+          if-no-files-found: error
+          retention-days: 14
+  prepare-python-promotion:
+    if: github.event_name == 'workflow_dispatch' && inputs.qualification_run != ''
+    uses: ./.github/workflows/objectives-python-promotion-prepare.yml
+    with:
+      qualification_run: ${{ inputs.qualification_run }}
+      qualification_sha: ${{ inputs.qualification_sha }}
+  runtime-configuration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: packages/studio-runtime/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test packages/studio-runtime/scripts/runtime-python-release-config.test.mjs packages/studio-runtime/scripts/runtime-release-bindings.test.mjs packages/studio-runtime/scripts/runtime-qualification.test.mjs
+  module-initialization:
+    if: inputs.release_tools_only != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: python3 -I -B packages/studio/scripts/tests/python_module_registry_test.py
+  type-diagnostics:
+    if: inputs.release_tools_only != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, studio, members, admin, studio-runtime, member-shell, arquipelago-api]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd packages/${{ matrix.package }} typecheck
+  private-reference-database:
+    if: inputs.release_tools_only != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      OBJECTIVE_REFERENCES_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/kids_journey_objective_refs
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - run: bun --no-env-file test packages/members/tests/db/lesson-objective-references.test.ts
+  private-configuration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: bun install --frozen-lockfile
+      - name: Provar curadoria do SDK no Python nativo qualificado
+        run: bun --no-env-file test packages/studio/src/runtime/python/sdkCuration.test.ts
+      - name: Conferir sintaxe do operador antes de qualquer credencial
+        run: node --check packages/studio-runtime/scripts/deploy-qualified-runtime.mjs
+      - run: bun --no-env-file test packages/studio-runtime/tests/python-promotion.test.ts packages/studio-runtime/tests/runtime-auth.test.ts packages/studio-runtime/tests/publications.test.ts
+      - name: Preservar os contratos ativos da staging ao qualificar a imagem comum
+        run: |
+          bun --no-env-file test packages/studio-runtime/tests/check-approach-3d.test.mjs
+          bun --no-env-file test packages/studio-runtime/tests/check-models-ready.test.mjs
+          bun --no-env-file test packages/studio-runtime/tests/python-distributions.test.ts packages/studio-runtime/tests/python-previews.test.ts packages/studio-runtime/tests/check.test.ts packages/core/tests/project-execution-observado.test.ts
+      - name: Conferir também scripts operacionais e contratos usados pela imagem
+        run: |
+          node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.test.json
+          node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.release.json
+      - name: Carregar o catálogo exato de produção com os contratos da candidata
+        run: |
+          bun --no-env-file -e '
+          import {existsSync,readFileSync} from "node:fs";
+          import {loadStudioAuthoringPolicy} from "./packages/members/src/infrastructure/config/studio-authoring-policy";
+          for(const environment of ["production","staging"]){
+            const file=`scripts/release/objectives-python-${environment}.json`;
+            if(!existsSync(file)) continue;
+            const d=JSON.parse(readFileSync(file,"utf8"));
+            const policy=await loadStudioAuthoringPolicy({STUDIO_AUTHORING_POLICY_SHA256:d.afterPolicySha256});
+            const active=policy.describe().releases.filter(r=>r.status==="active"&&r.runtime.profileId==="python-browser");
+            if(active.length!==1||active[0].runtime.manifestSha256!==d.runtimeManifestSha256) throw Error("Public SDK differs");
+          }
+          console.log("Pinned policies checked when prepared; no connection or activation");'
+  generation:
+    if: inputs.release_tools_only != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Regenerar derivados somente no GitHub; não publicar imagem ou aplicações
+        run: |
+          bun run --cwd packages/studio gen:scene3d-runtime
+          bun run --cwd packages/studio gen:pinta-region-runtime
+          bun packages/pinta/scripts/generate-region-phaser.ts
+          bun packages/studio-runtime/scripts/validation-profile.ts
+      - name: Guardar patch dos derivados para revisão antes da qualificação
+        run: |
+          mkdir -p output/candidate-generation
+          git diff --binary -- packages/studio-runtime/runtime packages/studio/src/three/scene3dProRuntime.generated.ts packages/studio/src/three/scene3dRuntime.generated.ts packages/pinta/src/export/phaser/regionPlayer.generated.ts > output/candidate-generation/generated.patch
+          git diff --stat > output/candidate-generation/summary.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objectives-candidate-generated-${{ github.sha }}
+          path: output/candidate-generation
+          if-no-files-found: error
+          retention-days: 14
+  release-contracts:
+    if: inputs.release_tools_only != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            scripts
+            .github
+            .railway
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: >-
+          bun --no-env-file test scripts/ci/production-release.test.ts
+          scripts/ci/kids-journey-production.test.ts
+          scripts/ci/kids-journey-rollout.test.ts
+          scripts/release/production-workflow.test.ts
