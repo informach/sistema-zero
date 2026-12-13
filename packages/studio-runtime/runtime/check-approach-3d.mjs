@@ -146,6 +146,7 @@ export async function approachObject3d(page, step, readMany) {
     actor.hd + target.hd - Math.abs(z - tz) >= CONTACT_DEPTH
   let held = null
   let previousPulse = null
+  let cruiseMotion = null
   let observedMovement = false
   const navigationBlocked = async () => {
     const frame = await numbers([framePath])
@@ -161,6 +162,7 @@ export async function approachObject3d(page, step, readMany) {
     }
   }
   const cruise = async (key, alongX, target, start) => {
+    cruiseMotion = null
     const sign = Math.sign(target - start)
     await release()
     held = key
@@ -190,6 +192,7 @@ export async function approachObject3d(page, step, readMany) {
     }
     await release()
     previousPulse = null
+    if (speed > 0.0001) cruiseMotion = { key, speed }
   }
   try {
     const goals = route.slice(1)
@@ -252,9 +255,10 @@ export async function approachObject3d(page, step, readMany) {
         // still bounds the overshoot.
         const previous = previousPulse?.key === next ? previousPulse : null
         const displacement = previous ? Math.abs(coordinate - previous.coordinate) : 0
-        const speed =
-          previousPulse?.key === next
-            ? Math.abs(coordinate - previousPulse.coordinate) / previousPulse.duration
+        const speed = previous
+          ? displacement / previous.duration
+          : cruiseMotion?.key === next
+            ? cruiseMotion.speed
             : 0
         const duration =
           // If a short tap fell entirely between frames, another identical tap
