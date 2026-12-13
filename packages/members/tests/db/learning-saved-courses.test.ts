@@ -143,9 +143,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
     const otherModuleId = randomUUID()
     const lessonId = randomUUID()
     const otherLessonId = randomUUID()
+    const timestamps = { createdAt: clock(), updatedAt: clock() }
     await db.insert(modules).values([
-      { id: moduleId, courseId: adultCourse, title: 'Anotação', sortOrder: 0 },
-      { id: otherModuleId, courseId: otherCourse, title: 'Outro curso', sortOrder: 0 },
+      { id: moduleId, courseId: adultCourse, title: 'Anotação', sortOrder: 0, ...timestamps },
+      {
+        id: otherModuleId,
+        courseId: otherCourse,
+        title: 'Outro curso',
+        sortOrder: 0,
+        ...timestamps,
+      },
     ])
     await db.insert(lessons).values([
       {
@@ -156,6 +163,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
         title: 'Aula',
         sortOrder: 0,
         isPublished: true,
+        ...timestamps,
       },
       {
         id: otherLessonId,
@@ -165,6 +173,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
         title: 'Outra aula',
         sortOrder: 0,
         isPublished: true,
+        ...timestamps,
       },
     ])
     const note = { courseId: adultCourse, lessonId, text: 'Retomar daqui', spoken: false }

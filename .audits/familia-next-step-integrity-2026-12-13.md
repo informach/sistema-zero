@@ -18,3 +18,7 @@ A prova PostgreSQL acrescentada em `learning-saved-courses.test.ts` cobre
 gravação válida, outros curso/aula, despublicação, anotação anterior preservada
 após recusa, outra conta, nota sem aula e remoção. Está incluída na QA remota;
 não foi executada localmente nem deve ser declarada aprovada antes do resultado.
+
+A primeira QA382/49054254709 encontrou na fixture SQL os timestamps obrigatórios
+de módulo/aula ausentes. Eles foram preenchidos pelo relógio declarado da fixture,
+sem mudar defaults ou constraints de produção. A nova execução SQL ainda deve passar.
