@@ -44,3 +44,18 @@ variantes comINI não demonstraram ganho consistente sobre shared2.
 A coleta passa a consultar os PIDsGPU do próprio navegador por CDP e exige
 encontrar pelo menos um processo; uma lista vazia agora falha explicitamente.
 Continua sendo diagnóstico sintético, sem elegibilidade de publicação.
+
+O diagnóstico corrigido49056345791 terminou nos cinco cenários. No cenário
+correto, CDP identificou um GPU real, com diretório de trabalho correto e os
+marcadores de configuração no binário. Porém, a contagem permaneceu4threads
+nas variantes padrão,INI1eINI2: configuração efetiva não demonstrada. OsINI
+nunca passam ao produto e essa hipótese é descartada por falta de efeito.
+
+A candidata seguinte mantém um único navegador e admite dois contextos apenas
+no clássico sem capturas com navegação3D, que já usa o sandbox de quatro núcleos.
+Key-only, capturas e os outros modos conservam a admissão anterior. A mudança
+não altera viewport, densidade, passos, relógios, geometria, critérios ou ordem
+dos resultados. Não há compartilhamento de estado entre contextos. Impacto5,
+confiança4, esforço2: score10. Os diagnósticos de shared2 motivam a candidata;
+não provam ganho sobre35d. São obrigatórias imagem nova, matriz completa,
+comparação pareada e CI exato antes de qualquer promoção.

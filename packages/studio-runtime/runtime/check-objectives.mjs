@@ -111,11 +111,11 @@ const has3dNavigation = objectives.some(({ rule }) =>
 const renders3d =
   has3dNavigation || (mode === 'classic' && resources.get('/index.html').bytes.includes('SZGame3D'))
 
-// Software WebGL worlds compete for the same sandbox CPUs even in separate
-// Chromium processes. Concurrent renderers made held keys miss a game frame and
-// exhausted navigation budgets on correct projects. Admit one 3D world at a time;
-// each objective still gets a fresh context. Pro/2D keep their existing parallelism.
-const concurrency = renders3d ? 1 : CONCURRENCY
+// Two classic navigation worlds share one browser/GPU process in the four-core
+// sandbox. Every objective retains its own fresh context and original inputs.
+// Captures and key-only 3D retain sequential admission; Pro/2D are unchanged.
+const concurrent3d = has3dNavigation && mode === 'classic' && options.screenshots !== true
+const concurrency = concurrent3d ? 2 : renders3d ? 1 : CONCURRENCY
 let browser
 const observations = []
 try {
