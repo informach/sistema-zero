@@ -2332,6 +2332,13 @@
       "when": 1797124697771,
       "tag": "0332_family_review_dependency",
       "breakpoints": true
+    },
+    {
+      "idx": 333,
+      "version": "7",
+      "when": 1797134834578,
+      "tag": "0333_course_next_step_subject_expand",
+      "breakpoints": true
     }
   ]
 }

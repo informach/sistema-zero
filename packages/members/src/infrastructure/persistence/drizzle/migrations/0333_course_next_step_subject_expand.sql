@@ -1,0 +1,6 @@
+ALTER TABLE "members"."adult_course_next_steps" ADD COLUMN "profile_id" uuid;--> statement-breakpoint
+ALTER TABLE "members"."adult_course_next_steps" ADD COLUMN "profile_auth_created_at_utc6" varchar(27);--> statement-breakpoint
+ALTER TABLE "members"."adult_course_next_steps" ADD COLUMN "subject_kind" text GENERATED ALWAYS AS (case when profile_id is null then 'adult_account' else 'learner_profile' end) STORED NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."adult_course_next_steps" ADD COLUMN "subject_id" uuid GENERATED ALWAYS AS (coalesce(profile_id, account_id)) STORED NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "adult_course_next_steps_subject_course_uq" ON "members"."adult_course_next_steps" USING btree ("subject_kind","subject_id","course_id");--> statement-breakpoint
+ALTER TABLE "members"."adult_course_next_steps" ADD CONSTRAINT "adult_course_next_steps_account_only_expand_ck" CHECK ("members"."adult_course_next_steps"."profile_id" is null and "members"."adult_course_next_steps"."profile_auth_created_at_utc6" is null);

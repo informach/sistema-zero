@@ -28,4 +28,9 @@ persistidas reais para comprovar PATCH sem efeitos, proposta sem mudança, recus
 da confirmação pelo proponente, aceite pelo afetado e replay sem nova alteração.
 A execução SQL e os tipos ficam no GitHub; este registro não os declara aprovados.
 
+Atualização: QA49064531635 na fontefa4758e809 concluiu os20grupos com sucesso,
+incluindo o caso HTTP/SQL acima em PostgreSQL16/18, tipos de todos os12pacotes
+e interface. Inclui também a correção do contrato Bun fetch das fixtures e os
+testes de concorrência da anotação; não é prova de implantação privada.
+
 Nenhuma nova tabela, migração ou cópia de lógica de governança foi acrescentada.

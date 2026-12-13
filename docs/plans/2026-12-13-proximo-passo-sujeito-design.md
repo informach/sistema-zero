@@ -63,4 +63,13 @@ conta, escritor D usando a nova chave e remoções D explicitamente limitadas ao
 namespace da conta. A prova de upgrade prepara uma frase antes da migração,
 confere conteúdo/data UTC6 depois e alterna os escritores antigo/expandido na
 mesma linha; também exige recusa de P durante a expansão. A geração oficial e
-a execução SQL dessa preparação ainda precisam ser verificadas no GitHub.
+a execução SQL dessa preparação são etapas separadas. A geração49064842387
+passou na fonted104148d8ec673a2bbd00c0c502b13144816a5f2; os três arquivos
+oficiais foram conferidos por SHA256, prefixo completo do journal, encadeamento
+do snapshot, preservação da chave/colunas antigas e delta exclusivo da tabela.
+Migration0333 SHA256:
+`6e07059cbea26c93365ffb0e1ad6465d1408efa1ccc74f70771e0b00a935be84`.
+O preflight somente leitura04:06UTC encontrou0anotações, relação de8192bytes,
+chave primária antiga presente e nenhuma coluna expandida no Members efetivo
+cd73. Isso limita o risco observado de reescrita, sem substituir a transação
+e as verificações de deploy. SQL/tipos da expansão ainda não aprovados.
