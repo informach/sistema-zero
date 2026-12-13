@@ -22,6 +22,10 @@ on:
         description: Matriz completa da candidata (20 amostras corretas e 3 por controle)
         type: boolean
         default: false
+      capture_diagnostic:
+        description: 'Diagnóstico separado: modo nativo de captura, sem qualificar a imagem'
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -42,6 +46,15 @@ jobs:
     env:
       IMAGE_DIRECTORY: ${{ inputs.native_image && '.cache/studio-runtime-image' || '.cache/runtime-image' }}
     steps:
+      - name: Capturas de diagnóstico não substituem a matriz de qualificação
+        env:
+          QUALIFICATION: ${{ inputs.qualification }}
+          CAPTURE_DIAGNOSTIC: ${{ inputs.capture_diagnostic }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          assert(!(process.env.QUALIFICATION==='true'&&process.env.CAPTURE_DIAGNOSTIC==='true'))
+          JS
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
@@ -73,6 +86,7 @@ jobs:
         env:
           SCENARIO: ${{ matrix.scenario }}
           NATIVE_IMAGE: ${{ inputs.native_image }}
+          STUDIO_CAPTURE_DIAGNOSTIC: ${{ inputs.capture_diagnostic }}
         run: |
           export STUDIO_PERFORMANCE_IMAGE="$(cat "$IMAGE_DIRECTORY/image-id.txt")"
           if [ "$NATIVE_IMAGE" = true ]; then

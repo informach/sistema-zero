@@ -142,6 +142,7 @@ jobs:
             assert.equal(samples.length,count)
             for(const [index,sample] of samples.entries()){
               assert(sample.image===image&&sample.scenario===scenario&&sample.sample===index&&sample.policy==='candidate')
+              assert(sample.phase==='candidate-only'&&sample.captureDiagnostic!==true,'Diagnostic capture is not image qualification')
               assert(Array.isArray(sample.verdicts)&&sample.verdicts.length===5)
             }
           }

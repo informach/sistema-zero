@@ -23,7 +23,8 @@ const prepare = Bun.spawn(
 )
 assert.equal(await prepare.exited, 0)
 const options = JSON.parse(await readFile(resolve(directory, 'check-options.json'), 'utf8'))
-options.screenshots = false
+const captureDiagnostic = process.env.STUDIO_CAPTURE_DIAGNOSTIC === 'true'
+options.screenshots = captureDiagnostic
 await writeFile(resolve(directory, 'check-options.json'), JSON.stringify(options))
 const expected = (id: string) =>
   scenario === 'sem-movimento'
@@ -130,7 +131,11 @@ for (let sample = 0; sample < count; sample++) {
     assert.equal(output.observations.length, options.objectives.length)
     await writeFile(
       resolve(root, `.cache/runtime-performance/${scenario}-${sample}-${policy}-execution.json`),
-      JSON.stringify({ scenario, sample, policy, image: activeImage, output, timings }, null, 2),
+      JSON.stringify(
+        { scenario, sample, policy, image: activeImage, captureDiagnostic, output, timings },
+        null,
+        2,
+      ),
     )
     assert(
       output.observations.every(
@@ -154,7 +159,8 @@ for (let sample = 0; sample < count; sample++) {
       sample,
       image: activeImage,
       policy,
-      phase: paired ? 'paired' : 'candidate-only',
+      phase: captureDiagnostic ? 'capture-diagnostic' : paired ? 'paired' : 'candidate-only',
+      captureDiagnostic,
       pairOrder: runs.map(([name]) => name),
       elapsedMs: Math.round(performance.now() - started),
       memoryPeakBytes,
