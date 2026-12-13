@@ -13,6 +13,7 @@ run exactly as in the desktop library. Only the edges that touch the browser are
 A project with its own ``pygame.py`` (or ``pygame/``) keeps it: nothing here is installed then.
 """
 from collections import deque
+from functools import wraps
 
 from pgzero import _sz
 
@@ -48,37 +49,33 @@ _repeating = {}
 _timers = {}
 _last_exchange = 0
 _scancodes = {}
-# Objectives that watch a sprite move: the live pygame sprites, sent with each frame.
-_tracked = None
-# Sprites that have been in a group: once in none (kill, remove), they left the game.
-_grouped = None
+# Only SDK group draws to the actual display provide object/rectangle provenance.
+# Retain pending and presented objects so their Python ids cannot be reused by a
+# different sprite while the host still shows the corresponding frame.
+_pending_draws = None
+_presented_draws = None
 MAX_TRACKED_SPRITES = 2048
 
 
 def install(mission=False):
     """Patch the imported pygame-ce package; called once, before the learner program runs."""
-    global pygame, _tracked, _grouped
+    global pygame, _pending_draws, _presented_draws
     import pygame as module
     pygame = module
     if mission:
-        import weakref
-        _tracked = weakref.WeakSet()
-        _grouped = weakref.WeakSet()
-        sprite_class = pygame.sprite.Sprite
-        original_init = sprite_class.__init__
-        original_add_internal = sprite_class.add_internal
-
-        def tracked_init(self, *groups):
-            original_init(self, *groups)
-            if len(_tracked) < MAX_TRACKED_SPRITES:
-                _remember(_tracked, self)
-
-        def tracked_add_internal(self, group):
-            original_add_internal(self, group)
-            _remember(_grouped, self)
-
-        sprite_class.__init__ = tracked_init
-        sprite_class.add_internal = tracked_add_internal
+        _pending_draws = {}
+        _presented_draws = {}
+        sprite = pygame.sprite
+        # These SDK methods draw every member. LayeredDirty and custom sprites()
+        # do not inherit an observation promise from a similarly shaped dict.
+        members = (sprite.AbstractGroup.sprites, sprite.GroupSingle.sprites,
+                   sprite.LayeredUpdates.sprites)
+        groups = (sprite.AbstractGroup, sprite.Group, sprite.GroupSingle,
+                  sprite.RenderUpdates, sprite.OrderedUpdates, sprite.LayeredUpdates,
+                  sprite.RenderPlain, sprite.RenderClear)
+        for owner in (sprite.AbstractGroup, sprite.RenderUpdates, sprite.LayeredUpdates):
+            owner.draw = _observe_group_draw(owner.draw, members, groups,
+                                             pygame.display.get_surface, pygame.Rect)
     display, event, key, mouse, time = (pygame.display, pygame.event, pygame.key, pygame.mouse,
                                         pygame.time)
     for owner, names in ((pygame, ('init', 'quit')),
@@ -133,11 +130,42 @@ def install(mission=False):
     mixer.install(pygame)
 
 
-def _remember(sprites, sprite):
-    try:
-        sprites.add(sprite)
-    except TypeError:
-        pass  # a class that defines __eq__ without __hash__: it cannot be observed
+def _observe_group_draw(draw, member_methods, group_types, display_surface, rect_type):
+    @wraps(draw)
+    def observed(group, surface, *args, **kwargs):
+        group_type = type(group)
+        track = (any(group_type is known for known in group_types)
+                 and 'sprites' not in vars(group)
+                 and group_type.sprites in member_methods
+                 and type(group.spritedict) is dict
+                 and surface is display_surface())
+        members = group_type.sprites(group) if track else ()
+        if len(members) > MAX_TRACKED_SPRITES:
+            raise RuntimeError('Muitos sprites gráficos para observar.')
+        result = draw(group, surface, *args, **kwargs)
+        if track:
+            if len(group.spritedict) > MAX_TRACKED_SPRITES:
+                raise RuntimeError('Muitos sprites gráficos para observar.')
+            identities = {id(sprite) for sprite in members}
+            # Iterating the native dict does not call Sprite.__hash__/__eq__
+            # again, unlike a second lookup by the learner's sprite object.
+            for sprite, rect in group.spritedict.items():
+                identity = id(sprite)
+                if identity not in identities:
+                    continue
+                # This is the clipped rectangle returned by SDL's real blit,
+                # not another read of sprite.rect (which could have a getter).
+                if type(rect) is not rect_type or rect.width <= 0 or rect.height <= 0:
+                    continue
+                if identity not in _pending_draws and len(_pending_draws) >= MAX_TRACKED_SPRITES:
+                    raise RuntimeError('Muitos sprites gráficos para observar.')
+                center = tuple(float(value) for value in rect.center)
+                previous = _pending_draws.get(identity)
+                if previous is not None and previous[1] != center:
+                    center = None  # Two actual positions for this object: no unique pose.
+                _pending_draws[identity] = (sprite, center)
+        return result
+    return observed
 
 
 def _scancode_table():
@@ -191,7 +219,10 @@ def set_mode(size=(0, 0), flags=0, depth=0, display=0, vsync=0):
     # SDL draw a bigger window than the game's surface; FULLSCREEN and RESIZABLE do not exist here.
     flags &= ~(getattr(pygame, 'FULLSCREEN', 0) | getattr(pygame, 'RESIZABLE', 0)
                | getattr(pygame, 'SCALED', 0))
-    return _original['pygame.display.set_mode']((width, height), flags, depth, display, vsync)
+    surface = _original['pygame.display.set_mode']((width, height), flags, depth, display, vsync)
+    if _pending_draws is not None:
+        _pending_draws.clear()
+    return surface
 
 
 def set_caption(title, icontitle=None):
@@ -217,6 +248,7 @@ def update(*rectangles):
 
 
 def _present(sdl_flip):
+    global _pending_draws, _presented_draws
     screen = pygame.display.get_surface()
     if screen is None:
         sdl_flip()  # raises pygame's own error (no video mode)
@@ -232,29 +264,23 @@ def _present(sdl_flip):
     _sz.frame.record(_sz.OP_PIXELS, width, height)
     hide = not _mouse_visible or _cursor is not None and _cursor.type == 'color'
     # A batch with a record is a new frame (keep=False): the PIXELS record covers the whole screen.
-    reply = _sz.present(width, height, _title, cursor=not hide, actors=_sprite_poses())
+    poses = _sprite_poses()
+    if _pending_draws is not None:
+        _presented_draws, _pending_draws = _pending_draws, {}
+    reply = _sz.present(width, height, _title, cursor=not hide, actors=poses)
     _receive(reply)
 
 
 def _sprite_poses():
-    """(id, x, y) of the centre of every sprite in play, for objectives (None without them).
+    """Unique display-group draw rectangles queued for the next actual paint.
 
-    In play: in a group, or never in one (a player drawn with blit, without a Group). A sprite
-    that left every group it was in (kill, remove) is out.
+    This does not infer drawing from a sprite's live rect, group membership,
+    an offscreen surface or an unobserved direct Surface.blit call.
     """
-    if _tracked is None:
+    if _pending_draws is None:
         return None
-    poses = []
-    for sprite in list(_tracked):
-        rect = getattr(sprite, 'rect', None)
-        if rect is None or sprite in _grouped and not sprite.alive():
-            continue
-        try:
-            x, y = rect.center
-        except (TypeError, ValueError, AttributeError):
-            continue
-        poses.append((id(sprite), float(x), float(y)))
-    return poses
+    return [(identity, *center) for identity, (_, center) in _pending_draws.items()
+            if center is not None]
 
 
 def _wait_frame():

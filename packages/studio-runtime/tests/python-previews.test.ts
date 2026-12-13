@@ -233,6 +233,36 @@ test('preview streams exact project bytes, commits last, shares runtime and keep
   expect(await validation.text()).toBe(canonicalJson(f.report))
 })
 
+test('the preview launcher declares its own embedder policy; inert files keep theirs', async () => {
+  // The Pro candidate preview mounts this cross-origin launcher under the COEP of /estudio/pro.
+  // Firefox has no `credentialless` iframe and embeds it only if the document declares COEP.
+  const f = await fixture()
+  const ref = await storePythonPreview(f.options)
+  for (const method of ['GET', 'HEAD']) {
+    const launcher = await servePythonPreview(new Request(ref.url, { method }), f.serving)
+    expect(launcher.status).toBe(200)
+    expect(launcher.headers.get('Content-Type')).toBe('text/html; charset=utf-8')
+    expect(launcher.headers.get('Cross-Origin-Embedder-Policy')).toBe('require-corp')
+    expect(launcher.headers.get('Cross-Origin-Resource-Policy')).toBe('cross-origin')
+    await launcher.body?.cancel()
+  }
+  for (const [path, type] of [
+    ['player.css', 'text/css; charset=utf-8'],
+    ['payload.json', 'application/json; charset=utf-8'],
+    ['validation.json', 'application/json; charset=utf-8'],
+    ['project/main.py', 'application/octet-stream'],
+  ] as const) {
+    const response = await servePythonPreview(new Request(new URL(path, ref.url)), f.serving)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('Content-Type')).toBe(type)
+    expect(response.headers.get('Cross-Origin-Resource-Policy')).toBe('cross-origin')
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://app.example')
+    // Only documents consult COEP; these load from the launcher's own origin.
+    expect(response.headers.get('Cross-Origin-Embedder-Policy')).toBeNull()
+    await response.body?.cancel()
+  }
+})
+
 test('preview refuses stale scope, missing marker, tampered bytes/checksums and path aliases', async () => {
   const f = await fixture()
   const ref = await storePythonPreview(f.options)

@@ -22,6 +22,14 @@ import { HTML_BLOCKS } from './blocks/html'
 import { SOM_BLOCKS } from './blocks/som'
 import { SVG_BLOCKS } from './blocks/svg'
 import type { BlockDefinition, BlockPlacement } from './blocks/types'
+import { GROUP_DECL_BLOCKS, SPRITE_DECL_BLOCKS } from './fields/declaringBlocks'
+import {
+  FUNCTION_DECL_BLOCKS,
+  G3D_WORLD_DECL_BLOCKS,
+  GROUP3D_DECL_BLOCKS,
+  OBJECT3D_DECL_BLOCKS,
+  VARIABLE_DECL_BLOCKS,
+} from './fields/symbolBindingContracts'
 import { palettePathOf } from './paletteMap'
 import { PROGRAMMING_CATALOG_GROUPS } from './programmingContract'
 import { PROJECT_AREA_BY_FRAME } from './projectAreas'
@@ -55,6 +63,8 @@ export interface ServerBlockCatalogEntry extends BlockCatalogEntry {
     numeric: boolean
     /** A free text field, not a dropdown, color, picker or value socket. */
     textual?: boolean
+    /** A code binding, as declared by the block's picker; literals/assets are excluded. */
+    identifierKind?: 'variable' | 'function'
     options?: [string, string][]
     min?: number
     max?: number
@@ -64,6 +74,7 @@ export interface ServerBlockCatalogEntry extends BlockCatalogEntry {
   contract: ReturnType<typeof inferBlockContract>
   connections: {
     previous?: string[] | null
+    next?: string[] | null
     output?: string[] | null
     children: { name: string; kind: 'statement' | 'value'; checks: string[] | null }[]
   }
@@ -285,6 +296,8 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
               block.previousStatement === undefined
                 ? undefined
                 : connectionChecks(block.previousStatement),
+            next:
+              block.nextStatement === undefined ? undefined : connectionChecks(block.nextStatement),
             output: block.output === undefined ? undefined : connectionChecks(block.output),
             children: args.flatMap((arg) => {
               if (
@@ -371,6 +384,7 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
                 label: labels[arg.name] ?? `Valor ${index + 1}`,
                 kind: input ? ('inputs' as const) : ('fields' as const),
                 numeric: data.type === 'field_number' || data.check === 'Number',
+                identifierKind: identifierKindOf(block.type, arg.name, data),
                 textual:
                   data.type === 'field_input' ||
                   data.type === 'field_model_clip_picker' ||
@@ -388,6 +402,47 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
         }
       }),
 )
+
+function identifierKindOf(
+  blockType: string,
+  name: string,
+  data: Record<string, unknown>,
+): 'variable' | 'function' | undefined {
+  if (data.identifierKind === 'variable' || data.identifierKind === 'function')
+    return data.identifierKind
+  if (data.type === 'field_sprite_picker') return 'variable'
+  if (data.type === 'field_name_picker') {
+    if (data.kind === 'function' || data.kind === 'optional-function') return 'function'
+    if (
+      data.kind === undefined ||
+      [
+        'variable',
+        'mutable-variable',
+        'group',
+        'g3d-object',
+        'g3d-world',
+        'object3d',
+        'scene3d',
+        'group3d',
+      ].includes(String(data.kind))
+    )
+      return 'variable'
+  }
+  if (
+    SPRITE_DECL_BLOCKS[blockType] &&
+    name === (SPRITE_DECL_BLOCKS[blockType]?.nameField ?? 'NAME')
+  )
+    return 'variable'
+  if (GROUP_DECL_BLOCKS[blockType]?.includes(name)) return 'variable'
+  if (FUNCTION_DECL_BLOCKS[blockType]?.includes(name)) return 'function'
+  if (
+    [VARIABLE_DECL_BLOCKS, G3D_WORLD_DECL_BLOCKS, OBJECT3D_DECL_BLOCKS, GROUP3D_DECL_BLOCKS].some(
+      (registry) => registry[blockType]?.includes(name),
+    )
+  )
+    return 'variable'
+  return undefined
+}
 
 function connectionChecks(value: unknown): string[] | null {
   return typeof value === 'string'

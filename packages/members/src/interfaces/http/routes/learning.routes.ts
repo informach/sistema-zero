@@ -4,7 +4,9 @@ import {
   SectionPythonProjectTestRequestSchema,
 } from '@sistemazero/core/learning'
 import { PALETTES, readPalette } from '@sistemazero/core/palette'
+import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { StudioAuthoringRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'
+import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { Elysia, t } from 'elysia'
 import type { GalleryDeliveryService } from '../../../application/learning/gallery-delivery.service'
 import type { LearningService } from '../../../application/learning/learning.service'
@@ -14,6 +16,7 @@ import type { PintaLessonModelAuthoringService } from '../../../application/lear
 import type { PintaLessonModelReadService } from '../../../application/learning/pinta-lesson-model-read.service'
 import type { ProfilePreferencesService } from '../../../application/profile-preferences/profile-preferences.service'
 import type { AuthorizeAuthoringRuntimeService } from '../../../application/studio/authorize-authoring-runtime.service'
+import { captureAuthoringPythonObjectiveReferences } from '../../../application/studio/python-authoring-objective-references'
 import type { LessonDraftRepository } from '../../../domain/ports/lesson-draft-repository.port'
 import {
   assertInternalCaller,
@@ -177,21 +180,47 @@ export function learningRoutes(deps: LearningRoutesDeps) {
           .onBeforeHandle(({ headers }) => requireAdmin(headers, deps.requireAdminEnabled))
           .post(
             '/python-project-checks/test',
-            ({ headers, body, request, set }) => {
+            async ({ headers, body, request, set }) => {
               set.headers['cache-control'] = 'private, no-store'
               const currentActor = {
                 ...actor(headers),
                 readOnly: Boolean(headers['x-auth-impersonator-id']?.trim()),
               }
+              const context = structuredClone(body.context)
+              if (context.blockId === null)
+                throw new ValidationError('Salve a parte e seu espaço de Estúdio antes de testar.')
+              const subject = studioRuntimeSubject(StudioProjectDocumentSchema.parse(body.project))
+              const references = await captureAuthoringPythonObjectiveReferences({
+                userId: currentActor.userId,
+                accountId: currentActor.accountId,
+                reader: deps.drafts,
+                scope: {
+                  lessonId: context.lessonId,
+                  blockId: context.blockId,
+                  sectionId: body.sectionId,
+                  draftRevision: context.draftRevision,
+                },
+                signal: request.signal,
+                async assertContext(signal) {
+                  signal.throwIfAborted()
+                  await deps.authorizeStudioRuntime.authorizeContext(currentActor, {
+                    context,
+                    subject,
+                    operation: 'execute',
+                  })
+                  signal.throwIfAborted()
+                },
+              })
               return deps.learning.sections.testPythonObjectives({
                 ...body,
+                references,
                 userId: currentActor.userId,
                 accountId: currentActor.accountId,
                 signal: request.signal,
                 async authorize(signal, subject) {
                   signal.throwIfAborted()
                   const result = await deps.authorizeStudioRuntime.authorizeContext(currentActor, {
-                    context: body.context,
+                    context,
                     subject,
                     operation: 'execute',
                   })
@@ -327,6 +356,9 @@ export function learningRoutes(deps: LearningRoutesDeps) {
                 ...(body.initialProject === undefined
                   ? {}
                   : { initialProject: body.initialProject }),
+                ...(body.referenceProjects === undefined
+                  ? {}
+                  : { referenceProjects: body.referenceProjects }),
                 requester: `admin-${resolveUserId(headers)}`,
               })
             },

@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import test from 'node:test'
+import { pythonReleaseConfigurationTransition } from './runtime-python-release-config.mjs'
+
+const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
+function fixture() {
+  const old = {
+    version: 1,
+    parentOrigins: ['https://kids.test'],
+    deployments: [
+      {
+        status: 'retired',
+        deployment: { release: { profileId: 'python-browser', manifestSha256: '0'.repeat(64) } },
+      },
+      {
+        status: 'active',
+        deployment: { release: { profileId: 'python-browser', manifestSha256: 'a'.repeat(64) } },
+      },
+    ],
+  }
+  const current = structuredClone(old)
+  current.deployments[1].status = 'retired'
+  current.deployments.push({
+    status: 'active',
+    deployment: {
+      release: {
+        profileId: 'python-browser',
+        releaseId: '2026-12-12-objectives-1',
+        manifestSha256: 'b'.repeat(64),
+        manifest: {
+          programmingLanguage: 'python',
+          capabilities: ['edit', 'execute', 'export-source'],
+          python: {
+            features: [
+              'python-source-analysis-batch-v1',
+              'python-scoped-evidence-v2',
+              'python-public-namespace-v1',
+              'python-bound-member-evidence-v1',
+              'python-project-module-probes-v1',
+            ],
+          },
+        },
+      },
+    },
+  })
+  const marker = {
+    version: 1,
+    runtimeManifestSha256: 'b'.repeat(64),
+    distributionSha256: 'c'.repeat(64),
+  }
+  return { old, current, marker }
+}
+function prove(f, environment = 'production', alreadyActive = false) {
+  const beforeBytes = Buffer.from(JSON.stringify(f.old))
+  const afterBytes = Buffer.from(JSON.stringify(f.current))
+  const markerBytes = Buffer.from(JSON.stringify(f.marker))
+  const descriptor = {
+    version: 1,
+    environment: 'production',
+    beforeSha256: hash(beforeBytes),
+    afterSha256: hash(afterBytes),
+    runtimeManifestSha256: 'b'.repeat(64),
+    distributionSha256: 'c'.repeat(64),
+    markerSha256: hash(markerBytes),
+    previousRuntimeSha256: 'a'.repeat(64),
+  }
+  const desired = {
+    OTHER_SETTING: 'https://reviewed.test',
+    STUDIO_PYTHON_DISTRIBUTIONS_SHA256: descriptor.afterSha256,
+  }
+  const bindings = Object.entries({
+    ...desired,
+    STUDIO_PYTHON_DISTRIBUTIONS_SHA256: alreadyActive
+      ? descriptor.afterSha256
+      : descriptor.beforeSha256,
+  }).map(([name, text]) => ({ type: 'plain_text', name, text }))
+  bindings.push({ type: 'secret_text', name: 'INTERNAL_TOKEN' })
+  return pythonReleaseConfigurationTransition(
+    bindings,
+    desired,
+    descriptor,
+    beforeBytes,
+    afterBytes,
+    markerBytes,
+    environment,
+  )
+}
+
+test('promotes one SDK while retaining historical bytes and supports the already-active case', () => {
+  const changes = prove(fixture())
+  assert.deepEqual(Object.keys(changes), ['STUDIO_PYTHON_DISTRIBUTIONS_SHA256'])
+  assert.notEqual(
+    changes.STUDIO_PYTHON_DISTRIBUTIONS_SHA256.before,
+    changes.STUDIO_PYTHON_DISTRIBUTIONS_SHA256.after,
+  )
+  assert.deepEqual(prove(fixture(), 'production', true), {})
+})
+
+test('refuses changing old source identity, parents, history, capabilities or incomplete SDKs', () => {
+  for (const mutate of [
+    (f) => (f.current.deployments[0].status = 'active'),
+    (f) => (f.current.deployments[1].deployment.release.manifestSha256 = 'd'.repeat(64)),
+    (f) => (f.current.deployments[1].status = 'active'),
+    (f) => f.current.deployments.splice(0, 1),
+    (f) => f.current.parentOrigins.push('https://unknown.test'),
+    (f) => (f.current.deployments[2].deployment.release.profileId = 'other'),
+    (f) => f.current.deployments[2].deployment.release.manifest.capabilities.pop(),
+    (f) => f.current.deployments[2].deployment.release.manifest.python.features.pop(),
+    (f) => (f.marker.distributionSha256 = 'd'.repeat(64)),
+  ]) {
+    const f = fixture()
+    mutate(f)
+    assert.throws(() => prove(f))
+  }
+  assert.throws(() => prove(fixture(), 'staging'))
+})

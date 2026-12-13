@@ -137,6 +137,8 @@ import { AuthorizePublicRuntimeService } from './application/studio/authorize-pu
 import { AuthorizePythonAnalysisService } from './application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from './application/studio/free-studio-access.service'
 import { OpenLessonStudioService } from './application/studio/open-lesson-studio.service'
+import { PythonObjectiveNamespaceService } from './application/studio/python-objective-namespace.service'
+import { PythonObjectiveSourceAnalysisService } from './application/studio/python-objective-source-analysis.service'
 import { PythonProjectCheckerService } from './application/studio/python-project-checker.service'
 import { StudioStudentTestsService } from './application/studio/studio-student-tests.service'
 import { StudioPythonBuilderPolicy } from './application/studio-pro/python-builder-policy'
@@ -217,6 +219,7 @@ import {
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
+import { DrizzleLessonObjectiveReferenceReader } from './infrastructure/persistence/drizzle/lesson-objective-reference.reader'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
 import { DrizzleLiveCourseRepository } from './infrastructure/persistence/drizzle/live-course.repository'
@@ -938,11 +941,31 @@ export async function createApplication(env: Env): Promise<Application> {
   const creationsRepo = new DrizzleCreationsRepository(db)
   const awardGamification = new AwardGamificationService(gamificationRepo, clock, logger)
   const studioBindings = new DrizzleStudioLessonBindingRepository(db)
+  const pythonCleanupFailed = () => logger.warn('studio.python_activity.cleanup_failed')
+  const pythonNamespace =
+    env.STUDIO_PYTHON_RUNTIME_URL &&
+    env.STUDIO_PYTHON_RUNTIME_TOKEN &&
+    studioRuntimePolicy &&
+    studioAuthoringPolicy
+      ? new PythonObjectiveNamespaceService({
+          sourceAnalysis: new PythonObjectiveSourceAnalysisService({
+            runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
+            runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
+            policy: studioRuntimePolicy,
+            authoring: studioAuthoringPolicy,
+            cleanupFailed: pythonCleanupFailed,
+          }),
+          runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
+          runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
+          cleanupFailed: pythonCleanupFailed,
+        })
+      : undefined
   const pythonProjectChecker = new PythonProjectCheckerService({
     runtimeUrl: env.STUDIO_PYTHON_RUNTIME_URL,
     runtimeToken: env.STUDIO_PYTHON_RUNTIME_TOKEN,
     policy: studioRuntimePolicy,
-    cleanupFailed: () => logger.warn('studio.python_activity.cleanup_failed'),
+    namespace: pythonNamespace,
+    cleanupFailed: pythonCleanupFailed,
   })
   const sectionProgression = new SectionProgressionService(
     learningRepository,
@@ -958,6 +981,7 @@ export async function createApplication(env: Env): Promise<Application> {
     projectExecutor,
     async (courseId) => (await courses.findCourseById(courseId))?.audience ?? 'kids',
     { checker: pythonProjectChecker, bindings: studioBindings, live: liveWorkspace },
+    new DrizzleLessonObjectiveReferenceReader(db),
   )
   const learning = new LearningService(
     learningRepository,

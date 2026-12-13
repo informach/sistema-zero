@@ -1,5 +1,5 @@
 import type { SectionJavaScriptProjectCheck } from '@sistemazero/core/learning'
-import { kitStateFields } from '@sistemazero/studio/server-project-checks'
+import { kitStateFields } from '@sistemazero/studio/project-check-model'
 
 /**
  * Modelos de objetivo (etapa 4 dos objetivos do Estúdio, 18/10/2026): pontos de partida que a

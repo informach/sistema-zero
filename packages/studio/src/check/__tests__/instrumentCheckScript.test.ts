@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { instrumentCheckScript } from '../instrumentCheckScript'
+import { buildCheckScopeBootstrap } from '../checkScopeBootstrap'
+import { checkScriptNames, instrumentCheckScript } from '../instrumentCheckScript'
 
 const SCOPE = '__sz0123456789abcdef01234567'
 
@@ -8,7 +9,12 @@ function run(source: string, globals: Record<string, unknown> = {}) {
   const realm: Record<string, unknown> = { ...globals }
   realm.globalThis = realm
   const code = instrumentCheckScript(source, SCOPE)
-  new Function('globalThis', ...Object.keys(globals), code)(realm, ...Object.values(globals))
+  new Function('globalThis', buildCheckScopeBootstrap(SCOPE))(realm)
+  new Function('globalThis', SCOPE, ...Object.keys(globals), code)(
+    realm,
+    realm[SCOPE],
+    ...Object.values(globals),
+  )
   // Lido na hora da pergunta: o leitor da partida só nasce quando a partida roda.
   return {
     get: (name: string) =>
@@ -17,6 +23,26 @@ function run(source: string, globals: Record<string, unknown> = {}) {
 }
 
 describe('o leitor de variáveis do teste', () => {
+  test('observa os identificadores Unicode que o gerador preserva, sem confundir suas grafias', () => {
+    const source =
+      'let pontuação = 3; let pontuação = 7; function calcularÁrea(lado) { return lado * lado }'
+    const reader = run(source)
+    expect(reader.get('pontuação')).toEqual({ v: 3 })
+    expect(reader.get('pontuação')).toEqual({ v: 7 })
+    const fn = reader.get('calcularÁrea')?.v
+    expect(typeof fn).toBe('function')
+    if (typeof fn !== 'function') throw Error('A função da criança precisa ser observável.')
+    expect(fn(4)).toBe(16)
+    expect(checkScriptNames(source)).toEqual(['pontuação', 'pontuação', 'calcularÁrea'])
+  })
+
+  test('reiniciar conserva a variável acentuada da partida atual, sem vazar a anterior', () => {
+    const reader = run(
+      'let rodadas = 0; function __szProjectRun() { rodadas++; let pontuação = rodadas } __szProjectRun(); __szProjectRun()',
+    )
+    expect(reader.get('pontuação')).toEqual({ v: 2 })
+  })
+
   test('lê variáveis, objetos e funções do topo do arquivo', () => {
     const reader = run(
       'let pontos = 3\nconst heroi = { x: 10 }\nfunction dobro(n) { return n * 2 }',
@@ -44,7 +70,8 @@ describe('o leitor de variáveis do teste', () => {
     const realm: Record<string, unknown> = {}
     realm.globalThis = realm
     const code = instrumentCheckScript('let pontos = 1', SCOPE)
-    new Function('globalThis', code)(realm)
+    new Function('globalThis', buildCheckScopeBootstrap(SCOPE))(realm)
+    new Function('globalThis', SCOPE, code)(realm, realm[SCOPE])
     const leitor = realm[SCOPE] as { get: unknown }
     // O arquivo de teste é módulo (modo estrito): a escrita recusada LANÇA.
     expect(() => {
@@ -102,7 +129,11 @@ describe('o leitor de variáveis do teste', () => {
   test('o leitor fica fora da vista do jogo (não enumerável) e não pode ser trocado', () => {
     const realm: Record<string, unknown> = {}
     realm.globalThis = realm
-    new Function('globalThis', instrumentCheckScript('let a = 1', SCOPE))(realm)
+    new Function('globalThis', buildCheckScopeBootstrap(SCOPE))(realm)
+    new Function('globalThis', SCOPE, instrumentCheckScript('let a = 1', SCOPE))(
+      realm,
+      realm[SCOPE],
+    )
     expect(Object.keys(realm)).not.toContain(SCOPE)
     expect(() => {
       ;(realm as Record<string, unknown>)[SCOPE] = 1
@@ -126,4 +157,29 @@ describe('o leitor de variáveis do teste', () => {
   test('recusa um nome de escopo que não é o sorteado', () => {
     expect(() => instrumentCheckScript('let a = 1', 'window')).toThrow()
   })
+})
+
+test('observes var bindings hoisted from blocks without exposing block let or function locals', () => {
+  const source =
+    'function __szProjectRun() { if (true) { var pontos = 3; let segredo = 9 } function local() { var escondido = 4 } } __szProjectRun()'
+  const reader = run(source)
+  expect(reader.get('pontos')).toEqual({ v: 3 })
+  expect(reader.get('segredo')).toBeNull()
+  expect(reader.get('escondido')).toBeNull()
+  expect(checkScriptNames(source)).toEqual(['pontos', 'local'])
+})
+
+test('learner bindings named Object and Array do not shadow the observer intrinsics', () => {
+  const reader = run('let Object = 5; const Array = 2; let total = Object + Array;')
+  expect(reader.get('Object')).toEqual({ v: 5 })
+  expect(reader.get('Array')).toEqual({ v: 2 })
+  expect(reader.get('total')).toEqual({ v: 7 })
+})
+
+test('a run binding named globalThis does not shadow the observer realm', () => {
+  const reader = run(
+    'function __szProjectRun() {let globalThis = 9; let Object = 2} __szProjectRun()',
+  )
+  expect(reader.get('globalThis')).toEqual({ v: 9 })
+  expect(reader.get('Object')).toEqual({ v: 2 })
 })

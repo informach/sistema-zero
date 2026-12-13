@@ -22,6 +22,8 @@ export type StatementContext =
   | 'derived-constructor-body'
   | 'derived-method-body'
   | 'class-member'
+  /** Recognized placement metadata does not install or expose an extension. */
+  | 'multiplayer-rule'
   | 'draw-world'
   | 'draw-hud'
   | 'map-draw'

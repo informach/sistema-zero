@@ -4,9 +4,18 @@ export { PythonProjectExecutionReportSchema } from '../../core/src/learning/pyth
 export {
   PYTHON_MISSION_LIMITS,
   PythonProjectExecutionRequestSchema,
+  pythonMissionCanonicalType,
   pythonMissionRecipe,
   verifyPythonMissionRequest,
 } from '../../core/src/studio/python-mission-execution'
+export {
+  readStudioPythonMissionFrameObservation,
+  verifyStudioPythonMissionObservation,
+} from '../../core/src/studio/python-mission-observation'
+export {
+  normalizePythonMissionSelection,
+  pythonMissionUsesSelection,
+} from '../../core/src/studio/python-mission-selection'
 export { studioPythonPlayerPage } from '../../core/src/studio/python-player-page'
 export {
   STUDIO_PYTHON_PLAYTEST_LIMITS,

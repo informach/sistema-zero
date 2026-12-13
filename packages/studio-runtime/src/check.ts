@@ -3,6 +3,7 @@ import {
   type ExecutionObservation,
   isExecutionObjectiveList,
   judgeExecutionObservation,
+  observedExecutionValue,
   type ProjectCheckResponse,
 } from '@sistemazero/core/learning'
 import { studioProTemplate } from '@sistemazero/core/studio'
@@ -211,14 +212,15 @@ export function judgeCheck(
   observations: readonly ExecutionObservation[],
 ): Extract<ProjectCheckResponse, { ok: true }>['results'] {
   return objectives.map((objective) => {
-    const verdict = judgeExecutionObservation(
-      objective.rule,
-      observations.find((observation) => observation.id === objective.id),
-    )
+    const observation = observations.find((item) => item.id === objective.id)
+    const verdict = judgeExecutionObservation(objective.rule, observation)
+    // O que o jogo mostrou no fim, para a coluna "Aconteceu" do Construtor (nunca o esperado).
+    const observado = observedExecutionValue(objective.rule, observation)
     return {
       id: objective.id,
       passed: verdict.passed,
       ...(verdict.detail ? { detail: verdict.detail } : {}),
+      ...(observado !== undefined ? { observado } : {}),
     }
   })
 }

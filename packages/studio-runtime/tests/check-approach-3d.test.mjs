@@ -11,6 +11,78 @@ const floor = [
   { minX: 4, maxX: 6.1, minZ: -0.5, maxZ: 1.7 },
 ]
 const actor = { x: -6.5, y: 0.8, z: 0.75, hw: 0.4, hh: 0.8, hd: 0.35 }
+test('contato real encerra a última perna sem oscilar até o prazo com leituras lentas', async () => {
+  let now = 0,
+    x = -7,
+    held = null,
+    downs = 0
+  const clock = spyOn(Date, 'now').mockImplementation(() => now)
+  const advance = (ms) => {
+    if (held === 'ArrowRight') x += (4 * ms) / 1000
+    if (held === 'ArrowLeft') x -= (4 * ms) / 1000
+    now += ms
+  }
+  const page = {
+    keyboard: {
+      down: async (key) => {
+        advance(250)
+        held = key
+        downs++
+      },
+      up: async () => {
+        advance(250)
+        held = null
+      },
+    },
+    waitForTimeout: async (ms) => advance(ms),
+  }
+  const boxes = {
+    personagem: { x: -7, y: 0.8, z: 1 },
+    flor: { x: 5, y: 0.8, z: 1 },
+    regador: { x: -2, y: 0.8, z: -2 },
+  }
+  const values = Object.fromEntries(
+    Object.entries(boxes).flatMap(([path, position]) => [
+      ...Object.entries(position).map(([axis, value]) => [`${path}.position.${axis}`, value]),
+      ...['hw', 'hh', 'hd'].map((axis) => [`${path}.userData.sz.${axis}`, 0.5]),
+    ]),
+  )
+  const read = async (paths) => {
+    const snapshot = {
+      ...values,
+      'personagem.position.x': x,
+      'personagem._szWorld._frameNo': Math.floor(now / 250),
+    }
+    const result = paths.map((path) => ({
+      found: Object.hasOwn(snapshot, path),
+      value: { format: 'sz-observed-v1', value: [0, snapshot[path]] },
+    }))
+    // A observação é de um quadro anterior; o jogo continua andando até soltar a seta.
+    advance(250)
+    return result
+  }
+  try {
+    await approachObject3d(
+      page,
+      {
+        actorPath: 'personagem',
+        targetPath: 'flor',
+        avoidPaths: ['regador'],
+        walkable: [{ minX: -9, maxX: 9, minZ: -4, maxZ: 4 }],
+        timeoutMs: 5500,
+      },
+      read,
+    )
+    expect(1 - Math.abs(x - 5)).toBeGreaterThanOrEqual(0.1)
+    expect(x).toBeLessThan(5)
+    expect(held).toBeNull()
+    expect(downs).toBeLessThanOrEqual(3)
+    // Quatro leituras iniciais precedem o orçamento de navegação original.
+    expect(now).toBeLessThan(1000 + 5500)
+  } finally {
+    clock.mockRestore()
+  }
+})
 test('3D route follows the bridge and the actual position; height cannot be faked by the image', () => {
   const farol = { x: 5.2, y: 2, z: 0.1, hw: 0.6, hh: 2, hd: 0.6 }
   const key = { x: -3, y: 1, z: -2, hw: 0.5, hh: 0.5, hd: 0.3 }

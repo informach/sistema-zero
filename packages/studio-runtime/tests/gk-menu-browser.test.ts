@@ -93,6 +93,7 @@ nativeTest(
             html: '<!doctype html><html><head></head><body></body></html>',
             css: '',
             js: instrumentCheckScript(cenario.script, scope),
+            checkScope: scope,
             extensionScripts: [gameKitRuntime],
             runtimeInspection: true,
             assets: {},

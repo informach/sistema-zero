@@ -170,6 +170,7 @@ import {
 import { InMemoryKidsJourneySnapshots } from './fakes/kids-journey-in-memory'
 import { InMemoryLearningRepository } from './fakes/learning-in-memory'
 import { InMemoryLessonDraftRepository } from './fakes/lesson-draft-in-memory'
+import { InMemoryLessonObjectiveReferenceReader } from './fakes/lesson-objective-reference-reader'
 import { InMemoryLiveLessonAccess } from './fakes/live-lesson-access-in-memory'
 import { InMemoryStudioLessonBindingRepository } from './fakes/studio-lesson-binding-in-memory'
 import { InMemoryToolUsageRepository } from './fakes/tool-usage-in-memory'
@@ -454,6 +455,7 @@ export function buildApp(
           live: opts.sectionPythonLive,
         }
       : undefined,
+    new InMemoryLessonObjectiveReferenceReader(courses),
   )
   const learning = new LearningService(
     learningRepository,

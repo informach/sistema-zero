@@ -368,6 +368,7 @@ const CHECK_BY_CONTEXT: Readonly<Record<StatementContext, string>> = {
   'trainer-team': 'JSStmt',
   'g3k-mold-parts': 'JSStmt',
   'game-event-body': 'JSStmt',
+  'multiplayer-rule': 'MPRuleStmt',
 }
 
 export const NESTED_STATEMENT_CHECKS = [

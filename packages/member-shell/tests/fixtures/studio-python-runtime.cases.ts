@@ -454,7 +454,16 @@ test('BFF accepts complete exact-revision structure and independently rejects mi
     const x = await fixture()
     for (const file of x.report.files)
       file.structure = {
-        version: 1,
+        version: 2,
+        bindings: {
+          version: 2,
+          status: 'complete',
+          issues: [],
+          imports: [],
+          scopes: [{ id: 's0', parent: null, kind: 'module', name: 'top', line: 0 }],
+          symbols: [],
+          calls: [],
+        },
         nodesVisited: 1,
         usesLoop: false,
         usesConditional: false,

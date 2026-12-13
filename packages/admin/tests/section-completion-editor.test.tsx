@@ -166,11 +166,12 @@ test('objetivo ganha dica e desafio extra, e "Testar agora" confere inicial e ga
     expect(container.textContent).toContain('Desafio extra')
     await act(async () => extra.click())
     expect('optional' in (value.projectChecks?.[0] ?? {})).toBe(false)
-    await act(async () =>
-      [...container.querySelectorAll('button')]
+    await act(async () => {
+      ;[...container.querySelectorAll('button')]
         .find((button) => button.textContent === 'Testar agora')!
-        .click(),
-    )
+        .click()
+      await import('../src/lib/objectives-test')
+    })
     const status = container.querySelector('[role="status"]')!
     expect(status.textContent).toContain('O gabarito não cumpre "Use um laço"')
   } finally {

@@ -1,0 +1,4242 @@
+{
+  "source": "Synthetic art-slots browser regression from CI 48965436921; no learner data or binary materials",
+  "initial": {
+    "formatVersion": 2,
+    "mode": "blocks",
+    "files": {
+      "index.html": "",
+      "style.css": "",
+      "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(480, 360, \"#94d5f5\");\n  const personagem = SZGame2D.createSprite({ x: 21, y: 141, w: 64, h: 64, image: \"aventureiro\" });\n  const chave = SZGame2D.createSprite({ x: 211, y: 53, w: 32, h: 32, image: \"chave-dourada\" });\n  const farol = SZGame2D.createSprite({ x: 328, y: 40, w: 152, h: 152, image: \"farol-listrado-apagado\" });\n  const barco = SZGame2D.createSprite({ x: 492, y: 240, w: 88, h: 88, image: \"veleiro\" });\n  barco.vx = -1.5; barco.vy = 0;\n  const fundoAviso = SZGame2D.createSprite({ x: 8, y: 8, w: 464, h: 28, color: \"#143d35\" });\n  let aviso = \"Encontre a chave e vá ao farol.\";\n  let ganhou = false;\n  SZGame2D.enableClassicControls(\"directions\");\n  let temChave = false;\n  // Quando acontecer\n  SZGame2D.onOverlap(() => personagem, () => chave, () => {\n    SZGame2D.destroySprite(chave);\n    temChave = true;\n    aviso = \"Você pegou a chave! Agora vá ao farol.\";\n  }, \"eventoDeContato\");\n  SZGame2D.onOverlap(() => personagem, () => farol, () => {\n    if (temChave) {\n      ganhou = true;\n      SZGame2D.setImage(farol, \"farol-listrado-aceso\");\n      aviso = \"Você acendeu o farol! Olhe o barco chegando.\";\n    } else {\n      aviso = \"A porta não abriu. Falta a chave.\";\n    }\n  }, \"eventoDeContato_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    SZGame2D.clear();\n    SZGame2D.drawBackdrop(ctx, \"praia-tropical\");\n    SZGame2D.topDown(personagem, 3);\n    SZGame2D.clampToScreen(personagem, ctx);\n    if (ganhou) {\n      if (SZGame2D.spriteX(barco) > 387) {\n        SZGame2D.applyVelocity(barco);\n      }\n    }\n    SZGame2D.drawSprite(ctx, chave);\n    SZGame2D.drawSprite(ctx, farol);\n    SZGame2D.drawSprite(ctx, barco);\n    SZGame2D.drawSprite(ctx, personagem);\n    SZGame2D.drawSprite(ctx, fundoAviso);\n    SZGame2D.drawLabel(ctx, aviso, 20, 28, \"#ffffff\", 16, \"left\");\n  }, \"quadroDoJogo\");\n}, \"__sz-project\");\n"
+    },
+    "ir": {
+      "version": 2,
+      "html": [],
+      "css": [],
+      "behavior": {
+        "start": [
+          {
+            "type": "g2d:setupStage",
+            "width": 480,
+            "height": 360,
+            "bg": "#94d5f5"
+          },
+          {
+            "type": "g2d:createImageSprite",
+            "varName": "personagem",
+            "x": 21,
+            "y": 141,
+            "w": 64,
+            "h": 64,
+            "image": "aventureiro"
+          },
+          {
+            "type": "g2d:createImageSprite",
+            "varName": "chave",
+            "x": 211,
+            "y": 53,
+            "w": 32,
+            "h": 32,
+            "image": "chave-dourada"
+          },
+          {
+            "type": "g2d:createImageSprite",
+            "varName": "farol",
+            "x": 328,
+            "y": 40,
+            "w": 152,
+            "h": 152,
+            "image": "farol-listrado-apagado"
+          },
+          {
+            "type": "g2d:createImageSprite",
+            "varName": "barco",
+            "x": 492,
+            "y": 240,
+            "w": 88,
+            "h": 88,
+            "image": "veleiro"
+          },
+          {
+            "type": "g2d:setVelocity",
+            "spriteVar": "barco",
+            "vx": {
+              "type": "num",
+              "value": -1.5
+            },
+            "vy": {
+              "type": "num",
+              "value": 0
+            }
+          },
+          {
+            "type": "g2d:createSprite",
+            "varName": "fundoAviso",
+            "x": 8,
+            "y": 8,
+            "w": 464,
+            "h": 28,
+            "color": "#143d35"
+          },
+          {
+            "type": "var",
+            "name": "aviso",
+            "value": {
+              "type": "str",
+              "value": "Encontre a chave e vá ao farol."
+            }
+          },
+          {
+            "type": "var",
+            "name": "ganhou",
+            "value": {
+              "type": "bool",
+              "value": false
+            }
+          },
+          {
+            "type": "g2d:enableClassicControls",
+            "mode": "directions"
+          },
+          {
+            "type": "var",
+            "name": "temChave",
+            "value": {
+              "type": "bool",
+              "value": false
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "g2d:onOverlap",
+            "aVar": "personagem",
+            "bVar": "chave",
+            "body": [
+              {
+                "type": "g2d:destroySprite",
+                "spriteVar": "chave"
+              },
+              {
+                "type": "assign",
+                "name": "temChave",
+                "value": {
+                  "type": "bool",
+                  "value": true
+                }
+              },
+              {
+                "type": "assign",
+                "name": "aviso",
+                "value": {
+                  "type": "str",
+                  "value": "Você pegou a chave! Agora vá ao farol."
+                }
+              }
+            ]
+          },
+          {
+            "type": "g2d:onOverlap",
+            "aVar": "personagem",
+            "bVar": "farol",
+            "body": [
+              {
+                "type": "if",
+                "cond": {
+                  "type": "var",
+                  "name": "temChave"
+                },
+                "then": [
+                  {
+                    "type": "assign",
+                    "name": "ganhou",
+                    "value": {
+                      "type": "bool",
+                      "value": true
+                    }
+                  },
+                  {
+                    "type": "g2d:setImage",
+                    "spriteVar": "farol",
+                    "image": "farol-listrado-aceso"
+                  },
+                  {
+                    "type": "assign",
+                    "name": "aviso",
+                    "value": {
+                      "type": "str",
+                      "value": "Você acendeu o farol! Olhe o barco chegando."
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "assign",
+                    "name": "aviso",
+                    "value": {
+                      "type": "str",
+                      "value": "A porta não abriu. Falta a chave."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "loops": [
+          {
+            "type": "g2d:updateEachFrame",
+            "body": [
+              {
+                "type": "g2d:clear"
+              },
+              {
+                "type": "g2d:drawBackdrop",
+                "ctxVar": "ctx",
+                "image": "praia-tropical"
+              },
+              {
+                "type": "g2d:topDown",
+                "spriteVar": "personagem",
+                "speed": 3
+              },
+              {
+                "type": "g2d:clampToScreen",
+                "spriteVar": "personagem",
+                "ctxVar": "ctx"
+              },
+              {
+                "type": "if",
+                "cond": {
+                  "type": "var",
+                  "name": "ganhou"
+                },
+                "then": [
+                  {
+                    "type": "if",
+                    "cond": {
+                      "type": "binop",
+                      "op": ">",
+                      "left": {
+                        "type": "g2d:spriteX",
+                        "spriteVar": "barco"
+                      },
+                      "right": {
+                        "type": "num",
+                        "value": 387
+                      }
+                    },
+                    "then": [
+                      {
+                        "type": "g2d:applyVelocity",
+                        "spriteVar": "barco"
+                      }
+                    ],
+                    "else": []
+                  }
+                ],
+                "else": []
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "chave",
+                "ctxVar": "ctx"
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "farol",
+                "ctxVar": "ctx"
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "barco",
+                "ctxVar": "ctx"
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "personagem",
+                "ctxVar": "ctx"
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "fundoAviso",
+                "ctxVar": "ctx"
+              },
+              {
+                "type": "g2d:drawLabel",
+                "ctxVar": "ctx",
+                "text": {
+                  "type": "var",
+                  "name": "aviso"
+                },
+                "x": 20,
+                "y": 28,
+                "color": "#ffffff",
+                "size": 16,
+                "align": "left"
+              }
+            ]
+          }
+        ]
+      },
+      "extensions": [
+        {
+          "extensionId": "game-2d"
+        }
+      ]
+    },
+    "blocksState": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "sz_frame_start",
+            "inputs": {
+              "CHILDREN": {
+                "block": {
+                  "type": "sz_g2d_setup_stage",
+                  "fields": {
+                    "BG": "#94d5f5"
+                  },
+                  "inputs": {
+                    "W": {
+                      "shadow": {
+                        "type": "sz_val_number",
+                        "fields": {
+                          "NUM": 480
+                        }
+                      }
+                    },
+                    "H": {
+                      "shadow": {
+                        "type": "sz_val_number",
+                        "fields": {
+                          "NUM": 360
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_g2d_create_image_sprite",
+                      "fields": {
+                        "NAME": "personagem",
+                        "IMAGE": "aventureiro"
+                      },
+                      "inputs": {
+                        "X": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "fields": {
+                              "NUM": 21
+                            }
+                          }
+                        },
+                        "Y": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "fields": {
+                              "NUM": 141
+                            }
+                          }
+                        },
+                        "W": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "fields": {
+                              "NUM": 64
+                            }
+                          }
+                        },
+                        "H": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "fields": {
+                              "NUM": 64
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_g2d_create_image_sprite",
+                          "fields": {
+                            "NAME": "chave",
+                            "IMAGE": "chave-dourada"
+                          },
+                          "inputs": {
+                            "X": {
+                              "shadow": {
+                                "type": "sz_val_number",
+                                "fields": {
+                                  "NUM": 211
+                                }
+                              }
+                            },
+                            "Y": {
+                              "shadow": {
+                                "type": "sz_val_number",
+                                "fields": {
+                                  "NUM": 53
+                                }
+                              }
+                            },
+                            "W": {
+                              "shadow": {
+                                "type": "sz_val_number",
+                                "fields": {
+                                  "NUM": 32
+                                }
+                              }
+                            },
+                            "H": {
+                              "shadow": {
+                                "type": "sz_val_number",
+                                "fields": {
+                                  "NUM": 32
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_g2d_create_image_sprite",
+                              "fields": {
+                                "NAME": "farol",
+                                "IMAGE": "farol-listrado-apagado"
+                              },
+                              "inputs": {
+                                "X": {
+                                  "shadow": {
+                                    "type": "sz_val_number",
+                                    "fields": {
+                                      "NUM": 328
+                                    }
+                                  }
+                                },
+                                "Y": {
+                                  "shadow": {
+                                    "type": "sz_val_number",
+                                    "fields": {
+                                      "NUM": 40
+                                    }
+                                  }
+                                },
+                                "W": {
+                                  "shadow": {
+                                    "type": "sz_val_number",
+                                    "fields": {
+                                      "NUM": 152
+                                    }
+                                  }
+                                },
+                                "H": {
+                                  "shadow": {
+                                    "type": "sz_val_number",
+                                    "fields": {
+                                      "NUM": 152
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_g2d_create_image_sprite",
+                                  "fields": {
+                                    "NAME": "barco",
+                                    "IMAGE": "veleiro"
+                                  },
+                                  "inputs": {
+                                    "X": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "fields": {
+                                          "NUM": 492
+                                        }
+                                      }
+                                    },
+                                    "Y": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "fields": {
+                                          "NUM": 240
+                                        }
+                                      }
+                                    },
+                                    "W": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "fields": {
+                                          "NUM": 88
+                                        }
+                                      }
+                                    },
+                                    "H": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "fields": {
+                                          "NUM": 88
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_g2d_set_velocity",
+                                      "fields": {
+                                        "SPRITE": "barco"
+                                      },
+                                      "inputs": {
+                                        "VX": {
+                                          "shadow": {
+                                            "type": "sz_val_number",
+                                            "fields": {
+                                              "NUM": -1.5
+                                            }
+                                          }
+                                        },
+                                        "VY": {
+                                          "shadow": {
+                                            "type": "sz_val_number",
+                                            "fields": {
+                                              "NUM": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_g2d_create_sprite",
+                                          "fields": {
+                                            "NAME": "fundoAviso",
+                                            "COLOR": "#143d35"
+                                          },
+                                          "inputs": {
+                                            "X": {
+                                              "shadow": {
+                                                "type": "sz_val_number",
+                                                "fields": {
+                                                  "NUM": 8
+                                                }
+                                              }
+                                            },
+                                            "Y": {
+                                              "shadow": {
+                                                "type": "sz_val_number",
+                                                "fields": {
+                                                  "NUM": 8
+                                                }
+                                              }
+                                            },
+                                            "W": {
+                                              "shadow": {
+                                                "type": "sz_val_number",
+                                                "fields": {
+                                                  "NUM": 464
+                                                }
+                                              }
+                                            },
+                                            "H": {
+                                              "shadow": {
+                                                "type": "sz_val_number",
+                                                "fields": {
+                                                  "NUM": 28
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "sz_js_var_create",
+                                              "fields": {
+                                                "NAME": "aviso"
+                                              },
+                                              "inputs": {
+                                                "VALUE": {
+                                                  "block": {
+                                                    "type": "sz_val_text",
+                                                    "fields": {
+                                                      "TEXT": "Encontre a chave e vá ao farol."
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "sz_js_var_create",
+                                                  "fields": {
+                                                    "NAME": "ganhou"
+                                                  },
+                                                  "inputs": {
+                                                    "VALUE": {
+                                                      "block": {
+                                                        "type": "sz_val_bool",
+                                                        "fields": {
+                                                          "VALUE": "false"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "sz_g2d_enable_classic_controls",
+                                                      "fields": {
+                                                        "MODE": "directions"
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "sz_js_var_create",
+                                                          "fields": {
+                                                            "NAME": "temChave"
+                                                          },
+                                                          "inputs": {
+                                                            "VALUE": {
+                                                              "block": {
+                                                                "type": "sz_val_bool",
+                                                                "fields": {
+                                                                  "VALUE": "false"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "x": 32,
+            "y": 32
+          },
+          {
+            "type": "sz_frame_events",
+            "inputs": {
+              "CHILDREN": {
+                "block": {
+                  "type": "sz_g2d_on_overlap",
+                  "fields": {
+                    "A": "personagem",
+                    "B": "chave"
+                  },
+                  "inputs": {
+                    "BODY": {
+                      "block": {
+                        "type": "sz_g2d_destroy_sprite",
+                        "fields": {
+                          "SPRITE": "chave"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_js_var_assign",
+                            "fields": {
+                              "NAME": "temChave"
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "sz_val_bool",
+                                  "fields": {
+                                    "VALUE": "true"
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_js_var_assign",
+                                "fields": {
+                                  "NAME": "aviso"
+                                },
+                                "inputs": {
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "sz_val_text",
+                                      "fields": {
+                                        "TEXT": "Você pegou a chave! Agora vá ao farol."
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_g2d_on_overlap",
+                      "fields": {
+                        "A": "personagem",
+                        "B": "farol"
+                      },
+                      "inputs": {
+                        "BODY": {
+                          "block": {
+                            "type": "sz_js_if_else",
+                            "inputs": {
+                              "THEN": {
+                                "block": {
+                                  "type": "sz_js_var_assign",
+                                  "fields": {
+                                    "NAME": "ganhou"
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "sz_val_bool",
+                                        "fields": {
+                                          "VALUE": "true"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_g2d_set_image",
+                                      "fields": {
+                                        "SPRITE": "farol",
+                                        "IMAGE": "farol-listrado-aceso"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_js_var_assign",
+                                          "fields": {
+                                            "NAME": "aviso"
+                                          },
+                                          "inputs": {
+                                            "VALUE": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "fields": {
+                                                  "TEXT": "Você acendeu o farol! Olhe o barco chegando."
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "ELSE": {
+                                "block": {
+                                  "type": "sz_js_var_assign",
+                                  "fields": {
+                                    "NAME": "aviso"
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "fields": {
+                                          "TEXT": "A porta não abriu. Falta a chave."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "COND": {
+                                "block": {
+                                  "type": "sz_val_variable",
+                                  "fields": {
+                                    "NAME": "temChave"
+                                  }
+                                }
+                              }
+                            },
+                            "extraState": {
+                              "hasElse": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "x": 957,
+            "y": 32
+          },
+          {
+            "type": "sz_frame_loops",
+            "inputs": {
+              "CHILDREN": {
+                "block": {
+                  "type": "sz_g2d_update_each_frame",
+                  "inputs": {
+                    "BODY": {
+                      "block": {
+                        "type": "sz_g2d_clear",
+                        "next": {
+                          "block": {
+                            "type": "sz_g2d_draw_backdrop",
+                            "fields": {
+                              "IMAGE": "praia-tropical"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_g2d_top_down",
+                                "fields": {
+                                  "SPRITE": "personagem"
+                                },
+                                "inputs": {
+                                  "SPEED": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 3
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_g2d_clamp_to_screen",
+                                    "fields": {
+                                      "SPRITE": "personagem"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_js_if_else",
+                                        "inputs": {
+                                          "THEN": {
+                                            "block": {
+                                              "type": "sz_js_if_else",
+                                              "inputs": {
+                                                "THEN": {
+                                                  "block": {
+                                                    "type": "sz_g2d_apply_velocity",
+                                                    "fields": {
+                                                      "SPRITE": "barco"
+                                                    }
+                                                  }
+                                                },
+                                                "COND": {
+                                                  "block": {
+                                                    "type": "sz_val_compare",
+                                                    "fields": {
+                                                      "OP": ">"
+                                                    },
+                                                    "inputs": {
+                                                      "LEFT": {
+                                                        "block": {
+                                                          "type": "sz_g2d_sprite_x",
+                                                          "fields": {
+                                                            "SPRITE": "barco"
+                                                          }
+                                                        }
+                                                      },
+                                                      "RIGHT": {
+                                                        "shadow": {
+                                                          "type": "sz_val_number",
+                                                          "fields": {
+                                                            "NUM": 387
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "extraState": {
+                                                "hasElse": true
+                                              }
+                                            }
+                                          },
+                                          "COND": {
+                                            "block": {
+                                              "type": "sz_val_variable",
+                                              "fields": {
+                                                "NAME": "ganhou"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "extraState": {
+                                          "hasElse": true
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_g2d_draw_sprite",
+                                            "fields": {
+                                              "SPRITE": "chave"
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_g2d_draw_sprite",
+                                                "fields": {
+                                                  "SPRITE": "farol"
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_g2d_draw_sprite",
+                                                    "fields": {
+                                                      "SPRITE": "barco"
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "sz_g2d_draw_sprite",
+                                                        "fields": {
+                                                          "SPRITE": "personagem"
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "sz_g2d_draw_sprite",
+                                                            "fields": {
+                                                              "SPRITE": "fundoAviso"
+                                                            },
+                                                            "next": {
+                                                              "block": {
+                                                                "type": "sz_g2d_draw_label",
+                                                                "fields": {
+                                                                  "COLOR": "#ffffff",
+                                                                  "ALIGN": "left"
+                                                                },
+                                                                "inputs": {
+                                                                  "TEXT": {
+                                                                    "block": {
+                                                                      "type": "sz_val_variable",
+                                                                      "fields": {
+                                                                        "NAME": "aviso"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "X": {
+                                                                    "shadow": {
+                                                                      "type": "sz_val_number",
+                                                                      "fields": {
+                                                                        "NUM": 20
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "Y": {
+                                                                    "shadow": {
+                                                                      "type": "sz_val_number",
+                                                                      "fields": {
+                                                                        "NUM": 28
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "SIZE": {
+                                                                    "shadow": {
+                                                                      "type": "sz_val_number",
+                                                                      "fields": {
+                                                                        "NUM": 16
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "x": 1810,
+            "y": 32
+          }
+        ]
+      }
+    },
+    "installedExtensions": [
+      {
+        "id": "game-2d",
+        "version": "1.2.0",
+        "installedAt": 0
+      }
+    ]
+  },
+  "candidate": {
+    "formatVersion": 2,
+    "mode": "blocks",
+    "files": {
+      "index.html": "",
+      "style.css": "",
+      "script.js": "// Gerado pelo Sistema Zero Studio\n\nSZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(480, 360, \"#94d5f5\");\n  const personagem = SZGame2D.createSprite({ x: 21, y: 141, w: 64, h: 64, image: \"aventureiro\" });\n  const chave = SZGame2D.createSprite({ x: 211, y: 53, w: 32, h: 32, image: \"minha-chave\" });\n  const farol = SZGame2D.createSprite({ x: 328, y: 40, w: 152, h: 152, image: \"farol-listrado-apagado\" });\n  const barco = SZGame2D.createSprite({ x: 492, y: 240, w: 88, h: 88, image: \"veleiro\" });\n  barco.vx = -1.5; barco.vy = 0;\n  const fundoAviso = SZGame2D.createSprite({ x: 8, y: 8, w: 464, h: 28, color: \"#143d35\" });\n  let aviso = \"Encontre a chave e vá ao farol.\";\n  let ganhou = false;\n  SZGame2D.enableClassicControls(\"directions\");\n  let temChave = false;\n  // Quando acontecer\n  SZGame2D.onOverlap(() => personagem, () => chave, () => {\n    SZGame2D.destroySprite(chave);\n    temChave = true;\n    aviso = \"Você pegou a chave! Agora vá ao farol.\";\n  }, \"[1~yRYECM!3@4FdpU=h8\");\n  SZGame2D.onOverlap(() => personagem, () => farol, () => {\n    if (temChave) {\n      ganhou = true;\n      SZGame2D.setImage(farol, \"farol-listrado-aceso\");\n      aviso = \"Você acendeu o farol! Olhe o barco chegando.\";\n    } else {\n      aviso = \"A porta não abriu. Falta a chave.\";\n    }\n  }, \"WbHvZ;B6g5j9N:~rwED#\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    SZGame2D.clear();\n    SZGame2D.drawBackdrop(ctx, \"praia-tropical\");\n    SZGame2D.topDown(personagem, 3);\n    SZGame2D.clampToScreen(personagem, ctx);\n    if (ganhou) {\n      if (SZGame2D.spriteX(barco) > 387) {\n        SZGame2D.applyVelocity(barco);\n      }\n    }\n    SZGame2D.drawSprite(ctx, chave);\n    SZGame2D.drawSprite(ctx, farol);\n    SZGame2D.drawSprite(ctx, barco);\n    SZGame2D.drawSprite(ctx, personagem);\n    SZGame2D.drawSprite(ctx, fundoAviso);\n    SZGame2D.drawLabel(ctx, aviso, 20, 28, \"#ffffff\", 16, \"left\");\n  }, \"cs8_Ob4d|16,H_/[-c8@\");\n}, \"__sz-project\");\n"
+    },
+    "ir": {
+      "version": 2,
+      "html": [],
+      "css": [],
+      "behavior": {
+        "start": [
+          {
+            "type": "g2d:setupStage",
+            "width": {
+              "type": "num",
+              "value": 480,
+              "__id": "HOYU0QRw1EFU.hNUMapr"
+            },
+            "height": {
+              "type": "num",
+              "value": 360,
+              "__id": "bmWepCDFzcb9@OwiN%CA"
+            },
+            "bg": "#94d5f5",
+            "__id": "=;]IzEMHJ58_s/Us^Q,S"
+          },
+          {
+            "type": "g2d:createImageSprite",
+            "varName": "personagem",
+            "x": {
+              "type": "num",
+              "value": 21,
+              "__id": "V93ay!S,KEDI{}|I0[Ou"
+            },
+            "y": {
+              "type": "num",
+              "value": 141,
+              "__id": "#GA#+u!R_lWF2:Og)%+M"
+            },
+            "w": {
+              "type": "num",
+              "value": 64,
+              "__id": "@VPzY##(~Q[:Zt79)]?D"
+            },
+            "h": {
+              "type": "num",
+              "value": 64,
+              "__id": "M|+5Z/WX[5.Ls7p!e/J9"
+            },
+            "image": "aventureiro",
+            "__id": "`vaRe.jl%BI.gD#y}T!P"
+          },
+          {
+            "type": "g2d:createImageSprite",
+            "varName": "chave",
+            "x": {
+              "type": "num",
+              "value": 211,
+              "__id": "U?M(Kl)#vx;FRK(o^J~Z"
+            },
+            "y": {
+              "type": "num",
+              "value": 53,
+              "__id": "3H@6;Lf=Pu7yA+bOGQv~"
+            },
+            "w": {
+              "type": "num",
+              "value": 32,
+              "__id": "jk34E6Z-#C)6zBjq?9D5"
+            },
+            "h": {
+              "type": "num",
+              "value": 32,
+              "__id": "I_nX|EA6rbVI]6i#uKoE"
+            },
+            "image": "minha-chave",
+            "__id": ".nD#Xo%rEy`?$bv)Kj`,"
+          },
+          {
+            "type": "g2d:createImageSprite",
+            "varName": "farol",
+            "x": {
+              "type": "num",
+              "value": 328,
+              "__id": "j2;bkr|h$YM[+$`=!ajc"
+            },
+            "y": {
+              "type": "num",
+              "value": 40,
+              "__id": "Bfg=D%7U6Td.d1?lw]JJ"
+            },
+            "w": {
+              "type": "num",
+              "value": 152,
+              "__id": "GHC7tcIG([t*z$(G}lhk"
+            },
+            "h": {
+              "type": "num",
+              "value": 152,
+              "__id": "^*SOP!dJkp{7dC@fU#d`"
+            },
+            "image": "farol-listrado-apagado",
+            "__id": "4?o-]p6z3J#a9~v%p7oO"
+          },
+          {
+            "type": "g2d:createImageSprite",
+            "varName": "barco",
+            "x": {
+              "type": "num",
+              "value": 492,
+              "__id": "~(*rNMUvV^VWwDp_A6?+"
+            },
+            "y": {
+              "type": "num",
+              "value": 240,
+              "__id": "WiKi;|giFF,zZB`sM5~I"
+            },
+            "w": {
+              "type": "num",
+              "value": 88,
+              "__id": "9Jk%-AryhPxBXo-WY~!j"
+            },
+            "h": {
+              "type": "num",
+              "value": 88,
+              "__id": "7siRd82s(?r[Z:[oami7"
+            },
+            "image": "veleiro",
+            "__id": "GK.I_I58$:RI3,q,K-02"
+          },
+          {
+            "type": "g2d:setVelocity",
+            "spriteVar": "barco",
+            "vx": {
+              "type": "num",
+              "value": -1.5,
+              "__id": "1fg9W;~}]KH:2pft{2+V"
+            },
+            "vy": {
+              "type": "num",
+              "value": 0,
+              "__id": ";}i9(8yd-Rjj3E15g`(Q"
+            },
+            "__id": "GIKF)bBzd+du8cimb^s`"
+          },
+          {
+            "type": "g2d:createSprite",
+            "varName": "fundoAviso",
+            "x": {
+              "type": "num",
+              "value": 8,
+              "__id": "[tyYq#m1SHKgrnk!Gg6~"
+            },
+            "y": {
+              "type": "num",
+              "value": 8,
+              "__id": "g,|02pzS@rz~cAZ`NX]J"
+            },
+            "w": {
+              "type": "num",
+              "value": 464,
+              "__id": "([s8HK[grRp[jGKf!V)o"
+            },
+            "h": {
+              "type": "num",
+              "value": 28,
+              "__id": "f6ZYOLAPS7(k`jdvVO)0"
+            },
+            "color": "#143d35",
+            "__id": ",_`~(hOnS-l/cD,/pQXo"
+          },
+          {
+            "type": "var",
+            "name": "aviso",
+            "value": {
+              "type": "str",
+              "value": "Encontre a chave e vá ao farol.",
+              "__id": "E0SxP$[13x:sCi$E@h)r"
+            },
+            "__id": "}2CLtuPGK]wH;$%Qeztg"
+          },
+          {
+            "type": "var",
+            "name": "ganhou",
+            "value": {
+              "type": "bool",
+              "value": false,
+              "__id": "_wzOP7b0`058_BP{Pl.t"
+            },
+            "__id": "$Fk/g%]CxFNe@cD/O4A0"
+          },
+          {
+            "type": "g2d:enableClassicControls",
+            "mode": "directions",
+            "__id": "[RJ;3*[-.g}m:KGcY0u:"
+          },
+          {
+            "type": "var",
+            "name": "temChave",
+            "value": {
+              "type": "bool",
+              "value": false,
+              "__id": "g%o$Y1nUzSZ`(``T@QwX"
+            },
+            "__id": "XwZ~|^vJ7VqWGx6l9xFl"
+          }
+        ],
+        "events": [
+          {
+            "type": "g2d:onOverlap",
+            "aVar": "personagem",
+            "bVar": "chave",
+            "body": [
+              {
+                "type": "g2d:destroySprite",
+                "spriteVar": "chave",
+                "__id": "t-$httu%1BXnD-^^wm/!"
+              },
+              {
+                "type": "assign",
+                "name": "temChave",
+                "value": {
+                  "type": "bool",
+                  "value": true,
+                  "__id": "7|hFF,1C]WFQyl8@zGh}"
+                },
+                "__id": "bUgLg::k;s`$ne4=$1Jx"
+              },
+              {
+                "type": "assign",
+                "name": "aviso",
+                "value": {
+                  "type": "str",
+                  "value": "Você pegou a chave! Agora vá ao farol.",
+                  "__id": ".iHDBU{Mw+0=}2|!;Rj:"
+                },
+                "__id": "_=q3N.L2`[y}ebNvwiXc"
+              }
+            ],
+            "__id": "[1~yRYECM!3@4FdpU=h8"
+          },
+          {
+            "type": "g2d:onOverlap",
+            "aVar": "personagem",
+            "bVar": "farol",
+            "body": [
+              {
+                "type": "if",
+                "cond": {
+                  "type": "var",
+                  "name": "temChave",
+                  "__id": "X_/0gMNdq]Z+(LfgOHpu"
+                },
+                "then": [
+                  {
+                    "type": "assign",
+                    "name": "ganhou",
+                    "value": {
+                      "type": "bool",
+                      "value": true,
+                      "__id": "tuRhmV|TuLc*a5,,4PPR"
+                    },
+                    "__id": "l%9u%K|^zqbJ+ENG,)gw"
+                  },
+                  {
+                    "type": "g2d:setImage",
+                    "spriteVar": "farol",
+                    "image": "farol-listrado-aceso",
+                    "__id": "/X%q~ZNOdjtE:(@!1dOF"
+                  },
+                  {
+                    "type": "assign",
+                    "name": "aviso",
+                    "value": {
+                      "type": "str",
+                      "value": "Você acendeu o farol! Olhe o barco chegando.",
+                      "__id": "_grnop5GD%Fk.#)dYRDE"
+                    },
+                    "__id": "zLUkki]L?Jkw7nCNt$k}"
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "assign",
+                    "name": "aviso",
+                    "value": {
+                      "type": "str",
+                      "value": "A porta não abriu. Falta a chave.",
+                      "__id": "obO%7sa0)ob.`GT4lP/{"
+                    },
+                    "__id": "+C$.tTg:KFvwS~oek7ZH"
+                  }
+                ],
+                "__id": "J(q(}J?/O1z;(x~hrmoT"
+              }
+            ],
+            "__id": "WbHvZ;B6g5j9N:~rwED#"
+          }
+        ],
+        "loops": [
+          {
+            "type": "g2d:updateEachFrame",
+            "body": [
+              {
+                "type": "g2d:clear",
+                "__id": "3,H$mb5qi+vzJ;~U)LP9"
+              },
+              {
+                "type": "g2d:drawBackdrop",
+                "ctxVar": "ctx",
+                "image": "praia-tropical",
+                "__id": "bv+/y72cfyjNc$Jzmc=/"
+              },
+              {
+                "type": "g2d:topDown",
+                "spriteVar": "personagem",
+                "speed": {
+                  "type": "num",
+                  "value": 3,
+                  "__id": "Z]u*qJ#6PGoEJ8@=f.ui"
+                },
+                "__id": "aNCY-}mISgk^o=1pLNlH"
+              },
+              {
+                "type": "g2d:clampToScreen",
+                "spriteVar": "personagem",
+                "ctxVar": "ctx",
+                "__id": "4h8}sDEiSjPglql_baDZ"
+              },
+              {
+                "type": "if",
+                "cond": {
+                  "type": "var",
+                  "name": "ganhou",
+                  "__id": "RJAu*d5+AT93cOAt@DxF"
+                },
+                "then": [
+                  {
+                    "type": "if",
+                    "cond": {
+                      "type": "binop",
+                      "op": ">",
+                      "left": {
+                        "type": "g2d:spriteX",
+                        "spriteVar": "barco",
+                        "__id": "UBRtwf~j{*B^~Qs{IsFN"
+                      },
+                      "right": {
+                        "type": "num",
+                        "value": 387,
+                        "__id": "Yguy2T/fH%7aW8B?W4a`"
+                      },
+                      "__id": ":@v4-hK(iY=`v(Cg9H+t"
+                    },
+                    "then": [
+                      {
+                        "type": "g2d:applyVelocity",
+                        "spriteVar": "barco",
+                        "__id": "a74HXyEu1/]Ftj?,!}DB"
+                      }
+                    ],
+                    "else": [],
+                    "__id": "3G*~p@?sbUJ^mhBI6Vti"
+                  }
+                ],
+                "else": [],
+                "__id": "Ce/B:L/qnu{aCW?H8TWP"
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "chave",
+                "ctxVar": "ctx",
+                "__id": "u:Q;347~#M2ds.KYqHtD"
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "farol",
+                "ctxVar": "ctx",
+                "__id": "{S7R)_mC#J`spL!*EycY"
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "barco",
+                "ctxVar": "ctx",
+                "__id": "S=4JfMvN:9Ga|_xT0{!,"
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "personagem",
+                "ctxVar": "ctx",
+                "__id": "I2v:{-^8/Y}P/Vx{t+i^"
+              },
+              {
+                "type": "g2d:drawSprite",
+                "spriteVar": "fundoAviso",
+                "ctxVar": "ctx",
+                "__id": "PN)SF,q3f=,*+]=a.YO+"
+              },
+              {
+                "type": "g2d:drawLabel",
+                "ctxVar": "ctx",
+                "text": {
+                  "type": "var",
+                  "name": "aviso",
+                  "__id": ":y8;7nXF|3tKUT$tMoNq"
+                },
+                "x": {
+                  "type": "num",
+                  "value": 20,
+                  "__id": "1Tz]X}FR4DQ)/HX;o`wl"
+                },
+                "y": {
+                  "type": "num",
+                  "value": 28,
+                  "__id": "}O#nSa1sW[mi+0r[*p_U"
+                },
+                "color": "#ffffff",
+                "size": {
+                  "type": "num",
+                  "value": 16,
+                  "__id": "lV[t/bsf2dVpg=W)0u+t"
+                },
+                "align": "left",
+                "__id": "(B1~Tk-s~XMJ6;9kG:*x"
+              }
+            ],
+            "__id": "cs8_Ob4d|16,H_/[-c8@"
+          }
+        ]
+      },
+      "extensions": [
+        {
+          "extensionId": "game-2d"
+        }
+      ]
+    },
+    "blocksState": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "sz_frame_start",
+            "id": "8RPOU_w%5Ob/GT^!sAH^",
+            "x": 32,
+            "y": 32,
+            "inputs": {
+              "CHILDREN": {
+                "block": {
+                  "type": "sz_g2d_setup_stage",
+                  "id": "=;]IzEMHJ58_s/Us^Q,S",
+                  "fields": {
+                    "BG": "#94d5f5"
+                  },
+                  "inputs": {
+                    "W": {
+                      "shadow": {
+                        "type": "sz_val_number",
+                        "id": "HOYU0QRw1EFU.hNUMapr",
+                        "fields": {
+                          "NUM": 480
+                        }
+                      }
+                    },
+                    "H": {
+                      "shadow": {
+                        "type": "sz_val_number",
+                        "id": "bmWepCDFzcb9@OwiN%CA",
+                        "fields": {
+                          "NUM": 360
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_g2d_create_image_sprite",
+                      "id": "`vaRe.jl%BI.gD#y}T!P",
+                      "fields": {
+                        "NAME": "personagem",
+                        "IMAGE": "aventureiro"
+                      },
+                      "inputs": {
+                        "X": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "id": "V93ay!S,KEDI{}|I0[Ou",
+                            "fields": {
+                              "NUM": 21
+                            }
+                          }
+                        },
+                        "Y": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "id": "#GA#+u!R_lWF2:Og)%+M",
+                            "fields": {
+                              "NUM": 141
+                            }
+                          }
+                        },
+                        "W": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "id": "@VPzY##(~Q[:Zt79)]?D",
+                            "fields": {
+                              "NUM": 64
+                            }
+                          }
+                        },
+                        "H": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "id": "M|+5Z/WX[5.Ls7p!e/J9",
+                            "fields": {
+                              "NUM": 64
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_g2d_create_image_sprite",
+                          "id": ".nD#Xo%rEy`?$bv)Kj`,",
+                          "fields": {
+                            "NAME": "chave",
+                            "IMAGE": "minha-chave"
+                          },
+                          "inputs": {
+                            "X": {
+                              "shadow": {
+                                "type": "sz_val_number",
+                                "id": "U?M(Kl)#vx;FRK(o^J~Z",
+                                "fields": {
+                                  "NUM": 211
+                                }
+                              }
+                            },
+                            "Y": {
+                              "shadow": {
+                                "type": "sz_val_number",
+                                "id": "3H@6;Lf=Pu7yA+bOGQv~",
+                                "fields": {
+                                  "NUM": 53
+                                }
+                              }
+                            },
+                            "W": {
+                              "shadow": {
+                                "type": "sz_val_number",
+                                "id": "jk34E6Z-#C)6zBjq?9D5",
+                                "fields": {
+                                  "NUM": 32
+                                }
+                              }
+                            },
+                            "H": {
+                              "shadow": {
+                                "type": "sz_val_number",
+                                "id": "I_nX|EA6rbVI]6i#uKoE",
+                                "fields": {
+                                  "NUM": 32
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_g2d_create_image_sprite",
+                              "id": "4?o-]p6z3J#a9~v%p7oO",
+                              "fields": {
+                                "NAME": "farol",
+                                "IMAGE": "farol-listrado-apagado"
+                              },
+                              "inputs": {
+                                "X": {
+                                  "shadow": {
+                                    "type": "sz_val_number",
+                                    "id": "j2;bkr|h$YM[+$`=!ajc",
+                                    "fields": {
+                                      "NUM": 328
+                                    }
+                                  }
+                                },
+                                "Y": {
+                                  "shadow": {
+                                    "type": "sz_val_number",
+                                    "id": "Bfg=D%7U6Td.d1?lw]JJ",
+                                    "fields": {
+                                      "NUM": 40
+                                    }
+                                  }
+                                },
+                                "W": {
+                                  "shadow": {
+                                    "type": "sz_val_number",
+                                    "id": "GHC7tcIG([t*z$(G}lhk",
+                                    "fields": {
+                                      "NUM": 152
+                                    }
+                                  }
+                                },
+                                "H": {
+                                  "shadow": {
+                                    "type": "sz_val_number",
+                                    "id": "^*SOP!dJkp{7dC@fU#d`",
+                                    "fields": {
+                                      "NUM": 152
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_g2d_create_image_sprite",
+                                  "id": "GK.I_I58$:RI3,q,K-02",
+                                  "fields": {
+                                    "NAME": "barco",
+                                    "IMAGE": "veleiro"
+                                  },
+                                  "inputs": {
+                                    "X": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "id": "~(*rNMUvV^VWwDp_A6?+",
+                                        "fields": {
+                                          "NUM": 492
+                                        }
+                                      }
+                                    },
+                                    "Y": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "id": "WiKi;|giFF,zZB`sM5~I",
+                                        "fields": {
+                                          "NUM": 240
+                                        }
+                                      }
+                                    },
+                                    "W": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "id": "9Jk%-AryhPxBXo-WY~!j",
+                                        "fields": {
+                                          "NUM": 88
+                                        }
+                                      }
+                                    },
+                                    "H": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "id": "7siRd82s(?r[Z:[oami7",
+                                        "fields": {
+                                          "NUM": 88
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_g2d_set_velocity",
+                                      "id": "GIKF)bBzd+du8cimb^s`",
+                                      "fields": {
+                                        "SPRITE": "barco"
+                                      },
+                                      "inputs": {
+                                        "VX": {
+                                          "shadow": {
+                                            "type": "sz_val_number",
+                                            "id": "1fg9W;~}]KH:2pft{2+V",
+                                            "fields": {
+                                              "NUM": -1.5
+                                            }
+                                          }
+                                        },
+                                        "VY": {
+                                          "shadow": {
+                                            "type": "sz_val_number",
+                                            "id": ";}i9(8yd-Rjj3E15g`(Q",
+                                            "fields": {
+                                              "NUM": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_g2d_create_sprite",
+                                          "id": ",_`~(hOnS-l/cD,/pQXo",
+                                          "fields": {
+                                            "NAME": "fundoAviso",
+                                            "COLOR": "#143d35"
+                                          },
+                                          "inputs": {
+                                            "X": {
+                                              "shadow": {
+                                                "type": "sz_val_number",
+                                                "id": "[tyYq#m1SHKgrnk!Gg6~",
+                                                "fields": {
+                                                  "NUM": 8
+                                                }
+                                              }
+                                            },
+                                            "Y": {
+                                              "shadow": {
+                                                "type": "sz_val_number",
+                                                "id": "g,|02pzS@rz~cAZ`NX]J",
+                                                "fields": {
+                                                  "NUM": 8
+                                                }
+                                              }
+                                            },
+                                            "W": {
+                                              "shadow": {
+                                                "type": "sz_val_number",
+                                                "id": "([s8HK[grRp[jGKf!V)o",
+                                                "fields": {
+                                                  "NUM": 464
+                                                }
+                                              }
+                                            },
+                                            "H": {
+                                              "shadow": {
+                                                "type": "sz_val_number",
+                                                "id": "f6ZYOLAPS7(k`jdvVO)0",
+                                                "fields": {
+                                                  "NUM": 28
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "sz_js_var_create",
+                                              "id": "}2CLtuPGK]wH;$%Qeztg",
+                                              "fields": {
+                                                "NAME": "aviso"
+                                              },
+                                              "inputs": {
+                                                "VALUE": {
+                                                  "block": {
+                                                    "type": "sz_val_text",
+                                                    "id": "E0SxP$[13x:sCi$E@h)r",
+                                                    "fields": {
+                                                      "TEXT": "Encontre a chave e vá ao farol."
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "sz_js_var_create",
+                                                  "id": "$Fk/g%]CxFNe@cD/O4A0",
+                                                  "fields": {
+                                                    "NAME": "ganhou"
+                                                  },
+                                                  "inputs": {
+                                                    "VALUE": {
+                                                      "block": {
+                                                        "type": "sz_val_bool",
+                                                        "id": "_wzOP7b0`058_BP{Pl.t",
+                                                        "fields": {
+                                                          "VALUE": "false"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "sz_g2d_enable_classic_controls",
+                                                      "id": "[RJ;3*[-.g}m:KGcY0u:",
+                                                      "fields": {
+                                                        "MODE": "directions"
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "sz_js_var_create",
+                                                          "id": "XwZ~|^vJ7VqWGx6l9xFl",
+                                                          "fields": {
+                                                            "NAME": "temChave"
+                                                          },
+                                                          "inputs": {
+                                                            "VALUE": {
+                                                              "block": {
+                                                                "type": "sz_val_bool",
+                                                                "id": "g%o$Y1nUzSZ`(``T@QwX",
+                                                                "fields": {
+                                                                  "VALUE": "false"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "sz_frame_events",
+            "id": "Z`K~:K}5?O.T/i]S6g~M",
+            "x": 957,
+            "y": 32,
+            "inputs": {
+              "CHILDREN": {
+                "block": {
+                  "type": "sz_g2d_on_overlap",
+                  "id": "[1~yRYECM!3@4FdpU=h8",
+                  "fields": {
+                    "A": "personagem",
+                    "B": "chave"
+                  },
+                  "inputs": {
+                    "BODY": {
+                      "block": {
+                        "type": "sz_g2d_destroy_sprite",
+                        "id": "t-$httu%1BXnD-^^wm/!",
+                        "fields": {
+                          "SPRITE": "chave"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_js_var_assign",
+                            "id": "bUgLg::k;s`$ne4=$1Jx",
+                            "fields": {
+                              "NAME": "temChave"
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "sz_val_bool",
+                                  "id": "7|hFF,1C]WFQyl8@zGh}",
+                                  "fields": {
+                                    "VALUE": "true"
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_js_var_assign",
+                                "id": "_=q3N.L2`[y}ebNvwiXc",
+                                "fields": {
+                                  "NAME": "aviso"
+                                },
+                                "inputs": {
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "sz_val_text",
+                                      "id": ".iHDBU{Mw+0=}2|!;Rj:",
+                                      "fields": {
+                                        "TEXT": "Você pegou a chave! Agora vá ao farol."
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "sz_g2d_on_overlap",
+                      "id": "WbHvZ;B6g5j9N:~rwED#",
+                      "fields": {
+                        "A": "personagem",
+                        "B": "farol"
+                      },
+                      "inputs": {
+                        "BODY": {
+                          "block": {
+                            "type": "sz_js_if_else",
+                            "id": "J(q(}J?/O1z;(x~hrmoT",
+                            "extraState": {
+                              "hasElse": true
+                            },
+                            "inputs": {
+                              "COND": {
+                                "block": {
+                                  "type": "sz_val_variable",
+                                  "id": "X_/0gMNdq]Z+(LfgOHpu",
+                                  "fields": {
+                                    "NAME": "temChave"
+                                  }
+                                }
+                              },
+                              "THEN": {
+                                "block": {
+                                  "type": "sz_js_var_assign",
+                                  "id": "l%9u%K|^zqbJ+ENG,)gw",
+                                  "fields": {
+                                    "NAME": "ganhou"
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "sz_val_bool",
+                                        "id": "tuRhmV|TuLc*a5,,4PPR",
+                                        "fields": {
+                                          "VALUE": "true"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_g2d_set_image",
+                                      "id": "/X%q~ZNOdjtE:(@!1dOF",
+                                      "fields": {
+                                        "SPRITE": "farol",
+                                        "IMAGE": "farol-listrado-aceso"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_js_var_assign",
+                                          "id": "zLUkki]L?Jkw7nCNt$k}",
+                                          "fields": {
+                                            "NAME": "aviso"
+                                          },
+                                          "inputs": {
+                                            "VALUE": {
+                                              "block": {
+                                                "type": "sz_val_text",
+                                                "id": "_grnop5GD%Fk.#)dYRDE",
+                                                "fields": {
+                                                  "TEXT": "Você acendeu o farol! Olhe o barco chegando."
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "ELSE": {
+                                "block": {
+                                  "type": "sz_js_var_assign",
+                                  "id": "+C$.tTg:KFvwS~oek7ZH",
+                                  "fields": {
+                                    "NAME": "aviso"
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "id": "obO%7sa0)ob.`GT4lP/{",
+                                        "fields": {
+                                          "TEXT": "A porta não abriu. Falta a chave."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "sz_frame_loops",
+            "id": "M4Y}]mS*=i7|%%Qlr}[l",
+            "x": 1810,
+            "y": 32,
+            "inputs": {
+              "CHILDREN": {
+                "block": {
+                  "type": "sz_g2d_update_each_frame",
+                  "id": "cs8_Ob4d|16,H_/[-c8@",
+                  "inputs": {
+                    "BODY": {
+                      "block": {
+                        "type": "sz_g2d_clear",
+                        "id": "3,H$mb5qi+vzJ;~U)LP9",
+                        "next": {
+                          "block": {
+                            "type": "sz_g2d_draw_backdrop",
+                            "id": "bv+/y72cfyjNc$Jzmc=/",
+                            "fields": {
+                              "IMAGE": "praia-tropical"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_g2d_top_down",
+                                "id": "aNCY-}mISgk^o=1pLNlH",
+                                "fields": {
+                                  "SPRITE": "personagem"
+                                },
+                                "inputs": {
+                                  "SPEED": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "id": "Z]u*qJ#6PGoEJ8@=f.ui",
+                                      "fields": {
+                                        "NUM": 3
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_g2d_clamp_to_screen",
+                                    "id": "4h8}sDEiSjPglql_baDZ",
+                                    "fields": {
+                                      "SPRITE": "personagem"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_js_if_else",
+                                        "id": "Ce/B:L/qnu{aCW?H8TWP",
+                                        "extraState": {
+                                          "hasElse": true
+                                        },
+                                        "inputs": {
+                                          "COND": {
+                                            "block": {
+                                              "type": "sz_val_variable",
+                                              "id": "RJAu*d5+AT93cOAt@DxF",
+                                              "fields": {
+                                                "NAME": "ganhou"
+                                              }
+                                            }
+                                          },
+                                          "THEN": {
+                                            "block": {
+                                              "type": "sz_js_if_else",
+                                              "id": "3G*~p@?sbUJ^mhBI6Vti",
+                                              "extraState": {
+                                                "hasElse": true
+                                              },
+                                              "inputs": {
+                                                "COND": {
+                                                  "block": {
+                                                    "type": "sz_val_compare",
+                                                    "id": ":@v4-hK(iY=`v(Cg9H+t",
+                                                    "fields": {
+                                                      "OP": ">"
+                                                    },
+                                                    "inputs": {
+                                                      "LEFT": {
+                                                        "block": {
+                                                          "type": "sz_g2d_sprite_x",
+                                                          "id": "UBRtwf~j{*B^~Qs{IsFN",
+                                                          "fields": {
+                                                            "SPRITE": "barco"
+                                                          }
+                                                        }
+                                                      },
+                                                      "RIGHT": {
+                                                        "shadow": {
+                                                          "type": "sz_val_number",
+                                                          "id": "Yguy2T/fH%7aW8B?W4a`",
+                                                          "fields": {
+                                                            "NUM": 387
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "THEN": {
+                                                  "block": {
+                                                    "type": "sz_g2d_apply_velocity",
+                                                    "id": "a74HXyEu1/]Ftj?,!}DB",
+                                                    "fields": {
+                                                      "SPRITE": "barco"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_g2d_draw_sprite",
+                                            "id": "u:Q;347~#M2ds.KYqHtD",
+                                            "fields": {
+                                              "SPRITE": "chave"
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_g2d_draw_sprite",
+                                                "id": "{S7R)_mC#J`spL!*EycY",
+                                                "fields": {
+                                                  "SPRITE": "farol"
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_g2d_draw_sprite",
+                                                    "id": "S=4JfMvN:9Ga|_xT0{!,",
+                                                    "fields": {
+                                                      "SPRITE": "barco"
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "sz_g2d_draw_sprite",
+                                                        "id": "I2v:{-^8/Y}P/Vx{t+i^",
+                                                        "fields": {
+                                                          "SPRITE": "personagem"
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "sz_g2d_draw_sprite",
+                                                            "id": "PN)SF,q3f=,*+]=a.YO+",
+                                                            "fields": {
+                                                              "SPRITE": "fundoAviso"
+                                                            },
+                                                            "next": {
+                                                              "block": {
+                                                                "type": "sz_g2d_draw_label",
+                                                                "id": "(B1~Tk-s~XMJ6;9kG:*x",
+                                                                "fields": {
+                                                                  "COLOR": "#ffffff",
+                                                                  "ALIGN": "left"
+                                                                },
+                                                                "inputs": {
+                                                                  "TEXT": {
+                                                                    "block": {
+                                                                      "type": "sz_val_variable",
+                                                                      "id": ":y8;7nXF|3tKUT$tMoNq",
+                                                                      "fields": {
+                                                                        "NAME": "aviso"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "X": {
+                                                                    "shadow": {
+                                                                      "type": "sz_val_number",
+                                                                      "id": "1Tz]X}FR4DQ)/HX;o`wl",
+                                                                      "fields": {
+                                                                        "NUM": 20
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "Y": {
+                                                                    "shadow": {
+                                                                      "type": "sz_val_number",
+                                                                      "id": "}O#nSa1sW[mi+0r[*p_U",
+                                                                      "fields": {
+                                                                        "NUM": 28
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "SIZE": {
+                                                                    "shadow": {
+                                                                      "type": "sz_val_number",
+                                                                      "id": "lV[t/bsf2dVpg=W)0u+t",
+                                                                      "fields": {
+                                                                        "NUM": 16
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "szBehaviorAreasVersion": 7
+    },
+    "installedExtensions": [
+      {
+        "id": "game-2d",
+        "version": "1.2.0",
+        "installedAt": 0
+      }
+    ]
+  },
+  "references": [
+    {
+      "formatVersion": 2,
+      "mode": "blocks",
+      "files": {
+        "index.html": "",
+        "style.css": "",
+        "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(480, 360, \"#94d5f5\");\n  const personagem = SZGame2D.createSprite({ x: 21, y: 141, w: 64, h: 64, image: \"aventureiro\" });\n  const chave = SZGame2D.createSprite({ x: 211, y: 53, w: 32, h: 32, image: \"chave-dourada\" });\n  const farol = SZGame2D.createSprite({ x: 328, y: 40, w: 152, h: 152, image: \"farol-listrado-apagado\" });\n  const barco = SZGame2D.createSprite({ x: 492, y: 240, w: 88, h: 88, image: \"veleiro\" });\n  barco.vx = -1.5; barco.vy = 0;\n  const fundoAviso = SZGame2D.createSprite({ x: 8, y: 8, w: 464, h: 28, color: \"#143d35\" });\n  let aviso = \"Encontre a chave e vá ao farol.\";\n  let ganhou = false;\n  SZGame2D.enableClassicControls(\"directions\");\n  let temChave = false;\n  // Quando acontecer\n  SZGame2D.onOverlap(() => personagem, () => chave, () => {\n    SZGame2D.destroySprite(chave);\n    temChave = true;\n    aviso = \"Você pegou a chave! Agora vá ao farol.\";\n  }, \"eventoDeContato\");\n  SZGame2D.onOverlap(() => personagem, () => farol, () => {\n    if (temChave) {\n      ganhou = true;\n      SZGame2D.setImage(farol, \"farol-listrado-aceso\");\n      aviso = \"Você acendeu o farol! Olhe o barco chegando.\";\n    } else {\n      aviso = \"A porta não abriu. Falta a chave.\";\n    }\n  }, \"eventoDeContato_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    SZGame2D.clear();\n    SZGame2D.drawBackdrop(ctx, \"praia-tropical\");\n    SZGame2D.topDown(personagem, 3);\n    SZGame2D.clampToScreen(personagem, ctx);\n    if (ganhou) {\n      if (SZGame2D.spriteX(barco) > 387) {\n        SZGame2D.applyVelocity(barco);\n      }\n    }\n    SZGame2D.drawSprite(ctx, chave);\n    SZGame2D.drawSprite(ctx, farol);\n    SZGame2D.drawSprite(ctx, barco);\n    SZGame2D.drawSprite(ctx, personagem);\n    SZGame2D.drawSprite(ctx, fundoAviso);\n    SZGame2D.drawLabel(ctx, aviso, 20, 28, \"#ffffff\", 16, \"left\");\n  }, \"quadroDoJogo\");\n}, \"__sz-project\");\n"
+      },
+      "ir": {
+        "version": 2,
+        "html": [],
+        "css": [],
+        "behavior": {
+          "start": [
+            {
+              "type": "g2d:setupStage",
+              "width": 480,
+              "height": 360,
+              "bg": "#94d5f5"
+            },
+            {
+              "type": "g2d:createImageSprite",
+              "varName": "personagem",
+              "x": 21,
+              "y": 141,
+              "w": 64,
+              "h": 64,
+              "image": "aventureiro"
+            },
+            {
+              "type": "g2d:createImageSprite",
+              "varName": "chave",
+              "x": 211,
+              "y": 53,
+              "w": 32,
+              "h": 32,
+              "image": "chave-dourada"
+            },
+            {
+              "type": "g2d:createImageSprite",
+              "varName": "farol",
+              "x": 328,
+              "y": 40,
+              "w": 152,
+              "h": 152,
+              "image": "farol-listrado-apagado"
+            },
+            {
+              "type": "g2d:createImageSprite",
+              "varName": "barco",
+              "x": 492,
+              "y": 240,
+              "w": 88,
+              "h": 88,
+              "image": "veleiro"
+            },
+            {
+              "type": "g2d:setVelocity",
+              "spriteVar": "barco",
+              "vx": {
+                "type": "num",
+                "value": -1.5
+              },
+              "vy": {
+                "type": "num",
+                "value": 0
+              }
+            },
+            {
+              "type": "g2d:createSprite",
+              "varName": "fundoAviso",
+              "x": 8,
+              "y": 8,
+              "w": 464,
+              "h": 28,
+              "color": "#143d35"
+            },
+            {
+              "type": "var",
+              "name": "aviso",
+              "value": {
+                "type": "str",
+                "value": "Encontre a chave e vá ao farol."
+              }
+            },
+            {
+              "type": "var",
+              "name": "ganhou",
+              "value": {
+                "type": "bool",
+                "value": false
+              }
+            },
+            {
+              "type": "g2d:enableClassicControls",
+              "mode": "directions"
+            },
+            {
+              "type": "var",
+              "name": "temChave",
+              "value": {
+                "type": "bool",
+                "value": false
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "g2d:onOverlap",
+              "aVar": "personagem",
+              "bVar": "chave",
+              "body": [
+                {
+                  "type": "g2d:destroySprite",
+                  "spriteVar": "chave"
+                },
+                {
+                  "type": "assign",
+                  "name": "temChave",
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  }
+                },
+                {
+                  "type": "assign",
+                  "name": "aviso",
+                  "value": {
+                    "type": "str",
+                    "value": "Você pegou a chave! Agora vá ao farol."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "g2d:onOverlap",
+              "aVar": "personagem",
+              "bVar": "farol",
+              "body": [
+                {
+                  "type": "if",
+                  "cond": {
+                    "type": "var",
+                    "name": "temChave"
+                  },
+                  "then": [
+                    {
+                      "type": "assign",
+                      "name": "ganhou",
+                      "value": {
+                        "type": "bool",
+                        "value": true
+                      }
+                    },
+                    {
+                      "type": "g2d:setImage",
+                      "spriteVar": "farol",
+                      "image": "farol-listrado-aceso"
+                    },
+                    {
+                      "type": "assign",
+                      "name": "aviso",
+                      "value": {
+                        "type": "str",
+                        "value": "Você acendeu o farol! Olhe o barco chegando."
+                      }
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "assign",
+                      "name": "aviso",
+                      "value": {
+                        "type": "str",
+                        "value": "A porta não abriu. Falta a chave."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "loops": [
+            {
+              "type": "g2d:updateEachFrame",
+              "body": [
+                {
+                  "type": "g2d:clear"
+                },
+                {
+                  "type": "g2d:drawBackdrop",
+                  "ctxVar": "ctx",
+                  "image": "praia-tropical"
+                },
+                {
+                  "type": "g2d:topDown",
+                  "spriteVar": "personagem",
+                  "speed": 3
+                },
+                {
+                  "type": "g2d:clampToScreen",
+                  "spriteVar": "personagem",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "if",
+                  "cond": {
+                    "type": "var",
+                    "name": "ganhou"
+                  },
+                  "then": [
+                    {
+                      "type": "if",
+                      "cond": {
+                        "type": "binop",
+                        "op": ">",
+                        "left": {
+                          "type": "g2d:spriteX",
+                          "spriteVar": "barco"
+                        },
+                        "right": {
+                          "type": "num",
+                          "value": 387
+                        }
+                      },
+                      "then": [
+                        {
+                          "type": "g2d:applyVelocity",
+                          "spriteVar": "barco"
+                        }
+                      ],
+                      "else": []
+                    }
+                  ],
+                  "else": []
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "chave",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "farol",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "barco",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "personagem",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "fundoAviso",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawLabel",
+                  "ctxVar": "ctx",
+                  "text": {
+                    "type": "var",
+                    "name": "aviso"
+                  },
+                  "x": 20,
+                  "y": 28,
+                  "color": "#ffffff",
+                  "size": 16,
+                  "align": "left"
+                }
+              ]
+            }
+          ]
+        },
+        "extensions": [
+          {
+            "extensionId": "game-2d"
+          }
+        ]
+      },
+      "blocksState": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "sz_frame_start",
+              "inputs": {
+                "CHILDREN": {
+                  "block": {
+                    "type": "sz_g2d_setup_stage",
+                    "fields": {
+                      "BG": "#94d5f5"
+                    },
+                    "inputs": {
+                      "W": {
+                        "shadow": {
+                          "type": "sz_val_number",
+                          "fields": {
+                            "NUM": 480
+                          }
+                        }
+                      },
+                      "H": {
+                        "shadow": {
+                          "type": "sz_val_number",
+                          "fields": {
+                            "NUM": 360
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_g2d_create_image_sprite",
+                        "fields": {
+                          "NAME": "personagem",
+                          "IMAGE": "aventureiro"
+                        },
+                        "inputs": {
+                          "X": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 21
+                              }
+                            }
+                          },
+                          "Y": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 141
+                              }
+                            }
+                          },
+                          "W": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 64
+                              }
+                            }
+                          },
+                          "H": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 64
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_g2d_create_image_sprite",
+                            "fields": {
+                              "NAME": "chave",
+                              "IMAGE": "chave-dourada"
+                            },
+                            "inputs": {
+                              "X": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 211
+                                  }
+                                }
+                              },
+                              "Y": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 53
+                                  }
+                                }
+                              },
+                              "W": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 32
+                                  }
+                                }
+                              },
+                              "H": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 32
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_g2d_create_image_sprite",
+                                "fields": {
+                                  "NAME": "farol",
+                                  "IMAGE": "farol-listrado-apagado"
+                                },
+                                "inputs": {
+                                  "X": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 328
+                                      }
+                                    }
+                                  },
+                                  "Y": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 40
+                                      }
+                                    }
+                                  },
+                                  "W": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 152
+                                      }
+                                    }
+                                  },
+                                  "H": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 152
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_g2d_create_image_sprite",
+                                    "fields": {
+                                      "NAME": "barco",
+                                      "IMAGE": "veleiro"
+                                    },
+                                    "inputs": {
+                                      "X": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 492
+                                          }
+                                        }
+                                      },
+                                      "Y": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 240
+                                          }
+                                        }
+                                      },
+                                      "W": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 88
+                                          }
+                                        }
+                                      },
+                                      "H": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 88
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_g2d_set_velocity",
+                                        "fields": {
+                                          "SPRITE": "barco"
+                                        },
+                                        "inputs": {
+                                          "VX": {
+                                            "shadow": {
+                                              "type": "sz_val_number",
+                                              "fields": {
+                                                "NUM": -1.5
+                                              }
+                                            }
+                                          },
+                                          "VY": {
+                                            "shadow": {
+                                              "type": "sz_val_number",
+                                              "fields": {
+                                                "NUM": 0
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_g2d_create_sprite",
+                                            "fields": {
+                                              "NAME": "fundoAviso",
+                                              "COLOR": "#143d35"
+                                            },
+                                            "inputs": {
+                                              "X": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 8
+                                                  }
+                                                }
+                                              },
+                                              "Y": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 8
+                                                  }
+                                                }
+                                              },
+                                              "W": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 464
+                                                  }
+                                                }
+                                              },
+                                              "H": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 28
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_js_var_create",
+                                                "fields": {
+                                                  "NAME": "aviso"
+                                                },
+                                                "inputs": {
+                                                  "VALUE": {
+                                                    "block": {
+                                                      "type": "sz_val_text",
+                                                      "fields": {
+                                                        "TEXT": "Encontre a chave e vá ao farol."
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_js_var_create",
+                                                    "fields": {
+                                                      "NAME": "ganhou"
+                                                    },
+                                                    "inputs": {
+                                                      "VALUE": {
+                                                        "block": {
+                                                          "type": "sz_val_bool",
+                                                          "fields": {
+                                                            "VALUE": "false"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "sz_g2d_enable_classic_controls",
+                                                        "fields": {
+                                                          "MODE": "directions"
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "sz_js_var_create",
+                                                            "fields": {
+                                                              "NAME": "temChave"
+                                                            },
+                                                            "inputs": {
+                                                              "VALUE": {
+                                                                "block": {
+                                                                  "type": "sz_val_bool",
+                                                                  "fields": {
+                                                                    "VALUE": "false"
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "x": 32,
+              "y": 392
+            },
+            {
+              "type": "sz_frame_events",
+              "inputs": {
+                "CHILDREN": {
+                  "block": {
+                    "type": "sz_g2d_on_overlap",
+                    "fields": {
+                      "A": "personagem",
+                      "B": "chave"
+                    },
+                    "inputs": {
+                      "BODY": {
+                        "block": {
+                          "type": "sz_g2d_destroy_sprite",
+                          "fields": {
+                            "SPRITE": "chave"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_js_var_assign",
+                              "fields": {
+                                "NAME": "temChave"
+                              },
+                              "inputs": {
+                                "VALUE": {
+                                  "block": {
+                                    "type": "sz_val_bool",
+                                    "fields": {
+                                      "VALUE": "true"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_js_var_assign",
+                                  "fields": {
+                                    "NAME": "aviso"
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "fields": {
+                                          "TEXT": "Você pegou a chave! Agora vá ao farol."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_g2d_on_overlap",
+                        "fields": {
+                          "A": "personagem",
+                          "B": "farol"
+                        },
+                        "inputs": {
+                          "BODY": {
+                            "block": {
+                              "type": "sz_js_if_else",
+                              "inputs": {
+                                "THEN": {
+                                  "block": {
+                                    "type": "sz_js_var_assign",
+                                    "fields": {
+                                      "NAME": "ganhou"
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_bool",
+                                          "fields": {
+                                            "VALUE": "true"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_g2d_set_image",
+                                        "fields": {
+                                          "SPRITE": "farol",
+                                          "IMAGE": "farol-listrado-aceso"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_js_var_assign",
+                                            "fields": {
+                                              "NAME": "aviso"
+                                            },
+                                            "inputs": {
+                                              "VALUE": {
+                                                "block": {
+                                                  "type": "sz_val_text",
+                                                  "fields": {
+                                                    "TEXT": "Você acendeu o farol! Olhe o barco chegando."
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "ELSE": {
+                                  "block": {
+                                    "type": "sz_js_var_assign",
+                                    "fields": {
+                                      "NAME": "aviso"
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_text",
+                                          "fields": {
+                                            "TEXT": "A porta não abriu. Falta a chave."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "COND": {
+                                  "block": {
+                                    "type": "sz_val_variable",
+                                    "fields": {
+                                      "NAME": "temChave"
+                                    }
+                                  }
+                                }
+                              },
+                              "extraState": {
+                                "hasElse": true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "x": 932,
+              "y": 392
+            },
+            {
+              "type": "sz_frame_loops",
+              "inputs": {
+                "CHILDREN": {
+                  "block": {
+                    "type": "sz_g2d_update_each_frame",
+                    "inputs": {
+                      "BODY": {
+                        "block": {
+                          "type": "sz_g2d_clear",
+                          "next": {
+                            "block": {
+                              "type": "sz_g2d_draw_backdrop",
+                              "fields": {
+                                "IMAGE": "praia-tropical"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_g2d_top_down",
+                                  "fields": {
+                                    "SPRITE": "personagem"
+                                  },
+                                  "inputs": {
+                                    "SPEED": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "fields": {
+                                          "NUM": 3
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_g2d_clamp_to_screen",
+                                      "fields": {
+                                        "SPRITE": "personagem"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_js_if_else",
+                                          "inputs": {
+                                            "THEN": {
+                                              "block": {
+                                                "type": "sz_js_if_else",
+                                                "inputs": {
+                                                  "THEN": {
+                                                    "block": {
+                                                      "type": "sz_g2d_apply_velocity",
+                                                      "fields": {
+                                                        "SPRITE": "barco"
+                                                      }
+                                                    }
+                                                  },
+                                                  "COND": {
+                                                    "block": {
+                                                      "type": "sz_val_compare",
+                                                      "fields": {
+                                                        "OP": ">"
+                                                      },
+                                                      "inputs": {
+                                                        "LEFT": {
+                                                          "block": {
+                                                            "type": "sz_g2d_sprite_x",
+                                                            "fields": {
+                                                              "SPRITE": "barco"
+                                                            }
+                                                          }
+                                                        },
+                                                        "RIGHT": {
+                                                          "shadow": {
+                                                            "type": "sz_val_number",
+                                                            "fields": {
+                                                              "NUM": 387
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "extraState": {
+                                                  "hasElse": true
+                                                }
+                                              }
+                                            },
+                                            "COND": {
+                                              "block": {
+                                                "type": "sz_val_variable",
+                                                "fields": {
+                                                  "NAME": "ganhou"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "extraState": {
+                                            "hasElse": true
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "sz_g2d_draw_sprite",
+                                              "fields": {
+                                                "SPRITE": "chave"
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "sz_g2d_draw_sprite",
+                                                  "fields": {
+                                                    "SPRITE": "farol"
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "sz_g2d_draw_sprite",
+                                                      "fields": {
+                                                        "SPRITE": "barco"
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "sz_g2d_draw_sprite",
+                                                          "fields": {
+                                                            "SPRITE": "personagem"
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "sz_g2d_draw_sprite",
+                                                              "fields": {
+                                                                "SPRITE": "fundoAviso"
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "sz_g2d_draw_label",
+                                                                  "fields": {
+                                                                    "COLOR": "#ffffff",
+                                                                    "ALIGN": "left"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "TEXT": {
+                                                                      "block": {
+                                                                        "type": "sz_val_variable",
+                                                                        "fields": {
+                                                                          "NAME": "aviso"
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "X": {
+                                                                      "shadow": {
+                                                                        "type": "sz_val_number",
+                                                                        "fields": {
+                                                                          "NUM": 20
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "Y": {
+                                                                      "shadow": {
+                                                                        "type": "sz_val_number",
+                                                                        "fields": {
+                                                                          "NUM": 28
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "SIZE": {
+                                                                      "shadow": {
+                                                                        "type": "sz_val_number",
+                                                                        "fields": {
+                                                                          "NUM": 16
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "x": 1832,
+              "y": 392
+            }
+          ]
+        }
+      },
+      "installedExtensions": [
+        {
+          "id": "game-2d",
+          "version": "1.2.0",
+          "installedAt": 0
+        }
+      ]
+    },
+    {
+      "formatVersion": 2,
+      "mode": "blocks",
+      "files": {
+        "index.html": "",
+        "style.css": "",
+        "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(480, 360, \"#94d5f5\");\n  const personagem = SZGame2D.createSprite({ x: 21, y: 141, w: 64, h: 64, image: \"aventureiro\" });\n  const chave = SZGame2D.createSprite({ x: 211, y: 53, w: 32, h: 32, image: \"minha-chave\" });\n  const farol = SZGame2D.createSprite({ x: 328, y: 40, w: 152, h: 152, image: \"farol-listrado-apagado\" });\n  const barco = SZGame2D.createSprite({ x: 492, y: 240, w: 88, h: 88, image: \"veleiro\" });\n  barco.vx = -1.5; barco.vy = 0;\n  const fundoAviso = SZGame2D.createSprite({ x: 8, y: 8, w: 464, h: 28, color: \"#143d35\" });\n  let aviso = \"Encontre a chave e vá ao farol.\";\n  let ganhou = false;\n  SZGame2D.enableClassicControls(\"directions\");\n  let temChave = false;\n  // Quando acontecer\n  SZGame2D.onOverlap(() => personagem, () => chave, () => {\n    SZGame2D.destroySprite(chave);\n    temChave = true;\n    aviso = \"Você pegou a chave! Agora vá ao farol.\";\n  }, \"eventoDeContato\");\n  SZGame2D.onOverlap(() => personagem, () => farol, () => {\n    if (temChave) {\n      ganhou = true;\n      SZGame2D.setImage(farol, \"farol-listrado-aceso\");\n      aviso = \"Você acendeu o farol! Olhe o barco chegando.\";\n    } else {\n      aviso = \"A porta não abriu. Falta a chave.\";\n    }\n  }, \"eventoDeContato_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    SZGame2D.clear();\n    SZGame2D.drawBackdrop(ctx, \"praia-tropical\");\n    SZGame2D.topDown(personagem, 3);\n    SZGame2D.clampToScreen(personagem, ctx);\n    if (ganhou) {\n      if (SZGame2D.spriteX(barco) > 387) {\n        SZGame2D.applyVelocity(barco);\n      }\n    }\n    SZGame2D.drawSprite(ctx, chave);\n    SZGame2D.drawSprite(ctx, farol);\n    SZGame2D.drawSprite(ctx, barco);\n    SZGame2D.drawSprite(ctx, personagem);\n    SZGame2D.drawSprite(ctx, fundoAviso);\n    SZGame2D.drawLabel(ctx, aviso, 20, 28, \"#ffffff\", 16, \"left\");\n  }, \"quadroDoJogo\");\n}, \"__sz-project\");\n"
+      },
+      "ir": {
+        "version": 2,
+        "html": [],
+        "css": [],
+        "behavior": {
+          "start": [
+            {
+              "type": "g2d:setupStage",
+              "width": 480,
+              "height": 360,
+              "bg": "#94d5f5"
+            },
+            {
+              "type": "g2d:createImageSprite",
+              "varName": "personagem",
+              "x": 21,
+              "y": 141,
+              "w": 64,
+              "h": 64,
+              "image": "aventureiro"
+            },
+            {
+              "type": "g2d:createImageSprite",
+              "varName": "chave",
+              "x": 211,
+              "y": 53,
+              "w": 32,
+              "h": 32,
+              "image": "minha-chave"
+            },
+            {
+              "type": "g2d:createImageSprite",
+              "varName": "farol",
+              "x": 328,
+              "y": 40,
+              "w": 152,
+              "h": 152,
+              "image": "farol-listrado-apagado"
+            },
+            {
+              "type": "g2d:createImageSprite",
+              "varName": "barco",
+              "x": 492,
+              "y": 240,
+              "w": 88,
+              "h": 88,
+              "image": "veleiro"
+            },
+            {
+              "type": "g2d:setVelocity",
+              "spriteVar": "barco",
+              "vx": {
+                "type": "num",
+                "value": -1.5
+              },
+              "vy": {
+                "type": "num",
+                "value": 0
+              }
+            },
+            {
+              "type": "g2d:createSprite",
+              "varName": "fundoAviso",
+              "x": 8,
+              "y": 8,
+              "w": 464,
+              "h": 28,
+              "color": "#143d35"
+            },
+            {
+              "type": "var",
+              "name": "aviso",
+              "value": {
+                "type": "str",
+                "value": "Encontre a chave e vá ao farol."
+              }
+            },
+            {
+              "type": "var",
+              "name": "ganhou",
+              "value": {
+                "type": "bool",
+                "value": false
+              }
+            },
+            {
+              "type": "g2d:enableClassicControls",
+              "mode": "directions"
+            },
+            {
+              "type": "var",
+              "name": "temChave",
+              "value": {
+                "type": "bool",
+                "value": false
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "g2d:onOverlap",
+              "aVar": "personagem",
+              "bVar": "chave",
+              "body": [
+                {
+                  "type": "g2d:destroySprite",
+                  "spriteVar": "chave"
+                },
+                {
+                  "type": "assign",
+                  "name": "temChave",
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  }
+                },
+                {
+                  "type": "assign",
+                  "name": "aviso",
+                  "value": {
+                    "type": "str",
+                    "value": "Você pegou a chave! Agora vá ao farol."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "g2d:onOverlap",
+              "aVar": "personagem",
+              "bVar": "farol",
+              "body": [
+                {
+                  "type": "if",
+                  "cond": {
+                    "type": "var",
+                    "name": "temChave"
+                  },
+                  "then": [
+                    {
+                      "type": "assign",
+                      "name": "ganhou",
+                      "value": {
+                        "type": "bool",
+                        "value": true
+                      }
+                    },
+                    {
+                      "type": "g2d:setImage",
+                      "spriteVar": "farol",
+                      "image": "farol-listrado-aceso"
+                    },
+                    {
+                      "type": "assign",
+                      "name": "aviso",
+                      "value": {
+                        "type": "str",
+                        "value": "Você acendeu o farol! Olhe o barco chegando."
+                      }
+                    }
+                  ],
+                  "else": [
+                    {
+                      "type": "assign",
+                      "name": "aviso",
+                      "value": {
+                        "type": "str",
+                        "value": "A porta não abriu. Falta a chave."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "loops": [
+            {
+              "type": "g2d:updateEachFrame",
+              "body": [
+                {
+                  "type": "g2d:clear"
+                },
+                {
+                  "type": "g2d:drawBackdrop",
+                  "ctxVar": "ctx",
+                  "image": "praia-tropical"
+                },
+                {
+                  "type": "g2d:topDown",
+                  "spriteVar": "personagem",
+                  "speed": 3
+                },
+                {
+                  "type": "g2d:clampToScreen",
+                  "spriteVar": "personagem",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "if",
+                  "cond": {
+                    "type": "var",
+                    "name": "ganhou"
+                  },
+                  "then": [
+                    {
+                      "type": "if",
+                      "cond": {
+                        "type": "binop",
+                        "op": ">",
+                        "left": {
+                          "type": "g2d:spriteX",
+                          "spriteVar": "barco"
+                        },
+                        "right": {
+                          "type": "num",
+                          "value": 387
+                        }
+                      },
+                      "then": [
+                        {
+                          "type": "g2d:applyVelocity",
+                          "spriteVar": "barco"
+                        }
+                      ],
+                      "else": []
+                    }
+                  ],
+                  "else": []
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "chave",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "farol",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "barco",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "personagem",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawSprite",
+                  "spriteVar": "fundoAviso",
+                  "ctxVar": "ctx"
+                },
+                {
+                  "type": "g2d:drawLabel",
+                  "ctxVar": "ctx",
+                  "text": {
+                    "type": "var",
+                    "name": "aviso"
+                  },
+                  "x": 20,
+                  "y": 28,
+                  "color": "#ffffff",
+                  "size": 16,
+                  "align": "left"
+                }
+              ]
+            }
+          ]
+        },
+        "extensions": [
+          {
+            "extensionId": "game-2d"
+          }
+        ]
+      },
+      "blocksState": {
+        "blocks": {
+          "languageVersion": 0,
+          "blocks": [
+            {
+              "type": "sz_frame_start",
+              "inputs": {
+                "CHILDREN": {
+                  "block": {
+                    "type": "sz_g2d_setup_stage",
+                    "fields": {
+                      "BG": "#94d5f5"
+                    },
+                    "inputs": {
+                      "W": {
+                        "shadow": {
+                          "type": "sz_val_number",
+                          "fields": {
+                            "NUM": 480
+                          }
+                        }
+                      },
+                      "H": {
+                        "shadow": {
+                          "type": "sz_val_number",
+                          "fields": {
+                            "NUM": 360
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_g2d_create_image_sprite",
+                        "fields": {
+                          "NAME": "personagem",
+                          "IMAGE": "aventureiro"
+                        },
+                        "inputs": {
+                          "X": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 21
+                              }
+                            }
+                          },
+                          "Y": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 141
+                              }
+                            }
+                          },
+                          "W": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 64
+                              }
+                            }
+                          },
+                          "H": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 64
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_g2d_create_image_sprite",
+                            "fields": {
+                              "NAME": "chave",
+                              "IMAGE": "minha-chave"
+                            },
+                            "inputs": {
+                              "X": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 211
+                                  }
+                                }
+                              },
+                              "Y": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 53
+                                  }
+                                }
+                              },
+                              "W": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 32
+                                  }
+                                }
+                              },
+                              "H": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 32
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_g2d_create_image_sprite",
+                                "fields": {
+                                  "NAME": "farol",
+                                  "IMAGE": "farol-listrado-apagado"
+                                },
+                                "inputs": {
+                                  "X": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 328
+                                      }
+                                    }
+                                  },
+                                  "Y": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 40
+                                      }
+                                    }
+                                  },
+                                  "W": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 152
+                                      }
+                                    }
+                                  },
+                                  "H": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 152
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_g2d_create_image_sprite",
+                                    "fields": {
+                                      "NAME": "barco",
+                                      "IMAGE": "veleiro"
+                                    },
+                                    "inputs": {
+                                      "X": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 492
+                                          }
+                                        }
+                                      },
+                                      "Y": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 240
+                                          }
+                                        }
+                                      },
+                                      "W": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 88
+                                          }
+                                        }
+                                      },
+                                      "H": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 88
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_g2d_set_velocity",
+                                        "fields": {
+                                          "SPRITE": "barco"
+                                        },
+                                        "inputs": {
+                                          "VX": {
+                                            "shadow": {
+                                              "type": "sz_val_number",
+                                              "fields": {
+                                                "NUM": -1.5
+                                              }
+                                            }
+                                          },
+                                          "VY": {
+                                            "shadow": {
+                                              "type": "sz_val_number",
+                                              "fields": {
+                                                "NUM": 0
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_g2d_create_sprite",
+                                            "fields": {
+                                              "NAME": "fundoAviso",
+                                              "COLOR": "#143d35"
+                                            },
+                                            "inputs": {
+                                              "X": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 8
+                                                  }
+                                                }
+                                              },
+                                              "Y": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 8
+                                                  }
+                                                }
+                                              },
+                                              "W": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 464
+                                                  }
+                                                }
+                                              },
+                                              "H": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 28
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_js_var_create",
+                                                "fields": {
+                                                  "NAME": "aviso"
+                                                },
+                                                "inputs": {
+                                                  "VALUE": {
+                                                    "block": {
+                                                      "type": "sz_val_text",
+                                                      "fields": {
+                                                        "TEXT": "Encontre a chave e vá ao farol."
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_js_var_create",
+                                                    "fields": {
+                                                      "NAME": "ganhou"
+                                                    },
+                                                    "inputs": {
+                                                      "VALUE": {
+                                                        "block": {
+                                                          "type": "sz_val_bool",
+                                                          "fields": {
+                                                            "VALUE": "false"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "sz_g2d_enable_classic_controls",
+                                                        "fields": {
+                                                          "MODE": "directions"
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "sz_js_var_create",
+                                                            "fields": {
+                                                              "NAME": "temChave"
+                                                            },
+                                                            "inputs": {
+                                                              "VALUE": {
+                                                                "block": {
+                                                                  "type": "sz_val_bool",
+                                                                  "fields": {
+                                                                    "VALUE": "false"
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "x": 32,
+              "y": 392
+            },
+            {
+              "type": "sz_frame_events",
+              "inputs": {
+                "CHILDREN": {
+                  "block": {
+                    "type": "sz_g2d_on_overlap",
+                    "fields": {
+                      "A": "personagem",
+                      "B": "chave"
+                    },
+                    "inputs": {
+                      "BODY": {
+                        "block": {
+                          "type": "sz_g2d_destroy_sprite",
+                          "fields": {
+                            "SPRITE": "chave"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "sz_js_var_assign",
+                              "fields": {
+                                "NAME": "temChave"
+                              },
+                              "inputs": {
+                                "VALUE": {
+                                  "block": {
+                                    "type": "sz_val_bool",
+                                    "fields": {
+                                      "VALUE": "true"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_js_var_assign",
+                                  "fields": {
+                                    "NAME": "aviso"
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "sz_val_text",
+                                        "fields": {
+                                          "TEXT": "Você pegou a chave! Agora vá ao farol."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_g2d_on_overlap",
+                        "fields": {
+                          "A": "personagem",
+                          "B": "farol"
+                        },
+                        "inputs": {
+                          "BODY": {
+                            "block": {
+                              "type": "sz_js_if_else",
+                              "inputs": {
+                                "THEN": {
+                                  "block": {
+                                    "type": "sz_js_var_assign",
+                                    "fields": {
+                                      "NAME": "ganhou"
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_bool",
+                                          "fields": {
+                                            "VALUE": "true"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_g2d_set_image",
+                                        "fields": {
+                                          "SPRITE": "farol",
+                                          "IMAGE": "farol-listrado-aceso"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_js_var_assign",
+                                            "fields": {
+                                              "NAME": "aviso"
+                                            },
+                                            "inputs": {
+                                              "VALUE": {
+                                                "block": {
+                                                  "type": "sz_val_text",
+                                                  "fields": {
+                                                    "TEXT": "Você acendeu o farol! Olhe o barco chegando."
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "ELSE": {
+                                  "block": {
+                                    "type": "sz_js_var_assign",
+                                    "fields": {
+                                      "NAME": "aviso"
+                                    },
+                                    "inputs": {
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "sz_val_text",
+                                          "fields": {
+                                            "TEXT": "A porta não abriu. Falta a chave."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "COND": {
+                                  "block": {
+                                    "type": "sz_val_variable",
+                                    "fields": {
+                                      "NAME": "temChave"
+                                    }
+                                  }
+                                }
+                              },
+                              "extraState": {
+                                "hasElse": true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "x": 932,
+              "y": 392
+            },
+            {
+              "type": "sz_frame_loops",
+              "inputs": {
+                "CHILDREN": {
+                  "block": {
+                    "type": "sz_g2d_update_each_frame",
+                    "inputs": {
+                      "BODY": {
+                        "block": {
+                          "type": "sz_g2d_clear",
+                          "next": {
+                            "block": {
+                              "type": "sz_g2d_draw_backdrop",
+                              "fields": {
+                                "IMAGE": "praia-tropical"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_g2d_top_down",
+                                  "fields": {
+                                    "SPRITE": "personagem"
+                                  },
+                                  "inputs": {
+                                    "SPEED": {
+                                      "shadow": {
+                                        "type": "sz_val_number",
+                                        "fields": {
+                                          "NUM": 3
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_g2d_clamp_to_screen",
+                                      "fields": {
+                                        "SPRITE": "personagem"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_js_if_else",
+                                          "inputs": {
+                                            "THEN": {
+                                              "block": {
+                                                "type": "sz_js_if_else",
+                                                "inputs": {
+                                                  "THEN": {
+                                                    "block": {
+                                                      "type": "sz_g2d_apply_velocity",
+                                                      "fields": {
+                                                        "SPRITE": "barco"
+                                                      }
+                                                    }
+                                                  },
+                                                  "COND": {
+                                                    "block": {
+                                                      "type": "sz_val_compare",
+                                                      "fields": {
+                                                        "OP": ">"
+                                                      },
+                                                      "inputs": {
+                                                        "LEFT": {
+                                                          "block": {
+                                                            "type": "sz_g2d_sprite_x",
+                                                            "fields": {
+                                                              "SPRITE": "barco"
+                                                            }
+                                                          }
+                                                        },
+                                                        "RIGHT": {
+                                                          "shadow": {
+                                                            "type": "sz_val_number",
+                                                            "fields": {
+                                                              "NUM": 387
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "extraState": {
+                                                  "hasElse": true
+                                                }
+                                              }
+                                            },
+                                            "COND": {
+                                              "block": {
+                                                "type": "sz_val_variable",
+                                                "fields": {
+                                                  "NAME": "ganhou"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "extraState": {
+                                            "hasElse": true
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "sz_g2d_draw_sprite",
+                                              "fields": {
+                                                "SPRITE": "chave"
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "sz_g2d_draw_sprite",
+                                                  "fields": {
+                                                    "SPRITE": "farol"
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "sz_g2d_draw_sprite",
+                                                      "fields": {
+                                                        "SPRITE": "barco"
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "sz_g2d_draw_sprite",
+                                                          "fields": {
+                                                            "SPRITE": "personagem"
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "sz_g2d_draw_sprite",
+                                                              "fields": {
+                                                                "SPRITE": "fundoAviso"
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "sz_g2d_draw_label",
+                                                                  "fields": {
+                                                                    "COLOR": "#ffffff",
+                                                                    "ALIGN": "left"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "TEXT": {
+                                                                      "block": {
+                                                                        "type": "sz_val_variable",
+                                                                        "fields": {
+                                                                          "NAME": "aviso"
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "X": {
+                                                                      "shadow": {
+                                                                        "type": "sz_val_number",
+                                                                        "fields": {
+                                                                          "NUM": 20
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "Y": {
+                                                                      "shadow": {
+                                                                        "type": "sz_val_number",
+                                                                        "fields": {
+                                                                          "NUM": 28
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "SIZE": {
+                                                                      "shadow": {
+                                                                        "type": "sz_val_number",
+                                                                        "fields": {
+                                                                          "NUM": 16
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "x": 1832,
+              "y": 392
+            }
+          ]
+        }
+      },
+      "installedExtensions": [
+        {
+          "id": "game-2d",
+          "version": "1.2.0",
+          "installedAt": 0
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "minha-chave-em-execucao",
+      "label": "A chave começa com o seu desenho e continua sendo recolhida.",
+      "hint": "Teste uma partida nova: leve o personagem até a chave. Ela precisa aparecer com o seu desenho e sumir quando o personagem encostar.",
+      "rule": {
+        "type": "behavior",
+        "steps": [
+          {
+            "action": "approachSprite",
+            "actorPath": "personagem",
+            "targetPath": "chave",
+            "timeoutMs": 7500
+          }
+        ],
+        "checkpoints": [
+          {
+            "afterStep": 0,
+            "expect": {
+              "target": {
+                "kind": "value",
+                "path": "chave.imageName"
+              },
+              "compare": "equals",
+              "value": "minha-chave"
+            }
+          }
+        ],
+        "expect": {
+          "target": {
+            "kind": "value",
+            "path": "temChave"
+          },
+          "compare": "equals",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "minha-chave-no-sprite",
+      "label": "Em Ao iniciar, no bloco Criar sprite chave, use a imagem minha-chave.",
+      "hint": "Procure o bloco Criar sprite chave em Ao iniciar. No fim dele, clique na imagem e escolha minha-chave.",
+      "rule": {
+        "type": "usesBlock",
+        "blockType": "sz_g2d_create_image_sprite",
+        "area": "start",
+        "fields": {
+          "NAME": "chave",
+          "IMAGE": "minha-chave"
+        }
+      }
+    }
+  ]
+}

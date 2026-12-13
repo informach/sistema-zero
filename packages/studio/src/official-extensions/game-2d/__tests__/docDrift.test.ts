@@ -9,6 +9,8 @@ import {
   MOLD_ONLY_STATEMENT_TYPES,
   START_ONLY_STATEMENT_TYPES,
 } from '#ir'
+import { SPRITE_LOOP_BINDERS } from '../../../blockly/fields/symbolBindingContracts'
+import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../../../ir/programmingReferences'
 import {
   NO_PALETTE_TREE_DRIFT,
   NO_TOOLBOX_DRIFT,
@@ -400,9 +402,6 @@ describe('g2d — a doc/IA não podem citar categoria que não existe', () => {
    */
   it('todo bloco que DÁ NOME a alguma coisa está nos mapas de campo do Blockly', () => {
     const picker = readFileSync(join(import.meta.dir, '../../../blockly/fields/FieldNamePicker.ts'))
-    const spritePicker = readFileSync(
-      join(import.meta.dir, '../../../blockly/fields/FieldSpritePicker.ts'),
-    )
     const args = (block: (typeof gameTwoDBlocks)[number]) =>
       [block.args0, block.args1, block.args2].flat().filter(Boolean) as Array<{
         name?: string
@@ -427,11 +426,11 @@ describe('g2d — a doc/IA não podem citar categoria que não existe', () => {
     // seletor de sprite com escopo, senão a criança tem que digitar.
     const comNomeLocal = gameTwoDBlocks.filter((b) => args(b).some((a) => a.name === 'ANAME'))
     expect(comNomeLocal.length, 'anti-vácuo: nenhum bloco com nome local').toBeGreaterThan(3)
-    const binders = String(spritePicker).slice(
-      String(spritePicker).indexOf('const SPRITE_LOOP_BINDERS'),
-    )
     for (const block of comNomeLocal) {
-      expect(binders, `${block.type}: falta em SPRITE_LOOP_BINDERS`).toContain(`${block.type}: [`)
+      expect(
+        SPRITE_LOOP_BINDERS[block.type],
+        `${block.type}: falta em SPRITE_LOOP_BINDERS`,
+      ).toContain('ANAME')
     }
   })
 
@@ -641,9 +640,10 @@ describe('g2d — a doc/IA não podem citar categoria que não existe', () => {
       readFileSync(join(import.meta.dir, '../../../ir/schema.ts'), 'utf8'),
       'G2D_DECLARATION_FIELDS',
     )
-    const dasReferencias = chaves(
-      readFileSync(join(import.meta.dir, '../../../ir/programmingReferences.ts'), 'utf8'),
-      'VARIABLE_DECLARATION_FIELDS',
+    const dasReferencias = new Set(
+      Object.keys(PROGRAMMING_VARIABLE_DECLARATION_FIELDS).filter((type) =>
+        type.startsWith('g2d:'),
+      ),
     )
     expect(doSchema.size, 'anti-vácuo: o mapa do schema veio vazio').toBeGreaterThan(15)
     expect([...doSchema].filter((tipo) => !dasReferencias.has(tipo))).toEqual([])

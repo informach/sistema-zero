@@ -290,6 +290,10 @@ export async function createPythonDistributionRegistry(options: {
         'Referrer-Policy': 'no-referrer',
         'Access-Control-Allow-Origin': '*',
         'Cross-Origin-Resource-Policy': 'cross-origin',
+        // Firefox has no `credentialless` iframe: under the COEP of /estudio/pro and /arquipelago
+        // it embeds this cross-origin frame only when the document declares COEP itself. Every
+        // frame subresource is CORS/CORP from this route; its blob workers inherit the policy.
+        ...(file.path.endsWith('.html') ? { 'Cross-Origin-Embedder-Policy': 'require-corp' } : {}),
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
       })
       if (encoding === 'gzip') headers.set('Content-Encoding', 'gzip')

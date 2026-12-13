@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { StudioPythonBindingsSchema } from './python-bindings'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 
 const names = (maxChars: number) =>
@@ -17,7 +18,8 @@ const names = (maxChars: number) =>
  */
 export const StudioPythonStructureFactsSchema = z
   .strictObject({
-    version: z.literal(1),
+    version: z.literal(2),
+    bindings: StudioPythonBindingsSchema,
     nodesVisited: z.number().int().min(1).max(limits.nodes),
     usesLoop: z.boolean(),
     usesConditional: z.boolean(),
@@ -36,3 +38,5 @@ export const StudioPythonStructureFactsSchema = z
   })
 
 export type StudioPythonStructureFacts = z.infer<typeof StudioPythonStructureFactsSchema>
+
+export { type StudioPythonBindings, StudioPythonBindingsSchema } from './python-bindings'
