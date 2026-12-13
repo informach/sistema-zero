@@ -18,6 +18,7 @@ import {
   stagePointToViewport,
 } from './check-click-target.mjs'
 import { createImageThreeModuleResolver } from './check-javascript-modules.mjs'
+import { pressKey, waitForPaint } from './check-keypress.mjs'
 import { waitForModels } from './check-models-ready.mjs'
 import { probeGlobalsBootstrap, wrapProbeExpression } from './check-probe-globals.mjs'
 import { createExecutionObservationCodec } from './execution-observation.generated.mjs'
@@ -528,13 +529,7 @@ async function runSteps(page, steps, probe, afterStep) {
       if (step.action === 'wait') await page.waitForTimeout(step.ms)
       else if (step.action === 'click') await page.mouse.click(step.x, step.y)
       else if (step.action === 'press') {
-        // Jogo que lê a tecla a cada quadro perde um toque de zero milissegundos.
-        await page.keyboard.down(step.key)
-        try {
-          await page.waitForTimeout(step.holdMs ?? 80)
-        } finally {
-          await page.keyboard.up(step.key)
-        }
+        await pressKey(page, step.key, step.holdMs ?? 80, () => waitForPaint(probe, 1))
       } else if (step.action === 'approachObject3d') {
         if (mode !== 'classic') throw Error('Navegação 3D exige um projeto clássico.')
         await approachObject3d(
@@ -548,6 +543,7 @@ async function runSteps(page, steps, probe, afterStep) {
                 maxChars: MAX_VALUE_CHARS,
               })
             ).values,
+          (timeoutMs) => waitForPaint(probe, 1, timeoutMs),
         )
       } else if (step.action === 'approachSprite') {
         if (mode !== 'classic') throw Error('Navegação adaptativa exige o Jogo 2D clássico.')
@@ -580,13 +576,6 @@ async function runSteps(page, steps, probe, afterStep) {
   } finally {
     if (targets) await targets.dispose().catch(() => undefined)
   }
-}
-
-async function waitForPaint(probe) {
-  await probe.isolated(`new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('Não foi possível observar quadros do jogo.')), 1000);
-    requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(timer); resolve(true) }));
-  })`)
 }
 
 async function readTarget(probe, target, lines) {

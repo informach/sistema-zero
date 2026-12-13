@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { pressKey } from '../runtime/check-keypress.mjs'
+import { pressKey, waitForPaint } from '../runtime/check-keypress.mjs'
 
 const deferred = () => {
   let resolve
@@ -116,4 +116,22 @@ test('a rejected key-down still attempts release and preserves the protocol fail
   }
   await expect(pressKey(page, 'ArrowDown', 80, async () => {})).rejects.toBe(failure)
   expect(releases).toBe(1)
+})
+
+test('a stalled page cannot keep the host paint observer open indefinitely', async () => {
+  await expect(waitForPaint({ isolated: () => new Promise(() => {}) }, 1, 10)).rejects.toThrow(
+    'Não foi possível observar quadros do jogo.',
+  )
+})
+
+test('frame observation rejects invalid budgets before calling the page', async () => {
+  const probe = {
+    isolated: () => {
+      throw new Error('must not call the page')
+    },
+  }
+  for (const frames of [0, 3, NaN])
+    await expect(waitForPaint(probe, frames)).rejects.toThrow('Limite')
+  for (const budget of [0, 1001, NaN])
+    await expect(waitForPaint(probe, 1, budget)).rejects.toThrow('Limite')
 })
