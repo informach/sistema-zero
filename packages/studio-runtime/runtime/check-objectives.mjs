@@ -111,41 +111,31 @@ const has3dNavigation = objectives.some(({ rule }) =>
 const renders3d =
   has3dNavigation || (mode === 'classic' && resources.get('/index.html').bytes.includes('SZGame3D'))
 
-// Isolated processes avoid cross-world renderer contention. More than two
-// changed valid verdicts in qualification, so keep the four-core budget bounded.
-// The Worker selects the four-core sandbox by navigation steps, not by renderer.
-// Key-only 3D worlds still use the smaller sandbox and retain sequential execution.
-const isolated3d = has3dNavigation && mode === 'classic' && options.screenshots !== true
-const concurrency = isolated3d ? 2 : renders3d ? 1 : CONCURRENCY
-const browsers = []
+// Software WebGL worlds compete for the same sandbox CPUs even in separate
+// Chromium processes. Concurrent renderers made held keys miss a game frame and
+// exhausted navigation budgets on correct projects. Admit one 3D world at a time;
+// each objective still gets a fresh context. Pro/2D keep their existing parallelism.
+const concurrency = renders3d ? 1 : CONCURRENCY
+let browser
 const observations = []
 try {
-  const processCount = isolated3d ? Math.min(concurrency, Math.max(1, objectives.length)) : 1
-  // Launch serially: if a later launch fails, finally owns every completed launch.
-  for (let worker = 0; worker < processCount; worker++) {
-    browsers.push(
-      await measure('browser-start', worker, () =>
-        chromium.launch({
-          headless: true,
-          timeout: 15_000,
-          ...(process.env.SZ_CHECK_CHROMIUM
-            ? { executablePath: process.env.SZ_CHECK_CHROMIUM }
-            : {}),
-        }),
-      ),
-    )
-  }
+  browser = await measure('browser-start', 0, () =>
+    chromium.launch({
+      headless: true,
+      timeout: 15_000,
+      ...(process.env.SZ_CHECK_CHROMIUM ? { executablePath: process.env.SZ_CHECK_CHROMIUM } : {}),
+    }),
+  )
   const queue = objectives.map((objective, index) => ({ objective, index }))
   const results = new Array(objectives.length)
-  // Every objective still receives a fresh context. Captures, Pro and 2D retain
-  // their previous process/concurrency policy; only uncaptured classic 3D uses two.
+  // Reuse the browser, never a learner realm or an objective's state.
   await Promise.all(
-    Array.from({ length: Math.min(concurrency, queue.length) }, async (_, worker) => {
+    Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
       for (;;) {
         const next = queue.shift()
         if (!next) return
         results[next.index] = await measure('objective', next.index, () =>
-          runObjective(next.objective, next.index, browsers[isolated3d ? worker : 0]),
+          runObjective(next.objective, next.index, browser),
         ).catch((error) => ({
           id: next.objective.id,
           type: next.objective.rule.type,
@@ -163,11 +153,7 @@ try {
   console.error(`STUDIO_CHECK_FAILED: ${String(error?.message ?? error).slice(0, 4000)}`)
   process.exitCode = 1
 } finally {
-  await Promise.all(
-    browsers.map((browser, index) =>
-      measure('browser-close', index, () => browser.close().catch(() => undefined)),
-    ),
-  )
+  if (browser) await measure('browser-close', 0, () => browser.close().catch(() => undefined))
   clearTimeout(deadline)
   if (timings) await fs.writeFile(path.join(root, 'check-timings.json'), JSON.stringify(timings))
 }
