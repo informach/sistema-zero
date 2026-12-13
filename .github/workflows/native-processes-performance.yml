@@ -1,7 +1,10 @@
 name: Native checks — process isolation diagnostic
 on:
   push:
-    branches: [perf/native-processes-20261205]
+    branches: [perf/native-processes-20261205, qa/familia-continuidade-20261210]
+    paths:
+      - .github/workflows/native-processes-performance.yml
+      - packages/studio-runtime/tests/native-processes-performance.mjs
   workflow_dispatch:
 concurrency:
   group: native-processes-${{ github.ref }}
@@ -29,20 +32,24 @@ jobs:
       - run: bun install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
-          name: runtime-performance-image-a7c1e20a4049f88c7b7f0e81f9d181afb0dca104
-          run-id: 47565222167
+          name: studio-runtime-image-8396e4f0d9a28563037c8f5d914048465e28d124
+          run-id: 49047884175
           github-token: ${{ github.token }}
-          path: .cache/runtime-image
+          path: .cache/studio-runtime-image
       - name: Verify and load the published image
         run: |
           set -euo pipefail
-          sha256sum --check .cache/runtime-image/SHA256SUMS
-          gzip -dc .cache/runtime-image/image.tar.gz | docker image load
-          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat .cache/runtime-image/image-id.txt)"
+          test "$(cat .cache/studio-runtime-image/source-sha.txt)" = 8396e4f0d9a28563037c8f5d914048465e28d124
+          sha256sum --check .cache/studio-runtime-image/SHA256SUMS
+          gzip -dc .cache/studio-runtime-image/runtime-image.tar.gz | docker image load
+          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat .cache/studio-runtime-image/image-id.txt)"
           test "$(docker info --format '{{.CgroupVersion}}')" = "2"
       - name: Compare fresh independent worlds without changing clocks or criteria
+        env:
+          # Explicit diagnostic overlay; never a release image or a qualification receipt.
+          SZ_NATIVE_PROCESS_POLICIES: shared-only
         run: |
-          export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/runtime-image/image-id.txt)"
+          export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/studio-runtime-image/image-id.txt)"
           bun packages/studio-runtime/tests/native-processes-performance.mjs '${{ matrix.scenario }}' 2
       - uses: actions/upload-artifact@v4
         if: always()

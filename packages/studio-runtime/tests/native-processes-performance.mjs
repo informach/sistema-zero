@@ -57,7 +57,10 @@ options.screenshots = false
 await writeFile(optionsFile, JSON.stringify(options))
 const outputDirectory = resolve(root, '.cache/native-processes')
 await mkdir(outputDirectory, { recursive: true })
-const policies = ['baseline', 'shared2', 'isolated2']
+const policySelection = process.env.SZ_NATIVE_PROCESS_POLICIES
+assert(policySelection === undefined || policySelection === 'shared-only')
+const policies =
+  policySelection === 'shared-only' ? ['baseline', 'shared2'] : ['baseline', 'shared2', 'isolated2']
 function replaceOnce(value, before, after) {
   assert.equal(value.split(before).length - 1, 1, `Unique anchor: ${before.slice(0, 60)}`)
   return value.replace(before, after)
@@ -182,6 +185,9 @@ for (let sample = 0; sample < count; sample++) {
       noGenericErrors &&
       verdicts.every((v) => v.passed === expected(v.id))
     const result = {
+      diagnosticOnly: true,
+      sourceHash: hash,
+      scriptSha256: createHash('sha256').update(variant(policy)).digest('hex'),
       scenario,
       sample,
       order,
@@ -212,7 +218,7 @@ for (let sample = 0; sample < count; sample++) {
 }
 assert(
   results.filter((r) => r.policy === 'baseline').every((r) => r.matchesGolden),
-  'Published baseline must pass before drawing conclusions',
+  'Preserved baseline must pass before drawing conclusions',
 )
 const summary = Object.fromEntries(
   policies.map((policy) => {
