@@ -1,0 +1,10 @@
+ALTER TABLE "auth"."guardian_changes" DROP CONSTRAINT "guardian_changes_kind_ck";--> statement-breakpoint
+ALTER TABLE "auth"."guardian_changes" DROP CONSTRAINT "guardian_changes_kind_parties_ck";--> statement-breakpoint
+ALTER TABLE "auth"."guardian_changes" ADD COLUMN "proposed_permissions" jsonb;--> statement-breakpoint
+ALTER TABLE "auth"."guardian_changes" ADD CONSTRAINT "guardian_changes_permissions_ck" CHECK (("auth"."guardian_changes"."kind"='permissions' and "auth"."guardian_changes"."proposed_permissions" is not null and jsonb_typeof("auth"."guardian_changes"."proposed_permissions")='array' and jsonb_array_length("auth"."guardian_changes"."proposed_permissions") between 1 and 4 and "auth"."guardian_changes"."proposed_permissions" <@ '["read_progress","communicate","organize_activities","manage_consents"]'::jsonb) or ("auth"."guardian_changes"."kind"<>'permissions' and "auth"."guardian_changes"."proposed_permissions" is null));--> statement-breakpoint
+ALTER TABLE "auth"."guardian_changes" ADD CONSTRAINT "guardian_changes_kind_ck" CHECK ("auth"."guardian_changes"."kind" in ('removal','self_leave','permissions'));--> statement-breakpoint
+ALTER TABLE "auth"."guardian_changes" ADD CONSTRAINT "guardian_changes_kind_parties_ck" CHECK ((
+      ("auth"."guardian_changes"."kind" in ('removal','permissions') and "auth"."guardian_changes"."requested_by_user_id"<>"auth"."guardian_changes"."target_user_id" and "auth"."guardian_changes"."expires_at" is not null and "auth"."guardian_changes"."expires_at">"auth"."guardian_changes"."created_at")
+      or ("auth"."guardian_changes"."kind"='self_leave' and "auth"."guardian_changes"."requested_by_user_id"="auth"."guardian_changes"."target_user_id" and "auth"."guardian_changes"."state"='approved' and "auth"."guardian_changes"."expires_at" is null
+        and "auth"."guardian_changes"."requester_authority_ref"="auth"."guardian_changes"."target_authority_ref" and "auth"."guardian_changes"."requester_guardian_version"="auth"."guardian_changes"."target_guardian_version")
+    ));
