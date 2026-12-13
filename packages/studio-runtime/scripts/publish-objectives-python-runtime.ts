@@ -5,6 +5,7 @@ import { uploadPythonPromotion } from './python-promotion-r2'
 
 async function main() {
   assert.equal(process.env.GITHUB_ACTIONS, 'true')
+  assert.equal(process.versions.bun, undefined, 'Run the qualified Node publisher bundle')
   const environment = process.env.RUNTIME_TARGET
   assert(environment === 'production' || environment === 'staging')
   const descriptor = JSON.parse(
