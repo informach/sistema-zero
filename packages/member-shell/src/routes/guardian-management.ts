@@ -1,6 +1,9 @@
 import { VersionSchema } from '@sistemazero/core/contracts'
 import { GuardedProfilePageSchema } from '@sistemazero/core/family-identity'
-import { GuardianGovernanceReceiptSchema } from '@sistemazero/core/family-identity/guardian-governance'
+import {
+  GuardianGovernanceReceiptSchema,
+  RequestGuardianPermissionsSchema,
+} from '@sistemazero/core/family-identity/guardian-governance'
 import {
   AcceptGuardianInvitationSchema,
   GuardianInvitationIssuedSchema,
@@ -27,7 +30,8 @@ const VersionReceipt = z.strictObject({ version: VersionSchema }),
     authorizationVersion: VersionSchema,
   }),
   RevokeBody = z.strictObject({ expectedVersion: VersionSchema, requestId: IdentityUuidSchema }),
-  PreviewBody = z.strictObject({ token: GuardianInvitationTokenSchema })
+  PreviewBody = z.strictObject({ token: GuardianInvitationTokenSchema }),
+  PermissionChangeBody = RequestGuardianPermissionsSchema.omit({ profileId: true })
 
 /** Every command is sent through the current JWT; browser identity fields are never forwarded. */
 export function createGuardianManagementRoutes(deps: GuardianRoutesDependencies) {
@@ -133,37 +137,41 @@ export function createGuardianManagementRoutes(deps: GuardianRoutesDependencies)
             : invalid()
         }),
     },
-    revoke: {
-      // A API do navegador conserva o método; Auth recebe somente a proposta bilateral.
-      PATCH: (
-        request: Request,
-        context: { params: Promise<{ id: string; guardianUserId: string }> },
-      ) =>
+    permissionChange: {
+      POST: (request: Request, context: Context) =>
         run(request, async (parent) => {
-          const params = z
-              .strictObject({ id: IdentityUuidSchema, guardianUserId: IdentityUuidSchema })
-              .safeParse(await context.params),
-            input = UpdateGuardianPermissionsSchema.safeParse(await body(request))
-          return params.success && input.success
+          const profile = IdentityUuidSchema.safeParse((await context.params).id),
+            input = PermissionChangeBody.safeParse(await body(request))
+          return profile.success && input.success
             ? checked(
                 request,
-                `/auth/profiles/${params.data.id}/guardian-permission-changes`,
-                {
-                  method: 'POST',
-                  body: { ...input.data, guardianUserId: params.data.guardianUserId },
-                },
+                `/auth/profiles/${profile.data}/guardian-permission-changes`,
+                { method: 'POST', body: input.data },
                 GuardianGovernanceReceiptSchema.refine(
                   (r) =>
                     r.kind === 'permissions' &&
                     r.changeId === input.data.requestId &&
-                    r.profileId === params.data.id &&
-                    r.targetUserId === params.data.guardianUserId &&
+                    r.profileId === profile.data &&
+                    r.targetUserId === input.data.guardianUserId &&
                     r.requestedByUserId === parent.userId &&
                     [...(r.permissions ?? [])].sort().join(',') ===
                       [...input.data.permissions].sort().join(','),
                 ),
               )
             : invalid()
+        }),
+    },
+    revoke: {
+      PATCH: (
+        request: Request,
+        context: { params: Promise<{ id: string; guardianUserId: string }> },
+      ) =>
+        run(request, async () => {
+          const params = z
+              .strictObject({ id: IdentityUuidSchema, guardianUserId: IdentityUuidSchema })
+              .safeParse(await context.params),
+            input = UpdateGuardianPermissionsSchema.safeParse(await body(request))
+          return params.success && input.success ? agreementRequired() : invalid()
         }),
       DELETE: (
         request: Request,

@@ -23,6 +23,7 @@ const profileId = '44444444-aaaa-4444-8444-444444444444',
   invitations = [],
   issues = new Map(),
   mutations = [],
+  permissionRequests = [],
   responseCommands = new Map(),
   responses = [],
   changes = [],
@@ -33,6 +34,14 @@ let lostIssue = true,
   lostResponse = true,
   reauth = false,
   activeToken
+let acknowledgePermissions
+const permissionAcknowledgement = new Promise((resolve) => {
+  acknowledgePermissions = resolve
+})
+let permissionRequestReceived
+const permissionSubmission = new Promise((resolve) => {
+  permissionRequestReceived = resolve
+})
 const view = () => ({
   profileId,
   authorizationVersion: 1,
@@ -121,6 +130,27 @@ await runFamiliaComponentBrowser(
           return error(send, 'SERVICE_UNAVAILABLE', 503)
         }
         return send(receipt, 201)
+      }
+      if (
+        request.method === 'POST' &&
+        url.pathname === `/api/familia/children/${profileId}/guardian-permission-changes`
+      ) {
+        assert.deepEqual(Object.keys(body).sort(), [
+          'expectedVersion',
+          'guardianUserId',
+          'permissions',
+          'requestId',
+        ])
+        const guardian = guardians.find((g) => g.userId === body.guardianUserId)
+        assert(guardian)
+        assert.equal(guardian.authorizationVersion, body.expectedVersion)
+        const receipt = guardianChange(userId, guardian.userId, body.requestId, [
+          ...body.permissions,
+        ])
+        permissionRequests.push(body)
+        permissionRequestReceived()
+        await permissionAcknowledgement
+        return send(receipt)
       }
       const changeAction = /^\/api\/familia\/guardian-removals\/([^/]+)\/(respond|withdraw)$/.exec(
         url.pathname,
@@ -297,6 +327,46 @@ await runFamiliaComponentBrowser(
     })
     await page.goto(`${origin}/minha-familia/responsaveis`)
     await page.getByRole('heading', { name: 'Carlos', exact: true }).waitFor()
+    const carlos = page
+      .locator('li')
+      .filter({ has: page.getByRole('heading', { name: 'Carlos', exact: true }) })
+    const beforePermissions = [...guardians[1].permissions]
+    await carlos.getByRole('button', { name: 'Mudar o que pode fazer', exact: true }).click()
+    await carlos.getByLabel('Conversar sobre as atividades', { exact: true }).uncheck()
+    const permissionClick = carlos
+      .getByRole('button', { name: 'Propor mudança', exact: true })
+      .click()
+    await permissionSubmission
+    try {
+      for (const checkbox of await carlos.getByRole('checkbox').all())
+        assert.equal(await checkbox.isDisabled(), true)
+    } finally {
+      acknowledgePermissions()
+    }
+    await permissionClick
+    await page
+      .getByText(
+        'Carlos precisa concordar com a mudança na própria conta. As permissões continuam iguais enquanto isso.',
+        { exact: true },
+      )
+      .waitFor()
+    assert.equal(permissionRequests.length, 1)
+    assert.equal(permissionRequests[0].guardianUserId, recipientId)
+    assert.deepEqual(
+      permissionRequests[0].permissions,
+      permissions.filter((p) => p !== 'communicate'),
+    )
+    assert.deepEqual(guardians[1].permissions, beforePermissions)
+    assert.equal(guardians[1].authorizationVersion, 1)
+    await page.getByRole('button', { name: 'Retirar pedido', exact: true }).click()
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Retirar pedido', exact: true })
+      .click()
+    await page
+      .getByText('O pedido foi retirado. Os vínculos continuam ativos.', { exact: true })
+      .waitFor()
+    await page.getByText('Nenhum pedido pendente.', { exact: true }).waitFor()
     await page.getByRole('button', { name: 'Pedir retirada', exact: true }).click()
     const dialog = page.getByRole('dialog'),
       confirm = dialog.getByRole('button', { name: 'Enviar pedido', exact: true })
@@ -311,6 +381,12 @@ await runFamiliaComponentBrowser(
       .waitFor()
     assert.deepEqual(mutations[0], mutations[1])
     assert.equal(guardians[1].state, 'active')
+    assert.equal(
+      requests.some(
+        (request) => request.method === 'PATCH' && request.path.includes('/guardians/'),
+      ),
+      false,
+    )
     assert.equal(
       await page.getByRole('button', { name: 'Confirmar minha retirada', exact: true }).count(),
       0,

@@ -275,9 +275,10 @@ export function GuardianManagementPanel({
     try {
       const receipt = GuardianGovernanceReceiptSchema.parse(
         await apiSend(
-          `/api/familia/children/${profile.profileId}/guardians/${row.userId}`,
-          'PATCH',
+          `/api/familia/children/${profile.profileId}/guardian-permission-changes`,
+          'POST',
           {
+            guardianUserId: row.userId,
             permissions: editing.permissions,
             expectedVersion: row.authorizationVersion,
             requestId: editing.requestId,
@@ -451,7 +452,7 @@ export function GuardianManagementPanel({
                       Responsável com vínculo confirmado
                     </p>
                     {editing?.userId === guardian.userId ? (
-                      <fieldset className="mt-2 space-y-2">
+                      <fieldset className="mt-2 space-y-2" disabled={working}>
                         <legend className="mb-2 text-sm font-semibold">
                           O que {guardian.label} pode fazer
                         </legend>

@@ -241,9 +241,7 @@ test('permissões BFF: aceita somente o pedido nominal e a lista proposta, sem r
   const f = fixture(parent, receipt)
   const command = { permissions: ['read_progress'], expectedVersion: 3, requestId }
   const call = () =>
-    f.routes.revoke.PATCH(request('PATCH', command), {
-      params: Promise.resolve({ id: profileId, guardianUserId }),
-    })
+    f.routes.permissionChange.POST(request('POST', { ...command, guardianUserId }), context())
   const pending = await call()
   expect(pending.status).toBe(200)
   expect(await pending.json()).toEqual(receipt)
@@ -266,16 +264,32 @@ test('permissões BFF: aceita somente o pedido nominal e a lista proposta, sem r
 test('permissões BFF: Auth antigo não recebe PATCH nem fallback após recusar o novo protocolo', async () => {
   const f = fixture(parent, { error: { code: 'NOT_FOUND' } }, 404)
   const guardianUserId = randomUUID()
+  const response = await f.routes.permissionChange.POST(
+    request('POST', {
+      guardianUserId,
+      permissions: ['read_progress'],
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    }),
+    context(),
+  )
+  expect(response.status).toBe(503)
+  expect(f.calls).toHaveLength(1)
+  expect(f.calls[0]?.path).toBe(`/auth/profiles/${profileId}/guardian-permission-changes`)
+  expect(f.calls[0]?.options.method).toBe('POST')
+})
+
+test('permissões BFF: navegador antigo não cria proposta pelo PATCH unilateral legado', async () => {
+  const f = fixture(parent, { authorizationVersion: 2 })
   const response = await f.routes.revoke.PATCH(
     request('PATCH', {
       permissions: ['read_progress'],
       expectedVersion: 1,
       requestId: randomUUID(),
     }),
-    { params: Promise.resolve({ id: profileId, guardianUserId }) },
+    { params: Promise.resolve({ id: profileId, guardianUserId: randomUUID() }) },
   )
-  expect(response.status).toBe(503)
-  expect(f.calls).toHaveLength(1)
-  expect(f.calls[0]?.path).toBe(`/auth/profiles/${profileId}/guardian-permission-changes`)
-  expect(f.calls[0]?.options.method).toBe('POST')
+  expect(response.status).toBe(409)
+  expect(await response.json()).toMatchObject({ error: { code: 'GUARDIAN_AGREEMENT_REQUIRED' } })
+  expect(f.calls).toHaveLength(0)
 })

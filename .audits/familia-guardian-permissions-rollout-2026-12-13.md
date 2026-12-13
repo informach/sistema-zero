@@ -5,7 +5,7 @@ depois de chamar esse caminho não impedia o efeito: um BFF novo com Auth antigo
 alteraria o vínculo antes de recusar a resposta. A equivalência dos responsáveis
 exige impedir essa escrita também durante a implantação.
 
-O BFF conserva seu PATCH público, mas envia somente POST para
+O BFF usa POST público e envia somente POST para
 `/auth/profiles/:id/guardian-permission-changes`. O Auth novo usa a mesma governança
 transacional existente para registrar a proposta; o destinatário confirma por sua
 própria sessão. O PATCH antigo passa a recusar sem escrita com
@@ -27,6 +27,16 @@ asserções de BFF e 5 casos/237 asserções de borda. O teste SQL/HTTP usa sess
 persistidas reais para comprovar PATCH sem efeitos, proposta sem mudança, recusa
 da confirmação pelo proponente, aceite pelo afetado e replay sem nova alteração.
 A execução SQL e os tipos ficam no GitHub; este registro não os declara aprovados.
+
+Proteção também entre navegador e BFF: novo POST
+`/api/familia/children/:id/guardian-permission-changes`, com contrato estrito do
+Core e ID do perfil no caminho. O PATCH público legado recusa antes de chamar
+Auth. Navegador novo com BFF antigo recebe404 sem efeito; navegador antigo com
+BFF novo recebe409 sem criar uma proposta que ele não sabe apresentar. O formulário
+congela as escolhas enquanto envia. A prova nativa passa a criar uma proposta,
+conferir campos bloqueados, vínculo/permissões/versão intactos, retirar o pedido
+e verificar a fila vazia antes dos cenários de retirada anteriores. BFF18/109
+e DOM5/25 passaram localmente; navegador/tipos desta extensão ficam no GitHub.
 
 Atualização: QA49064531635 na fontefa4758e809 concluiu os20grupos com sucesso,
 incluindo o caso HTTP/SQL acima em PostgreSQL16/18, tipos de todos os12pacotes
