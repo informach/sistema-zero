@@ -16,6 +16,16 @@ const workflow = (name: string) =>
     jobs: Record<string, { if?: string; steps: Step[] }>
   }
 
+test('isolated qualification requires the same actual SDK image job as staging publication', () => {
+  const { steps } = workflow('deploy-qualified-runtime').jobs.release!
+  const proof = steps.find((step) => step.id === 'sdk')
+  expect(proof?.if).toBe("inputs.target == 'qualification'")
+  expect(proof?.env?.RUNTIME_TARGET).toBe('staging')
+  expect(proof?.run).toContain('node scripts/ci/python-release-source.mjs')
+  expect(proof?.run).toContain('python-distribution-sha.txt')
+  expect(proof?.run).toContain('d.distributionSha256')
+})
+
 test('staging publishes the pinned qualified SDK before changing the Worker; production retains its main gate', () => {
   const { steps } = workflow('deploy-qualified-runtime').jobs.release!
   const proof = steps.findIndex((step) => step.id === 'staging_sdk')

@@ -23,3 +23,18 @@ fonte passaram no parser/lint; isso não substitui tipos, SQL, UI ou CI completo
 A imagem imutável8396e4f0d9 passou em49047884175. A matriz nativa completa
 49050037616 foi iniciada, sem capturas diagnósticas e sem relaxar critérios.
 Essa prova ainda não qualifica a interface integrada nem representa deploy.
+
+O gerador49050206133 passou e seus sete arquivos foram aplicados com verificação
+SHA256 byte a byte. Os journals preservam todas as entradas publicadas, acrescentam
+somente um incremento posterior e encadeiam os snapshots aos IDs públicos.
+Auth0062 contém64instruções DDL e Members0332 contém12; não há DML ou placeholders.
+O snapshot Auth conserva todas as tabelas da candidata privada anteriormente
+qualificada; a única diferença dessas tabelas é `consent_policies.change_summary`,
+recebida da staging. O SQL Members tem o mesmo SHA256 do incremento privado
+anterior. O tema também veio do gerador; nenhuma migration foi aplicada ao ambiente.
+
+A validação de origem do SDK no modo isolado agora reutiliza a mesma autoridade
+de publicação: job real da imagem, tentativa concluída, origem e ancestralidade.
+A verificação adicional dos bytes testados na imagem permanece. O caso novo
+falhou antes e passou depois; três testes de publicação e três de autoridade
+passaram. Os13testes Node de origem, binding e diagnóstico também passaram.
