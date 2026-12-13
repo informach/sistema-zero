@@ -21,6 +21,13 @@ export class GuardianVersionConflictError extends DomainError {
   }
 }
 
+export class GuardianScopeReviewRequiredError extends DomainError {
+  readonly code = 'GUARDIAN_SCOPE_REVIEW_REQUIRED'
+  constructor() {
+    super('Esta ampliação exige nova confirmação do vínculo pelo atendimento protegido.')
+  }
+}
+
 /** O protocolo de cascata antigo não representa remoção de login de uma família durável. */
 export class AccountRemovalRequiredError extends DomainError {
   readonly code = 'ACCOUNT_REMOVAL_REQUIRED'

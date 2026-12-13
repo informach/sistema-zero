@@ -421,7 +421,9 @@ jobs:
       - name: Instalar Chromium do consumidor
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Gestão equivalente e concordâncias normais
-        run: node packages/familia/tests/guardian-management-browser.mjs
+        run: |
+          (cd packages/familia && bun --no-env-file test tests/guardian-invitation-defaults.test.tsx tests/proximo-passo-save.test.tsx tests/texto-maior-storage.test.tsx)
+          node packages/familia/tests/guardian-management-browser.mjs
       - name: Continuidade própria, convite privado e confirmação explícita
         run: node packages/familia/tests/family-continuity-browser.mjs
       - name: Exclusão com concordância nominal e regressão de autonomia

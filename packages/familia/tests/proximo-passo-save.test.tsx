@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
-import { resetPageSessionIdForTests } from '@sistemazero/member-shell/lib/session-fetch'
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { ProximoPasso } from '../src/components/familia/learn/proximo-passo'
+import { unscopedDocument } from './helpers/unscoped-document'
 
 function deferred<T>() {
   let resolve!: (value: T) => void
@@ -19,19 +19,6 @@ const note = (text: string) =>
       updatedAt: '2026-12-13T03:00:00.000Z',
     },
   })
-
-/** Estado local do formulário; não reutiliza a autoridade de documento de outro teste. */
-function unscopedDocument() {
-  const metas = [
-    ...document.querySelectorAll('meta[name="sz-session"], meta[name="sz-lesson-api"]'),
-  ]
-  for (const meta of metas) meta.remove()
-  resetPageSessionIdForTests()
-  return () => {
-    document.head.append(...metas)
-    resetPageSessionIdForTests()
-  }
-}
 
 test('editar durante a gravação não reabre um segundo envio nem marca o novo texto como salvo', async () => {
   const original = globalThis.fetch

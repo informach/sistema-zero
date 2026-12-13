@@ -268,3 +268,23 @@ test('governança BFF: confirmar permissões conserva o tipo e a lista do recibo
   expect(response.status).toBe(200)
   expect(await response.json()).toEqual(completed)
 })
+
+test('governança BFF: falta de prova para ampliar permissões informa a revisão protegida sem dados internos', async () => {
+  const f = fixture()
+  f.reply(
+    { error: { code: 'GUARDIAN_SCOPE_REVIEW_REQUIRED', message: 'Detalhe interno privado' } },
+    409,
+  )
+  const response = await f.routes.respond.POST(
+    request('POST', {
+      expectedVersion: 1,
+      decision: 'approve',
+      requestId: randomUUID(),
+    }),
+    context(changeId),
+  )
+  expect(response.status).toBe(409)
+  const text = await response.text()
+  expect(text).toContain('GUARDIAN_SCOPE_REVIEW_REQUIRED')
+  expect(text).not.toContain('Detalhe interno privado')
+})

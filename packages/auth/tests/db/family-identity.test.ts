@@ -10232,7 +10232,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
           true,
         ),
       ),
-    ).toBeInstanceOf(ForbiddenError)
+    ).toMatchObject({ code: 'GUARDIAN_SCOPE_REVIEW_REQUIRED' })
     expect(await governanceGuardian(f.profileId, f.recipientId)).toEqual(before)
   })
 

@@ -41,7 +41,7 @@ type Confirmation =
   | { kind: 'invitation'; row: Invitation; requestId: string }
 type Issue = ReturnType<typeof IssueGuardianInvitationSchema.parse>
 function defaultPermissions(profile: GuardedProfileSummary): ProfileGuardianPermission[] {
-  return profile.guardian.permissions.includes('read_progress') ? ['read_progress'] : []
+  return [...profile.guardian.permissions]
 }
 
 /** A prova nominal e as permissões gerem esta criança; pertença e cobrança são independentes. */

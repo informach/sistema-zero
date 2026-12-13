@@ -47,6 +47,12 @@ export function createGuardianRouteBoundary(deps: GuardianRoutesDependencies) {
     if (result.status === 404 && code === 'PROFILE_NOT_FOUND')
       return error('PROFILE_NOT_FOUND', 'Não encontramos este acesso.', 404)
     if (result.status === 409) {
+      if (code === 'GUARDIAN_SCOPE_REVIEW_REQUIRED')
+        return error(
+          code,
+          'Esta ampliação exige nova confirmação do vínculo pelo atendimento protegido.',
+          409,
+        )
       if (code === 'GUARDIAN_AGREEMENT_REQUIRED') return agreementRequired()
       if (code === 'SESSION_CHANGED') return error(code, 'A sessão mudou. Reabra esta página.', 409)
       if (code === 'FAMILY_STATE_CONFLICT')

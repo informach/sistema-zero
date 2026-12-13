@@ -42,6 +42,8 @@ export function guardianErrorMessage(code: string) {
     PROFILE_NOT_FOUND: 'Este vínculo não está disponível para esta conta.',
     GUARDIAN_VERSION_CONFLICT:
       'As informações mudaram. Confira o estado atual antes de tentar de novo.',
+    GUARDIAN_SCOPE_REVIEW_REQUIRED:
+      'Esta ampliação exige nova confirmação do vínculo pelo atendimento protegido. Nenhuma permissão foi alterada.',
     VALIDATION_ERROR: 'Confira as informações e as permissões selecionadas.',
     EMAIL_ALREADY_IN_USE: 'Já existe uma conta com este email. Entre com ela para continuar.',
     ACCOUNT_CREATED: 'Sua conta foi criada. Entre com ela para continuar o convite.',

@@ -20,3 +20,9 @@ O PATCH mantém o endereço e o corpo, mas devolve recibo pendente. A interface 
 a espera e mostra a lista a quem decide; aprovação não apresenta mensagem de saída.
 O escritor unilateral e suas portas deixam de existir. Migração oficial no GitHub,
 SQL real e contratos HTTP/DOM qualificam o fluxo antes de habilitar a integração.
+
+O convite normal deve iniciar com as permissões atualmente autorizadas de quem
+convida, refletindo a gestão equivalente. A pessoa ainda pode escolher um escopo
+menor antes de emitir o convite; o aceite e a prova nominal continuam obrigatórios.
+Não se ampliam registros antigos nem permissões além da prova vigente. Eventual
+recuperação de um escopo ausente da prova original continua pelo fluxo protegido.

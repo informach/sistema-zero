@@ -16,6 +16,7 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, gt, inArray, or, sql } from 'drizzle-orm'
 import {
   FamilyStateConflictError,
+  GuardianScopeReviewRequiredError,
   GuardianVersionConflictError,
 } from '../../../domain/family/family.errors'
 import type { GuardianGovernanceRepository } from '../../../domain/ports/guardian-governance-repository.port'
@@ -479,7 +480,7 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
     )
     const authorized = checked.get(target.row.userId)
     if (!authorized || authorized.row.authorizationVersion !== next)
-      throw new ForbiddenError('A prova de responsabilidade não permite essa mudança.')
+      throw new GuardianScopeReviewRequiredError()
     context.narrow(authorized.until)
     if (
       target.row.permissions.includes('organize_activities') &&

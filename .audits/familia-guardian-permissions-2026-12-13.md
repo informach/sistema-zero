@@ -37,3 +37,17 @@ com transporte controlado prova aprovação de permissões sem acionar saída;
 não é prova de sessão autenticada em staging. Contratos locais:10casos/38asserts
 e BFF15casos/97asserts. O resultado global dos tipos ainda estava em andamento
 na captura deste registro. Nenhuma migração privada foi aplicada ao ambiente.
+
+O QA49057849986 posteriormente concluiu todos os20jobs com sucesso. A revisão
+seguinte encontrou que o convite normal começava só com read_progress, embora
+a proposta determine a mesma gestão por padrão. O novo padrão replica apenas
+as permissões já autorizadas de quem convida, inclusive companheiro; continua
+possível escolher menos e continua obrigatório o aceite nominal. Não amplia
+guardas anteriores. O controle DOM falhou antes e passou depois; o navegador
+remoto passa a exigir os quatro controles marcados e a mesma lista no comando.
+
+Ampliação que não caiba na prova original agora retorna o conflito nominal
+GUARDIAN_SCOPE_REVIEW_REQUIRED, preservado e sanitizado pelo BFF. A mensagem
+explica a necessidade de nova confirmação protegida e a ausência de alteração,
+sem transformar a concordância numa ampliação de prova ou num convite fictício.
+Esta fatia posterior ainda precisa de nova qualificação remota antes do deploy.

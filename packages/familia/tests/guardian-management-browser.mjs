@@ -249,8 +249,14 @@ await runFamiliaComponentBrowser(
       await page.screenshot({ path: join(artifacts, `responsaveis-${width}.png`), fullPage: true })
     }
     await page.setViewportSize({ width: 1024, height: 1000 })
+    for (const label of [
+      'Acompanhar a aprendizagem',
+      'Conversar sobre as atividades',
+      'Organizar atividades, cadastro e aparelhos',
+      'Gerenciar autorizações da criança',
+    ])
+      assert.equal(await page.getByLabel(label, { exact: true }).isChecked(), true)
     await page.getByLabel('Email da pessoa convidada', { exact: true }).fill('carlos@example.test')
-    await page.getByLabel('Organizar atividades, cadastro e aparelhos', { exact: true }).check()
     await page.getByRole('button', { name: 'Criar convite', exact: true }).click()
     await page.getByRole('button', { name: 'Tentar a mesma solicitação', exact: true }).click()
     await page.getByText('O convite já foi criado.', { exact: false }).waitFor()
@@ -259,6 +265,7 @@ await runFamiliaComponentBrowser(
     )
     assert.equal(issueRequests.length, 2)
     assert.deepEqual(issueRequests[0].body, issueRequests[1].body)
+    assert.deepEqual(issueRequests[0].body.permissions, permissions)
     assert.equal(await page.getByLabel('Link privado do convite').count(), 0)
     await page.getByRole('button', { name: 'Gerar novo link', exact: true }).click()
     await page.locator('form').getByRole('button', { name: 'Gerar novo link', exact: true }).click()
