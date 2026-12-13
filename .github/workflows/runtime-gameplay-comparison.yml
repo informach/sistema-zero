@@ -1,0 +1,82 @@
+name: Runtime — comparação pareada das imagens preservadas
+on:
+  push:
+    branches: [qa/familia-continuidade-20261210]
+    paths: [.github/workflows/runtime-gameplay-comparison.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: runtime-gameplay-comparison-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BASELINE_RUN: '49042992277'
+      BASELINE_SHA: '35d081272024ec2e800a320beb77f3c2495d16d6'
+      CANDIDATE_RUN: '49047884175'
+      CANDIDATE_SHA: '8396e4f0d9a28563037c8f5d914048465e28d124'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Conferir as duas qualificações e suas origens incluídas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {execFileSync} from 'node:child_process'
+          for(const prefix of ['BASELINE','CANDIDATE']) {
+            const run=process.env[`${prefix}_RUN`],sha=process.env[`${prefix}_SHA`]
+            assert(/^[0-9]+$/.test(run)&&/^[a-f0-9]{40}$/.test(sha))
+            const r=await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/runs/${run}`,{headers:{Authorization:`Bearer ${process.env.GH_TOKEN}`},signal:AbortSignal.timeout(30000)})
+            assert(r.ok)
+            const proof=await r.json()
+            assert(proof.status==='completed'&&proof.conclusion==='success'&&proof.head_sha===sha&&proof.path==='.github/workflows/studio-runtime-image.yml')
+            execFileSync('git',['merge-base','--is-ancestor',sha,'HEAD'])
+          }
+          JS
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BASELINE_RUN }}
+          name: studio-runtime-image-${{ env.BASELINE_SHA }}
+          path: .cache/comparison-baseline
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CANDIDATE_RUN }}
+          name: studio-runtime-image-${{ env.CANDIDATE_SHA }}
+          path: .cache/comparison-candidate
+      - name: Carregar os mesmos bytes sem reconstrução ou sobreposição
+        run: |
+          set -euo pipefail
+          for policy in baseline candidate; do
+            root=".cache/comparison-$policy"
+            sha="$BASELINE_SHA"
+            if [ "$policy" = candidate ]; then sha="$CANDIDATE_SHA"; fi
+            test "$(cat "$root/source-sha.txt")" = "$sha"
+            sha256sum --check "$root/SHA256SUMS"
+            gzip -dc "$root/runtime-image.tar.gz" | docker image load
+            test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat "$root/image-id.txt")"
+          done
+      - name: Medir quatro pares alternados no mesmo runner e orçamento por container
+        run: |
+          export STUDIO_BASELINE_IMAGE="$(cat .cache/comparison-baseline/image-id.txt)"
+          export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/comparison-candidate/image-id.txt)"
+          bun packages/studio-runtime/tests/jardim-performance-image.ts correto 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-gameplay-comparison-${{ github.run_id }}
+          path: .cache/runtime-performance
+          if-no-files-found: warn
+          retention-days: 3
