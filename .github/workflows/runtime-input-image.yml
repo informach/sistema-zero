@@ -1,4 +1,4 @@
-name: Diagnosticar entrada por quadros na imagem preservada
+name: Diagnosticar entrada e velocidade observada na imagem preservada
 on:
   push:
     branches: [fix/runtime-input-frames-20261213]
