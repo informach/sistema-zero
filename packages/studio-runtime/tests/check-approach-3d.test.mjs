@@ -11,6 +11,84 @@ const floor = [
   { minX: 4, maxX: 6.1, minZ: -0.5, maxZ: 1.7 },
 ]
 const actor = { x: -6.5, y: 0.8, z: 0.75, hw: 0.4, hh: 0.8, hd: 0.35 }
+
+test('short navigation pulses survive a 250 ms render frame without extending the route budget', async () => {
+  let now = 0,
+    nextFrame = 250,
+    frame = 0,
+    x = 0,
+    held = null
+  const durations = []
+  const clock = spyOn(Date, 'now').mockImplementation(() => now)
+  const advance = (ms) => {
+    const until = now + ms
+    while (nextFrame <= until) {
+      now = nextFrame
+      frame++
+      if (held === 'ArrowRight') x += 0.2
+      if (held === 'ArrowLeft') x -= 0.2
+      nextFrame += 250
+    }
+    now = until
+  }
+  const page = {
+    keyboard: {
+      down: async (key) => {
+        held = key
+      },
+      up: async () => {
+        held = null
+      },
+    },
+    waitForTimeout: async (ms) => {
+      durations.push(ms)
+      advance(ms)
+    },
+  }
+  const read = async (paths) => {
+    // The observation arrives just after a frame. An 80 ms pulse followed by
+    // key-up fits entirely before the next frame and is lost by the old driver.
+    advance(nextFrame - now)
+    const values = {
+      'personagem.position.x': x,
+      'personagem.position.y': 0,
+      'personagem.position.z': 0,
+      'personagem.userData.sz.hw': 0.25,
+      'personagem.userData.sz.hh': 0.5,
+      'personagem.userData.sz.hd': 0.25,
+      'personagem._szWorld._frameNo': frame,
+      'alvo.position.x': 3,
+      'alvo.position.y': 0,
+      'alvo.position.z': 0,
+      'alvo.userData.sz.hw': 0.25,
+      'alvo.userData.sz.hh': 0.5,
+      'alvo.userData.sz.hd': 0.25,
+    }
+    return paths.map((path) => ({
+      found: Object.hasOwn(values, path),
+      value: { format: 'sz-observed-v1', value: [0, values[path]] },
+    }))
+  }
+  try {
+    await approachObject3d(
+      page,
+      {
+        actorPath: 'personagem',
+        targetPath: 'alvo',
+        walkable: [{ minX: -1, maxX: 4, minZ: -1, maxZ: 1 }],
+        timeoutMs: 5000,
+      },
+      read,
+    )
+    expect(durations.some((ms) => ms >= 160)).toBe(true)
+    expect(durations.every((ms) => ms <= 600)).toBe(true)
+    expect(Math.abs(x - 3)).toBeLessThanOrEqual(0.4)
+    expect(held).toBeNull()
+    expect(now).toBeLessThanOrEqual(750 + 5000)
+  } finally {
+    clock.mockRestore()
+  }
+})
 test('contato real encerra a última perna sem oscilar até o prazo com leituras lentas', async () => {
   let now = 0,
     x = -7,
