@@ -20,6 +20,19 @@ const note = (text: string) =>
     },
   })
 
+/** Estado local do formulário; não reutiliza a autoridade de documento de outro teste. */
+function unscopedDocument() {
+  const metas = [
+    ...document.querySelectorAll('meta[name="sz-session"], meta[name="sz-lesson-api"]'),
+  ]
+  for (const meta of metas) meta.remove()
+  resetPageSessionIdForTests()
+  return () => {
+    document.head.append(...metas)
+    resetPageSessionIdForTests()
+  }
+}
+
 test('editar durante a gravação não reabre um segundo envio nem marca o novo texto como salvo', async () => {
   const original = globalThis.fetch
   const pending = deferred<Response>()
@@ -30,7 +43,7 @@ test('editar durante a gravação não reabre um segundo envio nem marca o novo 
     writes.push(text)
     return writes.length === 1 ? pending.promise : note(text)
   }
-  resetPageSessionIdForTests()
+  const restoreScope = unscopedDocument()
   try {
     const view = render(
       <ProximoPasso
@@ -60,7 +73,7 @@ test('editar durante a gravação não reabre um segundo envio nem marca o novo 
     pending.resolve(note('Primeira ideia'))
     cleanup()
     globalThis.fetch = original
-    resetPageSessionIdForTests()
+    restoreScope()
   }
 })
 
@@ -68,7 +81,7 @@ test('a leitura atrasada não repõe uma frase que a pessoa já apagou no formul
   const original = globalThis.fetch
   const pending = deferred<Response>()
   globalThis.fetch = async () => pending.promise
-  resetPageSessionIdForTests()
+  const restoreScope = unscopedDocument()
   try {
     const view = render(
       <ProximoPasso
@@ -87,6 +100,6 @@ test('a leitura atrasada não repõe uma frase que a pessoa já apagou no formul
     pending.resolve(note('Frase antiga'))
     cleanup()
     globalThis.fetch = original
-    resetPageSessionIdForTests()
+    restoreScope()
   }
 })
