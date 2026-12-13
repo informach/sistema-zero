@@ -27,3 +27,11 @@ ou de deploy. Lint dos7arquivos e diffcheck passaram.
 O bloqueio histórico continua explícito até a destinação protegida dos casos;
 esta correção impede que ele seja confundido com queda de todo o Hub. A
 implantação e a conferência dos circuitos sob os fluxos reais ainda são necessárias.
+
+Em paralelo, o CI completo8396e4f0d9/49047886949 passou. A matriz serial
+49050037616 passou todos os quatro controles, mas o job correto foi cancelado
+pelo watchdog externo de15min após17/20amostras aprovadas. Essas17amostras
+levaram45.159–46.148ms cada, média45.577ms:20execuções mais a preparação não
+cabem nesse watchdog. Somente o job de20amostras passa a ter20min de
+orquestração; prazos de execução/navegação, amostras, recursos e critérios
+continuam iguais. A nova matriz completa precisa passar;17/20não qualifica.
