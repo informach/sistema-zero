@@ -114,8 +114,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test packages/studio-runtime/scripts/runtime-release-bindings.test.mjs packages/studio-runtime/scripts/runtime-python-release-config.test.mjs packages/studio-runtime/scripts/runtime-qualification.test.mjs
+      - run: node --test scripts/ci/python-release-source.test.mjs packages/studio-runtime/scripts/operational-failure.test.mjs packages/studio-runtime/scripts/runtime-release-bindings.test.mjs packages/studio-runtime/scripts/runtime-python-release-config.test.mjs packages/studio-runtime/scripts/runtime-qualification.test.mjs
+      - run: bun --no-env-file test scripts/ci/staging-sdk-publication.test.ts
       - run: bun install --frozen-lockfile
+      - name: Conferir os tipos dos scripts antes de acessar o provedor
+        run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.release.json
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.gameplay_run != '' && 'studio-runtime-image' || 'runtime-performance-image' }}-${{ inputs.qualification_sha }}
@@ -194,6 +197,37 @@ jobs:
           for(const file of ['source-sha.txt','python-distribution-sha.txt']) copyFileSync(`${root}/${file}`,`qualified/public/${file}`)
           JS
           bun --no-env-file packages/studio-runtime/scripts/publish-objectives-python-runtime.ts
+      - name: Conferir a origem do SDK fixado para staging
+        if: inputs.target == 'staging'
+        id: staging_sdk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/python-release-source.mjs
+      - name: Reutilizar os bytes do SDK quando a imagem qualificada já é a origem fixada
+        if: inputs.target == 'staging' && steps.staging_sdk.outputs.sha == inputs.qualification_sha
+        run: |
+          node --input-type=module <<'JS'
+          import {mkdirSync,cpSync,copyFileSync} from 'node:fs'
+          const root=process.env.RUNTIME_IMAGE_DIRECTORY
+          mkdirSync('qualified/public',{recursive:true})
+          cpSync(root+'/python','qualified/public/python',{recursive:true})
+          for(const file of ['source-sha.txt','python-distribution-sha.txt']) copyFileSync(root+'/'+file,'qualified/public/'+file)
+          JS
+      - uses: actions/download-artifact@v4
+        if: inputs.target == 'staging' && steps.staging_sdk.outputs.sha != inputs.qualification_sha
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.staging_sdk.outputs.run }}
+          name: studio-runtime-image-${{ steps.staging_sdk.outputs.sha }}
+          path: qualified/public
+      - name: Publicar o SDK, marcador e catálogo imutáveis antes de selecionar a versão de staging
+        if: inputs.target == 'staging'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SZ_RUNTIME_EPHEMERAL_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: bcc0f2d44140e05b69152cba326132f8
+          QUALIFICATION_RUN: ${{ steps.staging_sdk.outputs.run }}
+          QUALIFICATION_SHA: ${{ steps.staging_sdk.outputs.sha }}
+        run: bun --no-env-file packages/studio-runtime/scripts/publish-objectives-python-runtime.ts
       - name: Publicar sem reconstruir; preservar configuração e conferir rollout
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.SZ_RUNTIME_EPHEMERAL_TOKEN }}
@@ -209,4 +243,10 @@ jobs:
         with:
           name: runtime-release-${{ inputs.target }}-${{ github.run_id }}
           path: ${{ env.RUNTIME_IMAGE_DIRECTORY }}/release-*.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.target == 'staging'
+        with:
+          name: runtime-python-upload-staging-${{ github.run_id }}
+          path: output/python-runtime-promotion/upload-staging.json
           if-no-files-found: ignore
