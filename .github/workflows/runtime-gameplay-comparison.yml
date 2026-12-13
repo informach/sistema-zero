@@ -17,8 +17,8 @@ jobs:
     env:
       BASELINE_RUN: '49042992277'
       BASELINE_SHA: '35d081272024ec2e800a320beb77f3c2495d16d6'
-      CANDIDATE_RUN: '49067962425'
-      CANDIDATE_SHA: 'e3cf0a0754f8052da7a39a8669487e6b2b72783a'
+      CANDIDATE_RUN: '49068687598'
+      CANDIDATE_SHA: 'b27593f5aacb92ba76a5f0a6c79509069ad54cb8'
     steps:
       - uses: actions/checkout@v5
         with:
