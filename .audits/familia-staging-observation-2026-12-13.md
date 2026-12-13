@@ -34,3 +34,25 @@ snapshot de política sem correspondência, nenhuma decisão incompatível com
 a nova cerca e a FK anterior validada. O serviço já estava emcd73, deploy
 8f8c4c34-f2c6-4189-a601-3433f5ff31b6. A tabela privada de governança ainda
 não existia. Esse inventário não executou DDL ou confirmou consentimentos.
+
+Atualização13/12,04:33UTC: Auth e Members efetivos já estão em b6cee40a2c,
+deploysf0eb4565-9e88-44a0-b026-10ea63fbcc18 e2fcc8df0-1f6a-4e16-bcef-bdc24e1e1999.
+Os mesmos três consentimentos continuam compatíveis, FK validada, nenhuma tabela
+privada de governança. Anotações:0linhas,8192bytes, chave antiga presente e nenhuma
+coluna da expansão privada. Não houve DDL por essas leituras.
+
+Hub novo3c4b18f2-0e0a-4dc4-8b9e-8b523c538ff6 chegou aSUCCESS. Métrica protegida
+04:31:38 no Gatewayb6/c4a1b807 mostrou circuitoHub fechado, sem reset manual.
+RailQL04:30:48–04:32:48: rota hub-admin-read com124requestIds/200,1/401 e1sem
+status; nenhuma série503. A rota histórica registrou122/503,1/401 e1semstatus,
+conservando a contenção. Na janela anterior04:28–04:32 ainda havia41/503 na
+rota administrativa durante a transição. São logs observados, não ensaio de
+clientes ou prova de carga. Não apagar os eventos anteriores nem declarar toda
+a coorte histórica destinada. Apps ainda estavam em build; onda pública aberta.
+
+Cloudflare04:33:11: Worker02f e catálogo791b permanecem,20bindings, os três R2
+apontam para sistemazero-studio-artifacts-staging, preflight sem adições. Nenhuma
+ativação Worker ou escrita R2. Domínios04:37:58: os cinco hosts Railway staging
+inventariados responderam200 na saúde, TLS1.3/certificado até24/02/2027. Sem
+domínio customizado nesses serviços. O tempo pontual inclui DNS/TLS da máquina
+da revisão; não é latência de servidor, LCP ou p95 de usuários autenticados.
