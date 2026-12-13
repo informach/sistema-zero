@@ -7,7 +7,7 @@ import {
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Check, Pause, Type } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
 const TEXTO_MAIOR = 'sz:familia:texto-maior'
 
@@ -77,11 +77,22 @@ export function ProximoPasso({
   const [open, setOpen] = useState(variant === 'fim')
   const [text, setText] = useState('')
   const [spoken, setSpoken] = useState(false)
-  const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
+  const [state, setState] = useState<'idle' | 'saved' | 'error'>('idle')
+  const [saving, setSaving] = useState(false)
+  const [voiceBusy, setVoiceBusy] = useState(false)
+  const draftRevision = useRef(0)
+  const writing = useRef(false)
+
+  function updateText(next: string) {
+    draftRevision.current++
+    setText(next)
+    setState('idle')
+  }
 
   useEffect(() => {
     if (!open) return
     const controller = new AbortController()
+    const revision = draftRevision.current
     fetch(`/api/members/courses/${encodeURIComponent(courseSlug)}/next-step`, {
       cache: 'no-store',
       signal: controller.signal,
@@ -90,7 +101,12 @@ export function ProximoPasso({
         const parsed = CourseNextStepResponseSchema.safeParse(
           response.ok ? await response.json() : null,
         )
-        if (parsed.success && parsed.data.nextStep && !controller.signal.aborted)
+        if (
+          parsed.success &&
+          parsed.data.nextStep &&
+          !controller.signal.aborted &&
+          draftRevision.current === revision
+        )
           setText((current) => current || (parsed.data.nextStep?.text ?? ''))
       })
       .catch(() => {})
@@ -98,16 +114,25 @@ export function ProximoPasso({
   }, [open, courseSlug])
 
   async function save() {
-    setState('saving')
-    const response = await fetch(
-      `/api/members/courses/${encodeURIComponent(courseSlug)}/next-step`,
-      {
-        method: 'PUT',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ text, lessonId, spoken }),
-      },
-    ).catch(() => null)
-    setState(response?.ok ? 'saved' : 'error')
+    if (writing.current || voiceBusy) return
+    writing.current = true
+    setSaving(true)
+    setState('idle')
+    const revision = ++draftRevision.current
+    try {
+      const response = await fetch(
+        `/api/members/courses/${encodeURIComponent(courseSlug)}/next-step`,
+        {
+          method: 'PUT',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ text, lessonId, spoken }),
+        },
+      ).catch(() => null)
+      if (draftRevision.current === revision) setState(response?.ok ? 'saved' : 'error')
+    } finally {
+      writing.current = false
+      setSaving(false)
+    }
   }
 
   if (variant === 'parar' && !open)
@@ -144,10 +169,7 @@ export function ProximoPasso({
         value={text}
         maxLength={COURSE_NEXT_STEP_MAX}
         rows={2}
-        onChange={(event) => {
-          setText(event.target.value)
-          setState('idle')
-        }}
+        onChange={(event) => updateText(event.target.value)}
         placeholder="Ex.: testar o combinado no fim de semana e voltar para a próxima aula"
         className="w-full rounded-[0.6rem] border border-input bg-card px-3 py-2"
       />
@@ -156,11 +178,14 @@ export function ProximoPasso({
           viewerId={viewerId}
           value={text}
           maxLength={COURSE_NEXT_STEP_MAX}
-          onChange={(next) => {
-            setText(next)
+          onChange={updateText}
+          onSpoken={() => {
+            draftRevision.current++
+            setSpoken(true)
             setState('idle')
           }}
-          onSpoken={() => setSpoken(true)}
+          onBusyChange={setVoiceBusy}
+          disabled={saving}
           textareaId={`${ids}-texto`}
         />
         <span className="flex-1" />
@@ -176,7 +201,7 @@ export function ProximoPasso({
         <button
           type="button"
           onClick={save}
-          disabled={state === 'saving' || (text.trim() === '' && variant === 'fim')}
+          disabled={saving || voiceBusy || (text.trim() === '' && variant === 'fim')}
           className="sz-btn-gradient h-10"
         >
           {state === 'saved' ? <Check className="size-4" aria-hidden /> : null}
