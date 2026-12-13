@@ -8,8 +8,8 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import { Image as ImageIcon, ShieldCheck, Tablet, UserRoundCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { PURPOSE_LABELS } from '@/app/(app)/minha-familia/_components/consent-card'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
+import { PURPOSE_LABELS } from '@/components/familia/consents/consent-card'
 
 export interface AparelhoPendente {
   profileId: string

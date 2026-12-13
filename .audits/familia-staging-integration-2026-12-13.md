@@ -38,3 +38,18 @@ de publicação: job real da imagem, tentativa concluída, origem e ancestralida
 A verificação adicional dos bytes testados na imagem permanece. O caso novo
 falhou antes e passou depois; três testes de publicação e três de autoridade
 passaram. Os13testes Node de origem, binding e diagnóstico também passaram.
+
+A QA49050596575 reprovou o incremento Auth consolidado em PostgreSQL16/18:
+o gerador colocou a FK ampliada de consentimento antes da nova unicidade que
+ela referencia. Nenhum banco de ambiente recebeu esse incremento. O candidato
+descarta somente esse delta privado não implantado e regenera oficialmente em
+duas fases: fundação sem a FK, depois a FK sobre a unicidade existente. O schema
+final é restaurado byte a byte entre as duas gerações; não se edita SQL gerado.
+As novas provas SQL ainda são necessárias. A validação sintática desse gerador
+foi local; sua execução permanece exclusivamente na nuvem.
+
+Corrigidas também as duas referências que os tipos integrados revelaram:
+`GuardReceipt` no PATCH do BFF e o caminho do cartão de consentimento na interface.
+As execuções completas conhecidas inválidas foram interrompidas quando ainda
+ativas. O agregador Firefox anterior recebeu `cancelled`; não foi identificado
+defeito de navegador por esse resultado.

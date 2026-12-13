@@ -21,7 +21,26 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Gerar apenas o delta privado após as migrações públicas
         run: |
-          bun run --cwd packages/auth db:generate --name family_review_continuity
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {readFileSync,writeFileSync} from 'node:fs'
+          import {execFileSync} from 'node:child_process'
+          const path='packages/auth/src/infrastructure/persistence/drizzle/schema.ts'
+          const original=readFileSync(path)
+          const text=original.toString('utf8')
+          // Drizzle emits foreign keys before new UNIQUE constraints in one delta.
+          // Generate the foundation first, then this FK, without editing generated SQL.
+          const pattern=/    foreignKey\(\{\n      name: 'profile_consent_decisions_policy_snapshot_fk',[\s\S]*?    \}\)\.onDelete\('restrict'\),\n/g
+          assert.equal([...text.matchAll(pattern)].length,1)
+          try {
+            writeFileSync(path,text.replace(pattern,''))
+            execFileSync('bun',['run','--cwd','packages/auth','db:generate','--name','family_review_foundation'],{stdio:'inherit'})
+          } finally {
+            writeFileSync(path,original)
+          }
+          assert(readFileSync(path).equals(original))
+          execFileSync('bun',['run','--cwd','packages/auth','db:generate','--name','family_review_policy_fk'],{stdio:'inherit'})
+          JS
           bun run --cwd packages/members db:generate --name family_review_dependency
       - name: Gerar os temas da interface integrada
         run: bun run lesson-theme:gen

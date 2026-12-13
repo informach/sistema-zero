@@ -21,6 +21,7 @@ import { privateParentResponse as response } from './parent-document-session'
 
 type Context = { params: Promise<{ id: string }> }
 const VersionReceipt = z.strictObject({ version: VersionSchema }),
+  GuardReceipt = z.strictObject({ authorizationVersion: VersionSchema }),
   AcceptReceipt = z.strictObject({
     profileId: IdentityUuidSchema,
     authorizationVersion: VersionSchema,
