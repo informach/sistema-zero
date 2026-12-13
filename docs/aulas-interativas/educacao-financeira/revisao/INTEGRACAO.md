@@ -29,3 +29,5 @@ Publicar bibliotecas em produção exige a revisão de outra pessoa real. Em sta
 ## Correção do acesso pelo Kids
 
 A [conferência no aplicativo do aluno](ACESSO-PELO-ALUNO.md) registra a lacuna da revisão anterior, a concessão de homologação dos dois perfis administrativos e os testes reais da Faísca. As 127 aulas financeiras e doze de matemática da Faísca agora têm avisos publicados de preparação; os documentos integrais de produção foram preservados. A publicação de avisos não representa vídeos gravados. O recibo distingue a conferência do Admin da leitura e navegação reais no Kids.
+
+Verificação da correção de acesso: [CI focado 49052533066](https://github.com/informach/sistema-zero/actions/runs/49052533066) e [publicação 49052532272](https://github.com/informach/sistema-zero/actions/runs/49052532272), aprovados na fonte `7ee34b7b5b27a3e2fe959722e2882597a8c59673`. São 60 testes aprovados, zero falha, e tipos Members conferidos. O teste real do Kids tem o escopo descrito no registro de acesso.

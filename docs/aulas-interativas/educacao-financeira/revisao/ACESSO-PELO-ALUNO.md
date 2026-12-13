@@ -37,3 +37,7 @@ A evidência pública está no [recibo de staging](RECIBO-STAGING.json), nos cam
 O operador [aulas-em-preparacao.ts](../_producao/aulas-em-preparacao.ts) aceita `read`, `publish` e `verify`, seguidos do UUID e do slug do curso. Exige o recibo local da identidade real autorizada e só executa no serviço Members do ambiente Railway staging. Use `verify` para conferir a fonte contra a cópia anterior. Não apague essa cópia nem a substitua por uma leitura posterior à publicação.
 
 A publicação dos vídeos reais, a escolha de quem apresenta as aulas e a escuta editorial continuam pendentes. A ausência de gravação não foi resolvida com mídia fictícia. O fluxo completo de estudo em vídeo ainda não está pronto.
+
+## Verificação remota desta correção
+
+Fonte `7ee34b7b5b27a3e2fe959722e2882597a8c59673`: [CI focado aprovado](https://github.com/informach/sistema-zero/actions/runs/49052533066) e [publicação de homologação aprovada](https://github.com/informach/sistema-zero/actions/runs/49052532272). Foram 60 testes aprovados, zero falha, e tipos do Members conferidos. A regressão inclui a recusa de conclusão de aulas com aviso de preparação. O resultado não representa aprovação do CI global de uma integração futura nem vídeos produzidos.
