@@ -1,0 +1,76 @@
+name: Diagnóstico somente leitura do proxy R2
+on:
+  push:
+    branches: [ops/objectives-sdk-stage-compat-20261212]
+    paths: [.github/workflows/objectives-r2-proxy-diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [node, bun]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Conferir a main aprovada antes de qualquer credencial do provedor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/production-release.mjs source 16cc7f338b894e55aa072d82c7436b0ab3d806c2
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Ler somente um catálogo existente, com limite de tempo e sem dados privados
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SZ_RUNTIME_EPHEMERAL_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: bcc0f2d44140e05b69152cba326132f8
+          DIAGNOSTIC_RUNTIME: ${{ matrix.runtime }}
+        run: |
+          set -euo pipefail
+          mkdir -p output/r2-proxy
+          cat > packages/studio-runtime/.r2-proxy-diagnostic.mjs <<'JS'
+          import {getPlatformProxy} from 'wrangler'
+          import {writeFile} from 'node:fs/promises'
+          import {createHash} from 'node:crypto'
+          const configPath=`${process.env.RUNNER_TEMP}/r2-read-only-${process.env.DIAGNOSTIC_RUNTIME}.json`
+          await writeFile(configPath,JSON.stringify({name:'sz-r2-read-only-diagnostic',account_id:process.env.CLOUDFLARE_ACCOUNT_ID,compatibility_date:'2026-07-01',r2_buckets:[{binding:'PYTHON_RUNTIME',bucket_name:'sistemazero-studio-artifacts',remote:true}]}))
+          let platform,stage='connect'
+          const timer=setTimeout(()=>{console.log(JSON.stringify({stage,timeout:true,mutations:false}));process.exit(2)},30000)
+          try{
+            console.log(JSON.stringify({stage,mutations:false}))
+            platform=await getPlatformProxy({configPath,remoteBindings:true,persist:false,envFiles:[]})
+            stage='read';console.log(JSON.stringify({stage,connected:true,mutations:false}))
+            const object=await platform.env.PYTHON_RUNTIME.get('runtime-configs/c961f52cc4f1930156871b9f52506f18f297af2360c5e698ae09159e9f97d1f5.json')
+            if(!object)throw Error()
+            const bytes=await object.arrayBuffer()
+            if(createHash('sha256').update(new Uint8Array(bytes)).digest('hex')!=='c961f52cc4f1930156871b9f52506f18f297af2360c5e698ae09159e9f97d1f5')throw Error()
+            stage='dispose';console.log(JSON.stringify({stage,read:true,hashVerified:true,mutations:false}))
+            await platform.dispose();platform=null
+            console.log(JSON.stringify({stage:'complete',mutations:false}))
+          }catch{console.log(JSON.stringify({stage,failed:true,mutations:false}));process.exitCode=1}
+          finally{clearTimeout(timer);if(platform)await platform.dispose().catch(()=>{});}
+          JS
+          set +e
+          timeout --kill-after=5s 45s "$DIAGNOSTIC_RUNTIME" packages/studio-runtime/.r2-proxy-diagnostic.mjs > "output/r2-proxy/$DIAGNOSTIC_RUNTIME.log" 2>&1
+          status=$?
+          set -e
+          printf '{"runtime":"%s","exit":%s,"mutations":false}\n' "$DIAGNOSTIC_RUNTIME" "$status" > "output/r2-proxy/$DIAGNOSTIC_RUNTIME.json"
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r2-proxy-read-only-${{ matrix.runtime }}-${{ github.run_id }}
+          path: output/r2-proxy
+          if-no-files-found: error
+          retention-days: 14
