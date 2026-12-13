@@ -84,11 +84,14 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     test('a expansão recusa notas de perfil antes de trocar todos os escritores', async () => {
       const profileId = randomUUID()
-      await expect(database.connection.sql`insert into members.adult_course_next_steps
+      await expect(
+        database.connection.sql`insert into members.adult_course_next_steps
       (account_id,profile_id,profile_auth_created_at_utc6,course_id,text,spoken,updated_at)
-      values (${accountId},${profileId},${instant},${courseId},'Não admitir ainda',false,${instant}::timestamptz)`).rejects.toMatchObject(
-        { code: '23514', constraint_name: 'adult_course_next_steps_account_only_expand_ck' },
-      )
+      values (${accountId},${profileId},${instant},${courseId},'Não admitir ainda',false,${instant}::timestamptz)`.execute(),
+      ).rejects.toMatchObject({
+        code: '23514',
+        constraint_name: 'adult_course_next_steps_account_only_expand_ck',
+      })
       expect(
         await database.connection.sql`select profile_id from members.adult_course_next_steps
       where profile_id=${profileId}`,

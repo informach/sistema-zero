@@ -73,3 +73,12 @@ O preflight somente leitura04:06UTC encontrou0anotações, relação de8192bytes
 chave primária antiga presente e nenhuma coluna expandida no Members efetivo
 cd73. Isso limita o risco observado de reescrita, sem substituir a transação
 e as verificações de deploy. SQL/tipos da expansão ainda não aprovados.
+
+QA49065120230 passou19grupos, mas o Members foi cancelado pelo watchdog:
+os dois primeiros casos da expansão passaram às04:11:40; o terceiro aguardava
+diretamente `expect(sqlQuery).rejects`. No Bun1.3.11, o matcher não inicia esse
+Promise preguiçoso do postgres.js. Reprodução com a classe Query real, sem rede
+ou banco, bloqueou da mesma forma; a chamada pública `.execute()` antes do
+matcher terminou e verificou a rejeição. A fixture foi corrigida, mantendo
+SQL, restrição e prazo. Não é uma falha demonstrada da migração. O CI completo
+que contém a fixture anterior também precisa ser substituído antes do aceite.
