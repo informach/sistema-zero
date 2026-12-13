@@ -34,3 +34,13 @@ Os arquivosINI e os scripts alternativos pertencem somente ao diagnóstico
 sintético em GitHub. Nenhuma mudança de renderizador ou de concorrência nova
 foi aplicada ao runtime de produto. A solução escolhida ainda precisa de perfil
 oficial, imagem nova, matriz completa, comparação pareada sem regressão e CI exato.
+
+O diagnóstico49055060062 terminou com todos os veredictos esperados nas quatro
+variantes e nos cinco cenários. Porém, todas as listas de processosGPU vieram
+vazias: o filtro por linha de comando não identificou o processo real. Portanto,
+nenhuma conclusão sobre ThreadCount está autorizada por essa execução. As
+variantes comINI não demonstraram ganho consistente sobre shared2.
+
+A coleta passa a consultar os PIDsGPU do próprio navegador por CDP e exige
+encontrar pelo menos um processo; uma lista vazia agora falha explicitamente.
+Continua sendo diagnóstico sintético, sem elegibilidade de publicação.

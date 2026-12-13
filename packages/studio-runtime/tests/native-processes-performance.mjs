@@ -66,14 +66,22 @@ const policies = shaderThreads
     ? ['baseline', 'shared2']
     : ['baseline', 'shared2', 'isolated2']
 // Only synthetic GitHub diagnostics use this telemetry. No learner values are captured.
-const gpuProbe = String.raw`
+const gpuProbe = `
 async function captureDiagnosticGpuWorkers(index) {
   const processes = [];
-  for (const pid of await fs.readdir('/proc')) {
-    if (!/^\d+$/.test(pid)) continue;
+  // Chromium may replace its OS command line. Ask this browser for its actual
+  // GPU PIDs instead of inferring ownership from a command-line substring.
+  const session = await browser.newBrowserCDPSession();
+  let info;
+  try {
+    info = await session.send('SystemInfo.getProcessInfo');
+  } finally {
+    await session.detach();
+  }
+  for (const process of info.processInfo) {
+    if (process.type !== 'GPU' || !Number.isSafeInteger(process.id) || process.id <= 0) continue;
+    const pid = String(process.id);
     try {
-      const command = await fs.readFile('/proc/' + pid + '/cmdline', 'utf8');
-      if (!command.includes('\0--type=gpu-process\0')) continue;
       const cwd = await fs.readlink('/proc/' + pid + '/cwd');
       const exe = await fs.readlink('/proc/' + pid + '/exe');
       const library = await fs.readFile(path.join(path.dirname(exe), 'libvk_swiftshader.so'));
@@ -89,6 +97,7 @@ async function captureDiagnosticGpuWorkers(index) {
       processes.push({ inspectionUnavailable: true });
     }
   }
+  if (processes.length === 0) throw new Error('Diagnostic GPU process unavailable');
   await fs.writeFile(path.join(root, 'gpu-workers-' + index + '.json'), JSON.stringify(processes));
 }
 `
