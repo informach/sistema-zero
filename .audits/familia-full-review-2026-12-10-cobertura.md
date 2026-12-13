@@ -1,5 +1,51 @@
 # Cobertura da revisão integral
 
+## Atualização posterior de12/12/2026 — integração e acervo
+
+O CI completo49039032624 passou em b9db378c16481c8a9721b92dcf05ea000a69a227:
+33jobs aprovados; deploy ignorado por ser branch privada. A QA75dc49038582702
+passou nos19grupos, incluindo SQL16/18, nomes privados para certificados do titular,
+tipos e BFF. A emissão usa o nome confirmado de P, conserva criador A e sessão D e
+não usa o nome civil da conta D nem uma autoridade Study fabricada. Certificados
+anteriores mantêm nome, identidade, ID e efeitos originais ao consultar/exportar/repetir.
+
+O acervo de quadros do Pensa6b0e5fc7a8 passou nos19grupos49041477009. A tela fechada
+oferece consulta, versões e exportação pelo leitor nativo existente, independentemente
+da licença de edição. Não monta IA, editor habilitado nem o planejador legado de jogos.
+A paginação323fe088bd substitui o corte do acervo em100 por páginas de24 com cursor
+UTC6+UUID, filtro da mesma identidade/geração e limit+1; não lê os documentos da galeria.
+DOM real prova próxima página por ação, cabeçalhos D/SID/P, exportação e troca de sessão.
+SQL real cobre101quadros com microssegundos/empate, geração diferente, outro namespace
+e registros apagados. QA32349042795344 passou nos testes SQL/UI, mas reprovou duas
+tipagens das fixtures (Promise genérica e insert Drizzle). Corrigidas4ef7132f90 e
+33c2faef8d; nova QA49043482151 em execução. Não declarar a paginação plenamente qualificada
+até os tipos do candidato corrigido passarem. Planos de jogos legados do Pensa continuam
+em revisão; o acervo de quadros não representa todos os armazenamentos desse produto.
+
+Nos cenários3D, leituras lentas faziam a navegação oscilar ao redor da última coordenada,
+mesmo após o contato real. A aproximação6eb0db4ebf conserva desvios, teclado e prazos,
+mas reconhece o contato físico observado na última perna. Regressão determinística
+falhou antes e passou depois;13casos/214asserts. Perfil público gerado oficialmente
+49040296017, imagem0d087/49040482173 aprovada. A matriz final49042943710 passou nos
+quatro controles; as20amostras corretas ainda estão em execução nesta anotação.
+Na árvore privada, perfil oficial49042848283, arquivo SHA256
+9ae80fe40df9e8030d32600f1936db845af050f5b01cbeeb30944f668f68927f, aplicado35d0812720.
+A imagem privada49042992277 está em construção. Nenhuma dessas imagens foi implantada.
+
+Infraestrutura:8ab1e21fd2 passou CI49027497143 e implantação; quatro serviços críticos
+foram conferidos nesse SHA. A onda públicaea8af7f5bc passou os testes e está implantando;
+1962746a38, que explicita o build antes da prontidão de todos os navegadores, aguarda.
+O diagnóstico Hub não autoriza concluir que o503 anterior foi corrigido. Métrica protegida
+23:42:18UTC conferiu Gateway8ab, circuitoHub fechado e cache2101ms, sem reset. Consultas
+de logs HTTP22:51–23:42 não retornaram dados nem na contagem geral: ausência de tráfego
+observado não é taxa zero de falhas nem prova de desempenho autenticado.
+OAuth Cloudflare voltou a funcionar; três leituras independentes e o preflight do release
+confirmaram os R2 de staging. Não houve mudança em buckets, Workers ou zona de produção.
+
+F08 e revisão geral permanecem abertos; seleção principal desativada e nenhuma migration
+privada aplicada. As evidências acima atualizam o acompanhamento, não constituem aceite
+de compra/entrega comercial, implantação privada ou encerramento D01–D26.
+
 ## Registro de12/12/2026 — revisão ainda em execução
 O plano do baú da unidade passou a omitir cursos cujo ledger já informa todos os módulos
 pagos. Retomar uma abertura evita repetir autorizações/transações quitadas, mas ausência de
