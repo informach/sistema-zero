@@ -38,12 +38,12 @@ export class AccountRemovalRequiredError extends DomainError {
   }
 }
 
-/** A rota antiga não representa as duas concordâncias exigidas para retirar uma guarda. */
+/** A rota antiga não representa as duas concordâncias exigidas para alterar uma guarda. */
 export class GuardianAgreementRequiredError extends DomainError {
   readonly code = 'GUARDIAN_AGREEMENT_REQUIRED'
   constructor() {
     super(
-      'Peça a retirada na gestão dos responsáveis. A outra pessoa precisa confirmar na própria conta.',
+      'Peça a alteração na gestão dos responsáveis. A outra pessoa precisa confirmar na própria conta.',
     )
   }
 }

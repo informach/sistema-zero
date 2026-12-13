@@ -25,7 +25,7 @@ export function createGuardianRouteBoundary(deps: GuardianRoutesDependencies) {
   const agreementRequired = () =>
     error(
       'GUARDIAN_AGREEMENT_REQUIRED',
-      'Peça a retirada na gestão dos responsáveis. A outra pessoa precisa confirmar na própria conta.',
+      'Peça a alteração na gestão dos responsáveis. A outra pessoa precisa confirmar na própria conta.',
       409,
     )
   const unavailable = () =>

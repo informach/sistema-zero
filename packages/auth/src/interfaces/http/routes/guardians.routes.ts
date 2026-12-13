@@ -127,22 +127,41 @@ export function guardiansRoutes(deps: {
           }),
         },
       )
-      // F11 (Realizador, 12/12/2026): mudar o que quem acompanha pode fazer, sem encerrar o vínculo.
+      // O escritor unilateral antigo nunca representa a concordância bilateral.
       .patch(
         '/auth/profiles/:id/guardians/:guardianUserId',
+        async ({ headers, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const { recentAuthentication } = await parentSession(headers)
+          if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
+          throw new GuardianAgreementRequiredError()
+        },
+        {
+          params: t.Object({ id, guardianUserId: id }),
+          body: t.Object({
+            permissions: t.Array(t.String({ maxLength: 40 }), { minItems: 1, maxItems: 4 }),
+            expectedVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
+            requestId: id,
+          }),
+        },
+      )
+      // Caminho distinto: um BFF novo nunca aciona o escritor de um Auth antigo.
+      .post(
+        '/auth/profiles/:id/guardian-permission-changes',
         async ({ headers, body, params, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           const { actor, recentAuthentication } = await parentSession(headers)
           if (!deps.governance) throw new FamilyAuthorityUnavailableError()
           return deps.governance.requestPermissions(
             actor,
-            { profileId: params.id, guardianUserId: params.guardianUserId, ...body },
+            { profileId: params.id, ...body },
             recentAuthentication,
           )
         },
         {
-          params: t.Object({ id, guardianUserId: id }),
+          params: t.Object({ id }),
           body: t.Object({
+            guardianUserId: id,
             permissions: t.Array(t.String({ maxLength: 40 }), { minItems: 1, maxItems: 4 }),
             expectedVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
             requestId: id,

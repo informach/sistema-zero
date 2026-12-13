@@ -31,6 +31,12 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
     route('auth-guardian-management', 'GET', '/auth/profiles/:id/guardian-management', 120),
     route('auth-guardian-governance', 'GET', '/auth/profiles/:id/guardian-governance', 120),
     route('auth-guardian-removal-request', 'POST', '/auth/profiles/:id/guardian-removals', 10),
+    route(
+      'auth-guardian-permissions-request',
+      'POST',
+      '/auth/profiles/:id/guardian-permission-changes',
+      10,
+    ),
     route('auth-guardian-removal-respond', 'POST', '/auth/guardian-removals/:changeId/respond', 30),
     route(
       'auth-guardian-removal-withdraw',
@@ -45,7 +51,7 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
       '/auth/profiles/:profileId/guardians/:guardianUserId',
       30,
     ),
-    // F11 (Realizador, 12/12/2026): mudar o que quem acompanha pode fazer, sem encerrar o vínculo.
+    // Compatibilidade de transporte: Auth recusa este escritor unilateral sem alterar o vínculo.
     route(
       'auth-guardian-permissions-update',
       'PATCH',

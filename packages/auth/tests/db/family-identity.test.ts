@@ -11062,6 +11062,85 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toEqual([])
   })
 
+  test('API de permissões recusa o escritor legado e só aplica a proposta com a sessão do afetado', async () => {
+    const f = await governanceFixture(),
+      a = await parentSession(f.principalId),
+      b = await parentSession(f.recipientId),
+      app = guardianGovernanceHttpApp()
+    const before = await governanceGuardian(f.profileId, f.recipientId)
+    const command = {
+      permissions: ['read_progress'],
+      expectedVersion: before.authorizationVersion,
+      requestId: randomUUID(),
+    }
+    const send = (method: string, path: string, headers: Record<string, string>, body: unknown) =>
+      app.handle(
+        new Request(`http://auth.test${path}`, {
+          method,
+          headers,
+          body: JSON.stringify(body),
+        }),
+      )
+    const legacy = await send(
+      'PATCH',
+      `/auth/profiles/${f.profileId}/guardians/${f.recipientId}`,
+      a.headers,
+      command,
+    )
+    expect(legacy.status).toBe(409)
+    expect(legacy.headers.get('cache-control')).toBe('private, no-store')
+    expect(await legacy.json()).toMatchObject({ error: { code: 'GUARDIAN_AGREEMENT_REQUIRED' } })
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toEqual(before)
+    expect(
+      await current()
+        .db.select()
+        .from(guardianChanges)
+        .where(eq(guardianChanges.profileId, f.profileId)),
+    ).toEqual([])
+    const path = `/auth/profiles/${f.profileId}/guardian-permission-changes`
+    const requested = await send('POST', path, a.headers, {
+      ...command,
+      guardianUserId: f.recipientId,
+    })
+    expect(requested.status).toBe(200)
+    expect(requested.headers.get('cache-control')).toBe('private, no-store')
+    const pending = GuardianGovernanceReceiptSchema.parse(await requested.json())
+    expect(pending).toMatchObject({ kind: 'permissions', state: 'pending' })
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toEqual(before)
+    const response = {
+      expectedVersion: pending.version,
+      decision: 'approve',
+      requestId: randomUUID(),
+    }
+    const respondPath = `/auth/guardian-removals/${pending.changeId}/respond`
+    expect((await send('POST', respondPath, a.headers, response)).status).toBe(404)
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toEqual(before)
+    const completed = await send('POST', respondPath, b.headers, response)
+    expect(completed.status).toBe(200)
+    const approved = GuardianGovernanceReceiptSchema.parse(await completed.json())
+    expect(approved).toMatchObject({
+      kind: 'permissions',
+      state: 'approved',
+      guardianAuthorizationVersion: before.authorizationVersion + 1,
+    })
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toMatchObject({
+      state: 'active',
+      permissions: ['read_progress'],
+      authorizationVersion: before.authorizationVersion + 1,
+    })
+    const replay = await send('POST', respondPath, b.headers, response)
+    expect(replay.status).toBe(200)
+    expect(GuardianGovernanceReceiptSchema.parse(await replay.json())).toEqual(approved)
+    const [saved] = await current()
+      .db.select()
+      .from(guardianChanges)
+      .where(eq(guardianChanges.id, pending.changeId))
+    expect(saved).toMatchObject({
+      requestedBySessionId: a.sessionId,
+      respondedBySessionId: b.sessionId,
+    })
+  })
+
   test('API de governança: pedido e confirmação usam as duas sessões reais sem retirar ao pedir', async () => {
     const f = await governanceFixture(),
       a = await parentSession(f.principalId),

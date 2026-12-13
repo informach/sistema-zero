@@ -247,7 +247,9 @@ test('permissões BFF: aceita somente o pedido nominal e a lista proposta, sem r
   const pending = await call()
   expect(pending.status).toBe(200)
   expect(await pending.json()).toEqual(receipt)
-  expect(f.calls[0]?.options.body).toEqual(command)
+  expect(f.calls[0]?.path).toBe(`/auth/profiles/${profileId}/guardian-permission-changes`)
+  expect(f.calls[0]?.options.method).toBe('POST')
+  expect(f.calls[0]?.options.body).toEqual({ ...command, guardianUserId })
   for (const result of [
     { authorizationVersion: 4 },
     { ...receipt, profileId: randomUUID() },
@@ -259,4 +261,21 @@ test('permissões BFF: aceita somente o pedido nominal e a lista proposta, sem r
     f.reply(result)
     expect((await call()).status).toBe(503)
   }
+})
+
+test('permissões BFF: Auth antigo não recebe PATCH nem fallback após recusar o novo protocolo', async () => {
+  const f = fixture(parent, { error: { code: 'NOT_FOUND' } }, 404)
+  const guardianUserId = randomUUID()
+  const response = await f.routes.revoke.PATCH(
+    request('PATCH', {
+      permissions: ['read_progress'],
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    }),
+    { params: Promise.resolve({ id: profileId, guardianUserId }) },
+  )
+  expect(response.status).toBe(503)
+  expect(f.calls).toHaveLength(1)
+  expect(f.calls[0]?.path).toBe(`/auth/profiles/${profileId}/guardian-permission-changes`)
+  expect(f.calls[0]?.options.method).toBe('POST')
 })

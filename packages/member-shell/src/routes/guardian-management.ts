@@ -134,7 +134,7 @@ export function createGuardianManagementRoutes(deps: GuardianRoutesDependencies)
         }),
     },
     revoke: {
-      // F11 (Realizador, 12/12/2026): mudar o que quem acompanha pode fazer, sem encerrar.
+      // A API do navegador conserva o método; Auth recebe somente a proposta bilateral.
       PATCH: (
         request: Request,
         context: { params: Promise<{ id: string; guardianUserId: string }> },
@@ -147,8 +147,11 @@ export function createGuardianManagementRoutes(deps: GuardianRoutesDependencies)
           return params.success && input.success
             ? checked(
                 request,
-                `/auth/profiles/${params.data.id}/guardians/${params.data.guardianUserId}`,
-                { method: 'PATCH', body: input.data },
+                `/auth/profiles/${params.data.id}/guardian-permission-changes`,
+                {
+                  method: 'POST',
+                  body: { ...input.data, guardianUserId: params.data.guardianUserId },
+                },
                 GuardianGovernanceReceiptSchema.refine(
                   (r) =>
                     r.kind === 'permissions' &&
