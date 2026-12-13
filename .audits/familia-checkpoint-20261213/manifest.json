@@ -3,83 +3,116 @@
   "files": [
     {
       "path": "course-notes-generated-receipt.json",
-      "bytes": 725,
-      "sha256": "da76126a9a02b7124788d810ababe7211bfd85aeb99e00cf79137b662e2f9b22"
+      "bytes": 713,
+      "sha256": "d6acba3fd934ec035db74afb2836af9300dec602a9ca949d9fd41662f3976a45",
+      "sourceLocalBytes": 725,
+      "sourceLocalSha256": "da76126a9a02b7124788d810ababe7211bfd85aeb99e00cf79137b662e2f9b22"
     },
     {
       "path": "runtime-profile-generated-receipt.json",
-      "bytes": 2607,
-      "sha256": "0215ac8c54bdbeba4716844b6f8be6247f30f106500907a5ba99100990816d43"
+      "bytes": 2543,
+      "sha256": "f63e054a2e79f99578d04c86a2e721bbbfe2922e0a61ea1b3877d6b79f59e819",
+      "sourceLocalBytes": 2607,
+      "sourceLocalSha256": "0215ac8c54bdbeba4716844b6f8be6247f30f106500907a5ba99100990816d43"
     },
     {
       "path": "runtime-phase-cpu-summary.json",
-      "bytes": 5130,
-      "sha256": "ceb90591b87a4dc359e4eba397cd2aa67a1c4649c0b70d12037e5da4bf2eb7da"
+      "bytes": 4940,
+      "sha256": "29591aee284e02c6cd358552deeab4d05811d58a44a0d806cc6071639bf9f765",
+      "sourceLocalBytes": 5130,
+      "sourceLocalSha256": "ceb90591b87a4dc359e4eba397cd2aa67a1c4649c0b70d12037e5da4bf2eb7da"
     },
     {
       "path": "staging-hub-traffic.json",
       "bytes": 4455,
-      "sha256": "039349171573db5348ed64532a7f659b42e22d554aaf1e7df9146c1b05fa454a"
+      "sha256": "039349171573db5348ed64532a7f659b42e22d554aaf1e7df9146c1b05fa454a",
+      "sourceLocalBytes": 4455,
+      "sourceLocalSha256": "039349171573db5348ed64532a7f659b42e22d554aaf1e7df9146c1b05fa454a"
     },
     {
       "path": "staging-runtime-sources.json",
-      "bytes": 2268,
-      "sha256": "7faaf46c2fd4e9ac0934116e133d76b2898269209c97738ed19d16787134599c"
+      "bytes": 2196,
+      "sha256": "730cf2d8c1e18097f919c83baa865896ad4628442c8278a60c9a73e885480b54",
+      "sourceLocalBytes": 2268,
+      "sourceLocalSha256": "7faaf46c2fd4e9ac0934116e133d76b2898269209c97738ed19d16787134599c"
     },
     {
       "path": "staging-domains.json",
       "bytes": 2172,
-      "sha256": "d511954e2486fb5b3267a4bcbb8e4395da127d0190862223f07f100f15a461f1"
+      "sha256": "d511954e2486fb5b3267a4bcbb8e4395da127d0190862223f07f100f15a461f1",
+      "sourceLocalBytes": 2172,
+      "sourceLocalSha256": "d511954e2486fb5b3267a4bcbb8e4395da127d0190862223f07f100f15a461f1"
     },
     {
       "path": "staging-domains-health.json",
-      "bytes": 2720,
-      "sha256": "5a762fb5357bc1c644ec8a807d5f5c3da373f34bbfdac9122a7076e55c49c53c"
+      "bytes": 2627,
+      "sha256": "52ec0c5aac21cc45cd86ddffc6d00b976883a67edce0353d0a24e0b62032d2c8",
+      "sourceLocalBytes": 2720,
+      "sourceLocalSha256": "5a762fb5357bc1c644ec8a807d5f5c3da373f34bbfdac9122a7076e55c49c53c"
     },
     {
       "path": "staging-worker-r2-isolation.json",
-      "bytes": 2926,
-      "sha256": "84e73608b15ab11f1c47a5c6c55106f47f81fc8806d9f17d8f300f34d9b950a9"
+      "bytes": 2819,
+      "sha256": "dc7795b330633276806c96122e5937070808d320e3ddef14962c5a867e9179ec",
+      "sourceLocalBytes": 2926,
+      "sourceLocalSha256": "84e73608b15ab11f1c47a5c6c55106f47f81fc8806d9f17d8f300f34d9b950a9"
     },
     {
       "path": "staging-guardian-preflight.json",
-      "bytes": 469,
-      "sha256": "823241e9e9ed6e7cdd955a95ddb248ad7df45e3c71bcb4ace6389d83d73fb76c"
+      "bytes": 452,
+      "sha256": "4569f77e02ab88bf2b06d379332f95d97c09c1895ab08afea471c0f6d89cbc09",
+      "sourceLocalBytes": 469,
+      "sourceLocalSha256": "823241e9e9ed6e7cdd955a95ddb248ad7df45e3c71bcb4ace6389d83d73fb76c"
     },
     {
       "path": "staging-notes-preflight.json",
-      "bytes": 418,
-      "sha256": "1fe306f0d00bdaf303f9224007038c2f8b5c43518d3acdbdf84241a66f9b1e05"
+      "bytes": 401,
+      "sha256": "0c6d68ce9afe62be66a5ccc7eab4c02b8ab19768b4e43f9e16771ba720cdb00e",
+      "sourceLocalBytes": 418,
+      "sourceLocalSha256": "1fe306f0d00bdaf303f9224007038c2f8b5c43518d3acdbdf84241a66f9b1e05"
     },
     {
       "path": "apply-generated-runtime-profile.py",
       "bytes": 2902,
-      "sha256": "46adc00a2d91531bf872f410aa190582d82c8bc6254789ca4b623e73ce861cc5"
+      "sha256": "46adc00a2d91531bf872f410aa190582d82c8bc6254789ca4b623e73ce861cc5",
+      "sourceLocalBytes": 2902,
+      "sourceLocalSha256": "46adc00a2d91531bf872f410aa190582d82c8bc6254789ca4b623e73ce861cc5"
     },
     {
       "path": "apply-course-notes-generated.py",
       "bytes": 3714,
-      "sha256": "d500ab0c6bd7504c67382e2346555ae28d1a876f7444cfb12e7afece9d73c77a"
+      "sha256": "d500ab0c6bd7504c67382e2346555ae28d1a876f7444cfb12e7afece9d73c77a",
+      "sourceLocalBytes": 3714,
+      "sourceLocalSha256": "d500ab0c6bd7504c67382e2346555ae28d1a876f7444cfb12e7afece9d73c77a"
     },
     {
       "path": "analyze-runtime-paired-phase.py",
       "bytes": 3213,
-      "sha256": "90fa2203699d986cfa8bbe93567c8cdfdd4778b64ac685d2226697185694747c"
+      "sha256": "90fa2203699d986cfa8bbe93567c8cdfdd4778b64ac685d2226697185694747c",
+      "sourceLocalBytes": 3213,
+      "sourceLocalSha256": "90fa2203699d986cfa8bbe93567c8cdfdd4778b64ac685d2226697185694747c"
     },
     {
       "path": "staging-domains-health-read.py",
       "bytes": 2746,
-      "sha256": "4b81060836fea3a84f31eb88dd699bb28ebf183dffce31fdb15a09bcdd24123d"
+      "sha256": "4b81060836fea3a84f31eb88dd699bb28ebf183dffce31fdb15a09bcdd24123d",
+      "sourceLocalBytes": 2746,
+      "sourceLocalSha256": "4b81060836fea3a84f31eb88dd699bb28ebf183dffce31fdb15a09bcdd24123d"
     },
     {
       "path": "staging-runtime-sources-read.py",
       "bytes": 2736,
-      "sha256": "3637eaadc77d8ae066ad256cae2b2114e8cde7056a27a0d2b04bcabf637d9704"
+      "sha256": "3637eaadc77d8ae066ad256cae2b2114e8cde7056a27a0d2b04bcabf637d9704",
+      "sourceLocalBytes": 2736,
+      "sourceLocalSha256": "3637eaadc77d8ae066ad256cae2b2114e8cde7056a27a0d2b04bcabf637d9704"
     },
     {
       "path": "staging-course-notes-expand-preflight.py",
       "bytes": 1395,
-      "sha256": "6baafd3969907c05a7fd2fc454ca607bd91e905fb26fda4cb34874c059e51e9e"
+      "sha256": "6baafd3969907c05a7fd2fc454ca607bd91e905fb26fda4cb34874c059e51e9e",
+      "sourceLocalBytes": 1395,
+      "sourceLocalSha256": "6baafd3969907c05a7fd2fc454ca607bd91e905fb26fda4cb34874c059e51e9e"
     }
-  ]
+  ],
+  "hashScope": "Git blob contents as stored in the remote snapshot; sourceLocal fields preserve original local bytes"
 }
