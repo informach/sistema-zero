@@ -90,3 +90,10 @@ Foi reproduzido e removido o antigo modo diagnóstico isolated2: seus anchors
 anteriores à instrumentação já não correspondiam ao launcher da imagem pinada.
 O modo padrão atual só oferece baseline/shared2; as experiências históricas
 continuam preservadas em seus artefatos, sem um caminho inválido no executor.
+
+A próxima medição usa as mesmas imagens35d/42f sem reconstrução ou sobreposição,
+com quatro pares alternados no mesmo runner. Ambos os scripts preservados já
+oferecem SZ_CHECK_TIMINGS; agora os dois lados coletam as mesmas fases. O host
+lê também contadores cumulativos de CPU/throttling do cgroup ao terminar, sem
+polling nem mudança de orçamento. Isso permitirá comparar a origem da diferença
+de tempo no mesmo ambiente. Não é nova otimização nem aceite da regressão4,37%.

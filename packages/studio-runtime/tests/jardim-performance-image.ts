@@ -48,7 +48,12 @@ for (let sample = 0; sample < count; sample++) {
   const ordered = sample % 2 === 0 ? pair : [pair[1], pair[0]]
   const runs = paired ? ordered : ([['candidate', image]] as const)
   for (const [policy, activeImage] of runs) {
-    for (const file of ['check-result.json', 'memory-peak.txt', 'check-timings.json'])
+    for (const file of [
+      'check-result.json',
+      'memory-peak.txt',
+      'check-timings.json',
+      'cpu-stat.txt',
+    ])
       await rm(resolve(directory, file), { force: true })
     const started = performance.now()
     const child: Bun.Subprocess<'ignore', 'pipe', 'pipe'> = Bun.spawn(
@@ -64,7 +69,8 @@ for (let sample = 0; sample < count; sample++) {
         '4',
         '--memory',
         '3g',
-        ...(policy === 'candidate' ? ['--env', 'SZ_CHECK_TIMINGS=1'] : []),
+        '--env',
+        'SZ_CHECK_TIMINGS=1',
         '--mount',
         `type=bind,src=${directory},dst=/workspace`,
         '--workdir',
@@ -73,7 +79,7 @@ for (let sample = 0; sample < count; sample++) {
         'sh',
         activeImage,
         '-c',
-        'node /opt/sz-runtime/check-objectives.mjs; status=$?; cat /sys/fs/cgroup/memory.peak > /workspace/memory-peak.txt; exit "$status"',
+        'node /opt/sz-runtime/check-objectives.mjs; status=$?; cat /sys/fs/cgroup/memory.peak > /workspace/memory-peak.txt; cat /sys/fs/cgroup/cpu.stat > /workspace/cpu-stat.txt; exit "$status"',
       ],
       { cwd: root, stdout: 'pipe', stderr: 'pipe' },
     )
@@ -84,55 +90,75 @@ for (let sample = 0; sample < count; sample++) {
     ])
     assert.equal(exit, 0, stdout + stderr)
     const output = JSON.parse(await readFile(resolve(directory, 'check-result.json'), 'utf8'))
-    const timings: unknown =
-      policy === 'candidate'
-        ? JSON.parse(await readFile(resolve(directory, 'check-timings.json'), 'utf8'))
-        : undefined
-    if (policy === 'candidate') {
-      assert(Array.isArray(timings) && timings.length > 0 && timings.length <= 1000)
-      assert(
-        timings.every(
-          (row) =>
-            row &&
-            typeof row === 'object' &&
-            Object.keys(row).every((key) => ['stage', 'index', 'elapsedMs'].includes(key)) &&
-            [
-              'browser-start',
-              'browser-close',
-              'objective',
-              'context',
-              'page-load',
-              'probe',
-              'ready',
-              'models-ready',
-              'actions',
-              'observe',
-              'context-close',
-            ].includes(row.stage) &&
-            Number.isSafeInteger(row.index) &&
-            row.index >= 0 &&
-            row.index < options.objectives.length &&
-            Number.isFinite(row.elapsedMs) &&
-            row.elapsedMs >= 0,
-        ),
-        'Host phase diagnostics must be bounded and contain no learner content',
-      )
-      assert.equal(
-        timings.filter((row) => row.stage === 'objective').length,
-        options.objectives.length,
-      )
-    }
+    const timings: unknown = JSON.parse(
+      await readFile(resolve(directory, 'check-timings.json'), 'utf8'),
+    )
+    assert(Array.isArray(timings) && timings.length > 0 && timings.length <= 1000)
+    assert(
+      timings.every(
+        (row) =>
+          row &&
+          typeof row === 'object' &&
+          Object.keys(row).every((key) => ['stage', 'index', 'elapsedMs'].includes(key)) &&
+          [
+            'browser-start',
+            'browser-close',
+            'objective',
+            'context',
+            'page-load',
+            'probe',
+            'ready',
+            'models-ready',
+            'actions',
+            'observe',
+            'context-close',
+          ].includes(row.stage) &&
+          Number.isSafeInteger(row.index) &&
+          row.index >= 0 &&
+          row.index < options.objectives.length &&
+          Number.isFinite(row.elapsedMs) &&
+          row.elapsedMs >= 0,
+      ),
+      'Host phase diagnostics must be bounded and contain no learner content',
+    )
+    assert.equal(
+      timings.filter((row) => row.stage === 'objective').length,
+      options.objectives.length,
+    )
     const memoryPeakBytes = Number(await readFile(resolve(directory, 'memory-peak.txt'), 'utf8'))
     assert(
       Number.isSafeInteger(memoryPeakBytes) &&
         memoryPeakBytes > 0 &&
         memoryPeakBytes <= 3 * 1024 ** 3,
     )
+    // Cumulative kernel counters from this exact container, after the game exits.
+    // No polling, browser flags, overlays or learner-state inspection are added.
+    const cpuKeys = new Set([
+      'usage_usec',
+      'user_usec',
+      'system_usec',
+      'nr_periods',
+      'nr_throttled',
+      'throttled_usec',
+    ])
+    const rawCpu = await readFile(resolve(directory, 'cpu-stat.txt'), 'utf8')
+    assert(rawCpu.length > 0 && rawCpu.length <= 4096)
+    const cpu: Record<string, number> = {}
+    for (const line of rawCpu.trim().split('\n')) {
+      const fields = line.trim().split(/\s+/)
+      assert(fields.length === 2 && /^[a-z_.]+$/.test(fields[0]) && /^\d+$/.test(fields[1]))
+      if (!cpuKeys.has(fields[0])) continue
+      assert(!Object.hasOwn(cpu, fields[0]))
+      const value = Number(fields[1])
+      assert(Number.isSafeInteger(value) && value >= 0)
+      cpu[fields[0]] = value
+    }
+    assert(Object.keys(cpu).length === cpuKeys.size)
     assert.equal(output.observations.length, options.objectives.length)
     await writeFile(
       resolve(root, `.cache/runtime-performance/${scenario}-${sample}-${policy}-execution.json`),
       JSON.stringify(
-        { scenario, sample, policy, image: activeImage, captureDiagnostic, output, timings },
+        { scenario, sample, policy, image: activeImage, captureDiagnostic, output, timings, cpu },
         null,
         2,
       ),
@@ -164,7 +190,8 @@ for (let sample = 0; sample < count; sample++) {
       pairOrder: runs.map(([name]) => name),
       elapsedMs: Math.round(performance.now() - started),
       memoryPeakBytes,
-      ...(timings ? { timings } : {}),
+      cpu,
+      timings,
       verdicts,
     }
     samples.push(result)

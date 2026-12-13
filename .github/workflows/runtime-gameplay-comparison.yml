@@ -80,7 +80,7 @@ jobs:
             gzip -dc "$root/runtime-image.tar.gz" | docker image load
             test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat "$root/image-id.txt")"
           done
-      - name: Medir quatro pares alternados no mesmo runner e orçamento por container
+      - name: Medir quatro pares com as mesmas fases e contadores CPU nos dois lados
         run: |
           export STUDIO_BASELINE_IMAGE="$(cat .cache/comparison-baseline/image-id.txt)"
           export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/comparison-candidate/image-id.txt)"
