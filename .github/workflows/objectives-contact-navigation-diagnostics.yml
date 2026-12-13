@@ -9,7 +9,11 @@ permissions:
 jobs:
   trace:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -59,13 +63,13 @@ jobs:
           runner=runner.replace(before,`        'run',\n        '--mount',\n        ${JSON.stringify(`type=bind,src=${path},dst=/opt/sz-runtime/check-approach-3d.mjs,readonly`)},\n        '--rm',`)
           writeFileSync(test,runner)
           JS
-      - name: Coletar três tentativas sem alterar orçamento, regras ou posições do personagem
+      - name: Coletar quatro tentativas por executor sem alterar orçamento, regras ou posições do personagem
         run: |
           set -euo pipefail
           export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/studio-runtime-image/image-id.txt)"
           export STUDIO_COMPARE_BASELINE=off
           failure=0
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4; do
             mkdir -p "output/contact-navigation/$attempt"
             set +e
             bun --no-env-file packages/studio-runtime/tests/jardim-performance-image.ts correto 1 > "output/contact-navigation/$attempt/run.log" 2>&1
@@ -80,7 +84,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: contact-navigation-diagnostics-${{ github.run_id }}
+          name: contact-navigation-diagnostics-${{ github.run_id }}-${{ matrix.shard }}
           path: output/contact-navigation
           if-no-files-found: error
           retention-days: 14
