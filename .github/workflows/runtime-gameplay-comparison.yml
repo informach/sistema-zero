@@ -59,12 +59,24 @@ jobs:
       - name: Carregar os mesmos bytes sem reconstrução ou sobreposição
         run: |
           set -euo pipefail
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {createReadStream,readFileSync} from 'node:fs'
+          for(const policy of ['baseline','candidate']) {
+            const root=`.cache/comparison-${policy}`
+            assert.equal(readFileSync(`${root}/source-sha.txt`,'utf8').trim(),process.env[`${policy.toUpperCase()}_SHA`])
+            const lines=readFileSync(`${root}/SHA256SUMS`,'utf8').trim().split('\n')
+            assert.equal(lines.length,1)
+            const [expected,name]=lines[0].split('  ')
+            assert(/^[a-f0-9]{64}$/.test(expected)&&name==='.cache/studio-runtime-image/runtime-image.tar.gz')
+            const hash=createHash('sha256')
+            for await(const chunk of createReadStream(`${root}/runtime-image.tar.gz`))hash.update(chunk)
+            assert.equal(hash.digest('hex'),expected)
+          }
+          JS
           for policy in baseline candidate; do
             root=".cache/comparison-$policy"
-            sha="$BASELINE_SHA"
-            if [ "$policy" = candidate ]; then sha="$CANDIDATE_SHA"; fi
-            test "$(cat "$root/source-sha.txt")" = "$sha"
-            sha256sum --check "$root/SHA256SUMS"
             gzip -dc "$root/runtime-image.tar.gz" | docker image load
             test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat "$root/image-id.txt")"
           done
