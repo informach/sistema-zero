@@ -134,6 +134,7 @@ jobs:
       - run: bun --no-env-file test packages/studio-runtime/tests/python-promotion.test.ts packages/studio-runtime/tests/runtime-auth.test.ts packages/studio-runtime/tests/publications.test.ts
       - name: Preservar os contratos ativos da staging ao qualificar a imagem comum
         run: |
+          bun --no-env-file test packages/studio-runtime/tests/check-approach-3d.test.mjs
           bun --no-env-file test packages/studio-runtime/tests/check-models-ready.test.mjs
           bun --no-env-file test packages/studio-runtime/tests/python-distributions.test.ts packages/studio-runtime/tests/python-previews.test.ts packages/studio-runtime/tests/check.test.ts packages/core/tests/project-execution-observado.test.ts
       - name: Conferir também scripts operacionais e contratos usados pela imagem
