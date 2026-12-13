@@ -1,0 +1,107 @@
+{
+  "readAt": "2026-12-13T04:33:11.829097+00:00",
+  "readOnly": true,
+  "worker": "sistemazero-studio-runtime-staging",
+  "activeVersion": "02f4eead-c82b-4dff-b0d4-656966a6cb3e",
+  "keys": [
+    "id",
+    "number",
+    "startup_time_ms",
+    "compatibility_date",
+    "compatibility_flags",
+    "main_module",
+    "annotations",
+    "usage_model",
+    "containers",
+    "migration_tag",
+    "urls",
+    "source",
+    "created_on",
+    "bindings",
+    "env",
+    "author_id",
+    "author_email"
+  ],
+  "bindingCount": 20,
+  "r2": [
+    {
+      "name": "PRO_ARTIFACTS",
+      "type": "r2_bucket",
+      "bucket_name": "sistemazero-studio-artifacts-staging"
+    },
+    {
+      "name": "PYTHON_INPUTS",
+      "type": "r2_bucket",
+      "bucket_name": "sistemazero-studio-artifacts-staging"
+    },
+    {
+      "name": "PYTHON_PREVIEWS",
+      "type": "r2_bucket",
+      "bucket_name": "sistemazero-studio-artifacts-staging"
+    }
+  ],
+  "legacyVersionR2": [
+    {
+      "name": "PRO_ARTIFACTS",
+      "type": "r2_bucket",
+      "bucket_name": "sistemazero-studio-artifacts-staging"
+    },
+    {
+      "name": "PYTHON_INPUTS",
+      "type": "r2_bucket",
+      "bucket_name": "sistemazero-studio-artifacts-staging"
+    },
+    {
+      "name": "PYTHON_PREVIEWS",
+      "type": "r2_bucket",
+      "bucket_name": "sistemazero-studio-artifacts-staging"
+    }
+  ],
+  "activeSettingsR2": [
+    {
+      "name": "PRO_ARTIFACTS",
+      "type": "r2_bucket",
+      "bucket_name": "sistemazero-studio-artifacts-staging"
+    },
+    {
+      "name": "PYTHON_INPUTS",
+      "type": "r2_bucket",
+      "bucket_name": "sistemazero-studio-artifacts-staging"
+    },
+    {
+      "name": "PYTHON_PREVIEWS",
+      "type": "r2_bucket",
+      "bucket_name": "sistemazero-studio-artifacts-staging"
+    }
+  ],
+  "pythonCatalogSha256": "791b5c533b7722660ef08566beb1966050fe31ed2270f258b5bdf25701738463",
+  "versionPythonCatalogSha256": "791b5c533b7722660ef08566beb1966050fe31ed2270f258b5bdf25701738463",
+  "envKeys": [
+    "BUILD_RATE_LIMITER",
+    "CheckSandboxPools",
+    "INTERNAL_TOKEN",
+    "PRO_ARTIFACTS",
+    "PUBLICATION_AUTHORIZATION_ADULT_URL",
+    "PUBLICATION_AUTHORIZATION_URL",
+    "PUBLICATION_CLEANUP_ADULT_URL",
+    "PUBLICATION_CLEANUP_URL",
+    "PYTHON_INPUTS",
+    "PYTHON_PREVIEWS",
+    "PYTHON_UPLOAD_RATE_LIMITER",
+    "ProBuildSandbox",
+    "PythonInspectionJobs",
+    "PythonSdkCurationJobs",
+    "PythonSourceAnalysisJobs",
+    "STUDIO_CHECK_WARMING_ENABLED",
+    "STUDIO_CLASSIC_SHELL_PARENT_ORIGINS",
+    "STUDIO_PYTHON_DISTRIBUTIONS_SHA256",
+    "STUDIO_PYTHON_PREVIEW_ORIGIN",
+    "ThreeDCheckSandbox"
+  ],
+  "codeModulesAvailable": false,
+  "containersSha256": "c042d5b5c8c5091c134933f6a4475561df94bf4179fbadc72cf158352b397721",
+  "bindingPlanPreflight": {
+    "state": "matches_reviewed_staging",
+    "additions": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-13T04:45:14.261322+00:00",
+  "project": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environment": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "readOnly": true,
+  "observations": [
+    {
+      "service": "auth",
+      "state": "observed",
+      "at": "2026-12-13T04:45:12.556Z",
+      "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+      "deployment": "f0eb4565-9e88-44a0-b026-10ea63fbcc18",
+      "readOnly": true
+    },
+    {
+      "service": "members",
+      "state": "observed",
+      "at": "2026-12-13T04:45:12.833Z",
+      "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+      "deployment": "2fcc8df0-1f6a-4e16-bcef-bdc24e1e1999",
+      "readOnly": true
+    },
+    {
+      "service": "gateway",
+      "state": "observed",
+      "at": "2026-12-13T04:45:12.849Z",
+      "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+      "deployment": "c4a1b807-6142-4cb5-aaeb-2be24edd9679",
+      "readOnly": true
+    },
+    {
+      "service": "hub",
+      "state": "observed",
+      "at": "2026-12-13T04:45:15.918Z",
+      "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+      "deployment": "3c4b18f2-0e0a-4dc4-8b9e-8b523c538ff6",
+      "readOnly": true
+    },
+    {
+      "service": "familia",
+      "state": "observed",
+      "at": "2026-12-13T04:45:16.593Z",
+      "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+      "deployment": "a6f1d3a8-cbff-40a2-b2b7-bf61d3edfa86",
+      "readOnly": true
+    },
+    {
+      "service": "kids",
+      "state": "observed",
+      "at": "2026-12-13T04:45:16.573Z",
+      "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+      "deployment": "cc8a8bd2-423b-401a-b90a-b4b7702f308a",
+      "readOnly": true
+    },
+    {
+      "service": "admin",
+      "state": "observed",
+      "at": "2026-12-13T04:45:19.364Z",
+      "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+      "deployment": "d235ce2d-f9b5-48fb-9b34-51498de5d48a",
+      "readOnly": true
+    },
+    {
+      "service": "escola",
+      "state": "observed",
+      "at": "2026-12-13T04:45:20.293Z",
+      "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+      "deployment": "f240da35-50c3-4573-8e5b-13488b09e13d",
+      "readOnly": true
+    }
+  ]
+}

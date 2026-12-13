@@ -1,0 +1,17 @@
+{
+  "service": "members",
+  "state": "observed",
+  "at": "2026-12-13T04:33:04.893Z",
+  "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+  "deployment": "2fcc8df0-1f6a-4e16-bcef-bdc24e1e1999",
+  "readOnly": true,
+  "counts": [
+    {
+      "existing_notes": 0,
+      "incompatible_notes": 0,
+      "relation_bytes": "8192",
+      "existing_primary_keys": 1,
+      "expanded_columns": 0
+    }
+  ]
+}

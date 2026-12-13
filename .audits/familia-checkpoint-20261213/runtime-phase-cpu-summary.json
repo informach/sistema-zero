@@ -1,0 +1,190 @@
+{
+  "run": "49065220390",
+  "policies": {
+    "baseline": {
+      "elapsedMs": [
+        33846,
+        30372,
+        29927,
+        29812
+      ],
+      "meanElapsedMs": 30989.25,
+      "medianElapsedMs": 30149.5,
+      "meanMemoryPeakBytes": 533318656,
+      "meanCpu": {
+        "usage_usec": 112350218.5,
+        "user_usec": 105338275.5,
+        "system_usec": 7011942.25,
+        "nr_periods": 302.5,
+        "nr_throttled": 2,
+        "throttled_usec": 339.25
+      },
+      "meanStageSumMs": {
+        "actions": 31021.72,
+        "browser-close": 54.78,
+        "browser-start": 193.26,
+        "context": 44.75,
+        "context-close": 49.94,
+        "models-ready": 12197.63,
+        "objective": 50683.87,
+        "observe": 3102.39,
+        "page-load": 1909.69,
+        "probe": 334.05,
+        "ready": 16257.64
+      },
+      "meanObjectiveStagesMs": {
+        "andar": {
+          "actions": 2842.57,
+          "context": 12.72,
+          "context-close": 12.42,
+          "models-ready": 2444.76,
+          "objective": 6769.46,
+          "observe": 699.36,
+          "page-load": 433.07,
+          "probe": 77.91,
+          "ready": 3184.9
+        },
+        "coletar": {
+          "actions": 3356.84,
+          "context": 12.94,
+          "context-close": 7.86,
+          "models-ready": 2436.69,
+          "objective": 7287.29,
+          "observe": 379.07,
+          "page-load": 430.77,
+          "probe": 81.63,
+          "ready": 3190.09
+        },
+        "sem-regador": {
+          "actions": 6069.13,
+          "context": 5.41,
+          "context-close": 10.37,
+          "models-ready": 2411.78,
+          "objective": 10010.64,
+          "observe": 565.97,
+          "page-load": 353.84,
+          "probe": 67.05,
+          "ready": 3277.37
+        },
+        "com-regador": {
+          "actions": 9771.1,
+          "context": 5.99,
+          "context-close": 9.24,
+          "models-ready": 2461.73,
+          "objective": 13730.52,
+          "observe": 1168.06,
+          "page-load": 328.9,
+          "probe": 52.58,
+          "ready": 3328.04
+        },
+        "uma-vez": {
+          "actions": 8982.08,
+          "context": 7.68,
+          "context-close": 10.05,
+          "models-ready": 2442.67,
+          "objective": 12885.95,
+          "observe": 289.92,
+          "page-load": 363.11,
+          "probe": 54.87,
+          "ready": 3277.24
+        }
+      }
+    },
+    "candidate": {
+      "elapsedMs": [
+        32930,
+        32729,
+        32671,
+        32281
+      ],
+      "meanElapsedMs": 32652.75,
+      "medianElapsedMs": 32700.0,
+      "meanMemoryPeakBytes": 443074560,
+      "meanCpu": {
+        "usage_usec": 116696813.75,
+        "user_usec": 110151920.75,
+        "system_usec": 6544892.5,
+        "nr_periods": 325.5,
+        "nr_throttled": 0.75,
+        "throttled_usec": 380.25
+      },
+      "meanStageSumMs": {
+        "actions": 33753.93,
+        "browser-close": 23.67,
+        "browser-start": 112.09,
+        "context": 35.91,
+        "context-close": 43.62,
+        "models-ready": 12302.43,
+        "objective": 56066.2,
+        "observe": 4548.6,
+        "page-load": 3481.54,
+        "probe": 519.89,
+        "ready": 16865.92
+      },
+      "meanObjectiveStagesMs": {
+        "andar": {
+          "actions": 3158.03,
+          "context": 10.21,
+          "context-close": 9.55,
+          "models-ready": 2512.54,
+          "objective": 7424.6,
+          "observe": 1040.95,
+          "page-load": 459.71,
+          "probe": 85.93,
+          "ready": 3397.34
+        },
+        "coletar": {
+          "actions": 3969.84,
+          "context": 11.55,
+          "context-close": 8.36,
+          "models-ready": 2515.96,
+          "objective": 8167.2,
+          "observe": 492.06,
+          "page-load": 422.72,
+          "probe": 59.54,
+          "ready": 3405.12
+        },
+        "sem-regador": {
+          "actions": 6395.16,
+          "context": 5.0,
+          "context-close": 9.47,
+          "models-ready": 2372.5,
+          "objective": 10661.24,
+          "observe": 696.32,
+          "page-load": 870.0,
+          "probe": 73.1,
+          "ready": 3024.88
+        },
+        "com-regador": {
+          "actions": 11043.72,
+          "context": 5.24,
+          "context-close": 9.02,
+          "models-ready": 2510.84,
+          "objective": 15809.88,
+          "observe": 2029.09,
+          "page-load": 648.38,
+          "probe": 179.09,
+          "ready": 3626.86
+        },
+        "uma-vez": {
+          "actions": 9187.18,
+          "context": 3.9,
+          "context-close": 7.22,
+          "models-ready": 2390.6,
+          "objective": 14003.28,
+          "observe": 290.19,
+          "page-load": 1080.72,
+          "probe": 122.23,
+          "ready": 3411.72
+        }
+      }
+    }
+  },
+  "elapsedChangePercent": 5.367990512839138,
+  "pairRatios": [
+    0.9729362406192755,
+    1.0776043724483078,
+    1.0916897784609216,
+    1.0828189990607808
+  ]
+}

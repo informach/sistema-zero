@@ -1,0 +1,64 @@
+{
+  "generatorRun": "49068466933",
+  "generatorSource": "d27aa21cae2c4e70106e2dd130ad7c0003890f2c",
+  "outputs": [
+    {
+      "path": "packages/pinta/src/export/phaser/regionPlayer.generated.ts",
+      "sameNormalized": true,
+      "generatedSha256": "704b81e992a704c2636093303b02677b7251799e6fe031708925f0091246c7c8"
+    },
+    {
+      "path": "packages/studio/src/three/scene3dProRuntime.generated.ts",
+      "sameNormalized": true,
+      "generatedSha256": "fe2799678c4b4f1f8bb3f6658b25437a46e851149e9d9bc2c62913ba5d4c455b"
+    },
+    {
+      "path": "packages/studio/src/three/scene3dRuntime.generated.ts",
+      "sameNormalized": true,
+      "generatedSha256": "755f4ecc18ff516bb6bade9f0440263aaed26955f29111cf3b783fa7731059d1"
+    },
+    {
+      "path": "packages/studio-runtime/runtime/click-target.generated.mjs",
+      "sameNormalized": true,
+      "generatedSha256": "afacefe9c5a6da3fe5d84d8195a81a75efa643ec9bbe9bea9a4113995353887f"
+    },
+    {
+      "path": "packages/studio-runtime/runtime/execution-observation.generated.mjs",
+      "sameNormalized": true,
+      "generatedSha256": "16e21c4d48538df3356c4a628b92b0f272d9d8d2e7ee3a3454857b7ee8197242"
+    },
+    {
+      "path": "packages/studio-runtime/runtime/portable-path.generated.mjs",
+      "sameNormalized": true,
+      "generatedSha256": "1c34940314a933a7d38810919929ff9509b74d2409adb48807de5ce22712054d"
+    },
+    {
+      "path": "packages/studio-runtime/runtime/python-playtest.generated.mjs",
+      "sameNormalized": true,
+      "generatedSha256": "9bd39a7d1223f7033f2fa91b85c228fd26152f01249569ddd3c0eec2b0999a21"
+    },
+    {
+      "path": "packages/studio-runtime/runtime/python-sdk-curation.generated.mjs",
+      "sameNormalized": true,
+      "generatedSha256": "89cc3e92e1c21286188ec4165e5dbd3672cfd88fb5be45f9e9e341ba9723beaa"
+    },
+    {
+      "path": "packages/studio-runtime/runtime/python-source-analysis.generated.mjs",
+      "sameNormalized": true,
+      "generatedSha256": "f71c92acfa6c8f37a775fc1f07927466885f239312cffcca802b61afa71e40ca"
+    },
+    {
+      "path": "packages/studio-runtime/runtime/scene3d-pro.generated.mjs",
+      "sameNormalized": true,
+      "generatedSha256": "a725dc5c16edcd59e91033b15857fe86d8abec0d902d2e6c90a4ff3c1d9a4164"
+    },
+    {
+      "path": "packages/studio-runtime/runtime/validation-profile.json",
+      "sameNormalized": false,
+      "generatedSha256": "88315070bb065d24e8217c1dde38640881d3ed07ed8986c0088ddfb64348ccc9"
+    }
+  ],
+  "applied": [
+    "packages/studio-runtime/runtime/validation-profile.json"
+  ]
+}

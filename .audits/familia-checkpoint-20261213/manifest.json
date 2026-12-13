@@ -1,0 +1,85 @@
+{
+  "snapshot": "2026-12-13",
+  "files": [
+    {
+      "path": "course-notes-generated-receipt.json",
+      "bytes": 725,
+      "sha256": "da76126a9a02b7124788d810ababe7211bfd85aeb99e00cf79137b662e2f9b22"
+    },
+    {
+      "path": "runtime-profile-generated-receipt.json",
+      "bytes": 2607,
+      "sha256": "0215ac8c54bdbeba4716844b6f8be6247f30f106500907a5ba99100990816d43"
+    },
+    {
+      "path": "runtime-phase-cpu-summary.json",
+      "bytes": 5130,
+      "sha256": "ceb90591b87a4dc359e4eba397cd2aa67a1c4649c0b70d12037e5da4bf2eb7da"
+    },
+    {
+      "path": "staging-hub-traffic.json",
+      "bytes": 4455,
+      "sha256": "039349171573db5348ed64532a7f659b42e22d554aaf1e7df9146c1b05fa454a"
+    },
+    {
+      "path": "staging-runtime-sources.json",
+      "bytes": 2268,
+      "sha256": "7faaf46c2fd4e9ac0934116e133d76b2898269209c97738ed19d16787134599c"
+    },
+    {
+      "path": "staging-domains.json",
+      "bytes": 2172,
+      "sha256": "d511954e2486fb5b3267a4bcbb8e4395da127d0190862223f07f100f15a461f1"
+    },
+    {
+      "path": "staging-domains-health.json",
+      "bytes": 2720,
+      "sha256": "5a762fb5357bc1c644ec8a807d5f5c3da373f34bbfdac9122a7076e55c49c53c"
+    },
+    {
+      "path": "staging-worker-r2-isolation.json",
+      "bytes": 2926,
+      "sha256": "84e73608b15ab11f1c47a5c6c55106f47f81fc8806d9f17d8f300f34d9b950a9"
+    },
+    {
+      "path": "staging-guardian-preflight.json",
+      "bytes": 469,
+      "sha256": "823241e9e9ed6e7cdd955a95ddb248ad7df45e3c71bcb4ace6389d83d73fb76c"
+    },
+    {
+      "path": "staging-notes-preflight.json",
+      "bytes": 418,
+      "sha256": "1fe306f0d00bdaf303f9224007038c2f8b5c43518d3acdbdf84241a66f9b1e05"
+    },
+    {
+      "path": "apply-generated-runtime-profile.py",
+      "bytes": 2902,
+      "sha256": "46adc00a2d91531bf872f410aa190582d82c8bc6254789ca4b623e73ce861cc5"
+    },
+    {
+      "path": "apply-course-notes-generated.py",
+      "bytes": 3714,
+      "sha256": "d500ab0c6bd7504c67382e2346555ae28d1a876f7444cfb12e7afece9d73c77a"
+    },
+    {
+      "path": "analyze-runtime-paired-phase.py",
+      "bytes": 3213,
+      "sha256": "90fa2203699d986cfa8bbe93567c8cdfdd4778b64ac685d2226697185694747c"
+    },
+    {
+      "path": "staging-domains-health-read.py",
+      "bytes": 2746,
+      "sha256": "4b81060836fea3a84f31eb88dd699bb28ebf183dffce31fdb15a09bcdd24123d"
+    },
+    {
+      "path": "staging-runtime-sources-read.py",
+      "bytes": 2736,
+      "sha256": "3637eaadc77d8ae066ad256cae2b2114e8cde7056a27a0d2b04bcabf637d9704"
+    },
+    {
+      "path": "staging-course-notes-expand-preflight.py",
+      "bytes": 1395,
+      "sha256": "6baafd3969907c05a7fd2fc454ca607bd91e905fb26fda4cb34874c059e51e9e"
+    }
+  ]
+}

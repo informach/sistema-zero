@@ -1,0 +1,12 @@
+{
+  "run": "49064842387",
+  "source": "d104148d8ec673a2bbd00c0c502b13144816a5f2",
+  "files": {
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0333_course_next_step_subject_expand.sql": "6e07059cbea26c93365ffb0e1ad6465d1408efa1ccc74f70771e0b00a935be84",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0333_snapshot.json": "37bca539c042c4ca5a239842269e9ffd482e19c7c68a98da61dfdaa830e7b578",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json": "e1968db490e50350efa996addd4f99957b64d17aed4b1390da504f670e1e49a4"
+  },
+  "migrationPrefixPreserved": true,
+  "legacyPrimaryKeyPreserved": true,
+  "appliedToDatabase": false
+}

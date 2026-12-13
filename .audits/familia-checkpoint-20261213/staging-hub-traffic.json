@@ -1,0 +1,217 @@
+{
+  "observedAt": "2026-12-13T04:32:48Z",
+  "readOnly": true,
+  "transitional": {
+    "admin": {
+      "environment": {
+        "id": "f634cff6-aafb-4804-8b69-172fad4e946e",
+        "name": "staging"
+      },
+      "range": {
+        "start": "2026-12-13T04:28:00.000Z",
+        "end": "2026-12-13T04:32:00.000Z"
+      },
+      "resultType": "series",
+      "warnings": [],
+      "series": {
+        "kind": "Gauge",
+        "unit": "{count}",
+        "stepSeconds": 240,
+        "windowSeconds": null,
+        "timestamps": [
+          1797136080
+        ],
+        "series": [
+          {
+            "labels": {
+              "@status": ""
+            },
+            "names": {},
+            "values": [
+              1
+            ]
+          },
+          {
+            "labels": {
+              "@status": "200"
+            },
+            "names": {},
+            "values": [
+              220
+            ]
+          },
+          {
+            "labels": {
+              "@status": "401"
+            },
+            "names": {},
+            "values": [
+              1
+            ]
+          },
+          {
+            "labels": {
+              "@status": "503"
+            },
+            "names": {},
+            "values": [
+              41
+            ]
+          }
+        ]
+      }
+    },
+    "reports": {
+      "environment": {
+        "id": "f634cff6-aafb-4804-8b69-172fad4e946e",
+        "name": "staging"
+      },
+      "range": {
+        "start": "2026-12-13T04:28:00.000Z",
+        "end": "2026-12-13T04:32:00.000Z"
+      },
+      "resultType": "series",
+      "warnings": [],
+      "series": {
+        "kind": "Gauge",
+        "unit": "{count}",
+        "stepSeconds": 240,
+        "windowSeconds": null,
+        "timestamps": [
+          1797136080
+        ],
+        "series": [
+          {
+            "labels": {
+              "@status": ""
+            },
+            "names": {},
+            "values": [
+              67
+            ]
+          },
+          {
+            "labels": {
+              "@status": "401"
+            },
+            "names": {},
+            "values": [
+              1
+            ]
+          },
+          {
+            "labels": {
+              "@status": "503"
+            },
+            "names": {},
+            "values": [
+              253
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "afterHub": {
+    "admin": {
+      "environment": {
+        "id": "f634cff6-aafb-4804-8b69-172fad4e946e",
+        "name": "staging"
+      },
+      "range": {
+        "start": "2026-12-13T04:30:48.000Z",
+        "end": "2026-12-13T04:32:48.000Z"
+      },
+      "resultType": "series",
+      "warnings": [],
+      "series": {
+        "kind": "Gauge",
+        "unit": "{count}",
+        "stepSeconds": 120,
+        "windowSeconds": null,
+        "timestamps": [
+          1797136248
+        ],
+        "series": [
+          {
+            "labels": {
+              "@status": ""
+            },
+            "names": {},
+            "values": [
+              1
+            ]
+          },
+          {
+            "labels": {
+              "@status": "200"
+            },
+            "names": {},
+            "values": [
+              124
+            ]
+          },
+          {
+            "labels": {
+              "@status": "401"
+            },
+            "names": {},
+            "values": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "reports": {
+      "environment": {
+        "id": "f634cff6-aafb-4804-8b69-172fad4e946e",
+        "name": "staging"
+      },
+      "range": {
+        "start": "2026-12-13T04:30:48.000Z",
+        "end": "2026-12-13T04:32:48.000Z"
+      },
+      "resultType": "series",
+      "warnings": [],
+      "series": {
+        "kind": "Gauge",
+        "unit": "{count}",
+        "stepSeconds": 120,
+        "windowSeconds": null,
+        "timestamps": [
+          1797136248
+        ],
+        "series": [
+          {
+            "labels": {
+              "@status": ""
+            },
+            "names": {},
+            "values": [
+              1
+            ]
+          },
+          {
+            "labels": {
+              "@status": "401"
+            },
+            "names": {},
+            "values": [
+              1
+            ]
+          },
+          {
+            "labels": {
+              "@status": "503"
+            },
+            "names": {},
+            "values": [
+              122
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

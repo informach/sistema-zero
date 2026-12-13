@@ -1,0 +1,17 @@
+{
+  "service": "auth",
+  "state": "observed",
+  "at": "2026-12-13T04:33:05.131Z",
+  "source": "b6cee40a2c83a9ae942b328bc37d3899f96d01f5",
+  "deployment": "f0eb4565-9e88-44a0-b026-10ea63fbcc18",
+  "readOnly": true,
+  "counts": [
+    {
+      "existing_decisions": 3,
+      "unmatched_policy_snapshots": 0,
+      "incompatible_guardian_decisions": 0,
+      "validated_existing_snapshot_fk": 1,
+      "private_governance_schema_present": false
+    }
+  ]
+}

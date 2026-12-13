@@ -1,0 +1,92 @@
+{
+  "familia": {
+    "service": {
+      "id": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+      "name": "community"
+    },
+    "environment": {
+      "id": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "name": "staging"
+    },
+    "serviceDomains": [
+      {
+        "id": "fc22724c-bf53-4dbe-916f-a4fb830845e3",
+        "domain": "community-staging-66f2.up.railway.app",
+        "targetPort": 3007
+      }
+    ],
+    "customDomains": []
+  },
+  "kids": {
+    "service": {
+      "id": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+      "name": "community-kids"
+    },
+    "environment": {
+      "id": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "name": "staging"
+    },
+    "serviceDomains": [
+      {
+        "id": "c520adad-ef3b-4058-929e-a2a65df1dfde",
+        "domain": "community-kids-staging.up.railway.app",
+        "targetPort": 3008
+      }
+    ],
+    "customDomains": []
+  },
+  "admin": {
+    "service": {
+      "id": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+      "name": "admin"
+    },
+    "environment": {
+      "id": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "name": "staging"
+    },
+    "serviceDomains": [
+      {
+        "id": "9ba4082e-bf0b-4c13-9ace-db077bbbd6e1",
+        "domain": "admin-staging-f8fe.up.railway.app",
+        "targetPort": 8080
+      }
+    ],
+    "customDomains": []
+  },
+  "escola": {
+    "service": {
+      "id": "0c0ccb7c-53d7-4ab2-804f-66c904eac954",
+      "name": "escola"
+    },
+    "environment": {
+      "id": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "name": "staging"
+    },
+    "serviceDomains": [
+      {
+        "id": "0daaa575-8cd0-4edf-ab66-144f3a687dbe",
+        "domain": "escola-staging.up.railway.app",
+        "targetPort": 3018
+      }
+    ],
+    "customDomains": []
+  },
+  "gateway": {
+    "service": {
+      "id": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f",
+      "name": "api-gateway"
+    },
+    "environment": {
+      "id": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "name": "staging"
+    },
+    "serviceDomains": [
+      {
+        "id": "084e98e3-af43-4765-93a1-413cea1941aa",
+        "domain": "api-gateway-staging-9fa3.up.railway.app",
+        "targetPort": null
+      }
+    ],
+    "customDomains": []
+  }
+}
