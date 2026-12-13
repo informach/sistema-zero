@@ -19,6 +19,7 @@ import {
 } from './check-click-target.mjs'
 import { createImageThreeModuleResolver } from './check-javascript-modules.mjs'
 import { waitForModels } from './check-models-ready.mjs'
+import { readObservationBatch } from './check-observation-batch.mjs'
 import { probeGlobalsBootstrap, wrapProbeExpression } from './check-probe-globals.mjs'
 import { createExecutionObservationCodec } from './execution-observation.generated.mjs'
 
@@ -281,22 +282,34 @@ async function runObjective(objective, index, browser) {
       const screenshot = await shoot(page, index)
       return { id: objective.id, type: rule.type, ...outcome, screenshot, errors }
     }
-    const initial = await measure('observe', index, () =>
-      readTarget(probe, rule.expect.target, lines),
-    )
-    const checkpoints = await Promise.all(
-      (rule.checkpoints ?? []).map(async (point) => ({
-        initial: await measure('observe', index, () =>
-          readTarget(probe, point.expect.target, lines),
+    const observeTargets = (targets) =>
+      measure('observe', index, () =>
+        readObservationBatch(
+          targets,
+          (target) => readTarget(probe, target, lines),
+          async (targets) =>
+            (
+              await probe.main(readTargetInPage, {
+                scope,
+                targets,
+                maxChars: MAX_VALUE_CHARS,
+              })
+            ).values,
         ),
-      })),
-    )
+      )
+    const points = rule.checkpoints ?? []
+    const [initial, ...checkpointInitials] = await observeTargets([
+      rule.expect.target,
+      ...points.map((point) => point.expect.target),
+    ])
+    const checkpoints = points.map((_, i) => ({ initial: checkpointInitials[i] }))
     const capture = async (afterStep) => {
-      for (const [i, point] of (rule.checkpoints ?? []).entries())
-        if (point.afterStep === afterStep)
-          checkpoints[i].final = await measure('observe', index, () =>
-            readTarget(probe, point.expect.target, lines),
-          )
+      const selected = points.flatMap((point, i) =>
+        point.afterStep === afterStep ? [{ index: i, target: point.expect.target }] : [],
+      )
+      if (selected.length === 0) return
+      const observed = await observeTargets(selected.map((point) => point.target))
+      for (const [i, point] of selected.entries()) checkpoints[point.index].final = observed[i]
     }
     await capture(0)
     await measure('actions', index, () => runSteps(page, rule.steps, probe, capture))

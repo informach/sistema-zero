@@ -97,3 +97,22 @@ oferecem SZ_CHECK_TIMINGS; agora os dois lados coletam as mesmas fases. O host
 lê também contadores cumulativos de CPU/throttling do cgroup ao terminar, sem
 polling nem mudança de orçamento. Isso permitirá comparar a origem da diferença
 de tempo no mesmo ambiente. Não é nova otimização nem aceite da regressão4,37%.
+
+O perfil49065220390/22573affd4 passou os quatro pares corretos, mas confirmou
+regressão5,37%:35d30.989,25ms vs42f32.652,75ms. CPU cumulativa112,35→116,70s;
+throttling médio inferior a0,4ms nos dois lados, sem evidência de limite de CPU
+artificial a aumentar. A soma das leituras observe passou3.102,39→4.548,60ms;
+as ações, que também contêm checkpoints,31.021,72→33.753,93ms. Fases somadas
+sobre mundos concorrentes não representam latência total e não devem ser somadas
+de novo às ações ou ao ready, que contém models-ready.
+
+O caminho dos checkpoints fazia uma chamada CDP por valor. A candidata seguinte
+agrupa somente valores do mesmo ponto, com o leitor nativo existente, em lotes de
+até6; a lista inicial de até9valores vira duas chamadas. A ordem e todas as
+posições/leituras permanecem, inclusive alvos repetidos; não há deduplicação de
+getters, respostas esperadas na página ou fallback após falha. Texto e console
+conservam seus leitores separados. Os passos, holdMs, relógios, prazos, densidade,
+predicados, navegador e concorrência não mudam. Impacto3, confiança4, esforço2:
+score6. A prova focal falhou antes; após a implementação,8casos/19asserções
+passaram, incluindo a cobertura transitiva real do Docker e o mundo protegido.
+Ainda exige geração oficial, imagem, matriz32 e comparação pareada; não é aceite.
