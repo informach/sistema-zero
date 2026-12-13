@@ -53,3 +53,11 @@ Corrigidas também as duas referências que os tipos integrados revelaram:
 As execuções completas conhecidas inválidas foram interrompidas quando ainda
 ativas. O agregador Firefox anterior recebeu `cancelled`; não foi identificado
 defeito de navegador por esse resultado.
+
+A geração em duas fases49051413113 passou. Seus cinco arquivos foram copiados
+sem alteração e conferidos por SHA256: Auth0062 cria a fundação e a unicidade,
+Auth0063 acrescenta somente a FK dependente. Os dois snapshots encadeiam os IDs
+corretos; o journal conserva integralmente o prefixo público0061. Todas as
+tabelas do snapshot privado anterior foram preservadas; a coluna pública nova
+de resumo das políticas também permanece. A mesma falha ainda precisa ser
+retestada em PostgreSQL real. Nenhuma migration foi aplicada à staging.
