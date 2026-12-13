@@ -1,5 +1,24 @@
 # Cobertura da revisão integral
 
+## Estado corrente em13/12/2026 — revisão aberta
+
+Esta seção prevalece sobre os registros históricos abaixo; testes de uma fonte
+não qualificam mudanças posteriores nem provam seu deploy.
+
+| Frente | Evidência atual | O que falta para o aceite |
+| --- | --- | --- |
+| Gestão equivalente dos responsáveis | QA49064531635/fa4758e809:20grupos aprovados, SQL16/18, tipos e interface. Propostas bilaterais, escritor antigo bloqueado e protocolo distinto para versões misturadas. Convite padrão conserva a gestão autorizada do emissor. | CI integrado e implantação privada com migrações oficiais0062–0064. Conferir versões Auth/Gateway antes dos consumidores. |
+| Anotações de aula | Concorrência e leitura tardia corrigidas; SQL0333 de expansão gerado oficialmente49064842387, prefixo e bytes conferidos. Preflight staging:0linhas/8192bytes. | QA49065120230 e FULL49065123026 na fontee69719b5b3 em execução. Implantar expansão antes da contração e do armazenamento próprio P. |
+| Continuidade adulta F08 | Autoridade própria, curso/progresso, criação e certificados preservam P/A/D. FULL131633c609/49059292150 aprovado. Acervo PensaBoards paginado qualificado. | Planos de jogos legados do Pensa, transporte/produtores Hub e anotações P; concluir todos os consumidores antes de habilitar seleção. Flag permaneceOFF. |
+| Aplicações públicas | b6cee40a2c qualificado em FULL49057071006 e promovido a staging. CI49060810832 passou os testes e iniciou o deploy oficial. Gateway b6 conferido efetivamente04:11UTC. | Terminar a onda, conferir os demais serviços e a correção Hub sob tráfego. Gateway novo com Hub antigo ainda apresentou circuito aberto. |
+| Executor3D | Imagem42f/49058094161 e matriz49060686409:32amostras/160veredictos corretos. Comparação49060688924:tempo+4,37%, memória-17,33%. | Resolver regressão de tempo antes de promover Worker. DiagnósticosINI sem efeito descartados; perfil pareado49065220390 mede fases/CPU nas mesmas imagens. |
+| Infraestrutura | Railway staging inventariado, sem patch pendente. Cloudflare OAuth, Worker ativo02f e três bindings R2 isolados conferidos. Produção somente leitura. | Conferência posterior ao deploy; publicar SDK/catálogo oficial antes de ativar Worker elegível. Nenhuma promoção Worker/R2 por esta rodada. |
+| Aceite geral D01–D26 | A matriz abaixo preserva o escopo da proposta e do guia de faixas. | Compra/entrega comercial, Escola, privacidade e desempenho autenticado ainda exigem provas próprias. Não inventar aprovação/publicação comercial, cobrança ou login. |
+
+O histórico de denúncias continua protegido por decisão explícita. O marcador
+de pausa corrige o efeito sobre a disponibilidade das outras filas; não encerra
+a destinação dos relatos antigos nem transforma contenção em lista vazia.
+
 ## Atualização posterior de12/12/2026 — integração e acervo
 
 O CI completo49039032624 passou em b9db378c16481c8a9721b92dcf05ea000a69a227:
