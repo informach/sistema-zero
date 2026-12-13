@@ -1,7 +1,5 @@
 // Host-only planning. Reads bounded numeric properties and sends actual keyboard events.
 // Walkable rectangles describe the authored floor, never a learner's key position.
-
-import { pressKey } from './check-keypress.mjs'
 import { createExecutionObservationCodec } from './execution-observation.generated.mjs'
 export class NavigationBlocked extends Error {}
 // A leg longer than this is walked holding the arrow; the last stretch goes in pulses.
@@ -103,8 +101,7 @@ export function planApproach3d(actor, target, walkable, avoid = []) {
   return turns
 }
 
-export async function approachObject3d(page, step, readMany, paint) {
-  if (typeof paint !== 'function') throw new Error('A navegação exige observação de quadros.')
+export async function approachObject3d(page, step, readMany) {
   const codec = createExecutionObservationCodec()
   const numbers = async (paths) => {
     // Uma leitura atômica: coordenadas do mesmo quadro, sem acumular viagens CDP por eixo.
@@ -253,22 +250,32 @@ export async function approachObject3d(page, step, readMany, paint) {
         // time observing than walking: a long straight leg (the Ilha's 11 units to the
         // lighthouse) ran out of time on a correct game. Half the remaining distance
         // still bounds the overshoot.
+        const previous = previousPulse?.key === next ? previousPulse : null
+        const displacement = previous ? Math.abs(coordinate - previous.coordinate) : 0
         const speed =
           previousPulse?.key === next
             ? Math.abs(coordinate - previousPulse.coordinate) / previousPulse.duration
             : 0
         const duration =
-          speed > 0.0001
-            ? Math.max(16, Math.min(600, Math.floor((remaining * 0.5) / speed)))
-            : remaining > 0.6
-              ? 80
-              : 16
+          // If a short tap fell entirely between frames, another identical tap
+          // proves nothing. Increase only that pulse, within the same 600 ms
+          // ceiling and route deadline, until the observed position responds.
+          previous && displacement < 0.002
+            ? Math.min(600, Math.max(80, previous.duration * 2))
+            : speed > 0.0001
+              ? Math.max(16, Math.min(600, Math.floor((remaining * 0.5) / speed)))
+              : remaining > 0.6
+                ? 80
+                : 16
+        if (held !== next) {
+          await release()
+          held = next
+          await page.keyboard.down(next)
+        }
         // Move in bounded pulses, then read a stationary position. A slow CDP
         // observation must not keep a key held and overshoot the next corner.
+        await page.waitForTimeout(duration)
         await release()
-        await pressKey(page, next, duration, () =>
-          paint(Math.max(1, Math.min(1000, deadline - Date.now()))),
-        )
         previousPulse = { key: next, coordinate, duration }
       }
       await release()
@@ -302,9 +309,10 @@ export async function approachObject3d(page, step, readMany, paint) {
       const alongX = depthX < depthZ
       const key = alongX ? (tx > x ? 'ArrowRight' : 'ArrowLeft') : tz > z ? 'ArrowDown' : 'ArrowUp'
       await release()
-      await pressKey(page, key, CONTACT_PULSE_MS, () =>
-        paint(Math.max(1, Math.min(1000, deadline - Date.now()))),
-      )
+      held = key
+      await page.keyboard.down(key)
+      await page.waitForTimeout(CONTACT_PULSE_MS)
+      await release()
     }
   }
   // O encontro do jogo só começa num quadro em que as caixas já se sobrepõem: espera o mundo andar

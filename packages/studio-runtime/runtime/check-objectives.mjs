@@ -543,7 +543,6 @@ async function runSteps(page, steps, probe, afterStep) {
                 maxChars: MAX_VALUE_CHARS,
               })
             ).values,
-          (timeoutMs) => waitForPaint(probe, 1, timeoutMs),
         )
       } else if (step.action === 'approachSprite') {
         if (mode !== 'classic') throw Error('Navegação adaptativa exige o Jogo 2D clássico.')

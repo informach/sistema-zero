@@ -17,8 +17,8 @@ test('short navigation pulses survive a 250 ms render frame without extending th
     nextFrame = 250,
     frame = 0,
     x = 0,
-    held = null,
-    paints = 0
+    held = null
+  const durations = []
   const clock = spyOn(Date, 'now').mockImplementation(() => now)
   const advance = (ms) => {
     const until = now + ms
@@ -40,7 +40,10 @@ test('short navigation pulses survive a 250 ms render frame without extending th
         held = null
       },
     },
-    waitForTimeout: async (ms) => advance(ms),
+    waitForTimeout: async (ms) => {
+      durations.push(ms)
+      advance(ms)
+    },
   }
   const read = async (paths) => {
     // The observation arrives just after a frame. An 80 ms pulse followed by
@@ -76,14 +79,9 @@ test('short navigation pulses survive a 250 ms render frame without extending th
         timeoutMs: 5000,
       },
       read,
-      async (budget) => {
-        expect(budget).toBeGreaterThan(0)
-        expect(budget).toBeLessThanOrEqual(1000)
-        paints++
-        advance(nextFrame - now)
-      },
     )
-    expect(paints).toBeGreaterThan(0)
+    expect(durations.some((ms) => ms >= 160)).toBe(true)
+    expect(durations.every((ms) => ms <= 600)).toBe(true)
     expect(Math.abs(x - 3)).toBeLessThanOrEqual(0.4)
     expect(held).toBeNull()
     expect(now).toBeLessThanOrEqual(750 + 5000)
@@ -152,7 +150,6 @@ test('contato real encerra a última perna sem oscilar até o prazo com leituras
         timeoutMs: 5500,
       },
       read,
-      async () => {},
     )
     expect(1 - Math.abs(x - 5)).toBeGreaterThanOrEqual(0.1)
     expect(x).toBeLessThan(5)
@@ -263,7 +260,6 @@ test.each([
         timeoutMs: slowRead ? 7000 : 20000,
       },
       read,
-      async () => {},
     )
     if (framesAdvance) await expect(pending).rejects.toBeInstanceOf(NavigationBlocked)
     else await expect(pending).rejects.toThrow(slowRead ? 'tempo do teste' : 'quadros suficientes')
@@ -352,7 +348,6 @@ test.each([
         timeoutMs: 20000,
       },
       read,
-      async () => {},
     )
     expect(x).toBeGreaterThan(9)
     expect(x).toBeLessThan(10)
@@ -427,7 +422,6 @@ test('com a seta apertada e a leitura lenta (um quadro por leitura), chega sem p
         timeoutMs: 8000,
       },
       read,
-      async () => {},
     )
     expect(x).toBeGreaterThan(9)
     expect(maxX).toBeLessThan(10)
@@ -503,7 +497,6 @@ test('chegar pela tolerância da rota não basta: o teste encosta de verdade no 
         timeoutMs: 5000,
       },
       read,
-      async () => {},
     )
     // As caixas se sobrepõem com folga (1 − |x − 10| ≥ 0,1) e nenhuma seta fica apertada.
     expect(1 - Math.abs(x - 10)).toBeGreaterThanOrEqual(0.1)
