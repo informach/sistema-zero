@@ -92,6 +92,22 @@ Origens, histórico, secrets, buckets e namespaces anteriores não podem derivar
 
 ## Ordem operacional obrigatória
 
+A aproximação 3D também deve encerrar ao observar contato real com o alvo na
+última perna da rota. Exigir uma coordenada mais precisa fazia o executor oscilar
+quando a leitura era lenta, até esgotar o prazo apesar do contato correto. A
+correção recebida de staging em `6eb0db4ebf` e seu teste de latência entram na
+candidata. Requalificar a imagem e a matriz gameplay após gerar o novo perfil;
+não publicar a imagem anterior sobre esta alteração. Staging recebeu ainda o
+perfil `0d087ab34b` e tem sua própria rodada nativa `49044117872`.
+
+O SDK imutável pode conservar sua qualificação anterior quando seus bytes não
+mudam. Nesse caso, baixar o artefato original do SDK, verificar sua origem e
+conferir que a imagem nova qualificou exatamente o mesmo hash de distribuição.
+Não reidentificar como antiga uma cópia produzida por outro run. A imagem segue
+exigindo sua própria qualificação nova, perfil e gameplay; o teste hospedado
+confere a combinação real. Esta distinção evita republicar SDK idêntico como uma
+segunda release só porque mudou o executor de navegação JavaScript.
+
 1. Matriz gameplay 49029745854 aprovada: 20 amostras corretas, três renomeadas e três de cada uma
    das três soluções incompletas. Concluir CI final do PR e plano Railway. Revisar e mesclar por
    merge commit. Não substituir CI/plano da origem final por rodada anterior.
