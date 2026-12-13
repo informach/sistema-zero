@@ -89,6 +89,7 @@ jobs:
           packages/core/src/course/published-catalog.test.ts
           packages/auth/tests/unit/profile-age.test.ts
           packages/auth/tests/unit/guardian-governance-service.test.ts
+          packages/auth/tests/unit/guardian-permissions-update.test.ts
       - name: Coortes e regressões do trabalhador da junção com sessões reais
         working-directory: packages/auth
         env:

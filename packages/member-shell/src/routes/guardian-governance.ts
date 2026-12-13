@@ -87,7 +87,7 @@ export function createGuardianGovernanceRoutes(deps: GuardianRoutesDependencies)
             { method: 'POST', body: input.data },
             GuardianGovernanceReceiptSchema.refine(
               (r) =>
-                r.kind === 'removal' &&
+                r.kind !== 'self_leave' &&
                 r.changeId === changeId.data &&
                 r.targetUserId === parent.userId &&
                 r.state === (input.data.decision === 'approve' ? 'approved' : 'declined'),
@@ -109,7 +109,7 @@ export function createGuardianGovernanceRoutes(deps: GuardianRoutesDependencies)
             { method: 'POST', body: input.data },
             GuardianGovernanceReceiptSchema.refine(
               (r) =>
-                r.kind === 'removal' &&
+                r.kind !== 'self_leave' &&
                 r.changeId === changeId.data &&
                 r.requestedByUserId === parent.userId &&
                 r.state === 'withdrawn',

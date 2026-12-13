@@ -370,6 +370,7 @@ export function createServer(deps: HttpDeps) {
     app.use(
       guardiansRoutes({
         service: deps.familyManagement.guardians,
+        governance: deps.familyManagement.governance,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

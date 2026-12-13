@@ -1,80 +1,108 @@
-import { describe, expect, test } from 'bun:test'
+import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { ValidationError } from '@sistemazero/core/errors'
 import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import { ForbiddenError } from '@sistemazero/core/http'
-import { GuardianService } from '../../src/application/guardians/guardian.service'
-import { GuardianVersionConflictError } from '../../src/domain/family/family.errors'
-import type {
-  FamilyRepository,
-  GuardianPermissionsUpdateCommand,
-  GuardianPermissionsUpdateResult,
-} from '../../src/domain/ports/family-repository.port'
+import { GuardianGovernanceService } from '../../src/application/guardians/guardian-governance.service'
+import type { GuardianGovernanceRepository } from '../../src/domain/ports/guardian-governance-repository.port'
 import { ParentReauthenticationRequiredError } from '../../src/domain/study-access/errors'
 
-/** F11 (redesenho do Família pelo perfil Realizador, 12/12/2026): mudar o que quem acompanha pode. */
-const actor: VerifiedActor = {
-  actorId: randomUUID(),
-  sessionId: randomUUID(),
-  familyId: null,
-  kind: 'adult',
-  effectiveProfileId: null,
-  supportCaseId: null,
-  authorizationVersion: 1,
-}
-const command = {
-  profileId: randomUUID(),
-  guardianUserId: randomUUID(),
-  permissions: ['read_progress'],
-  expectedVersion: 3,
-  requestId: randomUUID(),
-}
-
-function service(result: GuardianPermissionsUpdateResult) {
-  const calls: GuardianPermissionsUpdateCommand[] = []
-  const families = {
-    updateCompanionPermissions: async (input: GuardianPermissionsUpdateCommand) => {
-      calls.push(input)
-      return result
+/** Porta de persistência explícita; não simula concordância nem gravação SQL. */
+function fixture() {
+  const actor: VerifiedActor = {
+    actorId: randomUUID(),
+    sessionId: randomUUID(),
+    familyId: null,
+    kind: 'adult',
+    effectiveProfileId: null,
+    supportCaseId: null,
+    authorizationVersion: 1,
+  }
+  const command = {
+    profileId: randomUUID(),
+    guardianUserId: randomUUID(),
+    permissions: ['read_progress'],
+    expectedVersion: 3,
+    requestId: randomUUID(),
+  }
+  const calls: unknown[] = []
+  const unused = async (): Promise<never> => {
+    throw new Error('Operação inesperada.')
+  }
+  const repository: GuardianGovernanceRepository = {
+    request: unused,
+    respond: unused,
+    withdraw: unused,
+    leave: unused,
+    view: unused,
+    requestPermissions: async (identity, input) => {
+      calls.push({ identity, input })
+      return {
+        changeId: input.requestId,
+        profileId: input.profileId,
+        kind: 'permissions',
+        permissions: input.permissions,
+        requestedByUserId: identity.userId,
+        targetUserId: input.guardianUserId,
+        state: 'pending',
+        version: 1,
+        guardianAuthorizationVersion: input.expectedVersion,
+        createdAt: '2026-12-13T00:00:00.000Z',
+        expiresAt: '2026-12-20T00:00:00.000Z',
+        completedAt: null,
+      }
     },
-  } as unknown as FamilyRepository
-  return { service: new GuardianService(families, () => new Date()), calls }
+  }
+  return { actor, command, calls, service: new GuardianGovernanceService(repository) }
 }
 
-describe('mudar as permissões de quem acompanha', () => {
-  test('repassa a lista nova e devolve a versão', async () => {
-    const { service: guardians, calls } = service({ outcome: 'updated', authorizationVersion: 4 })
-    expect(await guardians.updateCompanionPermissions(actor, command, true)).toEqual({
-      authorizationVersion: 4,
-    })
-    expect(calls[0]).toMatchObject({
-      actorUserId: actor.actorId,
-      permissions: ['read_progress'],
-      expectedVersion: 3,
-    })
+test('mudar permissões produz pedido pendente na identidade da sessão e conserva a versão atual', async () => {
+  const f = fixture()
+  expect(await f.service.requestPermissions(f.actor, f.command, true)).toMatchObject({
+    kind: 'permissions',
+    permissions: ['read_progress'],
+    state: 'pending',
+    guardianAuthorizationVersion: 3,
+    completedAt: null,
   })
+  expect(f.calls).toEqual([
+    {
+      identity: { userId: f.actor.actorId, sessionId: f.actor.sessionId },
+      input: f.command,
+    },
+  ])
+})
 
-  test('pede login recente, recusa lista inválida e traduz os desfechos', async () => {
-    const ok = service({ outcome: 'updated', authorizationVersion: 4 }).service
-    await expect(ok.updateCompanionPermissions(actor, command, false)).rejects.toBeInstanceOf(
-      ParentReauthenticationRequiredError,
-    )
-    await expect(
-      ok.updateCompanionPermissions(
-        actor,
-        { ...command, permissions: ['read_progress', 'read_progress'] },
-        true,
-      ),
-    ).rejects.toBeInstanceOf(ValidationError)
-    await expect(
-      service({ outcome: 'version_conflict' }).service.updateCompanionPermissions(
-        actor,
-        command,
-        true,
-      ),
-    ).rejects.toBeInstanceOf(GuardianVersionConflictError)
-    await expect(
-      service({ outcome: 'not_held' }).service.updateCompanionPermissions(actor, command, true),
-    ).rejects.toBeInstanceOf(ForbiddenError)
-  })
+test('a proposta não aceita sessão antiga, suporte, perfil selecionado ou identidade no corpo', () => {
+  const f = fixture()
+  expect(() => f.service.requestPermissions(f.actor, f.command, false)).toThrow(
+    ParentReauthenticationRequiredError,
+  )
+  for (const actor of [
+    { ...f.actor, supportCaseId: randomUUID() },
+    { ...f.actor, effectiveProfileId: f.command.profileId },
+  ])
+    expect(() => f.service.requestPermissions(actor, f.command, true)).toThrow(ForbiddenError)
+  expect(() =>
+    f.service.requestPermissions(
+      f.actor,
+      { ...f.command, approvedBy: f.command.guardianUserId },
+      true,
+    ),
+  ).toThrow()
+  expect(f.calls).toEqual([])
+})
+
+test('ninguém concorda pelas duas pessoas nem propõe permissões duplicadas', () => {
+  const f = fixture()
+  expect(() =>
+    f.service.requestPermissions(f.actor, { ...f.command, guardianUserId: f.actor.actorId }, true),
+  ).toThrow(ForbiddenError)
+  expect(() =>
+    f.service.requestPermissions(
+      f.actor,
+      { ...f.command, permissions: ['read_progress', 'read_progress'] },
+      true,
+    ),
+  ).toThrow()
+  expect(f.calls).toEqual([])
 })

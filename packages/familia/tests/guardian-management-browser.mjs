@@ -41,12 +41,13 @@ const view = () => ({
   invitations,
   invitationsNextCursor: null,
 })
-function removal(requestedByUserId, targetUserId, id = randomUUID()) {
+function guardianChange(requestedByUserId, targetUserId, id = randomUUID(), proposedPermissions) {
   const now = new Date()
   const receipt = {
     changeId: id,
     profileId,
-    kind: 'removal',
+    kind: proposedPermissions ? 'permissions' : 'removal',
+    ...(proposedPermissions ? { permissions: proposedPermissions } : {}),
     requestedByUserId,
     targetUserId,
     state: 'pending',
@@ -113,7 +114,7 @@ await runFamiliaComponentBrowser(
         assert.equal(guardian.authorizationVersion, body.expectedGuardianVersion)
         const receipt =
           changes.find((r) => r.changeId === body.requestId) ??
-          removal(userId, body.targetUserId, body.requestId)
+          guardianChange(userId, body.targetUserId, body.requestId)
         mutations.push(body)
         if (lostRemovalRequest) {
           lostRemovalRequest = false
@@ -148,8 +149,12 @@ await runFamiliaComponentBrowser(
         receipt.version++
         if (body.decision === 'approve') {
           const guardian = guardians.find((g) => g.userId === userId)
-          guardian.state = 'revoked'
-          guardian.current = false
+          if (receipt.kind === 'permissions') {
+            guardian.permissions = [...receipt.permissions]
+          } else {
+            guardian.state = 'revoked'
+            guardian.current = false
+          }
           guardian.authorizationVersion++
           receipt.guardianAuthorizationVersion = guardian.authorizationVersion
           if (lostResponse) {
@@ -342,11 +347,42 @@ await runFamiliaComponentBrowser(
       .waitFor()
     assert.equal(guardians[0].state, 'revoked')
     assert.equal(guardians[1].state, 'active')
+    // New proposal, same physical guardian. Approving permissions must never
+    // invoke the departure flow or present the destructive removal confirmation.
+    guardians[0].state = 'active'
+    guardians[0].current = true
+    guardians[0].authorizationVersion = 1
+    guardians[0].permissions = [...permissions]
+    lostResponse = false
+    guardianChange(recipientId, userId, randomUUID(), ['read_progress', 'manage_consents'])
+    await page.reload()
+    await page.getByRole('button', { name: 'Concordar com a mudança', exact: true }).click()
+    const permissionDialog = page.getByRole('dialog')
+    await permissionDialog
+      .getByText(
+        'Somente as permissões apresentadas no pedido ficarão ativas. Seu vínculo de responsabilidade continua preservado.',
+        { exact: true },
+      )
+      .waitFor()
+    await permissionDialog
+      .getByRole('button', { name: 'Concordar com a mudança', exact: true })
+      .click()
+    await page.getByText('Nenhum pedido pendente.', { exact: true }).waitFor()
+    assert.equal(guardians[0].state, 'active')
+    assert.deepEqual(guardians[0].permissions, ['read_progress', 'manage_consents'])
+    assert.equal(
+      await page
+        .getByText('Acompanhamento encerrado nesta prova de interface.', { exact: true })
+        .count(),
+      0,
+    )
     // Novo cenário de transporte, explicitamente sintético: a pessoa decide sobre pedido dirigido a ela.
     guardians[0].state = 'active'
     guardians[0].current = true
     guardians[0].authorizationVersion = 1
-    removal(recipientId, userId)
+    lostResponse = true
+    guardians[0].permissions = [...permissions]
+    guardianChange(recipientId, userId)
     await page.reload()
     await page.getByRole('button', { name: 'Recusar retirada', exact: true }).click()
     await page
@@ -357,7 +393,7 @@ await runFamiliaComponentBrowser(
       .getByText('Você recusou a retirada. Seu acompanhamento continua ativo.', { exact: true })
       .waitFor()
     assert.equal(guardians[0].state, 'active')
-    removal(recipientId, userId)
+    guardianChange(recipientId, userId)
     await page.reload()
     await page.getByRole('button', { name: 'Confirmar minha retirada', exact: true }).click()
     const approval = page.getByRole('dialog'),

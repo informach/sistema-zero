@@ -273,14 +273,31 @@ export function GuardianManagementPanel({
     setWorking(true)
     setError(null)
     try {
-      await apiSend(`/api/familia/children/${profile.profileId}/guardians/${row.userId}`, 'PATCH', {
-        permissions: editing.permissions,
-        expectedVersion: row.authorizationVersion,
-        requestId: editing.requestId,
-      })
+      const receipt = GuardianGovernanceReceiptSchema.parse(
+        await apiSend(
+          `/api/familia/children/${profile.profileId}/guardians/${row.userId}`,
+          'PATCH',
+          {
+            permissions: editing.permissions,
+            expectedVersion: row.authorizationVersion,
+            requestId: editing.requestId,
+          },
+        ),
+      )
+      if (
+        receipt.profileId !== profile.profileId ||
+        receipt.targetUserId !== row.userId ||
+        receipt.kind !== 'permissions'
+      )
+        throw new Error('Pedido incompatível.')
       if (!mounted.current) return
       setEditing(null)
-      setNotice(`O que ${row.label} pode fazer foi atualizado. O vínculo continua.`)
+      setNotice(
+        receipt.state === 'pending'
+          ? `${row.label} precisa concordar com a mudança na própria conta. As permissões continuam iguais enquanto isso.`
+          : 'O pedido já foi concluído. Confira as permissões atuais.',
+      )
+      setGovernanceVersion((value) => value + 1)
       await read()
     } catch (cause) {
       if (!mounted.current) return
@@ -463,8 +480,8 @@ export function GuardianManagementPanel({
                           (permission) => !editing.permissions.includes(permission),
                         ) ? (
                           <p className="text-sm text-muted-foreground">
-                            Tirar uma permissão pede que essa pessoa decida de novo as autorizações
-                            que já tinha dado.
+                            A mudança só será aplicada depois da concordância dessa pessoa na
+                            própria conta.
                           </p>
                         ) : null}
                         <div className="flex flex-wrap gap-2 pt-1">
@@ -474,7 +491,7 @@ export function GuardianManagementPanel({
                             disabled={working || editing.permissions.length === 0}
                             onClick={() => void savePermissions(guardian)}
                           >
-                            Salvar
+                            Propor mudança
                           </Button>
                           <Button
                             type="button"
@@ -490,8 +507,8 @@ export function GuardianManagementPanel({
                       <PermissionList permissions={guardian.permissions} />
                     )}
                   </div>
-                  {guardian.role === 'companion' &&
-                  guardian.state !== 'revoked' &&
+                  {guardian.userId !== userId &&
+                  guardian.current &&
                   editing?.userId !== guardian.userId ? (
                     <Button
                       type="button"

@@ -1,10 +1,15 @@
 import { InstantSchema } from '@sistemazero/core/contracts'
+import { GuardianGovernanceReceiptSchema } from '@sistemazero/core/family-identity/guardian-governance'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { GuardianService } from '../../../application/guardians/guardian.service'
-import { GuardianAgreementRequiredError } from '../../../domain/family/family.errors'
+import type { GuardianGovernanceService } from '../../../application/guardians/guardian-governance.service'
+import {
+  FamilyAuthorityUnavailableError,
+  GuardianAgreementRequiredError,
+} from '../../../domain/family/family.errors'
 import { ParentReauthenticationRequiredError } from '../../../domain/study-access/errors'
 import { resolveGatewayGuardianSession } from '../auth'
 import { resolveParentGatewaySession } from './parent-session'
@@ -22,6 +27,7 @@ const familyView = t.Object({
 /** Conta, sessão e permissões são resolvidas pelo Auth; o body só seleciona a operação. */
 export function guardiansRoutes(deps: {
   service: GuardianService
+  governance?: GuardianGovernanceService
   internalToken: string | undefined
 }) {
   const parentSession = (headers: Record<string, string | undefined>) =>
@@ -127,7 +133,8 @@ export function guardiansRoutes(deps: {
         async ({ headers, body, params, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           const { actor, recentAuthentication } = await parentSession(headers)
-          return deps.service.updateCompanionPermissions(
+          if (!deps.governance) throw new FamilyAuthorityUnavailableError()
+          return deps.governance.requestPermissions(
             actor,
             { profileId: params.id, guardianUserId: params.guardianUserId, ...body },
             recentAuthentication,
@@ -141,9 +148,7 @@ export function guardiansRoutes(deps: {
             requestId: id,
           }),
           response: {
-            200: t.Object({
-              authorizationVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
-            }),
+            200: GuardianGovernanceReceiptSchema,
           },
         },
       )

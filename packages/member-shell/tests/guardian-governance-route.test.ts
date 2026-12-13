@@ -242,3 +242,29 @@ test('governança BFF: retirada confere autor e sanitiza conflito e indisponibil
   expect(conflict.status).toBe(409)
   expect(await conflict.text()).not.toContain('mensagem interna')
 })
+
+test('governança BFF: confirmar permissões conserva o tipo e a lista do recibo', async () => {
+  const f = fixture()
+  const completed = {
+    ...pending(),
+    kind: 'permissions',
+    permissions: ['read_progress'],
+    requestedByUserId: targetId,
+    targetUserId: actorId,
+    state: 'approved',
+    completedAt: '2026-12-11T12:01:00.000Z',
+    version: 2,
+    guardianAuthorizationVersion: 2,
+  }
+  f.reply(completed)
+  const response = await f.routes.respond.POST(
+    request('POST', {
+      expectedVersion: 1,
+      decision: 'approve',
+      requestId: randomUUID(),
+    }),
+    context(changeId),
+  )
+  expect(response.status).toBe(200)
+  expect(await response.json()).toEqual(completed)
+})

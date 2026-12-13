@@ -13,7 +13,12 @@ import { ConfirmDialog } from '@sistemazero/ui/confirm-dialog'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { apiGet, apiSend } from '@/lib/api'
 import { ParentSection, SECONDARY_ACTION } from '../_components/parent-ui'
-import { formatGuardianDate, GuardianFeedback, guardianErrorCode } from './guardian-ui'
+import {
+  formatGuardianDate,
+  GuardianFeedback,
+  guardianErrorCode,
+  PermissionList,
+} from './guardian-ui'
 
 type Confirmation =
   | { kind: 'leave'; requestId: string }
@@ -27,6 +32,13 @@ const actionText = {
   decline: 'Recusar retirada',
   withdraw: 'Retirar pedido',
   leave: 'Sair da gestão',
+}
+function actionLabel(kind: Confirmation['kind'], receipt?: GuardianGovernanceReceipt) {
+  if (receipt?.kind === 'permissions') {
+    if (kind === 'approve') return 'Concordar com a mudança'
+    if (kind === 'decline') return 'Recusar mudança'
+  }
+  return actionText[kind]
 }
 
 /** Cada pessoa responde na própria sessão. Permissão para convidar não é exigida para decidir sua saída. */
@@ -134,14 +146,20 @@ export function GuardianGovernancePanel({
       if (receipt.profileId !== profile.profileId) throw new Error('Perfil incompatível.')
       if (!mounted.current) return
       setConfirmation(null)
-      if (receipt.state === 'approved') {
+      if (receipt.state === 'approved' && receipt.kind === 'permissions') {
+        setNotice('As permissões foram atualizadas com sua concordância. O vínculo continua ativo.')
+        // Re-read the server document and its actual guardian permissions.
+        window.location.reload()
+      } else if (receipt.state === 'approved') {
         setLeft(true)
         setNotice('Seu acompanhamento foi encerrado. O perfil e o histórico continuam preservados.')
         onDeparted?.()
       } else {
         setNotice(
           receipt.state === 'declined'
-            ? 'Você recusou a retirada. Seu acompanhamento continua ativo.'
+            ? receipt.kind === 'permissions'
+              ? 'Você recusou a mudança. Suas permissões continuam iguais.'
+              : 'Você recusou a retirada. Seu acompanhamento continua ativo.'
             : 'O pedido foi retirado. Os vínculos continuam ativos.',
         )
         await read()
@@ -178,8 +196,8 @@ export function GuardianGovernancePanel({
     >
       <div className="sz-card space-y-4 p-5 sm:p-6" aria-busy={loading || working}>
         <p className="text-sm text-muted-foreground">
-          A retirada de outro responsável precisa da concordância das duas pessoas. Pedir não
-          encerra o acompanhamento.
+          A retirada e a mudança de permissões precisam da concordância das duas pessoas. Pedir não
+          altera o acompanhamento.
         </p>
         <GuardianFeedback code={error} loginHref={loginHref} />
         {notice ? (
@@ -200,10 +218,15 @@ export function GuardianGovernancePanel({
                     className="space-y-3 rounded-xl border border-border p-4"
                   >
                     <p className="text-sm">
-                      {receipt.targetUserId === userId
-                        ? `${label(receipt.requestedByUserId)} pediu o encerramento do seu acompanhamento.`
-                        : `Pedido para encerrar o acompanhamento de ${label(receipt.targetUserId)}.`}
+                      {receipt.kind === 'permissions'
+                        ? `Pedido de ${label(receipt.requestedByUserId)} para mudar as permissões de ${label(receipt.targetUserId)}.`
+                        : receipt.targetUserId === userId
+                          ? `${label(receipt.requestedByUserId)} pediu o encerramento do seu acompanhamento.`
+                          : `Pedido para encerrar o acompanhamento de ${label(receipt.targetUserId)}.`}
                     </p>
+                    {receipt.kind === 'permissions' && receipt.permissions ? (
+                      <PermissionList permissions={receipt.permissions} />
+                    ) : null}
                     {receipt.expiresAt ? (
                       <p className="text-sm text-muted-foreground">
                         Prazo para responder: {formatGuardianDate(receipt.expiresAt)}.
@@ -222,7 +245,7 @@ export function GuardianGovernancePanel({
                               setConfirmation({ kind, receipt, requestId: crypto.randomUUID() })
                             }}
                           >
-                            {actionText[kind]}
+                            {actionLabel(kind, receipt)}
                           </Button>
                         ))}
                       </div>
@@ -275,17 +298,34 @@ export function GuardianGovernancePanel({
         onClose={() => {
           if (!working) setConfirmation(null)
         }}
-        title={confirmation ? actionText[confirmation.kind] : ''}
-        message={
-          confirmation?.kind === 'approve' || confirmation?.kind === 'leave'
-            ? `Você deixará de acompanhar ${profile.label} por este vínculo. O outro responsável permanece, e o perfil e o histórico continuam preservados.`
-            : confirmation?.kind === 'decline'
-              ? 'Seu acompanhamento continuará ativo. A outra pessoa não pode concluir este pedido por você.'
-              : 'O pedido será encerrado sem alterar os responsáveis atuais.'
+        title={
+          confirmation
+            ? actionLabel(
+                confirmation.kind,
+                'receipt' in confirmation ? confirmation.receipt : undefined,
+              )
+            : ''
         }
-        confirmText={confirmation ? actionText[confirmation.kind] : 'Confirmar'}
+        message={
+          confirmation?.kind === 'approve' && confirmation.receipt.kind === 'permissions'
+            ? 'Somente as permissões apresentadas no pedido ficarão ativas. Seu vínculo de responsabilidade continua preservado.'
+            : confirmation?.kind === 'approve' || confirmation?.kind === 'leave'
+              ? `Você deixará de acompanhar ${profile.label} por este vínculo. O outro responsável permanece, e o perfil e o histórico continuam preservados.`
+              : confirmation?.kind === 'decline'
+                ? 'Seu acompanhamento continuará ativo. A outra pessoa não pode concluir este pedido por você.'
+                : 'O pedido será encerrado sem alterar os responsáveis atuais.'
+        }
+        confirmText={
+          confirmation
+            ? actionLabel(
+                confirmation.kind,
+                'receipt' in confirmation ? confirmation.receipt : undefined,
+              )
+            : 'Confirmar'
+        }
         confirmVariant={
-          confirmation?.kind === 'approve' || confirmation?.kind === 'leave'
+          (confirmation?.kind === 'approve' && confirmation.receipt.kind !== 'permissions') ||
+          confirmation?.kind === 'leave'
             ? 'destructive'
             : 'default'
         }

@@ -133,7 +133,6 @@ function familyHttpManagement(
         authorizeMember: unexpectedFamilyHttpCall,
         authorizeGuardian: unexpectedFamilyHttpCall,
         preserveLegacyOwner: unexpectedFamilyHttpCall,
-        updateCompanionPermissions: unexpectedFamilyHttpCall,
       },
       () => new Date(),
     ),

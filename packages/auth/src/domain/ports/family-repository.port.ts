@@ -20,22 +20,6 @@ export type VerifiedParentSession = Readonly<{
   expiresAt: string
 }>
 
-export type GuardianPermissionsUpdateCommand = Readonly<{
-  actorUserId: string
-  actorSessionId: string
-  profileId: string
-  guardianUserId: string
-  permissions: readonly ProfileGuardianPermission[]
-  expectedVersion: number
-  requestId: string
-}>
-
-export type GuardianPermissionsUpdateResult =
-  | Readonly<{ outcome: 'updated'; authorizationVersion: number }>
-  | Readonly<{
-      outcome: 'not_found' | 'version_conflict' | 'principal_requires_transfer' | 'not_held'
-    }>
-
 export type InitialFamilyPreparation =
   | Readonly<{ outcome: 'created' | 'existing'; family: FamilyAccount }>
   | Readonly<{ outcome: 'conflict' }>
@@ -78,8 +62,4 @@ export interface FamilyRepository {
     requireReady: boolean,
   ): Promise<ProfileGuardian | null>
   preserveLegacyOwner(userId: string, profileId: string, now: Date): Promise<FamilyAccount | null>
-  /** F11 (Realizador, 12/12/2026): o principal muda o que quem acompanha pode fazer. */
-  updateCompanionPermissions(
-    command: GuardianPermissionsUpdateCommand,
-  ): Promise<GuardianPermissionsUpdateResult>
 }

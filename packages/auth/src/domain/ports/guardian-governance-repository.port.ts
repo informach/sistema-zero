@@ -3,6 +3,7 @@ import type {
   GuardianGovernanceReceipt,
   GuardianGovernanceView,
   LeaveGuardianship,
+  RequestGuardianPermissions,
   RequestGuardianRemoval,
   RespondGuardianRemoval,
   WithdrawGuardianRemoval,
@@ -11,6 +12,10 @@ import type { RegularSessionActor } from './regular-session-step-up-repository.p
 
 /** A implementação reconfere sessão, provas nominais, versões e último responsável na escrita. */
 export interface GuardianGovernanceRepository {
+  requestPermissions(
+    actor: RegularSessionActor,
+    command: RequestGuardianPermissions,
+  ): Promise<GuardianGovernanceReceipt>
   view(actor: RegularSessionActor, query: GuardianGovernanceQuery): Promise<GuardianGovernanceView>
   request(
     actor: RegularSessionActor,

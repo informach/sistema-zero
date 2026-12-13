@@ -1330,7 +1330,8 @@ export const guardianChanges = auth.table(
     profileId: uuid('profile_id')
       .notNull()
       .references(() => profiles.id, { onDelete: 'restrict' }),
-    kind: text('kind', { enum: ['removal', 'self_leave'] }).notNull(),
+    kind: text('kind', { enum: ['removal', 'self_leave', 'permissions'] }).notNull(),
+    proposedPermissions: jsonb('proposed_permissions').$type<ProfileGuardianPermission[]>(),
     requestedByUserId: uuid('requested_by_user_id').notNull(),
     targetUserId: uuid('target_user_id').notNull(),
     requesterAuthorityRef: uuid('requester_authority_ref').notNull(),
@@ -1376,7 +1377,11 @@ export const guardianChanges = auth.table(
     uniqueIndex('guardian_changes_response_uq')
       .on(t.respondedByUserId, t.responseRequestId)
       .where(sql`${t.responseRequestId} is not null`),
-    check('guardian_changes_kind_ck', sql`${t.kind} in ('removal','self_leave')`),
+    check('guardian_changes_kind_ck', sql`${t.kind} in ('removal','self_leave','permissions')`),
+    check(
+      'guardian_changes_permissions_ck',
+      sql`(${t.kind}='permissions' and ${t.proposedPermissions} is not null and jsonb_typeof(${t.proposedPermissions})='array' and jsonb_array_length(${t.proposedPermissions}) between 1 and 4 and ${t.proposedPermissions} <@ '["read_progress","communicate","organize_activities","manage_consents"]'::jsonb) or (${t.kind}<>'permissions' and ${t.proposedPermissions} is null)`,
+    ),
     check(
       'guardian_changes_state_ck',
       sql`${t.state} in ('pending','approved','declined','withdrawn')`,
@@ -1392,7 +1397,7 @@ export const guardianChanges = auth.table(
     check(
       'guardian_changes_kind_parties_ck',
       sql`(
-      (${t.kind}='removal' and ${t.requestedByUserId}<>${t.targetUserId} and ${t.expiresAt} is not null and ${t.expiresAt}>${t.createdAt})
+      (${t.kind} in ('removal','permissions') and ${t.requestedByUserId}<>${t.targetUserId} and ${t.expiresAt} is not null and ${t.expiresAt}>${t.createdAt})
       or (${t.kind}='self_leave' and ${t.requestedByUserId}=${t.targetUserId} and ${t.state}='approved' and ${t.expiresAt} is null
         and ${t.requesterAuthorityRef}=${t.targetAuthorityRef} and ${t.requesterGuardianVersion}=${t.targetGuardianVersion})
     )`,

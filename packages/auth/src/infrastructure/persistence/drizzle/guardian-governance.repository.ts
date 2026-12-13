@@ -1,12 +1,17 @@
 import { randomUUID } from 'node:crypto'
+import type { ProfileGuardianPermission } from '@sistemazero/core/family-identity'
 import {
   GuardianGovernanceQuerySchema,
   GuardianGovernanceViewSchema,
   LeaveGuardianshipSchema,
+  RequestGuardianPermissionsSchema,
+  type RequestGuardianRemoval,
   RequestGuardianRemovalSchema,
   RespondGuardianRemovalSchema,
   WithdrawGuardianRemovalSchema,
 } from '@sistemazero/core/family-identity/guardian-governance'
+import { UpdateGuardianPermissionsSchema } from '@sistemazero/core/family-identity/guardian-management'
+import { ForbiddenError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, gt, inArray, or, sql } from 'drizzle-orm'
 import {
@@ -125,7 +130,39 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
     input: Parameters<GuardianGovernanceRepository['request']>[1],
   ) {
     const command = RequestGuardianRemovalSchema.parse(input)
-    const requestHash = hash('guardian-removal-request-v1', actor, command)
+    return this.requestChange(actor, command, null)
+  }
+
+  requestPermissions(
+    actor: RegularSessionActor,
+    input: Parameters<GuardianGovernanceRepository['requestPermissions']>[1],
+  ) {
+    const command = RequestGuardianPermissionsSchema.parse(input)
+    return this.requestChange(
+      actor,
+      {
+        profileId: command.profileId,
+        targetUserId: command.guardianUserId,
+        expectedGuardianVersion: command.expectedVersion,
+        requestId: command.requestId,
+      },
+      command.permissions,
+    )
+  }
+
+  private requestChange(
+    actor: RegularSessionActor,
+    command: RequestGuardianRemoval,
+    permissions: readonly ProfileGuardianPermission[] | null,
+  ) {
+    const kind = permissions === null ? 'removal' : 'permissions'
+    const requestHash =
+      permissions === null
+        ? hash('guardian-removal-request-v1', actor, command)
+        : hash('guardian-permissions-request-v1', actor, {
+            command,
+            permissions: [...permissions].sort(),
+          })
     if (command.targetUserId === actor.userId) throw new GuardianVersionConflictError()
     return writeGuardianChange(
       this.db,
@@ -137,7 +174,7 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
         const prior = await this.find(tx, command.requestId, context.budget)
         if (prior) {
           if (
-            prior.kind !== 'removal' ||
+            prior.kind !== kind ||
             prior.requestHash !== requestHash ||
             prior.requestedByUserId !== actor.userId
           )
@@ -146,6 +183,8 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
           return governanceReceipt(prior, context.now())
         }
         const target = requireGovernanceGuardian(context, command.targetUserId)
+        if (permissions?.some((permission) => !requester.row.permissions.includes(permission)))
+          throw new ForbiddenError('Você só pode propor permissões que também possui.')
         assertGovernanceVersion(target, command.expectedGuardianVersion)
         if (target.row.authorizationVersion >= 2147483647) throw new GuardianVersionConflictError()
         await context.budget()
@@ -176,7 +215,8 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
           .values({
             id: command.requestId,
             profileId: context.profileId,
-            kind: 'removal',
+            kind,
+            proposedPermissions: permissions === null ? null : [...permissions],
             requestedByUserId: actor.userId,
             targetUserId: command.targetUserId,
             requesterAuthorityRef: requester.row.authorityDecisionRef,
@@ -210,7 +250,7 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
       (tx, budget) => this.resolve(tx, actor, command.changeId, 'target', budget),
       async (tx, context) => {
         const row = await this.required(tx, command.changeId, context.budget)
-        if (row.kind !== 'removal' || row.targetUserId !== actor.userId)
+        if (row.kind === 'self_leave' || row.targetUserId !== actor.userId)
           throw new ProfileNotFoundError()
         if (this.replays(row, actor, command.requestId, responseHash)) {
           if (row.state === 'approved') await this.historicalResult(tx, context, row)
@@ -232,7 +272,10 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
             row.requesterAuthorityRef,
           )
           assertGovernanceVersion(target, row.targetGuardianVersion, row.targetAuthorityRef)
-          ended = await this.endGuardian(tx, context, target)
+          ended =
+            row.kind === 'permissions'
+              ? await this.changePermissions(tx, context, row, requester, target)
+              : await this.endGuardian(tx, context, target)
         }
         const completed = await this.complete(
           tx,
@@ -263,7 +306,7 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
       (tx, budget) => this.resolve(tx, actor, command.changeId, 'requester', budget),
       async (tx, context) => {
         const row = await this.required(tx, command.changeId, context.budget)
-        if (row.kind !== 'removal' || row.requestedByUserId !== actor.userId)
+        if (row.kind === 'self_leave' || row.requestedByUserId !== actor.userId)
           throw new ProfileNotFoundError()
         requireGovernanceGuardian(context, actor.userId, 'manage_consents')
         if (this.replays(row, actor, command.requestId, responseHash))
@@ -362,7 +405,7 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
   ) {
     const row = await this.required(tx, id, budget)
     if (
-      row.kind !== 'removal' ||
+      row.kind === 'self_leave' ||
       (party === 'target' ? row.targetUserId : row.requestedByUserId) !== actor.userId
     )
       throw new ProfileNotFoundError()
@@ -396,6 +439,54 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
       row.responseRequestId === requestId &&
       row.responseHash === responseHash
     )
+  }
+  private async changePermissions(
+    tx: GuardianTransaction,
+    context: GuardianCommandContext,
+    row: GuardianChangeRow,
+    requester: GovernanceGuardian,
+    target: GovernanceGuardian,
+  ) {
+    const permissions = UpdateGuardianPermissionsSchema.shape.permissions.parse(
+      row.proposedPermissions,
+    )
+    if (permissions.some((permission) => !requester.row.permissions.includes(permission)))
+      throw new ForbiddenError('As permissões propostas não estão mais disponíveis.')
+    if (target.row.authorizationVersion >= 2147483647) throw new GuardianVersionConflictError()
+    const now = context.now(),
+      next = target.row.authorizationVersion + 1
+    await context.budget()
+    const changed = await tx
+      .update(profileGuardians)
+      .set({ permissions, authorizationVersion: next })
+      .where(
+        and(
+          eq(profileGuardians.profileId, context.profileId),
+          eq(profileGuardians.userId, target.row.userId),
+          eq(profileGuardians.state, 'active'),
+          eq(profileGuardians.authorizationVersion, target.row.authorizationVersion),
+        ),
+      )
+      .returning({ userId: profileGuardians.userId })
+    if (changed.length !== 1) throw new GuardianVersionConflictError()
+    // Reuse the complete original proof/lineage predicate against the proposed
+    // permissions, inside this transaction. Failure rolls back the tentative write.
+    const checked = await readGovernanceGuardiansOn(
+      tx,
+      context.profileId,
+      context.now(),
+      context.budget,
+    )
+    const authorized = checked.get(target.row.userId)
+    if (!authorized || authorized.row.authorizationVersion !== next)
+      throw new ForbiddenError('A prova de responsabilidade não permite essa mudança.')
+    context.narrow(authorized.until)
+    if (
+      target.row.permissions.includes('organize_activities') &&
+      !permissions.includes('organize_activities')
+    )
+      await revokeGuardianStudyAccess(tx, target.row.userId, context.profileId, now, context.budget)
+    return { version: next, at: now }
   }
   private async endGuardian(
     tx: GuardianTransaction,
@@ -475,6 +566,16 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
       const requester = requireGovernanceGuardian(context, row.requestedByUserId, 'manage_consents')
       assertGovernanceVersion(requester, row.requesterGuardianVersion, row.requesterAuthorityRef)
     }
+    if (row.kind === 'permissions') {
+      const target = requireGovernanceGuardian(context, row.targetUserId)
+      assertGovernanceVersion(target, row.resultGuardianVersion, row.targetAuthorityRef)
+      const proposed = UpdateGuardianPermissionsSchema.shape.permissions.parse(
+        row.proposedPermissions,
+      )
+      if ([...target.row.permissions].sort().join(',') !== [...proposed].sort().join(','))
+        throw new GuardianVersionConflictError()
+      return
+    }
     await context.budget()
     // Só confirma o recibo antigo: não concede guarda nem repete a retirada de um vínculo reativado.
     const [target] = await tx
@@ -513,7 +614,7 @@ export class DrizzleGuardianGovernanceRepository implements GuardianGovernanceRe
   private actions(context: GuardianCommandContext, row: GuardianChangeRow, userId: string) {
     const actions: Array<'approve' | 'decline' | 'withdraw'> = []
     if (
-      row.kind !== 'removal' ||
+      row.kind === 'self_leave' ||
       row.state !== 'pending' ||
       row.expiresAt === null ||
       row.expiresAt <= context.now()

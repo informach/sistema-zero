@@ -41,6 +41,38 @@ test('a saída própria não seleciona outra pessoa nem permite fabricar uma con
   ).toBe(false)
 })
 
+test('a mudança de permissões exige lista explícita e não se confunde com retirada', () => {
+  const receipt = {
+    changeId: randomUUID(),
+    profileId: randomUUID(),
+    kind: 'permissions',
+    requestedByUserId: randomUUID(),
+    targetUserId: randomUUID(),
+    state: 'pending',
+    version: 1,
+    guardianAuthorizationVersion: 1,
+    createdAt: '2026-12-13T00:00:00.000Z',
+    expiresAt: '2026-12-20T00:00:00.000Z',
+    completedAt: null,
+  }
+  expect(GuardianGovernanceReceiptSchema.safeParse(receipt).success).toBe(false)
+  expect(
+    GuardianGovernanceReceiptSchema.safeParse({ ...receipt, permissions: ['read_progress'] })
+      .success,
+  ).toBe(true)
+  for (const permissions of [[], ['read_progress', 'read_progress'], ['manage_billing']])
+    expect(GuardianGovernanceReceiptSchema.safeParse({ ...receipt, permissions }).success).toBe(
+      false,
+    )
+  expect(
+    GuardianGovernanceReceiptSchema.safeParse({
+      ...receipt,
+      kind: 'removal',
+      permissions: ['read_progress'],
+    }).success,
+  ).toBe(false)
+})
+
 test('recibo distingue pedido bilateral de saída própria e exige a conclusão da alteração', () => {
   const actorId = randomUUID()
   const receipt = {

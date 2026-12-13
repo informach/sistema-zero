@@ -220,3 +220,43 @@ test('responsáveis BFF: lista crianças por guarda e rejeita parâmetros descon
   ).toBe(400)
   expect(f.calls).toHaveLength(1)
 })
+
+test('permissões BFF: aceita somente o pedido nominal e a lista proposta, sem recibo unilateral antigo', async () => {
+  const guardianUserId = randomUUID(),
+    requestId = randomUUID()
+  const receipt = {
+    changeId: requestId,
+    profileId,
+    kind: 'permissions',
+    permissions: ['read_progress'],
+    requestedByUserId: userId,
+    targetUserId: guardianUserId,
+    state: 'pending',
+    version: 1,
+    guardianAuthorizationVersion: 3,
+    createdAt: '2026-12-13T00:00:00.000Z',
+    expiresAt: '2026-12-20T00:00:00.000Z',
+    completedAt: null,
+  }
+  const f = fixture(parent, receipt)
+  const command = { permissions: ['read_progress'], expectedVersion: 3, requestId }
+  const call = () =>
+    f.routes.revoke.PATCH(request('PATCH', command), {
+      params: Promise.resolve({ id: profileId, guardianUserId }),
+    })
+  const pending = await call()
+  expect(pending.status).toBe(200)
+  expect(await pending.json()).toEqual(receipt)
+  expect(f.calls[0]?.options.body).toEqual(command)
+  for (const result of [
+    { authorizationVersion: 4 },
+    { ...receipt, profileId: randomUUID() },
+    { ...receipt, targetUserId: randomUUID() },
+    { ...receipt, requestedByUserId: randomUUID() },
+    { ...receipt, changeId: randomUUID() },
+    { ...receipt, permissions: ['manage_consents'] },
+  ]) {
+    f.reply(result)
+    expect((await call()).status).toBe(503)
+  }
+})

@@ -32,14 +32,25 @@ jobs:
           // Generate the foundation first, then this FK, without editing generated SQL.
           const pattern=/    foreignKey\(\{\n      name: 'profile_consent_decisions_policy_snapshot_fk',[\s\S]*?    \}\)\.onDelete\('restrict'\),\n/g
           assert.equal([...text.matchAll(pattern)].length,1)
-          try {
-            writeFileSync(path,text.replace(pattern,''))
-            execFileSync('bun',['run','--cwd','packages/auth','db:generate','--name','family_review_foundation'],{stdio:'inherit'})
-          } finally {
-            writeFileSync(path,original)
+          const meta='packages/auth/src/infrastructure/persistence/drizzle/migrations/meta'
+          const journal=JSON.parse(readFileSync(meta+'/_journal.json','utf8'))
+          const last=journal.entries.at(-1)
+          assert(Number.isSafeInteger(last?.idx))
+          const previous=JSON.parse(readFileSync(meta+'/'+String(last.idx).padStart(4,'0')+'_snapshot.json','utf8'))
+          const recorded=previous.tables['auth.profile_consent_decisions']?.foreignKeys?.profile_consent_decisions_policy_snapshot_fk
+          if(recorded){
+            // Foundation already generated: preserve its FK and emit only the new delta.
+            execFileSync('bun',['run','--cwd','packages/auth','db:generate','--name','family_guardian_permissions'],{stdio:'inherit'})
+          }else{
+            try {
+              writeFileSync(path,text.replace(pattern,''))
+              execFileSync('bun',['run','--cwd','packages/auth','db:generate','--name','family_review_foundation'],{stdio:'inherit'})
+            } finally {
+              writeFileSync(path,original)
+            }
+            execFileSync('bun',['run','--cwd','packages/auth','db:generate','--name','family_review_policy_fk'],{stdio:'inherit'})
           }
           assert(readFileSync(path).equals(original))
-          execFileSync('bun',['run','--cwd','packages/auth','db:generate','--name','family_review_policy_fk'],{stdio:'inherit'})
           JS
           bun run --cwd packages/members db:generate --name family_review_dependency
       - name: Gerar os temas da interface integrada

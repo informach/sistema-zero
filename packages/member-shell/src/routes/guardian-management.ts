@@ -1,5 +1,6 @@
 import { VersionSchema } from '@sistemazero/core/contracts'
 import { GuardedProfilePageSchema } from '@sistemazero/core/family-identity'
+import { GuardianGovernanceReceiptSchema } from '@sistemazero/core/family-identity/guardian-governance'
 import {
   AcceptGuardianInvitationSchema,
   GuardianInvitationIssuedSchema,
@@ -21,7 +22,6 @@ import { privateParentResponse as response } from './parent-document-session'
 
 type Context = { params: Promise<{ id: string }> }
 const VersionReceipt = z.strictObject({ version: VersionSchema }),
-  GuardReceipt = z.strictObject({ authorizationVersion: VersionSchema }),
   AcceptReceipt = z.strictObject({
     profileId: IdentityUuidSchema,
     authorizationVersion: VersionSchema,
@@ -139,7 +139,7 @@ export function createGuardianManagementRoutes(deps: GuardianRoutesDependencies)
         request: Request,
         context: { params: Promise<{ id: string; guardianUserId: string }> },
       ) =>
-        run(request, async () => {
+        run(request, async (parent) => {
           const params = z
               .strictObject({ id: IdentityUuidSchema, guardianUserId: IdentityUuidSchema })
               .safeParse(await context.params),
@@ -149,7 +149,16 @@ export function createGuardianManagementRoutes(deps: GuardianRoutesDependencies)
                 request,
                 `/auth/profiles/${params.data.id}/guardians/${params.data.guardianUserId}`,
                 { method: 'PATCH', body: input.data },
-                GuardReceipt,
+                GuardianGovernanceReceiptSchema.refine(
+                  (r) =>
+                    r.kind === 'permissions' &&
+                    r.changeId === input.data.requestId &&
+                    r.profileId === params.data.id &&
+                    r.targetUserId === params.data.guardianUserId &&
+                    r.requestedByUserId === parent.userId &&
+                    [...(r.permissions ?? [])].sort().join(',') ===
+                      [...input.data.permissions].sort().join(','),
+                ),
               )
             : invalid()
         }),

@@ -10129,6 +10129,116 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
   test.each([
     'principal',
     'companion',
+  ] as const)('permissões bilaterais: %s propõe sem alterar e só o afetado confirma uma vez', async (role) => {
+    const f = await governanceFixture()
+    const requesterId = role === 'principal' ? f.principalId : f.recipientId
+    const targetId = role === 'principal' ? f.recipientId : f.principalId
+    const before = await governanceGuardian(f.profileId, targetId)
+    const command = {
+      profileId: f.profileId,
+      guardianUserId: targetId,
+      permissions: ['read_progress'],
+      expectedVersion: before.authorizationVersion,
+      requestId: randomUUID(),
+    }
+    const pending = await f.governance.requestPermissions(actor(requesterId), command, true)
+    expect(pending).toMatchObject({
+      kind: 'permissions',
+      state: 'pending',
+      permissions: ['read_progress'],
+    })
+    expect(await governanceGuardian(f.profileId, targetId)).toEqual(before)
+    const response = {
+      changeId: pending.changeId,
+      expectedVersion: pending.version,
+      decision: 'approve' as const,
+      requestId: randomUUID(),
+    }
+    expect(
+      await rejectionOf(() => f.governance.respond(actor(requesterId), response, true)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    const approved = await f.governance.respond(actor(targetId), response, true)
+    expect(approved).toMatchObject({
+      kind: 'permissions',
+      state: 'approved',
+      guardianAuthorizationVersion: before.authorizationVersion + 1,
+    })
+    expect(await governanceGuardian(f.profileId, targetId)).toMatchObject({
+      state: 'active',
+      endsAt: before.endsAt,
+      authorityDecisionRef: before.authorityDecisionRef,
+      permissions: ['read_progress'],
+      authorizationVersion: before.authorizationVersion + 1,
+    })
+    expect(await f.governance.respond(actor(targetId), response, true)).toEqual(approved)
+    expect(await f.governance.requestPermissions(actor(requesterId), command, true)).toEqual(
+      approved,
+    )
+    expect((await governanceGuardian(f.profileId, targetId)).authorizationVersion).toBe(
+      before.authorizationVersion + 1,
+    )
+  })
+
+  test('recusar a mudança conserva permissões, e uma concordância não amplia a prova original', async () => {
+    const f = await governanceFixture()
+    const before = await governanceGuardian(f.profileId, f.recipientId)
+    const pending = await f.governance.requestPermissions(
+      actor(f.principalId),
+      {
+        profileId: f.profileId,
+        guardianUserId: f.recipientId,
+        permissions: ['read_progress'],
+        expectedVersion: before.authorizationVersion,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    expect(
+      (
+        await f.governance.respond(
+          actor(f.recipientId),
+          {
+            changeId: pending.changeId,
+            expectedVersion: pending.version,
+            decision: 'decline',
+            requestId: randomUUID(),
+          },
+          true,
+        )
+      ).state,
+    ).toBe('declined')
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toEqual(before)
+    const proposal = await f.governance.requestPermissions(
+      actor(f.principalId),
+      {
+        profileId: f.profileId,
+        guardianUserId: f.recipientId,
+        permissions: ['communicate'],
+        expectedVersion: before.authorizationVersion,
+        requestId: randomUUID(),
+      },
+      true,
+    )
+    expect(
+      await rejectionOf(() =>
+        f.governance.respond(
+          actor(f.recipientId),
+          {
+            changeId: proposal.changeId,
+            expectedVersion: proposal.version,
+            decision: 'approve',
+            requestId: randomUUID(),
+          },
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(await governanceGuardian(f.profileId, f.recipientId)).toEqual(before)
+  })
+
+  test.each([
+    'principal',
+    'companion',
   ] as const)('governança bilateral: %s pede e só a outra pessoa confirma a retirada', async (role) => {
     const f = await governanceFixture(),
       requesterId = role === 'principal' ? f.principalId : f.recipientId,
@@ -10763,7 +10873,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         set.status = result.status
         return result.body
       })
-      .use(guardiansRoutes({ service, internalToken }))
+      .use(guardiansRoutes({ service, internalToken, governance: governanceService() }))
       .use(
         guardianManagementRoutes({
           guardians: service,

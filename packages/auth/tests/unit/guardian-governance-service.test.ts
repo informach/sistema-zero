@@ -37,6 +37,7 @@ function fixture() {
     throw new Error('Porta não usada neste cenário.')
   }
   const repository: GuardianGovernanceRepository = {
+    requestPermissions: unused,
     request,
     view: unused,
     respond: unused,

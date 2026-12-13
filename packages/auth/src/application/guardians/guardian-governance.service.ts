@@ -2,6 +2,7 @@ import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import {
   GuardianGovernanceQuerySchema,
   LeaveGuardianshipSchema,
+  RequestGuardianPermissionsSchema,
   RequestGuardianRemovalSchema,
   RespondGuardianRemovalSchema,
   WithdrawGuardianRemovalSchema,
@@ -13,6 +14,14 @@ import { ParentReauthenticationRequiredError } from '../../domain/study-access/e
 
 export class GuardianGovernanceService {
   constructor(private readonly repository: GuardianGovernanceRepository) {}
+
+  requestPermissions(input: VerifiedActor, command: unknown, recentAuthentication: boolean) {
+    const actor = this.writeActor(input, recentAuthentication)
+    const parsed = RequestGuardianPermissionsSchema.parse(command)
+    if (parsed.guardianUserId === actor.userId)
+      throw new ForbiddenError('A mudança precisa da concordância de outro responsável.')
+    return this.repository.requestPermissions(actor, parsed)
+  }
 
   view(input: VerifiedActor, query: unknown) {
     return this.repository.view(this.actor(input), GuardianGovernanceQuerySchema.parse(query))

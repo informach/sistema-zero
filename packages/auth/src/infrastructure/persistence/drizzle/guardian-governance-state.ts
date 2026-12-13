@@ -132,6 +132,7 @@ export function governanceReceipt(row: GuardianChangeRow, now: Date) {
     changeId: row.id,
     profileId: row.profileId,
     kind: row.kind,
+    ...(row.kind === 'permissions' ? { permissions: row.proposedPermissions } : {}),
     requestedByUserId: row.requestedByUserId,
     targetUserId: row.targetUserId,
     state:

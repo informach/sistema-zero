@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { UpdateGuardianPermissionsSchema } from './guardian-management'
 
 /** Cada concordância vem da sessão regular atual; o corpo só seleciona a alteração. */
 export const RequestGuardianRemovalSchema = z.strictObject({
@@ -9,6 +10,11 @@ export const RequestGuardianRemovalSchema = z.strictObject({
   expectedGuardianVersion: VersionSchema,
   requestId: IdentityUuidSchema,
 })
+export const RequestGuardianPermissionsSchema = UpdateGuardianPermissionsSchema.extend({
+  profileId: IdentityUuidSchema,
+  guardianUserId: IdentityUuidSchema,
+})
+export type RequestGuardianPermissions = z.infer<typeof RequestGuardianPermissionsSchema>
 export const RespondGuardianRemovalSchema = z.strictObject({
   changeId: IdentityUuidSchema,
   expectedVersion: VersionSchema,
@@ -34,7 +40,8 @@ export const GuardianGovernanceReceiptSchema = z
   .strictObject({
     changeId: IdentityUuidSchema,
     profileId: IdentityUuidSchema,
-    kind: z.enum(['removal', 'self_leave']),
+    kind: z.enum(['removal', 'self_leave', 'permissions']),
+    permissions: UpdateGuardianPermissionsSchema.shape.permissions.optional(),
     requestedByUserId: IdentityUuidSchema,
     targetUserId: IdentityUuidSchema,
     state: z.enum(['pending', 'approved', 'declined', 'withdrawn', 'expired']),
@@ -45,6 +52,7 @@ export const GuardianGovernanceReceiptSchema = z
     completedAt: InstantSchema.nullable(),
   })
   .refine((receipt) => {
+    if ((receipt.kind === 'permissions') !== (receipt.permissions !== undefined)) return false
     const created = Date.parse(receipt.createdAt)
     if (receipt.completedAt !== null && Date.parse(receipt.completedAt) < created) return false
     if (
