@@ -1,12 +1,89 @@
 # Objetivos por lógica — promoção para produção
 
 Autorizado pela Helena em 12/12/2026. Execução inline, sem subagentes.
-Checkpoint de 13/12, 05:03 UTC: main integrada; publicador aprovado; publicação
-retida pela matriz 3D, com correção adicional de entrada em qualificação.
+Checkpoint de desligamento, pedido pela Helena em 13/12, 05:08 UTC: trabalho
+interrompido após salvar e integrar a candidata. Publicação retida até terminar
+a qualificação; nenhum deploy de produção foi iniciado nesta etapa.
 O SDK imutável de produção foi enviado ao R2 e ao bucket de qualificação,
 sem ativação dos seletores de produção. Exigir ainda recibo próprio do envio
 da distribuição integral de staging antes de selecionar seu catálogo.
 **Nenhum aplicativo ou Worker de produção publicado por esta onda até este checkpoint.**
+
+## Retomada após o desligamento
+
+Não reiniciar o levantamento nem repetir testes já concluídos. Consultar primeiro
+os resultados dos workflows abaixo: eles continuam no GitHub sem este computador.
+O CI de staging pode concluir sua onda automática de aplicativos; conferir seu
+recibo. Isso não publica o Worker nem ativa a política Python nova.
+
+| Fonte ou prova | Estado no desligamento |
+| --- | --- |
+| Main atual | `7615936275d2624e5bcfe1278810a6abf332cab8`; PR350/351 integrados |
+| Candidata do PR352 | `5348e5f0bcad94a41a180f7a0d80d746f1e78c1b`; código enviado nas branches `fix/python-runtime-transfer-20261213` e `fix/runtime-input-frames-20261213` |
+| Código integrado em staging local/remota | `bc87c99e8aa13212f9f4b4669aa454eb39326c82`; o commit de desligamento posterior altera somente este documento |
+| CI integral da candidata | [49069441094](https://github.com/informach/sistema-zero/actions/runs/49069441094), em execução |
+| Plano Railway da candidata | [49069441039](https://github.com/informach/sistema-zero/actions/runs/49069441039), aprovado |
+| Imagem nativa da candidata | [49069436359](https://github.com/informach/sistema-zero/actions/runs/49069436359), em execução |
+| Imagem nativa integral de staging | [49069710075](https://github.com/informach/sistema-zero/actions/runs/49069710075), em execução, origem `bc87c99e8a…` |
+| CI do código de staging | [49069710067](https://github.com/informach/sistema-zero/actions/runs/49069710067), pendente/em execução; consultar também o CI do commit documental mais recente |
+| Regressão de entrada final | [49069278693](https://github.com/informach/sistema-zero/actions/runs/49069278693), 22 testes / 240 expectativas / zero falhas |
+| Mesma regressão em staging | [49069708763](https://github.com/informach/sistema-zero/actions/runs/49069708763), consultar o resultado final |
+| Montagem adaptativa anterior | [49069052621](https://github.com/informach/sistema-zero/actions/runs/49069052621), aprovada: dez corretas, três renomeadas e três de cada controle negativo |
+| Diagnóstico da montagem definitiva | [49069432019](https://github.com/informach/sistema-zero/actions/runs/49069432019), em execução; não substitui a imagem nem a matriz oficial |
+
+Perfis definitivos: produção `e2a6c9fd37ab0ecd6247d5694f232ef7633eace7289a90a9477760159d534bd4`;
+staging `4ba7cd336efdecb932cddbd1622e91982d219fb56458ff8c7896fb5f350c5b8e`.
+Geração somente no GitHub: produção `49069280877`, staging `49069372520`.
+
+Próximos passos obrigatórios:
+
+1. Ler os resultados e os recibos dos runs, sem baixar as imagens para esta máquina.
+   Se falharem, corrigir a causa; não reutilizar matrizes reprovadas ou montagem diagnóstica.
+2. Quando cada imagem passar, executar `objectives-gameplay-diagnostics.yml` nela,
+   `native_image=true`, `qualification=true`: vinte amostras corretas e três por
+   controle, 32 no total. Vincular cada amostra ao ID exato da sua imagem.
+3. Exigir CI integral e plano do PR352, fazer merge commit sem bypass e conferir
+   igualdade de árvore. Confirmar que staging conserva o mesmo código e as outras frentes.
+4. Recriar somente as credenciais operacionais temporárias necessárias pelo CLI,
+   sem imprimir valores. As cópias do GitHub foram removidas para o desligamento;
+   não há publicação Cloudflare em andamento. A chave nova e o backup da antiga
+   continuam cifrados pelo Windows no diretório externo abaixo. A chave de staging
+   deve ser relida das variáveis atuais; o OAuth Cloudflare precisa estar vigente.
+5. Qualificar a main nova num Worker temporário próprio pelo operador canônico,
+   com prova hospedada fria aprovada. As tentativas anteriores falharam; o sucesso
+   diagnóstico aquecido não é aceite. Os dois Workers reprovados e suas quatro
+   aplicações foram removidos com propriedade/versão verificadas.
+6. Só então seguir a sequência de publicação e rotação abaixo: Worker compatível,
+   oito variáveis em cinco consumidores com `skip-deploys`, onda canônica dos seis
+   serviços, ativação BB/hosts e onda Members/Auth; prova hospedada, chave nova
+   primária, remoção da transitória e recusa comprovada da antiga. Rotação ainda
+   não iniciada: não declarar concluída a promoção sem fechá-la.
+7. Em staging usar a imagem integral e o SDK `a0ab…` / manifesto `b874…` / política
+   FB, preservando o restante da plataforma. Conferir envio R2 antes do seletor,
+   Worker, prova hospedada e ativação conjunta de política/hosts. A nova onda
+   Members/Auth deve usar CI completo; não repetir só o job de deploy.
+8. Registrar recibos reais no plano, integrar a ancestralidade final de main em
+   staging sem trocar arquivos mais novos, atualizar staging local e remover os
+   recursos e secrets temporários próprios. Não publicar cursos ou editar progresso.
+
+Estado detalhado e recibos operacionais sem valores de credenciais:
+`D:/sistema-zero-backups/objectives-20261212/production-preparation/state.json`.
+Nesse diretório estão `secure-cli.ps1`, `runtime-ops.ps1`, os planos de variáveis,
+os inventários readonly e os arquivos `.clixml` cifrados. Nunca versionar os
+arquivos de credenciais, imprimir `variable list`, cabeçalhos ou autenticação do Wrangler.
+As evidências baixadas pequenas estão em
+`D:/sz-objectives-production-candidate-20261212/output/production-preflight/`.
+
+Worktrees próprias: candidata em `D:/sz-objectives-production-candidate-20261212`;
+integração em `D:/sz-objectives-stage-transfer-20261213`; plano em
+`D:/sz-objectives-stage-production-sync-20261213`; staging local em
+`C:/Users/tocha/projects/sistema-zero-staging`. A pasta raiz
+`C:/Users/tocha/projects/sistema-zero` contém trabalho de outra frente: não
+resetar, trocar branch ou incluir seus arquivos neste pacote.
+
+Nenhum teste, build, Docker ou navegador pesado deve rodar localmente. Somente
+Git, arquivos exatos e consultas operacionais leves. Não há processo local desta
+frente necessário para os workflows continuarem após desligar.
 
 ## Pacote e continuidade
 
