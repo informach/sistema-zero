@@ -276,7 +276,12 @@ const DELETE_STEPS: Step[] = [
   {
     key: 'adult_course_next_steps',
     table: adultCourseNextSteps,
-    where: (a) => eq(adultCourseNextSteps.accountId, a),
+    where: (a) =>
+      and(
+        eq(adultCourseNextSteps.subjectKind, 'adult_account'),
+        eq(adultCourseNextSteps.subjectId, a),
+        eq(adultCourseNextSteps.accountId, a),
+      ),
   },
   // "Experimentar como adulto": a demonstração é só do adulto (as revisões antes, pela FK).
   {

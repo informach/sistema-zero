@@ -1839,11 +1839,24 @@ export const learningSavedCourses = members.table(
  * O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador, 12/12/2026):
  * a frase curta que a própria conta anota ao parar a aula ou no fim dela, para retomar depois de
  * uma pausa. Só a conta adulta, uma linha por curso; anotar de novo troca a frase. Privada.
+ * A expansão prepara o namespace gerado na mesma linha; a cerca account_only_expand impede
+ * escrever P até a segunda implantação, depois da verificação de todos os escritores.
  */
 export const adultCourseNextSteps = members.table(
   'adult_course_next_steps',
   {
     accountId: uuid('account_id').notNull(),
+    profileId: uuid('profile_id'),
+    profileAuthCreatedAtUTC6: varchar('profile_auth_created_at_utc6', { length: 27 }),
+    subjectKind: text('subject_kind')
+      .$type<LearningSubject['kind']>()
+      .generatedAlwaysAs(
+        sql`case when profile_id is null then 'adult_account' else 'learner_profile' end`,
+      )
+      .notNull(),
+    subjectId: uuid('subject_id')
+      .generatedAlwaysAs(sql`coalesce(profile_id, account_id)`)
+      .notNull(),
     courseId: uuid('course_id')
       .notNull()
       .references(() => courses.id, { onDelete: 'cascade' }),
@@ -1853,7 +1866,17 @@ export const adultCourseNextSteps = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Onda de expansão: preservar o escritor antigo até conferir o deploy de todos os Members.
     primaryKey({ columns: [t.accountId, t.courseId] }),
+    uniqueIndex('adult_course_next_steps_subject_course_uq').on(
+      t.subjectKind,
+      t.subjectId,
+      t.courseId,
+    ),
+    check(
+      'adult_course_next_steps_account_only_expand_ck',
+      sql`${t.profileId} is null and ${t.profileAuthCreatedAtUTC6} is null`,
+    ),
     check('adult_course_next_steps_text_ck', sql`char_length(btrim(${t.text})) between 1 and 280`),
   ],
 )

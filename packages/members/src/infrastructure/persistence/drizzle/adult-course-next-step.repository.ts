@@ -46,7 +46,13 @@ export class DrizzleAdultCourseNextStepRepository implements AdultCourseNextStep
       const [row] = await tx
         .select(columns)
         .from(steps)
-        .where(and(eq(steps.accountId, accountOf(identity)), eq(steps.courseId, courseId)))
+        .where(
+          and(
+            eq(steps.subjectKind, 'adult_account'),
+            eq(steps.subjectId, accountOf(identity)),
+            eq(steps.courseId, courseId),
+          ),
+        )
         .limit(1)
       return row ?? null
     })
@@ -89,7 +95,7 @@ export class DrizzleAdultCourseNextStepRepository implements AdultCourseNextStep
             updatedAt,
           })
           .onConflictDoUpdate({
-            target: [steps.accountId, steps.courseId],
+            target: [steps.subjectKind, steps.subjectId, steps.courseId],
             set: { lessonId, text: value.text, spoken: value.spoken, updatedAt },
           })
           .returning(columns)
@@ -104,7 +110,13 @@ export class DrizzleAdultCourseNextStepRepository implements AdultCourseNextStep
     await withLearningStorageWrite(this.db, context, this.clock, async (tx, identity) => {
       await tx
         .delete(steps)
-        .where(and(eq(steps.accountId, accountOf(identity)), eq(steps.courseId, courseId)))
+        .where(
+          and(
+            eq(steps.subjectKind, 'adult_account'),
+            eq(steps.subjectId, accountOf(identity)),
+            eq(steps.courseId, courseId),
+          ),
+        )
     })
   }
 }

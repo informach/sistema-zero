@@ -52,7 +52,7 @@ jobs:
           }
           assert(readFileSync(path).equals(original))
           JS
-          bun run --cwd packages/members db:generate --name family_review_dependency
+          bun run --cwd packages/members db:generate --name course_next_step_subject_expand
       - name: Gerar os temas da interface integrada
         run: bun run lesson-theme:gen
       - name: Conferir a impressão digital do runtime preservado

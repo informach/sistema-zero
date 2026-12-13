@@ -57,3 +57,10 @@ os valores D existentes e não requerem adoção de linhas em outro namespace.
 
 Este desenho registra a implementação necessária; as duas ondas ainda não
 foram executadas e não constituem aceite de continuidade em staging.
+
+Preparação da primeira onda: schema expandido com namespace gerado e cerca de
+conta, escritor D usando a nova chave e remoções D explicitamente limitadas ao
+namespace da conta. A prova de upgrade prepara uma frase antes da migração,
+confere conteúdo/data UTC6 depois e alterna os escritores antigo/expandido na
+mesma linha; também exige recusa de P durante a expansão. A geração oficial e
+a execução SQL dessa preparação ainda precisam ser verificadas no GitHub.
