@@ -13,11 +13,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5]
+        shard: [1, 2]
+        scenario: [correto, renomeada]
+    env:
+      SCENARIO: ${{ matrix.scenario }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 773bad6eacfe2281801dda23e4a8dcb93e112fc8
+          ref: a13ec29bf0009c7c55940dd00df1f2644331c43a
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -28,8 +31,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49045491622
-          name: studio-runtime-image-773bad6eacfe2281801dda23e4a8dcb93e112fc8
+          run-id: 49065038389
+          name: studio-runtime-image-a13ec29bf0009c7c55940dd00df1f2644331c43a
           path: .cache/studio-runtime-image
       - name: Conferir a imagem e adicionar somente rastreamento ao caso sintético
         run: |
@@ -63,20 +66,20 @@ jobs:
           runner=runner.replace(before,`        'run',\n        '--mount',\n        ${JSON.stringify(`type=bind,src=${path},dst=/opt/sz-runtime/check-approach-3d.mjs,readonly`)},\n        '--rm',`)
           writeFileSync(test,runner)
           JS
-      - name: Coletar quatro tentativas por executor sem alterar orçamento, regras ou posições do personagem
+      - name: Coletar três tentativas por executor sem alterar orçamento, regras ou posições do personagem
         run: |
           set -euo pipefail
           export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/studio-runtime-image/image-id.txt)"
           export STUDIO_COMPARE_BASELINE=off
           failure=0
-          for attempt in 1 2 3 4; do
+          for attempt in 1 2 3; do
             mkdir -p "output/contact-navigation/$attempt"
             set +e
-            bun --no-env-file packages/studio-runtime/tests/jardim-performance-image.ts correto 1 > "output/contact-navigation/$attempt/run.log" 2>&1
+            bun --no-env-file packages/studio-runtime/tests/jardim-performance-image.ts "$SCENARIO" 1 > "output/contact-navigation/$attempt/run.log" 2>&1
             status=$?
             set -e
             printf '{"diagnosticOverlay":true,"qualification":false,"attempt":%s,"exit":%s}\n' "$attempt" "$status" > "output/contact-navigation/$attempt/receipt.json"
-            cp .cache/jardim-check-3d-correto/navigation-*.json "output/contact-navigation/$attempt/"
+            cp .cache/jardim-check-3d-"$SCENARIO"/navigation-*.json "output/contact-navigation/$attempt/"
             cp .cache/runtime-performance/*execution.json "output/contact-navigation/$attempt/"
             if [ "$status" -ne 0 ]; then failure=1; fi
           done
@@ -84,7 +87,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: contact-navigation-diagnostics-${{ github.run_id }}-${{ matrix.shard }}
+          name: contact-navigation-diagnostics-${{ github.run_id }}-${{ matrix.scenario }}-${{ matrix.shard }}
           path: output/contact-navigation
           if-no-files-found: error
           retention-days: 14
