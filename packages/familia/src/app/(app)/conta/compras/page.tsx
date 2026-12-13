@@ -1,5 +1,7 @@
 import { PendingPurchases } from '@sistemazero/member-shell/components/commerce/pending-purchases'
+import { resolveProfileAllowance } from '@sistemazero/member-shell/lib/profile-allowance'
 import { Suspense } from 'react'
+import { parentDirectoryGroups } from '@/app/(app)/minha-familia/parent-directory-presentation'
 import { PageBand, PageBody } from '@/components/community/page'
 import { CourseCreditsSection } from '@/components/familia/account/course-credits-section'
 import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
@@ -9,8 +11,11 @@ import {
   ChildrenSchoolAccessAfterRead,
   SchoolIfSomethingChangesAfterRead,
 } from '@/components/familia/school/children-school-access'
+import { canViewParentArea } from '@/lib/parent-view-session'
+import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { readChildrenSchoolAccessReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
+import { shell } from '@/server/shell-context'
 import { PurchasesClient, SubscriptionsSection } from './purchases-client'
 
 export const dynamic = 'force-dynamic'
@@ -27,6 +32,8 @@ export default async function PurchasesPage() {
   // leitura começa aqui e NÃO é esperada: as duas seções a esperam dentro do Suspense, e a assinatura
   // e as compras aparecem antes. Sem filho com a vaga lida, nada da escola aparece.
   const schoolAccess = readChildrenSchoolAccessReadonly(session).catch(() => null)
+  // Realizador (12/12/2026): "Crianças no plano" (quantas a família usa e o teto do plano).
+  const criancas = await criancasNoPlano(session).catch(() => null)
   return (
     <>
       <PageBand
@@ -36,7 +43,7 @@ export default async function PurchasesPage() {
       >
         {/* A assinatura no palco, o histórico na bancada (Estúdio à noite). */}
         <div className="mt-6">
-          <SubscriptionsSection />
+          <SubscriptionsSection criancas={criancas} />
         </div>
       </PageBand>
       <PageBody className="gap-10">
@@ -56,4 +63,24 @@ export default async function PurchasesPage() {
       </PageBody>
     </>
   )
+}
+
+async function criancasNoPlano(
+  session: Awaited<ReturnType<typeof getSession>>,
+): Promise<{ usadas: number; limite: number | null } | null> {
+  if (!session || !canViewParentArea(session)) return null
+  const [directory, allowanceRes] = await Promise.all([
+    readParentLearnerDirectory(),
+    shell.members?.getProfileAllowanceReadonly().catch(() => null) ?? null,
+  ])
+  if (directory.kind !== 'ok' || !allowanceRes) return null
+  const { legacy, guarded } = parentDirectoryGroups(directory.value)
+  const allowance = resolveProfileAllowance({
+    status: allowanceRes.status,
+    maxProfiles: allowanceRes.body?.maxProfiles,
+  })
+  const usadas = legacy.length + guarded.length
+  if (allowance.kind === 'limited') return { usadas, limite: allowance.maxProfiles }
+  if (allowance.kind === 'none') return { usadas, limite: 0 }
+  return { usadas, limite: null }
 }

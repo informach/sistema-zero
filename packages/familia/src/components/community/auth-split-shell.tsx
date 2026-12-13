@@ -5,16 +5,16 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 /**
- * A moldura das páginas de entrada ("Estúdio à noite", 25/10/2026): o PALCO à esquerda, com a logo
- * escura e o painel de cada página (`aside`), e a bancada clara à direita, com o formulário numa
- * folha branca. O palco só aparece a partir de 1024 px: no celular a logo clara fica acima da folha.
- * Sem `aside`, a folha fica sozinha e centrada.
+ * A moldura das páginas de entrada (redesenho pelo perfil Realizador, 12/12/2026): o formulário à
+ * esquerda, numa folha branca, e à direita a coluna clara com o painel de cada página (`aside`). A
+ * coluna só aparece a partir de 1024 px: no celular a logo fica acima da folha. Sem `aside`, a
+ * folha fica sozinha e centrada.
  */
 export function AuthSplitShell({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
     <main className="flex min-h-screen bg-background">
       {aside ? (
-        <aside className="sz-palco hidden min-w-0 flex-[0_1_52%] flex-col gap-12 px-14 py-12 lg:flex xl:px-16">
+        <aside className="sz-palco order-2 hidden min-w-0 flex-[0_0_35rem] flex-col gap-12 border-border border-l bg-(--sz-familia-page-alt) px-14 py-12 lg:flex xl:px-16">
           <Link
             href="/login"
             aria-label="Sistema Zero Família: ir para Entrar"
@@ -22,7 +22,7 @@ export function AuthSplitShell({ children, aside }: { children: ReactNode; aside
           >
             <SystemLogo
               system="familia"
-              surface="escuro"
+              surface="claro"
               priority
               className="w-[13rem] max-w-full"
             />
@@ -61,8 +61,8 @@ export interface AuthAsideItem {
   text: ReactNode
 }
 
-/** As cores dos números do painel, na ordem: o amarelo, o rosa e o menta do palco. */
-const NUMBER_TONES = ['text-(--cta)', 'text-(--rosa)', 'text-(--menta)'] as const
+/** A cor dos números do painel: a da ação, sóbria como o Realizador. */
+const NUMBER_TONES = ['text-(--acao-texto)', 'text-(--acao-texto)', 'text-(--acao-texto)'] as const
 
 /** O conteúdo do palco: um sobretítulo em pixel, o título grande, a frase e até três itens. */
 export function AuthAside({
@@ -104,7 +104,7 @@ export function AuthAside({
                 {Icon ? <Icon className="size-6" /> : i + 1}
               </span>
               <span className="pt-1.5 text-(--texto-claro-2)">
-                {item.title ? <strong className="text-white">{item.title} </strong> : null}
+                {item.title ? <strong className="text-foreground">{item.title} </strong> : null}
                 {item.text}
               </span>
             </li>

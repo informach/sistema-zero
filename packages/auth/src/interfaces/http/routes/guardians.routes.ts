@@ -26,98 +26,126 @@ export function guardiansRoutes(deps: {
 }) {
   const parentSession = (headers: Record<string, string | undefined>) =>
     resolveParentGatewaySession(headers, deps)
-  return new Elysia()
-    .post(
-      '/auth/families/initial',
-      async ({ headers, body, set }) => {
-        set.headers['cache-control'] = 'private, no-store'
-        const expiration = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
-        if (!expiration.success) throw new UnauthorizedError('Entre novamente na sua conta.')
-        const { actor } = await parentSession(headers)
-        if (resolveGatewayGuardianSession(headers)?.carrier !== 'regular')
-          throw new ForbiddenError('Use a sessão regular própria do Família.')
-        const result = await deps.service.prepareInitialFamily(
-          actor,
-          body.requestId,
-          expiration.data,
-        )
-        set.status = result.outcome === 'created' ? 201 : 200
-        return result
-      },
-      {
-        body: t.Object({ requestId: id }),
-        response: {
-          200: t.Object({ requestId: id, outcome: t.Literal('existing'), family: familyView }),
-          201: t.Object({ requestId: id, outcome: t.Literal('created'), family: familyView }),
+  return (
+    new Elysia()
+      .post(
+        '/auth/families/initial',
+        async ({ headers, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const expiration = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
+          if (!expiration.success) throw new UnauthorizedError('Entre novamente na sua conta.')
+          const { actor } = await parentSession(headers)
+          if (resolveGatewayGuardianSession(headers)?.carrier !== 'regular')
+            throw new ForbiddenError('Use a sessão regular própria do Família.')
+          const result = await deps.service.prepareInitialFamily(
+            actor,
+            body.requestId,
+            expiration.data,
+          )
+          set.status = result.outcome === 'created' ? 201 : 200
+          return result
         },
-      },
-    )
-    .get(
-      '/auth/families',
-      async ({ headers, query, set }) => {
-        set.headers['cache-control'] = 'private, no-store'
-        const { actor } = await parentSession(headers)
-        const page = await deps.service.listFamilies(actor, {
-          limit: query.limit ?? 25,
-          after: query.after ?? null,
-        })
-        return { families: [...page.families], nextCursor: page.nextCursor }
-      },
-      {
-        query: t.Object({
-          limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100, multipleOf: 1 })),
-          after: t.Optional(id),
-        }),
-        response: {
-          200: t.Object({
-            families: t.Array(familyView, { maxItems: 100 }),
-            nextCursor: t.Union([id, t.Null()]),
+        {
+          body: t.Object({ requestId: id }),
+          response: {
+            200: t.Object({ requestId: id, outcome: t.Literal('existing'), family: familyView }),
+            201: t.Object({ requestId: id, outcome: t.Literal('created'), family: familyView }),
+          },
+        },
+      )
+      .get(
+        '/auth/families',
+        async ({ headers, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const { actor } = await parentSession(headers)
+          const page = await deps.service.listFamilies(actor, {
+            limit: query.limit ?? 25,
+            after: query.after ?? null,
+          })
+          return { families: [...page.families], nextCursor: page.nextCursor }
+        },
+        {
+          query: t.Object({
+            limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100, multipleOf: 1 })),
+            after: t.Optional(id),
+          }),
+          response: {
+            200: t.Object({
+              families: t.Array(familyView, { maxItems: 100 }),
+              nextCursor: t.Union([id, t.Null()]),
+            }),
+          },
+        },
+      )
+      .get(
+        '/auth/parents/guarded-profiles',
+        async ({ headers, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const { actor } = await parentSession(headers)
+          return deps.service.listGuardedProfiles(actor, {
+            limit: query.limit ?? 25,
+            after: query.after ?? null,
+          })
+        },
+        {
+          query: t.Object({
+            limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100, multipleOf: 1 })),
+            after: t.Optional(id),
           }),
         },
-      },
-    )
-    .get(
-      '/auth/parents/guarded-profiles',
-      async ({ headers, query, set }) => {
-        set.headers['cache-control'] = 'private, no-store'
-        const { actor } = await parentSession(headers)
-        return deps.service.listGuardedProfiles(actor, {
-          limit: query.limit ?? 25,
-          after: query.after ?? null,
-        })
-      },
-      {
-        query: t.Object({
-          limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100, multipleOf: 1 })),
-          after: t.Optional(id),
-        }),
-      },
-    )
-    .post(
-      '/auth/families',
-      async ({ headers, body, set }) => {
-        set.headers['cache-control'] = 'private, no-store'
-        const { actor } = await parentSession(headers)
-        const result = await deps.service.createFamily(actor, body.requestId)
-        set.status = 201
-        return result
-      },
-      { body: t.Object({ requestId: id }), response: { 201: t.Object({ family: familyView }) } },
-    )
-    .delete(
-      '/auth/profiles/:id/guardians/:guardianUserId',
-      async ({ headers, set }) => {
-        set.headers['cache-control'] = 'private, no-store'
-        const { recentAuthentication } = await parentSession(headers)
-        if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
-        throw new GuardianAgreementRequiredError()
-      },
-      {
-        params: t.Object({ id, guardianUserId: id }),
-        body: t.Object({
-          expectedVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
-          requestId: id,
-        }),
-      },
-    )
+      )
+      .post(
+        '/auth/families',
+        async ({ headers, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const { actor } = await parentSession(headers)
+          const result = await deps.service.createFamily(actor, body.requestId)
+          set.status = 201
+          return result
+        },
+        { body: t.Object({ requestId: id }), response: { 201: t.Object({ family: familyView }) } },
+      )
+      .delete(
+        '/auth/profiles/:id/guardians/:guardianUserId',
+        async ({ headers, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const { recentAuthentication } = await parentSession(headers)
+          if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
+          throw new GuardianAgreementRequiredError()
+        },
+        {
+          params: t.Object({ id, guardianUserId: id }),
+          body: t.Object({
+            expectedVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
+            requestId: id,
+          }),
+        },
+      )
+      // F11 (Realizador, 12/12/2026): mudar o que quem acompanha pode fazer, sem encerrar o vínculo.
+      .patch(
+        '/auth/profiles/:id/guardians/:guardianUserId',
+        async ({ headers, body, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const { actor, recentAuthentication } = await parentSession(headers)
+          return deps.service.updateCompanionPermissions(
+            actor,
+            { profileId: params.id, guardianUserId: params.guardianUserId, ...body },
+            recentAuthentication,
+          )
+        },
+        {
+          params: t.Object({ id, guardianUserId: id }),
+          body: t.Object({
+            permissions: t.Array(t.String({ maxLength: 40 }), { minItems: 1, maxItems: 4 }),
+            expectedVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
+            requestId: id,
+          }),
+          response: {
+            200: t.Object({
+              authorizationVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
+            }),
+          },
+        },
+      )
+  )
 }

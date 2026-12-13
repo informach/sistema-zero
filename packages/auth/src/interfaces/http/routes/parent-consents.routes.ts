@@ -24,7 +24,10 @@ type ConsentHttpActor =
  * O suporte (impersonação sem contexto Kids) só lê, recusa ou retira: nunca autoriza.
  */
 export function parentConsentsRoutes(deps: {
-  service: Pick<ConsentService, 'review' | 'record' | 'reviewAsSupport' | 'recordAsSupport'>
+  service: Pick<
+    ConsentService,
+    'review' | 'record' | 'reviewAsSupport' | 'recordAsSupport' | 'changes'
+  >
   internalToken: string | undefined
 }) {
   const id = t.String({ pattern: IDENTITY_UUID_PATTERN })
@@ -60,74 +63,91 @@ export function parentConsentsRoutes(deps: {
     if (!user.success || !session.success) throw new UnauthorizedError('Sessão inválida.')
     return { kind: 'parent', userId: user.data, sessionId: session.data }
   }
-  return new Elysia()
-    .get(
-      '/auth/profiles/:id/consents/review',
-      async ({ params, query, headers, set }) => {
-        set.headers['cache-control'] = 'private, no-store'
-        const author = actor(headers)
-        // O discriminante e seu ID nunca têm valores implícitos.
-        if ((query.contextKind === 'platform') !== (query.contextId === undefined))
-          throw new ValidationError('Selecione a aplicação correta da autorização.')
-        const selection = ConsentSelectionSchema.parse({
-          profileId: params.id,
-          purpose: query.purpose,
-          context:
-            query.contextKind === 'platform'
-              ? { kind: 'platform' }
-              : query.contextKind === 'workshop_session'
-                ? { kind: 'workshop_session', sessionId: query.contextId }
-                : { kind: 'institution', institutionId: query.contextId },
-        })
-        return author.kind === 'support'
-          ? deps.service.reviewAsSupport(
-              { userId: author.userId, impersonatorUserId: author.impersonatorUserId },
-              selection,
-            )
-          : deps.service.review({ userId: author.userId, sessionId: author.sessionId }, selection)
-      },
-      {
-        params: t.Object({ id }),
-        query: t.Object(
-          {
-            purpose,
-            contextKind: t.Union(CONSENT_CONTEXT_KINDS.map((value) => t.Literal(value))),
-            contextId: t.Optional(id),
-          },
-          { additionalProperties: false },
-        ),
-      },
-    )
-    .post(
-      '/auth/profiles/:id/consents',
-      async ({ params, body, headers, set }) => {
-        set.headers['cache-control'] = 'private, no-store'
-        const author = actor(headers)
-        const command = { ...body, profileId: params.id }
-        const result =
-          author.kind === 'support'
-            ? await deps.service.recordAsSupport(
+  return (
+    new Elysia()
+      // Realizador (12/12/2026): o "Precisa de você" do Família lista o que mudou de versão.
+      .get(
+        '/auth/profiles/:id/consents/changes',
+        async ({ params, headers, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const author = actor(headers)
+          if (author.kind !== 'parent')
+            throw new ForbiddenError('Use a sessão do responsável na área dos pais.')
+          return deps.service.changes(
+            { userId: author.userId, sessionId: author.sessionId },
+            params.id,
+          )
+        },
+        { params: t.Object({ id }) },
+      )
+      .get(
+        '/auth/profiles/:id/consents/review',
+        async ({ params, query, headers, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const author = actor(headers)
+          // O discriminante e seu ID nunca têm valores implícitos.
+          if ((query.contextKind === 'platform') !== (query.contextId === undefined))
+            throw new ValidationError('Selecione a aplicação correta da autorização.')
+          const selection = ConsentSelectionSchema.parse({
+            profileId: params.id,
+            purpose: query.purpose,
+            context:
+              query.contextKind === 'platform'
+                ? { kind: 'platform' }
+                : query.contextKind === 'workshop_session'
+                  ? { kind: 'workshop_session', sessionId: query.contextId }
+                  : { kind: 'institution', institutionId: query.contextId },
+          })
+          return author.kind === 'support'
+            ? deps.service.reviewAsSupport(
                 { userId: author.userId, impersonatorUserId: author.impersonatorUserId },
-                command,
+                selection,
               )
-            : await deps.service.record(
-                { userId: author.userId, sessionId: author.sessionId },
-                command,
-              )
-        set.status = 201
-        return result
-      },
-      {
-        params: t.Object({ id }),
-        body: z.strictObject({
-          requestId: commandFields.requestId,
-          purpose: commandFields.purpose,
-          context: commandFields.context,
-          decision: commandFields.decision,
-          expectedSequence: commandFields.expectedSequence,
-          replacesDecisionId: commandFields.replacesDecisionId,
-          policyId: commandFields.policyId,
-        }),
-      },
-    )
+            : deps.service.review({ userId: author.userId, sessionId: author.sessionId }, selection)
+        },
+        {
+          params: t.Object({ id }),
+          query: t.Object(
+            {
+              purpose,
+              contextKind: t.Union(CONSENT_CONTEXT_KINDS.map((value) => t.Literal(value))),
+              contextId: t.Optional(id),
+            },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .post(
+        '/auth/profiles/:id/consents',
+        async ({ params, body, headers, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const author = actor(headers)
+          const command = { ...body, profileId: params.id }
+          const result =
+            author.kind === 'support'
+              ? await deps.service.recordAsSupport(
+                  { userId: author.userId, impersonatorUserId: author.impersonatorUserId },
+                  command,
+                )
+              : await deps.service.record(
+                  { userId: author.userId, sessionId: author.sessionId },
+                  command,
+                )
+          set.status = 201
+          return result
+        },
+        {
+          params: t.Object({ id }),
+          body: z.strictObject({
+            requestId: commandFields.requestId,
+            purpose: commandFields.purpose,
+            context: commandFields.context,
+            decision: commandFields.decision,
+            expectedSequence: commandFields.expectedSequence,
+            replacesDecisionId: commandFields.replacesDecisionId,
+            policyId: commandFields.policyId,
+          }),
+        },
+      )
+  )
 }

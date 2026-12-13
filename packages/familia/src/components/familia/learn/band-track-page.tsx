@@ -90,8 +90,8 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
         title={track.name}
         lead={
           track.objective
-            ? `${track.objective} Siga a sequência sugerida ou comece pelo curso que interessa.`
-            : 'Siga a sequência sugerida ou comece pelo curso que interessa.'
+            ? `${track.objective} Sugerida, não obrigatória. Pule o que você já sabe.`
+            : 'Sugerida, não obrigatória. Pule o que você já sabe.'
         }
         actions={
           track.ageBand === 'realizador' ? (

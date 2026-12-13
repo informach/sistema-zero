@@ -37,13 +37,13 @@ function ParentCoursesCard() {
         <BookOpen className="size-4" aria-hidden="true" /> Para você
       </span>
       <h2 id="parent-courses" className="sz-display text-[1.375rem] leading-tight">
-        Cursos para pais
+        Cursos para você
       </h2>
       <p className="text-muted-foreground text-sm">
         Como ajudar sem fazer pelos seus filhos e como transformar o que eles criam em conversa.
       </p>
       <Link href={PARENT_COURSES_HREF} className={SECONDARY_ACTION}>
-        Abrir os cursos para pais
+        Abrir os cursos para você
       </Link>
     </section>
   )

@@ -2,6 +2,7 @@ import type {
   ConsentDecision,
   ConsentSelection,
   CurrentConsentState,
+  ParentConsentChanges,
   ParentConsentReview,
   RecordConsentCommand,
 } from '@sistemazero/core/consents'
@@ -36,6 +37,8 @@ export interface ConsentRepository {
     command: RecordConsentCommand,
   ): Promise<ConsentDecision>
   current(selection: ConsentSelection): Promise<CurrentConsentState>
+  /** As autorizações que mudaram depois que esta pessoa permitiu (Realizador, 12/12/2026). */
+  changes(actor: ParentProfileActor, profileId: string): Promise<ParentConsentChanges>
 }
 
 export type { CurrentConsentState } from '@sistemazero/core/consents'

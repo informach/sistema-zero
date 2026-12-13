@@ -37,6 +37,7 @@ function document(row: typeof consentPolicies.$inferSelect) {
   return ConsentPolicyDocumentSchema.parse({
     policy: consentPolicyView(row),
     textBody: row.textBody,
+    changeSummary: row.changeSummary ?? null,
     createdBy: row.createdBy,
     createdAt: row.createdAt.toISOString(),
     publication:
@@ -126,7 +127,8 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
           existing.authorKind !== (command.authorKind ?? 'guardian') ||
           existing.policyVersion !== command.policyVersion ||
           existing.textVersion !== command.textVersion ||
-          existing.textBody !== command.textBody
+          existing.textBody !== command.textBody ||
+          (existing.changeSummary ?? null) !== command.changeSummary
         )
           throw new ConsentPolicyCommandError('CONSENT_POLICY_DRAFT_CONFLICT')
         return document(existing)
@@ -156,6 +158,7 @@ export class DrizzleConsentPolicyRepository implements ConsentPolicyRepository {
           policyVersion: command.policyVersion,
           textVersion: command.textVersion,
           textBody: command.textBody,
+          changeSummary: command.changeSummary,
           textSha256: sha256Hex(command.textBody),
           state: 'draft',
           createdBy: actor,

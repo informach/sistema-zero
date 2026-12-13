@@ -116,7 +116,7 @@ export function ToolNotice({
             {name}
           </span>
           {locked ? (
-            <span className="absolute top-4 right-4 inline-flex size-14 items-center justify-center rounded-2xl bg-(--escuro)/80 text-(--texto-claro)">
+            <span className="absolute top-4 right-4 inline-flex size-14 items-center justify-center rounded-2xl bg-black/45 text-white">
               <Lock className="size-7" />
             </span>
           ) : null}

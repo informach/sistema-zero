@@ -7,9 +7,11 @@ import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
 import { redirect } from 'next/navigation'
 import { CommunityFrame } from '@/components/community/community-frame'
 import { AdultGamificationProvider } from '@/components/community/gamification-provider'
+import { PreferenciasDeUsoNoHtml } from '@/components/familia/account/como-prefiro-usar'
 import { BandNamesProvider } from '@/components/familia/band-names-provider'
 import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
+import { familyHasChildren } from '@/server/family-children'
 import { getAvatarReadonly } from '@/server/members'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
@@ -31,7 +33,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const documentScope = parent
     ? { accountId: parent.userId, sessionId: parent.sessionId, profileId: null }
     : null
-  const [avatar, gamification, acessoJogo, identity, bandCatalog] = await Promise.all([
+  const [avatar, gamification, acessoJogo, identity, bandCatalog, temCrianca] = await Promise.all([
     getAvatarReadonly().catch(() => null),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
     shell.gateway
@@ -42,6 +44,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     ownAccount ? readPublicIdentityReadonly() : null,
     // As faixas como a autoria editou (nome, cor, ferramentas): as telas dos filhos e do Aprender.
     shell.members.ageBandsReadonly().catch(() => null),
+    // Com ou sem perfil de criança: o menu mostra Minha família só para quem tem filho.
+    familyHasChildren(session).catch(() => true),
   ])
   if (identity && identity.nickname === null) redirect('/boas-vindas')
   const acesso = AcessoSchema.safeParse(acessoJogo?.status === 200 ? acessoJogo.body : null)
@@ -57,12 +61,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <CommunityFrame
         user={user}
         arquipelagoLiberado={acesso.success && acesso.data.liberado}
+        temCrianca={temCrianca}
         banner={
           session.act ? (
             <ImpersonationBanner
               studentName={`${session.firstName} ${session.lastName}`.trim() || session.email}
               actorName={actorLabel(session.act)}
               mode={session.act.mode}
+              readonlyNote="Nada muda na conta sem a pessoa."
             />
           ) : null
         }
@@ -72,6 +78,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {parent ? <meta name="sz-session" content={parent.sessionId} /> : null}
         {/* Outra aba entregou este aparelho à criança: esta sai da área adulta na hora. */}
         <FamilyLockListener />
+        {/* "Como prefiro usar" (Realizador): a letra maior e o menos movimento da conta. */}
+        {ownAccount ? <PreferenciasDeUsoNoHtml viewerId={session.id} /> : null}
         <PintaAccountSession audience="adult" session={session}>
           <BandNamesProvider catalog={bandCatalog}>{children}</BandNamesProvider>
         </PintaAccountSession>

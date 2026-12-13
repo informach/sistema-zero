@@ -1,5 +1,5 @@
 import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
-import { CalendarDays, House, MessageCircle, UserPlus, Users } from 'lucide-react'
+import { CalendarDays, Handshake, House, MessageCircle, UserPlus, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
 import { cn } from '@/lib/cn'
@@ -11,6 +11,7 @@ const ICONS: Partial<Record<ParentSectionId, typeof Users>> = {
   familia: Users,
   recados: MessageCircle,
   oficinas: CalendarDays,
+  duplas: Handshake,
 }
 
 /**
@@ -42,13 +43,13 @@ export function ParentShell({
   children: ReactNode
 }) {
   const sections = [
-    ...PARENT_SECTIONS.slice(0, 2),
+    ...PARENT_SECTIONS.slice(0, 1),
     {
       id: 'responsaveis' as const,
       label: 'Responsáveis',
       href: `${FAMILIA_ROUTES.minhaFamilia}/responsaveis`,
     },
-    ...PARENT_SECTIONS.slice(2),
+    ...PARENT_SECTIONS.slice(1),
   ]
   return (
     <div className="sz-page flex flex-col gap-8 pt-6 pb-16 md:pt-8">

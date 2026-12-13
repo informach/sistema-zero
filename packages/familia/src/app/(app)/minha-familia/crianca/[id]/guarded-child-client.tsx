@@ -8,6 +8,7 @@ import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { ParentDashboardRead } from '@sistemazero/member-shell/server/parent-dashboard'
 import {
   ArrowLeft,
+  FileCheck,
   Monitor,
   Pencil,
   School,
@@ -25,7 +26,7 @@ import { SchoolTabletsRow } from '@/components/familia/school/school-tablets-row
 import { mainEnrollment } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
 import { ArquipelagoDoFilho } from '../../_components/arquipelago-do-filho'
-import { ChildLimits } from '../../_components/child-limits'
+import { ChildAuthorizations, ChildLimits } from '../../_components/child-limits'
 import { GuardedChildProgress } from '../../_components/guarded-child-progress'
 import { LearnerRemovalCard } from '../../_components/learner-removal'
 import { SECONDARY_ACTION } from '../../_components/parent-actions'
@@ -64,7 +65,12 @@ export function GuardedChildClient({
     ...(readsProgress ? [{ id: 'progresso' as const, label: 'Progresso', icon: Sparkles }] : []),
     ...(school ? [{ id: 'escola' as const, label: 'Escola', icon: School }] : []),
     ...(organizes ? [{ id: 'aparelhos' as const, label: 'Aparelhos', icon: Monitor }] : []),
-    ...(managesConsents ? [{ id: 'limites' as const, label: 'Limites', icon: ShieldCheck }] : []),
+    ...(managesConsents
+      ? [
+          { id: 'limites' as const, label: 'Limites', icon: ShieldCheck },
+          { id: 'autorizacoes' as const, label: 'Autorizações', icon: FileCheck },
+        ]
+      : []),
     // O que a criança fez no Arquipélago (o mesmo da página do formato antigo), para quem acompanha.
     ...(readsProgress ? [{ id: 'jogo' as const, label: 'No jogo', icon: TreePalm }] : []),
     { id: 'perfil', label: 'Perfil', icon: editsDetails ? Pencil : UserRound },
@@ -200,6 +206,9 @@ export function GuardedChildClient({
               readUsage={readsProgress}
               multiplayerControls={multiplayerControls}
             />
+          ) : null}
+          {item.id === 'autorizacoes' && tab === 'autorizacoes' ? (
+            <ChildAuthorizations profileId={profile.profileId} name={profile.label} />
           ) : null}
           {item.id === 'jogo' && tab === 'jogo' ? (
             <ArquipelagoDoFilho perfilId={profile.profileId} nome={profile.label} />

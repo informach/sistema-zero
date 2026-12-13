@@ -148,7 +148,10 @@ export function WorkshopOffers() {
               </p>
             ) : (
               <div className="flex flex-wrap gap-3">
-                <Link className="sz-btn" href={ingressoDeOficinaHref(offer.cohortId)}>
+                <Link
+                  className="sz-btn"
+                  href={ingressoDeOficinaHref(offer.cohortId, offer.ageBand)}
+                >
                   Comprar o ingresso
                 </Link>
                 {offer.groupOccurrencePriceCents && offer.empty ? (

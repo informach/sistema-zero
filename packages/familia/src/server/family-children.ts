@@ -39,3 +39,17 @@ export async function readFamilyChildren(
     photoUrl: found[child.id]?.photoUrl ?? child.avatarUrl,
   }))
 }
+
+/**
+ * O Família tem duas experiências (redesenho pelo perfil Realizador, 12/12/2026): com perfil de
+ * criança, as telas mostram as coisas do filho; sem perfil, tudo é da pessoa e Minha família some.
+ * Quando o diretório não responde, a resposta é `true`: esconder a área de quem tem filho por uma
+ * falha de leitura seria pior do que mostrar o menu a mais.
+ */
+export async function familyHasChildren(session: SessionUser | null): Promise<boolean> {
+  if (!session || !canViewParentArea(session)) return false
+  const directory = await readParentLearnerDirectory().catch(() => null)
+  if (directory?.kind !== 'ok') return true
+  const { legacy, guarded } = parentDirectoryGroups(directory.value)
+  return legacy.length + guarded.length > 0
+}

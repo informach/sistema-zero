@@ -21,7 +21,7 @@ function isLiveRoomPath(pathname: string): boolean {
 }
 
 /**
- * A moldura do app (o "Estúdio à noite", 25/10/2026). Páginas da comunidade: menu lateral escuro
+ * A moldura do app (redesenho pelo perfil Realizador, 12/12/2026). Páginas: menu lateral claro
  * do `lg` para cima; abaixo dele, a barra do topo e as abas fixas embaixo (o `<main>` reserva a
  * altura delas). Na AULA, o menu lateral começa recolhido, como no Kids. A SALA AO
  * VIVO é a aula com a barra compacta do topo em toda largura: ela tem a própria barra fixa
@@ -32,11 +32,14 @@ export function CommunityFrame({
   user,
   banner,
   arquipelagoLiberado = false,
+  temCrianca = true,
   children,
 }: {
   user: SessionUserWithAvatar
   banner: ReactNode
   arquipelagoLiberado?: boolean
+  /** Sem perfil de criança, o Família é todo da pessoa: Minha família some do menu e das abas. */
+  temCrianca?: boolean
   children: ReactNode
 }) {
   const pathname = usePathname() ?? ''
@@ -111,13 +114,14 @@ export function CommunityFrame({
             collapsed={menuCollapsed}
             lesson={lesson}
             arquipelagoLiberado={arquipelagoLiberado}
+            temCrianca={temCrianca}
           />
           {main}
         </div>
       ) : (
         main
       )}
-      {app ? <CommunityTabs lesson={lesson} /> : null}
+      {app ? <CommunityTabs lesson={lesson} temCrianca={temCrianca} /> : null}
       {focus ? (
         // O menu só existe do `lg` para cima, e a alça também (por CSS: medir a janela no
         // primeiro quadro desencontraria o HTML do servidor). Irmã do menu, não mora no cabeçalho:

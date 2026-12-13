@@ -1,7 +1,8 @@
 import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
 import { Check, LayoutDashboard, Trophy } from 'lucide-react'
 import { challengeMonthName } from '@/components/community/community/challenge-month'
-import { BackLink, PageBand, PageBody } from '@/components/community/page'
+import { PageBand, PageBody } from '@/components/community/page'
+import { ComunidadeTabs } from '@/components/familia/comunidade-tabs'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { shell } from '@/server/shell-context'
 
@@ -56,9 +57,9 @@ export default async function AdultChallengesPage() {
     access.body?.access?.['adult-clube-dos-criadores'] === true
   return (
     <>
-      <section className="sz-band border-(--cta) border-t-[6px]">
+      <section className="sz-band">
         <div className="sz-page flex flex-col gap-4 pt-7 pb-10">
-          <BackLink href="/comunidade/mural" label="Mural dos Criadores" />
+          <ComunidadeTabs current="tema" />
           <div className="flex flex-wrap items-center gap-3">
             <span className="sz-kicker">{month ? `Tema de ${month}` : 'Tema do mês'}</span>
             {entered ? (
@@ -72,6 +73,10 @@ export default async function AdultChallengesPage() {
           </div>
           <h1 className="sz-h1 max-w-4xl">{theme.title}</h1>
           <p className="sz-lead m-0 max-w-3xl">{theme.description}</p>
+          {/* Realizador (12/12/2026; guia: não exigir exposição pública nem competição). */}
+          <p className="m-0 text-muted-foreground text-sm">
+            Participar não é obrigatório. Dá para criar só para você e decidir depois se mostra.
+          </p>
           <div className="mt-1 flex flex-wrap gap-3">
             {canParticipate ? (
               <Link href="/estudio" prefetch={false} className="sz-btn">

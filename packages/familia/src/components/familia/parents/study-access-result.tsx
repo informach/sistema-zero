@@ -60,11 +60,34 @@ export function AccessCodeResult({
       </h3>
       {!expired ? (
         <>
+          {/* Realizador (12/12/2026): uma caixa por letra, fácil de ditar. O campo de texto fica
+              para copiar e para o leitor de tela (os testes e o e2e do Kids leem por ele). */}
+          <div aria-hidden="true" className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {[...code].map((char, index) =>
+              char === '-' ? (
+                <span
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da letra.
+                  key={`hifen-${index}`}
+                  className="mx-0.5 font-extrabold text-2xl"
+                >
+                  –
+                </span>
+              ) : (
+                <span
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da letra.
+                  key={`letra-${index}`}
+                  className="grid h-14 w-10 place-items-center rounded-[0.6rem] bg-white font-extrabold font-mono text-(--sz-community-ink) text-[1.75rem] sm:h-16 sm:w-12"
+                >
+                  {char}
+                </span>
+              ),
+            )}
+          </div>
           <input
             aria-label="Código para copiar"
             readOnly
             value={code}
-            className="sz-display w-full min-w-0 bg-transparent text-[2.4rem] leading-none tracking-[0.18em] outline-none focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="sr-only"
             onFocus={(event) => event.target.select()}
           />
           <button type="button" className={INVERSE} onClick={() => void copy('code')}>

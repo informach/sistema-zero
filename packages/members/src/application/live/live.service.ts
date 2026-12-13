@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CohortCourseSource } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import { TEACHING_ROLES, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
@@ -1463,6 +1464,8 @@ export class LiveService {
     aggregate: LiveCohortAggregate,
     discoverable: ReadonlySet<string>,
     now: number,
+    /** A faixa do curso da turma; `null` = para todas as idades. */
+    ageBand: AgeBand | null = null,
   ): LiveCohortOffer[] {
     const { cohort } = aggregate
     if (
@@ -1500,6 +1503,7 @@ export class LiveService {
         capacity: cohort.capacity,
         empty: this.occupiedSeats(aggregate, now) === 0,
         full: this.occupiedSeats(aggregate, now) >= cohort.capacity,
+        ageBand,
         ...(formation ? { formation } : {}),
       },
     ]
@@ -2560,7 +2564,15 @@ export class LiveService {
                   liveEnrollmentEvidence(enrollment, item.sessions, item.occurrences),
                 ),
             ),
-            offers: visible.flatMap((item) => this.cohortOffer(item, discoverable, listedAt)),
+            offers: visible.flatMap((item) => {
+              const course = item.cohort.courseId ? fresh.get(item.cohort.courseId) : undefined
+              return this.cohortOffer(
+                item,
+                discoverable,
+                listedAt,
+                course && !course.allAges ? (course.ageBand ?? null) : null,
+              )
+            }),
           }
         : {}),
     } satisfies LiveCatalogView)

@@ -1,14 +1,23 @@
 import { InstantSchema } from '@sistemazero/core/contracts'
+import { ValidationError } from '@sistemazero/core/errors'
 import {
   type FamilyPageRequest,
   FamilyPageRequestSchema,
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
-import { GuardianManagementRequestSchema } from '@sistemazero/core/family-identity/guardian-management'
+import {
+  GuardianManagementRequestSchema,
+  UpdateGuardianPermissionsSchema,
+} from '@sistemazero/core/family-identity/guardian-management'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { FamilyStateConflictError } from '../../domain/family/family.errors'
+import {
+  FamilyStateConflictError,
+  GuardianVersionConflictError,
+} from '../../domain/family/family.errors'
 import type { FamilyRepository } from '../../domain/ports/family-repository.port'
+import { ProfileNotFoundError } from '../../domain/profile/profile.errors'
+import { ParentReauthenticationRequiredError } from '../../domain/study-access/errors'
 import { isRecentParentAuth } from '../../domain/study-access/policy'
 
 /** O ator é produzido pela sessão verificada; estes métodos nunca recebem autoridade do body. */
@@ -77,6 +86,49 @@ export class GuardianService {
     const result = await this.families.prepareInitialForPrincipal(actor, id, expiration.data)
     if (result.outcome === 'conflict') throw new FamilyStateConflictError()
     return { requestId: id, ...result }
+  }
+
+  /** F11 (Realizador, 12/12/2026): o principal muda o que quem acompanha pode fazer. */
+  async updateCompanionPermissions(
+    actor: VerifiedActor,
+    command: Readonly<{
+      profileId: string
+      guardianUserId: string
+      permissions: readonly string[]
+      expectedVersion: number
+      requestId: string
+    }>,
+    recentAuthentication: boolean,
+  ) {
+    this.assertParent(actor)
+    if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
+    const body = UpdateGuardianPermissionsSchema.safeParse({
+      permissions: command.permissions,
+      expectedVersion: command.expectedVersion,
+      requestId: command.requestId,
+    })
+    if (!body.success) throw new ValidationError('Escolha de uma a quatro permissões diferentes.')
+    const result = await this.families.updateCompanionPermissions({
+      actorUserId: actor.actorId,
+      actorSessionId: actor.sessionId,
+      profileId: IdentityUuidSchema.parse(command.profileId),
+      guardianUserId: IdentityUuidSchema.parse(command.guardianUserId),
+      permissions: body.data.permissions,
+      expectedVersion: body.data.expectedVersion,
+      requestId: body.data.requestId,
+    })
+    switch (result.outcome) {
+      case 'updated':
+        return { authorizationVersion: result.authorizationVersion }
+      case 'not_found':
+        throw new ProfileNotFoundError()
+      case 'version_conflict':
+        throw new GuardianVersionConflictError()
+      case 'principal_requires_transfer':
+        throw new FamilyStateConflictError()
+      case 'not_held':
+        throw new ForbiddenError('Você só pode conceder o que você mesmo pode fazer.')
+    }
   }
 
   private assertParent(actor: VerifiedActor): void {

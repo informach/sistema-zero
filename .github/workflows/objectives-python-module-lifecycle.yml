@@ -16,6 +16,8 @@ on:
       - packages/studio-runtime/scripts/deploy-qualified-runtime.mjs
       - packages/studio-runtime/scripts/runtime-qualification.mjs
       - packages/studio-runtime/scripts/runtime-qualification.test.mjs
+      - packages/studio-runtime/runtime/check-approach-3d.mjs
+      - packages/studio-runtime/tests/check-approach-3d.test.mjs
       - packages/studio-runtime/scripts/runtime-release-bindings.mjs
       - packages/studio-runtime/scripts/runtime-release-bindings.test.mjs
       - packages/studio-runtime/tsconfig.release.json
@@ -42,6 +44,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: node --test packages/studio-runtime/scripts/runtime-qualification.test.mjs packages/studio-runtime/scripts/runtime-release-bindings.test.mjs packages/studio-runtime/scripts/runtime-python-release-config.test.mjs
       - run: node --check packages/studio-runtime/scripts/deploy-qualified-runtime.mjs
+      - run: bun --no-env-file test packages/studio-runtime/tests/check-approach-3d.test.mjs
       - run: bun --no-env-file test packages/studio/src/runtime/python/sdkCuration.test.ts
       - run: bun --no-env-file test scripts/ci/production-release.test.ts scripts/ci/kids-journey-production.test.ts scripts/ci/kids-journey-rollout.test.ts scripts/release/production-workflow.test.ts
       - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.release.json

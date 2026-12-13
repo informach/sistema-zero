@@ -84,7 +84,7 @@ export function FamiliaOfferCard() {
         Sistema Zero Família
       </h2>
       <p className="text-sm">
-        Cursos para os pais sobre telas, rotina e aprendizagem, comunidade entre famílias, criação
+        Cursos para adultos sobre telas, rotina e aprendizagem, comunidade entre famílias, criação
         de jogos em casa e todas as bibliotecas de atividades.
       </p>
       <Link

@@ -132,3 +132,64 @@ test('Minha lista: suporte somente-leitura não grava nem tira (403 antes do mem
   }
   expect(writes).toBe(0)
 })
+
+test('Próximo passo do adulto: o PUT valida a frase e repassa; suporte não grava', async () => {
+  const seen: unknown[] = []
+  const routes = createShellRoutes({
+    session: { getSession: async () => USER },
+    members: {
+      getCourseNextStep: async (slug: string) => {
+        seen.push(['get', slug])
+        return { status: 200, body: { nextStep: null } }
+      },
+      putCourseNextStep: async (slug: string, body: unknown) => {
+        seen.push(['put', slug, body])
+        return {
+          status: 200,
+          body: {
+            nextStep: { text: 'Testar', lessonId: null, spoken: false, updatedAt: SAVED_AT },
+          },
+        }
+      },
+    },
+  } as never)
+  const read = await routes.courseNextStep.GET(
+    new Request('https://familia.test/api'),
+    params('vilao'),
+  )
+  expect(await read.json()).toEqual({ nextStep: null })
+  const put = await routes.courseNextStep.PUT(
+    new Request('https://familia.test/api', {
+      method: 'PUT',
+      body: JSON.stringify({ text: '  Testar  ', lessonId: null }),
+    }),
+    params('vilao'),
+  )
+  expect(put.status).toBe(200)
+  const invalid = await routes.courseNextStep.PUT(
+    new Request('https://familia.test/api', { method: 'PUT', body: '{"text":1}' }),
+    params('vilao'),
+  )
+  expect(invalid.status).toBe(400)
+  expect(seen).toEqual([
+    ['get', 'vilao'],
+    ['put', 'vilao', { text: 'Testar', lessonId: null, spoken: false }],
+  ])
+
+  const readonly = createShellRoutes({
+    session: { getSession: async () => READONLY },
+    members: {
+      putCourseNextStep: async () => {
+        throw new Error('não deveria gravar')
+      },
+    },
+  } as never)
+  const blocked = await readonly.courseNextStep.PUT(
+    new Request('https://familia.test/api', {
+      method: 'PUT',
+      body: JSON.stringify({ text: 'x', lessonId: null }),
+    }),
+    params('vilao'),
+  )
+  expect(blocked.status).toBe(403)
+})

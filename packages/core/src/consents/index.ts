@@ -289,6 +289,19 @@ const ConsentTextBodySchema = z
   .string()
   .transform((value) => value.replace(/\r\n?/g, '\n').trim())
   .pipe(z.string().min(1).max(20_000))
+/**
+ * "O que mudou nesta versão" (redesenho do Família pelo perfil Realizador, 12/12/2026): um resumo
+ * curto, opcional, que a equipe escreve ao publicar uma versão nova. É só ajuda de leitura: a
+ * decisão continua presa ao texto (`textSha256` cobre o texto, não o resumo). Vazio vira `null`.
+ */
+export const CONSENT_CHANGE_SUMMARY_MAX = 600
+export const ConsentChangeSummarySchema = z
+  .string()
+  .max(CONSENT_CHANGE_SUMMARY_MAX * 2)
+  .transform((value) => value.replace(/\r\n?/g, '\n').trim())
+  .pipe(z.string().max(CONSENT_CHANGE_SUMMARY_MAX))
+  .transform((value) => value || null)
+  .nullable()
 export const CreateConsentPolicyCommandSchema = z
   .strictObject({
     requestId: IdentityUuidSchema,
@@ -298,9 +311,11 @@ export const CreateConsentPolicyCommandSchema = z
     policyVersion: PolicyVersionSchema,
     textVersion: PolicyVersionSchema,
     textBody: ConsentTextBodySchema,
+    changeSummary: ConsentChangeSummarySchema.optional().transform((value) => value ?? null),
   })
   .readonly()
-export type CreateConsentPolicyCommand = z.infer<typeof CreateConsentPolicyCommandSchema>
+/** O que se envia (o resumo é opcional); quem grava interpreta com o schema. */
+export type CreateConsentPolicyCommand = z.input<typeof CreateConsentPolicyCommandSchema>
 export const PublishConsentPolicyCommandSchema = z
   .strictObject({
     requestId: IdentityUuidSchema,
@@ -315,6 +330,7 @@ export const ConsentPolicyDocumentSchema = z
   .strictObject({
     policy: ConsentPolicySchema,
     textBody: ConsentTextBodySchema,
+    changeSummary: z.string().max(CONSENT_CHANGE_SUMMARY_MAX).nullable().default(null),
     createdBy: IdentityUuidSchema,
     createdAt: InstantSchema,
     publication: z
@@ -425,9 +441,24 @@ export const ParentConsentReviewSchema = z
         textVersion: PolicyVersionSchema,
         textSha256: Sha256Schema,
         textBody: ConsentTextBodySchema,
+        changeSummary: z.string().max(CONSENT_CHANGE_SUMMARY_MAX).nullable().optional(),
       })
       .readonly()
       .nullable(),
+    /**
+     * A autorização mudou depois que esta pessoa permitiu (Realizador, 12/12/2026): a última
+     * decisão própria foi `allow` numa versão anterior. Só para a leitura; o estado efetivo e o
+     * motivo continuam os de sempre (`pending`, `missing_consent`).
+     */
+    versionChange: z
+      .strictObject({
+        previousPolicyVersion: PolicyVersionSchema,
+        previousTextVersion: PolicyVersionSchema,
+        changeSummary: z.string().max(CONSENT_CHANGE_SUMMARY_MAX).nullable(),
+      })
+      .readonly()
+      .nullable()
+      .optional(),
     ownDecision: z
       .strictObject({
         id: IdentityUuidSchema,
@@ -493,3 +524,27 @@ export const ParentConsentReviewSchema = z
   })
   .readonly()
 export type ParentConsentReview = z.infer<typeof ParentConsentReviewSchema>
+
+/**
+ * As autorizações de uma criança que mudaram depois que esta pessoa permitiu (o "Precisa de você"
+ * do Família): a finalidade, a aplicação e as duas versões. Lista só do contexto da plataforma.
+ */
+export const ParentConsentChangesSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    changes: z
+      .array(
+        z
+          .strictObject({
+            purpose: ConsentPurposeSchema,
+            previousPolicyVersion: PolicyVersionSchema,
+            policyVersion: PolicyVersionSchema,
+            changeSummary: z.string().max(CONSENT_CHANGE_SUMMARY_MAX).nullable(),
+          })
+          .readonly(),
+      )
+      .max(50)
+      .readonly(),
+  })
+  .readonly()
+export type ParentConsentChanges = z.infer<typeof ParentConsentChangesSchema>

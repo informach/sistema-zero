@@ -22,12 +22,15 @@ import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.e
 import { FamilyAccountAggregate } from '../../../domain/family/family-account'
 import type {
   FamilyRepository,
+  GuardianPermissionsUpdateCommand,
+  GuardianPermissionsUpdateResult,
   InitialFamilyPreparation,
   VerifiedParentSession,
 } from '../../../domain/ports/family-repository.port'
 import { activeAccountPredicate, lockActiveAccounts } from './account-deletion-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
+import { revokeGuardianStudyAccess } from './family-study-revocation'
 import { readGuardedProfileDirectoryRows } from './guarded-profile-directory'
 import {
   guardianParentalAgeDeadline,
@@ -46,6 +49,7 @@ import {
 } from './parent-session-state'
 import { readCurrentRegularSession } from './regular-session-state'
 import {
+  auditLogs,
   familyAccounts,
   familyMembers,
   guardianAuthorities,
@@ -270,6 +274,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
           state: guardianInvitations.state,
           expiresAt: guardianInvitations.expiresAt,
           version: guardianInvitations.version,
+          acceptedAt: guardianInvitations.acceptedAt,
         })
         .from(guardianInvitations)
         .where(
@@ -331,6 +336,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
               ? 'expired'
               : invitation.state,
           expiresAt: invitation.expiresAt.toISOString(),
+          acceptedAt: invitation.acceptedAt?.toISOString() ?? null,
         }))
       return {
         value: GuardianManagementViewSchema.parse({
@@ -678,6 +684,93 @@ export class DrizzleFamilyRepository implements FamilyRepository {
         .limit(1)
       if (!family) throw new Error('Família não foi persistida na transação.')
       return familyView(family)
+    })
+  }
+  async updateCompanionPermissions(
+    input: GuardianPermissionsUpdateCommand,
+  ): Promise<GuardianPermissionsUpdateResult> {
+    return this.db.transaction(async (tx) => {
+      const accountIds = [...new Set([input.actorUserId, input.guardianUserId])].sort()
+      for (const userId of accountIds)
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${userId}`}, 0))`,
+        )
+      await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(inArray(users.id, accountIds))
+        .orderBy(asc(users.id))
+        .for('update')
+      const [profile] = await tx
+        .select({ id: profiles.id })
+        .from(profiles)
+        .where(eq(profiles.id, input.profileId))
+        .limit(1)
+        .for('update')
+      if (!profile) return { outcome: 'not_found' }
+      return withCurrentParentCommand<GuardianPermissionsUpdateResult>(
+        tx,
+        input.actorUserId,
+        input.actorSessionId,
+        this.clock,
+        true,
+        async ({ now, limitUntil }) => {
+          const authority = await readGuardianAuthority(
+            tx,
+            input.actorUserId,
+            input.profileId,
+            'manage_consents',
+            now,
+            false,
+          )
+          if (authority?.guardian.role !== 'principal') return { outcome: 'not_found' }
+          limitUntil(authority.validUntil)
+          if (input.permissions.some((item) => !authority.guardian.permissions.includes(item)))
+            return { outcome: 'not_held' }
+          const [guardian] = await tx
+            .select()
+            .from(profileGuardians)
+            .where(
+              and(
+                eq(profileGuardians.profileId, input.profileId),
+                eq(profileGuardians.userId, input.guardianUserId),
+              ),
+            )
+            .limit(1)
+          if (!guardian || guardian.state === 'revoked') return { outcome: 'not_found' }
+          if (guardian.role === 'principal') return { outcome: 'principal_requires_transfer' }
+          if (guardian.authorizationVersion !== input.expectedVersion)
+            return { outcome: 'version_conflict' }
+          const removed = guardian.permissions.filter((item) => !input.permissions.includes(item))
+          const nextVersion = removed.length
+            ? guardian.authorizationVersion + 1
+            : guardian.authorizationVersion
+          await tx
+            .update(profileGuardians)
+            .set({ permissions: [...input.permissions], authorizationVersion: nextVersion })
+            .where(
+              and(
+                eq(profileGuardians.profileId, input.profileId),
+                eq(profileGuardians.userId, input.guardianUserId),
+                eq(profileGuardians.authorizationVersion, input.expectedVersion),
+              ),
+            )
+          if (removed.includes('organize_activities'))
+            await revokeGuardianStudyAccess(tx, input.guardianUserId, input.profileId, now)
+          await tx.insert(auditLogs).values({
+            id: this.newId(),
+            actorId: input.actorUserId,
+            action: 'auth.guardian.permissions_updated',
+            method: 'PATCH',
+            path: `/auth/profiles/${input.profileId}/guardians/${input.guardianUserId}`,
+            targetId: `${input.profileId}:${input.guardianUserId}`,
+            status: 200,
+            requestId: input.requestId,
+            createdAt: now,
+          })
+          return { outcome: 'updated', authorizationVersion: nextVersion }
+        },
+      )
     })
   }
 }

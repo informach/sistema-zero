@@ -18,7 +18,9 @@ import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-d
 import type { FamilyShowcaseQuery, FamilyShowcaseView } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
 import type {
+  CourseNextStepResponse,
   LearningCourseDeliveryActor,
+  PutCourseNextStepBody,
   SaveCourseResponse,
   SavedCourseView,
   UnsaveCourseResponse,
@@ -1639,6 +1641,22 @@ export function createMembersClient(
     /** Idempotente: tirar o que não estava guardado também responde `{saved:false}`. */
     unsaveCourse(slug: string): Promise<GatewayResponse<UnsaveCourseResponse>> {
       return gw.gatewayFetch(`/members/courses/${enc(slug)}/saved`, { method: 'DELETE' })
+    },
+    /**
+     * O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador,
+     * 12/12/2026): a frase de retomada. Só a conta adulta; texto vazio apaga.
+     */
+    getCourseNextStepReadonly(slug: string): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetchReadonly(`/members/courses/${enc(slug)}/next-step`)
+    },
+    getCourseNextStep(slug: string): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`)
+    },
+    putCourseNextStep(
+      slug: string,
+      body: PutCourseNextStepBody,
+    ): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`, { method: 'PUT', body })
     },
 
     /** Submete o quiz (score no servidor; correções/gabarito só na resposta). */

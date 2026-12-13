@@ -8,6 +8,7 @@ import {
   GuardianManagementRequestSchema,
   GuardianManagementViewSchema,
   IssueGuardianInvitationSchema,
+  UpdateGuardianPermissionsSchema,
   WithdrawGuardianInvitationSchema,
 } from '@sistemazero/core/family-identity/guardian-management'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -132,6 +133,25 @@ export function createGuardianManagementRoutes(deps: GuardianRoutesDependencies)
         }),
     },
     revoke: {
+      // F11 (Realizador, 12/12/2026): mudar o que quem acompanha pode fazer, sem encerrar.
+      PATCH: (
+        request: Request,
+        context: { params: Promise<{ id: string; guardianUserId: string }> },
+      ) =>
+        run(request, async () => {
+          const params = z
+              .strictObject({ id: IdentityUuidSchema, guardianUserId: IdentityUuidSchema })
+              .safeParse(await context.params),
+            input = UpdateGuardianPermissionsSchema.safeParse(await body(request))
+          return params.success && input.success
+            ? checked(
+                request,
+                `/auth/profiles/${params.data.id}/guardians/${params.data.guardianUserId}`,
+                { method: 'PATCH', body: input.data },
+                GuardReceipt,
+              )
+            : invalid()
+        }),
       DELETE: (
         request: Request,
         context: { params: Promise<{ id: string; guardianUserId: string }> },

@@ -27,6 +27,8 @@ mock.module('@/components/familia/parents/family-lock-listener', () => ({
   FamilyLockListener: () => null,
 }))
 mock.module('@/server/members', () => ({ getAvatarReadonly: async () => null }))
+// O layout pergunta se a família tem criança (o menu com ou sem Minha família, 12/12/2026).
+mock.module('@/server/family-children', () => ({ familyHasChildren: async () => true }))
 mock.module('@/server/public-identity', () => ({ readPublicIdentityReadonly: async () => null }))
 mock.module('@/server/shell-context', () => ({
   shell: {

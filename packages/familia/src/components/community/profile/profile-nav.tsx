@@ -18,7 +18,7 @@ const SECTIONS: readonly { id: string; label: string; icon: LucideIcon }[] = [
   { id: 'cor', label: 'Cor da plataforma', icon: Palette },
   { id: 'identidade', label: 'Na comunidade', icon: Users },
   { id: 'creditos', label: 'Créditos e voz', icon: Sparkles },
-  { id: 'embaixador', label: 'Embaixador', icon: Gift },
+  { id: 'embaixador', label: 'Indicações', icon: Gift },
   { id: 'senha', label: 'Senha', icon: ShieldCheck },
 ]
 

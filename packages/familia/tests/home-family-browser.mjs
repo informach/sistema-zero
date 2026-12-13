@@ -91,20 +91,6 @@ await runFamiliaComponentBrowser(
     await lia.getByText('Sem leitura agora.').waitFor()
     await page.screenshot({ path: join(artifacts, 'inicio-semana-1280.png'), fullPage: true })
 
-    // O aviso de quem deixou a criança para depois fecha e fica fechado neste aparelho.
-    const notice = page.getByRole('complementary', {
-      name: 'Quando quiser, seu filho também pode criar jogos',
-    })
-    await notice.waitFor()
-    await notice.getByRole('button', { name: 'Fechar o aviso' }).click()
-    assert.equal(await notice.count(), 0)
-    await page.reload()
-    await page.getByRole('region', { name: 'A semana de Theo' }).waitFor()
-    assert.equal(
-      await page.getByRole('complementary', { name: /seu filho também pode criar jogos/ }).count(),
-      0,
-    )
-
     await page.setViewportSize({ width: 390, height: 844 })
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),

@@ -1,5 +1,6 @@
 'use client'
 
+import { ageBandForBirthDate } from '@sistemazero/core/age-bands'
 import type { ParentProfileDetails } from '@sistemazero/core/family-identity'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { POLITICA_PRIVACIDADE_URL } from '@sistemazero/member-shell/lib/kids-links'
@@ -9,6 +10,7 @@ import { Field } from '@sistemazero/ui/label'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import { useBandNames } from '@/components/familia/band-names-provider'
 import { isProfileAgeRestricted, profileAgeMessage } from '@/lib/profile-age'
 import type { ProfileView } from '@/lib/types'
 
@@ -228,6 +230,8 @@ export function ProfileForm({
               max={today}
               onChange={(e) => setBirthDate(e.target.value)}
             />
+            {/* Realizador (12/12/2026): a faixa aparece assim que a data é digitada. */}
+            <BandFromBirthDate birthDate={birthDate} today={today} />
             {canonical && birthDateChanged ? (
               <p role="status" className="mt-1 font-semibold text-xs">
                 Mudar a data pede uma nova conferência da idade antes de liberar novos acessos.
@@ -334,5 +338,25 @@ export function ProfileForm({
         </form>
       </section>
     </div>
+  )
+}
+
+/** A faixa da criança pela data digitada, com as idades, para o responsável saber o que esperar. */
+function BandFromBirthDate({ birthDate, today }: { birthDate: string; today: string }) {
+  const names = useBandNames()
+  const band = birthDate ? ageBandForBirthDate(birthDate, today) : null
+  if (!band) return null
+  return (
+    <p role="status" className="mt-1.5 flex items-center gap-2 text-sm">
+      <span
+        aria-hidden
+        className="inline-block size-2.5 rounded-full"
+        style={{ backgroundColor: names.color(band) }}
+      />
+      <span>
+        Faixa <strong>{names.label(band)}</strong> ({names.ageLabel(band)}). As aulas e as
+        ferramentas acompanham a idade.
+      </span>
+    </p>
   )
 }

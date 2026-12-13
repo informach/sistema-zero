@@ -230,15 +230,15 @@ describe('os cursos para pais no Aprender (#32)', () => {
     expect(all.map((item) => item.courseId)).toEqual([adulto.courseId, pais.courseId])
   })
 
-  test('formam a prateleira Para pais', () => {
+  test('formam a prateleira Cursos para você', () => {
     const adulto = course({ track: '2d' })
     const pais = { ...course(), forParents: true }
     expect(parentShelf([adulto, pais])).toEqual([pais])
   })
 
-  test('o rótulo do cartão é "Curso para pais"', () => {
+  test('o rótulo do cartão é "Curso para você"', () => {
     expect(courseKicker({ forParents: true, track: '2d' })).toBe(PARENTS_COURSE_KICKER)
-    expect(PARENTS_COURSE_KICKER).toBe('Curso para pais')
+    expect(PARENTS_COURSE_KICKER).toBe('Curso para você')
     expect(courseKicker({ track: '2d' })).not.toBe(PARENTS_COURSE_KICKER)
   })
 })

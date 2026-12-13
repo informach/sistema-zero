@@ -22,7 +22,7 @@ export default async function DuplasPage() {
         }))
       : []
   return (
-    <ParentShell active="familia" parentName={session.firstName}>
+    <ParentShell active="duplas" parentName={session.firstName}>
       <ParentPageTitle
         title="Atividade em dupla"
         text="Escolha duas crianças e uma atividade de biblioteca. Cada uma entra pelo próprio perfil e faz a sua parte."

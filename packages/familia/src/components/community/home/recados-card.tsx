@@ -50,7 +50,7 @@ export function RecadosCard({
               >
                 <span
                   aria-hidden
-                  className="inline-flex size-[2.4rem] shrink-0 items-center justify-center rounded-full bg-(--topo) text-white"
+                  className="inline-flex size-[2.4rem] shrink-0 items-center justify-center rounded-full bg-(--acao-tint) text-(--acao-texto)"
                 >
                   <Mail className="size-5" />
                 </span>

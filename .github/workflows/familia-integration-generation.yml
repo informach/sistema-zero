@@ -1,0 +1,42 @@
+name: Família — gerar integração sobre o histórico publicado
+on:
+  push:
+    branches: [qa/familia-integracao-staging-20261213]
+    paths: [.github/workflows/familia-integration-generation.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: familia-integration-generation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Gerar apenas o delta privado após as migrações públicas
+        run: |
+          bun run --cwd packages/auth db:generate --name family_review_continuity
+          bun run --cwd packages/members db:generate --name family_review_dependency
+      - name: Gerar os temas da interface integrada
+        run: bun run lesson-theme:gen
+      - name: Conferir a impressão digital do runtime preservado
+        run: bun run --cwd packages/studio-runtime check:validation-profile
+      - name: Preservar bytes oficiais e origem sem acesso aos ambientes
+        run: |
+          mkdir -p .cache/familia-integration-generated
+          git rev-parse HEAD > .cache/familia-integration-generated/source-sha.txt
+          { git diff --name-only -- packages/auth/src/infrastructure/persistence/drizzle/migrations packages/members/src/infrastructure/persistence/drizzle/migrations packages/familia/src/app/globals.generated.css packages/escola/src/app/globals.generated.css; git ls-files --others --exclude-standard -- packages/auth/src/infrastructure/persistence/drizzle/migrations packages/members/src/infrastructure/persistence/drizzle/migrations; } | sort -u > .cache/familia-integration-generated/files.txt
+          test -s .cache/familia-integration-generated/files.txt
+          sha256sum $(cat .cache/familia-integration-generated/files.txt) > .cache/familia-integration-generated/SHA256SUMS
+          tar -czf .cache/familia-integration-generated/generated.tgz -T .cache/familia-integration-generated/files.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: familia-integration-generated-${{ github.sha }}
+          path: .cache/familia-integration-generated
+          if-no-files-found: error

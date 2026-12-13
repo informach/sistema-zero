@@ -20,7 +20,7 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { LearningLink as Link } from '@sistemazero/member-shell/components/learning-link'
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import {
   demoHref,
@@ -126,6 +126,15 @@ function ViewerLibrariesClient({
   const shownFilter: BandFilter = knownBand ? filter : 'todas'
   const [library, setLibrary] = useState<Library | null>(null)
   const [guideOf, setGuideOf] = useState<string | null>(null)
+  // Do `lg` para cima a ficha mora na coluna ao lado (uma leitura só, no lugar certo).
+  const [wide, setWide] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)')
+    const update = () => setWide(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
   const [message, setMessage] = useState<{ tone: 'error' | 'info'; text: string } | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -361,97 +370,122 @@ function ViewerLibrariesClient({
               ))}
             </div>
           ) : null}
-          <ul className="flex flex-col gap-3">
-            {activities.page?.items.map((activity) => {
-              const challenge = challengeBand !== null && activity.ageBand === challengeBand
-              const open = openSuggestionFor(suggestions, activity.activityId)
-              const guideOpen = guideOf === activity.activityId
-              return (
-                <li
-                  key={activity.activityId}
-                  className={cn(
-                    'sz-card flex flex-col gap-3 p-5',
-                    challenge && 'border-2 border-[#c98c00] border-dashed bg-[#fffaf0]',
-                  )}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex min-w-0 flex-col gap-1">
-                      <span className="sz-kicker">Atividade {activity.number}</span>
-                      {activity.levels ? (
-                        <span className="text-sm font-bold">
-                          {activityLevelsLabel(activity.levels)} · referência BNCC:{' '}
-                          {activityLevelsReference(activity.levels)}
-                        </span>
-                      ) : null}
-                      <h3 className="sz-h4">{activity.title}</h3>
-                      {activity.ageBand || challenge ? (
-                        <span className="flex flex-wrap gap-2">
-                          {challenge ? (
-                            <span className="rounded-full bg-(--sz-kids-amarelo,#ffc02e) px-2.5 py-0.5 font-extrabold text-[#0f1a33] text-xs">
-                              Desafio
-                            </span>
-                          ) : null}
-                          {activity.ageBand ? (
-                            <span className="rounded-full bg-(--acao-tint) px-2.5 py-0.5 font-bold text-xs">
-                              {[
-                                activity.learningArea ? areaNames[activity.learningArea] : null,
-                                names.label(activity.ageBand),
-                              ]
-                                .filter(Boolean)
-                                .join(' · ')}
-                            </span>
-                          ) : null}
-                        </span>
-                      ) : null}
-                      <p className="text-muted-foreground text-sm">
-                        {open
-                          ? `Sugerida para ${child.name} · ${suggestionProgressLabel(open.progress)}`
-                          : `Disponível para sugerir a ${child.name}`}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        className="sz-btn-outline sz-btn-sm"
-                        aria-expanded={guideOpen}
-                        onClick={() => setGuideOf(guideOpen ? null : activity.activityId)}
-                      >
-                        Guia de mediação
-                      </button>
-                      <Link
-                        href={demoHref(FAMILIA_ROUTES.experimentar, {
-                          childId: child.id,
-                          revisionId: activity.revisionId,
-                        })}
-                        prefetch={false}
-                        className="sz-btn-outline sz-btn-sm"
-                      >
-                        Experimentar como adulto
-                      </Link>
-                      {open ? null : (
+          {/* Realizador (12/12/2026): no computador a ficha abre ao lado da lista, sem trocar de
+              tela; no celular continua dentro do cartão. */}
+          <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
+            <ul className="flex flex-col gap-3">
+              {activities.page?.items.map((activity) => {
+                const challenge = challengeBand !== null && activity.ageBand === challengeBand
+                const open = openSuggestionFor(suggestions, activity.activityId)
+                const guideOpen = guideOf === activity.activityId
+                return (
+                  <li
+                    key={activity.activityId}
+                    className={cn(
+                      'sz-card flex flex-col gap-3 p-5',
+                      challenge && 'border-2 border-[#c98c00] border-dashed bg-[#fffaf0]',
+                    )}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="flex min-w-0 flex-col gap-1">
+                        <span className="sz-kicker">Atividade {activity.number}</span>
+                        {activity.levels ? (
+                          <span className="text-sm font-bold">
+                            {activityLevelsLabel(activity.levels)} · referência BNCC:{' '}
+                            {activityLevelsReference(activity.levels)}
+                          </span>
+                        ) : null}
+                        <h3 className="sz-h4">{activity.title}</h3>
+                        {activity.ageBand || challenge ? (
+                          <span className="flex flex-wrap gap-2">
+                            {challenge ? (
+                              <span className="rounded-full bg-(--sz-kids-amarelo,#ffc02e) px-2.5 py-0.5 font-extrabold text-[#0f1a33] text-xs">
+                                Desafio
+                              </span>
+                            ) : null}
+                            {activity.ageBand ? (
+                              <span className="rounded-full bg-(--acao-tint) px-2.5 py-0.5 font-bold text-xs">
+                                {[
+                                  activity.learningArea ? areaNames[activity.learningArea] : null,
+                                  names.label(activity.ageBand),
+                                ]
+                                  .filter(Boolean)
+                                  .join(' · ')}
+                              </span>
+                            ) : null}
+                          </span>
+                        ) : null}
+                        <p className="text-muted-foreground text-sm">
+                          {open
+                            ? `Sugerida para ${child.name} · ${suggestionProgressLabel(open.progress)}`
+                            : `Disponível para sugerir a ${child.name}`}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
-                          className="sz-btn sz-btn-sm"
-                          disabled={busy !== null || suggestions === null}
-                          onClick={() => void suggest(activity)}
+                          className="sz-btn-outline sz-btn-sm"
+                          aria-expanded={guideOpen}
+                          onClick={() => setGuideOf(guideOpen ? null : activity.activityId)}
                         >
-                          Sugerir para {child.name}
+                          Guia de mediação
                         </button>
-                      )}
+                        <Link
+                          href={demoHref(FAMILIA_ROUTES.experimentar, {
+                            childId: child.id,
+                            revisionId: activity.revisionId,
+                          })}
+                          prefetch={false}
+                          className="sz-btn-outline sz-btn-sm"
+                        >
+                          Experimentar como adulto
+                        </Link>
+                        {open ? null : (
+                          <button
+                            type="button"
+                            className="sz-btn sz-btn-sm"
+                            disabled={busy !== null || suggestions === null}
+                            onClick={() => void suggest(activity)}
+                          >
+                            Sugerir para {child.name}
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  {guideOpen ? (
-                    <GuidePanel
-                      viewerId={viewerId}
-                      childId={child.id}
-                      libraryId={library.libraryId}
-                      activityId={activity.activityId}
-                    />
-                  ) : null}
-                </li>
-              )
-            })}
-          </ul>
+                    {guideOpen && !wide ? (
+                      <GuidePanel
+                        viewerId={viewerId}
+                        childId={child.id}
+                        libraryId={library.libraryId}
+                        activityId={activity.activityId}
+                      />
+                    ) : null}
+                  </li>
+                )
+              })}
+            </ul>
+            {wide ? (
+              <aside
+                aria-label="Ficha ao lado"
+                className="sz-card sticky top-4 flex flex-col gap-3 p-5"
+              >
+                {guideOf ? (
+                  <GuidePanel
+                    key={guideOf}
+                    viewerId={viewerId}
+                    childId={child.id}
+                    libraryId={library.libraryId}
+                    activityId={guideOf}
+                  />
+                ) : (
+                  <p className="text-muted-foreground text-sm">
+                    Escolha "Guia de mediação" numa atividade para ver a ficha aqui, sem sair da
+                    lista.
+                  </p>
+                )}
+              </aside>
+            ) : null}
+          </div>
           {activities.page && !activities.page.items.length && !activities.page.hasMore ? (
             <p role="status">
               {shownFilter === 'todas'

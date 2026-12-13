@@ -131,7 +131,7 @@ export function PackageLockView({
               next={{
                 href: `/cursos/${encodeURIComponent(courseOffer.courseSlug)}`,
                 label: 'Começar o curso',
-                text: `${courseTitle} já está em Aprender, na prateleira Para pais.`,
+                text: `${courseTitle} já está em Aprender, na prateleira Cursos para você.`,
               }}
             />
           </section>

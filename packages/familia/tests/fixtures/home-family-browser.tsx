@@ -1,11 +1,10 @@
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
-import { ChildLaterNotice } from '../../src/components/familia/home/child-later-notice'
 import { ChildWeekSection } from '../../src/components/familia/home/child-week'
 
 const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} }
 
-/** 1.8: as peças do Início do Família ("A semana do filho" e o aviso de quem deixou para depois). */
+/** As peças do Início do Família com filhos ("A semana do filho"). */
 function Fixture() {
   return (
     <AppRouterContext.Provider value={router as never}>
@@ -16,7 +15,6 @@ function Fixture() {
             { id: '55555555-aaaa-4555-8555-555555555555', name: 'Lia', photoUrl: null },
           ]}
         />
-        <ChildLaterNotice />
       </main>
     </AppRouterContext.Provider>
   )

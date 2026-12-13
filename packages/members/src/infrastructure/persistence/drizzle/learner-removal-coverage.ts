@@ -244,6 +244,8 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   activity_demo_private_operations: notChild('conta do responsável'),
   activity_demo_private_objects: notChild('conta do responsável'),
   activity_guardian_demos: notChild('conta do responsável'),
+  // O próximo passo anotado pelo adulto no curso (redesenho do Família, 12/12/2026).
+  adult_course_next_steps: notChild('conta adulta'),
   account_deletion_fences: notChild('conta'),
   creation_cleanup_jobs: notChild('conta'),
   ai_usage_daily: notChild('conta'),
