@@ -5,11 +5,12 @@ import {
   ADULT_NICKNAME_ISSUES,
   ADULT_NICKNAME_MAX,
   adultNicknameIssue,
-  FAMILY_WELCOME_AUDIENCE_LABELS,
-  type FamilyWelcomeAudience,
+  type FamilyWelcomePurpose,
   normalizeAdultNickname,
+  purposesForWelcomeAudience,
+  welcomeAudienceForPurposes,
 } from '@sistemazero/core/family-membership/nickname'
-import { ArrowRight, CalendarClock, type LucideIcon, User, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, type LucideIcon, Puzzle, Users } from 'lucide-react'
 import { useId, useState } from 'react'
 import {
   AuthAlert,
@@ -21,21 +22,30 @@ import {
 } from '@/components/community/auth/auth-fields'
 import { cn } from '@/lib/cn'
 
-const AUDIENCES: readonly { value: FamilyWelcomeAudience; icon: LucideIcon; text: string }[] = [
+/** As respostas na ordem do guia: primeiro o que é da própria pessoa, por último a criança. */
+const PURPOSES: readonly {
+  value: FamilyWelcomePurpose
+  icon: LucideIcon
+  label: string
+  text: string
+}[] = [
   {
-    value: 'just_me',
-    icon: User,
-    text: 'Cursos para entender melhor seu filho, lidar com as telas e organizar a rotina, no seu tempo.',
+    value: 'aprender',
+    icon: BookOpen,
+    label: 'Aprender para mim',
+    text: 'Cursos para adultos, no meu ritmo.',
   },
   {
-    value: 'me_and_child_now',
+    value: 'criar',
+    icon: Puzzle,
+    label: 'Criar jogos eu mesmo',
+    text: 'Usar as ferramentas, mesmo sem saber programar.',
+  },
+  {
+    value: 'acompanhar',
     icon: Users,
-    text: 'Você aprende na sua área e seu filho cria os próprios jogos no Kids.',
-  },
-  {
-    value: 'child_later',
-    icon: CalendarClock,
-    text: 'Comece por você. Quando seu filho estiver pronto, é só cadastrar em Minha família.',
+    label: 'Acompanhar uma criança',
+    text: 'Cadastrar o perfil dela, ver o que aprende e cria, e cuidar dos aparelhos e limites.',
   },
 ]
 
@@ -69,9 +79,18 @@ export function WelcomeClient({
   const [firstName, setFirstName] = useState(initialFirst)
   const [lastName, setLastName] = useState(initialLast)
   const [nickname, setNickname] = useState(identity?.nickname ?? '')
-  const [audience, setAudience] = useState<FamilyWelcomeAudience | null>(
-    identity?.welcomeAudience ?? null,
+  const [purposes, setPurposes] = useState<ReadonlySet<FamilyWelcomePurpose>>(() =>
+    purposesForWelcomeAudience(identity?.welcomeAudience ?? null),
   )
+  const audience = welcomeAudienceForPurposes(purposes)
+  function toggle(value: FamilyWelcomePurpose) {
+    setPurposes((current) => {
+      const next = new Set(current)
+      if (next.has(value)) next.delete(value)
+      else next.add(value)
+      return next
+    })
+  }
   const [errors, setErrors] = useState<Errors>({})
   const [busy, setBusy] = useState(false)
   const firstLabel = initialFirst.trim()
@@ -233,60 +252,54 @@ export function WelcomeClient({
         ) : null}
       </section>
 
-      <fieldset className="mx-auto flex w-full max-w-[64rem] flex-col gap-5">
-        <legend className="mb-5 w-full text-center">
-          <span className="sz-h3 block">Com quem você vai usar o Sistema Zero?</span>
+      <fieldset className="mx-auto flex w-full max-w-[44rem] flex-col gap-3">
+        <legend className="mb-3 w-full">
+          <span className="sz-h3 block">O que você quer fazer por aqui?</span>
           <span className="mt-1 block text-muted-foreground">
-            Opcional. A resposta só organiza o seu Início; dá para mudar depois, em Minha família.
+            Marque tudo o que valer. Pode marcar só aprender ou só criar. Dá para mudar depois.
           </span>
         </legend>
-        <div className="grid gap-4 md:grid-cols-3">
-          {AUDIENCES.map(({ value, icon: Icon, text }) => {
-            const checked = audience === value
-            return (
-              <label
-                key={value}
+        {PURPOSES.map(({ value, icon: Icon, label, text }) => {
+          const checked = purposes.has(value)
+          return (
+            <label
+              key={value}
+              className={cn(
+                'sz-card flex cursor-pointer items-center gap-4 px-4 py-3.5 transition-colors',
+                'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring has-[:focus-visible]:outline-offset-2',
+                checked ? 'border-primary bg-(--acao-tint)' : '',
+              )}
+            >
+              <input
+                type="checkbox"
+                name={`${ids}-purpose`}
+                value={value}
+                checked={checked}
+                onChange={() => toggle(value)}
+                className="peer sr-only"
+              />
+              <span
+                aria-hidden="true"
                 className={cn(
-                  'sz-card relative flex cursor-pointer flex-col gap-3 border-2 px-5 py-6 transition-colors',
-                  'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring has-[:focus-visible]:outline-offset-2',
-                  checked ? 'border-primary' : 'border-transparent',
+                  'grid size-6 shrink-0 place-items-center rounded-md border-2',
+                  checked ? 'border-primary bg-primary text-primary-foreground' : 'border-input',
                 )}
               >
-                <input
-                  type="radio"
-                  name={`${ids}-audience`}
-                  value={value}
-                  checked={checked}
-                  onChange={() => setAudience(value)}
-                  className="absolute top-5 right-5 size-5 accent-(--primary)"
-                />
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'inline-flex size-12 items-center justify-center rounded-2xl',
-                    checked
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-(--acao-tint) text-(--acao-texto)',
-                  )}
-                >
-                  <Icon className="size-6" />
-                </span>
-                <span className="sz-h4 pr-8">{FAMILY_WELCOME_AUDIENCE_LABELS[value]}</span>
+                {checked ? <Check className="size-4" strokeWidth={3} /> : null}
+              </span>
+              <span
+                aria-hidden="true"
+                className="grid size-10 shrink-0 place-items-center rounded-[0.6rem] bg-muted"
+              >
+                <Icon className="size-5" />
+              </span>
+              <span className="flex min-w-0 flex-col">
+                <span className="font-bold">{label}</span>
                 <span className="text-muted-foreground text-sm">{text}</span>
-              </label>
-            )
-          })}
-        </div>
-        {/* Pular só existe antes da primeira resposta: depois, o Auth guarda a que valeu. */}
-        {audience && !identity?.welcomeAudience ? (
-          <button
-            type="button"
-            onClick={() => setAudience(null)}
-            className="sz-link self-center min-h-11"
-          >
-            Pular esta pergunta
-          </button>
-        ) : null}
+              </span>
+            </label>
+          )
+        })}
       </fieldset>
 
       <div className="mx-auto flex w-full max-w-[44rem] flex-col gap-4">

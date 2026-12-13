@@ -5,9 +5,13 @@ export const dynamic = 'force-dynamic'
 export default function CertificatesPage() {
   return (
     <>
-      <PageBand title="Meus certificados" lead="Suas conquistas emitidas." />
+      <PageBand
+        back={{ href: '/aprender', label: 'Aprender' }}
+        title="Meus certificados"
+        lead="Os cursos que você concluiu. Cada certificado tem um link para quem quiser conferir."
+      />
       <PageBody>
-        <OwnCertificates />
+        <OwnCertificates copyLink />
       </PageBody>
     </>
   )

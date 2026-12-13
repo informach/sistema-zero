@@ -1,3 +1,4 @@
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
@@ -33,6 +34,9 @@ export default async function WorkshopPurchasePage({
   const orderId = readOrderId(params.pedido)
   const cohortId = readCohortId(params.turma)
   const whole = params.inteira === '1'
+  // A faixa da oficina, vinda da vitrine (só para mostrar; a cotação no servidor é a trava).
+  const faixa = AgeBandSchema.safeParse(params.faixa)
+  const cohortBand = faixa.success ? faixa.data : null
   const notice = (title: string, text: string) => (
     <>
       {band}
@@ -68,6 +72,7 @@ export default async function WorkshopPurchasePage({
     <WorkshopPurchaseClient
       viewerId={buyer.viewerId}
       cohortId={cohortId}
+      cohortBand={cohortBand}
       initialOrderId={orderId}
       initialPayer={buyer.initialPayer}
     />

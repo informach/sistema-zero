@@ -30,6 +30,10 @@ export class ConsentService {
       throw new ValidationError('Revise a decisão e a versão anterior antes de continuar.')
     return this.repository.record(ParentProfileActorSchema.parse(actor), parsed.data)
   }
+  /** As autorizações da criança que mudaram depois que esta pessoa permitiu. */
+  changes(actor: ParentProfileActor, profileId: string) {
+    return this.repository.changes(ParentProfileActorSchema.parse(actor), profileId)
+  }
   reviewAsSupport(actor: SupportProfileActor, selection: ConsentSelection) {
     return this.repository.reviewAsSupport(
       SupportProfileActorSchema.parse(actor),

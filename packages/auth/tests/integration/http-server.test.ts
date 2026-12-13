@@ -134,6 +134,7 @@ function familyHttpManagement(
         authorizeGuardian: unexpectedFamilyHttpCall,
         preserveLegacyOwner: unexpectedFamilyHttpCall,
         revokeCompanion: unexpectedFamilyHttpCall,
+        updateCompanionPermissions: unexpectedFamilyHttpCall,
       },
       () => new Date(),
     ),
@@ -4531,6 +4532,7 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
         },
         recordAsSupport: unexpected,
         current: unexpected,
+        changes: unexpected,
       }),
       parentProfileDetails: new ParentProfileDetailsService({ read: unexpected, edit: unexpected }),
     }),
@@ -4662,6 +4664,7 @@ test('composição parental monta admissão, consentimentos e cadastro juntos; G
       reviewAsSupport: unexpectedFamilyHttpCall,
       recordAsSupport: unexpectedFamilyHttpCall,
       current: unexpectedFamilyHttpCall,
+      changes: unexpectedFamilyHttpCall,
       record: async (parent, command) => {
         consentCalls.push({ ...parent, profileId: command.profileId })
         return ConsentDecisionSchema.parse({

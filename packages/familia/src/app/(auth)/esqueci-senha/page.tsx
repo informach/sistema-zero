@@ -15,8 +15,8 @@ export default function ForgotPasswordPage() {
             {
               text: (
                 <>
-                  Use pelo menos <strong className="text-white">10 caracteres</strong>. Uma frase
-                  curta funciona bem, como “café com bolo às 4”.
+                  Use pelo menos <strong className="text-foreground">10 caracteres</strong>. Uma
+                  frase curta funciona bem, como “café com bolo às 4”.
                 </>
               ),
             },
@@ -25,7 +25,7 @@ export default function ForgotPasswordPage() {
               text: (
                 <>
                   O código vale por pouco tempo. Se demorar, toque em{' '}
-                  <strong className="text-white">Reenviar código</strong>.
+                  <strong className="text-foreground">Reenviar código</strong>.
                 </>
               ),
             },

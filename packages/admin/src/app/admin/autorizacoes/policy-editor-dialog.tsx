@@ -49,7 +49,8 @@ export function PolicyEditorDialog({
     [contextKind, setContextKind] = useState('')
   const [policyVersion, setPolicyVersion] = useState(''),
     [textVersion, setTextVersion] = useState(''),
-    [textBody, setTextBody] = useState('')
+    [textBody, setTextBody] = useState(''),
+    [changeSummary, setChangeSummary] = useState('')
   const [saving, setSaving] = useState(false),
     [error, setError] = useState<string | null>(null)
   const [uncertainId, setUncertainId] = useState<string | null>(null)
@@ -61,6 +62,7 @@ export function PolicyEditorDialog({
     setPurpose(seed?.policy.purpose ?? '')
     setContextKind(seed?.policy.contextKind ?? '')
     setTextBody(seed?.textBody ?? '')
+    setChangeSummary('')
     setPolicyVersion('')
     setTextVersion('')
     setError(null)
@@ -76,6 +78,7 @@ export function PolicyEditorDialog({
       policyVersion,
       textVersion,
       textBody,
+      changeSummary,
     })
     if (!candidate.success) {
       setError(
@@ -113,6 +116,7 @@ export function PolicyEditorDialog({
       setPolicyVersion('')
       setTextVersion('')
       setTextBody('')
+      setChangeSummary('')
       onCreated(result)
     } catch (cause) {
       if (!isCanceledCommunityRequest(cause)) {
@@ -224,6 +228,21 @@ export function PolicyEditorDialog({
           />
           <span className="block text-right font-normal text-muted-foreground">
             {textBody.length.toLocaleString('pt-BR')} / 20.000 caracteres
+          </span>
+        </label>
+        <label htmlFor={`${id}-summary`} className="block space-y-2 text-sm font-medium">
+          O que mudou nesta versão (opcional)
+          <Textarea
+            id={`${id}-summary`}
+            maxLength={600}
+            className="min-h-20 leading-relaxed"
+            value={changeSummary}
+            onChange={(event) => setChangeSummary(event.target.value)}
+            disabled={saving}
+          />
+          <span className="block font-normal text-muted-foreground">
+            Aparece para a família antes do texto completo, quando ela já tinha autorizado uma
+            versão anterior. Resuma em poucas frases; o texto completo continua sendo o que vale.
           </span>
         </label>
         <p className="text-sm text-muted-foreground">

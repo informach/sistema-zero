@@ -30,9 +30,9 @@ async function paletteAtual() {
   return renderedPalette(paletteValueOf((await cookies()).get(PALETTE_COOKIE)?.value))
 }
 
-/** A barra do navegador no celular acompanha a barra clara do topo do Família (o fundo da página
- *  da paleta azul, `--sz-familia-page`; o viewport não lê variável de CSS). */
-export const viewport: Viewport = { colorScheme: 'light', themeColor: '#eff3f9' }
+/** A barra do navegador no celular acompanha a barra branca do topo do Família (Realizador; o
+ *  viewport não lê variável de CSS). */
+export const viewport: Viewport = { colorScheme: 'light', themeColor: '#ffffff' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -42,6 +42,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       data-sz-palette={await paletteAtual()}
       // O público deste app: os papéis dos tokens da paleta (`@sistemazero/ui/system-familia.css`).
       data-sz-system="familia"
+      // O perfil pedagógico do adulto (redesenho de 12/12/2026): as regras do Realizador que moram
+      // nas folhas compartilhadas (`tool-chrome.css`, `band-controls.css`) valem aqui também. Vem do
+      // servidor, então a primeira pintura já é a do Realizador.
+      data-band="realizador"
       className={`${GeistMono.variable} ${lessonBodyFont.variable} ${lessonDisplayFont.variable}`}
     >
       <body

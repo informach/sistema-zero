@@ -176,7 +176,11 @@ export function PasswordRule({
   )
 }
 
-/** O código de 6 números, na letra em pixel do Estúdio à noite e espaçado. */
+/**
+ * O código de 6 números em seis caixas (redesenho pelo perfil Realizador, 12/12/2026). As caixas
+ * só desenham: por cima delas fica UM campo de verdade, transparente, então o preenchimento
+ * automático do celular (`one-time-code`), a colagem e o leitor de tela continuam funcionando.
+ */
 export function CodeInput({
   id,
   value,
@@ -190,22 +194,36 @@ export function CodeInput({
   invalid?: boolean
   ariaDescribedBy?: string
 }) {
+  const digits = value.slice(0, 6).split('')
   return (
-    <input
-      id={id}
-      inputMode="numeric"
-      autoComplete="one-time-code"
-      maxLength={6}
-      placeholder="000000"
-      value={value}
-      onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 6))}
-      aria-invalid={invalid || undefined}
-      aria-describedby={ariaDescribedBy}
-      className={cn(
-        inputClass(invalid),
-        'font-(family-name:--font-rotulo) text-[1.5rem] tracking-[0.4em]',
-      )}
-    />
+    <div className="group relative w-full max-w-[22rem]">
+      <div aria-hidden="true" className="grid grid-cols-6 gap-2">
+        {[0, 1, 2, 3, 4, 5].map((index) => (
+          <span
+            key={index}
+            className={cn(
+              'grid h-14 place-items-center rounded-[0.6rem] border bg-card font-extrabold text-[1.6rem] text-foreground',
+              invalid ? 'border-destructive' : 'border-input',
+              index === Math.min(digits.length, 5) &&
+                'group-focus-within:border-primary group-focus-within:shadow-[0_0_0_2px_var(--ring)]',
+            )}
+          >
+            {digits[index] ?? ''}
+          </span>
+        ))}
+      </div>
+      <input
+        id={id}
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={6}
+        value={value}
+        onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 6))}
+        aria-invalid={invalid || undefined}
+        aria-describedby={ariaDescribedBy}
+        className="absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent"
+      />
+    </div>
   )
 }
 

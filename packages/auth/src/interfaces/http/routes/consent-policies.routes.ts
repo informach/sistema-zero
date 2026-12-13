@@ -68,6 +68,8 @@ export function consentPoliciesRoutes(deps: {
             policyVersion: t.String({ minLength: 1, maxLength: 100 }),
             textVersion: t.String({ minLength: 1, maxLength: 100 }),
             textBody: t.String({ minLength: 1, maxLength: 20_000 }),
+            // "O que mudou nesta versão" (Realizador, 12/12/2026): opcional, fora do hash do texto.
+            changeSummary: t.Optional(t.Union([t.String({ maxLength: 1_200 }), t.Null()])),
           },
           { additionalProperties: false },
         ),

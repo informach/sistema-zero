@@ -29,8 +29,8 @@ export default async function ResetPasswordPage({
               {
                 text: (
                   <>
-                    No <strong className="text-white">Início</strong>, toque em{' '}
-                    <strong className="text-white">Continuar</strong> no seu curso.
+                    No <strong className="text-foreground">Início</strong>, toque em{' '}
+                    <strong className="text-foreground">Continuar</strong> no seu curso.
                   </>
                 ),
               },

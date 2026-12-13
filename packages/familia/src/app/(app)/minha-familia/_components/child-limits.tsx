@@ -52,9 +52,16 @@ export function ChildLimits({
         readUsage={readUsage}
         multiplayerControls={multiplayerControls}
       />
-      <ChildConsents key={`consents:${profileId}`} profileId={profileId} name={name} />
     </div>
   )
+}
+
+/**
+ * A aba Autorizações da página do filho (redesenho do Realizador, 12/12/2026): cada autorização
+ * com o estado e a decisão, fora dos limites de tempo.
+ */
+export function ChildAuthorizations({ profileId, name }: { profileId: string; name: string }) {
+  return <ChildConsents key={`consents:${profileId}`} profileId={profileId} name={name} />
 }
 
 function ChildControlSettings({
@@ -185,6 +192,11 @@ function ChildControlSettings({
     : [...LIMIT_OPTIONS, controls.dailyLimitMinutes ?? 0].filter(Boolean).sort((a, b) => a - b)
   return (
     <div className="flex flex-col gap-4">
+      {/* Realizador (12/12/2026): decisões que voltam atrás, ditas antes de qualquer chave. */}
+      <p className="rounded-[0.75rem] bg-(--secondary) px-4 py-3 text-sm">
+        <strong>Tudo aqui volta atrás com um toque.</strong> Mudou de ideia? É só ligar ou desligar
+        de novo.
+      </p>
       <section aria-labelledby="limites-tempo" className="flex flex-col gap-3">
         <h2 id="limites-tempo" className="sz-display font-extrabold text-lg">
           Tempo de uso

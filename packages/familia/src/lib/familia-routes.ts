@@ -23,6 +23,9 @@ export const FAMILIA_ROUTES = {
   ingressoDeOficina: '/conta/oficina',
   conviteDeOficina: '/convite/oficina',
   ajuda: '/ajuda',
+  recados: '/recados',
+  // A aba Mais do celular (redesenho do Realizador, 12/12/2026).
+  mais: '/mais',
 } as const
 
 const segment = (value: string) => encodeURIComponent(value)
@@ -36,8 +39,8 @@ export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, 
   `${FAMILIA_ROUTES.bibliotecaAvulsa}?${new URLSearchParams({ biblioteca: item.libraryId, slug: item.slug, plano })}`
 
 /** O ingresso de uma turma à venda (a vaga é reservada na cotação, não aqui). */
-export const ingressoDeOficinaHref = (cohortId: string) =>
-  `${FAMILIA_ROUTES.ingressoDeOficina}?${new URLSearchParams({ turma: cohortId })}`
+export const ingressoDeOficinaHref = (cohortId: string, faixa?: string | null) =>
+  `${FAMILIA_ROUTES.ingressoDeOficina}?${new URLSearchParams({ turma: cohortId, ...(faixa ? { faixa } : {}) })}`
 
 /** A turma inteira (exclusiva), para convidar outras famílias. */
 export const turmaInteiraHref = (cohortId: string) =>

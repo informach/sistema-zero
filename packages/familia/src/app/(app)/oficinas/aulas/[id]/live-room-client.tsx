@@ -12,6 +12,7 @@ import {
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { CreatorLessonBlocks } from '@sistemazero/member-shell/components/lesson-ui/blocks'
 import { LiveClassroom } from '@sistemazero/member-shell/components/live/live-classroom'
+import { LiveRoomOptionsProvider } from '@sistemazero/member-shell/components/live/live-room-options'
 import {
   LiveLessonClosed,
   LiveLessonSkeleton,
@@ -35,6 +36,8 @@ interface Viewer {
   initialLesson?: LessonDetailView | null
 }
 
+const OPCOES_DA_SALA = { perguntaParaQuemConduz: true } as const
+
 /** A sala da comunidade adulta: a sala do member-shell com a aula do encontro no slot. */
 export function LiveRoomClient({
   sessionId,
@@ -53,7 +56,15 @@ export function LiveRoomClient({
   return (
     // `sz-aula-adulto`: a pele da aula adulta (o rodapé fixo, os cartões, o flutuante).
     <div className="sz-aula-adulto px-4 py-6 md:px-6">
-      <LiveClassroom sessionId={sessionId} renderLesson={renderLesson} initialRoom={initialRoom} />
+      {/* Realizador (12/12/2026): a pergunta só para quem conduz, que ninguém da turma vê (guia:
+          caminhos privados de apoio). O Members já guarda e esconde a mensagem (`toTeacher`). */}
+      <LiveRoomOptionsProvider value={OPCOES_DA_SALA}>
+        <LiveClassroom
+          sessionId={sessionId}
+          renderLesson={renderLesson}
+          initialRoom={initialRoom}
+        />
+      </LiveRoomOptionsProvider>
     </div>
   )
 }

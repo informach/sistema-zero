@@ -6,6 +6,7 @@ import {
   ConsentSelectionSchema,
   CurrentConsentStateSchema,
   consentContextKey,
+  ParentConsentChangesSchema,
   ParentConsentReviewSchema,
   type RecordConsentCommand,
   RecordConsentCommandSchema,
@@ -16,6 +17,7 @@ import {
   ParentProfileActorSchema,
 } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, desc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import { ConsentCommandError } from '../../../domain/consents/consent.errors'
@@ -365,8 +367,20 @@ export class DrizzleConsentRepository implements ConsentRepository {
                 textVersion: facts.policy.textVersion,
                 textSha256: facts.policy.textSha256,
                 textBody: facts.policy.textBody,
+                changeSummary: facts.policy.changeSummary ?? null,
               }
             : null,
+          // Realizador (12/12/2026): a pessoa permitiu numa versão anterior e o texto mudou.
+          versionChange:
+            facts.policy &&
+            ownDecision?.decision === 'allow' &&
+            ownDecision.policyId !== facts.policy.id
+              ? {
+                  previousPolicyVersion: ownDecision.policyVersion,
+                  previousTextVersion: ownDecision.textVersion,
+                  changeSummary: facts.policy.changeSummary ?? null,
+                }
+              : null,
           ownDecision: ownDecision
             ? {
                 id: ownDecision.id,
@@ -395,6 +409,82 @@ export class DrizzleConsentRepository implements ConsentRepository {
               (record) => record.context.kind === 'platform' && record.decision === 'deny',
             ),
         })
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+
+  /**
+   * As autorizações da criança, no contexto da plataforma, que mudaram depois que esta pessoa
+   * permitiu (o "Precisa de você" do Família, 12/12/2026): a última decisão própria por finalidade
+   * é `allow` e aponta para uma versão que não é a publicada agora. Mesma porta da conferência:
+   * sessão do responsável e `manage_consents`.
+   */
+  async changes(actorInput: ParentProfileActor, profileInput: string) {
+    const actor = ParentProfileActorSchema.parse(actorInput)
+    const profileId = IdentityUuidSchema.parse(profileInput)
+    return this.db.transaction(
+      async (tx) => {
+        const now = this.clock()
+        if (!Number.isFinite(now.getTime())) throw new Error('Relógio de consentimento inválido.')
+        const session = await this.authorSession(tx, { kind: 'parent', ...actor }, now)
+        if (!session || session.authenticatedInFuture)
+          throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
+        if (!(await readGuardian(tx, actor.userId, profileId, 'manage_consents', now, false)))
+          throw new ProfileNotFoundError()
+        const latest = await tx
+          .selectDistinctOn([profileConsentDecisions.purpose], {
+            purpose: profileConsentDecisions.purpose,
+            decision: profileConsentDecisions.decision,
+            policyId: profileConsentDecisions.policyId,
+            policyVersion: profileConsentDecisions.policyVersion,
+          })
+          .from(profileConsentDecisions)
+          .where(
+            and(
+              eq(profileConsentDecisions.profileId, profileId),
+              eq(profileConsentDecisions.userId, actor.userId),
+              eq(profileConsentDecisions.contextKey, 'platform'),
+            ),
+          )
+          .orderBy(profileConsentDecisions.purpose, desc(profileConsentDecisions.sequence))
+          .limit(100)
+        const allowed = latest.filter((row) => row.decision === 'allow')
+        if (!allowed.length) return ParentConsentChangesSchema.parse({ profileId, changes: [] })
+        const published = await tx
+          .select({
+            id: consentPolicies.id,
+            purpose: consentPolicies.purpose,
+            policyVersion: consentPolicies.policyVersion,
+            changeSummary: consentPolicies.changeSummary,
+          })
+          .from(consentPolicies)
+          .where(
+            and(
+              inArray(
+                consentPolicies.purpose,
+                allowed.map((row) => row.purpose),
+              ),
+              eq(consentPolicies.contextKind, 'platform'),
+              eq(consentPolicies.state, 'published'),
+              lte(consentPolicies.publishedAt, now),
+            ),
+          )
+        const current = new Map(published.map((row) => [row.purpose, row]))
+        const changes = allowed.flatMap((row) => {
+          const policy = current.get(row.purpose)
+          return policy && policy.id !== row.policyId
+            ? [
+                {
+                  purpose: row.purpose,
+                  previousPolicyVersion: row.policyVersion,
+                  policyVersion: policy.policyVersion,
+                  changeSummary: policy.changeSummary ?? null,
+                },
+              ]
+            : []
+        })
+        return ParentConsentChangesSchema.parse({ profileId, changes: changes.slice(0, 50) })
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )

@@ -4,6 +4,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import {
   LearningCourseDeliveryActorSchema,
   LearningOwnReadReceiptSchema,
+  PutCourseNextStepBodySchema,
 } from '@sistemazero/core/learning-identity'
 import { MoradaHouseSchema } from '@sistemazero/core/morada'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
@@ -204,6 +205,8 @@ export interface MembersRoutesDeps {
     downloads: Pick<LearningCourseExecution['downloads'], 'attachment' | 'ebook' | 'material'>
     /** "Minha lista" (Família 1.8): marcador privado, sem acesso nem progresso. */
     saved: Pick<LearningCourseExecution['saved'], 'list' | 'save' | 'remove'>
+    /** O próximo passo do adulto num curso (redesenho do Família, 12/12/2026). */
+    nextStep?: Pick<LearningCourseExecution['nextStep'], 'get' | 'put'>
     materialActors: Pick<LearningCourseExecution['materialActors'], 'resolve'>
   }
   /** P1-03: comparação em sombra das ferramentas livres; nunca muda a resposta. */
@@ -1345,6 +1348,28 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           return deps.courseExecution.saved.remove(courseRequest(headers), params.slug)
         },
         { params: SlugParams },
+      )
+      // O próximo passo do adulto (Realizador, 12/12/2026): "Parar e anotar onde parei" e "Leve
+      // uma ideia para casa". Só a conta adulta; texto vazio apaga.
+      .get(
+        '/courses/:slug/next-step',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.nextStep) throw new LearningIdentityUnavailableError()
+          return deps.courseExecution.nextStep.get(courseRequest(headers), params.slug)
+        },
+        { params: SlugParams },
+      )
+      .put(
+        '/courses/:slug/next-step',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.nextStep) throw new LearningIdentityUnavailableError()
+          const parsed = PutCourseNextStepBodySchema.safeParse(body)
+          if (!parsed.success) throw new ValidationError('Revise a frase do próximo passo.')
+          return deps.courseExecution.nextStep.put(courseRequest(headers), params.slug, parsed.data)
+        },
+        { params: SlugParams, body: t.Unknown() },
       )
       .get(
         '/courses/:slug/lessons/:lessonId',

@@ -120,10 +120,10 @@ await runFamiliaComponentBrowser(
       }
     }
     await page.goto(`${origin}/minha-familia/recados`)
-    await page.getByText('Lua', { exact: true }).click()
+    await page.locator('summary', { hasText: 'Lua' }).click()
     await page.getByText('O pulo do sapo · Parte 2: a força do pulo').waitFor()
     await page.getByText(/Dúvida na aula · Equipe Sistema Zero · Respondido/).waitFor()
-    await page.getByText('Teo', { exact: true }).click()
+    await page.locator('summary', { hasText: 'Teo' }).click()
     await page.getByText(/não tem permissão para acompanhar/).waitFor()
     await page.getByRole('button', { name: /O pulo do sapo/ }).click()
     await page.getByText('Experimente aumentar a força do pulo e testar de novo.').waitFor()

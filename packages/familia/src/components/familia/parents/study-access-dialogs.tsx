@@ -16,37 +16,6 @@ import { accessEndPreviewPhrase, formatAccessEnd, grantIsLive } from '@/lib/stud
 export const DIALOG_ACTIONS =
   'flex flex-wrap justify-end gap-2 [&_button]:min-h-11 [&_button]:rounded-full [&_button]:px-4'
 
-export function DurationSelect({
-  id,
-  value,
-  onChange,
-  disabled,
-  describedBy,
-}: {
-  id: string
-  value: StudyDuration
-  onChange: (value: StudyDuration) => void
-  disabled?: boolean
-  describedBy?: string
-}) {
-  return (
-    <select
-      id={id}
-      value={value}
-      onChange={(event) => onChange(Number(event.target.value) as StudyDuration)}
-      disabled={disabled}
-      aria-describedby={describedBy}
-      className="min-h-11 w-full rounded-xl border border-input bg-background px-3"
-    >
-      {STUDY_DURATIONS.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </select>
-  )
-}
-
 /**
  * O prazo de um acesso novo em botões de rádio (Somente hoje, 7, 30 e 90 dias): as opções ficam à
  * vista e se escolhe com um toque. Rádios nativos por dentro, então as setas do teclado andam
@@ -58,8 +27,11 @@ export function DurationChips({
   onChange,
   disabled,
   describedBy,
+  name = 'device-duration',
 }: {
   legend: string
+  /** O grupo dos rádios: a renovação usa o próprio, para não se misturar com o do aparelho novo. */
+  name?: string
   value: StudyDuration
   onChange: (value: StudyDuration) => void
   disabled?: boolean
@@ -76,7 +48,7 @@ export function DurationChips({
           >
             <input
               type="radio"
-              name="device-duration"
+              name={name}
               value={option.value}
               checked={value === option.value}
               onChange={() => onChange(option.value)}
@@ -142,15 +114,15 @@ export function RenewAccessDialog({
                 : `Venceu em ${formatAccessEnd(grant.expiresAt)}`}
             </dd>
           </dl>
-          <Field label="Novo prazo, a partir de hoje" htmlFor="renew-duration">
-            <DurationSelect
-              id="renew-duration"
-              value={days}
-              onChange={setDays}
-              disabled={busy}
-              describedBy="renew-end"
-            />
-          </Field>
+          {/* Realizador (12/12/2026): o prazo em botões, como no aparelho novo. */}
+          <DurationChips
+            legend="Novo prazo, a partir de hoje"
+            name="renew-duration"
+            value={days}
+            onChange={setDays}
+            disabled={busy}
+            describedBy="renew-end"
+          />
           <p id="renew-end" className="text-sm font-bold">
             Nova data: termina {accessEndPreviewPhrase(days)}.
           </p>

@@ -26,7 +26,7 @@ export default function ErrorPage({
     <StatusScreen
       art={<PixelMonitor />}
       title="Esta página tropeçou."
-      text="A falha foi do nosso lado. Seus jogos estão guardados. Tente de novo em instantes e, se repetir, fale com a equipe pela Ajuda."
+      text="A falha foi do nosso lado. O que você fez está guardado. Tente de novo em instantes e, se repetir, fale com a equipe pela Ajuda."
     >
       <button type="button" onClick={() => retry()} className="sz-btn">
         <RotateCcw aria-hidden="true" />
@@ -44,7 +44,7 @@ function PixelMonitor() {
   return (
     <svg viewBox="0 0 64 40" width="168" height="105" shapeRendering="crispEdges">
       <rect x="8" y="8" width="48" height="28" fill="var(--carta)" />
-      <rect x="12" y="12" width="40" height="20" fill="var(--escuro)" />
+      <rect x="12" y="12" width="40" height="20" fill="var(--secondary)" />
       <rect x="18" y="18" width="4" height="4" fill="var(--laranja)" />
       <rect x="42" y="18" width="4" height="4" fill="var(--laranja)" />
       <rect x="24" y="26" width="16" height="2" fill="var(--laranja)" />

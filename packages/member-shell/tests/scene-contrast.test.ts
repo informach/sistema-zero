@@ -186,18 +186,18 @@ describe('o papel da cena continua legível em todos os temas', () => {
 
   test('as ações normais e as do palco chegam a --primary nos apps de aluno', () => {
     const acoesCanonicas = PALETTES.map((palette) => derive(palette).action).sort()
-    const acoesDoPalco = PALETTES.map((palette) => derive(palette)['action-light'])
     const hosts = [
       ['kids', '../../community-kids/src/app/globals.css'],
       ['adulto', '../../familia/src/app/globals.css'],
     ] as const
+    // Redesenho do Família pelo perfil Realizador (12/12/2026): o palco do adulto ficou claro e
+    // deixou de trocar a ação pela versão clara da cor; os dois apps chegam à mesma ação.
     for (const [app, caminho] of hosts) {
       const acoesDoHost = cssHexValuesForCustomProperty(join(import.meta.dir, caminho), '--primary')
-      const esperadas =
-        app === 'adulto'
-          ? [...new Set([...acoesCanonicas, ...acoesDoPalco])].sort()
-          : acoesCanonicas
-      expect({ app, acoesDoHost: acoesDoHost.sort() }).toEqual({ app, acoesDoHost: esperadas })
+      expect({ app, acoesDoHost: acoesDoHost.sort() }).toEqual({
+        app,
+        acoesDoHost: acoesCanonicas,
+      })
     }
   })
 

@@ -35,7 +35,8 @@ function trackLabel(track: CourseTrack): string {
 }
 
 /** O sobretítulo do curso para pais: ele não pertence à escada 2D/3D da criação de jogos. */
-export const PARENTS_COURSE_KICKER = 'Curso para pais'
+// "Pais" não aparece na tela (redesenho de 12/12/2026): o curso é para quem está lendo.
+export const PARENTS_COURSE_KICKER = 'Curso para você'
 
 /**
  * "Jogos 2D · Iniciante", o sobretítulo dos cards de curso. O curso para pais (catálogo Kids,

@@ -1,12 +1,12 @@
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 /**
- * O cabeçalho de toda página do Família (`sz-band`, proposta de 03/12/2026): sobre o fundo claro da
- * página, o sobretítulo, o título na Baloo 2 e a frase de apoio. O escuro fica para os destaques
- * (`sz-palco`).
+ * O cabeçalho de toda página do Família (`sz-band`): sobre o fundo branco da página, o
+ * sobretítulo, o título em Nunito 800 e a frase de apoio (Realizador, 12/12/2026).
  */
 export function PageBand({
   kicker,
@@ -16,6 +16,7 @@ export function PageBand({
   actions,
   children,
   compact = false,
+  ouvir,
 }: {
   kicker?: ReactNode
   title: ReactNode
@@ -24,6 +25,8 @@ export function PageBand({
   actions?: ReactNode
   children?: ReactNode
   compact?: boolean
+  /** O que o "Ouvir esta página" lê (o título e a frase de apoio, em geral). Sem ele, sem botão. */
+  ouvir?: readonly string[]
 }) {
   return (
     <section className="sz-band">
@@ -31,7 +34,7 @@ export function PageBand({
         className={cn(
           'sz-page flex flex-col gap-3',
           // A faixa é clara como a página: embaixo, só o respiro até o corpo (que tem o próprio).
-          compact ? 'pt-7 pb-2' : 'pt-10 pb-2 md:pt-12 md:pb-3',
+          compact ? 'pt-6 pb-1' : 'pt-8 pb-1 md:pt-10 md:pb-2',
         )}
       >
         {back ? <BackLink href={back.href} label={back.label} /> : null}
@@ -41,7 +44,18 @@ export function PageBand({
             <h1 className={compact ? 'sz-h1-sm' : 'sz-h1'}>{title}</h1>
             {lead ? <p className="sz-lead">{lead}</p> : null}
           </div>
-          {actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
+          {actions || ouvir?.length ? (
+            <div className="flex flex-wrap items-center gap-3">
+              {ouvir?.length ? (
+                <ZappyOuvirButton
+                  textos={ouvir}
+                  rotulo="Ouvir esta página"
+                  className="sz-ouvir-pagina"
+                />
+              ) : null}
+              {actions}
+            </div>
+          ) : null}
         </div>
         {children}
       </div>
@@ -51,7 +65,7 @@ export function PageBand({
 
 /** O conteúdo da página, abaixo da faixa. */
 export function PageBody({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('sz-page flex flex-col gap-12 pt-8 pb-16', className)}>{children}</div>
+  return <div className={cn('sz-page flex flex-col gap-10 pt-7 pb-16', className)}>{children}</div>
 }
 
 /** "Voltar a …" com a seta: texto sempre visível e alvo de 48 px. */

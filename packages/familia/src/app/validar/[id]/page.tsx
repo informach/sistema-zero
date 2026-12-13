@@ -96,18 +96,18 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
                   </span>
                   <p className="sz-h1 m-0">{v.studentName}</p>
                   <p className="m-0 text-(--texto-claro-2)">
-                    concluiu o curso <strong className="text-white">{v.courseTitle}</strong>.
+                    concluiu o curso <strong className="text-foreground">{v.courseTitle}</strong>.
                   </p>
                 </div>
                 <dl className="m-0 flex flex-wrap justify-between gap-x-8 gap-y-3 border-(--linha-escura) border-t pt-5 text-(--texto-claro-2)">
                   <div className="flex flex-col">
                     <dt className="text-xs">Emitido em</dt>
-                    <dd className="m-0 font-bold text-white">{formatDate(v.issuedAt)}</dd>
+                    <dd className="m-0 font-bold text-foreground">{formatDate(v.issuedAt)}</dd>
                   </div>
                   {formatWorkloadHours(v.workloadHours) ? (
                     <div className="flex flex-col">
                       <dt className="text-xs">Carga horária</dt>
-                      <dd className="m-0 font-bold text-white">
+                      <dd className="m-0 font-bold text-foreground">
                         {formatWorkloadHours(v.workloadHours)}
                       </dd>
                     </div>
@@ -115,21 +115,21 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
                   {v.instructor ? (
                     <div className="flex flex-col">
                       <dt className="text-xs">Ministrado por</dt>
-                      <dd className="m-0 font-bold text-white">
+                      <dd className="m-0 font-bold text-foreground">
                         {[v.instructor.name, ...v.instructor.credentials].join(' · ')}
                       </dd>
                     </div>
                   ) : null}
                   <div className="flex flex-col">
                     <dt className="text-xs">Emitido por</dt>
-                    <dd className="m-0 font-bold text-white">
+                    <dd className="m-0 font-bold text-foreground">
                       {CERTIFICATE_ISSUER.legalName} · CNPJ {CERTIFICATE_ISSUER.cnpj}
                     </dd>
                   </div>
                   {v.serial ? (
                     <div className="flex flex-col">
                       <dt className="text-xs">Número do certificado</dt>
-                      <dd className="m-0 font-(family-name:--font-rotulo) text-white tracking-[0.04em]">
+                      <dd className="m-0 font-(family-name:--font-rotulo) text-foreground tracking-[0.04em]">
                         {v.serial}
                       </dd>
                     </div>

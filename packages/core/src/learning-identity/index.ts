@@ -103,6 +103,7 @@ export const LearningStorageContextSchema = z
   .readonly()
 export type LearningStorageContext = z.infer<typeof LearningStorageContextSchema>
 export * from './course-actor'
+export * from './course-next-step'
 export * from './delivery-actor'
 export * from './learning-showcase-source'
 export * from './own-read-authority'

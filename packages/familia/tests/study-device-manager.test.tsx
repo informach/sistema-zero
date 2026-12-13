@@ -170,9 +170,7 @@ describe('painel de aparelhos na área dos pais', () => {
     expect(within(dialog).getByText('André')).toBeTruthy()
     expect(within(dialog).getByText('Computador de casa')).toBeTruthy()
     expect(within(dialog).getByText(/^Até /)).toBeTruthy()
-    fireEvent.change(within(dialog).getByLabelText('Novo prazo, a partir de hoje'), {
-      target: { value: '30' },
-    })
+    fireEvent.click(within(dialog).getByRole('radio', { name: '30 dias' }))
     expect(
       within(dialog).getByText(`Nova data: termina ${accessEndPreviewPhrase(30)}.`),
     ).toBeTruthy()
@@ -184,8 +182,8 @@ describe('painel de aparelhos na área dos pais', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Renovar prazo' }))
     const again = screen.getByRole('dialog', { name: 'Renovar prazo' })
     expect(
-      (within(again).getByLabelText('Novo prazo, a partir de hoje') as HTMLSelectElement).value,
-    ).toBe('90')
+      (within(again).getByRole('radio', { name: '90 dias' }) as HTMLInputElement).checked,
+    ).toBe(true)
     fireEvent.click(within(again).getByRole('button', { name: 'Confirmar novo prazo' }))
     await waitFor(() => expect(patches).toEqual([{ action: 'renew', durationDays: 90 }]))
     expect((screen.getByRole('radio', { name: '7 dias' }) as HTMLInputElement).checked).toBe(true)

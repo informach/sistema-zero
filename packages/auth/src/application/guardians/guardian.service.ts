@@ -1,10 +1,14 @@
 import { InstantSchema, VersionSchema } from '@sistemazero/core/contracts'
+import { ValidationError } from '@sistemazero/core/errors'
 import {
   type FamilyPageRequest,
   FamilyPageRequestSchema,
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
-import { GuardianManagementRequestSchema } from '@sistemazero/core/family-identity/guardian-management'
+import {
+  GuardianManagementRequestSchema,
+  UpdateGuardianPermissionsSchema,
+} from '@sistemazero/core/family-identity/guardian-management'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
@@ -113,6 +117,49 @@ export class GuardianService {
         throw new GuardianVersionConflictError()
       case 'principal_requires_transfer':
         throw new FamilyStateConflictError()
+    }
+  }
+
+  /** F11 (Realizador, 12/12/2026): o principal muda o que quem acompanha pode fazer. */
+  async updateCompanionPermissions(
+    actor: VerifiedActor,
+    command: Readonly<{
+      profileId: string
+      guardianUserId: string
+      permissions: readonly string[]
+      expectedVersion: number
+      requestId: string
+    }>,
+    recentAuthentication: boolean,
+  ) {
+    this.assertParent(actor)
+    if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
+    const body = UpdateGuardianPermissionsSchema.safeParse({
+      permissions: command.permissions,
+      expectedVersion: command.expectedVersion,
+      requestId: command.requestId,
+    })
+    if (!body.success) throw new ValidationError('Escolha de uma a quatro permissões diferentes.')
+    const result = await this.families.updateCompanionPermissions({
+      actorUserId: actor.actorId,
+      actorSessionId: actor.sessionId,
+      profileId: IdentityUuidSchema.parse(command.profileId),
+      guardianUserId: IdentityUuidSchema.parse(command.guardianUserId),
+      permissions: body.data.permissions,
+      expectedVersion: body.data.expectedVersion,
+      requestId: body.data.requestId,
+    })
+    switch (result.outcome) {
+      case 'updated':
+        return { authorizationVersion: result.authorizationVersion }
+      case 'not_found':
+        throw new ProfileNotFoundError()
+      case 'version_conflict':
+        throw new GuardianVersionConflictError()
+      case 'principal_requires_transfer':
+        throw new FamilyStateConflictError()
+      case 'not_held':
+        throw new ForbiddenError('Você só pode conceder o que você mesmo pode fazer.')
     }
   }
 

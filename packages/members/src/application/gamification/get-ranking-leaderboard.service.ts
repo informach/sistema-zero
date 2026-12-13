@@ -104,9 +104,13 @@ export class GetRankingLeaderboardService {
     const unique = [...new Map(all.map((entry) => [entry.userId, entry])).values()]
     const [identities, hidden] = await Promise.all([
       this.identities(unique, input.audience),
-      input.audience === 'kids' && this.selfOnly
+      this.selfOnly
         ? this.selfOnly
-            .selfOnly(unique.filter((entry) => entry.userId !== userId).map((e) => e.userId))
+            .selfOnly(
+              unique.filter((entry) => entry.userId !== userId).map((e) => e.userId),
+              // O adulto do Família também pode sair do ranking (Realizador, 12/12/2026).
+              input.audience === 'adult' ? 'adult_account' : 'learner_profile',
+            )
             .catch((): ReadonlySet<string> => new Set())
         : Promise.resolve<ReadonlySet<string>>(new Set()),
     ])

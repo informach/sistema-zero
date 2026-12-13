@@ -73,7 +73,7 @@ const pacote = (await import('../../src/app/(app)/pacote/page')).default
 test('catálogo adulto vazio e fonte parental fora não anuncia catálogo vazio', async () => {
   parentStatus = 503
   const html = renderToStaticMarkup(await aprender())
-  expect(html).toContain('Cursos para pais indisponíveis agora.')
+  expect(html).toContain('Os cursos para você estão indisponíveis agora.')
   expect(html).not.toContain('Nenhum curso publicado ainda.')
 })
 test('vazio só é mostrado com as duas fontes disponíveis', async () => {

@@ -78,9 +78,11 @@ describe('a leitura do curso', () => {
   test('falha do catálogo dos pais não é inexistência de curso ou aula', async () => {
     for (const catalog of [{ status: 503, slugs: ['vilao-em-aliado'] }, 'throws' as const]) {
       const { reads, calls } = fakeMembers({ adult: 404, catalog })
-      await expect(reads.course('vilao-em-aliado')).rejects.toThrow('catálogo dos cursos para pais')
+      await expect(reads.course('vilao-em-aliado')).rejects.toThrow(
+        'catálogo dos cursos para adultos',
+      )
       await expect(reads.lesson('vilao-em-aliado', 'aula-1')).rejects.toThrow(
-        'catálogo dos cursos para pais',
+        'catálogo dos cursos para adultos',
       )
       expect(calls.filter((call) => call.options?.parents).length).toBe(0)
     }

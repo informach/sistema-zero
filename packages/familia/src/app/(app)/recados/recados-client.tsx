@@ -144,7 +144,7 @@ export function RecadosList({
                   className={cn(
                     'sz-card-sm flex items-start gap-3.5 p-4 text-foreground no-underline transition-colors hover:bg-background',
                     selected &&
-                      'bg-(--aviso-tint) shadow-[inset_4px_0_0_var(--cta)] hover:bg-(--aviso-tint)',
+                      'bg-(--acao-tint) shadow-[inset_3px_0_0_var(--pen-acao)] hover:bg-(--acao-tint)',
                   )}
                 >
                   <span

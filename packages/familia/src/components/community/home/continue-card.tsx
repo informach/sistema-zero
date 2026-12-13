@@ -12,7 +12,16 @@ const lessonHref = (courseSlug: string, lessonId: string) =>
  * O cartão "Continuar" do Início (direção de arte de 18/10/2026): a capa, a próxima aula com o
  * módulo e a duração, o resumo do módulo, o progresso no curso e os dois botões.
  */
-export function ContinueCard({ course, next }: { course: CourseDetailView; next: NextLesson }) {
+export function ContinueCard({
+  course,
+  next,
+  nextStep = null,
+}: {
+  course: CourseDetailView
+  next: NextLesson
+  /** A frase que a pessoa anotou ao parar ou no fim da aula (Realizador, 12/12/2026). */
+  nextStep?: string | null
+}) {
   const { progress } = course
   const meta = [
     `Aula ${next.number}`,
@@ -42,6 +51,14 @@ export function ContinueCard({ course, next }: { course: CourseDetailView; next:
           </div>
           <ProgressBar value={progress.percent} label={`Progresso em ${course.title}`} />
         </div>
+        {nextStep ? (
+          <div className="flex flex-col gap-1 rounded-[0.75rem] bg-(--secondary) px-4 py-3">
+            <span className="font-bold text-muted-foreground text-xs uppercase tracking-[0.1em]">
+              Seu próximo passo
+            </span>
+            <span>{nextStep}</span>
+          </div>
+        ) : null}
         <div className="mt-2 flex flex-wrap gap-3">
           <Link href={lessonHref(course.slug, next.lesson.id)} prefetch={false} className="sz-btn">
             <Play className="fill-current" aria-hidden />

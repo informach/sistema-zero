@@ -1447,6 +1447,8 @@ export const consentPolicies = auth.table(
     textVersion: text('text_version').notNull(),
     textSha256: text('text_sha256').notNull(),
     textBody: text('text_body').notNull(),
+    /** "O que mudou nesta versão" (Realizador, 12/12/2026): ajuda de leitura, fora do hash. */
+    changeSummary: text('change_summary'),
     state: text('state', { enum: ['draft', 'published', 'withdrawn'] })
       .notNull()
       .default('draft'),

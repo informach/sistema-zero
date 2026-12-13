@@ -111,8 +111,9 @@ test('actual FamilyPage remains available with a guardian child when financial d
 })
 test('actual ParentsPage includes the guardian child without requiring a family purchase', async () => {
   render(await homePage({ searchParams: Promise.resolve({}) }))
-  // Quem acompanha o progresso vê a linha do formato antigo (nome e semana, 07/12/2026).
-  expect(screen.getByRole('link', { name: /Lua/ })).toBeTruthy()
+  // Redesenho do Realizador (12/12/2026): o endereço da área mostra as crianças, como a página
+  // Crianças (Resumo e Crianças viraram uma tela só).
+  expect(screen.getByRole('link', { name: 'Ver a página de Lua' })).toBeTruthy()
   expect(ownershipReads).toEqual([])
   expect(avatarReads).toEqual([[profile.profileId]])
   expect(grantReads).toEqual([[]])
