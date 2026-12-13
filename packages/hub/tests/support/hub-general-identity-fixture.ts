@@ -14,14 +14,14 @@ import {
 export function hubGeneralIdentityFixture(
   same: string = randomUUID(),
   /** Junção: `{ allocated }` (Escola) ou a geração da conta como texto (acordos da comunidade). */
-  second: { allocated?: boolean; generation?: string } | string = {},
+  second: { allocated?: boolean; generation?: string; authorizerAccountId?: string } | string = {},
 ) {
   const options = typeof second === 'string' ? { generation: second } : second
   const generation = options.generation ?? '2026-01-01T00:00:00.123456Z'
   let time = Date.now()
   const started = time,
     creator = randomUUID(),
-    authorizer = randomUUID(),
+    authorizer = options.authorizerAccountId ?? randomUUID(),
     familyId = randomUUID()
   const childIdentity = options.allocated
     ? {

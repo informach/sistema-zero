@@ -12,6 +12,10 @@ import type { Actor } from './access/access-resolution.service'
 
 /** Sessão adulta própria: nem perfil (a criança, inclusive o perfil-padrão legado) nem Kids. */
 export function isAdultAccountActor(actor: Actor): boolean {
+  if (actor.currentIdentity) {
+    actor.currentIdentity.assertCurrent()
+    return actor.currentIdentity.kind === 'adult_account'
+  }
   return !actor.kidsContext && actor.userId === actor.accountId
 }
 
