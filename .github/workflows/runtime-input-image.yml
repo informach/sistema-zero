@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {scenario: correto, samples: 5}
+          - {scenario: correto, samples: 10}
           - {scenario: renomeada, samples: 3}
           - {scenario: sem-memoria, samples: 3}
           - {scenario: sem-decisao, samples: 3}
@@ -31,7 +31,7 @@ jobs:
           run-id: 49065038389
           name: studio-runtime-image-a13ec29bf0009c7c55940dd00df1f2644331c43a
           path: .cache/studio-runtime-image
-      - name: Conferir a imagem anterior e montar somente os módulos de entrada candidatos
+      - name: Conferir a imagem anterior e montar entrada e pulsos adaptativos candidatos
         run: |
           set -euo pipefail
           sha256sum --check .cache/studio-runtime-image/SHA256SUMS
