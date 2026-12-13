@@ -43,7 +43,8 @@ function setup(kind: 'adult_account' | 'learner_profile' = 'adult_account') {
   const steps = new MemorySteps(clock)
   const source = freeToolActorFixture({ clock, kind })
   const actor = source.actor
-  if (actor.kind === 'owned_learner_profile') throw new Error('Fixture inesperada.')
+  if (actor.kind !== 'adult_account' && actor.kind !== 'learner_profile')
+    throw new Error('Fixture inesperada.')
   const context = currentLearningStorageContext(source)
   const own = new LearningOwnIdentityService({
     clock,
