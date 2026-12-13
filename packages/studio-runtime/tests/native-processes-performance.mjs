@@ -67,9 +67,7 @@ const policies = trustedShader
   ? ['baseline', 'shared2', 'shared2trusted1', 'shared2trusted2']
   : shaderThreads
     ? ['baseline', 'shared2', 'shared2threads1', 'shared2threads2']
-    : policySelection === 'shared-only'
-      ? ['baseline', 'shared2']
-      : ['baseline', 'shared2', 'isolated2']
+    : ['baseline', 'shared2']
 // Only synthetic GitHub diagnostics use this telemetry. No learner values are captured.
 const gpuProbe = `
 async function captureDiagnosticGpuWorkers(index) {
@@ -130,44 +128,7 @@ function variant(policy) {
     }
     return decorateDiagnostic(script)
   }
-  const size = 2
-  let result = replaceOnce(source, 'let browser\n', 'const browsers = []\nlet browser\n')
-  const launchStart = result.indexOf('  browser = await chromium.launch({')
-  const launchEnd = result.indexOf('  const queue =', launchStart)
-  assert(launchStart > 0 && launchEnd > launchStart)
-  const launch = result.slice(launchStart, launchEnd)
-  const create = launch.replace('  browser = await ', '    const owned = await ')
-  result =
-    result.slice(0, launchStart) +
-    `  for (let worker = 0; worker < Math.min(${size}, objectives.length); worker++) {\n${create}    browsers.push(owned)\n  }\n` +
-    result.slice(launchEnd)
-  result = replaceOnce(
-    result,
-    'const concurrency = renders3d ? 1 : CONCURRENCY',
-    `const concurrency = renders3d ? ${size} : CONCURRENCY`,
-  )
-  result = replaceOnce(result, '}, async () => {', '}, async (_, worker) => {')
-  result = replaceOnce(
-    result,
-    'runObjective(next.objective, next.index)',
-    'runObjective(next.objective, next.index, browsers[worker])',
-  )
-  result = replaceOnce(
-    result,
-    'if (browser) await browser.close().catch(() => undefined)',
-    'await Promise.all(browsers.map((owned) => owned.close().catch(() => undefined)))',
-  )
-  result = replaceOnce(
-    result,
-    'async function runObjective(objective, index) {',
-    'async function runObjective(objective, index, activeBrowser = browser) {',
-  )
-  result = replaceOnce(
-    result,
-    'const context = await browser.newContext({',
-    'const context = await activeBrowser.newContext({',
-  )
-  return decorateDiagnostic(result)
+  throw new Error('Unsupported diagnostic policy')
 }
 const expected = (id) =>
   scenario === 'sem-movimento'

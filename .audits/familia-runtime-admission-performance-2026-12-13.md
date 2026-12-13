@@ -75,3 +75,18 @@ na raiz imutável do runtime e muda apenas o diretório de lançamento do navega
 mantendo a raiz absoluta do projeto, mundos, passos, relógios e critérios. CDP
 deve demonstrar mudança real das threads; se não demonstrar, não se conclui que
 a configuração foi aplicada. Nada disso entra no produto sem evidência própria.
+
+O nativo49060686409 concluiu32/32amostras,160veredictos e nenhum erro genérico;
+os20corretos tiveram mediana32.369,5ms/p95por posto32.626ms. A promoção continua
+bloqueada pelo comparativo, não por falta de prova funcional.
+
+O diagnóstico49061743085 também concluiu os cinco cenários com todos os
+veredictos esperados. CDP confirmou o diretório confiável nas variantes novas,
+mas os workersGPU permaneceram4em todos os modos. Não há efeito demonstrado
+da configuração, nem ganho consistente. A hipóteseINI é descartada também nesse
+diretório; não se altera sandbox, relógio ou critérios para forçá-la.
+
+Foi reproduzido e removido o antigo modo diagnóstico isolated2: seus anchors
+anteriores à instrumentação já não correspondiam ao launcher da imagem pinada.
+O modo padrão atual só oferece baseline/shared2; as experiências históricas
+continuam preservadas em seus artefatos, sem um caminho inválido no executor.
