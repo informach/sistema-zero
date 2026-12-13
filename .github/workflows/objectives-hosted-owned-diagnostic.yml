@@ -1,0 +1,99 @@
+name: Diagnóstico hospedado sintético no Worker temporário próprio
+on:
+  push:
+    branches: [ops/objectives-sdk-stage-compat-20261212]
+    paths: [.github/workflows/objectives-hosted-owned-diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Conferir a main aprovada; diagnóstico não publica código nem altera catálogo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {execFileSync} from 'node:child_process'
+          import {resolveProductionSource} from './scripts/ci/production-release.mjs'
+          const sha='7615936275d2624e5bcfe1278810a6abf332cab8'
+          assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sha)
+          const get=async path=>{
+            const response=await fetch(`https://api.github.com/repos/informach/sistema-zero${path}`,{headers:{Authorization:`Bearer ${process.env.GH_TOKEN}`},signal:AbortSignal.timeout(30000)})
+            assert(response.ok);return response.json()
+          }
+          console.log(JSON.stringify({source:await resolveProductionSource(sha,get),diagnostic:true,qualification:false,learnerData:false}))
+          JS
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Acrescentar somente fases e códigos permitidos ao caso sintético
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {readFileSync,writeFileSync} from 'node:fs'
+          const path='packages/studio-runtime/scripts/qualify-objectives-hosted.ts'
+          let source=readFileSync(path,'utf8')
+          const replace=(before,after)=>{assert(source.includes(before),before);source=source.replace(before,after)}
+          const prefix=`let diagnosticStage='initialization'
+          let requestCount=0
+          const originalFetch=globalThis.fetch
+          const safeCode=(value:unknown)=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(value)?value:undefined
+          globalThis.fetch=async(...args:Parameters<typeof fetch>)=>{
+            const started=performance.now()
+            const response=await originalFetch(...args)
+            if(requestCount++<150){
+              const raw=args[0],url=new URL(typeof raw==='string'?raw:raw instanceof URL?raw.href:raw.url)
+              const allowed=new Set(['v1','python','sdk','curation','analysis','source','compile','check','inspect','prepare','run','status','stop','close','namespace','execute','runtimes','files','frame.html','metadata','lease','leases'])
+              const route=url.pathname.split('/').map(part=>allowed.has(part)?part:part?':':'').join('/')
+              let code
+              if(!response.ok&&Number(response.headers.get('content-length')??20000)<=16000){try{const body=await response.clone().json();code=safeCode(body?.code??body?.error?.code)}catch{}}
+              console.log(JSON.stringify({diagnostic:true,phase:diagnosticStage,route,status:response.status,elapsedMs:Math.round(performance.now()-started),code}))
+            }
+            return response
+          }
+          `
+          source=prefix+source
+          replace('  const response = await fetch(',"  diagnosticStage='public-sdk-metadata'\n  const response = await fetch(")
+          replace('  for (const original of baseline.worker.deployments) {',"  for (const original of baseline.worker.deployments) {\n    diagnosticStage='historical-sdk-'+previousSdksVerified")
+          replace('  const hosts = configuration.catalog.releases',"  diagnosticStage='runtime-policy'\n  const hosts = configuration.catalog.releases")
+          replace('  for (const correct of [true, false]) {',"  for (const correct of [true, false]) {\n    diagnosticStage=correct?'correct-project-capture':'incorrect-project-capture'")
+          replace('    const result = await checker.grade({',"    diagnosticStage=correct?'correct-project-grade':'incorrect-project-grade'\n    const result = await checker.grade({")
+          replace('    assert.equal(result.passed, correct)',"    console.log(JSON.stringify({diagnostic:true,phase:diagnosticStage,expected:correct,passed:result.passed,results:result.results.map(item=>({passed:item.passed,kind:item.kind,verifiedBy:item.verifiedBy}))}))\n    assert.equal(result.passed, correct)")
+          replace('} catch {\n  // Never print provider',"} catch (error) {\n  console.log(JSON.stringify({diagnostic:true,qualification:false,phase:diagnosticStage,errorName:safeCode(error?.name),code:safeCode(error?.code)}))\n  // Never print provider")
+          writeFileSync(path,source)
+          JS
+      - name: Executar somente a autoridade e os projetos sintéticos no Worker próprio
+        env:
+          RUNTIME_TARGET: staging
+          EXPECTED_SHA: 7615936275d2624e5bcfe1278810a6abf332cab8
+          RUNTIME_QUALIFICATION_ORIGIN: https://sz-runtime-qualification-49059450110-1.helena-bcc.workers.dev
+          SZ_OBJECTIVES_RUNTIME_TOKEN: ${{ secrets.SZ_QUALIFICATION_DIAGNOSTIC_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p output/owned-hosted-diagnostic
+          set +e
+          bun --no-env-file packages/studio-runtime/scripts/qualify-objectives-hosted.ts > output/owned-hosted-diagnostic/diagnostic.log 2>&1
+          status=$?
+          set -e
+          printf '{"diagnostic":true,"qualification":false,"exit":%s,"learnerData":false}\n' "$status" > output/owned-hosted-diagnostic/receipt.json
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owned-hosted-diagnostic-${{ github.run_id }}
+          path: output/owned-hosted-diagnostic
+          if-no-files-found: error
+          retention-days: 14
