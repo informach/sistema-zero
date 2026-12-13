@@ -19,6 +19,7 @@ test('falhas de disponibilidade registram somente status e código público', ()
     error.message = 'private request contents'
     const response = buildErrorResponse({ code: 'UNKNOWN', error, logger })
     expect(response.status).toBe(503)
+    expect(response.headers?.['x-sz-planned-pause']).toBeUndefined()
     expect(warn.mock.calls.at(-1)).toEqual([
       'domain.unavailable',
       { code: error.code, status: 503 },

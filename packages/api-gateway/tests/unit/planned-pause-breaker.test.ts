@@ -24,7 +24,7 @@ const members: CircuitBreakerConfig = {
   cooldownMs: 10_000,
 }
 
-function harness(answer: () => Response) {
+function harness(answer: () => Response, serviceId = 'members') {
   let calls = 0
   const forwarder: Forwarder = {
     forward: async () => {
@@ -48,8 +48,8 @@ function harness(answer: () => Response) {
     logger: createLogger({ level: 'error' }),
   })
   const input = (method: ProxyInput['method'] = 'POST'): ProxyInput => ({
-    serviceId: 'members',
-    targets: [{ id: 'members-1', baseUrl: 'http://members.local', weight: 1 }],
+    serviceId,
+    targets: [{ id: `${serviceId}-1`, baseUrl: `http://${serviceId}.local`, weight: 1 }],
     lb: new RoundRobinLoadBalancer(),
     method,
     path: '/members/creations/studio/nave/upload',
@@ -73,6 +73,45 @@ const migrating = (marker: string | null = 'creation-source') =>
   })
 
 describe('pausa planejada do Members e o disjuntor', () => {
+  test('o hold de denúncias não ejeta o Hub nem impede a próxima fila saudável', async () => {
+    let held = true
+    const h = harness(
+      () =>
+        held
+          ? new Response(JSON.stringify({ error: { code: 'HUB_LEGACY_REPORT_HISTORY_HELD' } }), {
+              status: 503,
+              headers: { 'x-sz-planned-pause': 'hub-report-history' },
+            })
+          : new Response(JSON.stringify({ pending: [] }), { status: 200 }),
+      'hub',
+    )
+    // A espera mantém vivo o backoff unref do controle negativo; não retarda o proxy.
+    const [first] = await Promise.all([
+      h.engine.proxy({ ...h.input('GET'), path: '/hub/admin/reports' }),
+      Bun.sleep(50),
+    ])
+    expect(first.response.status).toBe(503)
+    await first.response.body?.cancel()
+    expect(h.calls()).toBe(1)
+    for (let i = 1; i < 25; i++) {
+      const result = await h.engine.proxy({
+        ...h.input('GET'),
+        path: '/hub/admin/reports',
+        retry: { maxRetries: 0, baseDelayMs: 1, maxDelayMs: 1 },
+      })
+      expect(result.response.status).toBe(503)
+      await result.response.body?.cancel()
+    }
+    expect(h.calls()).toBe(25)
+    expect((await h.breaker.beforeCall('hub', 'hub-1')).state).toBe('closed')
+    expect(h.health.isHealthy('hub-1')).toBe(true)
+    held = false
+    const pending = await h.engine.proxy({ ...h.input('GET'), path: '/hub/admin/pending' })
+    expect(pending.response.status).toBe(200)
+    expect(await pending.response.json()).toEqual({ pending: [] })
+    expect(h.calls()).toBe(26)
+  })
+
   test('25 respostas da fonte pausada não abrem o disjuntor; a resposta chega com retry-after', async () => {
     const h = harness(() => migrating())
     for (let i = 0; i < 25; i++) {
