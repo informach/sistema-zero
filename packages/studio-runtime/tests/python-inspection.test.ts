@@ -21,7 +21,13 @@ import {
 import { runIsolatedPythonValidation } from '../src/python-playtest'
 import { pythonDistributionFixture } from './python-distribution-fixture'
 
-async function fixture(fixtureOptions: { playtest?: boolean; compressed?: boolean } = {}) {
+async function fixture(
+  fixtureOptions: {
+    playtest?: boolean
+    compressed?: boolean
+    extraFiles?: ReadonlyMap<string, Uint8Array<ArrayBuffer>>
+  } = {},
+) {
   const runtime = await pythonDistributionFixture(fixtureOptions)
   const files = new Map([
     [
@@ -242,10 +248,13 @@ test('a failed runtime transfer drains the other owned writes before destroying 
   })
   void work.catch(() => {})
   await started
-  await new Promise<void>((resolve) => setImmediate(resolve))
-  expect(failedRead).toBe(true)
-  expect(f.counts().destroyed).toBe(0)
-  release()
+  try {
+    await new Promise<void>((resolve) => setImmediate(resolve))
+    expect(failedRead).toBe(true)
+    expect(f.counts().destroyed).toBe(0)
+  } finally {
+    release()
+  }
   await expect(work).rejects.toBe(failure)
   expect(pythonInspectionFailurePhase(failure)).toBe('read-runtime')
   expect(ran).toBe(false)
@@ -263,6 +272,34 @@ test('an undefined transfer rejection can never become successful preparation', 
   ).rejects.toBeUndefined()
   expect(ran).toBe(false)
   expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 0 })
+})
+
+test('runtime transfers also bound the bytes in flight for larger admitted SDK files', async () => {
+  const data = new Uint8Array(8 * 1024 ** 2 + 1)
+  const f = await fixture({
+    extraFiles: new Map(['large-a.bin', 'large-b.bin', 'large-c.bin'].map((path) => [path, data])),
+  })
+  let inFlight = 0,
+    peak = 0
+  const read = f.input.readRuntime
+  const write = f.sandbox.writeFile
+  f.input.readRuntime = async (path) => {
+    inFlight += f.runtime.contents.get(path)!.byteLength
+    peak = Math.max(peak, inFlight)
+    await new Promise<void>((resolve) => setImmediate(resolve))
+    return read(path)
+  }
+  f.sandbox.writeFile = async (path, content, options) => {
+    await write(path, content, options)
+    const separator = path.indexOf('/runtime/')
+    if (separator !== -1)
+      inFlight -= f.runtime.contents.get(path.slice(separator + '/runtime/'.length))!.byteLength
+  }
+  expect(await runIsolatedPythonInspection(f.input)).toEqual(f.report)
+  expect(peak).toBeGreaterThan(8 * 1024 ** 2)
+  expect(peak).toBeLessThanOrEqual(16 * 1024 ** 2)
+  expect(inFlight).toBe(0)
+  expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 1 })
 })
 
 test('operational failures identify the phase without logging private errors or source', async () => {
