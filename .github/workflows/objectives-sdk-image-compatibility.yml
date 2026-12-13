@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: b5e021b821322818fb75532117e13d297b773759
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -29,7 +31,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
-          for (const [id,sha] of [['49033819473','67b3359481a3c5c659fdd7940a471ccf4b2cdea4'],['49027044042','3b875a2120d4697605f5ea3748e974219120f4e9']]) {
+          for (const [id,sha] of [['49044117872','0d087ab34b296ac773c79c094acdb6938197814d'],['49027044042','3b875a2120d4697605f5ea3748e974219120f4e9']]) {
             const r=await fetch(`https://api.github.com/repos/informach/sistema-zero/actions/runs/${id}`,{headers:{Authorization:`Bearer ${process.env.GH_TOKEN}`},signal:AbortSignal.timeout(30000)})
             assert(r.ok)
             const run=await r.json()
@@ -39,8 +41,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49033819473
-          name: studio-runtime-image-67b3359481a3c5c659fdd7940a471ccf4b2cdea4
+          run-id: 49044117872
+          name: studio-runtime-image-0d087ab34b296ac773c79c094acdb6938197814d
           path: .cache/qualified-stage-image
       - uses: actions/download-artifact@v4
         with:
@@ -55,7 +57,7 @@ jobs:
           import {createHash} from 'node:crypto'
           import {createReadStream,readFileSync,mkdirSync,cpSync,copyFileSync,writeFileSync} from 'node:fs'
           const stage='.cache/qualified-stage-image', sdk='.cache/qualified-public-sdk', combination='.cache/exact-stage-sdk'
-          for(const [folder,sha] of [[stage,'67b3359481a3c5c659fdd7940a471ccf4b2cdea4'],[sdk,'3b875a2120d4697605f5ea3748e974219120f4e9']]) {
+          for(const [folder,sha] of [[stage,'0d087ab34b296ac773c79c094acdb6938197814d'],[sdk,'3b875a2120d4697605f5ea3748e974219120f4e9']]) {
             assert.equal(readFileSync(`${folder}/source-sha.txt`,'utf8').trim(),sha)
             const expected=/^([a-f0-9]{64})\s+[^\r\n]*runtime-image\.tar\.gz\s*$/.exec(readFileSync(`${folder}/SHA256SUMS`,'utf8'))
             assert(expected)
@@ -68,7 +70,7 @@ jobs:
           mkdirSync(combination,{recursive:true})
           cpSync(`${sdk}/python`,`${combination}/python`,{recursive:true})
           for(const file of ['image-id.txt','validation-profile.json']) copyFileSync(`${stage}/${file}`,`${combination}/${file}`)
-          const receipt={version:1,kind:'explicit-cross-qualified-composition',source:process.env.GITHUB_SHA,imageSource:'67b3359481a3c5c659fdd7940a471ccf4b2cdea4',imageRun:'49033819473',imageId:readFileSync(`${stage}/image-id.txt`,'utf8').trim(),sdkSource:'3b875a2120d4697605f5ea3748e974219120f4e9',sdkRun:'49027044042',sdkDistributionSha256:sdkHash,originalArtifactsModified:false,publication:false,learnerDataRead:false}
+          const receipt={version:1,kind:'explicit-cross-qualified-composition',source:process.env.GITHUB_SHA,imageSource:'0d087ab34b296ac773c79c094acdb6938197814d',imageRun:'49044117872',imageId:readFileSync(`${stage}/image-id.txt`,'utf8').trim(),sdkSource:'3b875a2120d4697605f5ea3748e974219120f4e9',sdkRun:'49027044042',sdkDistributionSha256:sdkHash,originalArtifactsModified:false,publication:false,learnerDataRead:false}
           writeFileSync(`${combination}/composition.json`,JSON.stringify(receipt,null,2))
           console.log(JSON.stringify(receipt))
           JS
