@@ -92,6 +92,8 @@ test('histórico de denúncia não pode revelar relato/denunciante ao staff comu
       jsonRequest('GET', '/hub/admin/reports?limit=20&offset=0', { headers: staff }),
     ),
     body = await response.text()
+  expect(response.headers.get('x-sz-planned-pause')).toBe('hub-report-history')
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
   // Contrato proposto: hold explícito, sem fingir que uma lista vazia significa ausência.
   expect({
     status: response.status,

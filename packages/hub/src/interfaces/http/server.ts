@@ -102,8 +102,9 @@ export function createServer(deps: HttpDeps) {
       }
     })
     .onError({ as: 'global' }, ({ code, error, set }) => {
-      const { status, body } = buildErrorResponse({ code, error, logger: deps.logger })
+      const { status, body, headers } = buildErrorResponse({ code, error, logger: deps.logger })
       set.status = status
+      for (const [name, value] of Object.entries(headers ?? {})) set.headers[name] = value
       return body
     })
     // Suporte na área da criança (09/12/2026): a sessão de suporte só lê no Hub. No `onRequest`,
