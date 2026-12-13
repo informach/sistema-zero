@@ -50,7 +50,6 @@ jobs:
           replace('      const left = (target - c) * sign','      note("cruise",{c,target,alongX,speed,latency,still}); const left = (target - c) * sign')
           replace('        // A última coordenada','        note("leg",{index,goal,finalLeg,x,z,tx,tz,distance,held,previousPulse});\n        // A última coordenada')
           replace('        await page.waitForTimeout(duration)','        note("pulse",{next,coordinate,remaining,duration}); await page.waitForTimeout(duration)')
-          replace('    await release()\n  } finally {','    await release()\n  } finally {')
           replace('  } finally {\n    await release()\n  }','  } finally {\n    await release(); writeFileSync(`/workspace/navigation-${traceId}.json`,JSON.stringify({diagnosticOverlay:true,qualification:false,actorPath:step.actorPath,targetPath:step.targetPath,trace},null,2))\n  }')
           writeFileSync(path,source)
           const test='packages/studio-runtime/tests/jardim-performance-image.ts'
