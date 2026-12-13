@@ -1,7 +1,11 @@
 # Objetivos por lógica — promoção para produção
 
 Autorizado pela Helena em 12/12/2026. Execução inline, sem subagentes.
-Revisão de 13/12, 02:00 UTC. Main integrada; uploads R2 e prova hospedada em execução.
+Checkpoint de 13/12, 05:03 UTC: main integrada; publicador aprovado; publicação
+retida pela matriz 3D, com correção adicional de entrada em qualificação.
+O SDK imutável de produção foi enviado ao R2 e ao bucket de qualificação,
+sem ativação dos seletores de produção. Exigir ainda recibo próprio do envio
+da distribuição integral de staging antes de selecionar seu catálogo.
 **Nenhum aplicativo ou Worker de produção publicado por esta onda até este checkpoint.**
 
 ## Pacote e continuidade
@@ -91,9 +95,18 @@ Preparação 49029646626: nenhum upload ou seletor ativado.
 | Manifesto | `9953da8f014c19df4dd430ef5605d9bba2f08eddd45bc128bd1669fd342e9f30` |
 | Distribuição (131 arquivos) | `540986555ddb5849f6772a2269068173d9d9a0ebd19beb7426fb7ee993e40867` |
 | Worker produção | `aec26452b668081eb54a4905bcbba4c6af8012e43616af0fbcc73b6431139615` |
-| Worker staging | `eb602b98c022d2bfc354aba523f4cc37fdfa18a50ea00fdc469e83fac3b8193c` |
 | Política Members produção | `bb8c02a98830e40a13f3f2fe819b8eca62b9d4c22d04e07fe3966adca1c98188` |
-| Política Members staging | `ef6f028fe85bae8e86e5a0fa07d2414919f2cd97dc34f3a6e0187f1e42dbc9fb` |
+
+Staging usa sua distribuição integral própria, já preparada pela outra frente e
+preservada na integração. Não selecionar o antigo plano reduzido EF/EB nessa staging.
+
+| Artefato de staging | Identidade |
+| --- | --- |
+| SDK qualificado | run `49040482173`, origem `0d087ab34b296ac773c79c094acdb6938197814d` |
+| Distribuição | `a0ab217cc42052ae44b6a758a6cdba1c747cd2e78b350176bea9bcb5b34c4888` |
+| Manifesto | `b874614b18aa03e1b0b6de520395440b6c3549982810cc20e7cc8285ab2c10c8` |
+| Worker | `ed5bd7f7fbfaaf04e4de9ea9423a0874d3fb315a2f74e7f7be7c573d9e9ab03d` |
+| Política Members | `fb64348b44f6c0e23b840829e9345e1474482b4d7594d3531122e1b4c3d4dafc` |
 
 Conserva as sete capacidades anteriores, as origens e JavaScript como padrão.
 Produção mantém as três releases históricas; staging mantém as oito. Só a ativa
@@ -108,6 +121,121 @@ catálogo. O deploy confere bytes e marcador remotos antes de mudar o seletor.
 Origens, histórico, secrets, buckets e namespaces anteriores não podem derivar.
 
 ## Ordem operacional obrigatória
+
+### Publicador R2: Node obrigatório
+
+As primeiras rodadas de upload 49053256287 e homologação 49053258694 foram
+canceladas na abertura do proxy R2, antes de publicar o Worker temporário. Os
+seletores continuam nas versões anteriores. Não considerar esses uploads completos.
+A inspeção remota não encontrou o marcador nem os arquivos iniciais consultados.
+
+Diagnóstico somente leitura 49054564099: a inicialização do Wrangler em Bun não
+terminou no limite de 30 segundos; a mesma leitura em Node conectou, conferiu o
+SHA do catálogo existente e encerrou o proxy. Correção PR351, origem
+`0b3bec568ad3b860bc10f6bb96f4bf892b512133`: ambos os workflows canônicos empacotam
+o publicador para Node24, com Wrangler externo. O conector rejeita Bun antes da
+conexão; a preparação continua usando o mesmo Biome, por processo compatível com
+Node e Bun, com saída e tempo limitados. Não trocar checksums R2 nativos por ETag.
+
+Qualificação sem publicação 49054970030 aprovada: planos, marcador, SDK e políticas
+formatadas conservaram exatamente todos os hashes anteriores; testes de integridade,
+imutabilidade e limpeza e tipos operacionais passaram. CI completo 49054974756
+e plano Railway 49054975980 são os gates da correção antes do novo merge e upload.
+Integração staging local/remota em `cd73b44276`, CI 49055009428. O CI/deploy anterior
+49046041169, origem `7ef1fc1c1b`, terminou aprovado.
+
+Após a prova de staging, a ativação FB/hosts deve usar `skip-deploys` e uma nova
+rodada completa do CI no mesmo SHA, com `services=members,auth`. Não repetir apenas
+o job de deploy: a validação da origem e o cálculo de baseline exigem evidências
+coerentes da tentativa e a repetição parcial pode invalidar futuras consultas.
+Sobrepor essa rodada às ondas de aplicativos de produção, sem mudar source de
+staging durante a qualificação do Worker. Integrar a ancestralidade final de main
+e o recibo documental após as operações, preservando os arquivos já idênticos.
+
+### Executor e sequência de publicação
+
+#### Gargalo de transporte encontrado na prova fria
+
+As rodadas oficiais isoladas `49059450110` e `49061631445` falharam no prazo do
+chamador, aproximadamente 150 segundos. A prova sintética aquecida `49060731659`
+passou, mas levou 134.598 e 126.892 ms para os casos correto e incorreto. Duas
+amostras não estimam p95. Nenhuma dessas tentativas autoriza publicação. Não houve
+gravação de progresso de aluno. Ambos os Workers temporários e suas quatro
+aplicações foram removidos com proprietário e versão conferidos; buckets
+compartilhados e SDKs históricos foram preservados.
+
+A preparação copiava sequencialmente mais de cem arquivos imutáveis por R2 e RPC,
+repetindo esse custo na análise, curadoria e execução. A reprodução determinística
+do orçamento de transporte falha no código anterior (`49063978525`). O PR352
+transfere apenas SDKs independentes em grupos de até três arquivos e 16 MiB;
+arquivos do projeto continuam sequenciais. Preserva bytes, SHA-256, autorização,
+cancelamento e encerramento. A falha aguarda os demais escritos do grupo e não
+permite iniciar a tarefa. O prazo de 150 segundos não foi aumentado.
+
+Prova verde `49064501270`: 39 testes, 1.212 expectativas, zero falhas; tipos de
+testes e ferramentas operacionais aprovados. Perfil regenerado no GitHub em
+`49064503682`; os demais gerados mantiveram os bytes. Impacto/confiança/esforço
+da intervenção: 5 × 4 / 2 = 10. Ainda exigir nova imagem, matriz de 32 controles e
+prova fria real antes de ativar. As imagens anteriores conservam somente seu
+valor histórico e a prova dos bytes imutáveis do SDK.
+
+Produção candidata `a13ec29bf0009c7c55940dd00df1f2644331c43a`, PR352,
+CI `49065040509`, plano `49065040589`, imagem `49065038389` aprovada com ID
+`sha256:0ed3bf1efc0689ccfea3d8c89e3c60deefc0d9decaa6efd181f201536b9c367c`.
+Os 78 recibos nativos preservam o SDK `540986…`, sem encerramento pendente.
+Matriz intermediária `49067190875` reprovada conforme a seção seguinte. Integração staging
+local/remota `3423b2746607e087183db4e0217ab462dd46c4ea`, geração própria
+`49065086615`, 39 testes e tipos aprovados em `49065208382`, CI `49065238977` cancelado para não qualificar código superado,
+imagem `49065239078`. A outra frente foi
+preservada, inclusive o SDK integral, a publicação automática antes do seletor
+e a classificação sanitizada de falhas operacionais. Provas ainda em execução
+neste checkpoint não são declaradas aprovadas.
+
+#### Entrada perdida entre quadros: publicação retida
+
+A matriz intermediária `49067190875` reprovou o correto (aproximação sem regador
+indisponível por prazo) e o renomeado (um toque de 80 ms sem deslocamento). Os
+três controles negativos passaram. A imagem nativa `0ed3…` conserva sua prova
+de SDK, mas não autoriza a publicação da nova entrada.
+
+O rastreamento sintético `49067813561` produziu 12 tentativas: onze passaram e
+outra reproduziu um toque perdido no renomeado. Não reproduziu o timeout de
+navegação oficial; não atribuir a ele uma causa confirmada apenas por este ensaio.
+O defeito de pulsos menores que um quadro foi reproduzido deterministicamente:
+toque em `49068012164`, navegação com quadros de 250 ms em `49068264713`.
+
+Para a ação de tecla, o executor mantém a tecla real até um quadro nativo
+observado pelo CDP isolado e pelo menos a duração mínima da ação. A navegação
+usa o deslocamento que já lê: quando um pulso não moveu o personagem, aumenta
+somente esse pulso, ainda no teto original de 600 ms e no mesmo prazo da rota.
+Não escreve posições ou respostas no jogo nem aumenta a tolerância de contato.
+Ausência de quadro é indisponibilidade técnica, nunca um veredito pedagógico.
+
+A montagem diagnóstica inicial `49068465293` mostrou que exigir um quadro extra
+em cada pulso de aproximação adicionava viagens CDP e esgotava o prazo. Esse
+ensaio não é qualificação e não foi publicado. A navegação candidata foi
+ajustada para aproveitar a leitura existente, sem uma viagem de pintura extra.
+
+Verificação inicial `49068264713`: 22 testes, 243 expectativas, zero falhas,
+incluindo reprodução vermelha da navegação anterior, entrada, falhas, limpeza e
+composição da imagem. A revisão adaptativa inicial `ed244a5cf5` chegou ao alvo,
+mas o teste de orçamento `49068982919` detectou 250 ms excedentes. A revisão
+final preserva também a velocidade medida no trecho contínuo: descartá-la
+forçava novos pulsos sem medida na reta final. Prova vermelha anterior e verde
+final `49069278693`: 22 testes, 240 expectativas, zero falhas; mesma janela
+sintética de 5.000 ms e teto de 600 ms.
+
+Candidata definitiva `5348e5f0bcad94a41a180f7a0d80d746f1e78c1b`, perfil gerado em
+`49069280877`, nova imagem `49069436359` em execução. O diagnóstico anterior
+`49069052621` já aprovou nomes livres e todos os controles negativos; as dez
+amostras corretas ainda estão em execução neste checkpoint. A montagem final
+também recebe diagnóstico próprio. Esses overlays não substituem imagem,
+matriz oficial de 32 amostras, CI integral nem a prova hospedada fria.
+
+A imagem `49068529344` foi cancelada antes de qualificar a montagem intermediária.
+Os CIs superados `49065040509` e `49068638303` foram cancelados para liberar os
+executores remotos. Produção permanece sem mudança de Worker ou aplicativos;
+somente ativos imutáveis inativos foram publicados no R2.
 
 A aproximação 3D também deve encerrar ao observar contato real com o alvo na
 última perna da rota. Exigir uma coordenada mais precisa fazia o executor oscilar
@@ -125,9 +253,10 @@ exigindo sua própria qualificação nova, perfil e gameplay; o teste hospedado
 confere a combinação real. Esta distinção evita republicar SDK idêntico como uma
 segunda release só porque mudou o executor de navegação JavaScript.
 
-1. Matriz gameplay final 49051926777 e CI/plano da origem final aprovados. PR350
-   integrado por merge commit, com igualdade de árvore conferida. A imagem anterior
-   49027044042 permanece somente como prova dos bytes imutáveis do SDK.
+1. Exigir imagem, matriz oficial de 32 amostras e CI/plano da candidata definitiva
+   `5348e5f0bc…`. PR350/351 estão integrados; PR352 precisa de seu próprio aceite
+   e merge commit com igualdade de árvore. Imagens e matrizes anteriores não
+   qualificam este novo código; o run 49027044042 permanece como prova do SDK.
 2. Integrar em staging local/remoto os arquivos de política, descritores, scripts
    e correções; preservar Família, Multiplayer e as demais frentes. Esperar o CI
    de staging instalar o novo arquivo de política antes de selecioná-lo.
@@ -192,10 +321,13 @@ Não deixar duas chaves configuradas nem dois avaliadores.
 
 ## Aceite ainda pendente
 
-O problema da versão Python dos runners foi corrigido; CI final aprovado em
-49045497073. Upload de produção: 49053256287. Prova hospedada temporária:
-49053258694. Execução ainda pendente de recibos finais; não tratar jobs iniciados
-como conclusão nem confundir upload com ativação para os alunos.
+O problema da versão Python dos runners foi corrigido. A correção operacional
+Node foi aprovada por CI `49054974756`, plano `49054975980`, PR351 integrado em
+`7615936275d2624e5bcfe1278810a6abf332cab8`. Upload de produção `49059447283`
+aprovado: 131 arquivos, 27.534.198 bytes, hashes exatos. É publicação de ativos
+inativos, não ativação de aplicativos ou Worker. A correção de transporte PR352
+aguarda a qualificação e a prova fria acima. Não tratar jobs iniciados como
+conclusão nem confundir upload com ativação.
 
 A sincronização automática 49053233162 recusou a divergência de staging sem
 sobrescrever commits. A integração explícita preserva os 36 arquivos conflitantes
@@ -210,9 +342,11 @@ O merge registra a ancestralidade de main sem squash e deixa o CI de staging
 conferir novamente o resultado.
 
 - [x] Reconstrução, auditoria readonly e correção de inicialização.
-- [x] Imagem integral e SDK aprovados; planos públicos preparados e revisados.
-- [x] Matriz gameplay na imagem imutável de produção.
-- [x] CI/plano da origem final e merge aprovado em main.
+- [x] SDKs e planos públicos preparados, revisados e qualificados.
+- [x] Reprodução vermelha e regressões verdes de transporte e entrada.
+- [x] PR350/351 integrados; ativos imutáveis de produção enviados sem ativação.
+- [ ] Imagens completas e matrizes finais de 32 controles dos dois ambientes.
+- [ ] CI/plano e merge do PR352; integração e CI da staging final.
 - [ ] Operador isolado qualificado com recibo hospedado.
 - [ ] Integração/deploy de staging com políticas finais e prova hospedada.
 - [ ] Merge, uploads R2 e publicação canônica de produção.
