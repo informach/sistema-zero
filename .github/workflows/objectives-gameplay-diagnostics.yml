@@ -33,7 +33,9 @@ jobs:
   diagnostics:
     name: gameplay (${{ matrix.scenario }}, ${{ inputs.qualification && matrix.samples || 1 }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # 20 native serial batches take ~15.2 minutes, before checkout/image loading.
+    # Individual execution/navigation deadlines and performance assertions stay unchanged.
+    timeout-minutes: ${{ inputs.qualification && matrix.samples == 20 && 20 || 15 }}
     strategy:
       fail-fast: false
       matrix:
