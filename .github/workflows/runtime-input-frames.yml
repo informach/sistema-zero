@@ -18,9 +18,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      PHASE: ${{ inputs.phase || 'red' }}
+      PHASE: ${{ inputs.phase || 'green' }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -42,6 +44,18 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p output/input-frames
+          runtime=packages/studio-runtime/runtime/check-approach-3d.mjs
+          cp "$runtime" "$RUNNER_TEMP/approach-candidate.mjs"
+          trap 'cp "$RUNNER_TEMP/approach-candidate.mjs" "$runtime"' EXIT
+          git show a13ec29bf0009c7c55940dd00df1f2644331c43a:"$runtime" > "$runtime"
+          set +e
+          bun --no-env-file test packages/studio-runtime/tests/check-approach-3d.test.mjs --test-name-pattern 'short navigation pulses survive' > output/input-frames/navigation-red.log 2>&1
+          code=$?
+          set -e
+          cat output/input-frames/navigation-red.log
+          test "$code" = 1
+          grep -F '1 fail' output/input-frames/navigation-red.log
+          cp "$RUNNER_TEMP/approach-candidate.mjs" "$runtime"
           bun --no-env-file test packages/studio-runtime/tests/check-keypress.test.mjs packages/studio-runtime/tests/check-approach-3d.test.mjs packages/studio-runtime/tests/runtime-image-files.test.ts > output/input-frames/green.log 2>&1
           cat output/input-frames/green.log
       - uses: actions/upload-artifact@v4
