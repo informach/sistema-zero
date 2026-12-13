@@ -17,6 +17,9 @@ type ConnectPromotionPlatform = (configPath: string) => Promise<PromotionPlatfor
 
 /** Imported only by upload. There is no Worker endpoint or S3 checksum translation. */
 const connectRemoteR2: ConnectPromotionPlatform = async (configPath) => {
+  // Wrangler's remote proxy does not complete initialization under Bun. Keep
+  // native R2 checksums/conditional writes; the publisher runs as a Node bundle.
+  if (process.versions.bun) throw new Error('Remote R2 bindings require the Node publisher')
   const { getPlatformProxy } = await import('wrangler')
   return getPlatformProxy<{ PYTHON_RUNTIME: RuntimeDistributionBucket }>({
     configPath,
