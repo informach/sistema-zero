@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { waitForContainerImage } from './container-rollout.ts'
+import { classifyOperationalFailure } from './operational-failure.mjs'
 import { pythonReleaseConfigurationTransition } from './runtime-python-release-config.mjs'
 import {
   assertQualificationLive,
@@ -58,16 +59,20 @@ async function execute(command, json = false, timeout = 30000, options = {}) {
     child.stdin.write(options.input)
     child.stdin.end()
   }
-  const timer = setTimeout(() => child.kill(), timeout)
+  let timedOut = false
+  const timer = setTimeout(() => {
+    timedOut = true
+    child.kill()
+  }, timeout)
   try {
-    const [code, out] = await Promise.all([
+    const [code, out, err] = await Promise.all([
       child.exited,
       new Response(child.stdout).text(),
       new Response(child.stderr).text(),
     ])
     if (code !== 0)
       throw Error(
-        `Operational command failed (${command.slice(0, 3).join(' ')}); no automatic retry`,
+        `Operational command failed (${command.slice(0, 3).join(' ')}): ${classifyOperationalFailure(out, err, timedOut)}; no automatic retry`,
       )
     assert(out.length < 1000000)
     return json ? JSON.parse(out) : out

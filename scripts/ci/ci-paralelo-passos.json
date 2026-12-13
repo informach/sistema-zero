@@ -9,6 +9,7 @@
     "Preparar fontes Ubuntu assinadas antes das instalações",
     "Instalar dependências (lockfile congelado)",
     "Verificar tipos do promotor operacional Python",
+    "Verificar tipos da publicação e qualificação do runtime",
     "Conferir declarações portáteis da conversão Pro",
     "Conferir bootstrap portátil do Multiplayer",
     "Verificar barreira de manutenção",
