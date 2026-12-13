@@ -116,3 +116,10 @@ predicados, navegador e concorrência não mudam. Impacto3, confiança4, esforç
 score6. A prova focal falhou antes; após a implementação,8casos/19asserções
 passaram, incluindo a cobertura transitiva real do Docker e o mundo protegido.
 Ainda exige geração oficial, imagem, matriz32 e comparação pareada; não é aceite.
+
+A revisão da candidata acrescentou um controle para os8textos: o primeiro
+agrupador iniciava só uma leitura isolada por vez. O controle falhou1/8 e agora
+prova as8leituras iniciadas juntas. Promise.all conserva a posição dos grupos e
+trata rejeições em trânsito; somente os valores do mesmo ponto são agrupados,
+com o limite6preservado.9casos/21asserções focais aprovados. Esta alteração exige
+novo perfil e nova imagem; a imagem a9c88a1123 anterior não qualifica este código.

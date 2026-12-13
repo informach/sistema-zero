@@ -74,3 +74,34 @@ test('no checkpoints perform no observation reads', async () => {
   }
   expect(await readObservationBatch([], unavailable, unavailable)).toEqual([])
 })
+
+test('separate text snapshots still start together instead of serializing browser round trips', async () => {
+  let release = () => {}
+  const pending = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  const targets = Array.from({ length: 8 }, (_, index) => ({
+    kind: 'text',
+    selector: `#v${index}`,
+  }))
+  let reads = 0
+  const observation = readObservationBatch(
+    targets,
+    async (target) => {
+      reads++
+      await pending
+      return { found: true, value: target.selector }
+    },
+    async () => {
+      throw new Error('Text must not enter the value reader')
+    },
+  )
+  try {
+    expect(reads).toBe(targets.length)
+  } finally {
+    release()
+  }
+  expect(await observation).toEqual(
+    targets.map((target) => ({ found: true, value: target.selector })),
+  )
+})
