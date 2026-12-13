@@ -22,26 +22,29 @@ test('o convite começa com a mesma gestão já autorizada, inclusive quando que
   }
   const original = globalThis.fetch
   const restoreScope = unscopedDocument()
-  globalThis.fetch = async (input) => {
-    const path = String(input)
-    if (path.includes('/guardian-governance'))
-      return Response.json({
-        profileId: profile.profileId,
-        canLeave: false,
-        changes: [],
-        page: { limit: 25, nextCursor: null },
-      })
-    if (path.includes('/guardians'))
-      return Response.json({
-        profileId: profile.profileId,
-        authorizationVersion: 1,
-        guardians: [],
-        guardiansNextCursor: null,
-        invitations: [],
-        invitationsNextCursor: null,
-      })
-    throw new Error('Transporte não previsto nesta prova de formulário.')
-  }
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL) => {
+      const path = String(input)
+      if (path.includes('/guardian-governance'))
+        return Response.json({
+          profileId: profile.profileId,
+          canLeave: false,
+          changes: [],
+          page: { limit: 25, nextCursor: null },
+        })
+      if (path.includes('/guardians'))
+        return Response.json({
+          profileId: profile.profileId,
+          authorizationVersion: 1,
+          guardians: [],
+          guardiansNextCursor: null,
+          invitations: [],
+          invitationsNextCursor: null,
+        })
+      throw new Error('Transporte não previsto nesta prova de formulário.')
+    },
+    { preconnect: original.preconnect },
+  )
   try {
     const view = render(
       <KidsOriginProvider origin="https://familia.example.test">

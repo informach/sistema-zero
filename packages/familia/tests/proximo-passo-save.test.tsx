@@ -24,12 +24,15 @@ test('editar durante a gravação não reabre um segundo envio nem marca o novo 
   const original = globalThis.fetch
   const pending = deferred<Response>()
   const writes: string[] = []
-  globalThis.fetch = async (_input, init) => {
-    if (init?.method !== 'PUT') return Response.json({ nextStep: null })
-    const text = JSON.parse(String(init.body)).text
-    writes.push(text)
-    return writes.length === 1 ? pending.promise : note(text)
-  }
+  globalThis.fetch = Object.assign(
+    async (_input: RequestInfo | URL, init?: RequestInit) => {
+      if (init?.method !== 'PUT') return Response.json({ nextStep: null })
+      const text = JSON.parse(String(init.body)).text
+      writes.push(text)
+      return writes.length === 1 ? pending.promise : note(text)
+    },
+    { preconnect: original.preconnect },
+  )
   const restoreScope = unscopedDocument()
   try {
     const view = render(
@@ -67,7 +70,7 @@ test('editar durante a gravação não reabre um segundo envio nem marca o novo 
 test('a leitura atrasada não repõe uma frase que a pessoa já apagou no formulário', async () => {
   const original = globalThis.fetch
   const pending = deferred<Response>()
-  globalThis.fetch = async () => pending.promise
+  globalThis.fetch = Object.assign(async () => pending.promise, { preconnect: original.preconnect })
   const restoreScope = unscopedDocument()
   try {
     const view = render(
