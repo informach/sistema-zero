@@ -667,6 +667,10 @@ export const courses = members.table(
     supportCourseId: uuid('support_course_id').references((): AnyPgColumn => courses.id, {
       onDelete: 'set null',
     }),
+    // Primeira ida ao ar (14/12/2026): gravada quando o curso passa a `published` pela primeira
+    // vez e nunca mais trocada (republicar não muda). Nula = nunca publicado. É a ordem dos
+    // "Últimos lançamentos" do Início Kids. Os antigos receberam o `created_at` no backfill.
+    publishedAt: timestamp('published_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },

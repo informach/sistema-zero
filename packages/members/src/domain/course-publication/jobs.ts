@@ -73,9 +73,15 @@ export function readPublicationSource(
     archivedAt: string | null
   }) => ({ ...rowDates(row), archivedAt: row.archivedAt ? date(row.archivedAt) : null })
   const { archivedModules, archivedLessons, ...active } = source
+  const { publishedAt, ...courseRow } = source.course
   return {
     ...active,
-    course: { ...source.course, ...rowDates(source.course) },
+    course: {
+      ...courseRow,
+      ...rowDates(source.course),
+      // Registro antigo não traz o campo: continua sem ele.
+      ...(publishedAt !== undefined ? { publishedAt: publishedAt ? date(publishedAt) : null } : {}),
+    },
     modules: source.modules.map((row) => ({ ...row, ...archivedDates(row) })),
     lessons: source.lessons.map((lesson) => ({
       ...lesson,
