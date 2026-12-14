@@ -30,4 +30,8 @@ test('adult enters as the account, sees persisted progress and the Realizador ba
   await page.goto('/criar')
   await expect(page.getByRole('heading', { name: 'Criar', exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: /Estúdio/ }).first()).toBeVisible()
+  for (const path of ['/api/members/gamification/me', '/api/members/avatar', '/api/certificates']) {
+    const status = await page.evaluate(async (url) => (await fetch(url)).status, path)
+    expect(status, path).toBe(200)
+  }
 })

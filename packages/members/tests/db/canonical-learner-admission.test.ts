@@ -95,6 +95,27 @@ describe.skipIf(!target)(
         }
     })
 
+    test('a admissão pela conta confirma a geração, inclusive em repetição concorrente', async () => {
+      const owner = { userId: randomUUID(), accountId: randomUUID() }
+      const authCreatedAtUTC6 = '2026-11-02T10:00:00.123456Z'
+      const admit = () => service.initialize({ ...owner, authCreatedAtUTC6 })
+      const receipts = await Promise.all([admit(), admit()])
+      for (const receipt of receipts)
+        expect(receipt).toEqual({ ...owner, policyVersion: 1, authCreatedAtUTC6 })
+      await expect(
+        service.initialize({ ...owner, authCreatedAtUTC6: '2026-11-02T10:00:00.123457Z' }),
+      ).rejects.toThrow(LearnerProfileConflictError)
+      expect(await admit()).toEqual(receipts[0])
+    })
+
+    test('a admissão pela conta não assume histórico antigo sem origem', async () => {
+      const owner = { userId: randomUUID(), accountId: randomUUID() }
+      expect(await service.initialize(owner)).not.toBeNull()
+      await expect(
+        service.initialize({ ...owner, authCreatedAtUTC6: '2026-11-02T10:00:00.123456Z' }),
+      ).rejects.toThrow(LearnerProfileConflictError)
+    })
+
     test.each([
       false,
       true,

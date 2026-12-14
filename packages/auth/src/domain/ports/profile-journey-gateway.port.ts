@@ -9,6 +9,7 @@ export interface ProfileJourneyGateway {
   initialize(owner: {
     profileId: string
     accountUserId: string
+    authCreatedAtUTC6?: string
     institution?: ProfileAdmissionInstitution
   }): Promise<ProfileJourneyAdmission>
 }

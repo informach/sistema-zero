@@ -55,14 +55,18 @@ export class KidsProfileAdmissionService {
     })
   }
 
-  async initialize(input: KidsJourneyOwner) {
+  async initialize(input: KidsJourneyOwner & { authCreatedAtUTC6?: string }) {
     const owner = {
       userId: IdentityUuidSchema.parse(input.userId),
       accountId: IdentityUuidSchema.parse(input.accountId),
     }
-    const registered = await this.journey.initializeProfile(owner)
+    const registered = await this.journey.initializeProfile(owner, input.authCreatedAtUTC6)
     if (!registered) return null
-    return { ...owner, policyVersion: registered.version }
+    return {
+      ...owner,
+      ...(input.authCreatedAtUTC6 ? { authCreatedAtUTC6: input.authCreatedAtUTC6 } : {}),
+      policyVersion: registered.version,
+    }
   }
 
   async initializeLearner(input: unknown) {

@@ -20,6 +20,7 @@ const InstitutionSchema = z.strictObject({
 const ReceiptSchema = z.strictObject({
   userId: IdentityUuidSchema,
   accountId: IdentityUuidSchema,
+  authCreatedAtUTC6: z.iso.datetime({ precision: 6 }).optional(),
   policyVersion: z.number().int().positive(),
 })
 
@@ -66,7 +67,7 @@ export function createMembersProfileJourneyGateway(options: {
   }
   return {
     async initialize(input) {
-      const { institution: rawInstitution, ...rawOwner } = input
+      const { institution: rawInstitution, authCreatedAtUTC6, ...rawOwner } = input
       const owner = OwnerSchema.parse(rawOwner)
       if (rawInstitution !== undefined) {
         const origin = InstitutionSchema.parse(rawInstitution)
@@ -81,7 +82,9 @@ export function createMembersProfileJourneyGateway(options: {
           }),
         )
       }
+      const birth = z.iso.datetime({ precision: 6 }).optional().parse(authCreatedAtUTC6)
       const response = await post('admission', {
+        authCreatedAtUTC6: birth,
         userId: owner.profileId,
         accountId: owner.accountUserId,
       })
@@ -92,7 +95,11 @@ export function createMembersProfileJourneyGateway(options: {
         return 'institutional_origin'
       if (!response.ok) throw new Error(`Profile admission failed (${response.status})`)
       const receipt = ReceiptSchema.parse(await response.json())
-      if (receipt.userId !== owner.profileId || receipt.accountId !== owner.accountUserId)
+      if (
+        receipt.userId !== owner.profileId ||
+        receipt.accountId !== owner.accountUserId ||
+        receipt.authCreatedAtUTC6 !== birth
+      )
         throw new Error('Profile admission receipt belongs to another owner')
       return 'admitted'
     },

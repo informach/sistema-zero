@@ -182,3 +182,27 @@ describe('C3: admissão do perfil assumido da escola', () => {
     await expect(accountReceipt.initialize({ ...owner, institution })).rejects.toThrow()
   })
 })
+
+test('admissão da conta exige a mesma geração do perfil no recibo', async () => {
+  const authCreatedAtUTC6 = '2026-11-02T10:00:00.123456Z'
+  for (const reported of [undefined, '2026-11-02T10:00:00.123457Z', authCreatedAtUTC6]) {
+    const client = gateway(
+      'test-admission-token',
+      Object.assign(
+        async (_url: string | URL | Request, init?: RequestInit) => {
+          const body = JSON.parse(String(init?.body))
+          expect(body).toEqual({
+            userId: owner.profileId,
+            accountId: owner.accountUserId,
+            authCreatedAtUTC6,
+          })
+          return Response.json({ ...body, policyVersion: 1, authCreatedAtUTC6: reported })
+        },
+        { preconnect() {} },
+      ),
+    )
+    const attempt = client.initialize({ ...owner, authCreatedAtUTC6 })
+    if (reported === authCreatedAtUTC6) expect(await attempt).toBe('admitted')
+    else await expect(attempt).rejects.toThrow()
+  }
+})

@@ -25,7 +25,17 @@ test('a real child profile token cannot inherit the adult course purchased by it
     cookie.name.endsWith('sz_member_access'),
   )?.value
   expect(parentToken).toBeTruthy()
-  const profileId = '22222222-aaaa-4222-8222-222222222222'
+  const listed = await page.request.get('http://127.0.0.1:43100/auth/profiles', {
+    headers: { authorization: `Bearer ${parentToken}` },
+  })
+  expect(listed.status()).toBe(200)
+  const { profiles } = (await listed.json()) as {
+    profiles: { id: string; admissionState: string }[]
+  }
+  expect(profiles).toHaveLength(1)
+  const profile = profiles[0]
+  if (profile?.admissionState !== 'ready') throw new Error('Perfil QA não admitido')
+  const profileId = profile.id
   const deviceToken = randomBytes(32).toString('base64url')
   const authorized = await page.request.post('http://127.0.0.1:43100/auth/kids/grants', {
     headers: { authorization: `Bearer ${parentToken}` },
@@ -44,6 +54,12 @@ test('a real child profile token cannot inherit the adult course purchased by it
   expect(entered.status()).toBe(200)
   const body = (await entered.json()) as { tokens: { accessToken: string } }
   expect(body.tokens.accessToken).toBeTruthy()
+  for (const route of ['gamification/me', 'avatar', 'room', 'house', 'certificates']) {
+    const own = await page.request.get(`http://127.0.0.1:43100/members/${route}`, {
+      headers: { authorization: `Bearer ${body.tokens.accessToken}` },
+    })
+    expect(own.status(), route).toBe(200)
+  }
   const course = await page.request.get('http://127.0.0.1:43100/members/courses/qa-jogos', {
     headers: { authorization: `Bearer ${body.tokens.accessToken}` },
   })
