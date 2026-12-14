@@ -109,8 +109,14 @@ function buildInputRuntimeSource(
     // O evento sabe em qual tela aconteceu. Isso é essencial quando a página
     // tem mais de um canvas: usamos esse alvo e o tornamos a tela ativa; sem um
     // alvo Canvas, o primeiro canvas do DOM continua sendo o fallback estável.
-    var target = e && e.target;
-    var eventCanvas = target && typeof target.getContext === 'function' ? target : null;
+    // No Firefox, um evento vindo de outro compartimento (uma extensão do navegador que roda em
+    // todos os quadros) lança "Permission denied to access property target" só de ler o alvo.
+    // Esse evento não é do jogo: sem alvo, o primeiro canvas continua valendo.
+    var eventCanvas = null;
+    try {
+      var target = e && e.target;
+      eventCanvas = target && typeof target.getContext === 'function' ? target : null;
+    } catch (err) { eventCanvas = null; }
     if (eventCanvas) canvasEl = eventCanvas;
     var c = eventCanvas || getCanvas();
     var rect = c && c.getBoundingClientRect ? c.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
