@@ -7,7 +7,7 @@ import { UNKNOWN_LEARNER_BAND_READING } from '../../src/domain/learner-band/lear
 import type { StudioBandGrant } from '../../src/domain/ports/studio-unlock-repository.port'
 import { silentLogger } from '../fakes/in-memory'
 
-function fixture(initial: AgeBand | null) {
+function fixture(initial: AgeBand | null, checkAdult = false) {
   let band = initial
   const frozen: StudioBandGrant[] = []
   const course = [{ courseId: 'course', blocks: ['sz_g2d_create_ship', 'sz_g2d_create_sprite'] }]
@@ -18,6 +18,16 @@ function fixture(initial: AgeBand | null) {
     { listGrants: async () => [], freezeGrants: async () => {} } as never,
     silentLogger,
     {
+      adult: checkAdult
+        ? {
+            actors: {
+              resolve: async () => {
+                throw new Error('Não há SID na reserva selada')
+              },
+            },
+            clock: () => new Date(),
+          }
+        : undefined,
       bands: {
         readings: async (ids) =>
           new Map(
@@ -121,4 +131,14 @@ test('celebração de curso não inclui essenciais, mesmo depois de confirmados 
   expect(celebration.blocks).not.toContain('sz_g2d_setup_stage')
   expect((await f.service.read('child', 'kids')).blocks).toContain('sz_g2d_setup_stage')
   expect(f.writes()).toBe(1)
+})
+
+test('reserva interna do adulto conserva os blocos atuais sem criar concessão permanente', async () => {
+  const f = fixture(null, true)
+  f.course.length = 0
+  const access = await f.service.execute('adult', 'adult', 'adult')
+  expect(access.blocks).toEqual([...new Set(studioEssentialPackage('realizador')!.blocks)])
+  expect((await f.service.read('adult', 'adult')).blocks).toEqual([])
+  expect((await f.service.execute('adult', 'adult', 'other')).blocks).toEqual([])
+  expect(f.writes()).toBe(0)
 })

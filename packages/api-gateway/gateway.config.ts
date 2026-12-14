@@ -4270,6 +4270,27 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
     },
+    // A lista e a exportação são privadas. O Members resolve o titular pela sessão.
+    {
+      id: 'members-certificate-list',
+      methods: ['GET'],
+      pathPattern: '/members/certificates',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-certificate-export',
+      methods: ['GET'],
+      pathPattern: '/members/certificates/:id/export',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Validação PÚBLICA do certificado pelo id (lido do QR — `/validar/:id`): SEM login
     // (o BFF chama server-side, sem Bearer), mas o gateway injeta o `x-internal-token`
     // (a rota do members é interna). Só dados não-sensíveis; rate limit por IP.

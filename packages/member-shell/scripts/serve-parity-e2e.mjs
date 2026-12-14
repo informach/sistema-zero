@@ -34,8 +34,10 @@ delete process.env.JWT_HS256_SECRET
 Object.assign(process.env, {
   NODE_ENV: 'production',
   HOSTNAME: '127.0.0.1',
-  PORT: app === 'community' ? '43107' : '43108',
-  APP_PUBLIC_URL: app === 'community' ? 'http://127.0.0.1:43107' : 'http://127.0.0.1:43108',
+  PORT: app === 'familia' ? '43107' : '43108',
+  APP_PUBLIC_URL: app === 'familia' ? 'http://127.0.0.1:43107' : 'http://127.0.0.1:43108',
+  COMMUNITY_URL: 'http://127.0.0.1:43107',
+  KIDS_COMMUNITY_URL: 'http://127.0.0.1:43108',
   GATEWAY_URL: 'http://127.0.0.1:43100',
   JWT_ISSUER: 'local-qa-auth',
   JWT_AUDIENCE: 'local-qa',

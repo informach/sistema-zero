@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 export default async function StudentLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string; perfil?: string }>
+  searchParams: Promise<{ next?: string | string[]; perfil?: string }>
 }) {
   const query = await searchParams
   const device = await shell.study.recognize()

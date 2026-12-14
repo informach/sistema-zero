@@ -1,5 +1,6 @@
 import { createMemberProxy } from '@sistemazero/member-shell/server/proxy'
 import { ACCESS_COOKIE, PALETTE_COOKIE, REFRESH_COOKIE } from '@/lib/cookies'
+import { safeLoginNext } from '@/lib/login-next'
 
 /**
  * Gate de borda da área do aluno (convenção `proxy` do Next 16) — a LÓGICA vive
@@ -23,6 +24,7 @@ export const proxy = createMemberProxy({
     '/arquipelago',
     '/conta',
     '/comunidade',
+    '/recados',
     '/ajuda',
     '/progresso',
     '/ranking',
@@ -41,11 +43,8 @@ export const proxy = createMemberProxy({
   isRootProtected: true,
   // A ajuda de quem não consegue entrar mora debaixo do `/ajuda` logado e é pública.
   publicPaths: ['/ajuda/entrar'],
-  // A entrada das portas do funil volta depois do login (o `next` é conferido em `lib/login-next`).
-  // A Minha família (e as subrotas, entre elas o aceite do convite de outro responsável, #32)
-  // também volta: é para onde a "Área dos pais" do Kids leva, em aba nova (07/12/2026). Subrota
-  // fora da lista do `login-next` cai no Início.
-  loginReturnPaths: ['/conta/assinar', '/minha-familia'],
+  // A mesma lista fechada na borda e no login, inclusive nos links antigos do Kids.
+  loginNext: safeLoginNext,
 })
 
 export const config = {

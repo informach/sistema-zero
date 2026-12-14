@@ -117,6 +117,7 @@ test('a normal adult admin session passes the adult actor resolvers; Kids/suppor
   const headers = adultAdmin()
   expect(resolveAdultLearnerId(headers)).toBe(account)
   expect(resolveStudioFreeActor(headers, 'adult')).toEqual({
+    learningActor: undefined,
     userId: account,
     accountId: account,
     audience: 'adult',

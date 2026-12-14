@@ -76,7 +76,20 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
     [profileId],
   )
 
+  // Uma pausa ou retomada pode chegar antes da resposta do batimento anterior.
+  const sequence = useRef(0)
+  const applied = useRef(0)
+  useEffect(
+    () => () => {
+      applied.current = ++sequence.current
+    },
+    [],
+  )
   const send = useCallback((action: UsageBeatAction) => {
+    const request = ++sequence.current
+    // Uma pausa invalida os batimentos anteriores. Entre batimentos lentos, vale
+    // o mais novo já respondido, mesmo se outro ainda estiver na rede.
+    if (action === 'pause') applied.current = request - 1
     fetch('/api/usage/heartbeat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -86,7 +99,9 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
     })
       .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
       .then((body) => {
-        if (isUsageStatus(body)) applyRef.current(body)
+        if (request <= applied.current || !isUsageStatus(body)) return
+        applied.current = request
+        applyRef.current(body)
       })
       .catch(() => {
         // Rede fora: o próximo batimento acerta. O relógio do servidor não conta o buraco.
@@ -120,18 +135,34 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
   useEffect(() => {
     if (blocked) return
     const visible = () => document.visibilityState === 'visible'
-    if (visible()) send('beat')
+    // Na saída, pagehide e visibilitychange podem chegar em qualquer ordem.
+    // Uma única pausa encerra o período visível e preserva a cota de batimentos.
+    let paused = !visible()
+    const onPageHide = () => {
+      if (paused) return
+      paused = true
+      send('pause')
+    }
+    const onVisibility = () => {
+      if (!visible()) return onPageHide()
+      paused = false
+      send('beat')
+    }
+    const onPageShow = () => {
+      if (paused && visible()) onVisibility()
+    }
+    if (!paused) send('beat')
     const beat = window.setInterval(() => {
-      if (visible()) send('beat')
+      if (visible() && !paused) send('beat')
     }, USAGE_HEARTBEAT_MS)
-    const onVisibility = () => send(visible() ? 'beat' : 'pause')
-    const onPageHide = () => send('pause')
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', onPageHide)
+    window.addEventListener('pageshow', onPageShow)
     return () => {
       window.clearInterval(beat)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', onPageHide)
+      window.removeEventListener('pageshow', onPageShow)
     }
   }, [blocked, send])
 

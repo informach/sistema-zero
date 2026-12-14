@@ -11,13 +11,15 @@ import { createApplication as authApp } from '../../../auth/src/composition-root
 import { loadEnv as authEnv } from '../../../auth/src/infrastructure/config/env'
 import { createApplication as hubApp } from '../../../hub/src/composition-root'
 import { loadEnv as hubEnv } from '../../../hub/src/infrastructure/config/env'
+import { createApplication as institutionsApp } from '../../../institutions/src/composition-root'
+import { loadEnv as institutionsEnv } from '../../../institutions/src/infrastructure/config/env'
 import { SERVER_BLOCK_CATALOG } from '../../../studio/src/blockly/blockCatalog'
 import { createApplication as membersApp } from '../../src/composition-root'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { loadEnv as membersEnv } from '../../src/infrastructure/config/env'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
-import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import {
   qaPythonHostOptionsFromEnvironment,
   readQaPythonPolicyDirectory,
@@ -71,13 +73,14 @@ let manifest = {
   database: databaseName,
   state: 'starting',
   startedAt: new Date().toISOString(),
-  ports: { gateway: 43100, auth: 43102, members: 43104, hub: 43110 },
+  ports: { gateway: 43100, auth: 43102, members: 43104, hub: 43110, institutions: 43118 },
 }
 async function persistManifest() {
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
 }
 async function migrateCanonicalHistory(pkg) {
-  if (!['members', 'auth', 'hub'].includes(pkg)) throw new Error('Unknown QA migration owner')
+  if (!['members', 'auth', 'hub', 'institutions'].includes(pkg))
+    throw new Error('Unknown QA migration owner')
   const table = `${pkg}_migrations`
   const migrations = readMigrationFiles({
     migrationsFolder: resolve(`packages/${pkg}/src/infrastructure/persistence/drizzle/migrations`),
@@ -213,7 +216,10 @@ try {
   }
   sql = postgres(database, { max: 2, onnotice: () => {} })
   connection = createDbConnection(database, { max: 2 })
-  for (const pkg of ['members', 'auth', 'hub']) await migrateCanonicalHistory(pkg)
+  for (const pkg of ['members', 'auth', 'hub', 'institutions']) await migrateCanonicalHistory(pkg)
+  // Somente no banco descartável criado acima, antes de qualquer conversa.
+  if (process.env.STUDIO_QA_NEW_DATABASE === '1')
+    await activateEmptyConversationSourceFixture(connection.db, () => new Date())
   const userId = '11111111-aaaa-4111-8111-111111111111',
     courseId = '33333333-aaaa-4333-8333-333333333333'
   const password = 'Local-QA-adult-2026!'
@@ -294,18 +300,8 @@ try {
       }),
     )
   }
-  for (const capability of ['studio', 'pinta', 'molda', 'bridge', 'pro'])
-    await sql`insert into members.adult_journey_grants(user_id,capability,policy_version,granted_at)values(${userId},${capability},0,${now})on conflict do nothing`
-  const gamification = new DrizzleGamificationRepository(connection.db)
-  await gamification.award({
-    userId,
-    accountId: userId,
-    audience: 'adult',
-    events: [{ sourceType: 'course_complete', sourceId: courseId, amount: 100, coins: 100 }],
-    today: now.toISOString().slice(0, 10),
-    now,
-    privileged: false,
-  })
+  // A faixa Realizador vem da leitura nativa. Gravar a carteira antiga antes do
+  // primeiro acesso deixa o adulto com histórico sem origem e bloqueia a leitura.
   await connection.close()
   connection = undefined
   const base = {
@@ -320,6 +316,10 @@ try {
     FUNNEL_INTERNAL_TOKEN: secret,
     AUTH_INTERNAL_TOKEN: secret,
     MEMBERS_INTERNAL_TOKEN: secret,
+    GATEWAY_URL: 'http://127.0.0.1:43100',
+    MEMBERS_HMAC_SECRET: 'local-qa-members-hmac-secret-2026-only',
+    INSTITUTIONS_URL: 'http://127.0.0.1:43118',
+    INSTITUTIONS_INTERNAL_TOKEN: secret,
     MEMBERS_PROFILE_ADMISSION_TOKEN: 'local-qa-profile-admission-secret-2026-only',
     CATALOG_INTERNAL_TOKEN: secret,
     HUB_INTERNAL_TOKEN: secret,
@@ -367,6 +367,7 @@ try {
     [membersApp, membersEnv, '43104'],
     [authApp, authEnv, '43102'],
     [hubApp, hubEnv, '43110'],
+    [institutionsApp, institutionsEnv, '43118'],
     [gatewayApp, gatewayEnv, '43100'],
   ]) {
     lifetime.signal.throwIfAborted()

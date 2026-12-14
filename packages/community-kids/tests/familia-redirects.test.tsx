@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { getURLFromRedirectError } from 'next/dist/client/components/redirect'
+import { isRedirectError } from 'next/dist/client/components/redirect-error'
 import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
@@ -9,19 +11,6 @@ import { renderToStaticMarkup } from 'react-dom/server'
  * servidor (`familiaBaseUrl`, `COMMUNITY_URL`), para qualquer pessoa e sem sessão.
  */
 mock.module('server-only', () => ({}))
-const nav = await import('next/navigation')
-class Redirected extends Error {
-  constructor(readonly target: string) {
-    super(`redirect:${target}`)
-  }
-}
-mock.module('next/navigation', () => ({
-  ...nav,
-  redirect: (target: string) => {
-    throw new Redirected(target)
-  },
-}))
-
 const FAMILIA = 'https://familia.example'
 const originalEnv = process.env.COMMUNITY_URL
 beforeEach(() => {
@@ -53,7 +42,7 @@ async function destination(page: Promise<ReactElement>): Promise<string | null> 
     renderToStaticMarkup(await page)
     return null
   } catch (error) {
-    if (error instanceof Redirected) return error.target
+    if (isRedirectError(error)) return getURLFromRedirectError(error)
     throw error
   }
 }

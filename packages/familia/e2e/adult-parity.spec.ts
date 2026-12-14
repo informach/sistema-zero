@@ -10,6 +10,12 @@ test.beforeEach(async ({ page }) => {
     .getByLabel('Senha', { exact: true })
     .fill(process.env.COMMUNITY_PARITY_PASSWORD ?? 'Local-QA-adult-2026!')
   await page.getByRole('button', { name: 'Entrar', exact: true }).click()
+  await page.waitForURL((url) => url.pathname === '/' || url.pathname === '/boas-vindas')
+  if (new URL(page.url()).pathname === '/boas-vindas') {
+    await page.getByRole('textbox', { name: 'Apelido público' }).fill('Criador de teste')
+    await page.getByText('Criar jogos eu mesmo', { exact: true }).click()
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click()
+  }
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByText('Quem vai criar hoje?', { exact: true })).toHaveCount(0)
 })
@@ -30,4 +36,8 @@ test('adult enters as the account, sees persisted progress and the Realizador ba
   await page.goto('/criar')
   await expect(page.getByRole('heading', { name: 'Criar', exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: /Estúdio/ }).first()).toBeVisible()
+  for (const path of ['/api/members/gamification/me', '/api/members/avatar', '/api/certificates']) {
+    const status = await page.evaluate(async (url) => (await fetch(url)).status, path)
+    expect(status, path).toBe(200)
+  }
 })

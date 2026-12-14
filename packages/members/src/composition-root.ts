@@ -645,10 +645,18 @@ export async function createApplication(env: Env): Promise<Application> {
   const profileCapacity = new ProfileCapacityService(
     new DrizzleProfileCapacityRepository(db, clock),
   )
-  const studioUnlockRepo = new DrizzleStudioUnlockRepository(db)
+  const studioUnlockRepo = new DrizzleStudioUnlockRepository(db, clock)
   const getStudioUnlocks = new GetStudioUnlocksService(gamificationRepo, studioUnlockRepo, logger, {
     bands: learnerBands.service,
     grants: studioUnlockRepo,
+    adult: {
+      actors: createCurrentLearningActorHttpGateway({
+        baseUrl: env.AUTH_BASE_URL,
+        internalToken: env.AUTH_INTERNAL_TOKEN,
+        clock,
+      }),
+      clock,
+    },
   })
   const freeStudioAccess = new FreeStudioAccessService(accessCheck, getStudioUnlocks, toolAccess)
   const authorizeFreeRuntime = new AuthorizeFreeRuntimeService(
