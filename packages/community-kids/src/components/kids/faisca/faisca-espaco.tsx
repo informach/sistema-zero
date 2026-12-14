@@ -27,21 +27,25 @@ const CORES_DOS_ADESIVOS = ['#6d3bf5', '#e8a317', '#1b5cf3', '#0b7a54', '#c8246f
  *
  * Marco C (C6, pedido da dona): o avatar é um CÍRCULO (não mais o arco cortado pela borda), com
  * fundo claro, a borda e o relevo da faixa, centrado na vertical com o que está à direita; e o
- * cabeçalho junta o que o cartão de baixo repetia: o selo da faixa e o aviso do ranking embaixo do
- * nome (`selos`) e o "Editar perfil" junto dos botões (`editar`).
+ * cabeçalho junta o que o cartão de baixo repetia: o selo da faixa embaixo do nome (`selos`), as
+ * estrelas com o aviso do ranking à direita (`ranking`) e o "Editar perfil" na fileira dos três
+ * botões brancos de mesma largura (`editar`).
  */
 export function FaiscaEspacoTopo({
   nome,
   fotoDoAvatar,
   trilhas,
   selos,
+  ranking,
   editar,
 }: {
   nome: string
   fotoDoAvatar: string | null
   trilhas: LearnerTracksView | null
-  /** O selo da faixa e o aviso do ranking (embaixo do nome). */
+  /** O selo da faixa (embaixo do nome). */
   selos?: ReactNode
+  /** O aviso do ranking (à direita, embaixo das estrelas). */
+  ranking?: ReactNode
   /** O "Editar perfil", no desenho dos outros botões. */
   editar?: ReactNode
 }) {
@@ -58,47 +62,59 @@ export function FaiscaEspacoTopo({
     <>
       <section
         aria-label={`O espaço de ${nome}`}
-        className="fx-hero flex flex-wrap items-center gap-8 p-8"
+        className="fx-hero grid items-center gap-8 p-8"
         style={corDa('espaco')}
       >
-        <span
-          data-avatar-do-espaco
-          className="relative grid size-40 shrink-0 place-items-center overflow-hidden rounded-full bg-[#ffe3b3] shadow-[0_0_0_6px_#fff,0_8px_0_6px_var(--fx-degrau)]"
-        >
-          {fotoDoAvatar ? (
-            <img
-              src={fotoDoAvatar}
-              alt=""
-              width={160}
-              height={160}
-              className="size-full object-cover"
-            />
-          ) : (
-            <KidsMascot expression="happy" className="size-32" />
-          )}
-        </span>
-        <div className="flex min-w-0 flex-1 basis-72 flex-col gap-4">
-          <h2 className="sz-display fx-sombra break-words text-6xl">{nome}</h2>
-          {selos ? <div className="flex flex-wrap items-center gap-2">{selos}</div> : null}
-          <span className="flex w-fit max-w-full flex-wrap items-center gap-3 rounded-full bg-white/20 py-2 pr-5 pl-3">
-            <FaiscaEstrelas acesas={Math.min(3, estrelas)} className="size-9" />
-            <span className="font-black text-xl">
-              {estrelas === 1 ? '1 estrela acesa' : `${estrelas} estrelas acesas`}
-            </span>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-6">
+          <span
+            data-avatar-do-espaco
+            className="relative grid size-40 shrink-0 place-items-center overflow-hidden rounded-full bg-[#ffe3b3] shadow-[0_0_0_6px_#fff,0_8px_0_6px_var(--fx-degrau)]"
+          >
+            {fotoDoAvatar ? (
+              <img
+                src={fotoDoAvatar}
+                alt=""
+                width={160}
+                height={160}
+                className="size-full object-cover"
+              />
+            ) : (
+              <KidsMascot expression="happy" className="size-32" />
+            )}
           </span>
-          <div className="flex flex-wrap gap-4">
-            <FaiscaBotao
-              href="/meu-avatar"
-              branco
-              icone={<UserRound className="size-7" aria-hidden />}
-            >
-              Meu personagem
-            </FaiscaBotao>
-            <FaiscaBotao href="/quarto" branco icone={<BedDouble className="size-7" aria-hidden />}>
-              Meu quarto
-            </FaiscaBotao>
-            {editar}
+          <div className="flex min-w-0 flex-1 basis-56 flex-col items-start gap-4">
+            <h2 className="sz-display fx-sombra break-words text-6xl">{nome}</h2>
+            {selos ? <div className="flex flex-wrap items-center gap-2">{selos}</div> : null}
           </div>
+          <div
+            data-estrelas-do-espaco
+            className="flex min-w-0 flex-1 basis-80 flex-col items-stretch gap-3 lg:max-w-md"
+          >
+            <span className="flex flex-wrap items-center justify-center gap-4 rounded-full bg-white/20 px-6 py-3">
+              <FaiscaEstrelas acesas={Math.min(3, estrelas)} className="size-10" />
+              <span className="font-black text-2xl">
+                {estrelas === 1 ? '1 estrela acesa' : `${estrelas} estrelas acesas`}
+              </span>
+            </span>
+            {ranking ? (
+              <div className="flex justify-center [&>*]:min-h-11 [&>*]:w-full [&>*]:justify-center [&>*]:px-5 [&>*]:text-base">
+                {ranking}
+              </div>
+            ) : null}
+          </div>
+        </div>
+        <div data-botoes-do-espaco className="grid gap-4 sm:grid-cols-3">
+          <FaiscaBotao
+            href="/meu-avatar"
+            branco
+            icone={<UserRound className="size-7" aria-hidden />}
+          >
+            Meu personagem
+          </FaiscaBotao>
+          <FaiscaBotao href="/quarto" branco icone={<BedDouble className="size-7" aria-hidden />}>
+            Meu quarto
+          </FaiscaBotao>
+          {editar}
         </div>
       </section>
       {cursos.length ? (

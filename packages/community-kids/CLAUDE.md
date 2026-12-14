@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Início: Últimos lançamentos (14/12/2026)
+
+- No lugar do `<details>` "Outros cursos disponíveis", todas as faixas mostram "Últimos
+  lançamentos": os 3 cursos publicados mais recentes da faixa do aluno, com "Ver todos" para
+  `/trilhas` (`components/kids/home/ultimos-lancamentos.tsx`, regra pura em
+  `lib/ultimos-lancamentos.ts`). Filtro: `allAges` ou a `ageBand` do curso igual à faixa; sem
+  acesso fica de fora; ordem pelo `publishedAt` (sem data, no fim); o curso do destaque
+  "Continuar" não se repete. Botão "Começar agora", "Continuar" ou "Revisar curso".
+- A data é a primeira ida ao ar (`courses.published_at`, migration 0332 do members; os antigos
+  receberam o `created_at`). `MyCourseView.publishedAt`/`ageBand`/`allAges` são opcionais: um
+  members antigo deixa a lista na ordem de chegada.
+- Teste: `tests/ultimos-lancamentos.test.tsx`.
+
 ## Visual por faixa: Faísca e Explorador (11/12/2026)
 
 - Quem decide é `src/lib/band-visual.ts` (`bandVisual(band) → 'faisca' | 'explorador' | null`); nas
@@ -118,7 +131,8 @@ da aula (`lessonDraftCloudForSource`). Em `legacy`, a nuvem V1 de sempre. Prova 
 - **Continuar do Início:** `lib/course-state.ts` (`pickContinueCourse(courses, tracks)`): o primeiro
   curso não feito da trilha principal da faixa (`mainTrack`) que a criança tem; sem trilha, o
   primeiro curso em andamento, senão o primeiro a começar. `courseState`/`COURSE_STATE_RANK`
-  ordenam os "Outros cursos". Saiu o `courseJourneyState`/`nextJourneyCourse` do core.
+  continuam no `lib/course-state.ts`; os "Outros cursos" saíram do Início em 14/12/2026 (seção
+  "Início: Últimos lançamentos"). Saiu o `courseJourneyState`/`nextJourneyCourse` do core.
 - **Publicação pendente:** `lib/course-badge.ts` virou `coursePublicationPending` (concluído, sem
   publicação e com `showcaseLessonId`), igual para todos os cursos: a seção `#publicar` do detalhe
   e a comemoração da última aula usam a mesma régua. O cartão da home e o herói não têm mais o

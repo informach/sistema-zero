@@ -30,8 +30,11 @@ const LARGURA = 640
 const LINHA = 260
 /** No Explorador, no Construtor e no Inventor as etapas são um passo menores. */
 const LINHA_EX = 228
-/** Espaço a mais em cima quando a primeira parada é a etapa de agora (o balão "Começar"). */
-const BALAO = 48
+/**
+ * Espaço a mais em cima quando a primeira parada é a etapa de agora (o balão "Começar"). O balão
+ * fica tão longe do anel quanto o nome da etapa fica de lado (pedido de 14/12/2026).
+ */
+const BALAO = 68
 /** Direita, esquerda, esquerda, direita… (entre dois nós do mesmo lado, uma barriga para fora). */
 const LADOS = [1, -1, -1, 1] as const
 /** O afastamento dos nós do centro: proporcional à largura, sem passar da borda no celular. */
@@ -645,7 +648,7 @@ function Etapa({
         className="relative grid size-36 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_9px_0_var(--sz-action-step)]"
       >
         <Play className="size-16" fill="currentColor" aria-hidden />
-        <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
+        <span className="absolute bottom-[calc(100%+2.5rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
           {status.action}
         </span>
       </span>
@@ -779,7 +782,7 @@ function EtapaCompacta({
         className="relative grid size-28 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_8px_0_var(--sz-action-step)]"
       >
         <Play className="size-12" fill="currentColor" aria-hidden />
-        <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
+        <span className="absolute bottom-[calc(100%+2.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
           {status.action}
         </span>
       </span>

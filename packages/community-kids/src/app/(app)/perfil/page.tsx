@@ -159,13 +159,11 @@ export default async function ProfilePage() {
               nome={profile.name}
               fotoDoAvatar={avatarPhotoUrl}
               trilhas={tracks}
-              selos={
-                <>
-                  <BandChip band="faisca" catalog={catalog} large />
-                  {position || rankingOff ? (
-                    <RankingPill ranking={position ? { position } : null} rankingOff={rankingOff} />
-                  ) : null}
-                </>
+              selos={<BandChip band="faisca" catalog={catalog} large />}
+              ranking={
+                position || rankingOff ? (
+                  <RankingPill ranking={position ? { position } : null} rankingOff={rankingOff} />
+                ) : null
               }
               editar={
                 <EditarPerfilBotao profileId={profile.id} className="fx-botao fx-botao--branco" />
