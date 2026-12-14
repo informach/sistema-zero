@@ -150,7 +150,7 @@ function AccountSubscribeClient({
   const methods = quote?.paymentMethods ?? []
   const chosenMethod: 'pix' | 'card' = methods.includes(method) ? method : (methods[0] ?? 'card')
   const issues = payerIssues(payer, new Date())
-  const efi = useEfiCard(chosenMethod === 'card')
+  const efi = useEfiCard(!orderId && quote !== null && chosenMethod === 'card')
 
   const loadQuote = useCallback(
     async (nextPlan: FamilyPackagePlan, nextExtras: number) => {
@@ -347,7 +347,15 @@ function AccountSubscribeClient({
         </Section>
       ) : null}
 
-      <PayerSection id={id} payer={payer} issue={issue} locked={locked} setField={setField} />
+      {quote ? (
+        <PayerSection
+          id={id}
+          payer={payer}
+          issue={issue}
+          locked={locked || sending}
+          setField={setField}
+        />
+      ) : null}
 
       {quote ? (
         <PaymentSection

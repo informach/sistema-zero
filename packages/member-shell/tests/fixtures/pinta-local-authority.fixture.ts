@@ -665,6 +665,66 @@ test('um escritor antigo pode editar depois do candidato e as duas versões são
   }
 })
 
+test('a galeria vazia retoma o backfill após 503 sem precisar de uma edição local', async () => {
+  const local = createPintaCausalPersistence({ namespace: 'retry-gallery' })
+  const sheet = addTile(createTilesetAsset({ name: 'pecas', tileSize: 16 }), 0)
+  const remote = await cloudAsset(sheet, 1, '1')
+  const { cloud, queued } = fakeCloud(
+    createTilemapAsset({ name: 'vila', tilesetId: sheet.id, cols: 2, rows: 2 }),
+    1,
+  )
+  let attempts = 0
+  let snapshots = 0
+  const transport: PintaCausalCloud = {
+    snapshot: async () => {
+      snapshots++
+      return attempts < 2
+        ? {
+            epoch: '1',
+            requiredFormat: 6,
+            entries: [{ ...remote.entry, coverage: 'unknown' as const }],
+          }
+        : { epoch: '2', requiredFormat: 6, entries: [remote.entry] }
+    },
+    verifyEpoch: async () => {},
+    download: async () => remote.gzip,
+    backfill: async () => {
+      if (++attempts === 1) throw new PintaCausalRequestError(503, 'unavailable')
+    },
+    upload: async () => {
+      throw Error('Não há edição para enviar')
+    },
+  }
+  const wrapper = createCloudMirroredPintaPersistence({
+    local,
+    viewerId: 'retry-gallery',
+    reconcileMinIntervalMs: 0,
+    cloud: { ...cloud, pintaCausal: transport, reportPintaQueue: () => {} },
+    causal: {
+      local: local.causal,
+      holdOpen: async () => () => {},
+      withClosed: (_, apply) => apply(),
+    },
+  })
+  try {
+    const ended = Promise.withResolvers<void>()
+    wrapper.subscribe?.((event) => {
+      if (event.type === 'sync-end') ended.resolve()
+    })
+    await wrapper.listAllAssets()
+    await ended.promise
+    await wrapper.listAllAssets()
+    await Bun.sleep(100)
+    expect(snapshots).toBe(1)
+    for (let n = 0; n < 60 && !(await local.loadAssetById(sheet.id)); n++) await Bun.sleep(40)
+    expect(attempts).toBe(2)
+    expect((await local.loadAssetById(sheet.id))?.name).toBe(sheet.name)
+    expect(queued).toEqual([])
+  } finally {
+    wrapper.dispose?.()
+  }
+})
+
 for (const reason of ['source-migrating', 'unavailable'])
   test(`falha ${reason}: a unidade fica na fila, o selo segue guardando e volta sozinha`, async () => {
     // Virada, lote V1: o 503 `CREATION_SOURCE_MIGRATING` chega como `source-migrating` com a espera.

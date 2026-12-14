@@ -72,6 +72,13 @@ export function safeStudyDestination(value: unknown): string {
   if (url.origin !== DESTINATION_BASE) return '/'
   // Barra ou ponto codificado num segmento muda de sentido conforme quem decodifica.
   if (/%2f|%5c|%2e/i.test(url.pathname)) return '/'
+  // A lista de certificados e os recados da criança também podem ser abertos por link.
+  if (
+    url.pathname === '/certificados' ||
+    url.pathname === '/recados' ||
+    /^\/recados\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(url.pathname)
+  )
+    return url.pathname
   if (!STUDY_DESTINATION.test(url.pathname)) return '/'
   return `${url.pathname}${url.search}${url.hash}`
 }

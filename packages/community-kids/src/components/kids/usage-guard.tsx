@@ -145,6 +145,8 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
     }
     const onVisibility = () => {
       if (!visible()) return onPageHide()
+      // pageshow e visibilitychange também podem anunciar a mesma retomada.
+      if (!paused) return
       paused = false
       send('beat')
     }
