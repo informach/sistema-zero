@@ -197,7 +197,7 @@ export function ChildClient({
       </Link>
       <section className="sz-card flex flex-wrap items-center gap-5 p-6">
         <UserAvatar avatarUrl={photoUrl} firstName={profile.name} size="xl" />
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_8rem]">
           <h1 className="sz-display break-words text-[2.25rem] leading-tight">{profile.name}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2">
             <ChildBandChip view={child?.band} />
@@ -262,12 +262,12 @@ export function ChildClient({
           </button>
         </p>
       )}
-      {/* No celular as abas dividem a largura em duas colunas; do `sm` em diante, a
-          pílula de sempre. */}
+      {/* No celular, duas colunas. Em telas maiores, as abas quebram de linha
+          quando a escola ou a letra ampliada ocupam mais espaço. */}
       <div
         role="tablist"
         aria-label={`Sobre ${profile.name}`}
-        className="-mt-4 grid grid-cols-2 gap-1 rounded-2xl bg-card p-1 sm:flex sm:self-start sm:rounded-full"
+        className="-mt-4 grid grid-cols-2 gap-1 rounded-2xl bg-card p-1 sm:flex sm:max-w-full sm:flex-wrap sm:self-start"
       >
         {TABS.map((item, index) => (
           <button
