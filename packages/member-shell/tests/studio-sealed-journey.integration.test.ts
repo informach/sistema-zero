@@ -100,6 +100,7 @@ test.skipIf(!enabled)(
             ...process.env,
             NODE_ENV: 'test',
             DATABASE_URL: database,
+            LG04_PROFILE_ID: owner.userId,
             HOST: '127.0.0.1',
             PORT: String(membersPort),
             GATEWAY_HMAC_SECRET: randomUUID(),
