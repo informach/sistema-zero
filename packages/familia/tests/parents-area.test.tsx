@@ -250,6 +250,21 @@ describe('a página do filho', () => {
     )
   }
 
+  test('o primeiro acesso pendente não vira progresso zerado nem falha genérica', async () => {
+    globalThis.fetch = Object.assign(
+      mock(async () =>
+        Response.json(
+          { error: { code: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' } },
+          { status: 409 },
+        ),
+      ),
+      { preconnect: originalFetch.preconnect },
+    )
+    renderChild('progresso')
+    expect(await screen.findByText(/abra o Kids com ele/)).toBeTruthy()
+    expect(screen.queryByText('Esta semana')).toBeNull()
+  })
+
   test('as abas trocam entre aparelhos e progresso, e o endereço acompanha', async () => {
     install(() => [], [stats])
     renderChild()
@@ -409,4 +424,17 @@ describe('a página do filho', () => {
     expect(screen.getByRole('tab', { name: /Perfil/ }).getAttribute('aria-selected')).toBe('true')
     expect(window.location.search).toBe('?aba=perfil')
   })
+})
+
+test('um perfil da conta recebe pedidos do Mural sem buscar convites ou consentimentos da guarda', async () => {
+  install()
+  renderFamily()
+  const paths = () =>
+    (globalThis.fetch as unknown as { mock: { calls: [string][] } }).mock.calls.map(([url]) =>
+      String(url),
+    )
+  await waitFor(() => expect(paths().some((path) => path.endsWith('/mural-pedidos'))).toBe(true))
+  expect(
+    paths().some((path) => path.includes('/guardians') || path.includes('/consents/changes')),
+  ).toBe(false)
 })

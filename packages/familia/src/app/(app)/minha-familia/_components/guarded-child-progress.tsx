@@ -36,7 +36,7 @@ export function GuardedChildProgress({
       read.kind === 'forbidden' || read.kind === 'unauthorized'
         ? 'Seu vínculo atual não permite abrir este acompanhamento. Volte à Família para conferir suas permissões.'
         : read.kind === 'pending'
-          ? 'O acompanhamento desta criança está em preparação. O histórico continua preservado.'
+          ? 'O acompanhamento está em preparação. Se há um perfil novo na família, abra o Kids com ele e tente de novo. O histórico continua preservado.'
           : 'Não foi possível abrir o acompanhamento agora. Tente novamente.'
     return (
       <div className="space-y-4">

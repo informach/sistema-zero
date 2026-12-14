@@ -20,6 +20,7 @@ import { SECONDARY_ACTION } from '../_components/parent-actions'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
 import { useChildrenStats } from '../_components/use-children-stats'
+import { guardianAttention } from '../parent-directory-presentation'
 import { type ExtraProfileOffer, ProfileAllowanceNote } from '../profile-allowance-note'
 
 /**
@@ -101,7 +102,11 @@ export function FamilyClient({
         ).map((item) => ({ profileId: item.profile.id, title: item.title, action: item.action }))}
         filhos={[
           ...profiles.map((profile) => ({ id: profile.id, name: profile.name })),
-          ...guardedProfiles.map((profile) => ({ id: profile.profileId, name: profile.label })),
+          ...guardedProfiles.map((profile) => ({
+            id: profile.profileId,
+            name: profile.label,
+            attention: guardianAttention(profile),
+          })),
         ]}
       />
       <PendingRemovals />

@@ -1,3 +1,4 @@
+import { requireParentGateAccountOnly } from '@/server/parent-gate'
 import { shell } from '@/server/shell'
 
-export const { POST } = shell.routes.profileCreate
+export const POST = requireParentGateAccountOnly(shell.routes.profileCreate.POST)
