@@ -135,18 +135,34 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
   useEffect(() => {
     if (blocked) return
     const visible = () => document.visibilityState === 'visible'
-    if (visible()) send('beat')
+    // Na saída, pagehide e visibilitychange podem chegar em qualquer ordem.
+    // Uma única pausa encerra o período visível e preserva a cota de batimentos.
+    let paused = !visible()
+    const onPageHide = () => {
+      if (paused) return
+      paused = true
+      send('pause')
+    }
+    const onVisibility = () => {
+      if (!visible()) return onPageHide()
+      paused = false
+      send('beat')
+    }
+    const onPageShow = () => {
+      if (paused && visible()) onVisibility()
+    }
+    if (!paused) send('beat')
     const beat = window.setInterval(() => {
-      if (visible()) send('beat')
+      if (visible() && !paused) send('beat')
     }, USAGE_HEARTBEAT_MS)
-    const onVisibility = () => send(visible() ? 'beat' : 'pause')
-    const onPageHide = () => send('pause')
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', onPageHide)
+    window.addEventListener('pageshow', onPageShow)
     return () => {
       window.clearInterval(beat)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', onPageHide)
+      window.removeEventListener('pageshow', onPageShow)
     }
   }, [blocked, send])
 

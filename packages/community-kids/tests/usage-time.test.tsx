@@ -61,6 +61,34 @@ describe('área da criança: o relógio e o limite', () => {
     }
   })
 
+  test.each([
+    true,
+    false,
+  ])('pausa só uma vez ao sair e retoma ao voltar (pagehide primeiro=%s)', async (first) => {
+    const calls = serve(() => Response.json(STATUS))
+    render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
+    const hide = () => window.dispatchEvent(new Event('pagehide'))
+    const visible = (value: string) =>
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value })
+    try {
+      await act(async () => {
+        if (first) hide()
+        visible('hidden')
+        document.dispatchEvent(new Event('visibilitychange'))
+        if (!first) hide()
+        visible('visible')
+        window.dispatchEvent(new Event('pageshow'))
+      })
+      expect(calls.map((c) => JSON.parse(String(c.init?.body)).action)).toEqual([
+        'beat',
+        'pause',
+        'beat',
+      ])
+    } finally {
+      visible('visible')
+    }
+  })
+
   test('abre já fechada quando o limite do dia chegou', () => {
     serve(() => Response.json({ ...STATUS, remainingSeconds: 0, blocked: true }))
     render(

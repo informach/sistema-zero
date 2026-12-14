@@ -10,6 +10,12 @@ test.beforeEach(async ({ page }) => {
     .getByLabel('Senha', { exact: true })
     .fill(process.env.COMMUNITY_PARITY_PASSWORD ?? 'Local-QA-adult-2026!')
   await page.getByRole('button', { name: 'Entrar', exact: true }).click()
+  await page.waitForURL((url) => url.pathname === '/' || url.pathname === '/boas-vindas')
+  if (new URL(page.url()).pathname === '/boas-vindas') {
+    await page.getByRole('textbox', { name: 'Apelido público' }).fill('Criador de teste')
+    await page.getByText('Criar jogos eu mesmo', { exact: true }).click()
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click()
+  }
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByText('Quem vai criar hoje?', { exact: true })).toHaveCount(0)
 })
