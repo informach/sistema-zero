@@ -512,18 +512,6 @@ export function createCloudMirroredPintaPersistence(
     const ids = new Set(pending.flatMap((unit) => unit.members.map((member) => member.itemId)))
     for (const member of sealed?.local.members ?? []) ids.add(member.itemId)
     for (const member of unbased?.members ?? []) ids.add(member.itemId)
-    // Na primeira leitura ainda não há edições locais. Uma falha no inventário ou
-    // no backfill também precisa de nova tentativa, sem criar uma gravação fictícia.
-    if (!ids.size && error instanceof PintaCausalRequestError) {
-      if (error.reason === PINTA_CAUSAL_SOURCE_MIGRATING) {
-        const wait = error.retryAfterMs ?? CAUSAL_SOURCE_RETRY_MS
-        causalPausedUntil = Date.now() + wait
-        scheduleCausalRetry(wait)
-      } else {
-        retryCausalTransient(error, 'gallery')
-      }
-      return
-    }
     if (!ids.size && confirmed.size) {
       const assets = new Map((await local.listAllAssets()).map((asset) => [asset.id, asset]))
       const deviceChanges = [...confirmed]
@@ -541,6 +529,18 @@ export function createCloudMirroredPintaPersistence(
         )
         return
       }
+    }
+    // Na primeira leitura ainda não há edições locais. Uma falha no inventário ou
+    // no backfill também precisa de nova tentativa, sem criar uma gravação fictícia.
+    if (!ids.size && error instanceof PintaCausalRequestError) {
+      if (error.reason === PINTA_CAUSAL_SOURCE_MIGRATING) {
+        const wait = error.retryAfterMs ?? CAUSAL_SOURCE_RETRY_MS
+        causalPausedUntil = Date.now() + wait
+        scheduleCausalRetry(wait)
+      } else {
+        retryCausalTransient(error, 'gallery')
+      }
+      return
     }
     if (!ids.size) {
       causalRetryUnit = null
