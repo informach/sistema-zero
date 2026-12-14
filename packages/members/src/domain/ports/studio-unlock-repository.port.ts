@@ -1,5 +1,6 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CourseAudience } from '../course/course'
+import type { LearningCreationContext } from '../creations/learning-creation-context'
 import type { LearningOwner } from './learning-repository.port'
 
 /** Uma conquista congelada: o que ESTE curso deu a ESTE aluno. */
@@ -20,6 +21,7 @@ export interface StudioBandGrantRepository {
     owner: Pick<LearningOwner, 'userId' | 'accountId'>,
     audience: CourseAudience,
     grants: readonly StudioBandGrant[],
+    context?: LearningCreationContext,
   ): Promise<void>
 }
 

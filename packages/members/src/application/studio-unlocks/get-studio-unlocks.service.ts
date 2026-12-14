@@ -1,7 +1,10 @@
 import { ForbiddenError } from '@sistemazero/core/http'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { studioEssentialPackage } from '@sistemazero/studio/essential-packages'
 import type { CourseAudience } from '../../domain/course/course'
+import { LearningCreationContext } from '../../domain/creations/learning-creation-context'
+import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import type {
   StudioBandGrantRepository,
@@ -45,6 +48,7 @@ export class GetStudioUnlocksService {
     private readonly essentials?: {
       bands: Pick<LearnerBandService, 'readings'>
       grants: StudioBandGrantRepository
+      adult?: { actors: CurrentLearningActorAuthority; clock: () => Date }
     },
   ) {}
 
@@ -52,6 +56,7 @@ export class GetStudioUnlocksService {
     userId: string,
     audience: CourseAudience,
     accountId?: string,
+    actor?: LearningDeliveryActor,
   ): Promise<string[]> {
     if (!this.essentials) return []
     if (!accountId)
@@ -75,9 +80,19 @@ export class GetStudioUnlocksService {
       : null
     if (pack && accountId && pack.blocks.some((block) => !previous?.blocks.includes(block))) {
       // This grant must be confirmed before it can be offered as durable repertoire.
-      await this.essentials.grants.freezeBandGrants({ userId, accountId }, audience, [
-        { band: pack.band, version: pack.version, blocks: [...pack.blocks] },
-      ])
+      // A primeira visita a Criar pode ser a primeira gravação do adulto no Members.
+      // Consultar o Auth só quando a paleta cresceu, antes de adquirir as travas SQL.
+      const adult = this.essentials.adult
+      const context =
+        audience === 'adult' && adult && actor
+          ? LearningCreationContext.capture(await adult.actors.resolve(actor), adult.clock)
+          : undefined
+      await this.essentials.grants.freezeBandGrants(
+        { userId, accountId },
+        audience,
+        [{ band: pack.band, version: pack.version, blocks: [...pack.blocks] }],
+        context,
+      )
     }
     return [...new Set([...frozen.flatMap((grant) => grant.blocks), ...(pack?.blocks ?? [])])]
   }
@@ -106,12 +121,15 @@ export class GetStudioUnlocksService {
     userId: string,
     audience: CourseAudience,
     accountId: string,
+    actor?: LearningDeliveryActor,
   ): Promise<StudioUnlocksView> {
+    // A consulta da equipe do Pensa não tem a sessão do programador. Só lê o que já foi confirmado.
+    if (audience === 'adult' && this.essentials?.adult && !actor) return this.read(userId, audience)
     const owner = { userId, accountId }
     const [live, frozen, essential] = await Promise.all([
       this.gamification.listStudioUnlocksByCourse(userId, audience),
       this.unlocks.listGrants(userId, audience),
-      this.bandRepertoire(userId, audience, accountId),
+      this.bandRepertoire(userId, audience, accountId, actor),
     ])
 
     const frozenByCourse = new Map(frozen.map((grant) => [grant.courseId, grant.blocks]))

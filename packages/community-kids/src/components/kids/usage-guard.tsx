@@ -76,7 +76,20 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
     [profileId],
   )
 
+  // Uma pausa ou retomada pode chegar antes da resposta do batimento anterior.
+  const sequence = useRef(0)
+  const applied = useRef(0)
+  useEffect(
+    () => () => {
+      applied.current = ++sequence.current
+    },
+    [],
+  )
   const send = useCallback((action: UsageBeatAction) => {
+    const request = ++sequence.current
+    // Uma pausa invalida os batimentos anteriores. Entre batimentos lentos, vale
+    // o mais novo já respondido, mesmo se outro ainda estiver na rede.
+    if (action === 'pause') applied.current = request - 1
     fetch('/api/usage/heartbeat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -86,7 +99,9 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
     })
       .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
       .then((body) => {
-        if (isUsageStatus(body)) applyRef.current(body)
+        if (request <= applied.current || !isUsageStatus(body)) return
+        applied.current = request
+        applyRef.current(body)
       })
       .catch(() => {
         // Rede fora: o próximo batimento acerta. O relógio do servidor não conta o buraco.

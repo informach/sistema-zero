@@ -7,7 +7,11 @@ import {
   RankingCohortFactsRequestSchema,
   RankingCohortFactsSchema,
 } from '@sistemazero/core/ranking-cohort-facts'
-import { SESSION_EXPIRATION_HEADER, sha256Hex } from '@sistemazero/core/security'
+import {
+  REGULAR_SESSION_HEADER,
+  SESSION_EXPIRATION_HEADER,
+  sha256Hex,
+} from '@sistemazero/core/security'
 import {
   type SubjectFinancialFactsTarget,
   subjectFinancialFactsKey,
@@ -64,6 +68,57 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
   afterAll(async () => {
     await stack?.stop()
   }, 60000)
+  test('abrir Criar pela primeira vez preserva o progresso e o avatar do adulto novo', async () => {
+    if (!stack) throw new Error('Stack ausente.')
+    const s = stack
+    const id = await s.user()
+    const session = await s.parentSession(id)
+    const headers = {
+      'x-auth-user-id': id,
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+      [REGULAR_SESSION_HEADER]: session.sessionId,
+      [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 3600000).toISOString(),
+    }
+    const get = async (path: string) => {
+      const response = await s.membersRequest(`/members/${path}?audience=adult`, { headers })
+      expect({ path, status: response.status }).toEqual({ path, status: 200 })
+      return response.json()
+    }
+    await get('gamification/me')
+    const [first, second] = await Promise.all([get('studio/unlocks'), get('studio/unlocks')])
+    expect(first).toEqual(second)
+    expect(z.object({ blocks: z.array(z.string()).nonempty() }).safeParse(first).success).toBe(true)
+    await get('gamification/me')
+    await get('avatar')
+    await get('room')
+    await get('house')
+    const grants =
+      await s.membersSql`select id from members.studio_block_grants where user_id=${id}::uuid and audience='adult'`
+    expect(grants).toHaveLength(1)
+  }, 30000)
+  test('a primeira concessão não adota blocos antigos sem origem', async () => {
+    if (!stack) throw new Error('Stack ausente.')
+    const s = stack
+    const id = await s.user()
+    const session = await s.parentSession(id)
+    await s.membersSql`insert into members.studio_block_grants
+      (id,user_id,audience,source_band,source_version,blocks,granted_at)
+      values (${randomUUID()},${id},'adult','realizador',1,'["anterior"]'::jsonb,now())`
+    const conflict = await s.membersRequest('/members/studio/unlocks?audience=adult', {
+      headers: {
+        'x-auth-user-id': id,
+        'x-auth-user-role': 'customer',
+        'x-auth-user-status': 'active',
+        [REGULAR_SESSION_HEADER]: session.sessionId,
+        [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 3600000).toISOString(),
+      },
+    })
+    expect(conflict.status).toBe(409)
+    expect(await conflict.json()).toMatchObject({
+      error: { code: 'CREATION_SUBJECT_GENERATION_CONFLICT' },
+    })
+  }, 30000)
   test('A removido/B Study atual/C financeiro distinto: cinco caminhos, prêmio único e revogação atual', async () => {
     if (!stack) throw new Error('Stack ausente.')
     const s = stack,

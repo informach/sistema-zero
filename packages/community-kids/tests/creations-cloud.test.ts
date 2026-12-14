@@ -1275,27 +1275,35 @@ describe('createCreationsCloud', () => {
 
   test('a espera do `retry-after` (429) NÃO é interrompida por `flush`/`online`: um flush no meio não gasta tentativa', async () => {
     const server = fakeServer({ rateLimitTimes: 1 })
+    const waiting = Promise.withResolvers<void>()
+    const elapsed = Promise.withResolvers<void>()
     const cloud = createCreationsCloud({
       tool: 'pinta',
       fetch: server.fetchImpl,
       idleMs: 0,
-      wait: (ms, wake) => Promise.race([new Promise<void>((r) => setTimeout(r, ms)), wake]),
+      wait: (ms, wake) => {
+        if (ms !== 1000) return Promise.resolve()
+        waiting.resolve()
+        return Promise.race([elapsed.promise, wake])
+      },
     })
     cloud.enqueueUpload('d-1', async () => ({ json: '{"x":1}', meta: { updatedAt: 1 } }))
     // Deixa o primeiro passo levar o 429 (retry-after: 1 s) e começar a esperar.
-    await new Promise((r) => setTimeout(r, 50))
+    await waiting.promise
     const before = server.calls.filter((c) => c.url.endsWith('/upload')).length
     expect(before).toBe(1)
     // Vários "acordares" durante a espera (troca de aba, flush ao sair): não batem na borda.
     await cloud.flush({ timeoutMs: 30 })
     await cloud.flush({ timeoutMs: 30 })
     window.dispatchEvent(new Event('online'))
-    await new Promise((r) => setTimeout(r, 100))
+    await Bun.sleep(0)
     expect(server.calls.filter((c) => c.url.endsWith('/upload')).length).toBe(1)
     // Passado o retry-after (1 s do fake), sobe e termina.
-    await new Promise((r) => setTimeout(r, 1100))
+    elapsed.resolve()
+    await cloud.flush()
     expect(server.calls.filter((c) => c.url.endsWith('/upload')).length).toBe(2)
     expect(cloud.getState().status).toBe('saved')
+    cloud.dispose()
   })
 
   test('5xx com tentativa ainda por fazer mantém o selo em "guardando" (sem anúncio de erro); erro só ao desistir', async () => {

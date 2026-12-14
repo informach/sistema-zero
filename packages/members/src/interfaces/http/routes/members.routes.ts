@@ -93,6 +93,7 @@ import {
   resolveStudentName,
   resolveStudioFreeActor,
   resolveUserId,
+  studioAdultActor,
 } from '../auth'
 import {
   AccessQuery,
@@ -766,6 +767,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
                 resolveUserId(headers),
                 query.audience ?? 'kids',
                 resolveAccountId(headers),
+                studioAdultActor(headers, query.audience),
               ),
         {
           query: t.Object({ ...AudienceQuery.properties, source: t.Optional(t.Literal('course')) }),

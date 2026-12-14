@@ -40,3 +40,11 @@ describe('/login com sessão válida não pede a escolha de novo', () => {
     expect(entryLinks('/pais?child=x')).toEqual({ student: '/login/aluno' })
   })
 })
+
+test('volta à trilha ou atividade pedida e ignora next duplicado', () => {
+  for (const path of ['/trilhas/abc', '/atividades', '/bibliotecas/atividade/a?parte=1']) {
+    expect(entryRedirect(student, path)).toBe(path)
+    expect(entryLinks(path).student).toBe(`/login/aluno?next=${encodeURIComponent(path)}`)
+  }
+  expect(entryLinks(['/trilhas', '/atividades'])).toEqual({ student: '/login/aluno' })
+})

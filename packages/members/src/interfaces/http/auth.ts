@@ -8,8 +8,13 @@ import {
   parseInstitutionLinkClaims,
   parseInstitutionLinksHeader,
 } from '@sistemazero/core/institutions'
-import { parseSessionApp, SESSION_APP_HEADER } from '@sistemazero/core/security'
+import {
+  parseSessionApp,
+  REGULAR_SESSION_HEADER,
+  SESSION_APP_HEADER,
+} from '@sistemazero/core/security'
 import type { CourseSession } from '../../domain/course/course-distribution'
+import { ownPersonaActor } from './own-persona-actor'
 
 // Os ids de identidade vão a colunas `uuid` (gamification_profiles.user_id/account_id,
 // lesson_progress, course_ratings, …). Validar o FORMATO na borda (como os params em
@@ -309,7 +314,13 @@ export function resolveKidsStaffPreviewActor(headers: Record<string, string | un
   return { userId, accountId, profileSession }
 }
 
-/** Free Studio requires an adult account or a verified student profile. */
+/** Só a sessão regular do próprio adulto pode confirmar blocos novos. */
+export function studioAdultActor(headers: Record<string, string | undefined>, audience?: string) {
+  if (audience !== 'adult' || headers['x-auth-impersonator-id'] || !headers[REGULAR_SESSION_HEADER])
+    return undefined
+  return ownPersonaActor(headers)
+}
+
 export function resolveStudioFreeActor(
   headers: Record<string, string | undefined>,
   audience: 'kids' | 'adult',
@@ -330,5 +341,6 @@ export function resolveStudioFreeActor(
     audience,
     privileged,
     readOnly: Boolean(headers['x-auth-impersonator-id']),
+    learningActor: studioAdultActor(headers, audience),
   }
 }

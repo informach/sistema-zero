@@ -52,7 +52,7 @@ export const STUDY_DURATIONS: { value: StudyDuration; label: string }[] = [
 // Origem fictícia só para RESOLVER o destino; nunca sai daqui.
 const DESTINATION_BASE = 'https://destino.sistemazero.invalid'
 const STUDY_DESTINATION =
-  /^\/(?:cursos|oficinas|como-fazer|criar|clube-dos-criadores|estudio|pensa|pinta|molda)(?:\/|$)/
+  /^\/(?:cursos|trilhas|atividades|bibliotecas|oficinas|como-fazer|criar|clube-dos-criadores|estudio|pensa|pinta|molda)(?:\/|$)/
 
 /**
  * Destino depois de entrar como aluno: só páginas de estudo, nunca URL externa, API ou a
@@ -61,8 +61,8 @@ const STUDY_DESTINATION =
  * A regra vale para o caminho já normalizado, e a origem precisa continuar a fictícia
  * (`//outro-site`, `/\outro-site` e esquemas mudam a origem e são recusados).
  */
-export function safeStudyDestination(value: string | null): string {
-  if (!value?.startsWith('/') || /[\\\r\n\t]/.test(value)) return '/'
+export function safeStudyDestination(value: unknown): string {
+  if (typeof value !== 'string' || !value.startsWith('/') || /[\\\r\n\t]/.test(value)) return '/'
   let url: URL
   try {
     url = new URL(value, DESTINATION_BASE)
@@ -80,7 +80,7 @@ export function safeStudyDestination(value: string | null): string {
  * Destino de estudo pedido num link (uma aula, o Estúdio...), ou `null` quando o link não pede um
  * destino próprio. As áreas dos pais dos dois apps leem daqui o `?aluno=` que orienta a troca segura.
  */
-export function requestedStudyDestination(value: string | null | undefined): string | null {
+export function requestedStudyDestination(value: unknown): string | null {
   const destination = safeStudyDestination(value ?? null)
   return destination === '/' ? null : destination
 }

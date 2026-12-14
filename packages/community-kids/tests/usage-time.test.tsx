@@ -130,3 +130,21 @@ describe('área da criança: o relógio e o limite', () => {
     expect(screen.queryByRole('alertdialog') === null).toBe(true)
   })
 })
+
+test('resposta antiga não reabre a área depois da confirmação do limite', async () => {
+  const first = Promise.withResolvers<Response>()
+  let calls = 0
+  serve(() =>
+    ++calls === 1
+      ? first.promise
+      : Response.json({ ...STATUS, remainingSeconds: 0, blocked: true }),
+  )
+  render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
+  await act(async () => {
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await screen.findByRole('alertdialog')
+  await act(async () => first.resolve(Response.json(STATUS)))
+  expect(screen.queryByRole('alertdialog') !== null).toBe(true)
+  expect(calls).toBe(3)
+})

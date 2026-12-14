@@ -12,16 +12,30 @@ export function useTeacherUnread(scope: string, enabled = true) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: navegar entre recados deve atualizar a leitura imediatamente.
   useEffect(() => {
     if (!enabled) return
-    let active = true
-    let sequence = 0
-    const refresh = async () => {
-      if (document.hidden) return
-      const request = ++sequence
+    let pending: AbortController | undefined
+    const refresh = async (event?: Event) => {
+      if (document.hidden) {
+        pending?.abort()
+        pending = undefined
+        return
+      }
+      // Foco e visibilidade costumam chegar juntos. Uma mudança de leitura
+      // ou o próximo ciclo (se a rede travar) substitui a consulta anterior.
+      if (pending && event && event.type !== 'sz:teacher-unread') return
+      pending?.abort()
+      const controller = new AbortController()
+      pending = controller
       try {
-        const result = await apiGet<{ count: number }>('/api/members/teacher-threads/unread-count')
-        if (active && request === sequence) setCount(result.count)
+        const result = await apiGet<{ count: number }>(
+          '/api/members/teacher-threads/unread-count',
+          undefined,
+          { signal: controller.signal },
+        )
+        if (!controller.signal.aborted) setCount(result.count)
       } catch {
-        /* O próximo foco ou ciclo tenta novamente. */
+        // O próximo foco ou ciclo tenta novamente.
+      } finally {
+        if (pending === controller) pending = undefined
       }
     }
     void refresh()
@@ -30,7 +44,7 @@ export function useTeacherUnread(scope: string, enabled = true) {
     window.addEventListener('sz:teacher-unread', refresh)
     document.addEventListener('visibilitychange', refresh)
     return () => {
-      active = false
+      pending?.abort()
       clearInterval(timer)
       window.removeEventListener('focus', refresh)
       window.removeEventListener('sz:teacher-unread', refresh)
