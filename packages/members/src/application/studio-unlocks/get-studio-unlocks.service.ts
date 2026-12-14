@@ -123,8 +123,15 @@ export class GetStudioUnlocksService {
     accountId: string,
     actor?: LearningDeliveryActor,
   ): Promise<StudioUnlocksView> {
-    // A consulta da equipe do Pensa não tem a sessão do programador. Só lê o que já foi confirmado.
-    if (audience === 'adult' && this.essentials?.adult && !actor) return this.read(userId, audience)
+    // A reserva selada do Estúdio e a consulta da equipe do Pensa não trazem o SID
+    // do adulto. Nesses casos a faixa fixa vale para o uso atual. A concessão
+    // permanente continua exclusiva da visita com sessão própria.
+    if (audience === 'adult' && this.essentials?.adult && !actor) {
+      const confirmed = await this.read(userId, audience)
+      if (userId !== accountId) return confirmed
+      const current = studioEssentialPackage('realizador')
+      return { blocks: [...new Set([...confirmed.blocks, ...(current?.blocks ?? [])])] }
+    }
     const owner = { userId, accountId }
     const [live, frozen, essential] = await Promise.all([
       this.gamification.listStudioUnlocksByCourse(userId, audience),
