@@ -1,5 +1,6 @@
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
+import { readAdultScoreboard } from '@/lib/adult-scoreboard'
 import { bandTrackCards } from '@/lib/learn-shelves'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -25,10 +26,8 @@ export default async function ProgressPage() {
     shell.members.getRankingReadonly({ limit: 1 }).catch(() => null),
     shell.members.bandTracksReadonly().catch(() => null),
   ])
-  const position =
-    ranking?.status === 200 && ranking.body?.audience === 'adult'
-      ? (ranking.body.me?.position ?? null)
-      : null
+  const board = readAdultScoreboard(ranking)
+  const position = board.state === 'ok' ? (board.data.me?.position ?? null) : board.state
   return (
     <ProgressClient
       readOnly={Boolean(session && isReadonlyImpersonation(session))}
