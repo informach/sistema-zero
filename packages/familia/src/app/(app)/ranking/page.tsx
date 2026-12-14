@@ -1,3 +1,4 @@
+import { readAdultScoreboard } from '@/lib/adult-scoreboard'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -11,15 +12,10 @@ export default async function RankingPage() {
   ])
   return (
     <RankingClient
+      key={session?.id}
       viewerId={session && isOwnAdultAccountSession(session) ? session.id : null}
-      initial={
-        ranking?.status === 200 && ranking.body?.audience === 'adult'
-          ? (ranking.body ?? null)
-          : null
-      }
-      league={
-        league?.status === 200 && league.body?.audience === 'adult' ? (league.body ?? null) : null
-      }
+      initial={readAdultScoreboard(ranking)}
+      league={readAdultScoreboard(league)}
     />
   )
 }

@@ -39,6 +39,7 @@ const profileId = '44444444-aaaa-4444-8444-444444444444',
   }
 let mode = 'canonical',
   releaseControls,
+  controlReads = 0,
   consentReads = 0,
   writes = 0
 const ageTerms = {
@@ -114,13 +115,16 @@ await runFamiliaComponentBrowser(
         if (mode === 'unknown404') return send({ error: { code: 'NOT_FOUND' } }, 404)
         return send(details)
       }
-      if (url.pathname.endsWith('/controls'))
+      if (url.pathname.endsWith('/controls')) {
+        controlReads += 1
+        if (controlReads > 1) return send({ controls })
         return await new Promise((resolve) => {
           releaseControls = () => {
             send({ controls })
             resolve()
           }
         })
+      }
       if (url.pathname.endsWith('/usage')) return send({}, 503)
       if (url.pathname.endsWith('/consents')) {
         consentReads += 1
@@ -196,21 +200,40 @@ await runFamiliaComponentBrowser(
     }
     await page.goto(`${origin}/?view=limits`)
     await page.getByText('Abrindo os limites…', { exact: true }).waitFor()
+    assert.equal(consentReads, 0)
+    await page.getByRole('tab', { name: 'Autorizações', exact: true }).click()
     await page.getByText('Câmera na oficina', { exact: true }).click()
     await page.getByText(text, { exact: true }).waitFor()
     await page.getByRole('checkbox').check()
     assert.equal(consentReads, 1)
     for (const width of [1280, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 })
+      const heading = page.getByRole('heading', { name: 'Lua', exact: true })
+      assert.ok(
+        await heading.evaluate((element) => {
+          const line = Number.parseFloat(getComputedStyle(element).lineHeight)
+          return element.clientHeight <= Math.ceil(line)
+        }),
+        `Nome curto quebrado em mais de uma linha em ${width}px`,
+      )
       await capture(`autorizacoes-members-pendente-${width}.png`)
     }
     assert.equal(typeof releaseControls, 'function')
+    const pendingControls = page.waitForResponse((response) =>
+      new URL(response.url()).pathname.endsWith('/controls'),
+    )
     releaseControls()
-    await page.getByRole('switch', { name: /Deixar Lua conversar com o Zappy/ }).waitFor()
+    // A leitura da aba anterior termina depois da decisão ainda não enviada.
+    assert.equal((await pendingControls).status(), 200)
+    assert.equal(await page.getByRole('switch').count(), 0)
     assert.equal(await page.getByRole('checkbox').isChecked(), true)
     assert.equal(consentReads, 1)
     assert.equal(writes, 0)
     assert.equal(ageWrites, 1)
     await capture('autorizacoes-preservadas.png')
+    await page.getByRole('tab', { name: 'Limites', exact: true }).click()
+    await page.getByRole('switch', { name: /Deixar Lua conversar com o Zappy/ }).waitFor()
+    assert.equal(controlReads, 2)
+    assert.equal(writes, 0)
   },
 )

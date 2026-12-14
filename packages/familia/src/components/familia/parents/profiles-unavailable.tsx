@@ -75,7 +75,7 @@ export function ProfilesNotIncluded() {
             href={comunidadeContinuarUrl('perfis-nao-incluidos')}
             target="_blank"
             rel="noopener noreferrer"
-            className="sz-btn"
+            className="sz-btn max-w-full whitespace-normal py-2.5 wrap-anywhere"
           >
             Conhecer a Comunidade dos Criadores
           </a>
