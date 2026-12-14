@@ -222,7 +222,19 @@
  * utilitárias do cartão (`mt-2`, `flex-1`, `w-full`), que existem para o cartão de sempre.
  */
 [data-sz-theme] .sz-project-card--block {
-  contain-intrinsic-size: auto 240px 320px;
+  contain-intrinsic-size: auto 240px 368px;
+}
+/* Faísca: o nome numa linha (o ⋯ redondo ao lado), os selos logo abaixo e a capa grande. */
+[data-sz-theme] .sz-project-card--block > .sz-project-card__name {
+  min-height: 0;
+  align-items: center;
+}
+[data-sz-theme] .sz-project-card--block > .sz-project-card__name .sz-tool-card-title {
+  -webkit-line-clamp: 1;
+}
+[data-sz-theme] .sz-project-card--block > .sz-project-card__cover {
+  margin-top: 0.75rem;
+  border-radius: 1rem;
 }
 [data-sz-theme] .sz-project-card--row {
   contain-intrinsic-size: auto 600px 88px;
@@ -2464,6 +2476,17 @@
 .sz-project-tag--python {
   background: #bfdbfe;
   color: #0f2a5c;
+}
+/* Faísca: os selos numa linha própria abaixo do nome, um pouco maiores. */
+.sz-project-tags--inline {
+  position: static;
+  margin-top: 0.5rem;
+  gap: 6px;
+}
+.sz-project-tags--inline > .sz-project-tag {
+  padding: 3px 10px;
+  font-size: 13px;
+  border: 1px solid color-mix(in oklab, var(--color-sz-fg) 12%, transparent);
 }
 /* O passeio de primeiros passos: um balão azul-marinho perto da peça que ele apresenta. */
 .sz-tour {

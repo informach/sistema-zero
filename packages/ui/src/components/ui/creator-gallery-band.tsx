@@ -184,6 +184,7 @@ export function CreatorGalleryBandIntro({
   zappySrc = '/zappy/happy.webp',
   zappy = true,
   extra = null,
+  end = null,
 }: {
   tool: CreatorGalleryTool
   visual: CreatorBandVisual
@@ -201,6 +202,11 @@ export function CreatorGalleryBandIntro({
    * Faísca, decisão da dona de 12/12/2026). É quem chama que decide; o comum é nada.
    */
   extra?: ReactNode
+  /**
+   * O que fica no fim da linha, encostado à direita (o "Procurar" das galerias da Faísca,
+   * 14/12/2026). Aberto, ele desce para a linha de baixo e ocupa a largura toda.
+   */
+  end?: ReactNode
 }) {
   const copy = CREATOR_GALLERY_BAND_COPY[tool][visual]
   const [zappyMissing, setZappyMissing] = useState(false)
@@ -244,6 +250,7 @@ export function CreatorGalleryBandIntro({
       )}
       {start}
       {extra}
+      {end ? <div className="sz-tool-band-intro__end">{end}</div> : null}
     </div>
   )
 }

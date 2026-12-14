@@ -14,6 +14,11 @@ const EditorPlayground = lazy(async () => {
   return { default: module.App }
 })
 
+const BandPresentation = lazy(async () => {
+  const module = await import('./bandPresentation')
+  return { default: module.BandPresentation }
+})
+
 const LessonPlayground = lazy(async () => {
   const module = await import('./lessonHarness')
   return { default: module.LessonHarness }
@@ -86,5 +91,15 @@ export function LandingApp(): JSX.Element {
     />
   )
   // `?host=1` liga o chrome de HOST de mentira na lista (ver hostChromeDemo.tsx).
-  return HOST_DEMO ? <DemoHostChrome>{list}</DemoHostChrome> : list
+  const hosted = HOST_DEMO ? <DemoHostChrome>{list}</DemoHostChrome> : list
+  // `?faixa=<faixa>`: a galeria no desenho da faixa, como o host a mostra.
+  // Sob demanda: a apresentação da faixa puxa o catálogo das ferramentas, que não pode entrar na
+  // lista inicial (`initialBundleBudget.test.ts`).
+  return PLAYGROUND_PEDAGOGICAL_BAND ? (
+    <Suspense fallback={null}>
+      <BandPresentation>{hosted}</BandPresentation>
+    </Suspense>
+  ) : (
+    hosted
+  )
 }
