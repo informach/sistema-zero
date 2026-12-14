@@ -126,8 +126,8 @@ function MissionItem({
   const done = Math.min(mission.progress, mission.target)
   return (
     <li className={cn('flex flex-col gap-2', !first && 'mt-3.5 border-border border-t pt-3.5')}>
-      <div className="flex items-start justify-between gap-3">
-        <strong>{label}</strong>
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+        <strong className="wrap-anywhere">{label}</strong>
         <span className="whitespace-nowrap text-[0.9rem] text-muted-foreground">
           {done} de {mission.target}
         </span>
