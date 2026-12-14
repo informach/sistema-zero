@@ -17,6 +17,30 @@ afterEach(() => {
 })
 
 describe('a volta do login', () => {
+  test('os links antigos do Kids voltam ao destino sem carregar parâmetros privados', () => {
+    const id = '11111111-aaaa-4111-8111-111111111111'
+    for (const path of [
+      '/minha-familia/criancas/nova',
+      '/minha-familia/nova-crianca',
+      '/minha-familia/duplas',
+      '/minha-familia/acompanhamento',
+      '/minha-familia/oficinas',
+      `/minha-familia/crianca/${id}`,
+      `/cursos/${'a'.repeat(160)}/aulas/${id}`,
+      `/recados/${id}`,
+    ])
+      expect(safeLoginNext(`${path}?token=descartar#privado`)).toBe(path)
+    for (const path of [
+      '/recados/x',
+      `/recados/${id}/extra`,
+      `/cursos/a/b/aulas/${id}`,
+      `/minha-familia/confirmar/${id}`,
+      '/minha-familia/duplas/extra',
+      '//outro.example/recados',
+    ])
+      expect(safeLoginNext(path)).toBeNull()
+  })
+
   test('o bilhete passa sem o código; outro site ou caminho fora da lista vão ao Início', () => {
     expect(safeLoginNext('/bilhete')).toBe('/bilhete')
     // A consulta e o fragmento caem: só o caminho volta, nunca o código.

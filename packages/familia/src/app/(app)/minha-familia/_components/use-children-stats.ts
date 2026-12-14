@@ -5,13 +5,14 @@ import {
   ParentDashboardSchema,
 } from '@sistemazero/core/family-identity/parent-dashboard'
 import { skillPracticeText } from '@sistemazero/core/skills'
+import { parentReportFailure } from '@sistemazero/member-shell/lib/parent-report-source'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
 
 export type ChildrenStats =
   | { state: 'loading' }
-  | { state: 'failed' }
+  | { state: 'failed'; pending?: boolean }
   | { state: 'ready'; children: ParentDashboard[] }
 
 /**
@@ -24,7 +25,11 @@ export function useChildrenStats(enabled = true): ChildrenStats {
     if (!enabled) return
     let alive = true
     fetch('/api/familia/children-stats')
-      .then((res) => (res.ok ? res.json() : Promise.reject(res)))
+      .then(async (res) => {
+        if (res.ok) return res.json()
+        const body: unknown = await res.json().catch(() => null)
+        throw parentReportFailure({ status: res.status, body })
+      })
       .then((data: unknown) => {
         const body = z
           .object({ children: z.array(ParentDashboardSchema) })
@@ -34,8 +39,8 @@ export function useChildrenStats(enabled = true): ChildrenStats {
           throw new Error('Acompanhamento duplicado.')
         if (alive) setStats({ state: 'ready', children: body.children })
       })
-      .catch(() => {
-        if (alive) setStats({ state: 'failed' })
+      .catch((reason: unknown) => {
+        if (alive) setStats({ state: 'failed', pending: reason === 'pending' })
       })
     return () => {
       alive = false

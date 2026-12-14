@@ -1,10 +1,18 @@
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
-import { parentDirectoryGroups } from '@/app/(app)/minha-familia/parent-directory-presentation'
+import {
+  guardianAttention,
+  parentDirectoryGroups,
+} from '@/app/(app)/minha-familia/parent-directory-presentation'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { listChildAvatarsReadonly } from '@/server/members'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 
-export type FamilyChildProfile = { id: string; name: string; photoUrl: string | null }
+export type FamilyChildProfile = {
+  id: string
+  name: string
+  photoUrl: string | null
+  attention?: ReturnType<typeof guardianAttention>
+}
 
 /**
  * As crianças da família (proposta Família 1.8): "A semana do filho" no Início e "Acompanhar" na
@@ -21,11 +29,17 @@ export async function readFamilyChildren(
   // Os dois formatos: a criança convertida para a guarda nova (07/12/2026) também é acompanhada.
   const { legacy, guarded } = parentDirectoryGroups(directory.value)
   const children = [
-    ...legacy.map((profile) => ({ id: profile.id, name: profile.name, avatarUrl: null })),
+    ...legacy.map((profile) => ({
+      id: profile.id,
+      name: profile.name,
+      avatarUrl: null,
+      attention: undefined,
+    })),
     ...guarded.map((profile) => ({
       id: profile.profileId,
       name: profile.label,
       avatarUrl: profile.avatarUrl,
+      attention: guardianAttention(profile),
     })),
   ]
   if (!children.length) return []
@@ -36,6 +50,7 @@ export async function readFamilyChildren(
   return children.map((child) => ({
     id: child.id,
     name: child.name,
+    attention: child.attention,
     photoUrl: found[child.id]?.photoUrl ?? child.avatarUrl,
   }))
 }

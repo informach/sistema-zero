@@ -15,6 +15,11 @@ const FAMILY_RETURNS: readonly string[] = [
   '/minha-familia',
   '/minha-familia/criancas',
   '/minha-familia/recados',
+  '/minha-familia/criancas/nova',
+  '/minha-familia/nova-crianca',
+  '/minha-familia/duplas',
+  '/minha-familia/acompanhamento',
+  '/minha-familia/oficinas',
   '/aprender',
   '/aprender/certificados',
   '/conta',
@@ -26,11 +31,24 @@ const FAMILY_RETURNS: readonly string[] = [
   '/bilhete',
 ]
 const COURSE_RETURN = /^\/cursos\/[a-z0-9][a-z0-9-]{0,159}$/
+// Links antigos de aula, conversa e ficha de criança aceitos por familiaPathFor no Kids.
+// A página de destino confere a autorização da conta que acabou de entrar.
+const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+function isDetailReturn(path: string): boolean {
+  const last = path.lastIndexOf('/')
+  if (!ID.test(path.slice(last + 1))) return false
+  const prefix = path.slice(0, last)
+  return (
+    prefix === '/recados' ||
+    prefix === '/minha-familia/crianca' ||
+    (prefix.endsWith('/aulas') && COURSE_RETURN.test(prefix.slice(0, -'/aulas'.length)))
+  )
+}
 const BASE = 'https://familia.invalid'
 
 export function safeLoginNext(raw: unknown): string | null {
   const value = Array.isArray(raw) ? raw[0] : raw
-  if (typeof value !== 'string' || value.length > 200) return null
+  if (typeof value !== 'string' || value.length > 256 || /[\r\n\t]/.test(value)) return null
   if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return null
   let url: URL
   try {
@@ -40,7 +58,12 @@ export function safeLoginNext(raw: unknown): string | null {
   }
   if (url.origin !== BASE) return null
   if (url.pathname === GUARDIAN_INVITATION_ACCEPT) return GUARDIAN_INVITATION_ACCEPT
-  if (FAMILY_RETURNS.includes(url.pathname) || COURSE_RETURN.test(url.pathname)) return url.pathname
+  if (
+    FAMILY_RETURNS.includes(url.pathname) ||
+    COURSE_RETURN.test(url.pathname) ||
+    isDetailReturn(url.pathname)
+  )
+    return url.pathname
   if (url.pathname !== SUBSCRIBE) return null
   const query = new URLSearchParams()
   const plano = url.searchParams.get('plano')

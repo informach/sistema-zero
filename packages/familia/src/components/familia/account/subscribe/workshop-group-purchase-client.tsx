@@ -134,7 +134,7 @@ function WorkshopGroupPurchase({
   const quote = quoteState.kind === 'ready' ? quoteState.quote : null
   const accepted = quote !== null && acceptedGroup === quote.groupBookingId
   const issues = payerIssues(payer, new Date())
-  const efi = useEfiCard(method === 'card')
+  const efi = useEfiCard(!orderId && quote !== null && method === 'card')
 
   async function submit(event: FormEvent) {
     event.preventDefault()

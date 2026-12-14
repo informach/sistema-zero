@@ -31,7 +31,11 @@ export function ChildProgress({
   return (
     <GuardedChildProgress
       name={name}
-      read={child ? { kind: 'ok', value: child } : { kind: 'unavailable' }}
+      read={
+        child
+          ? { kind: 'ok', value: child }
+          : { kind: stats.state === 'failed' && stats.pending ? 'pending' : 'unavailable' }
+      }
       aside={aside}
       canEditDetails
       decidePedidosDoMural
