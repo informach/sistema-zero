@@ -1,8 +1,17 @@
 # Validação de Kids e Família em 14/12/2026
 
-**Decisão de QA — manter a promoção para produção bloqueada.** A versão compartilhada de staging reproduziu falhas em contas novas. A correção passou por validação isolada e precisa ser conferida depois da implantação. Há dependências de configuração, dados e política na seção final.
+**Decisão de QA — manter a promoção para produção bloqueada.** A conta nova passou no fluxo de criação e progresso do adulto em staging. Uma conta antiga com histórico sem origem continua bloqueada. Faltam as políticas de cadastro infantil, a validação com acesso pago e a medição sob carga.
 
-Base de código `staging` em `efb8ea4b`. Revisão em `qa/kids-familia-20261214`. O identificador do deploy no Railway e o commit do Git são evidências distintas. Não foi possível confirmar o SHA exato de cada serviço em execução. Nenhuma política, cobrança, permissão ou configuração de produção foi alterada.
+## Reteste no Railway
+
+A revisão partiu de `efb8ea4b`. O [CI do PR 353](https://github.com/informach/sistema-zero/actions/runs/49327347944) implantou `ea0a0c40` no Kids, Família, gateway, Members e Auth. O deploy intermediário do PR 354 foi pulado por tempo no Estúdio. O [CI do PR 355](https://github.com/informach/sistema-zero/actions/runs/49343031609) passou nas 34 etapas e implantou o Família em `054af35d`, já com o PR 354. Os resultados abaixo valem para essa combinação. Nenhuma política, cobrança ou configuração de produção foi alterada.
+
+- Conta sintética nova, criada pela interface após o primeiro deploy. Depois de abrir Criar, progresso, avatar, quarto, casa e certificados responderam 200. Faixa Realizador com Estúdio na lista de ferramentas. A troca de avatar, a colocação de um móvel e a programação e o encerramento da pausa persistiram após recarga. O link antigo de planos do Kids levou a Compras após o login. Recados sem sessão pediu login.
+- A conta anterior passou a consultar certificados. O progresso, o avatar, a casa e o quarto continuaram em 409 com `CREATION_SUBJECT_GENERATION_CONFLICT`. Usar a revisão privada de históricos por domínio. Não houve adoção de registros.
+- O ranking e a liga fora do plano passaram a explicar a restrição. Progresso, Ranking e o cadastro sem vaga ficaram sem excesso horizontal em nove larguras de 320 a 1.440 px. A página da criança e a separação entre Limites e Autorizações foram testadas em Chromium com respostas simuladas. O [fluxo de interfaces](https://github.com/informach/sistema-zero/actions/runs/49343031693) passou e a suíte local do Família chegou a 659 testes.
+- Em 1.280 px, 29 carregamentos em 27 rotas autenticadas, todos com documento 200 e sem excesso horizontal. Primeiro byte com mediana de 588 ms e p95 de 1.009 ms. Carregamento com mediana de 1.012 ms e p95 de 1.846 ms. Em três visitas a seis páginas, o primeiro acesso ao quarto levou 2.228 ms e os dois seguintes levaram 956 e 939 ms. A diferença de conta, conteúdo, cache e rede impede atribuir a variação às mudanças de código. Nenhum teste de carga.
+- Após preparar a família, a consulta dos termos voltou com `guardianship` e `ageDeclaration` nulos. Não havia vaga liberada. A cotação respondeu 409 com a assinatura indisponível. Não houve cobrança. O mural e a criação livre no Pensa, Pinta, Molda e Estúdio ficaram restritos na conta sem assinatura.
+- Na integração posterior `a54166cc`, o teste do Estúdio ainda exigia o botão “+ Novo projeto” para todas as faixas. O cenário corrigido passou em Chromium local nas sete faixas com criação, edição, desfazer, refazer, gravação e reabertura. O teste usa o playground do Estúdio. A versão posterior depende de CI e deploy próprios.
 
 ## Falhas e correções
 
