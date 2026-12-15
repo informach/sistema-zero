@@ -56,6 +56,7 @@ export default async function AdultShowcasePage({
   ])
   // Só esconde o "Publicar" quando o hub DIZ que é visitante: com o hub fora, a página segue como
   // sempre foi e quem decide no clique é o próprio hub (403).
+  const locked = space?.status === 200 && space.body?.locked === true
   const visitor = muralVisitor(space)
   const challenge =
     challengeResult?.status === 200 && challengeResult.body?.audience === 'adult'
@@ -72,14 +73,16 @@ export default async function AdultShowcasePage({
         kicker="Mural dos Criadores"
         title="Comunidade"
         lead={
-          visitor
-            ? 'Jogos prontos da comunidade. Jogue no navegador.'
-            : 'Jogos prontos da comunidade. Jogue no navegador, comente e faça a sua versão no Estúdio.'
+          locked
+            ? 'Confira o acesso ao Mural de adultos.'
+            : visitor
+              ? 'Jogos prontos da comunidade. Jogue no navegador.'
+              : 'Jogos prontos da comunidade. Jogue no navegador, comente e faça a sua versão no Estúdio.'
         }
         actions={
           // Publicar é pelo Compartilhar do Estúdio; sem ele liberado, o Criar explica o porquê.
           // O visitante não publica: o recado da lista (`ReadOnlyNote`) já leva à continuidade.
-          visitor ? undefined : (
+          locked || visitor ? undefined : (
             <Link
               href={studioReady ? '/estudio' : FAMILIA_ROUTES.criar}
               prefetch={false}

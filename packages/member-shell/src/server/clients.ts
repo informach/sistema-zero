@@ -1445,7 +1445,7 @@ export function createMembersClient(
     /** Relatório por perfil sob read_progress atual; sessão parental própria, sem posse financeira. */
     getChildrenStats(
       profileIds: string[],
-    ): Promise<GatewayResponse<{ children: ParentDashboard[] }>> {
+    ): Promise<GatewayResponse<{ children: ParentDashboard[]; pendingProfileIds?: string[] }>> {
       return gw.gatewayFetch('/members/parents/children-stats', {
         // A experiência dos pais é adulta; os dados acompanhados são sempre das crianças.
         query: { audience: 'kids', profileIds: profileIds.join(',') },

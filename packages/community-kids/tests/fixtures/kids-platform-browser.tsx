@@ -27,6 +27,7 @@ import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { AprenderLista } from '../../src/components/kids/faixa/aprender-faixa'
+import { FamilyWatchNotice } from '../../src/components/kids/family-watch-notice'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
@@ -111,7 +112,13 @@ function Fixture() {
                   presentationBand={band}
                 />
                 <div className="min-w-0 flex-1">
-                  <MobileTopbar user={user} gamification={null} presentationBand={band} />
+                  <MobileTopbar
+                    user={user}
+                    gamification={
+                      location.pathname === '/perfil' && band === 'faisca' ? arqGamification : null
+                    }
+                    presentationBand={band}
+                  />
                   <main
                     className={`mx-auto space-y-6 px-4 pt-6 pb-28 md:px-8 ${band === 'arquiteto' ? 'max-w-[73.25rem] lg:px-10' : 'max-w-5xl'}`}
                     data-ready="true"
@@ -468,7 +475,26 @@ function Fixture() {
                         greetName="Lia"
                         pintaAvailable
                         model={model}
-                        creations={sources.creations.flatMap((read) => read.items)}
+                        creations={
+                          state === 'resume'
+                            ? [
+                                homeCreation,
+                                { ...homeCreation, href: '/pinta?desenho=2', title: 'A lagoa' },
+                                { ...homeCreation, href: '/pinta?desenho=3', title: 'O sapo' },
+                              ]
+                            : []
+                        }
+                        novidade={{
+                          courseId: 'id-farol',
+                          courseSlug: 'farol',
+                          title: 'A Chave do Farol',
+                          subtitle: null,
+                          coverImageUrl: null,
+                          access: { accessType: 'course', expiresAt: null },
+                          progress: { completedLessons: 0, totalLessons: 12, percent: 0 },
+                          continueLessonId: null,
+                        }}
+                        avisoFamilia={<FamilyWatchNotice variante="faisca" />}
                       />
                     ) : (
                       <>

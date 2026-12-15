@@ -31,6 +31,7 @@ import { familyPricingRoutes } from './routes/family-pricing.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 
 export interface HttpDeps {
+  activateStaging?: (ids: string[]) => Promise<unknown>
   familyPricing: FamilyPricingService
   env: Env
   logger: Logger
@@ -120,7 +121,11 @@ export function createServer(deps: HttpDeps) {
       familyPricingRoutes({
         service: deps.familyPricing,
         internalToken: deps.env.INTERNAL_API_TOKEN,
-        invalidateOffer: () => offerCache.clear(),
+        activateStaging: deps.activateStaging,
+        invalidateOffer: () => {
+          offerCache.clear()
+          productCache.clear()
+        },
       }),
     )
     .use(

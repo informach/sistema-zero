@@ -56,6 +56,8 @@ function withoutDistribution<T extends object>(row: T): T {
     // Lote FC1: a posição antiga na Jornada fica no banco como histórico e não viaja.
     careerSlot: _careerSlot,
     journeyRole: _journeyRole,
+    // A data da primeira ida ao ar é de cada banco (0332): não viaja e não entra no plano.
+    publishedAt: _publishedAt,
     metadata,
     ...content
   } = row as T & {
@@ -67,6 +69,7 @@ function withoutDistribution<T extends object>(row: T): T {
     supportCourseId?: unknown
     careerSlot?: unknown
     journeyRole?: unknown
+    publishedAt?: unknown
     metadata?: Record<string, unknown> | null
   }
   return {

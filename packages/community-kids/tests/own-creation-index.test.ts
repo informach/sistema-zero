@@ -81,7 +81,7 @@ const gallery = (epoch = '1', nextCursor: string | null = null) => ({
           bytes: 10,
           itemUpdatedAt: '2026-12-10T12:00:00Z',
           coverage: 'unknown',
-          thumb: null,
+          thumb: 'data:image/jpeg;base64,AAAA',
         },
       ],
     },
@@ -103,8 +103,13 @@ test('Pinta causal canônico e legado usam a galeria autorizada com prova de fon
     })
     const result = await ownCreationIndex(async () => pintaRefusal, native, { pinta: true, causal })
     expect(result.status).toBe(200)
-    const body = result.body as { items: { name: string; bytes?: number }[]; nextCursor: string }
+    const body = result.body as {
+      items: { name: string; bytes?: number; thumb?: string | null }[]
+      nextCursor: string
+    }
     expect(body.items[0]?.name).toBe('Meu desenho causal')
+    // A miniatura guardada chega à galeria mínima (antes ela era descartada aqui).
+    expect(body.items[0]?.thumb).toBe('data:image/jpeg;base64,AAAA')
     // O tamanho guardado chega ao acervo (o Inventor vê).
     expect(body.items[0]?.bytes).toBe(10)
     expect(causalIndexCursor(body.nextCursor)).toEqual({ source, epoch: '1', cursor: 'desenho' })

@@ -1,0 +1,232 @@
+import { expect, test } from 'bun:test'
+import { GlobalRegistrator } from '@happy-dom/global-registrator'
+import {
+  type ActivityFaiscaGameState,
+  createFaiscaGameState,
+  faiscaFittingTurns,
+  faiscaGameHasCheckButton,
+} from '@sistemazero/core/activity-games'
+import {
+  FAISCA_BASICO_ACTIVITIES,
+  type FaiscaCatalogRound,
+} from '@sistemazero/core/activity-games/catalog'
+import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
+import { FaiscaGameStage } from '../../src/components/activity-library/games/faisca-game-stage'
+
+if (typeof document === 'undefined') GlobalRegistrator.register()
+;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
+const { act } = await import('react')
+const { createRoot } = await import('react-dom/client')
+
+function round(slug: string, index: number): FaiscaCatalogRound {
+  const item = FAISCA_BASICO_ACTIVITIES.find((entry) => entry.slug === slug)?.rounds[index]
+  if (!item) throw new Error(`Rodada ausente: ${slug} ${index}`)
+  return item
+}
+
+/** Joga só com toques (cliques em botões), como quem não arrasta. */
+async function play(
+  item: FaiscaCatalogRound,
+  moves: (tap: (label: string, nth?: number) => Promise<void>) => Promise<void>,
+) {
+  let state: ActivityFaiscaGameState = createFaiscaGameState(item.config)
+  // Como o servidor: depois de cada jogada, as marcas da conferência voltam para a tela.
+  let marks: ReadonlySet<string> = new Set()
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  const render = () =>
+    root.render(
+      <FaiscaGameFields
+        id="jogo"
+        config={item.config}
+        state={state}
+        disabled={false}
+        marks={marks}
+        onChange={(next) => {
+          state = next
+          const checked = evaluateFaiscaGame(item.config, item.solution, next)
+          marks = new Set(checked.result === 'not_yet' ? (checked.marks ?? []) : [])
+          render()
+        }}
+        onSay={() => undefined}
+      />,
+    )
+  await act(async () => render())
+  const tap = async (label: string, nth = 0) => {
+    const found = [...container.querySelectorAll<HTMLButtonElement>('button')].filter((element) =>
+      (element.getAttribute('aria-label') ?? '').startsWith(label),
+    )[nth]
+    if (!found) throw new Error(`Botão ausente: ${label} (${nth})`)
+    if (found.disabled) throw new Error(`Botão desligado: ${label}`)
+    await act(async () => found.click())
+  }
+  await moves(tap)
+  const result = evaluateFaiscaGame(item.config, item.solution, state)
+  await act(async () => root.unmount())
+  container.remove()
+  return result
+}
+
+test('as 39 rodadas aparecem sem levar a solução para a tela', () => {
+  for (const activity of FAISCA_BASICO_ACTIVITIES)
+    for (const item of activity.rounds) {
+      const html = renderToStaticMarkup(
+        <FaiscaGameStage
+          stepId="etapa"
+          prompt={item.prompt}
+          hints={item.hints}
+          config={item.config}
+          state={createFaiscaGameState(item.config)}
+          disabled={false}
+          readOnly={false}
+          canCheck={false}
+          delayed={false}
+          hintCount={0}
+          onHint={() => undefined}
+          onChange={() => undefined}
+          onReset={() => undefined}
+          onCheck={() => undefined}
+          onDecide={() => undefined}
+        />,
+      )
+      // Como nos canvas: só os jogos de montar e arrumar têm o Conferir; os outros respondem no toque.
+      expect(html.includes('aria-label="Conferir"')).toBe(faiscaGameHasCheckButton(item.config))
+      expect(html).not.toContain(item.solution.explanation)
+    }
+})
+
+test('contar: ninhos, barquinho, balança e colar só com toques', async () => {
+  expect(
+    await play(round('cada-passarinho-no-seu-ninho', 2), async (tap) => {
+      for (let bird = 0; bird < 4; bird++) {
+        await tap(`Passarinho ${bird + 1}`)
+        await tap(`Ninho ${bird + 1}, vazio`)
+      }
+      await tap('2')
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(await play(round('o-barquinho-dos-sapos', 2), (tap) => tap('4'))).toMatchObject({
+    result: 'passed',
+  })
+  expect(
+    await play(round('a-balanca-das-macas', 2), async (tap) => {
+      await tap('Passar uma maçã para o prato da direita')
+      await tap('Passar uma maçã para o prato da direita')
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(
+    await play(round('o-colar-que-se-repete', 1), async (tap) => {
+      await tap('Pôr conta amarelo')
+      await tap('Pôr conta azul')
+      await tap('Pôr conta azul')
+      await tap('Cortar depois da conta 3')
+    }),
+  ).toMatchObject({ result: 'passed' })
+})
+
+test('formas: encaixe, caminho, montagem e medir só com toques', async () => {
+  const encaixe = round('gira-e-encaixa', 2)
+  if (encaixe.config.mechanic !== 'encaixe') throw new Error('mecânica')
+  // Duas peças parecidas e um buraco: a roxa é espelhada e nunca cabe; a laranja cabe girando.
+  const buraco = encaixe.config.holes[0]
+  const laranja = encaixe.config.pieces?.find((piece) => piece.id === 'laranja')
+  const turns = faiscaFittingTurns(laranja?.cells ?? [], buraco?.cells ?? [])[0] ?? 0
+  expect(
+    await play(encaixe, async (tap) => {
+      await tap('Peça roxa')
+      await tap('Buraco')
+    }),
+  ).toMatchObject({ result: 'not_yet', feedback: expect.stringContaining('espelhada') })
+  expect(
+    await play(encaixe, async (tap) => {
+      for (let i = 0; i < turns; i++) await tap('Girar a peça escolhida')
+      await tap('Buraco')
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(
+    await play(round('zappy-volta-pra-casa', 2), async (tap) => {
+      await tap('Para cima')
+      for (let i = 0; i < 4; i++) await tap('Para a direita')
+      await tap('Para baixo')
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(
+    await play(round('duas-pecas-um-quadrado', 2), async (tap) => {
+      await tap('Peça verde')
+      await tap('Casa 2, 2')
+      await tap('Peça roxa')
+      await tap('Girar a peça escolhida')
+      await tap('Casa 4, 2')
+      await tap('Peça amarela')
+      await tap('Casa 3, 3')
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(
+    await play(round('qual-cobrinha-e-maior', 2), async (tap) => {
+      await tap('A cobrinha laranja é maior')
+      for (let i = 0; i < 5; i++) await tap('Levar a cobrinha verde para a parede')
+      await tap('2')
+    }),
+  ).toMatchObject({ result: 'passed' })
+})
+
+test('histórias: sequência, pistas e sorteio só com toques', async () => {
+  expect(
+    await play(round('o-que-vem-primeiro', 2), async (tap) => {
+      for (const [slot, name] of ['ovinhos', 'lagarta', 'casulo', 'borboleta'].entries()) {
+        await tap(name)
+        await tap(`Casinha ${slot + 1}, vazia`)
+      }
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(
+    await play(round('quem-e-o-monstrinho', 2), async (tap) => {
+      for (const monster of [1, 2, 3, 4, 6]) await tap(`Monstrinho ${monster}:`)
+      await tap('Ele tem boca.')
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(
+    await play(round('o-que-vai-sair-do-saquinho', 2), async (tap) => {
+      for (let i = 0; i < 3; i++) await tap('Lua no saquinho')
+      for (let i = 0; i < 3; i++) await tap('Tirar do saquinho')
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(
+    await play(round('o-que-vai-sair-do-saquinho', 0), async (tap) => {
+      await tap('Com certeza', 0)
+      await tap('Impossível', 1)
+      for (let i = 0; i < 3; i++) await tap('Tirar do saquinho')
+    }),
+  ).toMatchObject({ result: 'passed' })
+})
+
+test('desenho e cubos: rodinhas e pares por toque, e contar os cubinhos', async () => {
+  expect(
+    await play(round('mostre-do-seu-jeito', 1), async (tap) => {
+      for (const group of [
+        [0, 1, 2],
+        [3, 4, 5],
+      ]) {
+        for (const star of group) await tap('estrela', star)
+        await tap('Fazer uma rodinha')
+      }
+      await tap('Mostrar')
+      await tap('1')
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(
+    await play(round('mostre-do-seu-jeito', 2), async (tap) => {
+      for (let pair = 0; pair < 4; pair++) {
+        await tap('gatinho', pair)
+        await tap('peixinho', pair)
+      }
+      await tap('Tem mais gatinhos')
+    }),
+  ).toMatchObject({ result: 'passed' })
+  expect(await play(round('quantos-cubinhos', 2), (tap) => tap('7'))).toMatchObject({
+    result: 'passed',
+  })
+})

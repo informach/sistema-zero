@@ -332,6 +332,8 @@ export const cenaEngineSource = `
   function run(thread, step) {
     var name = thread.script.quem, a = actor(name), arg = step.a ? step.a[0] : undefined;
     if (!a) return 0;
+    // F6: com o Estúdio guiando, o palco põe o halo e o balão do bloco em quem age.
+    if (TRACE) call('agindo', name, step.m, arg);
     switch (step.m) {
       case 'passo': {
         var d = DIR[arg];
@@ -435,7 +437,7 @@ export const cenaEngineSource = `
 
   // ---------------------------------------------------------------- partida
   function setup(def) {
-    TRACE = window.__szCenaVivaJeito === 'explorador';
+    TRACE = window.__szCenaVivaJeito === 'explorador' || window.__szCenaVivaJeito === 'faisca';
     S.def = def;
     placeCast(def && def.elenco);
     S.scene = def && isName(def.inicio) ? def.inicio : 'pronta:praia';

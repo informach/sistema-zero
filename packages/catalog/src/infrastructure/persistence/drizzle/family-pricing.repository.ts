@@ -198,7 +198,7 @@ function isSellable(
     (offer.availableUntil !== null && offer.availableUntil <= now)
   )
 }
-function assertAligned(offer: typeof offers.$inferSelect, revision: FamilyPriceRevision) {
+export function assertAligned(offer: typeof offers.$inferSelect, revision: FamilyPriceRevision) {
   const expected = offerPricing(revision)
   if (
     offer.priceCents !== expected.priceCents ||

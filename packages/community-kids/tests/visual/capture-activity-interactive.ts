@@ -1,6 +1,8 @@
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { chromium } from '@playwright/test'
+import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
+import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 
 // Execute o serve-activity-interactive-preview.ts antes. Somente um servidor local de ensaio.
 const base = 'http://127.0.0.1:4328'
@@ -67,9 +69,182 @@ try {
       .waitFor()
     await page.close()
   }
+  // Jogos da Faísca (Básico e Intermediário): rodadas iniciais, cartões, abertura e trilha, em três tamanhos.
+  let faisca = 0
+  for (const viewport of [
+    { width: 1440, height: 1000 },
+    { width: 820, height: 1180 },
+    { width: 390, height: 844 },
+  ]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' })
+    page.on('pageerror', (error) => errors.push(error.message))
+    const int = '&nivel=intermediario'
+    const screens = [
+      ['faisca-abertura', '/?tela=abertura&jogo=5'],
+      ['faisca-trilha', '/?tela=trilha'],
+      ...Array.from({ length: 13 }, (_, index) => [
+        `faisca-jogo-${index + 1}`,
+        `/?jogo=${index + 1}`,
+      ]),
+      // Intermediário: a abertura com o cartão, a trilha verde, a rodada 1 e o cartão de cada jogo.
+      ['faisca-int-abertura', `/?tela=abertura&jogo=2${int}`],
+      ['faisca-int-trilha', `/?tela=trilha${int}`],
+      ...Array.from({ length: 13 }, (_, index) => [
+        `faisca-int-jogo-${index + 1}`,
+        `/?jogo=${index + 1}${int}`,
+      ]),
+      ...Array.from({ length: 13 }, (_, index) => [
+        `faisca-int-cartao-${index + 1}`,
+        `/?jogo=${index + 1}${int}&rodada=3`,
+      ]),
+    ] as const
+    for (const [name, path] of screens) {
+      await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
+      if (
+        name.startsWith('faisca-jogo') ||
+        name.startsWith('faisca-int-jogo') ||
+        name.startsWith('faisca-int-cartao')
+      )
+        await page.locator('.fg-stage').waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
+        throw new Error(`Conteúdo sai da tela: ${name}, ${viewport.width}px`)
+      // Nem escondido dentro do jogo: uma área que rola ou corta de lado também conta.
+      const clipped = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.fg-stage *:not(.sr-only)')].some((element) => {
+          const overflow = getComputedStyle(element).overflowX
+          return overflow !== 'visible' && element.scrollWidth > element.clientWidth + 1
+        }),
+      )
+      if (clipped) throw new Error(`Conteúdo cortado dentro do jogo: ${name}, ${viewport.width}px`)
+      for (const action of await page.locator('.fg-stage button, .fx-botao').all()) {
+        const box = await action.boundingBox()
+        if (box && box.width > 0 && (box.height < 44 || box.width < 44))
+          throw new Error(`Alvo de toque menor que 44px: ${name}, ${viewport.width}px`)
+      }
+      await page.screenshot({
+        path: resolve(output, `${name}-${viewport.width}.png`),
+        fullPage: true,
+        animations: 'disabled',
+      })
+      faisca++
+    }
+    await page.close()
+  }
+  // Os 13 cartões do Intermediário no celular: testar no brinquedo, voltar, errar (ouve o porquê
+  // daquela alternativa, vindo do avaliador) e acertar até poder concluir.
+  let cartoes = 0
+  const phone = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 1,
+    reducedMotion: 'reduce',
+  })
+  phone.on('pageerror', (error) => errors.push(error.message))
+  for (const activity of FAISCA_INTERMEDIARIO_ACTIVITIES) {
+    const card = activity.rounds[2]?.solution.card
+    if (!card) throw new Error(`Jogo ${activity.number} sem cartão`)
+    await phone.goto(`${base}/?jogo=${activity.number}&nivel=intermediario&rodada=3`, {
+      waitUntil: 'networkidle',
+    })
+    await phone.getByRole('button', { name: 'Testar no brinquedo' }).click()
+    await phone.getByRole('button', { name: 'Voltar ao cartão' }).click()
+    const wrong = card.answer === 0 ? 1 : 0
+    const option = (index: number) => phone.locator(`[data-fg-option="${index}"]`)
+    // Como no canvas: tocar a alternativa já responde (sem Conferir).
+    await option(wrong).click()
+    await phone
+      .getByText(card.reasons[wrong] ?? '', { exact: false })
+      .first()
+      .waitFor()
+    await option(card.answer).click()
+    // Uma rodada só (a do cartão): o acerto já é a última estrela.
+    await phone.getByRole('button', { name: 'Ver as estrelas' }).waitFor()
+    await phone.keyboard.press('Escape')
+    if (await phone.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
+      throw new Error(`Conteúdo sai da tela: cartão ${activity.number}, 390px`)
+    await phone.screenshot({
+      path: resolve(output, `faisca-int-cartao-${activity.number}-conferido-390.png`),
+      fullPage: true,
+      animations: 'disabled',
+    })
+    cartoes++
+  }
+  await phone.close()
+  // A tela de jogo inteira (proposta "A tela é o jogo"): abertura com a gaveta do adulto, as três
+  // rodadas com a festa de cada estrela, o Sair que guarda e a tela de fim com a próxima parada.
+  let telas = 0
+  const jogos = [
+    ['b02', FAISCA_BASICO_ACTIVITIES[1], ''],
+    ['i02', FAISCA_INTERMEDIARIO_ACTIVITIES[1], '&nivel=intermediario'],
+  ] as const
+  for (const viewport of [
+    { width: 1440, height: 1000 },
+    { width: 390, height: 844 },
+  ]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' })
+    page.on('pageerror', (error) => errors.push(error.message))
+    const shot = async (name: string) => {
+      await page.evaluate(() => document.fonts.ready)
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
+        throw new Error(`Conteúdo sai da tela: ${name}, ${viewport.width}px`)
+      await page.screenshot({
+        path: resolve(output, `faisca-tela-${name}-${viewport.width}.png`),
+        fullPage: false,
+        animations: 'disabled',
+      })
+      telas++
+    }
+    for (const [nome, jogo, nivel] of jogos) {
+      if (!jogo) throw new Error(`Jogo ausente: ${nome}`)
+      await page.goto(`${base}/?tela=abertura&jogo=2${nivel}`, { waitUntil: 'networkidle' })
+      await page.getByRole('button', { name: 'Vamos!' }).waitFor()
+      await shot(`${nome}-abertura`)
+      await page.getByRole('button', { name: 'Para o adulto' }).click()
+      await page.getByRole('dialog', { name: 'Para o adulto' }).waitFor()
+      await shot(`${nome}-abertura-adulto`)
+
+      await page.goto(`${base}/?jogo=2${nivel}`, { waitUntil: 'networkidle' })
+      await page.getByRole('navigation', { name: 'Rodadas' }).waitFor()
+      await shot(`${nome}-rodada-1`)
+      for (const [index, round] of jogo.rounds.entries()) {
+        const card = 'card' in round.solution ? round.solution.card : undefined
+        if (card) await page.locator(`[data-fg-option="${card.answer}"]`).click()
+        else
+          await page
+            .getByRole('button', {
+              name: String('answer' in round.solution ? round.solution.answer : ''),
+              exact: true,
+            })
+            .click()
+        // A viagem do ônibus decide no fim (o Zappy conta junto); as cartas, no toque.
+        const viagem = page.getByRole('button', { name: 'Ver a viagem' })
+        if (await viagem.count()) await viagem.click()
+        const festa = page.getByRole('dialog', { name: `Rodada ${index + 1} feita` })
+        await festa.waitFor()
+        if (index === 0) await shot(`${nome}-festa`)
+        if (index < jogo.rounds.length - 1) {
+          if (index === 0) {
+            // O Sair no meio do jogo: a pergunta e o Continuar jogando.
+            await festa.getByRole('button', { name: 'Próxima rodada' }).click()
+            await page.getByRole('button', { name: 'Voltar ao mapa da trilha' }).click()
+            await page.getByRole('dialog', { name: /Quer parar agora/ }).waitFor()
+            await shot(`${nome}-sair`)
+            await page.getByRole('button', { name: 'Continuar jogando' }).click()
+          } else await festa.getByRole('button', { name: 'Próxima rodada' }).click()
+        } else {
+          await shot(`${nome}-ultima-estrela`)
+          await festa.getByRole('button', { name: 'Ver as estrelas' }).click()
+        }
+      }
+      await page.getByRole('heading', { name: 'Você fez o jogo todo!' }).waitFor()
+      await page.getByRole('link', { name: /Próxima parada · 3/ }).waitFor()
+      await shot(`${nome}-fim`)
+    }
+    await page.close()
+  }
   if (errors.length) throw new Error(errors.join('\n'))
   console.log(
-    '12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos.',
+    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário: 13 jogos, 13 cartões, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px. Cartões do Intermediário jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa, Sair, última estrela e fim; Básico e Intermediário; 1440 e 390).`,
   )
 } finally {
   await browser.close()

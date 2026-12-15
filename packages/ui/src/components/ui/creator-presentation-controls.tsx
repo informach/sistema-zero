@@ -19,12 +19,22 @@ import {
  * dá), grava na preferência da própria ferramenta. Ao lado, o "Ouvir orientação" quando o apoio de
  * ouvir está ligado. Só apoios de acesso: nunca idade, motor, nível ou direito.
  */
-export function CreatorPresentationControls() {
+export function CreatorPresentationControls({
+  lado = 'inicio',
+}: {
+  /**
+   * Onde os controles moram no cabeçalho. `inicio` (o de sempre): ao lado do voltar, com o
+   * "Apoios" primeiro e a janela abrindo para a direita. `fim` (as galerias da Faísca, 14/12/2026):
+   * no canto direito, com o "Ouvir" primeiro e a janela abrindo para a esquerda.
+   */
+  lado?: 'inicio' | 'fim'
+} = {}) {
   const presentation = useCreatorPresentation(),
     controller = useCreatorPresentationController()
   if (!presentation || !controller) return null
   return (
     <Controls
+      lado={lado}
       key={controller.scopeKey}
       controller={controller}
       supports={presentation.supports}
@@ -34,11 +44,13 @@ export function CreatorPresentationControls() {
   )
 }
 function Controls({
+  lado,
   controller,
   supports,
   help,
   band,
 }: {
+  lado: 'inicio' | 'fim'
   controller: CreatorPresentationController
   supports: Required<CreatorPresentationSupports>
   help: string
@@ -110,35 +122,40 @@ function Controls({
     setSpeaking(true)
     window.speechSynthesis.speak(voice)
   }
+  const apoiosMenu = (
+    <ApoiosMenu
+      apoios={apoios}
+      onMudar={mudar}
+      faixa={band}
+      variante="ferramenta"
+      lado={lado}
+      somenteLeitura={controller.readOnly}
+      ocupado={!controller.canSave}
+      aviso={controller.status === 'loading' ? 'Lendo seus apoios…' : (controller.error ?? null)}
+      extra={
+        controller.error && controller.status === 'error' ? (
+          <button type="button" className="sz-tool-pill" onClick={controller.reload}>
+            Tentar novamente
+          </button>
+        ) : null
+      }
+    />
+  )
+  const ouvir =
+    supports.narration && audioAvailable ? (
+      <button
+        type="button"
+        className="sz-tool-btn-menu"
+        aria-label={speaking ? 'Parar orientação' : 'Ouvir orientação'}
+        onClick={listen}
+      >
+        {speaking ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+      </button>
+    ) : null
   return (
-    <div className="sz-tool-supports">
-      <ApoiosMenu
-        apoios={apoios}
-        onMudar={mudar}
-        faixa={band}
-        variante="ferramenta"
-        lado="inicio"
-        somenteLeitura={controller.readOnly}
-        ocupado={!controller.canSave}
-        aviso={controller.status === 'loading' ? 'Lendo seus apoios…' : (controller.error ?? null)}
-        extra={
-          controller.error && controller.status === 'error' ? (
-            <button type="button" className="sz-tool-pill" onClick={controller.reload}>
-              Tentar novamente
-            </button>
-          ) : null
-        }
-      />
-      {supports.narration && audioAvailable ? (
-        <button
-          type="button"
-          className="sz-tool-btn-menu"
-          aria-label={speaking ? 'Parar orientação' : 'Ouvir orientação'}
-          onClick={listen}
-        >
-          {speaking ? <Square aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-        </button>
-      ) : null}
+    <div className="sz-tool-supports" data-lado={lado}>
+      {lado === 'fim' ? ouvir : apoiosMenu}
+      {lado === 'fim' ? apoiosMenu : ouvir}
       {audioError ? (
         <span role="status" className="sz-tool-supports__audio-error">
           {audioError}

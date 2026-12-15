@@ -1,6 +1,9 @@
 import { resourcesCovering } from '@sistemazero/core/access-rights'
 import { sql } from 'drizzle-orm'
-import { licenseCoverage } from '../../../domain/access-rights/access-decision'
+import {
+  isPurchasedFamilyTool,
+  licenseCoverage,
+} from '../../../domain/access-rights/access-decision'
 import {
   type AccessSelection,
   AccessSelectionSchema,
@@ -17,6 +20,7 @@ export async function readProfileLicenseEvidenceOn(
   at: () => number,
   budget: () => Promise<void>,
   lock: boolean,
+  purchasedFamilyId?: string,
 ) {
   const selection = AccessSelectionSchema.parse(input)
   let keys: Set<string> | null = null,
@@ -50,6 +54,7 @@ export async function readProfileLicenseEvidenceOn(
   const evidence = await new DrizzleAccessRightsRepository(tx).evidence(selection)
   const selected = evidence.filter(
     (item) =>
+      (purchasedFamilyId === undefined || isPurchasedFamilyTool(item, purchasedFamilyId)) &&
       (ids === null || ids.has(item.grant.id)) &&
       (keys === null || keys.has(`${item.grant.source.kind}:${item.grant.source.id}`)),
   )

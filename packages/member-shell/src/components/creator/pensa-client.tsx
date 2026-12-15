@@ -1,6 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { PrivateZappyVoice } from '@sistemazero/member-shell/components/private-zappy-voice'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
@@ -12,8 +13,12 @@ import {
 } from '@sistemazero/ui/creator-presentation'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
+import { pensaIdeaStudioPath } from '../../lib/pensa-idea'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
+import { createPensaPintaDrawings } from '../../lib/pensa-pinta-drawings'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
+import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
@@ -33,6 +38,9 @@ export function PensaClient({
   aiAllowed = false,
   initialBoardId = null,
   initialPlanner = false,
+  studioIdeas = false,
+  studioCreationSource,
+  pintaDrawings = false,
 }: {
   audience?: 'kids' | 'adult'
   initialProjectId?: string | null
@@ -47,6 +55,17 @@ export function PensaClient({
   aiAllowed?: boolean
   initialBoardId?: string | null
   initialPlanner?: boolean
+  /**
+   * "Fazer no Estúdio" no quadro da Faísca: a página decide no servidor (Estúdio comprado, na faixa,
+   * com a Cena Viva liberada). Sem isso, o botão não aparece.
+   */
+  studioIdeas?: boolean
+  studioCreationSource?: 'canonical_subject'
+  /**
+   * "Meus desenhos" no quadro da Faísca: a página decide no servidor (o Pinta comprado e na faixa).
+   * Sem isso, a seção não aparece na folha de pôr.
+   */
+  pintaDrawings?: boolean
 }) {
   const { presentation, controls: presentationControls } = useCreatorPresentationState({
     viewerId: viewerId ?? null,
@@ -129,6 +148,15 @@ export function PensaClient({
         narrationEnabled && viewerId
           ? (reference) => <PrivateZappyVoice viewerId={viewerId} reference={reference} />
           : undefined,
+      // O "Ouvir" dos textos da tela da Faísca (perguntas do Zappy, nomes das figuras, a história):
+      // a voz do Zappy (ElevenLabs) no texto da plataforma; o que a criança escreveu chega com
+      // `textoLivre` e fica na voz do aparelho (nunca vira áudio público, proteção do menor).
+      renderPlatformListen:
+        audience === 'kids'
+          ? ({ textos, rotulo, textoLivre }) => (
+              <ZappyOuvirButton textos={textos} rotulo={rotulo} textoLivre={textoLivre ?? false} />
+            )
+          : undefined,
       renderVoiceInput:
         voiceEnabled && viewerId
           ? (input) => (
@@ -155,6 +183,54 @@ export function PensaClient({
           : undefined,
       onOpenMission: (mission) =>
         navigatePensaMission(pensaMissionPath(mission), (path) => router.push(path)),
+      ...(studioIdeas && viewerId && audience === 'kids' && !supportReadOnly
+        ? {
+            onOpenStudio: async ({
+              story,
+              boardId,
+            }: {
+              story: PensaFaiscaStory
+              boardId: string
+            }) => {
+              const studio = await import('@sistemazero/studio/pensa-cena')
+              const { id } = await studio.openCenaProjectFromPensaStory(story, {
+                boardId,
+                namespace: creatorStorageNamespace(viewerId, audience),
+                async existsInCloud(projectId) {
+                  const { createStudioCloudTransport } = await import(
+                    '../../lib/studio-cloud-transport'
+                  )
+                  const cloud = createStudioCloudTransport({
+                    viewerId,
+                    source: studioCreationSource === 'canonical_subject' ? 'canonical' : 'legacy',
+                  })
+                  try {
+                    if (!cloud.supported) throw new Error('Não foi possível conferir a conta')
+                    return (
+                      (await cloud.peek(projectId, { signal: AbortSignal.timeout(12000) })) !== null
+                    )
+                  } finally {
+                    cloud.dispose()
+                  }
+                },
+              })
+              if (id !== studio.pensaIdeaProjectId(boardId)) throw new Error('Projeto inesperado')
+              navigatePensaMission(pensaIdeaStudioPath(boardId), (path) => router.push(path))
+            },
+            // O selo "No Estúdio" da galeria: os projetos das ideias neste aparelho.
+            ideasInStudio: async (boardIds: readonly string[], signal: AbortSignal) => {
+              const studio = await import('@sistemazero/studio/pensa-cena')
+              signal.throwIfAborted()
+              return studio.pensaIdeaProjectsExisting(boardIds, {
+                namespace: creatorStorageNamespace(viewerId, audience),
+                signal,
+              })
+            },
+          }
+        : {}),
+      ...(pintaDrawings && viewerId && audience === 'kids' && !supportReadOnly
+        ? { pintaDrawings: createPensaPintaDrawings(creatorStorageNamespace(viewerId, audience)) }
+        : {}),
       onOpenGame: (game) =>
         navigatePensaMission(
           game.studioAuthoring === 'code'
@@ -172,6 +248,9 @@ export function PensaClient({
       audience,
       supportReadOnly,
       aiAllowed,
+      studioIdeas,
+      studioCreationSource,
+      pintaDrawings,
     ],
   )
   return (

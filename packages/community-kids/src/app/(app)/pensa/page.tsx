@@ -1,6 +1,10 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { aiChatAllowed } from '@sistemazero/member-shell/lib/ai-chat-controls'
-import { hasTool, learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
+import {
+  hasTool,
+  learnerTools,
+  learnerToolsForSession,
+} from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { KidsLockedPensa } from '@/components/kids/kids-locked-pensa'
 import { KidsPensaUnavailable } from '@/components/kids/kids-pensa-unavailable'
@@ -8,9 +12,16 @@ import { PensaClient } from '@/components/kids/pensa-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { getEnv } from '@/lib/env'
 import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
-import { checkPensaAccessReadonly, getGamificationReadonly } from '@/server/members'
+import {
+  checkCreativeToolsAccessReadonly,
+  checkPensaAccessReadonly,
+  checkPintaAccessReadonly,
+  getGamificationReadonly,
+  getStudioUnlocksReadonly,
+} from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
+import { studioGate } from '@/server/studio-gate'
 
 export const dynamic = 'force-dynamic'
 
@@ -49,10 +60,15 @@ export default async function PensaPage({
   // de suporte, fala ligada no servidor, escolha dos pais relida no PRÓPRIO perfil). Decisão dela:
   // sem interruptor à parte para o texto que vai ao Zappy — é a dúvida da criança sobre o jogo
   // ("meu personagem não pulou"), o mesmo tipo de texto que ela já escreve à mão.
-  const profile =
+  const faiscaExtras =
+    session?.id && !isReadonlyImpersonation(session) && learnerToolsForSession(gam.body, session)
+  const [profile, studioIdeas, pintaDrawings] = await Promise.all([
     session?.kids?.kind === 'student' && !session.act && isVoiceInputConfigured()
-      ? await shell.auth.getMyProfileReadonly().catch(() => null)
-      : null
+      ? shell.auth.getMyProfileReadonly().catch(() => null)
+      : null,
+    faiscaExtras ? pensaStudioIdeasAccess(tools) : null,
+    faiscaExtras ? pensaPintaDrawingsAccess(tools) : false,
+  ])
   const perfilDaFala = profile?.status === 200 ? profile.body?.profile : null
   return (
     <PensaClient
@@ -67,6 +83,38 @@ export default async function PensaPage({
       initialProjectId={plano ?? null}
       initialHelpMissionId={ajuda ?? null}
       supportReadOnly={isReadonlyImpersonation(session)}
+      studioIdeas={studioIdeas !== null}
+      studioCreationSource={studioIdeas?.creationSource}
+      pintaDrawings={pintaDrawings}
     />
   )
+}
+
+/**
+ * "Fazer no Estúdio" do quadro da Faísca: o Estúdio comprado e aberto para esta criança (a mesma
+ * porta do `/estudio`) com a Cena Viva no jeito da Faísca. Qualquer falha esconde o botão, nunca
+ * trava o Pensa.
+ */
+async function pensaStudioIdeasAccess(tools: NonNullable<ReturnType<typeof learnerTools>>) {
+  if (tools.band !== 'faisca' || !hasTool(tools, 'studio')) return null
+  const [access, unlocks] = await Promise.all([
+    checkCreativeToolsAccessReadonly().catch(() => null),
+    getStudioUnlocksReadonly().catch(() => null),
+  ])
+  if (access?.status !== 200 || access.body?.access?.['estudio-completo'] !== true) return null
+  // Durante a migração, a ausência no armazenamento antigo não prova que o jogo é novo.
+  if (access.body.creationSource === 'migrating') return null
+  const gate = studioGate(tools, unlocks)
+  if (gate.kind !== 'open' || gate.tier.cenaViva !== 'faisca') return null
+  return { creationSource: access.body.creationSource }
+}
+
+/**
+ * "Meus desenhos" do quadro da Faísca: o Pinta comprado e na faixa da criança. Qualquer falha
+ * esconde a aba, nunca trava o Pensa.
+ */
+async function pensaPintaDrawingsAccess(tools: NonNullable<ReturnType<typeof learnerTools>>) {
+  if (tools.band !== 'faisca' || !hasTool(tools, 'pinta')) return false
+  const access = await checkPintaAccessReadonly().catch(() => null)
+  return access?.status === 200 && access.body?.access?.pinta === true
 }

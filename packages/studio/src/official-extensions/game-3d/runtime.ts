@@ -118,7 +118,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     if (fresh && rules) rules.key(code);
     // Evita rolar a página com espaço/setas (atrapalharia o jogo). Num botão (as telas de
     // início e de fim), o espaço é o clique dele e não pode ser cancelado.
-    if (e.target && e.target.tagName === 'BUTTON') return;
+    try { if (e.target && e.target.tagName === 'BUTTON') return; } catch (err) {}
     if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'ArrowDown' ||
         e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
       if (e.preventDefault) e.preventDefault();

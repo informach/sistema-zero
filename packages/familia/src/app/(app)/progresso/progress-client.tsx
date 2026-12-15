@@ -42,7 +42,7 @@ export function ProgressClient({
   readOnly: boolean
   missions: MissionsMeView | null
   /** A posição no ranking do mês (lida pelo servidor); `null` sem posição. */
-  monthPosition: number | null
+  monthPosition: number | null | 'not-in-plan' | 'unavailable'
   /** As trilhas da pessoa (`bandTrackCards`); `null` sem a leitura. */
   tracks: readonly BandTrackCard[] | null
 }) {
@@ -53,7 +53,7 @@ export function ProgressClient({
     <>
       <PageBand title="Seu progresso" lead="Atividade, conquistas e personalização na comunidade.">
         {progress ? (
-          <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-4">
             <StatTile
               icon={Sparkles}
               label="Experiência"
@@ -77,7 +77,13 @@ export function ProgressClient({
             <div className="sz-card-sm flex flex-col gap-1.5 p-5">
               <TileLabel icon={Trophy} label="Ranking do mês" tone="var(--rosa)" />
               <strong className="sz-display text-[1.5rem] leading-[1.1] md:text-[2rem]">
-                {monthPosition ? `${monthPosition}º lugar` : 'Sem posição ainda'}
+                {monthPosition === 'not-in-plan'
+                  ? 'Fora do seu plano'
+                  : monthPosition === 'unavailable'
+                    ? 'Posição indisponível'
+                    : monthPosition
+                      ? `${monthPosition}º lugar`
+                      : 'Sem posição ainda'}
               </strong>
               <Link href="/ranking" prefetch={false} className="sz-link mt-1 font-bold">
                 Ver ranking e liga
@@ -97,16 +103,12 @@ export function ProgressClient({
       </PageBand>
 
       <PageBody className="gap-10">
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <div className="flex flex-col gap-6">
-            {tracks && tracks.length > 0 ? <TracksSection tracks={tracks} /> : null}
-            <AdultMissions initial={missions} readOnly={readOnly} />
-          </div>
-          <div className="flex flex-col gap-6">
-            {progress ? <BadgesSection badges={progress.badges} /> : null}
-            {progress ? <StreakSection streak={progress.streak} readOnly={readOnly} /> : null}
-            <MoreLinks />
-          </div>
+        {tracks && tracks.length > 0 ? <TracksSection tracks={tracks} /> : null}
+        <AdultMissions initial={missions} readOnly={readOnly} />
+        {progress ? <BadgesSection badges={progress.badges} /> : null}
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          {progress ? <StreakSection streak={progress.streak} readOnly={readOnly} /> : null}
+          <MoreLinks />
         </div>
       </PageBody>
     </>
@@ -213,7 +215,7 @@ function BadgesSection({ badges }: { badges: GamificationMeView['badges'] }) {
           {unlocked} de {known.length}
         </span>
       </div>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3 sm:gap-4">
         {sorted.map(({ badge, info }) => {
           if (!info) return null
           const Icon = info.icon
@@ -221,7 +223,7 @@ function BadgesSection({ badges }: { badges: GamificationMeView['badges'] }) {
             <li
               key={badge.slug}
               className={cn(
-                'sz-card-sm flex min-w-0 flex-col gap-1.5 p-4 sm:p-5',
+                'sz-card-sm flex min-w-0 flex-col gap-1.5 p-4 wrap-anywhere sm:p-5',
                 badge.unlockedAt && 'shadow-[inset_0_0_0_2px_var(--primary)]',
               )}
             >
@@ -313,7 +315,7 @@ function StreakSection({
         <p className="text-[0.9rem] text-muted-foreground">
           Viagem ou semana corrida: na pausa, a sequência não se perde.
         </p>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-3">
           <ProfileField id="vacation-from" label="Início da pausa">
             <Input
               id="vacation-from"

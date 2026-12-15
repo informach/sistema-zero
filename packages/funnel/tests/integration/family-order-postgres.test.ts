@@ -61,6 +61,7 @@ import { snapshotSha256 } from '../../src/server/family-order/snapshot'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import { EARLY_EXIT_ADMIN, syntheticEarlyExitAuthority } from '../fixtures/early-exit-authority'
+import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
 import {
   ANNUAL_EXTRA,
   ANNUAL_LIBRARY,
@@ -979,6 +980,18 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     try {
       expect(await ctx.service.acceptedAt(ctx.accountId, input.idempotencyKey)).toBeNull()
       const order = await ctx.service.create(input)
+      const lookup = { idempotencyKey: input.idempotencyKey, quoteId: input.quoteId }
+      async function recover(id: string, request = lookup) {
+        const authority = await syntheticFamilyAccountAuthority('subscribe-status', id, request)
+        return ctx.service.status(id, request, authority)
+      }
+      const calls = ctx.payments.calls.length
+      expect((await recover(ctx.accountId)).orderId).toBe(order.orderId)
+      expect(await failure(recover(randomUUID()))).toBeInstanceOf(FamilyOrderNotFoundError)
+      expect(
+        await failure(recover(ctx.accountId, { ...lookup, quoteId: randomUUID() })),
+      ).toBeInstanceOf(FamilyOrderNotFoundError)
+      expect(ctx.payments.calls).toHaveLength(calls)
       const stored = await ctx.service.acceptedAt(ctx.accountId, input.idempotencyKey)
       expect(stored).toBe(input.acceptances[0]?.acceptedAt ?? null)
       // Outra conta com a mesma chave não enxerga o aceite.

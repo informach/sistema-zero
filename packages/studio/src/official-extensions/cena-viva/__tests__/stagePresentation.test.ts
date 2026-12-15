@@ -53,7 +53,7 @@ function presentation(onDraw?: () => void) {
     },
   }
   const view = `
-    var VIEW = { kind: '3d', title: 'Cena Viva', scenes: false, addLabel: 'Trazer', addAction: 'trazer' };
+    var VIEW = { kind: '3d' };
     function viewBuild(box) { return el('canvas', '', box); }
     function viewDraw(t) { window.observeDraw(t, actorCell(P.actors['pronta:gato'], t)); }
     function viewActorAt() { return null; }

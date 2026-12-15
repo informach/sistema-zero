@@ -14,6 +14,10 @@ import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import {
+  ActivityFaiscaGameEditor,
+  createDefaultFaiscaGameInteraction,
+} from './activity-faisca-game-editor'
 import { checkboxClass } from './activity-fields'
 import { ActivityFigureEditor } from './activity-figure-editor'
 import { ActivityLabEditor, createDefaultActivityLabInteraction } from './activity-lab-editor'
@@ -44,6 +48,7 @@ const kindLabels = {
   justification: 'Explicar o raciocínio',
   lab: 'Investigar em um laboratório',
   pieces: 'Montar figuras e sólidos',
+  faisca_game: 'Jogo da Faísca (5–6 anos)',
 }
 const bandLabels = { explorador: 'Explorador', construtor: 'Construtor', inventor: 'Inventor' }
 const commandLabels = { N: '↑ Cima', E: '→ Direita', S: '↓ Baixo', W: '← Esquerda' }
@@ -152,14 +157,17 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
             onChange={(event) => {
               const kind = event.target.value
               const template =
-                kind === 'pieces'
-                  ? createDefaultActivityPiecesInteraction()
-                  : kind === 'lab'
-                    ? createDefaultActivityLabInteraction()
-                    : kind === 'choice' || kind === 'numeric' || kind === 'justification'
-                      ? ACTIVITY_QUESTION_TEMPLATES[kind]
-                      : MISSAO_SABER_PILOT_ACTIVITIES.find((item) => item.interaction.kind === kind)
-                          ?.interaction
+                kind === 'faisca_game'
+                  ? createDefaultFaiscaGameInteraction()
+                  : kind === 'pieces'
+                    ? createDefaultActivityPiecesInteraction()
+                    : kind === 'lab'
+                      ? createDefaultActivityLabInteraction()
+                      : kind === 'choice' || kind === 'numeric' || kind === 'justification'
+                        ? ACTIVITY_QUESTION_TEMPLATES[kind]
+                        : MISSAO_SABER_PILOT_ACTIVITIES.find(
+                            (item) => item.interaction.kind === kind,
+                          )?.interaction
               if (!template) return
               const next = structuredClone(template)
               setHintsText({ source: next.hints.join('\n'), text: next.hints.join('\n') })
@@ -273,6 +281,9 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
       ) : null}
       {value.kind === 'pieces' ? (
         <ActivityPiecesEditor id={id} value={value} disabled={disabled} onChange={onChange} />
+      ) : null}
+      {value.kind === 'faisca_game' ? (
+        <ActivityFaiscaGameEditor id={id} value={value} disabled={disabled} onChange={onChange} />
       ) : null}
       <ActivityFigureEditor
         id={`${id}-figure`}

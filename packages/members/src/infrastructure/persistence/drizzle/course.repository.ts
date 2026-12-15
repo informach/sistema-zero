@@ -53,6 +53,9 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     level: row.level,
     track: row.track,
     metadata: row.metadata ?? null,
+    publishedAt: row.publishedAt ?? null,
+    ageBand: row.ageBand ?? null,
+    allAges: row.allAges,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }

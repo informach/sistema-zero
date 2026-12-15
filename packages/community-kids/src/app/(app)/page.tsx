@@ -14,7 +14,6 @@ import {
 import { jaProgramouDe } from '@/components/kids/arquiteto/ja-programou-resposta'
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ChallengeCard } from '@/components/kids/challenge-card'
-import { CourseCard } from '@/components/kids/course-card'
 import { ExploradorHome } from '@/components/kids/explorador/explorador-home'
 import { partesDaAula } from '@/components/kids/explorador/explorador-parts'
 import { FamilyWatchNotice } from '@/components/kids/family-watch-notice'
@@ -26,17 +25,19 @@ import {
   CurrentTrackCard,
   MyTracksList,
 } from '@/components/kids/home/track-home-cards'
+import { UltimosLancamentos } from '@/components/kids/home/ultimos-lancamentos'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascot } from '@/components/kids/mascot'
+import type { ParaFazerLook } from '@/components/kids/para-fazer/para-fazer'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { bandName, challengeGroups, mainTrack } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
-import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { homeModel } from '@/lib/home-model'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
 import { metaDoDia } from '@/lib/meta-do-dia'
+import { cursoDoDestaque, ultimosLancamentos } from '@/lib/ultimos-lancamentos'
 import { getHomeCourseCollection, getHomeLearningData } from '@/server/home-data'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
@@ -184,21 +185,25 @@ export default async function HomePage() {
       <HomeEntry band={band} model={model} />
     </>
   )
-  const inTracks = new Set(
-    tracks
-      ? [...tracks.official, ...tracks.free, ...tracks.review]
-          .flatMap((track) => track.items)
-          .concat([...tracks.allAges, ...(tracks.challenges?.items ?? [])])
-          .flatMap((item) => (item.kind === 'course' && item.slug ? [item.slug] : []))
-      : [],
-  )
-  const otherCourses = courses
-    .filter((course) => !inTracks.has(course.courseSlug))
-    .sort((a, b) => COURSE_STATE_RANK[courseState(a)] - COURSE_STATE_RANK[courseState(b)])
+  const look: ParaFazerLook = arquiteto
+    ? { kind: 'arquiteto' }
+    : visual
+      ? { kind: 'faixa', visual }
+      : { kind: 'kids' }
+  // Os cursos mais novos da faixa, fora o que já está no destaque "Continuar".
+  const lancamentos = ultimosLancamentos(courses, {
+    band,
+    excluirSlug: cursoDoDestaque(model.primary),
+  })
+  // O Início da Faísca (15/12/2026) leva a novidade e o aviso da família DENTRO dele, numa régua
+  // mais larga; as outras faixas seguem com a lista de lançamentos e a faixa do aviso.
+  const faiscaInicio =
+    !arquiteto && visual !== 'explorador' && !jeitoDeProjeto(visual) && band === 'faisca'
+  const mostraAvisoFamilia = Boolean(user?.activeProfile) && band !== 'realizador'
   return (
     <>
       <FocusRefresh />
-      <KidsBand tone="creme">
+      <KidsBand tone="creme" larga={faiscaInicio}>
         <Suspense fallback={null}>
           <OwnContinuationNotice />
         </Suspense>
@@ -246,6 +251,8 @@ export default async function HomePage() {
               .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))}
             liveSlot={liveToday ? <LiveTodayCard live={liveToday} /> : null}
             pintaAvailable={pintaAvailable}
+            novidade={lancamentos[0] ?? null}
+            avisoFamilia={mostraAvisoFamilia ? <FamilyWatchNotice variante="faisca" /> : null}
           />
         ) : (
           <>
@@ -274,18 +281,7 @@ export default async function HomePage() {
             {primary}
           </>
         )}
-        {otherCourses.length ? (
-          <details className="kids-carta mt-6 p-5">
-            <summary className="min-h-11 cursor-pointer font-bold">
-              Outros cursos disponíveis
-            </summary>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {otherCourses.map((course) => (
-                <CourseCard key={course.courseSlug} course={course} />
-              ))}
-            </div>
-          </details>
-        ) : null}
+        {faiscaInicio ? null : <UltimosLancamentos courses={lancamentos} look={look} />}
       </KidsBand>
       {/* As faixas da proposta visual levam a trilha para o Aprender; o Início fica no projeto. */}
       {tracks && !visual && !arquiteto && model.state !== 'start' ? (
@@ -314,7 +310,7 @@ export default async function HomePage() {
           }
         />
       </Suspense>
-      {user?.activeProfile && band !== 'realizador' ? (
+      {mostraAvisoFamilia && !faiscaInicio ? (
         <KidsBand tone="menta">
           <FamilyWatchNotice />
         </KidsBand>

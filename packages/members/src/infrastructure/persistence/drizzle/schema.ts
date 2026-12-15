@@ -324,6 +324,13 @@ export const pensaBoards = members.table(
      * sem texto nem imagem), gerada ao salvar para as listas. Nula no quadro salvo antes dela.
      */
     thumb: text('thumb'),
+    /**
+     * Pensa Faísca (15/12/2026): o resumo do quadro de cinco lugares (`pensaFaiscaSummary`: os
+     * lugares preenchidos e os ids da figura pronta do Quem e do cenário do Onde, nunca texto),
+     * gerado ao salvar para a capa e os selos da galeria. Nulo fora da Faísca e no quadro salvo
+     * antes dela.
+     */
+    faisca: jsonb('faisca').$type<import('@sistemazero/core/pensa').PensaFaiscaSummary>(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
   },
@@ -667,6 +674,10 @@ export const courses = members.table(
     supportCourseId: uuid('support_course_id').references((): AnyPgColumn => courses.id, {
       onDelete: 'set null',
     }),
+    // Primeira ida ao ar (14/12/2026): gravada quando o curso passa a `published` pela primeira
+    // vez e nunca mais trocada (republicar não muda). Nula = nunca publicado. É a ordem dos
+    // "Últimos lançamentos" do Início Kids. Os antigos receberam o `created_at` no backfill.
+    publishedAt: timestamp('published_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },

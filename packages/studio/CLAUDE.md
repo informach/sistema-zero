@@ -1,5 +1,197 @@
 # @sistemazero/studio
 
+## Blocos, palco e Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026)
+
+Decisão dela: blocos, palco e o Estúdio inteiro iguais ao canvas, com tudo branco no bloco (figura e
+palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz).
+
+- **A palavra do bloco** mora no catálogo (`CenaBlockEntry.label`, `\n` quebra a linha, como
+  "Trocar\npose"). `blocklyWords.ts` põe um `FieldCenaWord` (rótulo SEM nome, `cv-palavra`, 28 px Baloo
+  branco; mede cada linha com `getComputedTextLength`) depois das figuras, com Faísca OU Explorador.
+  Mostrar, tamanho e luz trocam a palavra pela escolha (`WORD_FROM_CHOICE`); o "em" do Encostar é
+  outro rótulo sem nome. `blocks.ts` monta o `message0` com as figuras primeiro
+  (`cenaMessageOrder`): ⚠️ só muda a ORDEM dos `%N`; nenhum campo com nome novo, então valores,
+  serialização, IR e código são os de sempre (provado em `pills.test.ts`, "a ordem do bloco").
+- **Pílulas** (`pills.ts`): branco sem borda, número azul-escuro `#0f1a33` com as marcas na cor da
+  gaveta (`cenaCountIcon`: barras no Andar, bolinhas no Repetir, estrelas), o Esperar com o
+  cronômetro e a palavra (Pouco 0,5 s, Mais 1 s, Bastante 2 s: os tempos do motor), o sino com a nota,
+  seta "V" azul-escura (`navyChevron`, `<image>` com a classe `sz-cv-seta`). O seletor de ator
+  (`FieldActorPicker`) não troca de opções: só o menu ganha a grade. Menu em grade de 88 px com
+  palavra embaixo; no `SETA`, a cruz com o personagem do chapéu no meio (`markMenu`).
+- **Figuras novas no core** (`core/src/cena-art/icons.ts`): o relógio (Esperar), as duas setas
+  (Repetir), o losango com "?" (Se), pegadas (Andar), poses (Trocar pose) e o cronômetro.
+- **CSS** (`faisca.ts`, `cenaDrawerCss`): o bloco sem contorno, com uma sombra interna embaixo
+  (filtro `#sz-cv-fundo`, posto num `<svg>` escondido por `ensureCenaDrawerStyle`); amarelo dos
+  chapéus `#e0960a`. Na Faísca: bancada `#eaf0f8` com pontinhos (no fundo do `.blocklySvg`, o
+  `.blocklyMainBackground` fica transparente, então os pontos não andam com a rolagem), a coluna
+  das gavetas branca com os cantos da direita redondos e gavetas de 86 px. O zoom vira botões
+  redondos desenhados ATRÁS da figura do Blockly, dentro do grupo de cada botão
+  (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
+  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (o Explorador
+  segue com o cartão: o desenho redondo é escondido fora da Faísca).
+- **Barra de cima da Faísca** (`Topbar.tsx` + `[data-sz-faisca] .sz-bar` em `studio.css`): os apoios
+  (`CreatorPresentationControls lado="fim"`) saem da esquerda e vão para a direita, entre o som e o
+  desfazer; quadrados brancos de cantos 16 com fio e degrau; marca de 2rem; nome e "Salvo" em
+  pílulas; o Compartilhar amarelo com degrau. As classes não mudaram (os testes conferem a
+  `className` exata dos botões).
+- **Palco escuro** (`runtimeStage.ts`, `runtimeView2D.ts`): fundo `#1b2547`, botões redondos com
+  degrau (Rodar verde, Parar vermelho, Começo azul), estrelas douradas vazadas; o tabuleiro cobre a
+  cena inteira (`LEFT = TOP = 0`, `CELL_W = W/6`, `CELL_H = H/4`), com a grade tracejada branca e,
+  parado, a casa do escolhido dourada. Catraca do motor: 72.252 (teto 73.150 mantido).
+  Cabeçalho do palco (`sz-pro-stage__head--cena`): título maior, pílula com bolinha, traço antes do
+  "Jogo maior". Na Faísca o palco nasce com 44% da largura (`BlocksMode`, `[56, 44]`).
+- **Painel de arrumação escuro** (`CenaArrumacao.tsx` + `.sz-cena-*`): o painel vai até o fim da tela
+  (pedido dela). Duas colunas em grade: Personagens (as miniaturas QUEBRAM LINHA, nada escondido numa
+  rolagem de lado; com rolagem o tracejado do "+" saía cortado) e Cenários com o traço.
+  `--cheio` (4+ personagens) põe os cenários em 2 × 2; `--lotado` (9+) diminui as miniaturas
+  (`--sz-cena-thumb` 4rem → 3,5rem). Pelo contêiner: abaixo de 42rem os cenários são sempre 2 × 2;
+  abaixo de 30rem as fileiras empilham e o cartão do escolhido fica numa linha só, compacto (em
+  duas linhas o "Tirar da cena" caía abaixo da dobra). Conferido no navegador com 1 a 9 personagens
+  em 1600, 1280 e 1024 px.
+- ⚠️ O playground do Vite NÃO recarrega mudança só no `studio.css`: toque um `.tsx` para o CSS novo
+  chegar (sem isso a conferência fotografa o CSS antigo).
+- Testes: `pills.test.ts`, `stateWords.test.ts`, `faisca.test.ts`, `stage2d.test.ts`, o teste
+  "Faísca: os apoios moram na direita" de `Topbar.test.tsx` e a catraca de `runtime.test.ts`.
+
+## O palco da Cena Viva arrumado no Estúdio (proposta do canvas da Faísca, L1 a L4, 15/12/2026)
+
+- **A arrumação saiu do jogo.** A fileira de personagens, o + e as cenas não moram mais no
+  documento do iframe (`runtimeStage.ts` não tem `renderStrip`; `VIEW` é só `{kind}`), então o
+  player e o site exportado também não têm botões de arrumar. No jogo ficam Rodar, Parar, Começo,
+  placar, palco e arrastar, numa barra de altura fixa (`CENA_STAGE_BAR_PX`, 100 px).
+- **O painel** `cena-viva/CenaArrumacao.tsx` (sob demanda, no `ClassicStage`, só num jogo em
+  JavaScript com a extensão): fileiras "Personagens" e "Cenários" (só no 2D), o + com a bandeja dos
+  prontos que não estão em cena e depois "Desenhar no Pinta" / "Trazer do Molda", e o cartão do
+  escolhido (Ouvir, "Tirar da cena"). Faísca: figura e voz, sem palavras nas miniaturas;
+  Explorador: a palavra embaixo da figura. Quem só assiste vê, sem pôr nem tirar. O palco ocupa a
+  largura toda na proporção 1180×600 + a barra; o painel rola (base 0, mínimo 140 px) e nunca
+  aperta o palco.
+- **Escreve só por filas** que o `BlocklyPanel` consome com as cercas de sempre (projeto aberto,
+  blocos carregados): `uiStore.cenaStageRequests` (escolhido, cenário do começo: os mesmos pedidos
+  do palco), `uiStore.cenaArrumacao` (`colocar`/`tirar`, `readCenaArrumacaoRequest`, NUNCA aceitos
+  de mensagem do iframe: o `inputBridge` só deixa passar casa, escolhido, início, rodar e parar) e
+  `uiStore.cenaVerBlocos` ("Ver os blocos": `showCenaActorBlocks` rola e põe `sz-cv-ver` por 2 s).
+- **Tirar tudo, com Desfazer** (`applyCenaArrumacaoToWorkspace`): os chapéus cujo QUEM é o
+  personagem e o palco mudam num grupo de eventos só. Para o palco entrar no desfazer,
+  `setExtensionWorkspaceData(…, {undoable: true})` grava um `ExtensionDataChange` com o antes e o
+  depois (o `run` do desfazer reemite uma mudança SEM desfazer, para o Estúdio regerar).
+  Personagem citado em EM/ATÉ de outro programa (`cenaActorUsage(...).citado`) não sai: o
+  `settleCenaStageData` o traria de volta como `auto`; o cartão oferece só "Ver os blocos".
+- **Parado** (F2): o Parar e o Começo do palco mandam `{acao: 'parar'}`; a prévia guarda
+  `cenaHeld` e publica `ProRunState.held` (pílula "Parado", botão "Rodar", sem o cartão por cima).
+  Arrumar, pelo palco ou pelo painel (a prévia escuta as filas), também segura o jogo.
+- **Controles do Blockly** (A6): na Faísca e no Explorador, zoom e lixeira num cartão
+  (`DockCard`, `.sz-dock-card`); a Faísca sem o botão de centralizar. **Tocar para pôr** (F5):
+  `revealBox` rola o mínimo, fora do cartão, e numa pilha mais alta que a tela mostra o fim dela.
+- **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
+  não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
+- Catraca do motor (`cena-viva/__tests__/runtime.test.ts`): 66.947 antes da proposta, 65.550
+  depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**, 68.461 com a conferência
+  do canvas (casa de origem tracejada) e 69.047 depois da mudança do `runtimeStage.ts` que veio da
+  staging no mesmo dia; teto de 67.800 para 69.250 (+1,5%, decisão dela: "subir com medição").
+  Os itens que faltavam do canvas (halo e balão, tremor, "encaixou") levaram a **72.053**; teto
+  **73.150** (+1,5%, mesma decisão).
+- **O guia da Faísca** (L4, F6): `CENA_VIVA_FAISCA_HINT` (`window.__szCenaVivaJeito = "faisca"`,
+  `stageHint.ts`) entra na prévia com `features.faisca` num projeto da Cena Viva (o Explorador
+  tem a dele; o player e o site exportado, nenhuma). O motor grava as linhas (`TRACE`) e o palco
+  (`P.guia`) mostra o Começo e o Parar que deixa tudo onde está, SEM os textos do Explorador (sem
+  nomes, número das estrelas ou "vez N de M"); com três botões eles têm 58 px, senão a terceira
+  estrela some na prévia estreita. O bloco aceso (`sz-cv-aceso`) vale nos dois escopos e o
+  `BlocklyPanel` acende com Faísca OU Explorador. **Rastro**: `stage.move` guarda as últimas 6
+  casas de cada um (`a.trail`, só com o guia; limpo no Começo e a cada partida). A vista 2D as
+  pinta como pontinhos; a mesa 3D, como discos brancos com contorno escuro no chão (`V.dots`, um
+  conjunto que cresce e esconde as sobras), porque o branco sozinho sumia na areia.
+- **Trocar o escolhido** (F7, Faísca e Explorador): `applyCenaStageRequestToWorkspace` devolve se
+  o palco mudou; com `escolhido` mudado, `showCenaActorBlocks(…, {onlyHats: true})` rola até os
+  "Quando" do personagem (`cenaActorHats`, campo `QUEM` do chapéu) e os destaca por 2 s; no mesmo
+  instante os outros programas esmaecem (`sz-cv-vendo` na injeção, só o último pedido a tira).
+- **Festa** (A7, no palco do jogo, também no player): a estrela ganha voa do meio do palco ao
+  placar, que pula (`flyStar`, só quando o número SOBE); o fim (`fim`) mostra a estrela grande
+  (`data-sz-cena-festa`, até 30% do palco, some em 2,2 s); arrastando na vista 2D, a casa de
+  destino acende em verde (vermelha se ocupada) e a de onde saiu fica tracejada, e o personagem cresce 15%; na mesa 3D também (`V.alvo` verde, um
+  quadrado no chão da casa sob o dedo, nada fora da mesa; o anel do escolhido some enquanto
+  arrasta). Prova com o three de verdade e só a GPU trocada: `__tests__/stage3d.test.ts` (o falso
+  renderer atualiza as matrizes, como o de verdade, senão o raio do toque erra). Movimento pelo
+  `element.animate`, nada com `prefers-reduced-motion` (a estrela grande aparece parada).
+- **Quem age** (F6, só com o guia): o motor chama `stage.agindo(quem, método, escolha)` a cada
+  passo (só com `TRACE`); o palco guarda `P.agindo` e as duas vistas chamam `drawActing` (halo
+  amarelo e balão escuro com a figura do bloco por 700 ms; na mesa 3D, na camada 2D de cima, pelo
+  ponto projetado da figura). As figuras vêm do mapa `__SZ_CENA_ACTS__` (`runtime.ts`): o cabeçalho
+  do SVG uma vez (`h`) e o miolo de cada figura (`b`), pelo método ou pela escolha do passo e do som.
+- **Casa ocupada treme; casa livre "encaixa"** (A7): soltar sobre alguém marca `a.treme` e a
+  vista soma `shake(a, t)` ao x por 350 ms (nada com `prefers-reduced-motion`); soltar numa casa
+  livre toca `G.playSound(880, 70)` (o som do Jogo 2D, que obedece ao mudo).
+- **Pílulas brancas e menus em grade** (L3, A1/F9, Faísca e Explorador): `cena-viva/pills.ts`.
+  Segurar um item do menu aberto 600 ms diz o nome (`holdMenuToHear`: o `alt` da figura) e engole
+  o `pointerup` seguinte, porque o menu do Blockly escolhe no soltar.
+  O editor marca o workspace com `__szCenaPills` (como a `__szBlockWords`) e a extensão de palavras
+  dos blocos (`blocklyWords.ts`) chama `applyCenaPills` no nascimento do bloco: a figura branca é
+  tingida com a cor da gaveta (`tintCenaIcon`), a quantidade vira número com barras
+  (`cenaCountIcon`, no lugar das bolinhas de `CENA_DOTS`) e o menu aberto ganha `sz-cv-menu`
+  (grade de 72 px; `sz-cv-menu--cruz` no campo `SETA`). Só a figura muda: valores, IR e código
+  iguais, e o mesmo projeto abre como sempre nas outras faixas. ⚠️ O Blockly refaz as classes do
+  menu ao mostrar: a classe entra DEPOIS do `showEditor_` original, e o
+  `.blocklyDropDownContent` precisa de `height:auto` (o Blockly grava a altura antiga inline).
+  O numeral usa Arial (a "Baloo 2" sem aspas dentro do SVG caía em serifa).
+- **Encaixe** (A3, só Faísca): `blockly/snapFeedback.ts` quica o bloco encaixado pela criança
+  (`isUserSnap`: `BLOCK_MOVE` com `connect` e `recordUndo`; classe `sz-encaixe`, animação com
+  `translate`, que soma ao `transform` do SVG, só sem `prefers-reduced-motion`), toca um "toc" pelo
+  Web Audio só com o Estúdio com som (`useStudioExecution().muted`, lido na hora) e a lixeira ganha
+  `sz-lixeira-perto` pelos ganchos `onDragEnter/onDragExit/onDrop` da própria instância.
+  ⚠️ O Blockly 12 arrasta o bloco numa camada própria POR CIMA do workspace
+  (`svg.blocklyBlockDragSurface`, z-index 80): a lixeira nunca fica à frente dele. Por isso os mesmos
+  ganchos põem `sz-sobre-lixeira` na injeção, e o CSS deixa a camada translúcida (0,4) e acende o
+  cartão do canto. ⚠️ Nada de `scale` no grupo `.blocklyTrash`: no SVG ele escalava em volta da
+  origem errada e a lixeira saía do cartão justo com o bloco chegando; o retorno é só o brilho.
+- **"Começar" fantasma** (F8, só Faísca): na bancada vazia, editável e com o chapéu na paleta
+  (`starterGhostWanted`), um botão tracejado sobre a bancada (abaixo da paleta aberta); o toque
+  põe o `sz_frame_cv_comecar` com o escolhido do palco num gesto com Desfazer
+  (`placeCenaStarterHat`, que reusa `placeNewRoot` do `tapToAdd`). Some com qualquer bloco.
+  Ao lado da bandeira, a figura do escolhido (arte pronta; desenho do projeto: só a bandeira); a
+  mãozinha (`__mao`, o ícone `toque`) sai da paleta até ele (parada sem movimento). Ao aparecer
+  diz "Comece pela bandeira" (`CENA_GHOST_SPEECH`; o iOS pode recusar sem um toque antes) e
+  segurá-lo 600 ms diz de novo, sem pôr o bloco (`attachCenaStarterGhost`, `speak`/`place`
+  trocáveis nos testes).
+- As gavetas do Explorador ganharam `height:auto` (a altura de 22 px do Blockly as empilhava umas
+  sobre as outras) e o ícone escondido da categoria passou a `display:none!important` (o Blockly
+  põe `display` inline). O playground liga `features.explorador` como o host
+  (`?faixa=explorador`, só num projeto da Cena Viva).
+- Testes: `cena-viva/__tests__/arrumacao.test.ts` (pôr, tirar, Desfazer dos blocos e do palco,
+  citado), `cena-viva/CenaArrumacao.test.tsx`, `stageRequests.test.ts`, `stage2d.test.ts`,
+  `blockly/__tests__/tapToAdd.test.ts`, o "Parado" de `PreviewIframe.test.tsx`,
+  `cena-viva/__tests__/pills.test.ts`, o encaixe e o fantasma de `components/blocks/faiscaEditor.test.ts`,
+  o guia da Faísca em `explorador.test.ts` e `PreviewIframe.test.tsx`, F7 em `arrumacao.test.ts` e a
+  festa em `stage2d.test.ts`.
+
+## A ponte do Pensa Faísca: "Minha ideia" (15/12/2026)
+
+- `official-extensions/cena-viva/pensaStory.ts`: a história do quadro (`PensaFaiscaStory`, só ids)
+  vira o palco da Cena Viva (`cenaStageFromPensaStory`: o cenário do Onde, o personagem do Quem já
+  escolhido, a figura dos passos numa casa) e a IR (`cenaVivaIRFromPensaStory`). ⭐ Nenhum bloco vem
+  colocado: programar é da criança. `pensaStepMethod`/`pensaStepDone(ir, passo, ator)` dizem se o
+  bloco da ação do passo já está num "Quando" do personagem.
+- Subpath `@sistemazero/studio/pensa-cena` (`projects/pensaCenaProject.ts`):
+  `openCenaProjectFromPensaStory(story, {boardId, namespace})` cria e PERSISTE o projeto com o id
+  estável `ideia-<32 hex>` (`pensaIdeaProjectId`, do core) ou acha o que já existe. O palco nunca é
+  sobrescrito depois (mudar o quadro não apaga os blocos; por isso não há "Trocar o palco?").
+  `pensaIdeaProjectsExisting(boardIds, {namespace, signal})` (15/12/2026) devolve os quadros que já
+  têm o projeto `ideia-<quadro>` neste aparelho: o selo "No Estúdio" da galeria do Pensa. Só lê.
+- Prop `pensaIdea?: StudioPensaIdea {story, projectId, onBack?}`: com o projeto aberto igual a
+  `projectId`, o `StudioCore` mostra a faixa `studio/IdeaStrip.tsx` (carregada sob demanda, fora do
+  pacote de abertura): o palco e os três passos com o ícone da ação e "Feito", recolhível, com
+  "Voltar ao meu plano" (`onBack`). CSS `.sz-idea-*` em `styles/studio.css`.
+- Testes: `cena-viva/__tests__/pensaStory.test.ts`, `projects/pensaCenaProject.test.ts` e
+  `studio/IdeaStrip.test.tsx`.
+
+## A arte pronta e os ícones da Cena Viva moram no core (Pensa Faísca, 15/12/2026)
+
+- `cena-viva/art.ts` e `cena-viva/icons.ts` só reexportam `@sistemazero/core/cena-art` e
+  `@sistemazero/core/cena-art/icons` (módulos puros, sem import). O Pensa desenha as mesmas figuras e
+  não pode depender do studio. Figura nova entra no core e vale para os dois.
+- Figuras novas: sapo, cachorro, pássaro, robô, foguete e o cenário lagoa. O motor da Cena Viva leva
+  toda a arte pronta, por isso a catraca subiu para 67.800 (`__tests__/runtime.test.ts`).
+- `components/projects/cenaVivaStartSpeech.test.ts` confere que o `art.ts` só importa o core.
+
 ## Build e prontidão do WebKit em CI (revisão Família, 12/12/2026)
 
 O build de produção roda em uma etapa anterior ao Playwright, no mesmo runner. Os modos
@@ -122,7 +314,8 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   "Mostrar o bloco" apontavam errado). O código gerado não mudou.
 - **Palco**: nome embaixo dos botões, Começo (volta casas e estrelas), Parar que deixa tudo onde está,
   "Estrelas" com o número (`data-sz-cena-estrelas`) e o selo "Repetindo: vez N de M"
-  (`data-sz-cena-repetindo`). Catraca do motor: 59.500 (medido 58.681).
+  (`data-sz-cena-repetindo`). Catraca do motor: 67.800 (medido 66.947 em 15/12/2026, com as
+  figuras novas do Pensa Faísca; era 59.500).
 - **"Uma mudança, um teste"** (`components/preview/UmaMudancaUmTeste.tsx`, no `ClassicStage`) e
   **Versões** (`components/layout/ExploradorVersoes.tsx`, na `Topbar`, só com `config.extensions`):
   `uiStore.cenaRodadas` (a prévia soma a cada Rodar) e `uiStore.versoesAbertas`. A versão é cópia

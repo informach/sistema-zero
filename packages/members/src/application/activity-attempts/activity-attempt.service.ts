@@ -1184,6 +1184,7 @@ export class ActivityAttemptService {
       summary: evaluation?.summary ?? '',
       submitted: command.action === 'submit' && answered,
       ...(evaluation?.review ? { review: evaluation.review } : {}),
+      ...(evaluation?.marks ? { marks: evaluation.marks } : {}),
     })
     const now = this.deps.clock()
     await this.deps.repository.inLearnerOperation(
@@ -1363,6 +1364,7 @@ export class ActivityAttemptService {
           summary: payload.data.summary,
           ...(payload.data.submitted !== undefined ? { submitted: payload.data.submitted } : {}),
           ...(payload.data.review ? { review: payload.data.review } : {}),
+          ...(payload.data.marks ? { marks: payload.data.marks } : {}),
           ...(payload.data.support ? { support: payload.data.support } : {}),
           withSupport: item.withSupport,
           recordedAt: item.recordedAt.toISOString(),
@@ -1471,7 +1473,7 @@ export class ActivityAttemptService {
       ...(interactions.length
         ? {
             interactions: deferFeedback
-              ? interactions.map(({ review: _review, ...response }) => ({
+              ? interactions.map(({ review: _review, marks: _marks, ...response }) => ({
                   ...response,
                   result: response.result === 'saved' ? 'saved' : 'pending',
                   feedback: '',

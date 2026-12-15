@@ -176,6 +176,95 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
     })
     return { codeHash, now }
   }
+  test('PIN do perfil exige navegador liberado, protege a troca entre irmãos e sai sem revogar', async () => {
+    const { service, issuer } = services()
+    const claims = await parentClaims()
+    await grant()
+    await grant(debora.id)
+    const sibling = await service.enter({ deviceToken, profileId: debora.id })
+    const request = { deviceToken, profileId: andre.id }
+    await service.setPin(claims, andre.id, '0426')
+    expect((await service.list(claims, andre.id)).pinRequired).toBe(true)
+    expect(
+      (await service.recognize(deviceToken)).profiles.find((p) => p.id === andre.id)?.pinRequired,
+    ).toBe(true)
+    expect(JSON.stringify(await service.list(claims, andre.id))).not.toContain('pinHash')
+    expect(JSON.stringify(await service.recognize(deviceToken))).not.toContain('pinHash')
+    await expect(
+      service.enter({ ...request, deviceToken: 'b'.repeat(43), pin: '0426' }),
+    ).rejects.toBeInstanceOf(StudyAccessRequiredError)
+    await expect(service.enter(request)).rejects.toMatchObject({ code: 'STUDY_PIN_REQUIRED' })
+    await expect(service.enter({ ...request, pin: '1234' })).rejects.toMatchObject({
+      code: 'STUDY_PIN_INVALID',
+    })
+    expect(await issuer.verifyAccessToken(sibling.tokens.accessToken)).not.toBeNull()
+    const child = await service.enter({ ...request, pin: '0426' })
+    expect(await issuer.verifyAccessToken(sibling.tokens.accessToken)).toBeNull()
+    await service.suspend(deviceToken)
+    expect(await issuer.verifyAccessToken(child.tokens.accessToken)).toBeNull()
+    await expect(service.enter(request)).rejects.toMatchObject({ code: 'STUDY_PIN_REQUIRED' })
+    await service.enter({ ...request, pin: '0426' })
+    await service.disconnect(deviceToken, andre.id)
+    await expect(service.enter({ ...request, pin: '0426' })).rejects.toBeInstanceOf(
+      StudyAccessRequiredError,
+    )
+    await service.enter({ deviceToken, profileId: debora.id })
+  })
+
+  test('o quinto erro bloqueia o perfil nos aparelhos, a troca do PIN recupera a entrada', async () => {
+    const { service } = services()
+    const claims = await parentClaims()
+    const another = 'Z'.repeat(43)
+    await grant()
+    await grant(andre.id, sha256Hex(another))
+    await expect(service.setPin(claims, andre.id, '12345')).rejects.toThrow()
+    await service.setPin(claims, andre.id, '012345')
+    const input = { profileId: andre.id, deviceToken }
+    const errors = await Promise.all(
+      [...Array(5)].map((_, i) =>
+        service
+          .enter({ ...input, deviceToken: i % 2 ? another : deviceToken, pin: '0000' })
+          .catch((e) => e.code),
+      ),
+    )
+    expect(errors.filter((code) => code === 'STUDY_PIN_INVALID')).toHaveLength(4)
+    await expect(service.enter({ ...input, pin: '012345' })).rejects.toThrow()
+    await service.setPin(claims, andre.id, '5678')
+    await expect(service.enter({ ...input, pin: '012345' })).rejects.toMatchObject({
+      code: 'STUDY_PIN_INVALID',
+    })
+    await service.enter({ ...input, pin: '5678' })
+    await service.setPin(claims, andre.id, null)
+    await service.enter(input)
+    expect((await service.list(claims, andre.id)).pinRequired).toBe(false)
+  })
+
+  test('prazo contínuo renova ao entrar, prazo fixo não renova e encerramento é definitivo', async () => {
+    const { service } = services()
+    const actor = await parentClaims()
+    const issued = await service.create(actor, {
+      profileId: andre.id,
+      label: 'Em casa',
+      mode: 'code',
+      durationDays: 365,
+    })
+    if (!issued.code) throw new Error('Código ausente')
+    await service.redeem({ code: issued.code, deviceToken, ip: '127.0.0.1' })
+    const [g] = (await service.list(actor, andre.id)).grants
+    expect(g?.continuous).toBe(true)
+    if (!g) throw new Error('Autorização ausente')
+    const later = new Date(Date.now() + 86400000)
+    const next = await repository.activate(deviceHash, andre.id, randomUUID(), later)
+    expect(next?.expiresAt.getTime()).toBe(later.getTime() + 365 * 86400000)
+    await service.update(actor, g.id, { action: 'renew', durationDays: 7 })
+    const fixed = await repository.findGrant(g.id)
+    const again = await repository.activate(deviceHash, andre.id, randomUUID(), later)
+    expect(again?.expiresAt).toEqual(fixed?.expiresAt)
+    expect(again?.continuous).toBe(false)
+    await service.update(actor, g.id, { action: 'revoke' })
+    expect(await repository.activate(deviceHash, andre.id, randomUUID(), later)).toBeNull()
+  })
+
   test('um único navegador ganha o código em resgates concorrentes', async () => {
     const input = await code()
     const results = await Promise.all([

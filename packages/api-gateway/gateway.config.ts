@@ -1082,6 +1082,7 @@ const config: GatewayConfigInput = {
     ...[
       'grants/list',
       'grants',
+      'pin',
       'device',
       'redeem',
       'enter',

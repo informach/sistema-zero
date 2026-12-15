@@ -1,5 +1,13 @@
 import { z } from 'zod'
 import {
+  ActivityFaiscaGameStateSchema,
+  createFaiscaGameState,
+  FaiscaGameConfigSchema,
+  FaiscaGameSolutionSchema,
+  faiscaGameSolutionIssue,
+  parseFaiscaGameState,
+} from '../activity-games/schemas'
+import {
   ActivityLabConfigSchema,
   ActivityLabSolutionSchema,
   ActivityLabStateSchema,
@@ -288,6 +296,9 @@ const patternSolution = z.discriminatedUnion('mode', [
 export const LearnerActivityInteractionSchema = z
   .discriminatedUnion('kind', [
     z
+      .strictObject({ ...common, kind: z.literal('faisca_game'), config: FaiscaGameConfigSchema })
+      .readonly(),
+    z
       .strictObject({ ...common, kind: z.literal('pieces'), config: ActivityPiecesConfigSchema })
       .readonly(),
     z
@@ -329,6 +340,15 @@ export type LearnerActivityInteraction = z.infer<typeof LearnerActivityInteracti
 
 export const ActivityInteractionDefinitionSchema = z
   .discriminatedUnion('kind', [
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('faisca_game'),
+        config: FaiscaGameConfigSchema,
+        solution: FaiscaGameSolutionSchema,
+        provenance: ActivityInteractionProvenanceSchema.optional(),
+      })
+      .readonly(),
     z
       .strictObject({
         ...common,
@@ -405,6 +425,10 @@ export const ActivityInteractionDefinitionSchema = z
       .readonly(),
   ])
   .superRefine((definition, ctx) => {
+    if (definition.kind === 'faisca_game') {
+      const issue = faiscaGameSolutionIssue(definition.config, definition.solution)
+      if (issue) ctx.addIssue({ code: 'custom', path: ['solution'], message: issue })
+    }
     if (definition.kind === 'pieces') {
       try {
         const arrangement = parseActivityPiecesArrangement(
@@ -569,6 +593,7 @@ const checked = z.string().max(ACTIVITY_CHECKED_MAX).optional()
 
 export const ActivityInteractionStateSchema = z
   .discriminatedUnion('kind', [
+    ActivityFaiscaGameStateSchema,
     ActivityLabStateSchema,
     ActivityPiecesStateSchema,
     z
@@ -611,12 +636,21 @@ export const ActivityInteractionStateSchema = z
   .readonly()
 export type ActivityInteractionState = z.infer<typeof ActivityInteractionStateSchema>
 
+export const ACTIVITY_INTERACTION_MARKS_MAX = 60
+export const ActivityInteractionMarksSchema = z
+  .array(z.string().regex(/^[a-z0-9][a-z0-9_,-]{0,39}$/))
+  .min(1)
+  .max(ACTIVITY_INTERACTION_MARKS_MAX)
+  .readonly()
+
 export const ActivityInteractionEvaluationSchema = z
   .strictObject({
     result: z.enum(['passed', 'not_yet', 'recorded']),
     feedback: z.string().trim().min(1).max(ACTIVITY_INTERACTION_FEEDBACK_MAX),
     summary: z.string().min(1).max(1_200),
     review: ActivityInteractionReviewSchema.optional(),
+    /** O que a tela destaca depois da conferência (ids públicos de figuras, cartas, casas). */
+    marks: ActivityInteractionMarksSchema.optional(),
   })
   .refine((evaluation) => !evaluation.review || evaluation.result === 'recorded', {
     path: ['review'],
@@ -645,6 +679,8 @@ export function createActivityInteractionState(
   definition: LearnerActivityInteraction,
 ): ActivityInteractionState {
   switch (definition.kind) {
+    case 'faisca_game':
+      return createFaiscaGameState(definition.config)
     case 'lab':
       return createActivityLabState(definition.config)
     case 'pieces':
@@ -708,5 +744,6 @@ export function parseActivityInteractionState(
     throw new Error('A justificativa ultrapassa o limite desta atividade.')
   if (definition.kind === 'lab') return parseActivityLabState(definition.config, state)
   if (definition.kind === 'pieces') return parseActivityPiecesState(definition.config, state)
+  if (definition.kind === 'faisca_game') return parseFaiscaGameState(definition.config, state)
   return state
 }

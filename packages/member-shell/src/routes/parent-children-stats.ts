@@ -4,7 +4,12 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 
 const Directory = z.object({ profiles: z.array(z.object({ id: IdentityUuidSchema })).max(100) })
-const Batch = z.object({ children: z.array(ParentDashboardSchema) }).strict()
+const Batch = z
+  .object({
+    children: z.array(ParentDashboardSchema),
+    pendingProfileIds: z.array(IdentityUuidSchema).min(1).optional(),
+  })
+  .strict()
 type Reply = { status: number; body?: unknown }
 
 /** A listagem seleciona alvos; Members confere read_progress atual por perfil. */
@@ -30,11 +35,16 @@ export function createParentChildrenStatsRoute(deps: {
       const stats = await deps.readStats(ids)
       if (stats.status !== 200) return response(stats.body ?? unavailable, stats.status)
       const parsed = Batch.safeParse(stats.body)
+      if (!parsed.success || !parsed.data.children.length) return response(unavailable, 503)
+      // Cada perfil do diretório precisa aparecer exatamente uma vez no lote.
+      const reported = [
+        ...parsed.data.children.map((child) => child.profileId),
+        ...(parsed.data.pendingProfileIds ?? []),
+      ]
       if (
-        !parsed.success ||
-        parsed.data.children.length !== expected.size ||
-        new Set(parsed.data.children.map((child) => child.profileId)).size !== expected.size ||
-        parsed.data.children.some((child) => !expected.has(child.profileId))
+        reported.length !== expected.size ||
+        new Set(reported).size !== expected.size ||
+        reported.some((id) => !expected.has(id))
       )
         return response(unavailable, 503)
       return response(parsed.data)

@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client'
-import { ChildLimits } from '../../src/app/(app)/minha-familia/_components/child-limits'
 import { ParentPageTitle } from '../../src/app/(app)/minha-familia/_components/parent-ui'
 import { ProfileEditor } from '../../src/app/(app)/minha-familia/_components/profile-editor'
+import { ChildClient } from '../../src/app/(app)/minha-familia/crianca/[id]/child-client'
 import type { ProfileView } from '../../src/lib/types'
 
 const profile: ProfileView = {
@@ -20,15 +20,20 @@ const limits = new URLSearchParams(window.location.search).get('view') === 'limi
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
 createRoot(root).render(
-  <main className="mx-auto max-w-3xl space-y-6 p-4 sm:p-8">
-    <ParentPageTitle
-      title={limits ? 'Limites e autorizações' : 'Cadastro da criança'}
-      text="Confira as informações de Lua na área dos responsáveis."
+  limits ? (
+    <ChildClient
+      accountId="33333333-aaaa-4333-8333-333333333334"
+      profile={profile}
+      photoUrl={null}
+      initialTab="limites"
     />
-    {limits ? (
-      <ChildLimits profileId={profile.id} name={profile.name} />
-    ) : (
+  ) : (
+    <main className="mx-auto max-w-3xl space-y-6 p-4 sm:p-8">
+      <ParentPageTitle
+        title="Cadastro da criança"
+        text="Confira as informações de Lua na área dos responsáveis."
+      />
       <ProfileEditor profile={profile} embedded />
-    )}
-  </main>,
+    </main>
+  ),
 )

@@ -1,12 +1,15 @@
 import { afterAll, beforeEach, expect, mock, test } from 'bun:test'
 
 mock.module('server-only', () => ({}))
+let environment = 'production'
 const original = { ...(await import('../src/server/gateway')) }
 const calls: { path: string; method: string; body: unknown }[] = []
 mock.module('../src/server/gateway', () => ({
   ...original,
   gatewayFetch: async (path: string, options: { method?: string; body?: unknown } = {}) => {
     calls.push({ path, method: options.method ?? 'GET', body: options.body })
+    if (path === '/payments/my/card-config')
+      return { status: 200, body: { environment, available: true } }
     return { status: 200, body: { ok: true } }
   },
 }))
@@ -91,4 +94,37 @@ test('cursores históricos incompletos ou dataSQL inválida não chegam ao Gatew
   ])
     expect((await service.readFamilyPricingState(query)).status).toBe(400)
   expect(calls).toHaveLength(0)
+})
+
+test('ativação exige staging, quatro revisões distintas e sandbox confirmado pelo Payments', async () => {
+  const previous = process.env.RAILWAY_ENVIRONMENT_ID
+  const route = await import('../src/app/api/catalog/family-prices/activate-staging/route')
+  const ids = Array.from({ length: 4 }, () => crypto.randomUUID())
+  const submit = (revisionIds: string[]) =>
+    route.POST(
+      new Request('http://admin.test/api/catalog/family-prices/activate-staging', {
+        method: 'POST',
+        body: JSON.stringify({ scope: 'homologation', revisionIds }),
+      }),
+    )
+  try {
+    process.env.RAILWAY_ENVIRONMENT_ID = 'other'
+    expect((await submit(ids)).status).toBe(404)
+    process.env.RAILWAY_ENVIRONMENT_ID = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+    expect((await submit([ID, ID, ID, ID])).status).toBe(400)
+    expect(calls).toHaveLength(0)
+    expect((await submit(ids)).status).toBe(409)
+    expect(calls.map((c) => c.path)).toEqual(['/payments/my/card-config'])
+    environment = 'sandbox'
+    expect((await submit(ids)).status).toBe(200)
+    expect(calls.at(-1)).toEqual({
+      method: 'POST',
+      path: '/catalog/admin/family-prices/activate-staging',
+      body: { scope: 'homologation', revisionIds: ids },
+    })
+  } finally {
+    if (previous === undefined) delete process.env.RAILWAY_ENVIRONMENT_ID
+    else process.env.RAILWAY_ENVIRONMENT_ID = previous
+    environment = 'production'
+  }
 })

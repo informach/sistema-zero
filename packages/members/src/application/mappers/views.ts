@@ -530,6 +530,11 @@ export interface MyCourseView {
   milestones: CourseMilestonesView
   /** Atalho seguro do card: última aula acessada, ou a próxima liberada se a última travou. */
   continueLessonId: string | null
+  /** Primeira ida ao ar (ISO; nula = sem data). Ordena os "Últimos lançamentos" do Início Kids. */
+  publishedAt?: string | null
+  /** Faixa do curso (nula = sem faixa) e "para todas as idades", para o filtro do Início Kids. */
+  ageBand?: string | null
+  allAges?: boolean
 }
 
 export function toMyCourseView(
@@ -552,6 +557,11 @@ export function toMyCourseView(
     access: 'toSnapshot' in entitlement ? toAccessView(entitlement) : entitlement,
     progress,
     continueLessonId,
+    ...(course.publishedAt !== undefined
+      ? { publishedAt: course.publishedAt ? course.publishedAt.toISOString() : null }
+      : {}),
+    ...(course.ageBand !== undefined ? { ageBand: course.ageBand } : {}),
+    ...(course.allAges !== undefined ? { allAges: course.allAges } : {}),
   }
 }
 

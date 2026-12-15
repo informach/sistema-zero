@@ -7,6 +7,8 @@ export type {
   PensaHostChromeBack,
   PensaHostChromeMenu,
   PensaMascotPose,
+  PensaPintaDrawing,
+  PensaPintaDrawings,
   PensaTransport,
 } from './core/types'
 export { PensaApiError } from './core/types'

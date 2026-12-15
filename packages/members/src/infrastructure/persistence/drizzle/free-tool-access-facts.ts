@@ -27,6 +27,8 @@ export async function readFreeToolAccessFactsOn(
   selection: FreeToolSelection,
   window: FreeToolAccessReadWindow,
   budget: () => Promise<void>,
+  // A prévia de uma reserva também recebe operation=reserve, mas roda em leitura.
+  phase: 'read' | 'commit',
   readEntitlements: (
     tx: Tx,
     userId: string,
@@ -65,13 +67,20 @@ export async function readFreeToolAccessFactsOn(
   let nextChangeAt = access?.nextChangeAt?.toISOString() ?? null
   let grantIds: readonly string[] = []
   const byProfile = context.requiresProfileAllocation && !commercialExempt
-  if (byProfile && context.identity.kind === 'learner_profile') {
+  // Na conta familiar, uma compra alocada também cobre a ferramenta sem
+  // matrícula antiga. Não estende a licença ao adulto nem a outro perfil.
+  const familyId =
+    !byProfile && !licenseOwned && selection.catalogAudience === 'kids'
+      ? context.financialOrigin.familyId
+      : null
+  if ((byProfile || familyId) && context.identity.kind === 'learner_profile') {
     const coverage = await readProfileLicenseEvidenceOn(
       tx,
       { profileId: context.identity.profileId, resource: selection.resource, action: 'start' },
       () => window.assertCurrent(),
       budget,
-      selection.operation === 'reserve',
+      phase === 'commit',
+      familyId ?? undefined,
     )
     if (coverage.state === 'unavailable') throw new FreeToolAccessUnavailableError()
     licenseOwned = coverage.state === 'covered'
@@ -124,8 +133,11 @@ export async function readFreeToolAccessFactsOn(
           },
     observationHash: sha256Hex(
       canonicalJson({
-        source: byProfile ? 'free-tool-profile-allocation-v1' : 'free-tool-v1-observation',
-        ...(byProfile ? { grantIds } : {}),
+        source:
+          byProfile || grantIds.length
+            ? 'free-tool-profile-allocation-v1'
+            : 'free-tool-v1-observation',
+        ...(byProfile || grantIds.length ? { grantIds } : {}),
         frameHash: context.sourceFrameSha256,
         selection,
         payer,

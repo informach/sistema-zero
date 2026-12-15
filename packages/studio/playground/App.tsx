@@ -385,6 +385,13 @@ function EditorScreen({
                   state.project.installedExtensions.some(
                     (extension) => extension.id === 'cena-viva',
                   ),
+                // Como o host (`member-shell/lib/cena-viva-band.ts`): o jeito do Explorador só num
+                // projeto da Cena Viva.
+                explorador:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'explorador' &&
+                  state.project.installedExtensions.some(
+                    (extension) => extension.id === 'cena-viva',
+                  ),
               }
             : isPro
               ? { professional: true }

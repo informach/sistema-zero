@@ -39,6 +39,45 @@ afterEach(() => {
 })
 
 describe('entrada da criança', () => {
+  test('perfil autorizado com PIN só envia a entrada após 4 ou 6 algarismos e limpa o campo em erro', async () => {
+    const submitted: unknown[] = []
+    install((path, body) => {
+      if (path.endsWith('prepare')) return Response.json({ ok: true })
+      submitted.push(body)
+      return Response.json({ error: { code: 'STUDY_PIN_INVALID' } }, { status: 403 })
+    })
+    await act(async () => {
+      render(<StudentEntry profiles={profiles.map((p) => ({ ...p, pinRequired: true }))} />)
+    })
+    fireEvent.click(screen.getByRole('button', { name: /André/ }))
+    const input = screen.getByLabelText('PIN do perfil') as HTMLInputElement
+    const button = screen.getByRole('button', { name: 'Entrar' })
+    fireEvent.change(input, { target: { value: '12345' } })
+    expect(button.hasAttribute('disabled')).toBe(true)
+    expect(submitted).toEqual([])
+    fireEvent.change(input, { target: { value: '012345' } })
+    expect(screen.getByRole('button', { name: 'Entrar' }).hasAttribute('disabled')).toBe(false)
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
+    expect(await screen.findByText(/PIN não confere/)).toBeTruthy()
+    expect(input.value).toBe('')
+    expect(submitted).toEqual([{ profileId, pin: '012345' }])
+  })
+  test('após resgatar o código uma vez, pede só o PIN', async () => {
+    install((path) => {
+      if (path.endsWith('enter'))
+        return Response.json({ error: { code: 'STUDY_PIN_REQUIRED' } }, { status: 403 })
+      return Response.json({ profileId })
+    })
+    await act(async () => {
+      render(<StudentEntry profiles={[]} />)
+    })
+    fireEvent.change(screen.getByLabelText('Código de acesso'), {
+      target: { value: 'ABCDE-FGHJK' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar para criar' }))
+    expect(await screen.findByLabelText('PIN do perfil')).toBeTruthy()
+    expect(screen.queryByLabelText('Código de acesso')).toBeNull()
+  })
   test('a preparação só prepara o aparelho: não avisa as outras abas de troca de sessão', async () => {
     // O responsável não tem mais sessão no Kids (corte da área dos pais, camada 3): o preparo não
     // encerra sessão nenhuma.

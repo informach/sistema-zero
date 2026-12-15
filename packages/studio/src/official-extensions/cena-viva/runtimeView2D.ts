@@ -1,21 +1,23 @@
 /**
- * A vista 2D da Cena Viva (prancha P1), injetada na casca (`runtimeStage.ts`): o cenário, as
- * casas tracejadas (6 × 4 sobre 1180 × 600), os personagens (artes prontas e desenhos do Pinta,
+ * A vista 2D da Cena Viva (prancha P1), injetada na casca (`runtimeStage.ts`): o cenário, a
+ * grade tracejada de 6 × 4 sobre o cenário inteiro de 1180 × 600 (canvas "Cena Viva: blocos e
+ * palco redesenhados", 15/12/2026; a casa do escolhido com o contorno dourado), afastada das
+ * bordas do painel escuro, os personagens (artes prontas e desenhos do Pinta,
  * com o segundo quadro da folha), a cara num balão roxo, a luz da cena e a festa do fim, num
  * canvas desenhado pelo laço do Jogo 2D (`SZGame2D.loadImage`).
  *
  * Regras do texto: JS ES5, SEM crase nem interpolação.
  */
 export const cenaView2DSource = `
-  var W = 1180, H = 600, LEFT = 60, TOP = 40, CELL_W = 176, CELL_H = 130;
-  var VIEW = { kind: '2d', addLabel: 'Trazer do Pinta', addAction: 'trazer', scenes: true };
+  var W = 1180, H = 600, LEFT = 0, TOP = 0, CELL_W = W / 6, CELL_H = H / 4;
+  var VIEW = { kind: '2d' };
   var V = { canvas: null, ctx: null, particles: [] };
 
   function cellX(col) { return LEFT + CELL_W * col + CELL_W / 2; }
   function cellY(row) { return TOP + CELL_H * row + CELL_H / 2; }
 
   function viewBuild(box) {
-    var canvas = el('canvas', 'display:block;max-width:100%;max-height:100%;aspect-ratio:1180/600;touch-action:none', box);
+    var canvas = el('canvas', 'display:block;max-width:90%;max-height:90%;aspect-ratio:1180/600;border-radius:6px;touch-action:none', box);
     canvas.width = W;
     canvas.height = H;
     canvas.id = 'tela';
@@ -23,6 +25,7 @@ export const cenaView2DSource = `
     canvas.setAttribute('aria-label', 'Palco');
     V.canvas = canvas;
     V.ctx = canvas.getContext('2d');
+    V.still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     return canvas;
   }
   function viewDispose() {}
@@ -54,7 +57,7 @@ export const cenaView2DSource = `
   function actorPos(a, t) {
     if (P.drag && P.drag.quem === a.quem) return logical(P.drag);
     var at = actorCell(a, t);
-    return { x: cellX(at.col), y: cellY(at.row) - at.hop * 70 };
+    return { x: cellX(at.col) + shake(a, t), y: cellY(at.row) - at.hop * 70 };
   }
 
   function drawScene(ctx) {
@@ -68,27 +71,87 @@ export const cenaView2DSource = `
       ctx.fillRect(0, 0, W, H);
     }
   }
-  function drawGrid(ctx) {
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 8]);
+  function box(ctx, x, y, w, h, r) {
     ctx.beginPath();
-    for (var c = 0; c <= COLS; c++) { ctx.moveTo(LEFT + CELL_W * c, TOP); ctx.lineTo(LEFT + CELL_W * c, TOP + CELL_H * ROWS); }
-    for (var r = 0; r <= ROWS; r++) { ctx.moveTo(LEFT, TOP + CELL_H * r); ctx.lineTo(LEFT + CELL_W * COLS, TOP + CELL_H * r); }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  /** A2: a grade tracejada (as casas sem caixa, como no canvas); a casa do escolhido, dourada. */
+  function drawGrid(ctx) {
+    var chosen = P.parado && P.actors[P.escolhido] && !P.drag ? P.actors[P.escolhido] : null;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([11, 11]);
+    ctx.beginPath();
+    for (var c = 1; c < COLS; c++) { ctx.moveTo(LEFT + CELL_W * c, TOP); ctx.lineTo(LEFT + CELL_W * c, TOP + CELL_H * ROWS); }
+    for (var r = 1; r < ROWS; r++) { ctx.moveTo(LEFT, TOP + CELL_H * r); ctx.lineTo(LEFT + CELL_W * COLS, TOP + CELL_H * r); }
+    ctx.rect(LEFT + 2, TOP + 2, CELL_W * COLS - 4, CELL_H * ROWS - 4);
     ctx.stroke();
+    ctx.setLineDash([]);
+    if (chosen) {
+      box(ctx, LEFT + CELL_W * chosen.col + 4, TOP + CELL_H * chosen.row + 4, CELL_W - 8, CELL_H - 8, 11);
+      ctx.fillStyle = 'rgba(255,192,46,0.12)';
+      ctx.fill();
+      ctx.strokeStyle = '#ffc02e';
+      ctx.lineWidth = 6.5;
+      ctx.stroke();
+    }
+    // A7: arrastando, a casa de onde saiu fica tracejada e a de destino acende em verde
+    // (vermelha se já tem alguém).
+    if (P.drag) {
+      var from = P.actors[P.drag.quem];
+      if (from) {
+        box(ctx, LEFT + CELL_W * from.col + 7, TOP + CELL_H * from.row + 7, CELL_W - 14, CELL_H - 14, 14);
+        ctx.setLineDash([10, 8]);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      var at = viewCellAt(P.drag), dc = Math.max(0, Math.min(COLS - 1, at.col)), dr = Math.max(0, Math.min(ROWS - 1, at.row));
+      box(ctx, LEFT + CELL_W * dc + 5, TOP + CELL_H * dr + 5, CELL_W - 10, CELL_H - 10, 16);
+      ctx.fillStyle = occupant(dc, dr, from) ? 'rgba(220,38,38,0.35)' : 'rgba(34,197,94,0.45)';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+    }
+    // F6: o rastro, pontinhos nas casas por onde cada um passou (os mais antigos, mais claros).
+    P.order.forEach(function (name) {
+      (P.actors[name].trail || []).forEach(function (q, i, all) {
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + 0.5 * (i + 1) / all.length) + ')';
+        ctx.beginPath();
+        ctx.arc(cellX(q.col), cellY(q.row) + 40, 13, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    });
     ctx.restore();
   }
   function drawActor(ctx, a, t) {
     if (!a.visible && !(P.drag && P.drag.quem === a.quem)) return;
-    var p = actorPos(a, t), size = 110 * a.size;
+    // A7: quem é arrastado fica um pouco maior (levantado do chão).
+    var lift = P.drag && P.drag.quem === a.quem ? 1.15 : 1;
+    var p = actorPos(a, t), size = 110 * a.size * lift;
+    // A5: parado, um balanço leve (menos movimento: nenhum).
+    if (P.parado && !V.still && !(P.drag && P.drag.quem === a.quem)) p = { x: p.x, y: p.y + Math.sin(t / 420 + a.col * 1.7 + a.row) * 3 };
     var handle = image(a.quem, a.frame), img = handle && handle.loaded ? handle.img : null;
     ctx.save();
     if (!a.visible) ctx.globalAlpha = 0.35;
+    // A2: a sombra no chão da casa.
+    ctx.fillStyle = 'rgba(8,16,40,0.22)';
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y + 48 * a.size, 46 * a.size, 10 * a.size, 0, 0, Math.PI * 2);
+    ctx.fill();
     if (img) {
       var rect = frameRect(a.quem, a.frame, img);
       var sw = rect ? rect.sw : img.naturalWidth, sh = rect ? rect.sh : img.naturalHeight;
-      var scale = size / Math.max(sw, sh), dw = sw * scale, dh = sh * scale;
+      // A5: a figura ocupa a casa (até 70% da largura e 72% da altura, com a grade no cenário inteiro).
+      var scale = Math.min(CELL_W * 0.7 / sw, CELL_H * 0.72 / sh) * a.size * lift, dw = sw * scale, dh = sh * scale;
       if (rect) ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, p.x - dw / 2, p.y - dh / 2, dw, dh);
       else ctx.drawImage(img, p.x - dw / 2, p.y - dh / 2, dw, dh);
     } else {
@@ -105,12 +168,6 @@ export const cenaView2DSource = `
       ctx.arc(bx, by, br, 0, Math.PI * 2);
       ctx.fill();
       if (face && face.loaded && face.img) ctx.drawImage(face.img, bx - 18, by - 18, 36, 36);
-    }
-    if (P.parado && a.quem === P.escolhido) {
-      ctx.strokeStyle = '#ffc02e';
-      ctx.lineWidth = 4;
-      ctx.setLineDash([]);
-      ctx.strokeRect(p.x - CELL_W / 2 + 6, p.y - CELL_H / 2 + 6, CELL_W - 12, CELL_H - 12);
     }
     ctx.restore();
   }
@@ -143,6 +200,10 @@ export const cenaView2DSource = `
       ctx.fillStyle = 'rgba(5,10,30,0.55)';
       ctx.fillRect(0, 0, W, H);
     }
+    P.order.forEach(function (name) {
+      var a = P.actors[name], p = actorPos(a, t);
+      if (a.visible) drawActing(ctx, a, p.x, p.y, 62 * a.size);
+    });
     drawParticles(ctx, t);
   }
 
