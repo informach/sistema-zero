@@ -54,24 +54,23 @@ function setup(band: AgeBand | null, quadros: readonly unknown[] = QUADROS) {
 }
 
 describe('Pensa: a tela inicial por faixa', () => {
-  test('Faísca: o Zappy, o "Nova ideia" enorme e blocos grandes, os recentes primeiro', async () => {
+  test('Faísca: "Minhas ideias" com o Zappy, o "Nova ideia" e os cartões, os recentes primeiro', async () => {
     const { paths } = setup('faisca')
-    await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
-    expect(screen.getByText('Vamos pensar numa ideia nova?')).toBeTruthy()
-    const guardar = screen.getByRole('button', { name: 'Nova ideia' })
-    expect(guardar.className).toContain('sz-tool-band-start--faisca')
-    expect(screen.getAllByRole('button', { name: /Nova ideia/ })).toHaveLength(1)
+    await waitFor(() =>
+      expect(screen.queryByRole('heading', { name: 'Castelo' }) !== null).toBe(true),
+    )
+    expect(screen.getByRole('heading', { name: 'Minhas ideias' })).toBeTruthy()
+    expect(screen.getByText('Vamos contar uma ideia?')).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: 'Nova ideia' })).toHaveLength(1)
     // Abrir a cópia de um arquivo é coisa de adulto: mora no "⋯" do alto.
-    expect(screen.queryByRole('button', { name: 'Abrir cópia de um quadro' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Mais para um adulto' }))
-    expect(screen.getByRole('button', { name: 'Abrir cópia de um quadro' })).toBeTruthy()
-    const blocos = screen.getAllByRole('button', { name: /^Abrir quadro / })
-    expect(blocos.map((b) => b.getAttribute('aria-label'))).toEqual([
-      'Abrir quadro Aventura',
-      'Abrir quadro Castelo',
-    ])
-    expect(blocos[0]?.closest('.sz-tool-block') !== null).toBe(true)
-    fireEvent.click(blocos[1] as HTMLElement)
+    expect(screen.queryByRole('menuitem', { name: 'Abrir cópia de um quadro' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
+    expect(screen.getByRole('menuitem', { name: 'Abrir cópia de um quadro' })).toBeTruthy()
+    const titulos = Array.from(document.querySelectorAll('.pz-fx-card__title')).map(
+      (title) => title.textContent,
+    )
+    expect(titulos).toEqual(['Aventura', 'Castelo'])
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Castelo' }))
     await waitFor(() =>
       expect(paths.includes('/boards/00000000-0000-4000-8000-000000000001')).toBe(true),
     )
@@ -79,14 +78,16 @@ describe('Pensa: a tela inicial por faixa', () => {
 
   test('Faísca: apagar pelo "⋯" do cartão, com Desfazer, e só então o DELETE', async () => {
     const { paths } = setup('faisca')
-    await waitFor(() => expect(screen.queryByText('Castelo') !== null).toBe(true))
-    fireEvent.click(screen.getByRole('button', { name: 'Mais para Castelo' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Apagar Castelo' }))
-    expect(screen.queryByRole('button', { name: 'Abrir quadro Castelo' })).toBeNull()
+    await waitFor(() =>
+      expect(screen.queryByRole('heading', { name: 'Castelo' }) !== null).toBe(true),
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas com Castelo, para um adulto' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Apagar esta ideia' }))
+    expect(screen.queryByRole('button', { name: 'Abrir Castelo' })).toBeNull()
     expect(screen.getByText('Apagou Castelo')).toBeTruthy()
     expect(paths.some((path) => path.startsWith('DELETE'))).toBe(false)
     // Abrir outra ideia confirma o apagar.
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir quadro Aventura' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Aventura' }))
     await waitFor(() =>
       expect(paths.includes('DELETE /boards/00000000-0000-4000-8000-000000000001')).toBe(true),
     )
@@ -160,10 +161,18 @@ describe('Pensa: a tela inicial por faixa', () => {
   test('sem quadros: o estado vazio cita o único começo (Zappy até o Inventor, texto depois)', async () => {
     setup('faisca', [])
     await waitFor(() =>
-      expect(screen.queryByText('Toque em Nova ideia e faça a primeira!') !== null).toBe(true),
+      expect(
+        screen.queryByText('Ainda não tem ideia guardada. Vamos fazer a primeira?') !== null,
+      ).toBe(true),
     )
-    expect(document.querySelector('.sz-tool-empty--zappy')).toBeTruthy()
-    expect(document.querySelector('.sz-tool-band-intro__zappy')).toBeNull()
+    expect(screen.getAllByRole('button', { name: 'Nova ideia' })).toHaveLength(2)
+    cleanup()
+    setup('explorador', [])
+    await waitFor(() =>
+      expect(screen.queryByText('Toque em Nova ideia para começar o primeiro.') !== null).toBe(
+        true,
+      ),
+    )
     cleanup()
     setup('visionario', [])
     await waitFor(() =>
@@ -175,8 +184,8 @@ describe('Pensa: a tela inicial por faixa', () => {
   test('Marco C (C3b): a miniatura desenhada do quadro em todas as faixas; sem ela, o ícone', async () => {
     const miniatura =
       'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E'
+    // A Faísca desenha a capa com o Quem e o Onde do resumo (FaiscaGallery), não a miniatura.
     for (const band of [
-      'faisca',
       'explorador',
       'construtor',
       'arquiteto',

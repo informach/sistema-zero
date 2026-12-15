@@ -44,10 +44,12 @@ function Harness({
   start,
   host,
   free,
+  extra,
 }: {
   start: PensaBoardDocument
   host: PensaHostAdapter
   free?: () => void
+  extra?: Partial<Parameters<typeof FaiscaBoard>[0]>
 }) {
   const [stack, setStack] = useState<PensaBoardDocument[]>([start])
   const doc = stack[stack.length - 1] as PensaBoardDocument
@@ -64,13 +66,17 @@ function Harness({
         }}
         blocked={false}
         readOnly={false}
+        saving={false}
         canUndo={stack.length > 1}
         canRedo={false}
         onUndo={() => setStack(stack.slice(0, -1))}
         onRedo={() => {}}
         adapter={host}
         onDraftChange={() => {}}
+        onBack={() => {}}
         onOpenFree={free ?? (() => {})}
+        onDownload={() => {}}
+        {...extra}
       />
       <output data-testid="doc">{JSON.stringify(doc)}</output>
     </>
@@ -83,35 +89,86 @@ function current(): PensaBoardDocument {
 function slot(name: string) {
   return screen.getByRole('region', { name })
 }
+function dialog() {
+  return within(screen.getByRole('dialog'))
+}
+/** "+" do lugar e o ladrilho da folha "Escolher". */
+function choose(place: string, tile: string) {
+  fireEvent.click(screen.getByRole('button', { name: `Pôr algo em ${place}` }))
+  fireEvent.click(dialog().getByRole('button', { name: tile }))
+}
+function figure(place: string, name: string) {
+  choose(place, 'Escolher figura')
+  fireEvent.click(dialog().getByRole('button', { name }))
+}
+function action(place: string, label: string) {
+  choose(place, 'O que faz')
+  fireEvent.click(dialog().getByRole('button', { name: label }))
+}
+function tell(button: string, text: string) {
+  fireEvent.click(screen.getByRole('button', { name: button }))
+  fireEvent.change(screen.getByRole('textbox', { name: 'O que você contou' }), {
+    target: { value: text },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Pronto' }))
+}
+/** Os cinco lugares cheios (o "Ver minha história" e a ponte aparecem). */
+function fillAll() {
+  figure('Quem?', 'sapo')
+  figure('Onde?', 'lagoa')
+  action('Primeiro', 'Pular')
+  action('Depois', 'Ficar feliz')
+  tell('Mudar o que você contou: O sapo fica feliz', 'Ele acha um amigo')
+  action('No final', 'Ganhar estrela')
+}
 
 describe('o quadro da Faísca', () => {
   test('mostra os cinco lugares e o Zappy pergunta pelo primeiro vazio', () => {
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
     for (const name of ['Quem?', 'Onde?', 'Primeiro', 'Depois', 'No final'])
       expect(slot(name)).toBeTruthy()
-    expect(document.querySelector('.pz-fx__bubble')?.textContent).toBe('Quem vai brincar?')
+    expect(document.querySelector('.pz-fx-zappy__text')?.textContent).toBe('Quem vai brincar?')
+    expect(slot('Quem?').className).toContain('is-next')
+  })
+
+  test('o "+" abre a escolha; o passo oferece "O que faz", o Quem oferece figura e desenho', () => {
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Quem?' }))
+    expect(screen.getByRole('dialog', { name: 'Quem vai brincar?' })).toBeTruthy()
+    expect(dialog().queryByRole('button', { name: 'O que faz' })).toBeNull()
+    expect(dialog().getByRole('button', { name: 'Desenhar' })).toBeTruthy()
+    fireEvent.click(dialog().getByRole('button', { name: 'Fechar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Primeiro' }))
+    expect(dialog().getByRole('button', { name: 'O que faz' })).toBeTruthy()
   })
 
   test('põe uma figura, depois uma ação que já traz a frase', () => {
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Quem?' }))
+    choose('Quem?', 'Escolher figura')
     const pick = screen.getByRole('dialog', { name: 'Escolha quem vai brincar' })
     fireEvent.click(within(pick).getByRole('button', { name: 'sapo' }))
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(
-      within(slot('Quem?')).getByRole('button', { name: 'O que fazer com o sapo' }),
+      within(slot('Quem?')).getByRole('button', { name: 'Quem?: o sapo. Toque para mudar.' }),
     ).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Primeiro' }))
+    choose('Primeiro', 'O que faz')
     const actions = screen.getByRole('dialog', { name: 'O que o sapo faz primeiro?' })
     fireEvent.click(within(actions).getByRole('button', { name: 'Pular' }))
     expect(within(slot('Primeiro')).getByText('O sapo pula')).toBeTruthy()
     expect(faiscaSlots(current())?.items.primeiro?.action).toBe('pular')
   })
 
+  test('"Voltar" das figuras volta para a escolha', () => {
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
+    choose('Onde?', 'Escolher figura')
+    fireEvent.click(dialog().getByRole('button', { name: 'Voltar' }))
+    expect(screen.getByRole('dialog', { name: 'Onde fica a brincadeira?' })).toBeTruthy()
+  })
+
   test('o lugar Onde mostra só os cenários', () => {
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Onde?' }))
+    choose('Onde?', 'Escolher figura')
     const pick = screen.getByRole('dialog', { name: 'Escolha o lugar' })
     expect(within(pick).queryByRole('button', { name: 'sapo' })).toBeNull()
     fireEvent.click(within(pick).getByRole('button', { name: 'lagoa' }))
@@ -121,10 +178,8 @@ describe('o quadro da Faísca', () => {
   test('escreve dentro do balão e o texto da criança vai com a voz do aparelho', () => {
     const listened: Listen[] = []
     render(<Harness start={faiscaEmptyBoard()} host={adapter(listened)} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Contar o que acontece em Depois' }))
-    const box = screen.getByPlaceholderText('Fale ou peça a um adulto para escrever')
-    fireEvent.change(box, { target: { value: 'Ele acha um amigo' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Pronto' }))
+    action('Depois', 'Ficar feliz')
+    tell('Mudar o que você contou: Alguém fica feliz', 'Ele acha um amigo')
     expect(faiscaSlots(current())?.items.depois?.caption).toBe('Ele acha um amigo')
     const own = listened.filter((input) => input.textos[0] === 'Ele acha um amigo')
     expect(own.length > 0 && own.every((input) => input.textoLivre === true)).toBe(true)
@@ -133,21 +188,30 @@ describe('o quadro da Faísca', () => {
     expect(ask?.textoLivre).toBe(false)
   })
 
+  test('Esc no balão desiste sem gravar', () => {
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
+    figure('Quem?', 'gato')
+    fireEvent.click(screen.getByRole('button', { name: 'Contar o que acontece em Quem?' }))
+    const field = screen.getByRole('textbox', { name: 'O que você contou' })
+    fireEvent.change(field, { target: { value: 'Meu gato' } })
+    fireEvent.keyDown(field, { key: 'Escape' })
+    expect(screen.queryByRole('textbox')).toBeNull()
+    expect(faiscaSlots(current())?.items.quem?.caption).toBe('')
+  })
+
   test('a frase que a ação montou é da plataforma (voz do Zappy)', () => {
     const listened: Listen[] = []
     render(<Harness start={faiscaEmptyBoard()} host={adapter(listened)} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em No final' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Ficar feliz' }))
+    action('No final', 'Ficar feliz')
     const said = listened.filter((input) => input.textos[0] === 'Alguém fica feliz')
     expect(said.length > 0 && said.every((input) => input.textoLivre === false)).toBe(true)
   })
 
-  test('apaga o item selecionado e o aviso desfaz', () => {
+  test('tocar no item mostra a barra; apagar avisa e "Desfazer" traz de volta', () => {
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Quem?' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'gato' }))
-    fireEvent.click(screen.getByRole('button', { name: 'O que fazer com o gato' }))
-    const bar = screen.getByRole('group', { name: 'O que fazer com o gato' })
+    figure('Quem?', 'gato')
+    fireEvent.click(screen.getByRole('button', { name: 'Quem?: o gato. Toque para mudar.' }))
+    const bar = screen.getByRole('toolbar', { name: 'O que fazer com o gato' })
     fireEvent.click(within(bar).getByRole('button', { name: 'Apagar' }))
     expect(faiscaSlots(current())?.items.quem).toBeNull()
     expect(screen.getByText('Apagou o gato')).toBeTruthy()
@@ -156,18 +220,25 @@ describe('o quadro da Faísca', () => {
     expect(faiscaSlots(current())?.items.quem?.figure).toBe('gato')
   })
 
+  test('as setas andam entre os botões da barra', () => {
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
+    figure('Quem?', 'gato')
+    fireEvent.click(screen.getByRole('button', { name: 'Quem?: o gato. Toque para mudar.' }))
+    const bar = within(screen.getByRole('toolbar', { name: 'O que fazer com o gato' }))
+    const swap = bar.getByRole('button', { name: 'Trocar' })
+    swap.focus()
+    fireEvent.keyDown(swap, { key: 'ArrowLeft' })
+    expect(document.activeElement === bar.getByRole('button', { name: 'Apagar' })).toBe(true)
+  })
+
   test('trocar abre a escolha e mantém o balão que a criança escreveu', () => {
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Quem?' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'gato' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Contar o que acontece em Quem?' }))
-    fireEvent.change(screen.getByPlaceholderText('Fale ou peça a um adulto para escrever'), {
-      target: { value: 'Meu gato Tom' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: 'Pronto' }))
-    fireEvent.click(screen.getByRole('button', { name: 'O que fazer com o gato' }))
+    figure('Quem?', 'gato')
+    tell('Contar o que acontece em Quem?', 'Meu gato Tom')
+    fireEvent.click(screen.getByRole('button', { name: 'Quem?: o gato. Toque para mudar.' }))
     fireEvent.click(screen.getByRole('button', { name: 'Trocar' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'sapo' }))
+    fireEvent.click(dialog().getByRole('button', { name: 'Escolher figura' }))
+    fireEvent.click(dialog().getByRole('button', { name: 'sapo' }))
     expect(faiscaSlots(current())?.items.quem).toMatchObject({
       figure: 'sapo',
       caption: 'Meu gato Tom',
@@ -176,8 +247,7 @@ describe('o quadro da Faísca', () => {
 
   test('desenha na folha e o desenho entra no lugar', () => {
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Primeiro' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Desenhar' }))
+    choose('Primeiro', 'Desenhar')
     const pad = screen.getByRole('img', { name: 'Folha para desenhar' })
     fireEvent.pointerDown(pad, { clientX: 10, clientY: 10, pointerId: 1 })
     fireEvent.pointerMove(pad, { clientX: 60, clientY: 40, pointerId: 1 })
@@ -189,34 +259,92 @@ describe('o quadro da Faísca', () => {
     expect((strokes?.[0]?.length ?? 0) >= 2).toBe(true)
   })
 
+  test('"Do Pinta" põe o desenho do Pinta no lugar; a falha avisa e deixa tentar de novo', async () => {
+    const WEBP = 'data:image/webp;base64,UklGRgAAAA'
+    let fail = true
+    const host = {
+      ...adapter(),
+      pintaDrawings: {
+        list: async () => [
+          { id: 'sol', name: 'Sol sorridente', thumb: 'data:image/png;base64,iVBORw0KGgoAAAA' },
+          { id: 'sem-nome', name: '', thumb: 'data:image/png;base64,iVBORw0KGgoAAAA' },
+        ],
+        image: async (id: string) => {
+          if (fail) throw Error('não deu')
+          expect(id).toBe('sol')
+          return WEBP
+        },
+      },
+    }
+    render(<Harness start={faiscaEmptyBoard()} host={host} />)
+    choose('Quem?', 'Do Pinta')
+    const mine = dialog().getByRole('region', { name: 'Meus desenhos' })
+    await waitFor(() => {
+      expect(within(mine).queryByText('Desenho sem nome') !== null).toBe(true)
+    })
+    fireEvent.click(within(mine).getByRole('button', { name: 'Sol sorridente' }))
+    await waitFor(() => {
+      expect(within(screen.getByRole('dialog')).queryByRole('alert') !== null).toBe(true)
+    })
+    expect(faiscaSlots(current())?.items.quem).toBeNull()
+    fail = false
+    fireEvent.click(within(mine).getByRole('button', { name: 'Sol sorridente' }))
+    await waitFor(() => {
+      expect(faiscaSlots(current())?.items.quem?.image).toBe(WEBP)
+    })
+    expect(
+      within(slot('Quem?')).getByRole('button', { name: 'Quem?: o desenho. Toque para mudar.' }),
+    ).toBeTruthy()
+  })
+
+  test('"Do Pinta" sem desenhos ou sem abrir diz o porquê; sem o host, não aparece', async () => {
+    const vazio = {
+      ...adapter(),
+      pintaDrawings: { list: async () => [], image: async () => '' },
+    }
+    const { unmount } = render(<Harness start={faiscaEmptyBoard()} host={vazio} />)
+    choose('Onde?', 'Do Pinta')
+    await waitFor(() => {
+      expect(screen.queryByText('Você ainda não tem desenhos no Pinta.') !== null).toBe(true)
+    })
+    unmount()
+    const fora = {
+      ...adapter(),
+      pintaDrawings: {
+        list: async () => {
+          throw Error('fora do ar')
+        },
+        image: async () => '',
+      },
+    }
+    const second = render(<Harness start={faiscaEmptyBoard()} host={fora} />)
+    choose('Onde?', 'Do Pinta')
+    await waitFor(() => {
+      expect(screen.queryByText('Não consegui abrir seus desenhos agora.') !== null).toBe(true)
+    })
+    second.unmount()
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Onde?' }))
+    expect(dialog().queryByRole('button', { name: 'Do Pinta' })).toBeNull()
+  })
+
   test('"Ver minha história" passa as páginas; a frase é do Zappy e o balão, do aparelho', () => {
     const listened: Listen[] = []
     render(<Harness start={faiscaEmptyBoard()} host={adapter(listened)} />)
-    expect(
-      (screen.getByRole('button', { name: 'Ver minha história' }) as HTMLButtonElement).disabled,
-    ).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Quem?' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'sapo' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Onde?' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'lagoa' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Primeiro' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Pular' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Contar o que acontece em Depois' }))
-    fireEvent.change(screen.getByPlaceholderText('Fale ou peça a um adulto para escrever'), {
-      target: { value: 'Ele acha um amigo' },
-    })
-    fireEvent.click(screen.getByRole('button', { name: 'Pronto' }))
+    expect(screen.queryByRole('button', { name: 'Ver minha história' })).toBeNull()
+    fillAll()
 
     fireEvent.click(screen.getByRole('button', { name: 'Ver minha história' }))
-    const story = screen.getByRole('dialog', { name: 'Minha ideia' })
-    expect(within(story).getByText('Página 1 de 4')).toBeTruthy()
-    expect(within(story).getByText('Esta é a história do sapo, na lagoa.')).toBeTruthy()
-    fireEvent.click(within(story).getByRole('button', { name: 'Próxima página' }))
-    expect(within(story).getByText('Primeiro: O sapo pula.')).toBeTruthy()
+    const story = within(screen.getByRole('dialog', { name: 'A história do sapo' }))
+    expect(story.getByRole('list', { name: 'Página 1 de 4' })).toBeTruthy()
+    expect(story.getByText('Esta é a história do sapo, na lagoa.')).toBeTruthy()
+    expect((story.getByRole('button', { name: 'Voltar' }) as HTMLButtonElement).disabled).toBe(true)
+    fireEvent.click(story.getByRole('button', { name: 'Próximo' }))
+    expect(story.getByText('Primeiro: O sapo pula.')).toBeTruthy()
     const said = listened.filter((input) => input.textos[0] === 'Primeiro: O sapo pula.')
     expect(said.length > 0 && said.every((input) => input.textoLivre === false)).toBe(true)
-    fireEvent.click(within(story).getByRole('button', { name: 'Próxima página' }))
-    expect(within(story).getByText('Ele acha um amigo')).toBeTruthy()
+    fireEvent.click(story.getByRole('button', { name: 'Próximo' }))
+    expect(story.getByText('Ele acha um amigo')).toBeTruthy()
     const own = listened.filter(
       (input) =>
         input.rotulo === 'Ouvir o que você contou' && input.textos[0] === 'Ele acha um amigo',
@@ -226,23 +354,76 @@ describe('o quadro da Faísca', () => {
     expect(
       listened.some((input) => !input.textoLivre && input.textos.join(' ').includes('amigo')),
     ).toBe(false)
-    fireEvent.click(within(story).getByRole('button', { name: 'Próxima página' }))
-    expect(within(story).getByText('No final: ainda vazio.')).toBeTruthy()
-    fireEvent.click(within(story).getByRole('button', { name: 'Começar de novo' }))
-    expect(within(story).getByText('Página 1 de 4')).toBeTruthy()
-    expect(
-      (within(story).getByRole('button', { name: 'Página anterior' }) as HTMLButtonElement)
-        .disabled,
-    ).toBe(true)
-    fireEvent.click(within(story).getByRole('button', { name: 'Voltar' }))
+    fireEvent.click(story.getByRole('button', { name: 'Próximo' }))
+    fireEvent.click(story.getByRole('button', { name: 'Contar de novo' }))
+    expect(story.getByRole('list', { name: 'Página 1 de 4' })).toBeTruthy()
+    fireEvent.click(story.getByRole('button', { name: 'Voltar ao quadro' }))
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
-  test('"Mais coisas, para um adulto" pede o quadro livre', () => {
+  test('a ponte mostra o palco e os blocos e abre o Estúdio', async () => {
+    const onOpenStudio = mock(async () => {})
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} extra={{ onOpenStudio }} />)
+    expect(screen.queryByRole('button', { name: 'Fazer no Estúdio' })).toBeNull()
+    fillAll()
+    fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
+    const bridge = within(
+      screen.getByRole('dialog', { name: 'Vamos dar vida à sua ideia no Estúdio?' }),
+    )
+    expect(bridge.getByRole('img', { name: 'Bloco Pular, na gaveta Mover' })).toBeTruthy()
+    fireEvent.click(bridge.getByRole('button', { name: 'Abrir no Estúdio' }))
+    await waitFor(() => expect(onOpenStudio).toHaveBeenCalled())
+    await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
+  })
+
+  test('com o projeto já no Estúdio, "Abrir no Estúdio" vai direto', async () => {
+    const onOpenStudio = mock(async () => {})
+    render(
+      <Harness
+        start={faiscaEmptyBoard()}
+        host={adapter()}
+        extra={{ onOpenStudio, linked: true }}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir no Estúdio' }))
+    await waitFor(() => expect(onOpenStudio).toHaveBeenCalled())
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  test('"Mais coisas, para um adulto": quadro livre, nome e versões', async () => {
     const free = mock()
-    render(<Harness start={faiscaEmptyBoard()} host={adapter()} free={free} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
+    const withSapo = (() => {
+      const empty = faiscaEmptyBoard()
+      const view = faiscaSlots(empty)
+      if (!view) throw Error('quadro fora dos lugares')
+      return setFaiscaItem(empty, view, 'quem', { figure: 'sapo' }).doc
+    })()
+    const versions = {
+      list: async () => [{ revision: 3, updatedAt: '2026-12-14T10:00:00.000Z' }],
+      read: mock(async (_revision: number) => withSapo),
+    }
+    render(<Harness start={faiscaEmptyBoard()} host={adapter()} free={free} extra={{ versions }} />)
+    const more = () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
+    more()
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Abrir o quadro livre' }))
     expect(free).toHaveBeenCalled()
+
+    more()
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Mudar o nome' }))
+    const field = screen.getByRole('textbox')
+    fireEvent.change(field, { target: { value: 'O sapo saltador' } })
+    fireEvent.submit(field.closest('form') as HTMLFormElement)
+    expect(current().title).toBe('O sapo saltador')
+
+    more()
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Versões guardadas' }))
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Voltar a esta versão' }) !== null).toBe(true),
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar a esta versão' }))
+    await waitFor(() => expect(faiscaSlots(current())?.items.quem?.figure).toBe('sapo'))
+    expect(versions.read.mock.calls[0]).toEqual([3])
   })
 })
 
@@ -290,6 +471,7 @@ describe('no PensaBoardApp', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Nova ideia' }))
     await waitFor(() => expect(screen.queryByRole('region', { name: 'Quem?' }) !== null).toBe(true))
     fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Abrir o quadro livre' }))
     expect(screen.queryByRole('region', { name: 'Quem?' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Voltar ao quadro da história' }))
     expect(screen.getByRole('region', { name: 'Quem?' })).toBeTruthy()
@@ -298,11 +480,9 @@ describe('no PensaBoardApp', () => {
   test('o quadro inicial antigo abre nos cinco lugares', async () => {
     setup('faisca', oldStarter())
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Abrir quadro Minha ideia' }) !== null).toBe(
-        true,
-      ),
+      expect(screen.queryByRole('button', { name: 'Abrir Minha ideia' }) !== null).toBe(true),
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir quadro Minha ideia' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Minha ideia' }))
     await waitFor(() =>
       expect(screen.queryByRole('region', { name: 'No final' }) !== null).toBe(true),
     )
@@ -325,7 +505,10 @@ describe('no PensaBoardApp', () => {
     let document = faiscaEmptyBoard()
     for (const [slot, input] of [
       ['quem', { figure: 'sapo' }],
+      ['onde', { figure: 'lagoa' }],
       ['primeiro', { action: 'pular', caption: 'Meu sapo pula no quintal da vovó' }],
+      ['depois', { action: 'feliz' }],
+      ['final', { action: 'estrela' }],
     ] as const) {
       const view = faiscaSlots(document)
       if (!view) throw new Error('quadro fora dos lugares')
@@ -355,13 +538,14 @@ describe('no PensaBoardApp', () => {
       />,
     )
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Abrir quadro O sapo' }) !== null).toBe(true),
+      expect(screen.queryByRole('button', { name: 'Abrir O sapo' }) !== null).toBe(true),
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir quadro O sapo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir O sapo' }))
     await waitFor(() =>
       expect(screen.queryByRole('button', { name: 'Fazer no Estúdio' }) !== null).toBe(true),
     )
     fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir no Estúdio' }))
     await waitFor(() => expect(screen.queryByRole('alert') !== null).toBe(true))
     expect(screen.getByRole('alert').textContent).toContain('Não consegui abrir o Estúdio agora')
     expect(opened).toEqual([
@@ -370,11 +554,11 @@ describe('no PensaBoardApp', () => {
         story: {
           titulo: document.title,
           quem: 'sapo',
-          onde: null,
+          onde: 'lagoa',
           passos: [
             { lugar: 'primeiro', acao: 'pular', figura: null },
-            { lugar: 'depois', acao: null, figura: null },
-            { lugar: 'final', acao: null, figura: null },
+            { lugar: 'depois', acao: 'feliz', figura: null },
+            { lugar: 'final', acao: 'estrela', figura: null },
           ],
         },
       },
@@ -382,9 +566,9 @@ describe('no PensaBoardApp', () => {
     expect(JSON.stringify(opened)).not.toContain('vovó')
 
     fail = false
-    fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir no Estúdio' }))
     await waitFor(() => expect(opened.length).toBe(2))
-    await waitFor(() => expect(screen.queryByRole('alert') === null).toBe(true))
+    await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
   })
 
   test('sem o host que sabe abrir o Estúdio, o botão não aparece', async () => {

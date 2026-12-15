@@ -1,6 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
 
+## Os selos da galeria do Pensa Faísca (15/12/2026, migration 0333)
+
+`pensa_boards.faisca` (jsonb, nulo fora da Faísca e no quadro salvo antes dela): o resumo do
+quadro de cinco lugares (`pensaFaiscaSummary` do core: `{filled, quem, onde}`, os lugares
+preenchidos e os ids da figura pronta do Quem e do cenário do Onde, nunca texto da criança),
+gravado nos dois pontos que gravam o documento (`save`, inserir e atualizar), ao lado da miniatura,
+e devolvido no `list`. A galeria "Minhas ideias" lê daqui a capa, o selo "História pronta" e o que
+falta, sem abrir o documento.
+⚠️ O item de `PensaBoardListSchema` é `strictObject`: o campo entrou no core e aqui no mesmo push.
+Teste: o caso "Pensa Faísca" de `tests/db/pensa-board.repository.test.ts` (opt-in).
+
 ## Fontes Python privadas dos objetivos — candidata isolada (10/12)
 
 `application/studio/python-objective-references.ts` prepara o lease privado para a análise

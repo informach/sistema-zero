@@ -7,6 +7,7 @@ import {
   type PensaBoardView,
   type PensaOpenQuestion,
   pensaBoardThumb,
+  pensaFaiscaSummary,
   pensaOpenQuestions,
 } from '@sistemazero/core/pensa'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -61,6 +62,7 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
             revision: pensaBoards.revision,
             updatedAt: pensaBoards.updatedAt,
             thumb: pensaBoards.thumb,
+            faisca: pensaBoards.faisca,
           })
           .from(pensaBoards)
           .where(and(scope(context), isNull(pensaBoards.deletedAt)))
@@ -218,6 +220,7 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
               requestId: input.requestId,
               document: input.document,
               thumb: pensaBoardThumb(input.document),
+              faisca: pensaFaiscaSummary(input.document),
               updatedAt: at,
             })
             .onConflictDoNothing()
@@ -261,6 +264,8 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
             document: input.document,
             // Marco C (C3b): a miniatura desenhada, gerada aqui do documento já conferido.
             thumb: pensaBoardThumb(input.document),
+            // Os lugares preenchidos do quadro da Faísca, para os selos da galeria.
+            faisca: pensaFaiscaSummary(input.document),
             revision,
             requestId: input.requestId,
             updatedAt: at,
