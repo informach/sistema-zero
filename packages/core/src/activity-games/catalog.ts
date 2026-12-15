@@ -24,11 +24,7 @@ export type FaiscaCatalogActivity = Readonly<{
   rounds: readonly [FaiscaCatalogRound, FaiscaCatalogRound, FaiscaCatalogRound]
 }>
 
-export const FAISCA_BASICO_ISLANDS = [
-  { number: 1, title: 'Contar e perceber padrões' },
-  { number: 2, title: 'Formas, caminhos e medidas' },
-  { number: 3, title: 'Tempo, pistas e descobertas' },
-] as const
+export { FAISCA_BASICO_ISLANDS } from './basico'
 
 const round = (
   prompt: string,

@@ -9,6 +9,7 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import { Button } from '@sistemazero/ui/button'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { FaiscaJogoAbertura, faiscaGameMechanic } from '@/components/kids/faisca/faisca-jogos'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { activityAttemptHref, activityOrigin } from '@/lib/activity-return'
@@ -203,6 +204,29 @@ export function ActivitySheet(props: {
         })
     }
   }
+
+  // Os jogos da Faísca (Matemática · Faísca · Básico) têm abertura própria: o desenho da
+  // brincadeira, as rodadas e o "Vamos!" no lugar da ficha escrita.
+  const mechanic = sheet.variants.length > 1 ? null : faiscaGameMechanic(content)
+  if (mechanic)
+    return (
+      <FaiscaJogoAbertura
+        content={content}
+        mechanic={mechanic}
+        withdrawn={sheet.withdrawn}
+        message={message}
+        acao={
+          open
+            ? {
+                kind: 'continue',
+                onContinue: () => router.push(activityAttemptHref(open.attemptId, origin)),
+              }
+            : license && !sheet.withdrawn
+              ? { kind: 'start', busy: busy || variantPending, onStart: () => void start() }
+              : { kind: 'locked' }
+        }
+      />
+    )
 
   return (
     <article className="flex flex-col gap-4">
