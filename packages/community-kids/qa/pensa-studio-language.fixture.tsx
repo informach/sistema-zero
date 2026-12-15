@@ -53,6 +53,8 @@ mock.module('@sistemazero/studio', () => ({
   },
 }))
 const studio = await import('@sistemazero/studio')
+mock.module('@sistemazero/studio/gallery', () => studio)
+mock.module('@sistemazero/studio/editor', () => ({ StudioEditor: studio.StudioEditor }))
 mock.module('../../member-shell/src/lib/creations-cloud', () => ({
   ...actualCloud,
   createCreationsCloud: () => ({
