@@ -100,6 +100,7 @@ import type { MoradaRoomViewProps, RoomPanel } from './morada-room-view'
 import { moradaTrophyHint } from './morada-trophy-hint'
 import type { RoomBuilderTab } from './room-builder-model'
 import { RoomBuilderView } from './room-builder-view'
+import { RoomShopThumbnail } from './room-shop-thumbnail'
 import { ROOM_FOCUS_ZOOM, ROOM_ZOOM_MAX, type RoomZoomRequest } from './room-zoom'
 import { useMoradaEditor } from './use-morada-editor'
 
@@ -761,11 +762,8 @@ export function MoradaRoomBuilder({
         }}
       >
         <span className="relative grid size-14 place-items-end justify-items-center">
-          <img
+          <RoomShopThumbnail
             src={moradaFileUrl(piece.thumb)}
-            alt=""
-            loading="lazy"
-            decoding="async"
             className={`${THUMB_BY_SIZE[size.classe]} object-contain`}
           />
           <span aria-hidden="true" className="h-0.5 w-12 rounded-full bg-border" />
@@ -813,11 +811,8 @@ export function MoradaRoomBuilder({
         }
         onClick={() => (forSale ? setToBuy(piece) : place(piece))}
       >
-        <img
+        <RoomShopThumbnail
           src={moradaFileUrl(piece.thumb)}
-          alt=""
-          loading="lazy"
-          decoding="async"
           className={adult ? 'sz-cos-tile-thumb' : 'size-14 object-contain'}
         />
         <span
