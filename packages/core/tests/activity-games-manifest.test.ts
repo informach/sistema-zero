@@ -76,7 +76,7 @@ test('o manifesto 02 da Faísca intermediário está em dia e cada jogo vira um 
     if (!diagnosis.content) throw new Error('Sem conteúdo publicável.')
     const variant = diagnosis.content.variants[0]
     if (!variant) throw new Error('Sem variante.')
-    expect(diagnosis.content.record?.pedagogicalClassifications[0]?.difficulty.from).toBe(
+    expect(diagnosis.content.record?.pedagogicalClassifications?.[0]?.difficulty.from).toBe(
       'intermediate',
     )
     for (const step of variant.steps) {
