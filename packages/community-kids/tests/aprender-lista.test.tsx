@@ -107,7 +107,8 @@ describe('Aprender numa coluna só', () => {
     expect(aprenderDesafios(visao('arquiteto'), 'realizador')).toEqual([])
   })
 
-  for (const band of Object.keys(LOOKS) as AgeBand[])
+  // A Faísca tem a página própria (tests/faisca-aprender.test.tsx).
+  for (const band of (Object.keys(LOOKS) as AgeBand[]).filter((b) => b !== 'faisca'))
     test(`${band}: a ordem é Para fazer, trilhas, desafio por último e Para relembrar no fim`, () => {
       const html = renderToStaticMarkup(
         <AprenderLista
@@ -150,7 +151,7 @@ describe('Aprender numa coluna só', () => {
     expect(capaDaTrilha(comCapas([null, null, null]))).toBeNull()
   })
 
-  for (const band of ['faisca', 'explorador', 'construtor', 'inventor'] as const)
+  for (const band of ['explorador', 'construtor', 'inventor'] as const)
     test(`${band}: o banner da trilha em andamento, "Outras trilhas" e cartões com capa e botão`, () => {
       const view = visao(band)
       const html = renderToStaticMarkup(

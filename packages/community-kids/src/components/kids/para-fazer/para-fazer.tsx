@@ -1,15 +1,31 @@
 import type { SchoolLearnerHomeActivityView } from '@sistemazero/core/institutions'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   PARA_FAZER_STATE_LABELS,
   type ParaFazerContinueItem,
   type ParaFazerFamilyItem,
+  type ParaFazerHighlight,
+  type ParaFazerState,
   type ParaFazerView,
   paraFazerCount,
   paraFazerDue,
   paraFazerHighlights,
   paraFazerUnread,
 } from '@sistemazero/member-shell/lib/para-fazer'
-import { Clock, GraduationCap, House, Info, Lock, Play, Route } from 'lucide-react'
+import {
+  CalendarDays,
+  ChevronRight,
+  Clock,
+  GraduationCap,
+  House,
+  Info,
+  Lock,
+  Mail,
+  Pause,
+  Play,
+  Pointer,
+  Route,
+} from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { type BandVisual, tamanhoFx } from '@/lib/band-visual'
@@ -402,6 +418,14 @@ export function ParaFazerDestaque({
 }) {
   const highlights = paraFazerHighlights(adulto ? { ...view, family: null } : view, 3)
   if (highlights.length === 0) return null
+  if (look.kind === 'faixa' && look.visual === 'faisca')
+    return (
+      <PedidosFaisca
+        highlights={highlights}
+        total={paraFazerCount(view)}
+        courseSlugs={courseSlugs}
+      />
+    )
   const estilo = estilos(look)
   return (
     <section aria-labelledby="aprender-para-fazer" className="flex flex-col gap-3">
@@ -442,6 +466,267 @@ export function ParaFazerDestaque({
           ),
         )}
       </ul>
+    </section>
+  )
+}
+
+const DIA_DA_SEMANA = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: 'UTC' })
+
+/** O dia do prazo, curto, para o selo da Faísca ("sexta"). */
+export function diaDoPrazo(dueOn: string): string | null {
+  const date = new Date(`${dueOn}T12:00:00.000Z`)
+  if (Number.isNaN(date.getTime())) return null
+  return DIA_DA_SEMANA.format(date).replace('-feira', '')
+}
+
+/** O andamento em uma palavra, para quem tem 5 anos. */
+export const ESTADO_CURTO: Readonly<Record<ParaFazerState, string>> = {
+  'nao-comecou': 'Novo',
+  'em-construcao': 'Parou aqui',
+  'em-pausa': 'Parou aqui',
+  aguardando: 'Esperando',
+}
+
+interface PedidoFaisca {
+  readonly chave: string
+  readonly href: string | null
+  readonly rotulo: string
+  readonly titulo: string
+  readonly cor: string
+  readonly degrau: string
+  readonly tinta: string
+  readonly icone: ReactNode
+  readonly prazo: string | null
+  readonly recados: number
+  readonly estado: { readonly texto: string; readonly fundo: string; readonly cor: string } | null
+}
+
+function pedidoFaisca(
+  highlight: ParaFazerHighlight,
+  courseSlugs: ReadonlyMap<string, string>,
+): PedidoFaisca {
+  if (highlight.kind === 'escola') {
+    const activity = highlight.item
+    const href = schoolHomeHref(activity, courseSlugs)
+    return {
+      chave: `escola:${activity.activityId}`,
+      href,
+      rotulo: 'Escola',
+      titulo: activity.title,
+      cor: href ? '#1b5cf3' : '#7b879e',
+      degrau: href ? '#1343b8' : '#5f6d89',
+      tinta: href ? '#1343b8' : '#4f5b73',
+      icone: href ? (
+        <GraduationCap className="size-7 lg:size-8" strokeWidth={2.2} />
+      ) : (
+        <Lock className="size-7 lg:size-8" strokeWidth={2.2} />
+      ),
+      prazo: activity.dueOn ? diaDoPrazo(activity.dueOn) : null,
+      recados: activity.unreadMessages,
+      estado: href ? null : { texto: 'Na escola', fundo: '#eef1f6', cor: '#4f5b73' },
+    }
+  }
+  if (highlight.kind === 'familia') {
+    const item = highlight.item
+    return {
+      chave: `familia:${item.suggestion.suggestionId}`,
+      href: familyHref(item),
+      rotulo: 'Família',
+      titulo: item.suggestion.activityTitle,
+      cor: '#c8246f',
+      degrau: '#8e1650',
+      tinta: '#a01a58',
+      icone: <House className="size-7 lg:size-8" strokeWidth={2.2} />,
+      prazo: null,
+      recados: 0,
+      estado: { texto: ESTADO_CURTO[item.state], fundo: '#fde4ef', cor: '#8e1650' },
+    }
+  }
+  const item = highlight.item
+  return {
+    chave: `continuar:${item.attempt.attemptId}`,
+    href: continueHref(item),
+    rotulo: 'Você começou',
+    titulo: item.attempt.activityTitle,
+    cor: '#0b7a54',
+    degrau: '#005639',
+    tinta: '#0b6a49',
+    icone: <Pause className="size-7 lg:size-[1.875rem]" fill="currentColor" strokeWidth={0} />,
+    prazo: null,
+    recados: 0,
+    estado: { texto: ESTADO_CURTO[item.state], fundo: '#dff3ea', cor: '#005639' },
+  }
+}
+
+/** O que o Ouvir da seção diz de cada pedido. */
+function falaDoPedido(pedido: PedidoFaisca): string {
+  const prazo = pedido.prazo ? `, até ${pedido.prazo}` : ''
+  return `${pedido.rotulo}: ${pedido.titulo}${prazo}.`
+}
+
+function SeloRecados({ quantos }: { quantos: number }) {
+  return (
+    <span
+      role="img"
+      aria-label={paraFazerUnread(quantos) ?? ''}
+      className="relative grid size-10 shrink-0 place-items-center rounded-full bg-[#eef3ff] text-[#1343b8]"
+    >
+      <Mail className="size-5" strokeWidth={2.4} aria-hidden />
+      <span
+        aria-hidden
+        className="absolute -top-1.5 -right-1.5 grid size-[1.375rem] place-items-center rounded-full bg-[#d93025] font-black text-[0.8125rem] text-white"
+      >
+        {quantos > 9 ? '9+' : quantos}
+      </span>
+    </span>
+  )
+}
+
+/** Um pedido: linha no celular, cartão no computador. O cartão inteiro é o link. */
+function PedidoFaiscaCartao({ pedido }: { pedido: PedidoFaisca }) {
+  const tile = (
+    <span
+      aria-hidden
+      className="grid size-[3.25rem] shrink-0 place-items-center rounded-2xl text-white lg:size-[3.75rem] lg:rounded-[1.125rem]"
+      style={{ background: pedido.cor, boxShadow: `0 4px 0 ${pedido.degrau}` }}
+    >
+      {pedido.icone}
+    </span>
+  )
+  const corpo = (
+    <>
+      {/* Celular: a linha com o rótulo, o nome e a seta. */}
+      <span className="flex min-h-[3.75rem] items-center gap-3.5 lg:hidden">
+        {tile}
+        <span className="min-w-0 flex-1">
+          <span className="block font-black text-[0.9375rem]" style={{ color: pedido.tinta }}>
+            {pedido.rotulo}
+            {pedido.prazo ? ` · até ${pedido.prazo}` : ''}
+            {pedido.estado && pedido.rotulo === 'Escola' ? ` · ${pedido.estado.texto}` : ''}
+          </span>
+          <span className="sz-display block text-[1.375rem] leading-[1.15] break-words hyphens-auto">
+            {pedido.titulo}
+          </span>
+        </span>
+        {pedido.recados > 0 ? <SeloRecados quantos={pedido.recados} /> : null}
+        {pedido.href ? (
+          <ChevronRight
+            className="size-[1.625rem] shrink-0"
+            style={{ color: pedido.cor }}
+            strokeWidth={3}
+            aria-hidden
+          />
+        ) : null}
+      </span>
+      {/* Computador: o cartão com o ladrilho, o nome grande, os selos e a mãozinha. */}
+      <span className="hidden h-full flex-col gap-3.5 lg:flex">
+        <span className="flex items-center gap-3">
+          {tile}
+          <span className="font-black text-xl" style={{ color: pedido.tinta }}>
+            {pedido.rotulo}
+          </span>
+        </span>
+        <span className="sz-display text-[1.75rem] leading-[1.15] break-words hyphens-auto">
+          {pedido.titulo}
+        </span>
+        <span className="mt-auto flex items-center gap-2.5">
+          {pedido.prazo ? (
+            <span className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#fff3c4] px-3.5 font-black text-[#6b3a00] text-lg">
+              <CalendarDays className="size-5" strokeWidth={2.4} aria-hidden />
+              {pedido.prazo}
+            </span>
+          ) : null}
+          {pedido.recados > 0 ? <SeloRecados quantos={pedido.recados} /> : null}
+          {pedido.estado ? (
+            <span
+              className="inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 font-black text-lg"
+              style={{ background: pedido.estado.fundo, color: pedido.estado.cor }}
+            >
+              {pedido.href ? null : <Lock className="size-5" strokeWidth={2.4} aria-hidden />}
+              {pedido.estado.texto}
+            </span>
+          ) : null}
+          {pedido.href ? (
+            <span
+              aria-hidden
+              className="ml-auto grid size-14 shrink-0 place-items-center rounded-[1.125rem] bg-white shadow-[0_0_0_2px_var(--sz-line),0_4px_0_2px_var(--sz-card-step)]"
+              style={{ color: pedido.cor }}
+            >
+              <Pointer className="size-7" strokeWidth={2.3} />
+            </span>
+          ) : null}
+        </span>
+      </span>
+    </>
+  )
+  const classe =
+    'flex h-full flex-col rounded-[1.375rem] bg-white px-3.5 py-3 shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] lg:rounded-[1.75rem] lg:p-[1.375rem]'
+  return (
+    <li className="flex">
+      {pedido.href ? (
+        <Link href={pedido.href} prefetch={false} className={`${classe} w-full`}>
+          {corpo}
+        </Link>
+      ) : (
+        <div className={`${classe} w-full opacity-90`}>{corpo}</div>
+      )}
+    </li>
+  )
+}
+
+/**
+ * "Pedidos para você" no Aprender da Faísca (canvas de 15/12/2026): até 3, a escola com prazo
+ * primeiro. O cartão inteiro é o link; o prazo e o recado viram selos com ícone; um Ouvir só para
+ * a seção. No celular são linhas e o "Ver todos" vai para baixo.
+ */
+function PedidosFaisca({
+  highlights,
+  total,
+  courseSlugs,
+}: {
+  highlights: readonly ParaFazerHighlight[]
+  total: number
+  courseSlugs: ReadonlyMap<string, string>
+}) {
+  const pedidos = highlights.map((highlight) => pedidoFaisca(highlight, courseSlugs))
+  return (
+    <section
+      aria-labelledby="aprender-para-fazer"
+      className="flex flex-col gap-3 lg:gap-[1.125rem]"
+    >
+      <div className="flex items-center gap-2.5 lg:gap-3.5">
+        <h2
+          id="aprender-para-fazer"
+          className="sz-display m-0 text-[1.75rem] leading-[1.1] lg:text-[2.375rem]"
+        >
+          Pedidos para você
+        </h2>
+        <ZappyOuvirButton
+          textos={['Pedidos para você.', ...pedidos.map(falaDoPedido)]}
+          rotulo="Ouvir os pedidos"
+          compacto
+          className="fx-ouvir"
+        />
+        <Link
+          href="/atividades"
+          prefetch={false}
+          className="ml-auto hidden min-h-14 items-center rounded-[1.125rem] bg-white px-[1.375rem] font-black text-(--sz-action) text-[1.1875rem] shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)] lg:inline-flex"
+        >
+          Ver todos
+        </Link>
+      </div>
+      <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2 lg:grid-cols-3 lg:gap-[1.375rem]">
+        {pedidos.map((pedido) => (
+          <PedidoFaiscaCartao key={pedido.chave} pedido={pedido} />
+        ))}
+      </ul>
+      <Link
+        href="/atividades"
+        prefetch={false}
+        className="inline-flex min-h-12 items-center self-center px-[1.125rem] font-black text-(--sz-action) text-[1.0625rem] lg:hidden"
+      >
+        Ver todos os pedidos ({total})
+      </Link>
     </section>
   )
 }

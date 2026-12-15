@@ -82,7 +82,15 @@ export default async function TrilhasPage() {
         <FaiscaCabecalho
           titulo="Aprender"
           fala={['Aprender', 'Escolha uma trilha ou o que a escola e a família pediram.']}
-          extra={visual === 'explorador' ? numeros : <FaiscaApoios />}
+          compactoNoCelular={visual === 'faisca'}
+          extra={
+            visual === 'explorador' ? (
+              numeros
+            ) : (
+              // No celular, só o ícone (o nome "Apoios" fica para o leitor de tela).
+              <FaiscaApoios className="max-sm:[&>button]:size-[3.25rem] max-sm:[&>button]:justify-center max-sm:[&>button]:p-0 max-sm:[&>button>span]:sr-only" />
+            )
+          }
         />
       ) : jeitoDeProjeto(visual) ? (
         <ConstrutorTopo titulo="Aprender" frase={guia.title} extra={numeros} />

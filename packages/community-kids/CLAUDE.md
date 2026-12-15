@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Aprender da Faísca redesenhado (canvas de 15/12/2026)
+
+- Canvas "Aprender da Faísca: problemas e proposta" (artifact RkLbK4q6AJWVDoWNxfpcpB). Na Faísca,
+  `AprenderLista` devolve `AprenderFaisca` (`components/kids/faisca/faisca-aprender.tsx`); as
+  outras faixas não mudam. Ordem: a trilha do herói (`trilhaDoHeroi`: em andamento → a principal
+  → a primeira não feita) → "Pedidos para você" → "Mais trilhas" (não feitas primeiro, as feitas
+  no fim com o selo "Terminou!") → o desafio. Um só botão amarelo na página (o do herói).
+- Sem XP, "faixa", "Para relembrar" nem barra de progresso: o caminho são bolinhas
+  (`bolinhasVisiveis`, janela de 7 acima de 8 itens). A cor de cada área é `corDaAreaFaisca`
+  (nunca o verde do Aprender, AA sobre branco).
+- Pedidos (`PedidosFaisca` em `para-fazer.tsx`): o cartão inteiro é o link, o prazo vira selo
+  (`diaDoPrazo`), o recado vira envelope (`SeloRecados`) e o estado vira selo curto (`ESTADO_CURTO`);
+  sem botão dentro de link.
+- Cabeçalho no celular: `FaiscaCabecalho compactoNoCelular` (título menor, Ouvir redondo) e o
+  `FaiscaApoios` só com o ícone (variantes `[&>button]`: no Tailwind `_` vira espaço).
+- Testes: `tests/faisca-aprender.test.tsx` e o caso Faísca de `tests/para-fazer-pagina.test.tsx`.
+
 ## Início da Faísca redesenhado (canvas de 15/12/2026, opção A "Novidade")
 
 - Canvas "Início da Faísca: estudo e proposta" (artifact 1Jamwjf1BodnZNW3cEGErw). Ordem:
