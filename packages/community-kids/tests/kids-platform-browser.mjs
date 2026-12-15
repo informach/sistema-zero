@@ -287,6 +287,13 @@ await runKidsComponentBrowser(
             if (width === widths[0]) {
               const viewport = page.viewportSize()
               await page.setViewportSize({ ...viewport, width: 320 })
+              await assertFonts()
+              await page.evaluate(
+                () =>
+                  new Promise((resolve) =>
+                    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                  ),
+              )
               const linhas = await page
                 .locator('main a[href="/trilhas/mat"] .sz-display')
                 .evaluate((titulo) =>
