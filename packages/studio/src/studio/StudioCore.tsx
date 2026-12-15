@@ -849,7 +849,28 @@ function StudioCoreBody({
                                                           <TaskGuidePanel session={sessaoDoGuia} />
                                                         ) : pensaIdea && ideaOpen ? (
                                                           <Suspense fallback={null}>
-                                                            <IdeaStrip idea={pensaIdea} />
+                                                            <IdeaStrip
+                                                              idea={pensaIdea}
+                                                              save={async () => {
+                                                                const project =
+                                                                  projectStoreApi.getState().project
+                                                                if (
+                                                                  project?.id !==
+                                                                  pensaIdea.projectId
+                                                                )
+                                                                  throw new Error('O jogo mudou')
+                                                                await persistence.save()
+                                                                await pensaIdea.sync?.()
+                                                                const latest =
+                                                                  projectStoreApi.getState()
+                                                                if (
+                                                                  latest.project?.id !==
+                                                                    pensaIdea.projectId ||
+                                                                  latest.isDirty
+                                                                )
+                                                                  throw new Error('O jogo mudou')
+                                                              }}
+                                                            />
                                                           </Suspense>
                                                         ) : null
                                                       }

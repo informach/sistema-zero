@@ -29,7 +29,14 @@ export interface PensaCenaProjectResult {
 
 export async function openCenaProjectFromPensaStory(
   story: PensaFaiscaStory,
-  options: { boardId: string; palco?: CenaStageKind; namespace?: string; signal?: AbortSignal },
+  options: {
+    boardId: string
+    palco?: CenaStageKind
+    namespace?: string
+    signal?: AbortSignal
+    /** No primeiro acesso neste aparelho, o host consulta a conta antes de semear o palco. */
+    existsInCloud?: (id: string) => Promise<boolean>
+  },
 ): Promise<PensaCenaProjectResult> {
   const scope =
     options.namespace === undefined
@@ -40,6 +47,14 @@ export async function openCenaProjectFromPensaStory(
   const id = pensaIdeaProjectId(options.boardId)
   if (await loadProjectSummaryById(id, scope)) return { id, created: false }
   signal?.throwIfAborted()
+  if (options.existsInCloud) {
+    // O Estúdio restaura o jogo remoto ao entrar. Uma cópia vazia com o mesmo id
+    // faria a abertura preferir o palco local e geraria um conflito artificial.
+    const remote = await options.existsInCloud(id)
+    signal?.throwIfAborted()
+    if (remote || (await loadProjectSummaryById(id, scope))) return { id, created: false }
+    signal?.throwIfAborted()
+  }
   const name = sanitizeProjectName(story.titulo.trim() || 'Minha ideia')
   const project = {
     ...buildProjectFromIR(name, cenaVivaIRFromPensaStory(story, options.palco ?? '2d')),
