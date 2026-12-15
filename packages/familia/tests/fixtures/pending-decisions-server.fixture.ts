@@ -8,6 +8,8 @@ import { expect, mock, test } from 'bun:test'
  */
 const THEO = { id: '44444444-aaaa-4444-8444-444444444444', name: 'Theo', band: null }
 const LIA = { id: '55555555-aaaa-4555-8555-555555555555', name: 'Lia', band: null }
+let unavailable = false
+let requestedBands = true
 let criancas = [THEO, LIA]
 const chamadas: { url: string; sessao: string | null; id: string }[] = []
 
@@ -23,7 +25,12 @@ function rota(responder: (id: string) => Response | Promise<Response>): Handler 
 mock.module('server-only', () => ({}))
 mock.module('@/server/session', () => ({ getSession: async () => ({ id: 'adulto' }) }))
 mock.module('@/server/family-children', () => ({
-  readFrameChildren: async () => ({ temCrianca: criancas.length > 0, criancas }),
+  readFrameChildren: async (_session: unknown, { includeBands = true } = {}) => {
+    requestedBands = includeBands
+    return unavailable
+      ? { temCrianca: true, criancas: [] }
+      : { temCrianca: criancas.length > 0, criancas }
+  },
 }))
 mock.module('@/server/parent-learner-directory', () => ({
   readParentLearnerDirectory: async () => ({ kind: 'unavailable' }),
@@ -85,6 +92,8 @@ test('soma as decisões de cada criança com a sessão do documento', async () =
     headers: { 'x-sz-session': 'sessao-do-documento' },
   })
   const result = await readPendingDecisions(request)
+  expect(requestedBands).toBe(false)
+  if (!result) throw new Error('Esperava a contagem das decisões.')
   expect(result.count).toBe(2)
   expect(result.items.map((item) => item.kind).sort()).toEqual(['autorizacao', 'mural'])
   expect(result.items.every((item) => item.profileId === LIA.id)).toBe(true)
@@ -107,4 +116,15 @@ test('sem criança, nenhuma rota é chamada e o número é zero', async () => {
   })
   expect(chamadas).toHaveLength(0)
   criancas = [THEO, LIA]
+})
+
+test('diretório indisponível não substitui a última contagem por zero', async () => {
+  chamadas.length = 0
+  unavailable = true
+  try {
+    expect(await readPendingDecisions(new Request('http://familia.test/'))).toBeNull()
+    expect(chamadas).toHaveLength(0)
+  } finally {
+    unavailable = false
+  }
 })

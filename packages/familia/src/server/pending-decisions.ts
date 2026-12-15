@@ -71,9 +71,13 @@ async function lerRota(
  * autorizações que mudaram e quem aceitou acompanhar. Lido pelo menu (o número em "Minha família")
  * e pelo Início.
  */
-export async function readPendingDecisions(request: Request): Promise<PendingDecisions> {
+export async function readPendingDecisions(request: Request): Promise<PendingDecisions | null> {
   const session = await getSession()
-  const { criancas } = await readFrameChildren(session).catch(() => ({ criancas: [] }))
+  const frame = await readFrameChildren(session, { includeBands: false }).catch(() => null)
+  // O menu continua disponível quando o diretório falha. Nesse caso o cliente conserva
+  // a última contagem em vez de trocar pendências reais por um zero inventado.
+  if (!frame || (frame.temCrianca && !frame.criancas.length)) return null
+  const { criancas } = frame
   if (criancas.length === 0) return { count: 0, items: [] }
   const children = criancas.map((child) => ({ id: child.id, name: child.name }))
   const now = Date.now()

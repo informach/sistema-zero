@@ -84,6 +84,7 @@ export type { FrameChild }
  */
 export async function readFrameChildren(
   session: SessionUser | null,
+  { includeBands = true }: { includeBands?: boolean } = {},
 ): Promise<{ temCrianca: boolean; criancas: FrameChild[] }> {
   if (!session || !canViewParentArea(session)) return { temCrianca: false, criancas: [] }
   const directory = await readParentLearnerDirectory().catch(() => null)
@@ -94,6 +95,10 @@ export async function readFrameChildren(
     ...guarded.map((profile) => ({ id: profile.profileId, name: profile.label })),
   ]
   if (!children.length) return { temCrianca: false, criancas: [] }
+  // O contador do menu só precisa dos nomes. Evita consultar a faixa e a permissão
+  // de progresso de cada criança outra vez a cada atualização do contador.
+  if (!includeBands)
+    return { temCrianca: true, criancas: children.map((child) => ({ ...child, band: null })) }
   const bands = await shell.members
     .getChildBandsReadonly(children.map((child) => child.id))
     .then((response) =>
