@@ -28,14 +28,12 @@ export function ChildProgress({
       </div>
     )
   const child = statsFor(stats, profileId)
+  const pending =
+    stats.state === 'failed' ? stats.pending : stats.pendingProfileIds?.includes(profileId)
   return (
     <GuardedChildProgress
       name={name}
-      read={
-        child
-          ? { kind: 'ok', value: child }
-          : { kind: stats.state === 'failed' && stats.pending ? 'pending' : 'unavailable' }
-      }
+      read={child ? { kind: 'ok', value: child } : { kind: pending ? 'pending' : 'unavailable' }}
       aside={aside}
       canEditDetails
       decidePedidosDoMural

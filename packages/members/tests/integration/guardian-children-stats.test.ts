@@ -4,6 +4,7 @@ import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { parentDashboardFixture } from '../../../core/tests/fixtures/parent-dashboard'
 import { GetGuardianChildrenStatsService } from '../../src/application/children-stats/get-guardian-children-stats.service'
 import { GetGuardianDashboardService } from '../../src/application/guardians/get-guardian-dashboard.service'
+import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { ParentAuthorityUnavailableError } from '../../src/domain/parent-controls/errors'
 import type { GuardianDashboardFacts } from '../../src/domain/ports/guardian-dashboard-reader.port'
 import { buildApp } from '../helpers'
@@ -45,7 +46,7 @@ test('rota antiga sem fonte parental atual é indisponível, nunca financeiro va
 })
 
 // Serviços reais; somente Auth e os fatos SQL são dublês explícitos nesta unidade.
-function fixture() {
+function fixture(pendingId?: string, error = new LearningSubjectClassificationRequiredError()) {
   let now = new Date('2026-12-03T15:00:00Z')
   let allowed = true
   let afterRead = () => {}
@@ -68,6 +69,7 @@ function fixture() {
       reader: {
         async read(authorization): Promise<GuardianDashboardFacts> {
           afterRead()
+          if (authorization.profileId === pendingId) throw error
           return {
             profileId: authorization.profileId,
             gamification: null,
@@ -188,4 +190,30 @@ test('batch conserva janela do primeiro perfil enquanto espera o segundo, sem re
   }
   expect(error).toBeInstanceOf(ParentAuthorityUnavailableError)
   expect(called).toEqual([first, second])
+})
+
+test('perfil sem classificação não oculta o progresso autorizado do irmão', async () => {
+  const pending = randomUUID()
+  const ctx = fixture(pending)
+  const result = await ctx.read(`${pending},${actor.userId}`)
+  expect(result.status).toBe(200)
+  const body = await result.json()
+  expect(body.pendingProfileIds).toEqual([pending])
+  expect(body.children).toHaveLength(1)
+  expect(body.children[0].profileId).toBe(actor.userId)
+  expect(ctx.calls).toHaveLength(2)
+  expect((await ctx.read(pending)).status).toBe(409)
+  ctx.expireWhileReading()
+  expect((await ctx.read(`${pending},${actor.userId}`)).status).toBe(503)
+})
+
+test('conflito de identidade não é preparação de um novo perfil', async () => {
+  const id = randomUUID()
+  const ctx = fixture(
+    id,
+    new LearningSubjectClassificationRequiredError('reward_namespace_conflict'),
+  )
+  const result = await ctx.read(`${actor.userId},${id}`)
+  expect(result.status).toBe(409)
+  expect((await result.json()).children).toBeUndefined()
 })
