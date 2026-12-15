@@ -5,6 +5,8 @@ import {
   type ActivityPlayerView,
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
+import { createFaiscaBasicoManifest } from '@sistemazero/core/activity-games/manifests'
+import type { ActivityInteractionDefinition } from '@sistemazero/core/activity-interactions'
 import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
 import {
   createMissaoSaberDraft,
@@ -12,8 +14,10 @@ import {
 } from '@sistemazero/core/activity-interactions/pilot'
 import {
   ActivityPublicationContentSchema,
+  diagnoseActivityDraft,
   toLearnerActivityContent,
 } from '@sistemazero/core/activity-library'
+import { materializeActivityManifestContent } from '@sistemazero/core/activity-manifests'
 import tailwind from '@tailwindcss/postcss'
 import { FONTE as baloo } from '../../../studio/src/official-extensions/gameUiFonts/baloo2'
 import { FONTE as nunito } from '../../../studio/src/official-extensions/gameUiFonts/nunito'
@@ -30,12 +34,44 @@ const [bundle, styles] = await Promise.all([
     target: 'browser',
     minify: true,
     define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+    // A abertura e a trilha da Faísca usam next/link: fora do Next, um <a> comum basta.
+    plugins: [
+      {
+        name: 'next-link-preview',
+        setup(build) {
+          build.onResolve({ filter: /^next\/link$/ }, () => ({
+            path: resolve(import.meta.dir, 'next-link-preview.tsx'),
+          }))
+        },
+      },
+    ],
   }),
   postcss([tailwind()]).process(await Bun.file(cssPath).text(), { from: cssPath }),
 ])
 if (!bundle.success || !bundle.outputs[0]) throw new Error(bundle.logs.join('\n'))
 const javascript = await bundle.outputs[0].text()
-const sessions = new Map<string, { view: ActivityPlayerView; templateId: string }>()
+const sessions = new Map<
+  string,
+  { view: ActivityPlayerView; definitions: Map<string, ActivityInteractionDefinition> }
+>()
+// Os 13 jogos da Faísca · Básico (`?jogo=1` a `?jogo=13`), do mesmo manifesto 02 que vai ao Admin.
+const faiscaManifest = createFaiscaBasicoManifest()
+function faiscaPublication(number: number) {
+  if (faiscaManifest.kind !== 'library') return null
+  const entry = faiscaManifest.activities[number - 1]
+  if (!entry) return null
+  const diagnosis = diagnoseActivityDraft(
+    materializeActivityManifestContent(entry.content, () => randomUUID()),
+    { curriculumFramework: null },
+  )
+  return diagnosis.content ? ActivityPublicationContentSchema.parse(diagnosis.content) : null
+}
+const interactionsOf = (publication: ReturnType<typeof faiscaPublication>) =>
+  new Map(
+    (publication?.variants[0]?.steps ?? []).flatMap((step) =>
+      step.workspace.kind === 'interactive' ? [[step.id, step.workspace.interaction] as const] : [],
+    ),
+  )
 const fontCss =
   '@font-face{font-family:PreviewNunito;src:url(/nunito.woff2);font-weight:200 900;font-display:swap}@font-face{font-family:PreviewBaloo;src:url(/baloo.woff2);font-weight:400 800;font-display:swap}:root{--font-nunito:PreviewNunito;--font-baloo:PreviewBaloo}'
 
@@ -60,14 +96,45 @@ const server = Bun.serve({
       return new Response(
         Bun.file(resolve(workspace, 'packages/edisvg/assets/thinking.ee7ed2421dca.webp')),
       )
+    if (path === '/__preview/faisca') {
+      // A ficha (abertura) de um jogo e a trilha da biblioteca, com dados públicos.
+      const publication = faiscaPublication(Number(url.searchParams.get('jogo') ?? 1))
+      const variant = publication?.variants[0]
+      if (!publication || !variant) return new Response('Jogo inexistente', { status: 404 })
+      return Response.json({
+        content: toLearnerActivityContent(publication, variant.id),
+        items: Array.from({ length: 13 }, (_, index) => {
+          const item = faiscaPublication(index + 1)
+          return {
+            activityId: `9b000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+            revisionId: randomUUID(),
+            number: index + 1,
+            title: item?.title ?? '',
+            publishedAt: new Date().toISOString(),
+            variants: [],
+            levels: null,
+          }
+        }),
+      })
+    }
     if (path === '/__preview/initial') {
+      const jogo = url.searchParams.get('jogo')
       const templateId = url.searchParams.get('template') ?? MISSAO_SABER_PILOT_ACTIVITIES[0]!.id
-      if (!MISSAO_SABER_PILOT_ACTIVITIES.some((item) => item.id === templateId))
+      if (!jogo && !MISSAO_SABER_PILOT_ACTIVITIES.some((item) => item.id === templateId))
         return new Response('Modelo inexistente', { status: 404 })
-      const publication = ActivityPublicationContentSchema.parse(
-        createMissaoSaberDraft(templateId, randomUUID),
-      )
+      const publication = jogo
+        ? faiscaPublication(Number(jogo))
+        : ActivityPublicationContentSchema.parse(createMissaoSaberDraft(templateId, randomUUID))
+      if (!publication) return new Response('Jogo inexistente', { status: 404 })
       const variant = publication.variants[0]!
+      const definitions = jogo
+        ? interactionsOf(publication)
+        : new Map(
+            variant.steps.map((step) => [
+              step.id,
+              MISSAO_SABER_PILOT_ACTIVITIES.find((item) => item.id === templateId)!.interaction,
+            ]),
+          )
       const content = toLearnerActivityContent(publication, variant.id)!
       const base = playerView()
       const view: ActivityPlayerView = {
@@ -89,7 +156,7 @@ const server = Bun.serve({
           criterionId: null,
         })),
       }
-      sessions.set(view.attempt.id, { view, templateId })
+      sessions.set(view.attempt.id, { view, definitions })
       return Response.json(view)
     }
     const route = /^\/__preview\/tentativas\/([^/]+)(?:\/([^/]+))?$/.exec(path)
@@ -98,9 +165,8 @@ const server = Bun.serve({
       if (!session) return new Response('Tentativa inexistente', { status: 404 })
       if (route[2] === 'interactions') {
         const command = RecordActivityInteractionCommandSchema.parse(await request.json())
-        const definition = MISSAO_SABER_PILOT_ACTIVITIES.find(
-          (item) => item.id === session.templateId,
-        )!.interaction
+        const definition = session.definitions.get(command.stepId)
+        if (!definition) return new Response('Etapa inexistente', { status: 404 })
         const evaluation =
           command.action === 'submit'
             ? evaluateActivityInteraction(definition, command.state)
@@ -113,6 +179,7 @@ const server = Bun.serve({
           ...session.view,
           attempt: { ...session.view.attempt, version: session.view.attempt.version + 1 },
           interactions: [
+            ...(session.view.interactions ?? []).filter((item) => item.stepId !== command.stepId),
             {
               stepId: command.stepId,
               state: command.state,
@@ -121,14 +188,21 @@ const server = Bun.serve({
               ...evaluation,
             },
           ],
-          steps: session.view.steps.map((step) => ({
-            ...step,
-            done: evaluation.result === 'passed',
-          })),
-          missing:
-            evaluation.result === 'passed'
-              ? []
-              : [{ kind: 'interactive_response', stepId: command.stepId, criterionId: null }],
+          steps: session.view.steps.map((step) =>
+            step.stepId === command.stepId
+              ? { ...step, done: evaluation.result === 'passed' }
+              : step,
+          ),
+        }
+        session.view = {
+          ...session.view,
+          missing: session.view.steps
+            .filter((step) => !step.done)
+            .map((step) => ({
+              kind: 'interactive_response' as const,
+              stepId: step.stepId,
+              criterionId: null,
+            })),
         }
       } else if (route[2] === 'complete' && !session.view.missing.length)
         session.view = {

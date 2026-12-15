@@ -179,8 +179,11 @@ export function CaminhoGame({
       <div
         role="group"
         aria-label="Tabuleiro"
-        className="grid gap-1 rounded-3xl bg-lime-200 p-2 outline-offset-4"
-        style={{ gridTemplateColumns: `repeat(${config.columns}, ${CELL + 8}px)` }}
+        className="grid w-full gap-1 rounded-3xl bg-lime-200 p-2 outline-offset-4"
+        style={{
+          gridTemplateColumns: `repeat(${config.columns}, minmax(0, ${CELL + 8}px))`,
+          maxWidth: config.columns * (CELL + 12) + 12,
+        }}
       >
         {Array.from({ length: config.rows * config.columns }, (_, index) => {
           const x = index % config.columns
@@ -193,16 +196,19 @@ export function CaminhoGame({
             <div
               key={`${x},${y}`}
               className={cn(
-                'flex items-center justify-center rounded-xl bg-lime-100',
+                'flex aspect-square items-center justify-center rounded-xl bg-lime-100',
                 walked && step === null && 'bg-amber-100',
               )}
-              style={{ height: CELL + 8 }}
             >
-              {rock ? <Mountain className="size-8 text-stone-500" aria-label="pedra" /> : null}
-              {home ? <House className="size-8 text-rose-500" aria-label="casa" /> : null}
+              {rock ? (
+                <Mountain className="size-[70%] max-w-8 text-stone-500" aria-label="pedra" />
+              ) : null}
+              {home ? (
+                <House className="size-[70%] max-w-8 text-rose-500" aria-label="casa" />
+              ) : null}
               {here ? (
                 <span
-                  className="fg-pop flex size-9 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-white"
+                  className="fg-pop flex size-[80%] max-w-9 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-white"
                   role="img"
                   aria-label="Zappy"
                 >
@@ -485,24 +491,31 @@ export function MedirGame({ config, play, disabled, marks, onPlay }: FaiscaGameP
   }
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="flex flex-col gap-3 rounded-3xl bg-amber-50 p-3">
+      <div
+        className="flex w-full flex-col gap-3 rounded-3xl bg-amber-50 p-3 sm:w-auto"
+        style={{ ['--fg-u' as string]: 'min(34px, calc((100vw - 5rem) / 17))' }}
+      >
         {config.snakes.map((snake, index) => {
           const offset = play.offsets[index] ?? 0
           const slot = index as 0 | 1
           return (
-            <div key={snake.id} className="flex items-center gap-2">
+            <div
+              key={snake.id}
+              className="flex flex-wrap items-center justify-center gap-2 sm:flex-nowrap"
+            >
               <GameButton
                 label={`Levar a cobrinha ${snake.color} para a parede`}
                 disabled={disabled || offset === 0}
                 onClick={() => setOffset(slot, offset - 1)}
+                className="order-2 sm:order-none"
               >
                 <ArrowLeft className="size-6" aria-hidden="true" />
               </GameButton>
               <div
-                className="flex h-12 items-center border-l-8 border-stone-600"
-                style={{ width: (9 + 8) * 34 }}
+                className="order-1 flex h-12 basis-full items-center border-l-8 border-stone-600 sm:order-none sm:basis-auto"
+                style={{ width: 'calc(17 * var(--fg-u))' }}
               >
-                <span style={{ width: offset * 34 }} className="shrink-0" />
+                <span style={{ width: `calc(${offset} * var(--fg-u))` }} className="shrink-0" />
                 <span
                   className={cn('flex rounded-full', marks.has(snake.id) && 'fg-wrong')}
                   role="img"
@@ -512,7 +525,7 @@ export function MedirGame({ config, play, disabled, marks, onPlay }: FaiscaGameP
                     <span
                       // biome-ignore lint/suspicious/noArrayIndexKey: blocos iguais
                       key={block}
-                      className="flex h-10 w-[34px] items-center justify-center border-2 border-white text-xs font-black text-white first:rounded-l-full last:rounded-r-full"
+                      className="flex h-10 w-(--fg-u) items-center justify-center border-2 border-white text-[min(0.75rem,calc(var(--fg-u)*0.5))] font-black text-white first:rounded-l-full last:rounded-r-full"
                       style={{ background: SNAKE_HEX[snake.color] }}
                     >
                       {aligned ? block + 1 : ''}
@@ -524,6 +537,7 @@ export function MedirGame({ config, play, disabled, marks, onPlay }: FaiscaGameP
                 label={`Afastar a cobrinha ${snake.color}`}
                 disabled={disabled || offset >= 8}
                 onClick={() => setOffset(slot, offset + 1)}
+                className="order-3 sm:order-none"
               >
                 <ArrowRight className="size-6" aria-hidden="true" />
               </GameButton>

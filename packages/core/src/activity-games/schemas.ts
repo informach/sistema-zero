@@ -62,6 +62,8 @@ export const FAISCA_DRAW_HEIGHT = 600
 export const FAISCA_DRAW_STROKES_MAX = 30
 export const FAISCA_DRAW_POINTS_MAX = 200
 export const FAISCA_DRAW_REACH = 70
+/** Distância mínima entre as figuras do desenho: cada uma vira um alvo de 112 unidades. */
+export const FAISCA_DRAW_ITEM_GAP = 120
 
 const id = z.string().regex(/^[a-z][a-z0-9_-]{0,39}$/)
 const int = (min: number, max: number) => z.number().int().min(min).max(max)
@@ -330,6 +332,15 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
   }
   if (config.mechanic === 'sorteio' && config.questions.length === 0 && !config.arrange)
     return [['questions'], 'Faça uma pergunta ou peça para arrumar o saquinho.']
+  if (
+    config.mechanic === 'desenho' &&
+    config.items.some((item, index) =>
+      config.items
+        .slice(index + 1)
+        .some((other) => Math.hypot(item.x - other.x, item.y - other.y) < FAISCA_DRAW_ITEM_GAP),
+    )
+  )
+    return [['items'], 'Deixe as figuras mais afastadas umas das outras.']
   if (config.mechanic === 'desenho' && config.rule.kind === 'grupos' && config.rule.askRemainder) {
     if (!config.rule.options?.includes(config.items.length % config.rule.size))
       return [['rule', 'options'], 'As cartas precisam incluir quantos sobram.']

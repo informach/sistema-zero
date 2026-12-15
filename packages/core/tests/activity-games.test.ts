@@ -4,6 +4,7 @@ import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { faiscaFittingTurns } from '../src/activity-games/geometry'
 import {
   createFaiscaGameState,
+  FaiscaGameConfigSchema,
   type FaiscaGamePlay,
   faiscaBeadBlanks,
   faiscaTracePath,
@@ -461,4 +462,42 @@ describe('estado recusado', () => {
     for (const { item: entry } of ROUNDS)
       expect(isFaiscaGameAnswered(entry.config, createFaiscaGameState(entry.config))).toBe(false)
   })
+})
+
+describe('trilha pública do Básico', () => {
+  test('as paradas e a gaveta do adulto acompanham o catálogo privado', async () => {
+    const { FAISCA_BASICO_STOPS, FAISCA_GAME_MECHANIC_GUIDE } = await import(
+      '../src/activity-games/basico'
+    )
+    expect(FAISCA_BASICO_STOPS).toHaveLength(FAISCA_BASICO_ACTIVITIES.length)
+    for (const [index, activity] of FAISCA_BASICO_ACTIVITIES.entries()) {
+      const stop = FAISCA_BASICO_STOPS[index]
+      if (!stop) throw new Error(`parada ${index + 1} ausente`)
+      const mechanics = new Set(activity.rounds.map((round) => round.config.mechanic))
+      expect(mechanics.size).toBe(1)
+      expect(stop).toEqual({
+        number: activity.number,
+        title: activity.title,
+        mechanic: activity.rounds[0].config.mechanic,
+        island: activity.island,
+      })
+      expect(FAISCA_GAME_MECHANIC_GUIDE[stop.mechanic]).toEqual({
+        skill: activity.skill,
+        home: activity.home,
+      })
+    }
+  })
+})
+
+test('desenho recusa figuras coladas (cada uma é um alvo grande para tocar)', () => {
+  const round = FAISCA_BASICO_ACTIVITIES[11]?.rounds[0]
+  if (round?.config.mechanic !== 'desenho') throw new Error('rodada de desenho esperada')
+  const [first, ...rest] = round.config.items
+  if (!first) throw new Error('sem figuras')
+  const config = {
+    ...round.config,
+    items: [first, { ...first, id: 'colada', x: first.x + 60 }, ...rest.slice(1)],
+  }
+  expect(FaiscaGameConfigSchema.safeParse(config).success).toBe(false)
+  expect(FaiscaGameConfigSchema.safeParse(round.config).success).toBe(true)
 })

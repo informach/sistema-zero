@@ -10,7 +10,7 @@ import {
   faiscaPointInStroke,
 } from '@sistemazero/core/activity-games'
 import { CircleDashed, Eraser, Undo2 } from 'lucide-react'
-import { type PointerEvent, useRef, useState } from 'react'
+import { type PointerEvent, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import {
   AnswerCards,
@@ -54,6 +54,24 @@ export function loopAroundPoints(points: readonly Point[]): Point[] {
   return [...half(sorted), ...half([...sorted].reverse())]
 }
 
+/**
+ * No celular em pé a folha fica de pé (600 × 1000): as figuras dobram de tamanho na tela e viram
+ * alvos de toque grandes. Só a TELA troca x e y; o traço guardado segue na folha deitada.
+ */
+const UPRIGHT_QUERY = '(max-width: 699px) and (orientation: portrait)'
+function useUpright() {
+  const [upright, setUpright] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia?.(UPRIGHT_QUERY)
+    if (!query) return
+    const update = () => setUpright(query.matches)
+    update()
+    query.addEventListener?.('change', update)
+    return () => query.removeEventListener?.('change', update)
+  }, [])
+  return upright
+}
+
 export function DesenhoGame({
   config,
   play,
@@ -63,6 +81,11 @@ export function DesenhoGame({
   onSay,
 }: FaiscaGameProps<'desenho'>) {
   const svg = useRef<SVGSVGElement>(null)
+  const upright = useUpright()
+  /** Da folha para a tela e de volta (trocar x e y é a própria volta). */
+  const shown = ([x, y]: readonly [number, number]): Point => (upright ? [y, x] : [x, y])
+  const viewWidth = upright ? FAISCA_DRAW_HEIGHT : FAISCA_DRAW_WIDTH
+  const viewHeight = upright ? FAISCA_DRAW_WIDTH : FAISCA_DRAW_HEIGHT
   const [drawing, setDrawing] = useState<Point[] | null>(null)
   const [chosen, setChosen] = useState<string[]>([])
   const groups = config.rule.kind === 'grupos'
@@ -71,10 +94,12 @@ export function DesenhoGame({
   const toView = (event: PointerEvent): Point => {
     const box = svg.current?.getBoundingClientRect()
     if (!box || box.width === 0) return [0, 0]
-    return clampPoint([
-      ((event.clientX - box.left) / box.width) * FAISCA_DRAW_WIDTH,
-      ((event.clientY - box.top) / box.height) * FAISCA_DRAW_HEIGHT,
-    ])
+    return clampPoint(
+      shown([
+        ((event.clientX - box.left) / box.width) * viewWidth,
+        ((event.clientY - box.top) / box.height) * viewHeight,
+      ]),
+    )
   }
   const inside = (stroke: readonly (readonly [number, number])[]) =>
     config.items.filter((item) => faiscaPointInStroke([item.x, item.y], stroke))
@@ -124,7 +149,7 @@ export function DesenhoGame({
     <div className="flex flex-col items-center gap-4">
       <svg
         ref={svg}
-        viewBox={`0 0 ${FAISCA_DRAW_WIDTH} ${FAISCA_DRAW_HEIGHT}`}
+        viewBox={`0 0 ${viewWidth} ${viewHeight}`}
         className="w-full max-w-3xl touch-none rounded-3xl bg-white shadow-inner"
         role="img"
         aria-label={groups ? 'Folha para fazer rodinhas' : 'Folha para ligar os pares'}
@@ -151,7 +176,7 @@ export function DesenhoGame({
           const good = groups
             ? rule.kind === 'grupos' && inside(stroke).length === rule.size
             : pairEnds(stroke) !== null
-          const points = stroke.map(([x, y]) => `${x},${y}`).join(' ')
+          const points = stroke.map((point) => shown(point).join(',')).join(' ')
           return groups ? (
             <polygon
               // biome-ignore lint/suspicious/noArrayIndexKey: a ordem é a identidade do traço
@@ -177,32 +202,37 @@ export function DesenhoGame({
         })}
         {drawing ? (
           <polyline
-            points={drawing.map(([x, y]) => `${x},${y}`).join(' ')}
+            points={drawing.map((point) => shown(point).join(',')).join(' ')}
             fill="none"
             stroke="#f59e0b"
             strokeWidth={8}
             strokeLinecap="round"
           />
         ) : null}
-        {config.items.map((item) => (
-          <foreignObject key={item.id} x={item.x - 36} y={item.y - 36} width={72} height={72}>
-            <button
-              type="button"
-              disabled={disabled}
-              aria-label={`${PICTURE_NAMES[item.picture]}${chosen.includes(item.id) ? ', escolhido' : ''}`}
-              aria-pressed={chosen.includes(item.id)}
-              onPointerDown={(event) => event.stopPropagation()}
-              onClick={() => tapItem(item.id)}
-              className={cn(
-                'flex size-[72px] items-center justify-center rounded-full',
-                chosen.includes(item.id) && 'bg-amber-200',
-                marks.has(item.id) && 'fg-wrong bg-rose-200',
-              )}
-            >
-              <FaiscaPictureIcon picture={item.picture} className="size-14" />
-            </button>
-          </foreignObject>
-        ))}
+        {config.items.map((item) => {
+          const [x, y] = shown([item.x, item.y])
+          return (
+            // 112 unidades: no celular (pista de ~300px) a figura ainda fica grande para tocar.
+            // As figuras do catálogo ficam a 120 unidades ou mais umas das outras.
+            <foreignObject key={item.id} x={x - 56} y={y - 56} width={112} height={112}>
+              <button
+                type="button"
+                disabled={disabled}
+                aria-label={`${PICTURE_NAMES[item.picture]}${chosen.includes(item.id) ? ', escolhido' : ''}`}
+                aria-pressed={chosen.includes(item.id)}
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={() => tapItem(item.id)}
+                className={cn(
+                  'flex size-[112px] items-center justify-center rounded-full',
+                  chosen.includes(item.id) && 'bg-amber-200',
+                  marks.has(item.id) && 'fg-wrong bg-rose-200',
+                )}
+              >
+                <FaiscaPictureIcon picture={item.picture} className="size-[84px]" />
+              </button>
+            </foreignObject>
+          )
+        })}
       </svg>
       <div className="flex flex-wrap justify-center gap-2">
         {groups ? (
