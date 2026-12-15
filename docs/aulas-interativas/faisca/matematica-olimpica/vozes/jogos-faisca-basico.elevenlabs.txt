@@ -1,0 +1,233 @@
+[warm, playful voice] Leve cada passarinho para um ninho. Quantos passarinhos estão nos ninhos?
+
+[gentle, encouraging voice] Leve um passarinho de cada vez para um ninho.
+
+[cheerful, celebrating voice] Isso! Quatro passarinhos, um em cada ninho.
+
+[warm, playful voice] Agora são mais passarinhos. Encha os ninhos! Quantos passarinhos ficaram sem ninho?
+
+[gentle, encouraging voice] Encha os ninhos. Quem ficou no chão?
+
+[cheerful, celebrating voice] Isso! Cinco passarinhos e quatro ninhos: um ficou sem ninho.
+
+[warm, playful voice] Encha os ninhos e veja quem sobrou. Quantos ninhos faltam para todos?
+
+[gentle, encouraging voice] Cada passarinho no chão precisa de mais um ninho.
+
+[cheerful, celebrating voice] Isso! Dois passarinhos no chão, então faltam dois ninhos.
+
+[warm, playful voice] Dois sapos vão pular para o barco. Quantos vão ficar no barco?
+
+[gentle, encouraging voice] Conte os sapos do barco. Depois conte os que vão chegar.
+
+[cheerful, celebrating voice] Isso! Três e mais dois dá cinco sapos.
+
+[warm, playful voice] Dois sapos vão sair do barco. Quantos vão ficar?
+
+[gentle, encouraging voice] Quem tem a seta vai sair do barco.
+
+[cheerful, celebrating voice] Isso! Cinco, saem dois, ficam três.
+
+[warm, playful voice] Três entram e três saem, ao mesmo tempo. Quantos ficam no barco?
+
+[gentle, encouraging voice] Olhe bem: quantos entram e quantos saem?
+
+[cheerful, celebrating voice] Isso! Entraram três e saíram três: continua com quatro.
+
+[warm, playful voice] Passe maçãs de um prato para o outro até a balança ficar reta.
+
+[gentle, encouraging voice] Leve uma maçã do lado que desceu para o lado que subiu.
+
+[cheerful, celebrating voice] Balança reta! Quatro de cada lado.
+
+[warm, playful voice] Passe maçãs de um prato para o outro até a balança ficar reta.
+
+[gentle, encouraging voice] Passe uma de cada vez e olhe a balança.
+
+[cheerful, celebrating voice] Balança reta! Quatro de cada lado.
+
+[warm, playful voice] Deixe a balança reta passando o MENOR número de maçãs.
+
+[gentle, encouraging voice] Conte quantas sobram de um lado. Passe só a metade.
+
+[cheerful, celebrating voice] Só duas passadas! Cinco de cada lado.
+
+[warm, playful voice] Que conta vem agora? Toque nas contas de baixo.
+
+[gentle, encouraging voice] Diga em voz alta: amarela, azul, amarela, azul… E agora?
+
+[cheerful, celebrating voice] Isso! Amarela, azul, amarela, azul…
+
+[warm, playful voice] Complete o colar. Depois corte onde o pedaço que se repete termina.
+
+[gentle, encouraging voice] Repita junto: amarela, azul, azul. Amarela, azul, azul…
+
+[cheerful, celebrating voice] Isso! O pedaço tem três contas: amarela, azul, azul.
+
+[warm, playful voice] Uma folha caiu no colar! Quais contas estão embaixo dela?
+
+[gentle, encouraging voice] Comece do início e vá contando até chegar na folha.
+
+[cheerful, celebrating voice] Isso! Embaixo da folha estavam a azul e a rosa.
+
+[warm, playful voice] Gire a peça e encaixe no buraco.
+
+[gentle, encouraging voice] Olhe a ponta da peça. Gire até ela ficar como no buraco.
+
+[cheerful, celebrating voice] Encaixou! A peça girou e ficou igual ao buraco.
+
+[warm, playful voice] Outra peça! Quantas vezes precisa girar?
+
+[gentle, encouraging voice] Gire duas vezes e compare com o buraco.
+
+[cheerful, celebrating voice] Encaixou! Duas voltas e a peça ficou de cabeça para baixo.
+
+[warm, playful voice] Dois buracos parecidos. Só um serve para esta peça!
+
+[gentle, encouraging voice] Gire a peça. Só um buraco consegue ficar igual a ela.
+
+[cheerful, celebrating voice] Isso! O outro buraco é espelhado: girando, a peça nunca cabe nele.
+
+[warm, playful voice] Monte as setas para o Zappy chegar em casa.
+
+[gentle, encouraging voice] Conte os quadrados até a casa.
+
+[cheerful, celebrating voice] Chegou! Três setas para a direita.
+
+[warm, playful voice] Cuidado com as pedras! Monte o caminho.
+
+[gentle, encouraging voice] As pedras não deixam passar. Por onde dá?
+
+[cheerful, celebrating voice] Chegou! Você desviou das pedras.
+
+[warm, playful voice] Ache o caminho MAIS CURTO até a casa.
+
+[gentle, encouraging voice] Tem dois caminhos. Conte as setas de cada um.
+
+[cheerful, celebrating voice] Isso! Seis setas: o caminho mais curto.
+
+[warm, playful voice] Arraste as duas peças para cobrir o quadrado.
+
+[gentle, encouraging voice] Uma peça em cima, outra embaixo.
+
+[cheerful, celebrating voice] Isso! Duas peças formaram um quadrado.
+
+[warm, playful voice] Outras peças! Cubra o quadrado de novo.
+
+[gentle, encouraging voice] Ponha a peça grande primeiro. Onde sobra um buraquinho?
+
+[cheerful, celebrating voice] Isso! A peça grande e o quadradinho cobriram tudo.
+
+[warm, playful voice] Três peças! Uma precisa girar. Toque nela.
+
+[gentle, encouraging voice] A peça roxa fica em pé. Toque nela para girar.
+
+[cheerful, celebrating voice] Isso! A peça roxa girou e ficou em pé.
+
+[warm, playful voice] Encoste as duas cobrinhas na parede. Qual é a maior?
+
+[gentle, encouraging voice] Arraste as cobrinhas até encostar na parede.
+
+[cheerful, celebrating voice] Isso! A laranja tem sete blocos, a verde tem cinco.
+
+[warm, playful voice] Encoste as duas na parede. Quantos blocos a laranja tem a mais?
+
+[gentle, encouraging voice] Conte os blocos que sobram na laranja.
+
+[cheerful, celebrating voice] Isso! Sobram dois blocos na laranja.
+
+[warm, playful voice] Qual cobrinha é maior? Olhe bem! Depois encoste as duas na parede.
+
+[gentle, encouraging voice] Para comparar, as duas começam no mesmo lugar.
+
+[cheerful, celebrating voice] Isso! A verde ia mais longe, mas a laranja é maior: tem dois blocos a mais.
+
+[warm, playful voice] Conte a história da plantinha. O que acontece primeiro?
+
+[gentle, encouraging voice] O que vem primeiro: a sementinha ou a flor?
+
+[cheerful, celebrating voice] Isso! Semente, broto, planta e flor.
+
+[warm, playful voice] Arrume o dia do Zappy: do amanhecer até a noite.
+
+[gentle, encouraging voice] Quando o sol aparece? E quando chega a lua?
+
+[cheerful, celebrating voice] Isso! Manhã, meio-dia, tarde e noite.
+
+[warm, playful voice] Conte a história da borboleta. Cuidado: uma figura não é dessa história!
+
+[gentle, encouraging voice] A borboleta nasce de um ovinho na folha. E o pintinho?
+
+[cheerful, celebrating voice] Isso! Ovinhos, lagarta, casulo e borboleta. O pintinho é de outra história.
+
+[warm, playful voice] Quem é o monstrinho escondido? Ele é verde e tem chifres. Toque para riscar quem não é.
+
+[gentle, encouraging voice] Primeiro risque os que não são verdes.
+
+[cheerful, celebrating voice] Achou! Verde e com chifres.
+
+[warm, playful voice] Agora são três pistas. Toque numa pista para ouvir, e risque quem não combina.
+
+[gentle, encouraging voice] Toque numa pista e risque quem não combina com ela.
+
+[cheerful, celebrating voice] Achou! Não é rosa, tem um olho e não tem chifres.
+
+[warm, playful voice] Quatro pistas! Mas atenção: uma delas não ajuda em nada.
+
+[gentle, encouraging voice] Uma pista não tira ninguém. Qual?
+
+[cheerful, celebrating voice] Achou! E todo monstrinho tem boca: essa pista não tirou ninguém.
+
+[warm, playful voice] O Zappy vai tirar uma coisa do saquinho sem olhar. Vai sair estrela? E lua?
+
+[gentle, encouraging voice] Olhe dentro do saquinho: tem alguma lua?
+
+[cheerful, celebrating voice] Isso! Só tem estrela: estrela é certeza e lua é impossível.
+
+[warm, playful voice] E agora, com estrelas e luas? Vai sair estrela?
+
+[gentle, encouraging voice] Tem estrelas e tem luas lá dentro...
+
+[cheerful, celebrating voice] Isso! Pode sair estrela, e pode sair lua.
+
+[warm, playful voice] Arrume o saquinho para ter certeza de que vai sair estrela. Toque para tirar ou pôr de volta.
+
+[gentle, encouraging voice] Toque nas luas para tirar do saquinho.
+
+[cheerful, celebrating voice] Isso! Sem luas no saquinho, só pode sair estrela.
+
+[warm, playful voice] Faça rodinhas em volta das maçãs: cada rodinha com 2 maçãs.
+
+[gentle, encouraging voice] Faça uma roda em volta de 2 maçãs. Depois mais 2...
+
+[cheerful, celebrating voice] Isso! Três rodinhas de duas maçãs.
+
+[warm, playful voice] Agora faça rodinhas de 3 estrelas. Quantas vão sobrar?
+
+[gentle, encouraging voice] Faça rodas em volta de 3 estrelas.
+
+[cheerful, celebrating voice] Isso! Duas rodinhas de três, e sobrou uma estrela.
+
+[warm, playful voice] Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho com uma linha.
+
+[gentle, encouraging voice] Risque uma linha de um gatinho até um peixinho.
+
+[cheerful, celebrating voice] Isso! Um gatinho ficou sem peixe: tem mais gatinhos, mesmo os peixes ocupando mais espaço.
+
+[warm, playful voice] Quantos cubinhos tem nessa torre? Você pode girar e separar.
+
+[gentle, encouraging voice] Conte os de baixo, depois os de cima.
+
+[cheerful, celebrating voice] Isso! Três embaixo e um em cima: quatro cubinhos.
+
+[warm, playful voice] Uma escada! Quantos cubinhos foram usados?
+
+[gentle, encouraging voice] Tem cubinhos embaixo dos degraus! Gire ou separe.
+
+[cheerful, celebrating voice] Isso! Três, mais dois, mais um: seis cubinhos.
+
+[warm, playful voice] Um cubão! Quantos cubinhos tem? Cuidado com o que está escondido.
+
+[gentle, encouraging voice] Gire a torre e olhe por trás.
+
+[cheerful, celebrating voice] Isso! Seriam oito, mas falta um atrás: sete cubinhos.

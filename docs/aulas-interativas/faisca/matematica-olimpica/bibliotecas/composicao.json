@@ -4,103 +4,69 @@
     "faixa": "faisca",
     "dificuldade": "basic",
     "existentes": 0,
-    "novas": 22,
+    "novas": 13,
     "atividades": [
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.basic.1"
+        "key": "mo.faisca.jogo.basic.01"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.basic.2"
+        "key": "mo.faisca.jogo.basic.02"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.basic.3"
+        "key": "mo.faisca.jogo.basic.03"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.basic.4"
+        "key": "mo.faisca.jogo.basic.04"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.basic.1"
+        "key": "mo.faisca.jogo.basic.05"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.basic.2"
+        "key": "mo.faisca.jogo.basic.06"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.basic.3"
+        "key": "mo.faisca.jogo.basic.07"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.basic.4"
+        "key": "mo.faisca.jogo.basic.08"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-padrao.basic.1"
+        "key": "mo.faisca.jogo.basic.09"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-forma.basic.1"
+        "key": "mo.faisca.jogo.basic.10"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-caminho.basic.1"
+        "key": "mo.faisca.jogo.basic.11"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-caminho.basic.2"
+        "key": "mo.faisca.jogo.basic.12"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-caminho.basic.3"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-caminho.basic.4"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-medida.basic.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-medida.basic.2"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-medida.basic.3"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-medida.basic.4"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-pistas.basic.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-chance.basic.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-tempo.basic.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-montagem.basic.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.oficina-pecas.basic"
+        "key": "mo.faisca.jogo.basic.13"
       }
     ],
-    "arquivos": ["matematica-faisca-basico-01.json"],
-    "experienciasNovas": 1
+    "arquivos": ["matematica-faisca-basico-02.json"],
+    "experienciasNovas": 0,
+    "versaoDoConteudo": 2,
+    "substitui": {
+      "arquivo": "matematica-faisca-basico-01.json",
+      "atividades": 23,
+      "observacao": "As 23 atividades da versão 1 saem da composição, mas não são apagadas: tentativas e direitos continuam."
+    }
   },
   {
     "id": "matematica-faisca-intermediario",
