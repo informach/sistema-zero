@@ -348,3 +348,11 @@ test('frame SSR novo aposenta página anterior mesmo quando a resposta antiga ch
   expect(screen.queryByText('Resposta antiga')).toBeNull()
   expect(screen.queryByText('Bia')).toBeNull()
 })
+
+test('a classificação pendente do ranking não bloqueia a consulta da liga', () => {
+  render(<RankingHub initialRanking={null} league={null} rankingReview leagueOutside />)
+  expect(screen.getByText(/O ranking do mês precisa/)).toBeTruthy()
+  expect(screen.queryByText(/Tente novamente/)).toBeNull()
+  fireEvent.click(screen.getByText('Minha liga'))
+  expect(screen.getByText(/A liga da semana não faz parte/)).toBeTruthy()
+})
