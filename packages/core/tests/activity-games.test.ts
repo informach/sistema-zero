@@ -50,7 +50,7 @@ function pathCommands(config: Extract<FaiscaCatalogRound['config'], { mechanic: 
   while (queue.length) {
     const [x, y] = queue.shift() as Point
     const path = seen.get(key(x, y)) ?? []
-    if (x === config.home.x && y === config.home.y) return path
+    if (x === config.home?.x && y === config.home?.y) return path
     for (const [name, dx, dy] of moves) {
       const nx = x + dx
       const ny = y + dy
@@ -150,7 +150,7 @@ function solvedPlay(item: FaiscaCatalogRound): FaiscaGamePlay {
       return {
         mechanic: 'medir',
         offsets: [0, 0],
-        bigger: config.asks.includes('maior') ? solution.bigger : null,
+        bigger: config.asks.includes('maior') ? (solution.bigger ?? null) : null,
         difference: solution.difference ?? null,
       }
     case 'sequencia':
