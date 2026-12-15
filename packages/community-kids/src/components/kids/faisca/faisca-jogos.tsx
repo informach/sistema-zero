@@ -1,14 +1,9 @@
 'use client'
 
-import type {
-  ActivityAttemptCard,
-  ActivityCataloguePage,
-} from '@sistemazero/core/activity-attempts'
+import type { ActivityAttemptCard } from '@sistemazero/core/activity-attempts'
 import {
   FAISCA_BASICO_ISLANDS,
-  FAISCA_BASICO_STOPS,
   FAISCA_GAME_MECHANIC_GUIDE,
-  type FaiscaBasicoStop,
   type FaiscaGameMechanic,
 } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
@@ -34,7 +29,9 @@ import {
   Users,
 } from 'lucide-react'
 import Link from 'next/link'
+import { libraryActivityHref } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
+import type { FaiscaParada, Item } from '@/lib/faisca-biblioteca'
 import { corDa, type FaiscaParte, ZappyFala } from './faisca-parts'
 
 /**
@@ -215,24 +212,7 @@ export function FaiscaJogoAbertura({
   )
 }
 
-type Item = ActivityCataloguePage['items'][number]
-export type FaiscaParada = FaiscaBasicoStop & { item: Item }
-
-/**
- * As paradas da trilha, quando TODAS as atividades listadas são jogos do Básico (reconhecidos pelo
- * título, na ordem da trilha); senão `null` e a biblioteca usa a lista comum.
- */
-export function faiscaTrilhaDaBiblioteca(items: readonly Item[]): FaiscaParada[] | null {
-  if (!items.length) return null
-  const porTitulo = new Map(FAISCA_BASICO_STOPS.map((stop) => [stop.title, stop]))
-  const paradas: FaiscaParada[] = []
-  for (const item of items) {
-    const stop = porTitulo.get(item.title)
-    if (!stop) return null
-    paradas.push({ ...stop, item })
-  }
-  return paradas.sort((a, b) => a.number - b.number)
-}
+export { type FaiscaParada, faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
 type Situacao = 'feita' | 'jogando' | 'agora' | 'depois'
 
@@ -252,7 +232,7 @@ export function situacoesDaTrilha(
   }
   let agora = false
   return paradas.map((parada) => {
-    if (feitas.has(parada.item.activityId)) return 'feita'
+    if (parada.item.done || feitas.has(parada.item.activityId)) return 'feita'
     if (abertas.has(parada.item.activityId)) {
       agora = true
       return 'jogando'
@@ -391,5 +371,29 @@ function Parada({
         <span className="font-extrabold text-base leading-tight">{parada.item.title}</span>
       </Link>
     </li>
+  )
+}
+
+/** Os links da etapa voltam à trilha de origem. O Members já enviou o progresso com a etapa. */
+export function FaiscaEtapaBiblioteca({
+  paradas,
+  trackId,
+  libraryId,
+}: {
+  paradas: readonly FaiscaParada[]
+  trackId: string
+  libraryId: string
+}) {
+  return (
+    <FaiscaTrilhaBiblioteca
+      paradas={paradas}
+      attempts={[]}
+      href={(item) =>
+        libraryActivityHref(trackId, libraryId, {
+          id: item.activityId,
+          revisionId: item.revisionId,
+        })
+      }
+    />
   )
 }

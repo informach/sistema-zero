@@ -18,7 +18,7 @@ O arquivo é gerado, não deve ser editado à mão. A fonte é o catálogo `pack
 
 As 23 atividades da versão 1 saem da composição. Elas não são apagadas, e tentativas e direitos continuam. O arquivo `matematica-faisca-basico-01.json` fica como histórico.
 
-⚠️ `producao/experiencias_nativas.py` pega o último `matematica-faisca-basico-*.json`. Antes de rodar de novo o pipeline em Python para a Faísca básico, aponte esse script para o arquivo 01.
+O cadastro em staging lê a composição vigente e ignora o arquivo histórico. O gerador de experiências nativas mantém a oficina avulsa, sem alterar a biblioteca de jogos.
 
 Para a família e as crianças, o foco é lógica, raciocínio e resolver problemas. O objetivo olímpico (OBMEP, Canguru, OLITEF) aparece só nas orientações da equipe (`professionalGuidance`).
 
