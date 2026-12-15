@@ -140,6 +140,24 @@ const error = async (response: Response) =>
   ((await response.json()) as { error: { code: string; message?: string } }).error
 
 describe('assinatura pela conta: o BFF', () => {
+  test('resposta perdida recupera por leitura, sem reenviar o cartão ou criar outro pedido', async () => {
+    const { routes, order, status } = setup()
+    order.mockResolvedValueOnce({ status: 503, body: null })
+    const response = await routes.order.POST(post(orderBody))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual(orderView())
+    expect(order).toHaveBeenCalledTimes(1)
+    expect(status.mock.calls).toEqual([
+      [{ idempotencyKey: orderBody.idempotencyKey, quoteId: orderBody.quoteId }],
+    ])
+    expect(
+      (
+        await routes.status.POST(
+          post({ idempotencyKey: orderBody.idempotencyKey, quoteId: orderBody.quoteId }),
+        )
+      ).status,
+    ).toBe(400)
+  })
   test('cota, pede e acompanha na sessão regular própria, privado e conferido pelo Core', async () => {
     const { routes, quote, order, status } = setup()
     const quoted = await routes.quote.POST(post({ plano: 'anual', extras: 1 }))

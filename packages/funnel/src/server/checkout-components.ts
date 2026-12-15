@@ -1496,10 +1496,24 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
 
     async status(
       accountId: string,
-      orderId: string,
+      reference: string | { idempotencyKey: string; quoteId: string },
       account?: CurrentFamilyAccountAuthority,
     ): Promise<FamilyOrderView> {
       account?.assertAccount(accountId)
+      let orderId: string
+      if (typeof reference === 'string') orderId = reference
+      else {
+        if (!account) throw new FamilyOrderNotFoundError('Pedido não encontrado.')
+        const known = await deps.store.findByIdempotency(
+          accountId,
+          reference.idempotencyKey,
+          account,
+        )
+        account.assertCurrent()
+        if (!known || known.accountId !== accountId || known.quoteId !== reference.quoteId)
+          throw new FamilyOrderNotFoundError('Pedido não encontrado.')
+        orderId = known.id
+      }
       const detail = account
         ? await deps.store.detailForAccount(accountId, orderId, account)
         : await detailOrThrow(orderId)
