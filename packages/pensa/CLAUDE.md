@@ -115,59 +115,107 @@ e o "Ordenar". O `GameList` (os planos de jogo) NÃO mudou. Testes:
 
 ## Quadro Faísca (15/12/2026, Canvas "Pensa Faísca · estudo e redesenho do quadro")
 
-Na faixa Faísca (`creatorBandVisual(presentation.band) === 'faisca'`, fora de aula), o quadro aberto
-vira `board/faisca/FaiscaBoard.tsx`: cinco lugares fixos (Quem?, Onde?, Primeiro, Depois, No final),
-cada um com UM item e um balão. Sem schema novo nem migration: tudo é `PensaBoardDocument`.
+Na faixa Faísca (`creatorBandVisual(presentation.band) === 'faisca'`, fora de aula), a galeria e o
+quadro aberto são telas próprias, desenhadas com as medidas do canvas (1180 × 820): a
+`FaiscaGallery` e o `FaiscaBoard`. As duas têm cabeçalho próprio (`FaiscaHeader`): o `PensaBoardApp`
+esconde o `ScreenHeader` e o parágrafo de ajuda (`faiscaScreen`) e passa os avisos (suporte, erro,
+recado, conflito) pela prop `notices`, logo abaixo do cabeçalho. A ajuda da faixa fica no "⋯" da
+galeria ("Como o Pensa ajuda a criança"). Cinco lugares fixos (Quem?, Onde?, Primeiro, Depois, No
+final), cada um com UM item e um balão. Sem schema novo: tudo é `PensaBoardDocument`.
 
+- **Peças** (`board/faisca/`): `FaiscaUi.tsx` (ícones `FX_PATHS`/`FxIcon`, `ActionGlyph` (o ícone da
+  Cena Viva pintado por máscara na cor de `--fx-ink`), `SlotChip` nos tamanhos do canvas, `FxSay`,
+  `FxMenu` (menu de verdade: setas, Home/End, Esc), `FaiscaHeader`, `FxDialog` (com
+  `useDialogFocus`), `FxToast`, `FxNameDialog`), `FaiscaArt.tsx` (`ItemArt`: figura, desenho, desenho
+  do Pinta ou ação; a ação com quem faz vira o selo no canto), `FaiscaSheets.tsx` (as janelas) e
+  `StoryView.tsx`. Nenhuma cor nos componentes: tudo em `.pensa-planner .pz-fx*` no fim de
+  `pensa.css` (a cor da gaveta entra só como a variável `--fx-ink`).
+- **O fluxo do "+"** (como no canvas): o "+" do lugar abre **Escolher** (`ChooseSheet`, a pergunta
+  do lugar e ladrilhos grandes: "O que faz" só nos passos, "Desenhar", "Escolher figura" e "Do
+  Pinta" em Quem e Onde quando o host dá `pintaDrawings`). Daí: **Figuras** (`FiguresSheet`, as
+  abas "Figuras prontas" e "Meus desenhos do Pinta"), **Ações** (`ActionsSheet`, as dez ações na cor
+  da gaveta) ou **Desenhar** (`DrawSheet`, Desfazer, Limpar e "Pronto"). "Voltar" volta para
+  Escolher. Tocar num item cheio mostra a barra escura (`role="toolbar"`, setas andam): Trocar
+  (abre Escolher), Contar (o balão) e Apagar. Esc tira a seleção.
 - **Modelo** (`board/faisca/model.ts`, puro): o lugar é um `group` com o rótulo `faisca:quem|onde|
   primeiro|depois|final`; o item é filho do grupo. Figura = nó de texto com `figura:<id>` (o SVG sai
   de `@sistemazero/core/cena-art`, o mesmo `pronta:<id>` da Cena Viva); ação = texto com `acao:<id>`
   (`FAISCA_ACTIONS`: ícone de `CENA_ICONS`, gaveta e bloco da Cena Viva); desenho = `drawing`
-  (traços simplificados, 50 × 2000 pontos; a cor não é guardada, o schema não tem cor); balão só
-  escrito = texto sem rótulo. O texto do nó é a legenda (até 120). `faiscaSlots(doc)` devolve `null`
-  para qualquer quadro que não caiba (nó solto, dois itens num lugar, cenário fora do Onde, ação fora
-  dos passos...): esse quadro abre no quadro livre de sempre.
+  (traços simplificados, 50 × 2000 pontos; a cor não é guardada, o schema não tem cor); desenho do
+  Pinta = `image` com `pinta:<id>`. O texto do nó é a legenda (até 120). `faiscaSlots(doc)` devolve
+  `null` para qualquer quadro que não caiba (nó solto, dois itens num lugar, cenário fora do Onde,
+  ação fora dos passos, imagem com outro rótulo...): esse quadro abre no quadro livre de sempre.
 - **Quadro antigo:** `upgradeFaiscaBoard` converte em memória o inicial de antes (Quem?/Onde?/O que
   acontece? e os três textos); grava na primeira mudança, pelo `state.change`. O quadro novo nasce
   de `faiscaStarterBoard` = `faiscaEmptyBoard`.
 - **Edição:** `setFaiscaItem` mantém o id do nó (desfazer e CAS como sempre); trocar ou apagar o
   Quem refaz as frases de ação que ainda são a frase gerada ("O sapo pula" vira "Alguém pula"), e
   nunca o que a criança escreveu. Trocar mantém a legenda escrita. Apagar mostra "Apagou … ·
-  Desfazer" (6 s, `state.travel('undo')`). O balão é editado dentro dele, com `renderVoiceInput`.
+  Desfazer" (6 s, `state.travel('undo')`). O balão é editado dentro dele ("Falar" do host e
+  "Pronto"; Esc desiste), com `renderVoiceInput`.
 - ⭐ **Vozes:** texto fixo da plataforma (perguntas do Zappy, nomes de figura e de ação, frase gerada)
   vai ao `adapter.renderPlatformListen({textos, rotulo})`, a voz do Zappy (ElevenLabs) no host. O que
-  a criança escreveu vai com `textoLivre: true` (voz do aparelho, nunca áudio público: proteção do
-  menor). `faiscaCaptionIsFree` decide; sem o adaptador, o "Ouvir" não aparece.
-- **Adulto:** "Mais coisas, para um adulto" abre o quadro livre do MESMO documento (só nesta sessão,
-  `freeBoard`); "Voltar ao quadro da história" volta.
-- **Minhas ideias** (`board/faisca/FaiscaGallery.tsx`): "Nova ideia" (era "Guardar uma ideia", no
-  `CREATOR_GALLERY_BAND_COPY` do ui), blocos grandes com a miniatura e o "⋯" de cada cartão para um
-  adulto ("Baixar uma cópia" e "Apagar"); "Abrir cópia de um quadro" foi para o "⋯" da linha do
-  "Nova ideia" (`end`). ⭐ Apagar não pede confirmação: o cartão some com "Apagou … · Desfazer" e o
+  a criança escreveu (balão, nome da ideia) vai com `textoLivre: true` (voz do aparelho, nunca áudio
+  público: proteção do menor). `faiscaCaptionIsFree` decide; sem o adaptador, o "Ouvir" não aparece.
+- ⭐ **Os botões do host vestidos de canvas:** o "Ouvir" (`ZappyOuvirButton`, pílula com texto) fica
+  dentro de `.pz-fx-say--N`, que o veste de círculo azul-claro de N px (texto com `font-size: 0`, o
+  rótulo segue no `aria-label`); o "Falar" (`VoiceInputButton`) fica em `.pz-fx-mic` (pílula; vermelha
+  com `is-listening`; o recado de estado só para o leitor de tela). O `pensa.css` entra sem camada
+  nos hosts, então vence as utilitárias do Tailwind. Mudou a estrutura de um desses botões no
+  member-shell: confira os prints da Faísca.
+- **Cabeçalho do quadro:** voltar para "Minhas ideias" (`state.back`, desligado enquanto grava),
+  o selo "Guardado"/"Guardando…" (só o ícone abaixo de 980px), Desfazer, Refazer e o "⋯" para um
+  adulto: Mudar o nome, Versões guardadas (`state.history`/`state.version`; voltar a uma versão é um
+  `onChange`, uma gravação nova), Baixar uma cópia, Abrir o quadro livre (o MESMO documento, só nesta
+  sessão, `freeBoard`; "Voltar ao quadro da história" volta) e Apagar este quadro (a confirmação de
+  sempre do `PensaBoardApp`).
+- **A fileira do Zappy:** o selo do próximo lugar vazio, a pergunta dele e o "Ouvir"; o lugar da vez
+  fica azul e o "+" dele pulsa (`pfvez`, parado com movimento reduzido). Com os cinco cheios: "Que
+  história legal!", "Ver minha história" e "Fazer no Estúdio".
+- **Minhas ideias** (`FaiscaGallery`): o cabeçalho com "Ouvir", a fileira do Zappy com "Nova ideia",
+  e os cartões (a capa com o Onde ao fundo e o Quem na frente, os selos "História pronta" e "No
+  Estúdio", o nome com "Ouvir" (`textoLivre`), as cinco marcas dos lugares, "Abrir" e o "⋯" do
+  cartão: Mudar o nome, Fazer uma cópia, Baixar uma cópia, Apagar esta ideia). O "⋯" de cima tem
+  "Abrir cópia de um quadro" e "Como o Pensa ajuda a criança". Mudar o nome e fazer a cópia saem
+  pelo `state.writeById(id, edit, fresh)` (lê o quadro, aplica, grava; `fresh` grava num id novo com
+  `baseRevision 0`). ⭐ Apagar não pede confirmação: o cartão some com "Apagou … · Desfazer" e o
   `DELETE` (`state.removeById`) só sai depois de 6 s, ao abrir outra ideia, num segundo apagar ou
   ao sair da galeria; até a lista nova chegar o cartão fica escondido, e volta se o servidor recusar.
-  Ficaram de fora por falta de dado na lista (`PensaBoardListSchema` só traz título, revisão, data e
-  miniatura): as cinco marcas do que falta, os selos "História pronta"/"No Estúdio", o "Ouvir" do
-  nome e "Mudar o nome"/"Fazer uma cópia" no "⋯".
-- **Ver minha história** (`board/faisca/StoryView.tsx`, botão na barra de cima, ligado com um
-  lugar preenchido): as páginas de `faiscaStory` (Começo, Primeiro, Depois, No final), uma por vez,
-  com a figura e a ação (`ItemArt`), a frase e "Página anterior"/"Próxima página"/"Começar de novo".
-  A frase é da plataforma (voz do Zappy); o balão da criança aparece à parte, com `textoLivre`. A
-  frase nunca leva o texto escrito pela criança (o teste confere).
-- **O Ouvir no host:** `member-shell/.../pensa-client.tsx` liga `renderPlatformListen` ao
-  `ZappyOuvirButton` só no Kids; no adulto o "Ouvir" não aparece.
-- **O catálogo das ações mora no core** (`@sistemazero/core/pensa`, `faisca.ts`: `FAISCA_ACTIONS`,
-  `FAISCA_DRAWERS`, `faiscaAction`); `model.ts` reexporta. Ali também `readPensaFaiscaStory(doc)`,
-  a história só com ids (sem o texto da criança) que a ponte com o Estúdio usa.
-- "Minhas criações" (pôr um desenho do Pinta num lugar) ficou de fora: o lugar ainda não aceita nó
-  `image`, e a leitura da biblioteca do Pinta do Estúdio (`use-studio-creation-libraries.ts`) é do
-  host do Estúdio, não do Pensa.
-- **Fazer no Estúdio** (botão da barra de cima, só com `adapter.onOpenStudio`): o `PensaBoardApp`
+- **O resumo da galeria.** O item da lista tem `faisca` (core `PensaBoardListSchema`, opcional e
+  nulo): `pensaFaiscaSummary` = `{filled, quem, onde}` (os lugares cheios e as figuras de Quem e
+  Onde, para a capa), que o Members calcula ao salvar (coluna `pensa_boards.faisca`, migration
+  0333). Nulo ou ausente (quadro livre, salvo antes da coluna) = sem capa nem marcas. "No Estúdio"
+  vem de `adapter.ideasInStudio(boardIds, signal)`, chamado uma vez por lista com
+  `AbortController`; o host olha os projetos `ideia-<quadro>` do aparelho
+  (`pensaIdeaProjectsExisting` de `@sistemazero/studio/pensa-cena`). Falha não mostra selo.
+- **Meus desenhos do Pinta.** Com `adapter.pintaDrawings` (`list(signal)` e `image(id, signal)`), o
+  "Do Pinta" e a aba "Meus desenhos do Pinta" põem o desenho num lugar (a vazia e a que falha têm o
+  recado próprio). O desenho entra como nó `image` com o rótulo `pinta:<id>` (data URL WebP de
+  até 256 px e 350.000 caracteres); o nome é "o desenho" nas frases. `readPensaFaiscaStory` conta
+  a imagem como figura nula (o Estúdio cai no personagem padrão). O host
+  (`member-shell/src/lib/pensa-pinta-drawings.ts`) só liga no Kids, com a criança que tem o Pinta.
+- **Ver minha história** (`StoryView`, só com os cinco cheios): Começo, Primeiro, Depois e No final,
+  uma página por vez, com a figura grande (`ItemArt big`), a frase e Voltar / "Ouvir esta página" /
+  Próximo ("Contar de novo" na última). A frase é da plataforma (voz do Zappy); o balão da criança
+  aparece à parte, com `textoLivre`. A frase nunca leva o texto escrito pela criança (o teste confere).
+- **Fazer no Estúdio** (só com `adapter.onOpenStudio`): sem projeto, abre a ponte (`BridgeSheet`: "O
+  palco já vem pronto", com o Onde e o Quem, e "Você põe os blocos", cada passo com o bloco da
+  gaveta ou o tracejado "Você escolhe o bloco no Estúdio"; "Agora não" e "Abrir no Estúdio"). Com o
+  projeto já no aparelho (`linked`), o botão vira "Abrir no Estúdio" e vai direto. O `PensaBoardApp`
   grava antes (`flush`), relê a história do documento SALVO (`readPensaFaiscaStory`) e chama
-  `onOpenStudio({story, boardId})`; o host cria o projeto da Cena Viva e navega. Enquanto isso,
-  "Abrindo o Estúdio…"; falha = "Não consegui abrir o Estúdio agora. A sua ideia está guardada.
-  Tente de novo." O nome com artigo da figura ("o sapo") vem de `faiscaFigureArticle` (core).
-- CSS: `.pensa-planner .pz-fx*` no fim de `pensa.css` (uma coluna abaixo de 760px).
-- Testes: `board/faisca/model.test.ts`, `FaiscaBoard.test.tsx`, `FaiscaGallery.test.tsx`,
-  `faiscaStarterBoard.test.ts`, o caso da Faísca de `PensaBoardApp.gallery.test.tsx` e o e2e
-  "quadro da Faísca" de `e2e/board.spec.ts` (1180 e 820px, sem rolagem lateral).
+  `onOpenStudio({story, boardId})`; enquanto isso "Abrindo o Estúdio…"; falha = "Não consegui abrir
+  o Estúdio agora. A sua ideia está guardada. Tente de novo." O nome com artigo da figura ("o sapo")
+  vem de `faiscaFigureArticle` (core).
+- **O catálogo das ações mora no core** (`@sistemazero/core/pensa`, `faisca.ts`: `FAISCA_ACTIONS`,
+  `FAISCA_DRAWERS`, `faiscaAction`); `model.ts` reexporta.
+- **CSS:** `.pensa-planner .pz-fx*` no fim de `pensa.css`. O quadro mede a si mesmo
+  (`container-type` no `.pz-fx-board`: sem o fantasma do lugar abaixo de 1000px, uma coluna abaixo
+  de 700px); as janelas medem a tela. ⚠️ Não ponha `container-type` num ancestral das janelas ou do
+  recado "Apagou": a contenção de layout vira bloco de contenção do `position: fixed`.
+- **Testes:** `board/faisca/model.test.ts`, `FaiscaBoard.test.tsx` (o fluxo do "+", a barra,
+  vozes, história, ponte, versões), `FaiscaGallery.test.tsx`, `faiscaStarterBoard.test.ts`, os casos
+  da Faísca de `PensaBoardApp.gallery.test.tsx` e os e2e da Faísca de `e2e/board.spec.ts` (1180 × 820
+  e 820, sem rolagem lateral; tiram um print de cada janela, para comparar com o canvas). O
+  playground imita o "Ouvir" e o "Falar" do host com a mesma estrutura, tem dois desenhos do Pinta de
+  mentira (`PLAYGROUND_DRAWINGS`; `?desenhos=0` dá a lista vazia) e `?estudio=1` marca todas as
+  ideias como "No Estúdio".

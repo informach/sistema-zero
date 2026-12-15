@@ -121,6 +121,8 @@
   `openCenaProjectFromPensaStory(story, {boardId, namespace})` cria e PERSISTE o projeto com o id
   estável `ideia-<32 hex>` (`pensaIdeaProjectId`, do core) ou acha o que já existe. O palco nunca é
   sobrescrito depois (mudar o quadro não apaga os blocos; por isso não há "Trocar o palco?").
+  `pensaIdeaProjectsExisting(boardIds, {namespace, signal})` (15/12/2026) devolve os quadros que já
+  têm o projeto `ideia-<quadro>` neste aparelho: o selo "No Estúdio" da galeria do Pensa. Só lê.
 - Prop `pensaIdea?: StudioPensaIdea {story, projectId, onBack?}`: com o projeto aberto igual a
   `projectId`, o `StudioCore` mostra a faixa `studio/IdeaStrip.tsx` (carregada sob demanda, fora do
   pacote de abertura): o palco e os três passos com o ícone da ação e "Feito", recolhível, com

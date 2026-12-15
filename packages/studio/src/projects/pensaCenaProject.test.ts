@@ -3,7 +3,7 @@ import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { loadProjectById } from '../state/persistence'
 import { getProjectStorageScope } from '../state/projectStorageRuntime'
-import { openCenaProjectFromPensaStory } from './pensaCenaProject'
+import { openCenaProjectFromPensaStory, pensaIdeaProjectsExisting } from './pensaCenaProject'
 
 const originals = ['indexedDB', 'IDBKeyRange'].map(
   (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
@@ -102,6 +102,19 @@ test('em outro aparelho uma ideia guardada na conta não ganha um projeto local 
     (await openCenaProjectFromPensaStory(story, { ...options, existsInCloud: unavailable }))
       .created,
   ).toBe(false)
+})
+
+test('o selo "No Estúdio": só os quadros com o projeto da ideia neste perfil', async () => {
+  const namespace = `pensa-cena-${crypto.randomUUID()}`
+  const outro = '11111111-2222-4333-8444-555555555555'
+  expect(await pensaIdeaProjectsExisting([boardId, outro], { namespace })).toEqual([])
+  await openCenaProjectFromPensaStory(story, { boardId, namespace })
+  expect(await pensaIdeaProjectsExisting([boardId, outro, 'nao-e-quadro'], { namespace })).toEqual([
+    boardId,
+  ])
+  expect(
+    await pensaIdeaProjectsExisting([boardId], { namespace: `${namespace}-outro-perfil` }),
+  ).toEqual([])
 })
 
 test('se outra aba guardar a ideia durante a consulta, a abertura preserva o projeto dela', async () => {

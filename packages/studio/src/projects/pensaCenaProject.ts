@@ -57,3 +57,30 @@ export async function openCenaProjectFromPensaStory(
   await createPensaCenaProject(id, story, options.palco ?? '2d', scope)
   return { id, created: true }
 }
+
+/**
+ * O selo "No Estúdio" da galeria do Pensa Faísca: dos quadros pedidos, os que já têm o projeto
+ * da ideia (`ideia-<32 hex>`) neste aparelho. Só lê; quadro com id inválido fica de fora.
+ */
+export async function pensaIdeaProjectsExisting(
+  boardIds: readonly string[],
+  options: { namespace?: string; signal?: AbortSignal } = {},
+): Promise<string[]> {
+  const scope =
+    options.namespace === undefined
+      ? captureProjectStorageScope()
+      : getProjectStorageScope(options.namespace)
+  const found: string[] = []
+  for (const boardId of boardIds) {
+    options.signal?.throwIfAborted()
+    let id: string
+    try {
+      id = pensaIdeaProjectId(boardId)
+    } catch {
+      continue
+    }
+    if (await loadProjectSummaryById(id, scope)) found.push(boardId)
+  }
+  options.signal?.throwIfAborted()
+  return found
+}

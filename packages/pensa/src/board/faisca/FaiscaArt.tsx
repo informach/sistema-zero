@@ -1,13 +1,12 @@
 /**
- * As figuras do quadro da Faísca: a figura pronta (o SVG da Cena Viva), a ação (o ícone do bloco
- * na cor da gaveta, com quem faz) e o desenho (os traços guardados). Tudo decorativo: quem dá nome
- * é o botão em volta.
+ * As figuras do quadro da Faísca (canvas "Pensa Faísca"): a figura pronta (o SVG da Cena Viva), o
+ * desenho (os traços guardados, numa folha branca), o desenho do Pinta e a ação (a figura do bloco
+ * na cor da gaveta: sozinha num círculo grande ou como selo ao lado de quem faz). Tudo decorativo:
+ * quem dá nome é o botão em volta. O tamanho vem do CSS (a caixa em volta).
  */
 import { svgDataUrl } from '@sistemazero/core/cena-art'
-import { CENA_ICONS } from '@sistemazero/core/cena-art/icons'
+import { ActionGlyph, actionInk } from './FaiscaUi'
 import {
-  FAISCA_DRAWERS,
-  type FaiscaAction,
   type FaiscaFigure,
   type FaiscaItem,
   type FaiscaPoint,
@@ -15,28 +14,20 @@ import {
   faiscaFigure,
 } from './model'
 
-export function FigureArt({ figure, size = 72 }: { figure: FaiscaFigure; size?: number }) {
+export function FigureArt({
+  figure,
+  className = '',
+}: {
+  figure: FaiscaFigure
+  className?: string
+}) {
   return (
     <img
-      className="pz-fx-figure"
+      className={`pz-fx-art__img ${className}`}
       src={svgDataUrl(figure.svg)}
       alt=""
-      width={size}
-      height={size}
       draggable={false}
     />
-  )
-}
-
-export function ActionArt({ action, size = 56 }: { action: FaiscaAction; size?: number }) {
-  return (
-    <span
-      className="pz-fx-action-art"
-      style={{ background: FAISCA_DRAWERS[action.drawer].colour, width: size, height: size }}
-      aria-hidden="true"
-    >
-      <img src={CENA_ICONS[action.icon]} alt="" width={size * 0.7} height={size * 0.7} />
-    </span>
   )
 }
 
@@ -58,15 +49,26 @@ export function strokePath(stroke: readonly FaiscaPoint[]): string {
   return stroke.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join('')
 }
 
-export function DrawingArt({ strokes, size = 96 }: { strokes: FaiscaPoint[][]; size?: number }) {
+/** O desenho guardado, na folha branca, enquadrado nos traços. */
+export function DrawingArt({
+  strokes,
+  className = '',
+}: {
+  strokes: FaiscaPoint[][]
+  className?: string
+}) {
   const box = bounds(strokes)
-  const pad = Math.max(box.w, box.h) * 0.08 + 4
+  const pad = Math.max(box.w, box.h) * 0.12 + 6
+  // A folha do canvas (640 × 400): o desenho no meio, a folha no formato da de desenhar.
+  const w = Math.max(box.w + pad * 2, (box.h + pad * 2) * 1.6)
+  const h = w / 1.6
+  const x = box.x + box.w / 2 - w / 2
+  const y = box.y + box.h / 2 - h / 2
   return (
     <svg
-      className="pz-fx-drawing"
-      width={size}
-      height={size}
-      viewBox={`${box.x - pad} ${box.y - pad} ${box.w + pad * 2} ${box.h + pad * 2}`}
+      className={`pz-fx-art__draw ${className}`}
+      viewBox={`${x} ${y} ${w} ${h}`}
+      preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
       focusable="false"
     >
@@ -77,7 +79,7 @@ export function DrawingArt({ strokes, size = 96 }: { strokes: FaiscaPoint[][]; s
           d={strokePath(stroke)}
           fill="none"
           stroke="currentColor"
-          strokeWidth={Math.max(box.w, box.h) / 40 + 2}
+          strokeWidth={Math.max(8, w / 55)}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -86,24 +88,74 @@ export function DrawingArt({ strokes, size = 96 }: { strokes: FaiscaPoint[][]; s
   )
 }
 
-/** A figura da coisa de um lugar. A ação mostra quem faz ao lado do ícone. */
-export function ItemArt({ item, who }: { item: FaiscaItem; who: FaiscaItem | null }) {
+/** O desenho do Pinta ("Meus desenhos"): a miniatura guardada no quadro. */
+export function PintaArt({ image }: { image: string }) {
+  return <img className="pz-fx-art__img pz-fx-art__pinta" src={image} alt="" draggable={false} />
+}
+
+/** A figura de quem (ou do que) está no lugar, sem a ação. */
+function PlainArt({ item }: { item: FaiscaItem }) {
+  const figure = faiscaFigure(item.figure)
+  if (figure) return <FigureArt figure={figure} />
+  if (item.image) return <PintaArt image={item.image} />
+  if (item.strokes) return <DrawingArt strokes={item.strokes} />
+  return null
+}
+
+/**
+ * A figura de um lugar. A ação com quem faz mostra quem e o selo da ação no canto; a ação sem
+ * quem, o círculo grande na cor da gaveta.
+ */
+export function ItemArt({
+  item,
+  who,
+  big = false,
+}: {
+  item: FaiscaItem
+  who: FaiscaItem | null
+  /** O tamanho de "Ver minha história" (círculo de 180 e selo de 96). */
+  big?: boolean
+}) {
   const action = faiscaAction(item.action)
+  const box = big ? 'pz-fx-art pz-fx-art--big' : 'pz-fx-art'
   if (action) {
-    const whoFigure = faiscaFigure(who?.figure ?? null)
+    const actor = who && (who.figure || who.image || who.strokes) ? who : null
     return (
-      <span className="pz-fx-item-art pz-fx-item-art--action">
-        {whoFigure ? (
-          <FigureArt figure={whoFigure} size={56} />
-        ) : who?.strokes ? (
-          <DrawingArt strokes={who.strokes} size={56} />
-        ) : null}
-        <ActionArt action={action} />
+      <span className={box} style={actionInk(action)}>
+        {actor ? (
+          <>
+            <PlainArt item={actor} />
+            <span className="pz-fx-art__badge">
+              <ActionGlyph action={action} size={big ? 56 : 30} />
+            </span>
+          </>
+        ) : (
+          <span className="pz-fx-art__act">
+            <ActionGlyph action={action} size={big ? 100 : 56} />
+          </span>
+        )}
       </span>
     )
   }
-  const figure = faiscaFigure(item.figure)
-  if (figure) return <FigureArt figure={figure} size={figure.kind === 'place' ? 120 : 84} />
-  if (item.strokes) return <DrawingArt strokes={item.strokes} />
-  return null
+  return (
+    <span className={box}>
+      <PlainArt item={item} />
+    </span>
+  )
+}
+
+/** A figura pequena do recado "Apagou …". */
+export function MiniArt({ item }: { item: FaiscaItem }) {
+  const action = faiscaAction(item.action)
+  if (action)
+    return (
+      <span className="pz-fx-art__mini-act" style={actionInk(action)}>
+        <ActionGlyph action={action} size={30} />
+      </span>
+    )
+  return (
+    <span className="pz-fx-art pz-fx-art--mini">
+      <PlainArt item={item} />
+    </span>
+  )
 }

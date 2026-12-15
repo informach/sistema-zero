@@ -112,7 +112,7 @@ function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: C
         <div className="flex min-w-0 flex-1 basis-64 items-center gap-4">
           <UserAvatar firstName={profile.name} avatarUrl={profile.photoUrl} size="lg" />
           <div className="flex min-w-0 flex-col gap-0.5">
-            <h2 id={titleId} className="sz-h3">
+            <h2 id={titleId} className="sz-h3 [overflow-wrap:anywhere]">
               A semana de {profile.name}
             </h2>
             <p className="text-muted-foreground">

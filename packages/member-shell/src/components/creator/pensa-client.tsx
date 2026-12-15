@@ -16,6 +16,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import { pensaIdeaStudioPath } from '../../lib/pensa-idea'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
+import { createPensaPintaDrawings } from '../../lib/pensa-pinta-drawings'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
@@ -39,6 +40,7 @@ export function PensaClient({
   initialPlanner = false,
   studioIdeas = false,
   studioCreationSource,
+  pintaDrawings = false,
 }: {
   audience?: 'kids' | 'adult'
   initialProjectId?: string | null
@@ -59,6 +61,11 @@ export function PensaClient({
    */
   studioIdeas?: boolean
   studioCreationSource?: 'canonical_subject'
+  /**
+   * "Meus desenhos" no quadro da Faísca: a página decide no servidor (o Pinta comprado e na faixa).
+   * Sem isso, a seção não aparece na folha de pôr.
+   */
+  pintaDrawings?: boolean
 }) {
   const { presentation, controls: presentationControls } = useCreatorPresentationState({
     viewerId: viewerId ?? null,
@@ -210,7 +217,19 @@ export function PensaClient({
               if (id !== studio.pensaIdeaProjectId(boardId)) throw new Error('Projeto inesperado')
               navigatePensaMission(pensaIdeaStudioPath(boardId), (path) => router.push(path))
             },
+            // O selo "No Estúdio" da galeria: os projetos das ideias neste aparelho.
+            ideasInStudio: async (boardIds: readonly string[], signal: AbortSignal) => {
+              const studio = await import('@sistemazero/studio/pensa-cena')
+              signal.throwIfAborted()
+              return studio.pensaIdeaProjectsExisting(boardIds, {
+                namespace: creatorStorageNamespace(viewerId, audience),
+                signal,
+              })
+            },
           }
+        : {}),
+      ...(pintaDrawings && viewerId && audience === 'kids' && !supportReadOnly
+        ? { pintaDrawings: createPensaPintaDrawings(creatorStorageNamespace(viewerId, audience)) }
         : {}),
       onOpenGame: (game) =>
         navigatePensaMission(
@@ -231,6 +250,7 @@ export function PensaClient({
       aiAllowed,
       studioIdeas,
       studioCreationSource,
+      pintaDrawings,
     ],
   )
   return (

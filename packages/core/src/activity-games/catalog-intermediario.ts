@@ -60,8 +60,11 @@ const SMALL_L = [
 ] as const
 const square = (x0: number, y0: number, w: number, h: number) =>
   Array.from({ length: w * h }, (_, i) => [x0 + (i % w), y0 + Math.floor(i / w)] as const)
-/** O buraco do cartão 7: a peça L girada uma vez, dentro do quadrado 4×4 de (1,1) a (4,4). */
-const HOLE_POSE = { id: 'd', x: 2, y: 2, turns: 1 } as const
+/**
+ * O buraco do cartão 7: um L no canto de cima, à direita, do quadrado 4×4 de (1,1) a (4,4) (como
+ * na proposta). É a peça L girada três vezes; a J (espelhada) não cabe.
+ */
+const HOLE_POSE = { id: 'd', x: 3, y: 1, turns: 3 } as const
 const HOLE = faiscaPlacedCells(L_PIECE, HOLE_POSE)
 const isHole = ([x, y]: readonly [number, number]) => HOLE.some(([a, b]) => a === x && b === y)
 
@@ -323,7 +326,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
         {
           mechanic: 'colar',
           colors: ['amarelo', 'azul'],
-          beads: ['amarelo', 'azul', 'azul', 'amarelo'],
+          beads: ['amarelo', 'azul', 'azul'],
           cut: false,
           train: { wagons: 9, countOf: 'azul' },
           card: {

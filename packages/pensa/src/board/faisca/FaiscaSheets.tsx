@@ -1,12 +1,37 @@
 /**
- * As janelas do quadro da Faísca: "Pôr algo" (figuras prontas, ações por gaveta e Desenhar) e a
- * folha de desenhar. As duas no padrão das janelas do Pensa (`pz-scrim`, `useDialogFocus`: o foco
- * entra, o Tab fica preso, Esc fecha e o foco volta a quem abriu).
+ * As janelas do quadro da Faísca, no desenho do canvas "Pensa Faísca" (15/12/2026):
+ * - "Escolher": o que pôr no lugar, em ladrilhos grandes ("O que faz", "Desenhar", "Escolher
+ *   figura" e "Do Pinta");
+ * - "Figuras": as figuras prontas e os desenhos do Pinta, em abas;
+ * - "Ações": as dez ações, cada uma com a figura do bloco igual do Estúdio;
+ * - "Desenhar": a folha grande (a cor do traço não é guardada: o documento não tem cor);
+ * - a ponte com o Estúdio ("Vamos dar vida à sua ideia no Estúdio?").
+ *
+ * Todas no `FxDialog` (`useDialogFocus`: o foco entra, o Tab fica preso, Esc fecha e o foco volta a
+ * quem abriu).
  */
-import { type ReactNode, type RefObject, useId, useRef, useState } from 'react'
-import { useDialogFocus } from '../../components/dialogFocus'
-import { CloseIcon, PencilIcon } from '../../components/icons'
-import { ActionArt, FigureArt, strokePath } from './FaiscaArt'
+import { svgDataUrl } from '@sistemazero/core/cena-art'
+import {
+  type PointerEvent,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react'
+import type { PensaPintaDrawing, PensaPintaDrawings } from '../../core/types'
+import { FigureArt, ItemArt, strokePath } from './FaiscaArt'
+import {
+  ActionGlyph,
+  actionInk,
+  FxBackPill,
+  FxClose,
+  FxDialog,
+  FxIcon,
+  FxSay,
+  SlotChip,
+} from './FaiscaUi'
 import {
   FAISCA_ACTIONS,
   FAISCA_CHARACTERS,
@@ -14,188 +39,474 @@ import {
   FAISCA_DRAW_MAX_STROKES,
   FAISCA_DRAWERS,
   FAISCA_PLACES,
-  type FaiscaDrawer,
+  FAISCA_SLOTS,
+  type FaiscaBoardView,
   type FaiscaItem,
   type FaiscaPoint,
   type FaiscaSlotInfo,
+  faiscaAction,
+  faiscaActionCaption,
   faiscaActionsTitle,
+  faiscaFigure,
+  faiscaItemHasArt,
+  faiscaItemName,
+  faiscaWhoName,
   simplifyStroke,
 } from './model'
 
-export function Sheet({
-  open,
-  title,
-  onClose,
-  returnFocusTo,
-  wide = false,
-  children,
-  listen,
-}: {
-  open: boolean
-  title: string
-  onClose(): void
-  returnFocusTo?: RefObject<HTMLElement | null>
-  wide?: boolean
-  children: ReactNode
-  listen?: ReactNode
-}) {
-  const cardRef = useRef<HTMLDivElement | null>(null)
-  const titleId = useId()
-  useDialogFocus({ open, cardRef, busy: false, onClose, returnFocusTo })
-  if (!open) return null
-  return (
-    <div className="pz-scrim pz-fx-scrim">
-      <div
-        ref={cardRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        tabIndex={-1}
-        className={`pz-dialog pz-fx-sheet${wide ? ' pz-fx-sheet--wide' : ''}`}
-      >
-        <div className="pz-fx-sheet__head">
-          <h2 id={titleId} className="pz-title pz-title--md">
-            {title}
-          </h2>
-          {listen}
-          <button
-            type="button"
-            className="pz-btn pz-btn--card pz-fx-icon-btn"
-            aria-label="Voltar"
-            onClick={onClose}
-          >
-            <CloseIcon />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  )
+type Listen = (textos: string[], rotulo: string, textoLivre?: boolean) => ReactNode
+
+function Zappy({ src, size }: { src?: string | undefined; size: number }) {
+  if (!src) return null
+  return <img className="pz-fx-zappy-img" src={src} alt="" width={size} height={size} />
 }
 
-const DRAWER_ORDER: FaiscaDrawer[] = ['mover', 'jeito', 'som', 'cena']
+// ── Escolher ─────────────────────────────────────────────────────────────────────────────────
 
-export function AddSheet({
+/** "Quem vai brincar?": o que pôr no lugar. Os passos têm "O que faz"; Quem e Onde, "Do Pinta". */
+export function ChooseSheet({
   open,
   slot,
-  who,
-  onFigure,
-  onAction,
-  onDraw,
-  onClose,
+  zappy,
+  listen,
+  hasPinta,
   returnFocusTo,
-  renderListen,
+  onClose,
+  onActions,
+  onDraw,
+  onFigures,
+  onPinta,
 }: {
   open: boolean
   slot: FaiscaSlotInfo
-  who: FaiscaItem | null
-  onFigure(id: string): void
-  onAction(id: string): void
-  onDraw(): void
-  onClose(): void
+  zappy?: string | undefined
+  listen: Listen
+  hasPinta: boolean
   returnFocusTo?: RefObject<HTMLElement | null>
-  renderListen?(textos: string[]): ReactNode
+  onClose(): void
+  onActions(): void
+  onDraw(): void
+  onFigures(): void
+  onPinta(): void
 }) {
+  const titleId = useId()
   const step = slot.kind === 'step'
-  const title = step ? faiscaActionsTitle(slot.id, who) : slot.pick
-  const figures = slot.kind === 'place' ? FAISCA_PLACES : FAISCA_CHARACTERS
+  const sample = slot.kind === 'place' ? ['lagoa', 'praia'] : ['sapo', 'gato']
   return (
-    <Sheet
+    <FxDialog
       open={open}
-      title={title}
+      labelledBy={titleId}
       onClose={onClose}
       returnFocusTo={returnFocusTo}
-      wide
-      listen={renderListen?.([title])}
+      width="choose"
     >
-      {step ? (
-        <section className="pz-fx-pick" aria-label="O que faz">
-          <h3 className="pz-fx-pick__title">O que faz</h3>
-          {DRAWER_ORDER.map((drawer) => (
-            <div key={drawer} className="pz-fx-pick__row">
-              {FAISCA_ACTIONS.filter((action) => action.drawer === drawer).map((action) => (
-                <button
-                  key={action.id}
-                  type="button"
-                  className="pz-fx-choice pz-fx-choice--action"
-                  style={{ '--pz-fx-drawer': FAISCA_DRAWERS[drawer].colour } as React.CSSProperties}
-                  onClick={() => onAction(action.id)}
-                >
-                  <ActionArt action={action} size={48} />
-                  <span>{action.label}</span>
-                </button>
-              ))}
-            </div>
-          ))}
-        </section>
+      <span className="pz-fx-dialog__corner">
+        <FxClose onClick={onClose} />
+      </span>
+      <div className="pz-fx-dialog__head pz-fx-dialog__head--ask">
+        <Zappy src={zappy} size={92} />
+        <SlotChip slot={slot} size={56} />
+        <h2 id={titleId} className="pz-fx-dialog__title pz-fx-dialog__title--40">
+          {slot.ask}
+        </h2>
+        <FxSay size={64}>{listen([slot.ask], 'Ouvir a pergunta')}</FxSay>
+      </div>
+      <div className="pz-fx-tiles">
+        {step ? (
+          <button type="button" className="pz-fx-tile pz-fx-tile--acts" onClick={onActions}>
+            <span className="pz-fx-tile__acts" aria-hidden="true">
+              {(['pular', 'feliz', 'som'] as const).map((id) => {
+                const action = faiscaAction(id)
+                return action ? (
+                  <span
+                    key={id}
+                    className={`pz-fx-tile__act pz-fx-tile__act--${id}`}
+                    style={actionInk(action)}
+                  >
+                    <ActionGlyph action={action} size={46} />
+                  </span>
+                ) : null
+              })}
+            </span>
+            <span className="pz-fx-tile__label">O que faz</span>
+          </button>
+        ) : null}
+        <button type="button" className="pz-fx-tile pz-fx-tile--draw" onClick={onDraw}>
+          <svg
+            width="140"
+            height="140"
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+            className="pz-fx-tile__pencil"
+          >
+            <path
+              className="pz-fx-pencil__curve"
+              d="M14 96q22-20 40 0t40-4"
+              strokeWidth="7"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <g transform="rotate(40 70 46)">
+              <rect className="pz-fx-pencil__body" x="56" y="6" width="28" height="74" rx="6" />
+              <rect className="pz-fx-pencil__eraser" x="56" y="6" width="28" height="16" rx="6" />
+              <rect className="pz-fx-pencil__band" x="56" y="20" width="28" height="6" />
+              <path className="pz-fx-pencil__wood" d="M56 80l14 22 14-22z" />
+              <path className="pz-fx-pencil__lead" d="M66 96l4 6 4-6z" />
+            </g>
+          </svg>
+          <span className="pz-fx-tile__label">Desenhar</span>
+        </button>
+        <button type="button" className="pz-fx-tile pz-fx-tile--figs" onClick={onFigures}>
+          <span className="pz-fx-tile__figs" aria-hidden="true">
+            {sample.map((id) => {
+              const figure = faiscaFigure(id)
+              return figure ? (
+                <img key={id} src={svgDataUrl(figure.svg)} alt="" draggable={false} />
+              ) : null
+            })}
+          </span>
+          <span className="pz-fx-tile__label">Escolher figura</span>
+        </button>
+        {!step && hasPinta ? (
+          <button type="button" className="pz-fx-tile pz-fx-tile--pinta" onClick={onPinta}>
+            <span className="pz-fx-tile__pinta" aria-hidden="true">
+              <span className="pz-fx-tile__paper">
+                <FxIcon name="figura" size={64} stroke={1.8} />
+              </span>
+              <span className="pz-fx-tile__brush">
+                <FxIcon name="pincel" size={30} stroke={2.2} />
+              </span>
+            </span>
+            <span className="pz-fx-tile__label">Do Pinta</span>
+          </button>
+        ) : null}
+      </div>
+    </FxDialog>
+  )
+}
+
+// ── Figuras ──────────────────────────────────────────────────────────────────────────────────
+
+export function FiguresSheet({
+  open,
+  slot,
+  source,
+  drawings,
+  listen,
+  returnFocusTo,
+  onSource,
+  onBack,
+  onClose,
+  onFigure,
+  onPinta,
+}: {
+  open: boolean
+  slot: FaiscaSlotInfo
+  source: 'prontas' | 'pinta'
+  drawings?: PensaPintaDrawings | undefined
+  listen: Listen
+  returnFocusTo?: RefObject<HTMLElement | null>
+  onSource(source: 'prontas' | 'pinta'): void
+  onBack(): void
+  onClose(): void
+  onFigure(id: string): void
+  /** Põe o desenho do Pinta no lugar; lança quando não consegue. */
+  onPinta(id: string): Promise<void>
+}) {
+  const titleId = useId()
+  const pinta = source === 'pinta' && drawings ? drawings : null
+  const title = pinta ? 'Meus desenhos do Pinta' : slot.pick
+  const figures = slot.kind === 'place' ? FAISCA_PLACES : FAISCA_CHARACTERS
+  return (
+    <FxDialog
+      open={open}
+      labelledBy={titleId}
+      onClose={onClose}
+      returnFocusTo={returnFocusTo}
+      width="figures"
+    >
+      <div className="pz-fx-dialog__head">
+        <FxBackPill onClick={onBack} />
+        <h2 id={titleId} className="pz-fx-dialog__title pz-fx-dialog__title--34">
+          {title}
+        </h2>
+        <FxSay size={60}>{listen([title], 'Ouvir')}</FxSay>
+        <FxClose onClick={onClose} />
+      </div>
+      {drawings ? (
+        <fieldset className="pz-fx-tabs">
+          <legend className="pz-sr-only">De onde vem a figura</legend>
+          <button
+            type="button"
+            className="pz-fx-tab"
+            aria-pressed={!pinta}
+            onClick={() => onSource('prontas')}
+          >
+            <FxIcon name="figura" size={24} stroke={2.2} />
+            Figuras prontas
+          </button>
+          <button
+            type="button"
+            className="pz-fx-tab"
+            aria-pressed={pinta !== null}
+            onClick={() => onSource('pinta')}
+          >
+            <FxIcon name="pincel" size={24} stroke={2.2} />
+            Meus desenhos do Pinta
+          </button>
+        </fieldset>
       ) : null}
-      <section className="pz-fx-pick" aria-label="Figuras prontas">
-        <h3 className="pz-fx-pick__title">{step ? 'Ou escolha uma figura' : 'Figuras prontas'}</h3>
-        <div className="pz-fx-pick__grid">
+      {pinta ? (
+        <PintaPicker drawings={pinta} onPick={onPinta} />
+      ) : (
+        <div className="pz-fx-figs">
           {figures.map((figure) => (
             <button
               key={figure.id}
               type="button"
-              className="pz-fx-choice"
+              className="pz-fx-fig"
               onClick={() => onFigure(figure.id)}
             >
-              <FigureArt figure={figure} size={figure.kind === 'place' ? 88 : 64} />
-              <span>{figure.name}</span>
+              <FigureArt figure={figure} className="pz-fx-fig__img" />
+              <span className="pz-fx-fig__name">{figure.name}</span>
             </button>
           ))}
         </div>
-      </section>
-      <button type="button" className="pz-btn pz-btn--action pz-fx-draw-btn" onClick={onDraw}>
-        <PencilIcon />
-        Desenhar
-      </button>
-    </Sheet>
+      )}
+    </FxDialog>
   )
 }
 
-const DRAW_W = 400
-const DRAW_H = 300
+type PintaList =
+  | { state: 'loading' }
+  | { state: 'failed' }
+  | { state: 'ready'; items: readonly PensaPintaDrawing[] }
+
+/**
+ * "Meus desenhos do Pinta" ("Minhas criações" da proposta). O nome do desenho é da criança:
+ * aparece escrito e nunca vai à voz do Zappy.
+ */
+function PintaPicker({
+  drawings,
+  onPick,
+}: {
+  drawings: PensaPintaDrawings
+  onPick(id: string): Promise<void>
+}) {
+  const [list, setList] = useState<PintaList>({ state: 'loading' })
+  const [busy, setBusy] = useState<string | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    const controller = new AbortController()
+    drawings.list(controller.signal).then(
+      (items) => {
+        if (!controller.signal.aborted) setList({ state: 'ready', items })
+      },
+      () => {
+        if (!controller.signal.aborted) setList({ state: 'failed' })
+      },
+    )
+    return () => controller.abort()
+  }, [drawings])
+
+  async function pick(id: string) {
+    if (busy) return
+    setBusy(id)
+    setFailed(false)
+    try {
+      await onPick(id)
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const note = (text: string, status = false) => (
+    <p className="pz-fx-figs__note" role={status ? 'status' : undefined}>
+      <FxIcon name="pincel" size={44} stroke={2} />
+      {text}
+    </p>
+  )
+  return (
+    <section aria-label="Meus desenhos" aria-busy={list.state === 'loading'}>
+      <div className="pz-fx-figs">
+        {list.state === 'ready'
+          ? list.items.map((drawing) => (
+              <button
+                key={drawing.id}
+                type="button"
+                className="pz-fx-fig"
+                disabled={busy !== null}
+                aria-busy={busy === drawing.id}
+                onClick={() => pick(drawing.id)}
+              >
+                <img
+                  className="pz-fx-art__img pz-fx-fig__img pz-fx-art__pinta"
+                  src={drawing.thumb}
+                  alt=""
+                  draggable={false}
+                />
+                <span className="pz-fx-fig__name">{drawing.name || 'Desenho sem nome'}</span>
+              </button>
+            ))
+          : null}
+        {list.state === 'loading'
+          ? note('Abrindo seus desenhos…')
+          : list.state === 'failed'
+            ? note('Não consegui abrir seus desenhos agora.', true)
+            : list.items.length === 0
+              ? note('Você ainda não tem desenhos no Pinta.')
+              : note('Os desenhos que você guarda no Pinta aparecem aqui.')}
+      </div>
+      {failed ? (
+        <p className="pz-fx-alert" role="alert">
+          Não consegui pôr este desenho agora. Tente de novo.
+        </p>
+      ) : null}
+    </section>
+  )
+}
+
+// ── Ações ────────────────────────────────────────────────────────────────────────────────────
+
+export function ActionsSheet({
+  open,
+  slot,
+  who,
+  listen,
+  returnFocusTo,
+  onBack,
+  onClose,
+  onAction,
+}: {
+  open: boolean
+  slot: FaiscaSlotInfo
+  who: FaiscaItem | null
+  listen: Listen
+  returnFocusTo?: RefObject<HTMLElement | null>
+  onBack(): void
+  onClose(): void
+  onAction(id: string): void
+}) {
+  const titleId = useId()
+  const title = faiscaActionsTitle(slot.id, who)
+  const whoArt = who && faiscaItemHasArt(who) ? who : null
+  return (
+    <FxDialog
+      open={open}
+      labelledBy={titleId}
+      onClose={onClose}
+      returnFocusTo={returnFocusTo}
+      width="actions"
+    >
+      <div className="pz-fx-dialog__head">
+        <FxBackPill onClick={onBack} />
+        {whoArt ? (
+          <span className="pz-fx-acts__who" aria-hidden="true">
+            <ItemArt item={whoArt} who={null} />
+          </span>
+        ) : null}
+        <h2 id={titleId} className="pz-fx-dialog__title pz-fx-dialog__title--36">
+          {title}
+        </h2>
+        <FxSay size={60}>{listen([title], 'Ouvir a pergunta')}</FxSay>
+        <FxClose onClick={onClose} />
+      </div>
+      <div className="pz-fx-acts">
+        {FAISCA_ACTIONS.map((action) => (
+          <button
+            key={action.id}
+            type="button"
+            className="pz-fx-act"
+            style={actionInk(action)}
+            onClick={() => onAction(action.id)}
+          >
+            <span className="pz-fx-act__ink">
+              <ActionGlyph action={action} size={60} />
+            </span>
+            <span className="pz-fx-act__label">{action.label}</span>
+          </button>
+        ))}
+      </div>
+      <p className="pz-fx-acts__foot">
+        <FxIcon name="som" size={24} stroke={2.2} />
+        {`Ao tocar, o Zappy fala a frase. Exemplo: “${faiscaActionCaption('pular', who)}”. Cada figura é a do bloco igual no Estúdio.`}
+      </p>
+    </FxDialog>
+  )
+}
+
+// ── Desenhar ─────────────────────────────────────────────────────────────────────────────────
+
+const DRAW_W = 640
+const DRAW_H = 400
 
 export function DrawSheet({
   open,
+  slot,
+  zappy,
+  listen,
   initial,
   onDone,
   onClose,
   returnFocusTo,
 }: {
   open: boolean
+  slot: FaiscaSlotInfo
+  zappy?: string | undefined
+  listen: Listen
   initial: FaiscaPoint[][] | null
   onDone(strokes: FaiscaPoint[][]): void
   onClose(): void
   returnFocusTo?: RefObject<HTMLElement | null>
 }) {
+  const titleId = useId()
+  const ask = slot.ask.charAt(0).toLowerCase() + slot.ask.slice(1)
+  const title = `Desenhe: ${ask}`
   return (
-    <Sheet open={open} title="Desenhar" onClose={onClose} returnFocusTo={returnFocusTo}>
-      {open ? <DrawPad initial={initial} onDone={onDone} onClose={onClose} /> : null}
-    </Sheet>
+    <FxDialog
+      open={open}
+      labelledBy={titleId}
+      onClose={onClose}
+      returnFocusTo={returnFocusTo}
+      width="draw"
+    >
+      <div className="pz-fx-dialog__head">
+        <Zappy src={zappy} size={68} />
+        <SlotChip slot={slot} size={52} />
+        <h2 id={titleId} className="pz-fx-dialog__title pz-fx-dialog__title--32">
+          {title}
+        </h2>
+        <FxSay size={60}>{listen([title], 'Ouvir')}</FxSay>
+        <FxClose label="Fechar sem guardar" onClick={onClose} />
+      </div>
+      {open ? <DrawPad initial={initial} onDone={onDone} /> : null}
+    </FxDialog>
   )
 }
 
 function DrawPad({
   initial,
   onDone,
-  onClose,
 }: {
   initial: FaiscaPoint[][] | null
   onDone(strokes: FaiscaPoint[][]): void
-  onClose(): void
 }) {
   const [strokes, setStrokes] = useState<FaiscaPoint[][]>(() => initial ?? [])
   const [live, setLive] = useState<FaiscaPoint[] | null>(null)
   const pad = useRef<SVGSVGElement | null>(null)
   const full = strokes.length >= FAISCA_DRAW_MAX_STROKES
-  function point(event: React.PointerEvent): FaiscaPoint {
+  function point(event: PointerEvent): FaiscaPoint {
     const rect = pad.current?.getBoundingClientRect()
-    const sx = rect?.width ? DRAW_W / rect.width : 1
-    const sy = rect?.height ? DRAW_H / rect.height : 1
+    // A folha mantém o formato (`meet`): a conta usa a escala menor e centraliza.
+    const scale =
+      rect?.width && rect.height ? Math.min(rect.width / DRAW_W, rect.height / DRAW_H) : 1
+    const offX = rect?.width ? (rect.width - DRAW_W * scale) / 2 : 0
+    const offY = rect?.height ? (rect.height - DRAW_H * scale) / 2 : 0
     return {
-      x: Math.max(0, Math.min(DRAW_W, (event.clientX - (rect?.left ?? 0)) * sx)),
-      y: Math.max(0, Math.min(DRAW_H, (event.clientY - (rect?.top ?? 0)) * sy)),
+      x: Math.max(0, Math.min(DRAW_W, (event.clientX - (rect?.left ?? 0) - offX) / scale)),
+      y: Math.max(0, Math.min(DRAW_H, (event.clientY - (rect?.top ?? 0) - offY) / scale)),
     }
   }
   function end() {
@@ -205,71 +516,215 @@ function DrawPad({
   }
   return (
     <>
-      <svg
-        ref={pad}
-        className="pz-fx-pad"
-        viewBox={`0 0 ${DRAW_W} ${DRAW_H}`}
-        role="img"
-        aria-label="Folha para desenhar"
-        onPointerDown={(event) => {
-          if (full) return
-          event.currentTarget.setPointerCapture?.(event.pointerId)
-          setLive([point(event)])
-        }}
-        onPointerMove={(event) => {
-          if (!live || live.length >= FAISCA_DRAW_MAX_POINTS * 4) return
-          setLive([...live, point(event)])
-        }}
-        onPointerUp={end}
-        onPointerCancel={end}
-      >
-        {[...strokes, ...(live ? [live] : [])].map((stroke, i) => (
-          <path
-            // biome-ignore lint/suspicious/noArrayIndexKey: os traços só crescem no fim
-            key={i}
-            d={strokePath(stroke)}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={6}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-      </svg>
+      <div className="pz-fx-draw">
+        <div className="pz-fx-draw__tools">
+          <button
+            type="button"
+            className="pz-fx-draw__tool"
+            disabled={!strokes.length}
+            onClick={() => setStrokes(strokes.slice(0, -1))}
+          >
+            <FxIcon name="desfazer" size={22} stroke={2.4} />
+            Desfazer
+          </button>
+          <button
+            type="button"
+            className="pz-fx-draw__tool"
+            disabled={!strokes.length}
+            onClick={() => setStrokes([])}
+          >
+            <FxIcon name="borracha" size={22} stroke={2.2} />
+            Limpar
+          </button>
+        </div>
+        <svg
+          ref={pad}
+          className="pz-fx-draw__pad"
+          viewBox={`0 0 ${DRAW_W} ${DRAW_H}`}
+          role="img"
+          aria-label="Folha para desenhar"
+          onPointerDown={(event) => {
+            if (full) return
+            event.currentTarget.setPointerCapture?.(event.pointerId)
+            setLive([point(event)])
+          }}
+          onPointerMove={(event) => {
+            if (!live || live.length >= FAISCA_DRAW_MAX_POINTS * 4) return
+            setLive([...live, point(event)])
+          }}
+          onPointerUp={end}
+          onPointerCancel={end}
+        >
+          {[...strokes, ...(live ? [live] : [])].map((stroke, i) => (
+            <path
+              // biome-ignore lint/suspicious/noArrayIndexKey: os traços só crescem no fim
+              key={i}
+              d={strokePath(stroke)}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={10}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ))}
+        </svg>
+      </div>
       {full ? (
-        <p role="status" className="pz-note">
+        <p role="status" className="pz-fx-alert">
           A folha está cheia de traços.
         </p>
       ) : null}
-      <div className="pz-dialog__actions">
+      <div className="pz-fx-dialog__foot">
         <button
           type="button"
-          className="pz-btn pz-btn--card"
-          disabled={!strokes.length}
-          onClick={() => setStrokes(strokes.slice(0, -1))}
-        >
-          Desfazer traço
-        </button>
-        <button
-          type="button"
-          className="pz-btn pz-btn--card"
-          disabled={!strokes.length}
-          onClick={() => setStrokes([])}
-        >
-          Limpar
-        </button>
-        <button type="button" className="pz-btn pz-btn--card" onClick={onClose}>
-          Fechar sem guardar
-        </button>
-        <button
-          type="button"
-          className="pz-btn pz-btn--action"
+          className="pz-fx-btn pz-fx-btn--blue pz-fx-btn--66"
           disabled={!strokes.length}
           onClick={() => onDone(strokes)}
         >
+          <FxIcon name="certo" size={30} stroke={3} />
           Pronto
         </button>
       </div>
     </>
+  )
+}
+
+// ── A ponte com o Estúdio ────────────────────────────────────────────────────────────────────
+
+export const BRIDGE_TITLE = 'Vamos dar vida à sua ideia no Estúdio?'
+
+export function BridgeSheet({
+  open,
+  view,
+  zappy,
+  listen,
+  opening,
+  failed,
+  returnFocusTo,
+  onClose,
+  onOpen,
+}: {
+  open: boolean
+  view: FaiscaBoardView
+  zappy?: string | undefined
+  listen: Listen
+  opening: boolean
+  failed: boolean
+  returnFocusTo?: RefObject<HTMLElement | null>
+  onClose(): void
+  onOpen(): void
+}) {
+  const titleId = useId()
+  const who = view.items.quem
+  const place = faiscaFigure(view.items.onde?.figure ?? null)
+  const whoFigure = faiscaFigure(who?.figure ?? null)
+  const said = `${BRIDGE_TITLE} O palco já vem pronto, com ${who ? faiscaWhoName(who) : 'quem você escolheu'}. Você coloca os blocos.`
+  return (
+    <FxDialog
+      open={open}
+      labelledBy={titleId}
+      onClose={onClose}
+      returnFocusTo={returnFocusTo}
+      width="bridge"
+      tone="dark"
+    >
+      <div className="pz-fx-dialog__head">
+        <Zappy src={zappy} size={80} />
+        <h2 id={titleId} className="pz-fx-dialog__title pz-fx-dialog__title--36">
+          {BRIDGE_TITLE}
+        </h2>
+        <FxSay size={60}>{listen([said], 'Ouvir')}</FxSay>
+        <FxClose onClick={onClose} />
+      </div>
+      <div className="pz-fx-bridge">
+        <div className="pz-fx-bridge__stage-col">
+          <p className="pz-fx-bridge__lead">
+            <span className="pz-fx-bridge__chip pz-fx-bridge__chip--stage" aria-hidden="true">
+              <FxIcon name="palco" size={26} stroke={2.2} />
+            </span>
+            O palco já vem pronto
+          </p>
+          <div
+            className="pz-fx-bridge__stage"
+            role="img"
+            aria-label="O palco com o lugar e os personagens do seu quadro"
+          >
+            {place ? (
+              <img className="pz-fx-bridge__place" src={svgDataUrl(place.svg)} alt="" />
+            ) : null}
+            {whoFigure ? (
+              <img className="pz-fx-bridge__who" src={svgDataUrl(whoFigure.svg)} alt="" />
+            ) : null}
+          </div>
+        </div>
+        <div className="pz-fx-bridge__steps">
+          <p className="pz-fx-bridge__lead">
+            <span className="pz-fx-bridge__chip pz-fx-bridge__chip--blocks" aria-hidden="true">
+              <FxIcon name="estudio" size={26} stroke={2.2} />
+            </span>
+            Você põe os blocos
+          </p>
+          {FAISCA_SLOTS.filter((slot) => slot.kind === 'step').map((slot) => {
+            const item = view.items[slot.id]
+            const action = faiscaAction(item?.action ?? null)
+            return (
+              <div key={slot.id} className="pz-fx-bridge__row">
+                <span className="pz-fx-bridge__num" aria-hidden="true">
+                  {slot.num}
+                </span>
+                <span className="pz-fx-bridge__fig" aria-hidden="true">
+                  {item && faiscaItemHasArt(item) ? <ItemArt item={item} who={who} /> : null}
+                </span>
+                <span className="pz-fx-bridge__caption">
+                  {item ? item.caption || faiscaItemName(item, who) : 'Ainda vazio'}
+                </span>
+                <FxIcon name="seguir" size={28} stroke={2.6} className="pz-fx-bridge__arrow" />
+                {action ? (
+                  <span
+                    className="pz-fx-bridge__block"
+                    role="img"
+                    aria-label={`Bloco ${action.label}, na gaveta ${FAISCA_DRAWERS[action.drawer].name}`}
+                    style={actionInk(action)}
+                  >
+                    <ActionGlyph action={action} size={38} />
+                  </span>
+                ) : (
+                  <span
+                    className="pz-fx-bridge__block is-empty"
+                    role="img"
+                    aria-label="Você escolhe o bloco no Estúdio"
+                  >
+                    <FxIcon name="estudio" size={28} stroke={2.2} />
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </div>
+      {failed ? (
+        <p className="pz-fx-alert" role="alert">
+          Não consegui abrir o Estúdio agora. Confira se a ideia foi guardada e tente de novo.
+        </p>
+      ) : null}
+      <div className="pz-fx-dialog__foot">
+        <button
+          type="button"
+          className="pz-fx-btn pz-fx-btn--white pz-fx-btn--64"
+          onClick={onClose}
+        >
+          Agora não
+        </button>
+        <button
+          type="button"
+          className="pz-fx-btn pz-fx-btn--studio pz-fx-btn--68"
+          disabled={opening}
+          onClick={onOpen}
+        >
+          <FxIcon name="estudio" size={30} stroke={2.3} />
+          {opening ? 'Abrindo o Estúdio…' : 'Abrir no Estúdio'}
+        </button>
+      </div>
+    </FxDialog>
   )
 }

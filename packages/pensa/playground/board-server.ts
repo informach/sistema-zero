@@ -1,4 +1,8 @@
-import { PensaBoardSaveSchema, type PensaBoardView } from '@sistemazero/core/pensa'
+import {
+  PensaBoardSaveSchema,
+  type PensaBoardView,
+  pensaFaiscaSummary,
+} from '@sistemazero/core/pensa'
 import type { PensaTransport } from '../src/core/types'
 import { PensaApiError } from '../src/core/types'
 
@@ -53,6 +57,8 @@ export function createBoardPlaygroundTransport(scope: string): PensaTransport {
             title: head.document.title,
             revision: head.revision,
             updatedAt: head.updatedAt,
+            // Os selos da Faísca, como o Members guarda (`pensa_boards.faisca`).
+            faisca: pensaFaiscaSummary(head.document),
           })) as T
       if (!row) throw new PensaApiError('Quadro não encontrado.', 404, 'NOT_FOUND')
       return (

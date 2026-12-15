@@ -9,6 +9,7 @@
  *   - figura pronta: `text` com `figura:<id>` (o id de `@sistemazero/core/cena-art`);
  *   - ação: `text` com `acao:<id>` (o personagem é o de Quem?, lido na hora);
  *   - desenho: `drawing` com os traços;
+ *   - desenho do Pinta ("Minhas criações"): `image` com a miniatura (WebP) e `pinta:<id>`;
  *   - só o balão: `text` sem etiqueta.
  *   O texto do nó é o balão ("O sapo pula na folha").
  *
@@ -185,6 +186,8 @@ export interface FaiscaItem {
   figure: string | null
   action: string | null
   strokes: FaiscaPoint[][] | null
+  /** O desenho do Pinta (data URL), em "Minhas criações". */
+  image: string | null
   caption: string
 }
 
@@ -196,6 +199,9 @@ export interface FaiscaBoardView {
 const SLOT_LABEL = (id: FaiscaSlotId) => `faisca:${id}`
 const FIGURE_PREFIX = 'figura:'
 const ACTION_PREFIX = 'acao:'
+const PINTA_PREFIX = 'pinta:'
+/** As etiquetas do schema têm até 60 caracteres. */
+const LABEL_MAX = 60
 
 function labelValue(node: PensaBoardNode, prefix: string): string | null {
   const label = node.labels.find((value) => value.startsWith(prefix))
@@ -209,14 +215,27 @@ function itemOf(node: PensaBoardNode): FaiscaItem | null {
       figure: null,
       action: null,
       strokes: node.strokes,
+      image: null,
       caption: node.text,
     }
+  if (node.kind === 'image') {
+    // Só a origem pode vir na etiqueta: uma imagem com figura ou ação não é da Faísca.
+    if (node.labels.some((label) => !label.startsWith(PINTA_PREFIX))) return null
+    return {
+      nodeId: node.id,
+      figure: null,
+      action: null,
+      strokes: null,
+      image: node.image,
+      caption: node.text,
+    }
+  }
   if (node.kind !== 'text') return null
   const figure = labelValue(node, FIGURE_PREFIX)
   const action = labelValue(node, ACTION_PREFIX)
   if (figure && !faiscaFigure(figure)) return null
   if (action && !faiscaAction(action)) return null
-  return { nodeId: node.id, figure, action, strokes: null, caption: node.text }
+  return { nodeId: node.id, figure, action, strokes: null, image: null, caption: node.text }
 }
 
 /**
@@ -329,6 +348,9 @@ export type FaiscaItemInput = {
   figure?: string | null
   action?: string | null
   strokes?: FaiscaPoint[][] | null
+  /** O desenho do Pinta (data URL PNG, JPEG ou WebP) e o id dele na biblioteca. */
+  image?: string | null
+  source?: string | null
   caption?: string
 }
 
@@ -342,17 +364,25 @@ export function setFaiscaItem(
   const current = view.items[slot]
   const info = FAISCA_SLOT[slot]
   const caption = (input.caption ?? current?.caption ?? '').slice(0, FAISCA_CAPTION_MAX)
-  const labels = [
-    ...(input.figure ? [`${FIGURE_PREFIX}${input.figure}`] : []),
-    ...(input.action ? [`${ACTION_PREFIX}${input.action}`] : []),
-  ]
-  const base = pensaBoardNode(input.strokes ? 'drawing' : 'text', info.x + 20, info.y + 40)
+  const image = input.image ?? null
+  const source = image && input.source ? `${PINTA_PREFIX}${input.source}` : null
+  const labels = image
+    ? source && source.length <= LABEL_MAX
+      ? [source]
+      : []
+    : [
+        ...(input.figure ? [`${FIGURE_PREFIX}${input.figure}`] : []),
+        ...(input.action ? [`${ACTION_PREFIX}${input.action}`] : []),
+      ]
+  const kind = image ? 'image' : input.strokes ? 'drawing' : 'text'
+  const base = pensaBoardNode(kind, info.x + 20, info.y + 40)
   const node: PensaBoardNode = {
     ...base,
     id: current?.nodeId ?? base.id,
     text: caption,
     labels,
-    strokes: input.strokes ?? [],
+    strokes: image ? [] : (input.strokes ?? []),
+    image,
     groupId: view.groups[slot],
   }
   let nodes = current
@@ -372,7 +402,7 @@ export function setFaiscaCaption(
   const current = view.items[slot]
   if (current) {
     // Um balão sem figura, ação nem desenho que fica vazio some (o lugar volta a ficar vazio).
-    if (!text && !current.figure && !current.action && !current.strokes)
+    if (!text && !current.figure && !current.action && !current.strokes && !current.image)
       return clearFaiscaSlot(doc, view, slot)
     return {
       ...doc,
@@ -436,7 +466,7 @@ export function faiscaWhoName(who: FaiscaItem | null): string {
   if (!who) return 'alguém'
   const figure = faiscaFigure(who.figure)
   if (figure) return `${figure.article} ${figure.name}`
-  return who.strokes ? 'o desenho' : 'alguém'
+  return who.strokes || who.image ? 'o desenho' : 'alguém'
 }
 
 /** O nome da coisa do lugar ("o sapo", "o sapo pulando", "o desenho"). */
@@ -446,7 +476,12 @@ export function faiscaItemName(item: FaiscaItem | null, who: FaiscaItem | null):
   if (action) return `${faiscaWhoName(who)} ${action.gerund}`
   const figure = faiscaFigure(item.figure)
   if (figure) return `${figure.article} ${figure.name}`
-  return item.strokes ? 'o desenho' : 'a ideia'
+  return item.strokes || item.image ? 'o desenho' : 'a ideia'
+}
+
+/** O lugar tem figura (pronta, ação, desenho ou desenho do Pinta), além do balão? */
+export function faiscaItemHasArt(item: FaiscaItem | null): boolean {
+  return Boolean(item && (item.figure || item.action || item.strokes || item.image))
 }
 
 /** O balão que a ação já traz ("O sapo pula"). */

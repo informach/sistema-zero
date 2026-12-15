@@ -31,7 +31,11 @@
   leitura que falha esconde o botão (`pensaStudioIdeasAvailable`, no fim da página).
 - `/estudio?projeto=ideia-…&ideia=<quadro>` passa `ideaBoardId` ao `StudioFullClient` (a faixa
   "Minha ideia"; CLAUDE.md do member-shell e do studio).
-- Teste: o bloco "Fazer no Estúdio" de `tests/fixtures/pensa-page-support.tsx`.
+- "Meus desenhos" (15/12/2026): `/pensa` passa `pintaDrawings` só fora do suporte só leitura, na
+  faixa Faísca, com a ferramenta `pinta` e o Pinta liberado na conta (`checkPintaAccessReadonly`,
+  `access.pinta === true`); qualquer falha esconde a seção (`pensaPintaDrawingsAccess`, no fim da
+  página).
+- Teste: os blocos "Fazer no Estúdio" e "Meus desenhos" de `tests/fixtures/pensa-page-support.tsx`.
 
 ## Início: Últimos lançamentos (14/12/2026)
 

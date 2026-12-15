@@ -5,7 +5,10 @@
  * página segue como sempre e quem decide no clique é o próprio hub (403).
  */
 export function muralVisitor(
-  space: { status: number; body?: { canInteract?: boolean } | null } | null | undefined,
+  space:
+    | { status: number; body?: { canInteract?: boolean; locked?: boolean } | null }
+    | null
+    | undefined,
 ): boolean {
-  return space?.status === 200 && space.body?.canInteract === false
+  return space?.status === 200 && space.body?.locked !== true && space.body?.canInteract === false
 }

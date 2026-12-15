@@ -1,7 +1,10 @@
 /**
- * O quadro da Faísca (canvas "Pensa Faísca", 15/12/2026): os cinco lugares fixos, uma coisa em
- * cada um. A criança põe uma figura pronta, uma ação (no Primeiro, Depois e No final) ou um
- * desenho, conta no balão e apaga com Desfazer. Tudo grava pelo `onChange` do quadro de sempre
+ * O quadro da Faísca, no desenho do canvas "Pensa Faísca" (15/12/2026): o cabeçalho do Pensa
+ * (voltar, nome, "Guardado", desfazer, refazer e o "⋯" para um adulto), o Zappy perguntando o
+ * próximo lugar e o cartão com os cinco lugares (Quem?, Onde? e os três passos de "O que
+ * acontece?"). Cada lugar tem UMA coisa: figura pronta, ação, desenho ou desenho do Pinta, e um
+ * balão escrito dentro do próprio lugar. Tocar na coisa abre a barra escura (Trocar, Contar,
+ * Apagar); apagar mostra "Apagou … · Desfazer". Tudo grava pelo `onChange` do quadro de sempre
  * (`usePensaBoard`: desfazer, versões, autosave e CAS).
  *
  * Vozes: o que a plataforma escreve (pergunta, nome, frase da ação) sai na voz do Zappy pelo
@@ -9,19 +12,32 @@
  * aparelho, nunca um serviço de voz).
  */
 import type { PensaBoardDocument } from '@sistemazero/core/pensa'
-import { Fragment, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import {
-  ArrowLeftIcon,
-  ChatIcon,
-  PencilIcon,
-  PlayIcon,
-  PlusIcon,
-  SparkleIcon,
-  TrashIcon,
-} from '../../components/icons'
+  Fragment,
+  type KeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react'
 import type { PensaHostAdapter } from '../../core/types'
-import { ItemArt } from './FaiscaArt'
-import { AddSheet, DrawSheet } from './FaiscaSheets'
+import { ItemArt, MiniArt } from './FaiscaArt'
+import { ActionsSheet, BridgeSheet, ChooseSheet, DrawSheet, FiguresSheet } from './FaiscaSheets'
+import {
+  ActionGlyph,
+  FaiscaHeader,
+  FX_PATHS,
+  FxClose,
+  FxDialog,
+  FxIcon,
+  FxMenu,
+  FxNameDialog,
+  FxPlay,
+  FxSay,
+  FxToast,
+  SlotChip,
+} from './FaiscaUi'
 import {
   clearFaiscaSlot,
   FAISCA_CAPTION_MAX,
@@ -32,8 +48,10 @@ import {
   type FaiscaItemInput,
   type FaiscaSlotId,
   type FaiscaSlotInfo,
+  faiscaAction,
   faiscaActionCaption,
   faiscaCaptionIsFree,
+  faiscaItemHasArt,
   faiscaItemName,
   faiscaNextSlot,
   setFaiscaCaption,
@@ -41,7 +59,21 @@ import {
 } from './model'
 import { StoryView } from './StoryView'
 
-type Sheet = { kind: 'add' | 'draw'; slot: FaiscaSlotId } | null
+type Sheet =
+  | { kind: 'choose' | 'actions' | 'draw'; slot: FaiscaSlotId }
+  | { kind: 'figures'; slot: FaiscaSlotId; source: 'prontas' | 'pinta' }
+  | null
+
+type Listen = (textos: string[], rotulo: string, textoLivre?: boolean) => ReactNode
+
+export interface FaiscaVersion {
+  revision: number
+  updatedAt: string
+}
+
+/** O que o Zappy fala com a história completa. */
+export const FAISCA_DONE_SAY =
+  'Que história legal! Você pode ver a sua história, ou fazer ela no Estúdio.'
 
 export function FaiscaBoard({
   doc,
@@ -49,42 +81,76 @@ export function FaiscaBoard({
   onChange,
   blocked,
   readOnly,
+  saving,
   canUndo,
   canRedo,
   onUndo,
   onRedo,
   adapter,
   onDraftChange,
+  onBack,
+  backDisabled = false,
   onOpenFree,
+  onDownload,
+  onDelete,
+  versions,
+  linked = false,
   onOpenStudio,
+  notices,
 }: {
+  /** Os avisos do app (suporte, erro, recado): logo abaixo do cabeçalho. */
+  notices?: ReactNode
   doc: PensaBoardDocument
   view: FaiscaBoardView
   onChange(doc: PensaBoardDocument): void
   blocked: boolean
   readOnly: boolean
+  /** Há mudança ainda não guardada (o selo diz "Guardando…"). */
+  saving: boolean
   canUndo: boolean
   canRedo: boolean
   onUndo(): void
   onRedo(): void
   adapter: PensaHostAdapter
   onDraftChange(editing: boolean): void
-  /** "Mais coisas, para um adulto": o quadro livre de sempre. */
+  /** "Voltar para Minhas ideias". */
+  onBack(): void
+  backDisabled?: boolean
+  /** "Abrir o quadro livre", para um adulto: o mesmo documento no quadro de sempre. */
   onOpenFree(): void
-  /** "Fazer no Estúdio": guarda o quadro e abre a ideia no Estúdio (só com o host que sabe). */
+  onDownload(): void
+  /** "Apagar este quadro" (a confirmação é do `PensaBoardApp`). */
+  onDelete?: () => void
+  /** "Versões guardadas": a lista e o documento de cada versão. */
+  versions?: {
+    list(): Promise<readonly FaiscaVersion[]>
+    read(revision: number): Promise<PensaBoardDocument>
+  }
+  /** A ideia já tem projeto no Estúdio deste aparelho: "Abrir no Estúdio" vai direto. */
+  linked?: boolean
+  /** Guarda o quadro e abre a ideia no Estúdio (só com o host que sabe). */
   onOpenStudio?: () => Promise<void>
 }) {
   const [selected, setSelected] = useState<FaiscaSlotId | null>(null)
   const [sheet, setSheet] = useState<Sheet>(null)
   const [balloon, setBalloon] = useState<FaiscaSlotId | null>(null)
-  const [toast, setToast] = useState<string | null>(null)
+  const [toast, setToast] = useState<{ message: string; item: FaiscaItem } | null>(null)
   const [story, setStory] = useState(false)
+  const [bridge, setBridge] = useState(false)
+  const [naming, setNaming] = useState(false)
+  const [history, setHistory] = useState(false)
   const [studio, setStudio] = useState<'idle' | 'opening' | 'failed'>('idle')
   const storyButton = useRef<HTMLButtonElement | null>(null)
+  const studioButton = useRef<HTMLButtonElement | null>(null)
   const opener = useRef<HTMLElement | null>(null)
   const locked = blocked || readOnly || studio === 'opening'
   const who = view.items.quem
   const next = faiscaNextSlot(view)
+  const complete = next === null
+  const pintaDrawings = adapter.pintaDrawings
+  const mascot = adapter.mascotImages
+  const zappyTalk = mascot?.speaking ?? mascot?.happy
+  const zappyParty = mascot?.celebrating ?? mascot?.happy
 
   useEffect(() => {
     if (!toast) return
@@ -96,12 +162,13 @@ export function FaiscaBoard({
   }, [balloon, onDraftChange])
   useEffect(() => () => onDraftChange(false), [onDraftChange])
 
-  const listen = (textos: string[], rotulo: string, textoLivre = false) =>
+  const listen: Listen = (textos, rotulo, textoLivre = false) =>
     adapter.renderPlatformListen?.({ textos, rotulo, textoLivre }) ?? null
 
-  function openSheet(kind: 'add' | 'draw', slot: FaiscaSlotId, from?: HTMLElement | null) {
+  function openChoose(slot: FaiscaSlotId, from?: HTMLElement | null) {
     if (from) opener.current = from
-    setSheet({ kind, slot })
+    setBalloon(null)
+    setSheet({ kind: 'choose', slot })
   }
   function put(slot: FaiscaSlotId, input: FaiscaItemInput) {
     const current = view.items[slot]
@@ -113,11 +180,16 @@ export function FaiscaBoard({
     setSheet(null)
     setSelected(null)
   }
+  const putLatest = useRef(put)
+  putLatest.current = put
   function erase(slot: FaiscaSlotId) {
-    const name = faiscaItemName(view.items[slot], who) || 'o balão'
+    const item = view.items[slot]
+    if (!item) return
+    const name = faiscaItemName(item, who) || 'o balão'
     onChange(clearFaiscaSlot(doc, view, slot))
     setSelected(null)
-    setToast(`Apagou ${name}`)
+    setBalloon(null)
+    setToast({ message: `Apagou ${name}`, item })
   }
 
   async function openStudio() {
@@ -127,181 +199,347 @@ export function FaiscaBoard({
     try {
       await onOpenStudio()
       setStudio('idle')
+      setBridge(false)
     } catch {
       setStudio('failed')
     }
   }
 
   const sheetSlot = sheet ? FAISCA_SLOT[sheet.slot] : null
-  const filled = FAISCA_SLOTS.some((slot) => view.items[slot.id])
   const steps = FAISCA_SLOTS.filter((slot) => slot.kind === 'step')
+  const showStudio = Boolean(onOpenStudio) && !readOnly && (complete || linked)
+  const prompt = next ? next.ask : 'Que história legal!'
   const slotProps = (slot: FaiscaSlotInfo) => ({
     slot,
     item: view.items[slot.id],
     who,
     locked,
-    current: next?.id === slot.id,
+    next: next?.id === slot.id,
     selected: selected === slot.id,
     editing: balloon === slot.id,
     adapter,
     listen,
-    onAdd: (from: HTMLElement) => openSheet('add', slot.id, from),
-    onSelect: () => setSelected(selected === slot.id ? null : slot.id),
-    onSwap: (from: HTMLElement) => openSheet('add', slot.id, from),
+    onAdd: (from: HTMLElement) => openChoose(slot.id, from),
+    onSelect: () => {
+      setBalloon(null)
+      setSelected(selected === slot.id ? null : slot.id)
+    },
+    onSwap: (from: HTMLElement) => openChoose(slot.id, from),
     onTell: () => {
-      setSelected(null)
+      setSelected(slot.id)
       setBalloon(slot.id)
     },
     onErase: () => erase(slot.id),
     onCaption: (text: string) => {
       onChange(setFaiscaCaption(doc, view, slot.id, text))
       setBalloon(null)
+      setSelected(null)
     },
-    onCancelCaption: () => setBalloon(null),
+    onCancelCaption: () => {
+      setBalloon(null)
+      setSelected(null)
+    },
   })
 
   return (
-    <div className="pz-fx">
-      <div className="pz-fx__top">
-        <label className="pz-fx__name">
-          <span>Nome da ideia</span>
-          <input
-            className="pz-input"
-            value={doc.title}
-            maxLength={120}
-            disabled={locked}
-            onChange={(event) => onChange({ ...doc, title: event.target.value || 'Minha ideia' })}
-          />
-        </label>
-        <div className="pz-fx__tools">
-          <button
-            type="button"
-            className="pz-btn pz-btn--card"
-            disabled={locked || balloon !== null || !canUndo}
-            onClick={onUndo}
-          >
-            <ArrowLeftIcon />
-            Desfazer
-          </button>
-          <button
-            type="button"
-            className="pz-btn pz-btn--card"
-            disabled={locked || balloon !== null || !canRedo}
-            onClick={onRedo}
-          >
-            <span className="pz-fx-flip">
-              <ArrowLeftIcon />
+    // biome-ignore lint/a11y/noStaticElementInteractions: Esc tira a seleção do lugar; o foco está nos botões de dentro
+    <div
+      className="pz-fx pz-fx--board"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && selected && !balloon) setSelected(null)
+      }}
+    >
+      <FaiscaHeader
+        title={doc.title || 'Minha ideia'}
+        back={{ label: 'Voltar para Minhas ideias', onClick: onBack, disabled: backDisabled }}
+        actions={
+          <>
+            <span role="status" className={`pz-fx-saved${saving ? ' is-saving' : ''}`}>
+              <FxIcon name={saving ? 'nuvem' : 'certo'} size={22} stroke={saving ? 2.4 : 3} />
+              {saving ? 'Guardando…' : 'Guardado'}
             </span>
-            Refazer
-          </button>
+            <button
+              type="button"
+              className="pz-fx-sq pz-fx-sq--60"
+              aria-label="Desfazer"
+              disabled={locked || balloon !== null || !canUndo}
+              onClick={() => {
+                setSelected(null)
+                setToast(null)
+                onUndo()
+              }}
+            >
+              <FxIcon name="desfazer" size={28} stroke={2.4} />
+            </button>
+            <button
+              type="button"
+              className="pz-fx-sq pz-fx-sq--60"
+              aria-label="Refazer"
+              disabled={locked || balloon !== null || !canRedo}
+              onClick={() => {
+                setSelected(null)
+                onRedo()
+              }}
+            >
+              <FxIcon name="refazer" size={28} stroke={2.4} />
+            </button>
+          </>
+        }
+        menu={
+          <FxMenu
+            label="Mais coisas, para um adulto"
+            items={[
+              ...(readOnly
+                ? []
+                : [
+                    {
+                      id: 'nome',
+                      label: 'Mudar o nome',
+                      icon: 'lapis' as const,
+                      disabled: locked,
+                      onSelect: () => setNaming(true),
+                    },
+                  ]),
+              ...(versions
+                ? [
+                    {
+                      id: 'versoes',
+                      label: 'Versões guardadas',
+                      icon: 'relogio' as const,
+                      onSelect: () => setHistory(true),
+                    },
+                  ]
+                : []),
+              {
+                id: 'baixar',
+                label: 'Baixar uma cópia',
+                icon: 'baixar',
+                onSelect: onDownload,
+              },
+              {
+                id: 'livre',
+                label: 'Abrir o quadro livre',
+                icon: 'quadro',
+                disabled: balloon !== null,
+                onSelect: onOpenFree,
+              },
+              ...(onDelete && !readOnly
+                ? [
+                    {
+                      id: 'apagar',
+                      label: 'Apagar este quadro',
+                      icon: 'apagar' as const,
+                      danger: true,
+                      disabled: locked,
+                      onSelect: onDelete,
+                    },
+                  ]
+                : []),
+            ]}
+          />
+        }
+      />
+      {notices}
+
+      <div className="pz-fx-zappy">
+        {(complete ? zappyParty : zappyTalk) ? (
+          <img className="pz-fx-zappy__img" src={complete ? zappyParty : zappyTalk} alt="" />
+        ) : null}
+        <div className="pz-fx-zappy__bubble">
+          {next ? (
+            <SlotChip slot={next} size={56} />
+          ) : (
+            <span className="pz-fx-chip pz-fx-chip--56 pz-fx-chip--done" aria-hidden="true">
+              <FxIcon name="estrela" size={32} stroke={2.2} />
+            </span>
+          )}
+          <p className="pz-fx-zappy__text" role="status">
+            {prompt}
+          </p>
+          <FxSay size={64}>{listen([next ? next.ask : FAISCA_DONE_SAY], 'Ouvir a pergunta')}</FxSay>
+        </div>
+        {complete ? (
           <button
             ref={storyButton}
             type="button"
-            className="pz-btn pz-btn--action"
-            disabled={balloon !== null || !filled}
+            className="pz-fx-cta pz-fx-cta--story"
+            disabled={balloon !== null}
             onClick={() => {
               setSelected(null)
               setStory(true)
             }}
           >
-            <PlayIcon />
+            <FxPlay size={28} />
             Ver minha história
           </button>
-          {onOpenStudio && !readOnly ? (
-            <button
-              type="button"
-              className="pz-btn pz-btn--action"
-              disabled={blocked || balloon !== null || !filled || studio === 'opening'}
-              onClick={() => void openStudio()}
-            >
-              <SparkleIcon />
-              {studio === 'opening' ? 'Abrindo o Estúdio…' : 'Fazer no Estúdio'}
-            </button>
-          ) : null}
-        </div>
+        ) : null}
+        {showStudio ? (
+          <button
+            ref={studioButton}
+            type="button"
+            className="pz-fx-cta pz-fx-cta--studio"
+            disabled={blocked || balloon !== null || studio === 'opening'}
+            onClick={() => {
+              setSelected(null)
+              if (linked) void openStudio()
+              else {
+                setStudio('idle')
+                setBridge(true)
+              }
+            }}
+          >
+            <FxIcon name="estudio" size={28} stroke={2.3} />
+            {studio === 'opening' && !bridge
+              ? 'Abrindo o Estúdio…'
+              : linked
+                ? 'Abrir no Estúdio'
+                : 'Fazer no Estúdio'}
+          </button>
+        ) : null}
       </div>
-      {studio === 'failed' ? (
-        <p className="pz-note" role="alert">
+      {studio === 'failed' && !bridge ? (
+        <p className="pz-fx-alert" role="alert">
           Não consegui abrir o Estúdio agora. Confira se a ideia foi guardada e tente de novo.
         </p>
       ) : null}
 
-      <div className="pz-fx__zappy" role="status">
-        {adapter.mascotImages?.happy ? (
-          <img src={adapter.mascotImages.happy} alt="" width={64} height={64} />
-        ) : null}
-        <p className="pz-fx__bubble">
-          {next ? next.ask : 'Sua ideia está completa. Que história legal!'}
-        </p>
-        {next ? listen([next.ask], 'Ouvir') : null}
-      </div>
-
-      <div className="pz-fx__grid">
-        <div className="pz-fx__row pz-fx__row--who">
+      <section className="pz-fx-board" aria-label="Minha história">
+        <div className="pz-fx-board__top">
           <FaiscaSlot {...slotProps(FAISCA_SLOT.quem)} />
           <FaiscaSlot {...slotProps(FAISCA_SLOT.onde)} />
         </div>
-        <ol className="pz-fx__row pz-fx__row--steps">
+        <h2 className="pz-fx-board__title">
+          <FxIcon name="livro" size={32} stroke={2.2} />O que acontece?
+        </h2>
+        <ol className="pz-fx-board__steps">
           {steps.map((slot, index) => (
             <Fragment key={slot.id}>
               {index ? (
-                <li className="pz-fx__arrow" aria-hidden="true">
-                  →
+                <li className="pz-fx-board__arrow" aria-hidden="true">
+                  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+                    <path
+                      d="M4 20h26M22 10l10 10-10 10"
+                      fill="none"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </li>
               ) : null}
-              <li className="pz-fx__step">
+              <li className="pz-fx-board__step">
                 <FaiscaSlot {...slotProps(slot)} />
               </li>
             </Fragment>
           ))}
         </ol>
-      </div>
-
-      <button type="button" className="pz-btn pz-btn--card pz-fx__adult" onClick={onOpenFree}>
-        Mais coisas, para um adulto
-      </button>
+      </section>
 
       {toast ? (
-        <div className="pz-fx-toast" role="status">
-          <span>{toast}</span>
-          <button
-            type="button"
-            className="pz-btn pz-btn--card"
-            disabled={locked || !canUndo}
-            onClick={() => {
-              onUndo()
-              setToast(null)
-            }}
-          >
-            Desfazer
-          </button>
-        </div>
+        <FxToast
+          message={toast.message}
+          art={<MiniArt item={toast.item} />}
+          undoDisabled={locked || !canUndo}
+          onUndo={() => {
+            onUndo()
+            setToast(null)
+          }}
+        />
       ) : null}
 
       <StoryView
         open={story}
-        title={doc.title || 'Minha ideia'}
         view={view}
+        zappy={{ happy: mascot?.happy, party: zappyParty }}
         returnFocusTo={storyButton}
         listen={listen}
         onClose={() => setStory(false)}
       />
+      {onOpenStudio ? (
+        <BridgeSheet
+          open={bridge}
+          view={view}
+          zappy={mascot?.happy}
+          listen={listen}
+          opening={studio === 'opening'}
+          failed={studio === 'failed'}
+          returnFocusTo={studioButton}
+          onClose={() => setBridge(false)}
+          onOpen={() => void openStudio()}
+        />
+      ) : null}
+      <FxNameDialog
+        open={naming}
+        initial={doc.title || 'Minha ideia'}
+        onClose={() => setNaming(false)}
+        onSave={(title) => {
+          onChange({ ...doc, title })
+          setNaming(false)
+        }}
+      />
+      {versions ? (
+        <VersionsDialog
+          open={history}
+          versions={versions}
+          disabled={locked || balloon !== null}
+          onClose={() => setHistory(false)}
+          onRestore={(restored) => {
+            onChange(restored)
+            setHistory(false)
+            setSelected(null)
+          }}
+        />
+      ) : null}
 
-      {sheetSlot ? (
+      {sheetSlot && sheet ? (
         <>
-          <AddSheet
-            open={sheet?.kind === 'add'}
+          <ChooseSheet
+            open={sheet.kind === 'choose'}
             slot={sheetSlot}
-            who={who}
+            zappy={zappyTalk}
+            listen={listen}
+            hasPinta={Boolean(pintaDrawings)}
             returnFocusTo={opener}
-            renderListen={(textos) => listen(textos, 'Ouvir')}
+            onClose={() => setSheet(null)}
+            onActions={() => setSheet({ kind: 'actions', slot: sheetSlot.id })}
+            onDraw={() => setSheet({ kind: 'draw', slot: sheetSlot.id })}
+            onFigures={() => setSheet({ kind: 'figures', slot: sheetSlot.id, source: 'prontas' })}
+            onPinta={() => setSheet({ kind: 'figures', slot: sheetSlot.id, source: 'pinta' })}
+          />
+          <FiguresSheet
+            open={sheet.kind === 'figures'}
+            slot={sheetSlot}
+            source={sheet.kind === 'figures' ? sheet.source : 'prontas'}
+            drawings={sheetSlot.kind === 'step' ? undefined : pintaDrawings}
+            listen={listen}
+            returnFocusTo={opener}
+            onSource={(source) => setSheet({ kind: 'figures', slot: sheetSlot.id, source })}
+            onBack={() => setSheet({ kind: 'choose', slot: sheetSlot.id })}
             onClose={() => setSheet(null)}
             onFigure={(figure) => put(sheetSlot.id, { figure })}
+            onPinta={async (id) => {
+              if (!pintaDrawings) return
+              const slot = sheetSlot.id
+              const image = await pintaDrawings.image(id, new AbortController().signal)
+              // Depois da espera, o quadro de agora (uma gravação pode ter chegado).
+              putLatest.current(slot, { image, source: id })
+            }}
+          />
+          <ActionsSheet
+            open={sheet.kind === 'actions'}
+            slot={sheetSlot}
+            who={who}
+            listen={listen}
+            returnFocusTo={opener}
+            onBack={() => setSheet({ kind: 'choose', slot: sheetSlot.id })}
+            onClose={() => setSheet(null)}
             onAction={(action) => put(sheetSlot.id, { action })}
-            onDraw={() => setSheet({ kind: 'draw', slot: sheetSlot.id })}
           />
           <DrawSheet
-            open={sheet?.kind === 'draw'}
+            open={sheet.kind === 'draw'}
+            slot={sheetSlot}
+            zappy={zappyTalk}
+            listen={listen}
             initial={view.items[sheetSlot.id]?.strokes ?? null}
             returnFocusTo={opener}
             onClose={() => setSheet(null)}
@@ -313,12 +551,15 @@ export function FaiscaBoard({
   )
 }
 
+/** As três dicas do passo vazio (pular, ficar feliz, ganhar estrela). */
+const STEP_HINTS = ['pular', 'feliz', 'estrela'] as const
+
 function FaiscaSlot({
   slot,
   item,
   who,
   locked,
-  current,
+  next,
   selected,
   editing,
   adapter,
@@ -335,11 +576,11 @@ function FaiscaSlot({
   item: FaiscaItem | null
   who: FaiscaItem | null
   locked: boolean
-  current: boolean
+  next: boolean
   selected: boolean
   editing: boolean
   adapter: PensaHostAdapter
-  listen(textos: string[], rotulo: string, textoLivre?: boolean): ReactNode
+  listen: Listen
   onAdd(from: HTMLElement): void
   onSelect(): void
   onSwap(from: HTMLElement): void
@@ -348,39 +589,14 @@ function FaiscaSlot({
   onCaption(text: string): void
   onCancelCaption(): void
 }) {
-  const titleId = useId()
+  const step = slot.kind === 'step'
   const name = faiscaItemName(item, who)
-  const hasArt = Boolean(item && (item.figure || item.action || item.strokes))
   const free = faiscaCaptionIsFree(item, who)
-  return (
-    <section
-      className={`pz-fx-slot pz-fx-slot--${slot.kind}${current ? ' is-current' : ''}${item ? ' is-filled' : ''}`}
-      aria-labelledby={titleId}
-    >
-      <header className="pz-fx-slot__head">
-        {slot.num ? (
-          <span className="pz-fx-slot__num" aria-hidden="true">
-            {slot.num}
-          </span>
-        ) : null}
-        <h3 id={titleId} className="pz-fx-slot__title">
-          {slot.label}
-        </h3>
-        {listen([slot.ask], `Ouvir: ${slot.ask}`)}
-      </header>
+  const frame = `pz-fx-slot pz-fx-slot--${step ? 'step' : 'top'}${next ? ' is-next' : ''}${selected ? ' is-selected' : ''}${editing ? ' is-editing' : ''}`
 
-      {hasArt && item ? (
-        <button
-          type="button"
-          className="pz-fx-slot__item"
-          aria-pressed={selected}
-          aria-label={`O que fazer com ${name}`}
-          disabled={locked}
-          onClick={onSelect}
-        >
-          <ItemArt item={item} who={who} />
-        </button>
-      ) : !item ? (
+  if (!item) {
+    return (
+      <section className={frame} aria-label={slot.label}>
         <button
           type="button"
           className="pz-fx-slot__add"
@@ -388,78 +604,195 @@ function FaiscaSlot({
           disabled={locked}
           onClick={(event) => onAdd(event.currentTarget)}
         >
-          <PlusIcon size={40} strokeWidth={3} />
+          {step ? (
+            <>
+              <span className="pz-fx-slot__line">
+                <SlotChip slot={slot} size={48} />
+                <span className="pz-fx-slot__label">{slot.label}</span>
+              </span>
+              <span className="pz-fx-slot__hints" aria-hidden="true">
+                {STEP_HINTS.map((id) => {
+                  const action = faiscaAction(id)
+                  return action ? (
+                    <span key={id} className="pz-fx-slot__hint">
+                      <ActionGlyph action={action} size={26} />
+                    </span>
+                  ) : null
+                })}
+              </span>
+            </>
+          ) : (
+            <>
+              <SlotChip slot={slot} size={64} />
+              <span className="pz-fx-slot__label">{slot.label}</span>
+              <span className="pz-fx-slot__ghost" aria-hidden="true">
+                <svg width="128" height="128" viewBox="0 0 24 24" aria-hidden="true">
+                  {FX_PATHS[slot.id === 'quem' ? 'quem' : 'onde'].map((d) => (
+                    <path key={d} d={d} />
+                  ))}
+                </svg>
+              </span>
+            </>
+          )}
+          <span className="pz-fx-plus" aria-hidden="true">
+            <FxIcon name="mais" size={40} stroke={3.4} />
+          </span>
         </button>
-      ) : null}
+      </section>
+    )
+  }
 
-      {selected && item && !locked ? (
-        <fieldset className="pz-fx-bar">
-          <legend className="pz-sr-only">{`O que fazer com ${name}`}</legend>
-          <button
-            type="button"
-            className="pz-btn pz-btn--card"
-            onClick={(event) => onSwap(event.currentTarget)}
-          >
-            <PlusIcon />
-            Trocar
-          </button>
-          <button type="button" className="pz-btn pz-btn--card" onClick={onTell}>
-            <ChatIcon />
-            Contar
-          </button>
-          <button type="button" className="pz-btn pz-btn--danger" onClick={onErase}>
-            <TrashIcon />
-            Apagar
-          </button>
-        </fieldset>
-      ) : null}
+  const art = faiscaItemHasArt(item)
+  const itemButton = art ? (
+    <button
+      type="button"
+      className="pz-fx-slot__item"
+      aria-label={`${slot.label}: ${name}. Toque para mudar.`}
+      aria-pressed={selected}
+      disabled={locked}
+      onClick={onSelect}
+    >
+      <span className="pz-fx-slot__fig">
+        <ItemArt item={item} who={who} />
+      </span>
+    </button>
+  ) : (
+    <button
+      type="button"
+      className="pz-fx-slot__item pz-fx-slot__item--empty"
+      aria-label={`Pôr uma figura em ${slot.label}`}
+      disabled={locked}
+      onClick={(event) => onAdd(event.currentTarget)}
+    >
+      <span className="pz-fx-plus pz-fx-plus--small" aria-hidden="true">
+        <FxIcon name="mais" size={32} stroke={3.4} />
+      </span>
+    </button>
+  )
+  const caption = editing ? (
+    <CaptionEditor
+      step={step}
+      initial={item.caption}
+      adapter={adapter}
+      onDone={onCaption}
+      onCancel={onCancelCaption}
+    />
+  ) : item.caption ? (
+    <div className="pz-fx-caption">
+      <button
+        type="button"
+        className="pz-fx-caption__text"
+        aria-label={`Mudar o que você contou: ${item.caption}`}
+        disabled={locked}
+        onClick={onTell}
+      >
+        {item.caption}
+      </button>
+      <FxSay size={44}>{listen([item.caption], `Ouvir: ${item.caption}`, free)}</FxSay>
+    </div>
+  ) : (
+    <button
+      type="button"
+      className="pz-fx-tell"
+      aria-label={`Contar o que acontece em ${slot.label}`}
+      disabled={locked}
+      onClick={onTell}
+    >
+      <FxIcon name="microfone" size={step ? 22 : 24} stroke={2.4} />
+      Contar
+    </button>
+  )
 
-      {editing ? (
-        <Balloon
-          slot={slot}
-          initial={item?.caption ?? ''}
-          adapter={adapter}
-          onDone={onCaption}
-          onCancel={onCancelCaption}
-        />
-      ) : item?.caption ? (
-        <div className={`pz-fx-balloon${free ? ' is-free' : ''}`}>
-          <p>{item.caption}</p>
-          {listen([item.caption], `Ouvir: ${item.caption}`, free)}
-          <button
-            type="button"
-            className="pz-btn pz-btn--card pz-fx-icon-btn"
-            aria-label={`Mudar o que você contou: ${slot.label}`}
-            disabled={locked}
-            onClick={onTell}
-          >
-            <PencilIcon />
-          </button>
+  return (
+    <section className={frame} aria-label={slot.label}>
+      {step ? (
+        <div
+          className={`pz-fx-slot__body pz-fx-slot__body--step${item.caption ? ' has-caption' : ''}`}
+        >
+          <span className="pz-fx-slot__line">
+            <SlotChip slot={slot} size={38} />
+            <span className="pz-fx-slot__label">{slot.label}</span>
+          </span>
+          {itemButton}
+          {caption}
         </div>
       ) : (
-        <button
-          type="button"
-          className="pz-fx-balloon pz-fx-balloon--empty"
-          aria-label={`Contar o que acontece em ${slot.label}`}
-          disabled={locked}
-          onClick={onTell}
-        >
-          <ChatIcon />
-          <span>{item ? 'O que acontece?' : slot.ask}</span>
-        </button>
+        <div className="pz-fx-slot__body">
+          <div className="pz-fx-slot__side">
+            <span className="pz-fx-slot__line">
+              <SlotChip slot={slot} size={44} />
+              <span className="pz-fx-slot__label">{slot.label}</span>
+            </span>
+            {caption}
+          </div>
+          {itemButton}
+        </div>
       )}
+      {selected && !locked ? (
+        <SlotToolbar step={step} name={name} onSwap={onSwap} onTell={onTell} onErase={onErase} />
+      ) : null}
     </section>
   )
 }
 
-function Balloon({
-  slot,
+/** A barra escura do lugar tocado: Trocar, Contar e Apagar (setas andam entre os botões). */
+function SlotToolbar({
+  step,
+  name,
+  onSwap,
+  onTell,
+  onErase,
+}: {
+  step: boolean
+  name: string
+  onSwap(from: HTMLElement): void
+  onTell(): void
+  onErase(): void
+}) {
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    const buttons = Array.from(event.currentTarget.querySelectorAll('button'))
+    const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
+    const move = event.key === 'ArrowRight' ? 1 : -1
+    buttons[(index + move + buttons.length) % buttons.length]?.focus()
+    event.preventDefault()
+  }
+  return (
+    <div
+      role="toolbar"
+      aria-label={`O que fazer com ${name}`}
+      className={`pz-fx-bar${step ? ' pz-fx-bar--step' : ''}`}
+      onKeyDown={onKeyDown}
+    >
+      <button
+        type="button"
+        className="pz-fx-bar__btn"
+        onClick={(event) => onSwap(event.currentTarget)}
+      >
+        <FxIcon name="trocar" size={22} stroke={2.4} />
+        Trocar
+      </button>
+      <button type="button" className="pz-fx-bar__btn" onClick={onTell}>
+        <FxIcon name="microfone" size={22} stroke={2.4} />
+        Contar
+      </button>
+      <button type="button" className="pz-fx-bar__btn is-danger" onClick={onErase}>
+        <FxIcon name="apagar" size={22} stroke={2.4} />
+        Apagar
+      </button>
+    </div>
+  )
+}
+
+/** O balão aberto dentro do lugar: o texto, o "Falar" do host e o "Pronto". Esc desiste. */
+function CaptionEditor({
+  step,
   initial,
   adapter,
   onDone,
   onCancel,
 }: {
-  slot: FaiscaSlotInfo
+  step: boolean
   initial: string
   adapter: PensaHostAdapter
   onDone(text: string): void
@@ -472,19 +805,26 @@ function Balloon({
   useEffect(() => {
     area.current?.focus()
   }, [])
+  const voice = adapter.renderVoiceInput?.({
+    value: text,
+    onChange: setText,
+    onBusyChange: setListening,
+    disabled: false,
+    textareaId: id,
+  })
   return (
-    <div className="pz-fx-balloon pz-fx-balloon--edit">
+    <div className="pz-fx-editor">
       <label htmlFor={id} className="pz-sr-only">
-        {slot.ask}
+        O que você contou
       </label>
       <textarea
         ref={area}
         id={id}
-        className="pz-input"
-        rows={3}
+        className="pz-fx-editor__field"
+        rows={2}
         value={text}
         maxLength={FAISCA_CAPTION_MAX}
-        placeholder="Fale ou peça a um adulto para escrever"
+        placeholder={step ? 'Fale ou peça a um adulto' : 'Fale ou peça a um adulto para escrever'}
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
@@ -493,32 +833,120 @@ function Balloon({
           }
         }}
       />
-      <p className="pz-fx-balloon__sample">Exemplo: “{slot.sample}”</p>
-      {listening ? (
-        <p role="status" className="pz-muted">
-          Ouvindo…
-        </p>
-      ) : null}
-      <div className="pz-fx-balloon__actions">
-        {adapter.renderVoiceInput?.({
-          value: text,
-          onChange: setText,
-          onBusyChange: setListening,
-          disabled: false,
-          textareaId: id,
-        })}
-        <button type="button" className="pz-btn pz-btn--card" onClick={onCancel}>
-          Voltar
-        </button>
+      <div className="pz-fx-editor__actions">
+        {voice ? (
+          <span className={`pz-fx-mic${listening ? ' is-listening' : ''}`}>{voice}</span>
+        ) : null}
         <button
           type="button"
-          className="pz-btn pz-btn--action"
+          className="pz-fx-editor__done"
           disabled={listening}
           onClick={() => onDone(text)}
         >
+          <FxIcon name="certo" size={22} stroke={3} />
           Pronto
         </button>
       </div>
     </div>
+  )
+}
+
+/** "Versões guardadas", para um adulto: voltar a uma versão grava uma versão nova. */
+function VersionsDialog({
+  open,
+  versions,
+  disabled,
+  onClose,
+  onRestore,
+}: {
+  open: boolean
+  versions: {
+    list(): Promise<readonly FaiscaVersion[]>
+    read(revision: number): Promise<PensaBoardDocument>
+  }
+  disabled: boolean
+  onClose(): void
+  onRestore(doc: PensaBoardDocument): void
+}) {
+  const titleId = useId()
+  const [list, setList] = useState<readonly FaiscaVersion[] | 'loading' | 'failed'>('loading')
+  const [busy, setBusy] = useState<number | null>(null)
+  const [failed, setFailed] = useState(false)
+  // A lista é lida ao abrir; o objeto de quem chama pode mudar a cada desenho da tela.
+  const source = useRef(versions)
+  source.current = versions
+  useEffect(() => {
+    if (!open) return
+    let alive = true
+    setList('loading')
+    setFailed(false)
+    source.current.list().then(
+      (items) => {
+        if (alive) setList(items)
+      },
+      () => {
+        if (alive) setList('failed')
+      },
+    )
+    return () => {
+      alive = false
+    }
+  }, [open])
+  async function restore(revision: number) {
+    setBusy(revision)
+    setFailed(false)
+    try {
+      onRestore(await source.current.read(revision))
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(null)
+    }
+  }
+  return (
+    <FxDialog open={open} labelledBy={titleId} onClose={onClose} width="small">
+      <div className="pz-fx-dialog__head">
+        <h2 id={titleId} className="pz-fx-dialog__title pz-fx-dialog__title--34">
+          Versões guardadas
+        </h2>
+        <FxClose onClick={onClose} />
+      </div>
+      <p className="pz-fx-versions__note">
+        As últimas 20 gravações ficam aqui. Voltar a uma delas guarda uma versão nova.
+      </p>
+      {list === 'loading' ? (
+        <p role="status">Abrindo as versões…</p>
+      ) : list === 'failed' ? (
+        <p className="pz-fx-alert" role="alert">
+          As versões não abriram agora.
+        </p>
+      ) : list.length === 0 ? (
+        <p>Ainda não há versões guardadas.</p>
+      ) : (
+        <ul className="pz-fx-versions">
+          {list.map((version) => (
+            <li key={version.revision} className="pz-fx-versions__row">
+              <span>
+                <strong>{`Versão ${version.revision}`}</strong>
+                {` · ${new Date(version.updatedAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`}
+              </span>
+              <button
+                type="button"
+                className="pz-fx-btn pz-fx-btn--white"
+                disabled={disabled || busy !== null}
+                onClick={() => void restore(version.revision)}
+              >
+                Voltar a esta versão
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {failed ? (
+        <p className="pz-fx-alert" role="alert">
+          Esta versão não abriu agora.
+        </p>
+      ) : null}
+    </FxDialog>
   )
 }

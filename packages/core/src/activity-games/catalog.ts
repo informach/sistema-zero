@@ -126,7 +126,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       round(
         'Dois sapos vão sair do barco. Quantos vão ficar?',
         'Quem tem a seta vai sair do barco.',
-        { mechanic: 'barquinho', start: 5, moves: [{ dir: 'out', count: 2 }], options: [2, 3, 7] },
+        { mechanic: 'barquinho', start: 5, moves: [{ dir: 'out', count: 2 }], options: [2, 3, 4] },
         { mechanic: 'barquinho', answer: 3, explanation: 'Isso! Cinco, saem dois, ficam três.' },
       ),
       round(
@@ -139,7 +139,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             { dir: 'in', count: 3 },
             { dir: 'out', count: 3 },
           ],
-          options: [1, 4, 7],
+          options: [3, 4, 7],
         },
         {
           mechanic: 'barquinho',
@@ -273,21 +273,22 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Dois buracos parecidos. Só um serve para esta peça!',
-        'Gire a peça. Só um buraco consegue ficar igual a ela.',
+        'Duas peças parecidas. Só uma cabe no buraco!',
+        'Gire as duas. Só uma consegue ficar igual ao buraco.',
         {
           mechanic: 'encaixe',
-          piece: S_PIECE,
-          holes: [
-            { id: 'espelho', cells: shifted(faiscaMirrorCells(S_PIECE), 1, 1) },
-            { id: 'certo', cells: shifted(faiscaRotateCells(S_PIECE, 1), 5, 1) },
+          pieces: [
+            { id: 'laranja', cells: S_PIECE },
+            { id: 'roxa', cells: faiscaMirrorCells(S_PIECE) },
           ],
+          holes: [{ id: 'buraco', cells: shifted(faiscaRotateCells(S_PIECE, 1), 1, 1) }],
           startTurns: 0,
         },
         {
           mechanic: 'encaixe',
-          hole: 'certo',
-          explanation: 'Isso! O outro buraco é espelhado: girando, a peça nunca cabe nele.',
+          hole: 'buraco',
+          piece: 'laranja',
+          explanation: 'Isso! A roxa é espelhada: girando, ela nunca cabe no buraco.',
         },
       ),
     ],
@@ -486,7 +487,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'medir',
           snakes: [
-            { id: 'verde', color: 'verde', length: 5, offset: 2 },
+            { id: 'verde', color: 'verde', length: 5, offset: 3 },
             { id: 'laranja', color: 'laranja', length: 7, offset: 1 },
           ],
           asks: ['maior'],
@@ -505,7 +506,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'medir',
           snakes: [
             { id: 'verde', color: 'verde', length: 4, offset: 1 },
-            { id: 'laranja', color: 'laranja', length: 6, offset: 3 },
+            { id: 'laranja', color: 'laranja', length: 6, offset: 2 },
           ],
           asks: ['diferenca'],
           askBeforeAligning: false,
@@ -524,7 +525,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'medir',
           snakes: [
-            { id: 'verde', color: 'verde', length: 5, offset: 4 },
+            { id: 'verde', color: 'verde', length: 5, offset: 5 },
             { id: 'laranja', color: 'laranja', length: 7, offset: 0 },
           ],
           asks: ['maior', 'diferenca'],
@@ -825,7 +826,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             [0, 0, 0],
             [1, 0, 0],
             [2, 0, 0],
-            [0, 1, 0],
+            [1, 1, 0],
           ],
           options: [3, 4, 5],
         },
@@ -861,14 +862,15 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         'Gire a torre e olhe por trás.',
         {
           mechanic: 'cubos3d',
+          // Falta o de baixo, atrás e à esquerda (z 1 é o fundo): de frente, parece ter oito.
           cubes: [
             [0, 0, 0],
             [1, 0, 0],
-            [0, 0, 1],
-            [1, 0, 1],
             [0, 1, 0],
             [1, 1, 0],
+            [1, 0, 1],
             [0, 1, 1],
+            [1, 1, 1],
           ],
           options: [6, 7, 8],
         },

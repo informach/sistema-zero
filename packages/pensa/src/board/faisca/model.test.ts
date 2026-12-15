@@ -134,6 +134,54 @@ describe('o documento', () => {
   })
 })
 
+describe('o desenho do Pinta ("Minhas criações")', () => {
+  const WEBP = 'data:image/webp;base64,UklGRgAAAA'
+
+  test('entra como imagem com a origem, troca pelo mesmo nó e sai', () => {
+    let doc = put(faiscaEmptyBoard(), 'quem', { image: WEBP, source: 'sol-1' })
+    expect(PensaBoardDocumentSchema.safeParse(doc).success).toBe(true)
+    const item = view(doc).items.quem
+    expect(item).toMatchObject({ image: WEBP, figure: null, action: null, strokes: null })
+    const node = doc.nodes.find((n) => n.id === item?.nodeId)
+    expect(node?.kind).toBe('image')
+    expect(node?.labels).toEqual(['pinta:sol-1'])
+    expect(faiscaItemName(item ?? null, null)).toBe('o desenho')
+    doc = put(doc, 'quem', { figure: 'sapo' })
+    expect(view(doc).items.quem).toMatchObject({
+      nodeId: item?.nodeId,
+      figure: 'sapo',
+      image: null,
+    })
+    doc = clearFaiscaSlot(doc, view(doc), 'quem')
+    expect(view(doc).items.quem).toBeNull()
+  })
+
+  test('com o desenho em Quem, a ação diz "o desenho"', () => {
+    const doc = put(faiscaEmptyBoard(), 'quem', { image: WEBP, source: 'sol-1' })
+    expect(faiscaActionCaption('pular', view(doc).items.quem)).toBe('O desenho pula')
+  })
+
+  test('a origem longa demais fica sem etiqueta; uma etiqueta que não é do Pinta não cabe', () => {
+    const doc = put(faiscaEmptyBoard(), 'onde', { image: WEBP, source: 'x'.repeat(80) })
+    expect(PensaBoardDocumentSchema.safeParse(doc).success).toBe(true)
+    const id = view(doc).items.onde?.nodeId
+    expect(doc.nodes.find((n) => n.id === id)?.labels).toEqual([])
+    const outra = {
+      ...doc,
+      nodes: doc.nodes.map((n) => (n.id === id ? { ...n, labels: ['figura:sapo'] } : n)),
+    }
+    expect(faiscaSlots(outra)).toBeNull()
+  })
+
+  test('a ponte com o Estúdio lê o Quem desenhado como figura nula', () => {
+    let doc = put(faiscaEmptyBoard(), 'quem', { image: WEBP, source: 'sol-1' })
+    doc = put(doc, 'primeiro', { action: 'pular' })
+    const story = readPensaFaiscaStory(doc)
+    expect(story?.quem).toBeNull()
+    expect(story?.passos[0]).toEqual({ lugar: 'primeiro', acao: 'pular', figura: null })
+  })
+})
+
 describe('o quadro antigo da Faísca', () => {
   function old() {
     const quem = { ...pensaBoardNode('group', 40, 40), text: 'Quem?' }

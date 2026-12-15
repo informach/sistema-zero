@@ -272,7 +272,7 @@ test('o Intermediário abre com o que a parada treina, o cartão A–E e o jogo 
   expect(JSON.stringify(gameSheet(onibus))).not.toContain('reasons')
 })
 
-test('a biblioteca do Intermediário vira a trilha verde de 3 ilhas e 13 paradas', async () => {
+test('a biblioteca do Intermediário vira a trilha de 3 ilhas (azul, verde, roxa) e 13 paradas', async () => {
   const items = [...FAISCA_INTERMEDIARIO_ACTIVITIES]
     .reverse()
     .map((activity) => item(activity.number, activity.title))
@@ -285,7 +285,18 @@ test('a biblioteca do Intermediário vira a trilha verde de 3 ilhas e 13 paradas
   const ilha1 = await screen.findByRole('region', { name: 'Ilha 1: Contar e combinar' })
   expect(screen.getByRole('region', { name: 'Ilha 2: Formas, caminhos e medidas' })).toBeTruthy()
   expect(screen.getByRole('region', { name: 'Ilha 3: Tempo, pistas e escolhas' })).toBeTruthy()
-  expect(ilha1.getAttribute('style')).toContain('#0b7a54')
+  // As cores do mapa aprovado: Ilha 1 azul, Ilha 2 verde, Ilha 3 roxa; a parada 13 em azul-marinho.
+  expect(ilha1.getAttribute('style')).toContain('#1b5cf3')
+  expect(
+    screen
+      .getByRole('region', { name: 'Ilha 2: Formas, caminhos e medidas' })
+      .getAttribute('style'),
+  ).toContain('#0d874b')
+  expect(
+    screen.getByRole('region', { name: 'Ilha 3: Tempo, pistas e escolhas' }).getAttribute('style'),
+  ).toContain('#6d3bf5')
+  const cubao = screen.getByRole('link', { name: /^Parada 13:/ }).closest('li')
+  expect(cubao?.getAttribute('style')).toContain('#0f1a33')
   expect(screen.getAllByRole('link', { name: /^Parada/ })).toHaveLength(13)
   await screen.findByText('1 de 13 feitas')
   expect(
