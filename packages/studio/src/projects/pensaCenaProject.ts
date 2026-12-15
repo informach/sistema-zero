@@ -8,16 +8,10 @@
  * criança já programou. O palco nunca é sobrescrito por aqui (mudar o quadro depois não apaga os
  * blocos); a faixa "Minha ideia" do editor lê a história de novo a cada abertura.
  */
-import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
-import {
-  cenaVivaIRFromPensaStory,
-  pensaIdeaProjectId,
-} from '../official-extensions/cena-viva/pensaStory'
+import { type PensaFaiscaStory, pensaIdeaProjectId } from '@sistemazero/core/pensa/faisca'
 import type { CenaStageKind } from '../official-extensions/cena-viva/stage'
-import { loadProjectSummaryById, persistProject } from '../state/persistence'
+import { loadProjectSummaryById } from '../state/projectListStorage'
 import { captureProjectStorageScope, getProjectStorageScope } from '../state/projectStorageRuntime'
-import { sanitizeProjectName } from '../state/projectValidation'
-import { buildProjectFromIR } from './projectFromIR'
 
 export { pensaIdeaProjectId }
 
@@ -52,14 +46,14 @@ export async function openCenaProjectFromPensaStory(
     // faria a abertura preferir o palco local e geraria um conflito artificial.
     const remote = await options.existsInCloud(id)
     signal?.throwIfAborted()
-    if (remote || (await loadProjectSummaryById(id, scope))) return { id, created: false }
-    signal?.throwIfAborted()
+    if (remote) return { id, created: false }
   }
-  const name = sanitizeProjectName(story.titulo.trim() || 'Minha ideia')
-  const project = {
-    ...buildProjectFromIR(name, cenaVivaIRFromPensaStory(story, options.palco ?? '2d')),
-    id,
-  }
-  await persistProject(project, {}, scope)
+  // Só uma ideia nova precisa dos geradores, do Blockly e do catálogo de extensões.
+  const { createPensaCenaProject } = await import('./createPensaCenaProject')
+  signal?.throwIfAborted()
+  // A outra aba pode ter guardado o jogo enquanto a conta e os módulos carregavam.
+  if (await loadProjectSummaryById(id, scope)) return { id, created: false }
+  signal?.throwIfAborted()
+  await createPensaCenaProject(id, story, options.palco ?? '2d', scope)
   return { id, created: true }
 }

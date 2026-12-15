@@ -67,6 +67,7 @@ export function parentCourseHref(slug: string, lessonId?: string | null): string
   return lessonId ? `${base}/aulas/${encodeURIComponent(lessonId)}` : base
 }
 
+export const FAMILY_CHILD_HREF = `${BASE}/criancas/nova`
 export const NEW_CHILD_HREF = `${BASE}/nova-crianca`
 
 /** A conversa com a equipe: a Ajuda do Família. */
