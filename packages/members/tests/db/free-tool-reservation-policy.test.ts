@@ -2,6 +2,8 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { eq, sql } from 'drizzle-orm'
+import { AccessCheckService } from '../../src/application/access-check/access-check.service'
+import { ProfileScopedAccessService } from '../../src/application/access-check/profile-scoped-access.service'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
@@ -107,6 +109,74 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       ).length === 0
     )
   }
+  test('compra familiar cobre a ferramenta do perfil admitido com conta criadora, inclusive na reserva', async () => {
+    const a = subject(),
+      b = subject()
+    const familyId = a.context.financialOrigin.familyId
+    if (!familyId) throw new Error('Família obrigatória')
+    const rights = new DrizzleAccessRightsRepository(db())
+    const source = { kind: 'purchase' as const, id: randomUUID(), version: 1 }
+    const allocationId = randomUUID()
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        state: 'confirmed',
+        beneficiary: { kind: 'family', familyId },
+        profileCapacity: 1,
+        grants: [
+          {
+            id: randomUUID(),
+            source,
+            beneficiary: { kind: 'family', familyId },
+            resource: selection.resource,
+            actions: ['start'],
+            startsAt: clock().toISOString(),
+            endsAt: new Date(base + 60000).toISOString(),
+            policyVersion: 'family-v1',
+            status: 'active',
+          },
+        ],
+      },
+      clock(),
+    )
+    const checks = new AccessCheckService(
+      { listActiveByUser: async () => [] },
+      clock,
+      undefined,
+      new ProfileScopedAccessService({
+        clock,
+        origin: {
+          read: async (profileId) => ({
+            profileId,
+            model: 'legacy_account',
+            checkedAt: clock().toISOString(),
+            validUntil: new Date(base + 2000).toISOString(),
+          }),
+        },
+        inventory: rights,
+        courses: { findCourseBySlug: async () => null },
+      }),
+    )
+    const read = (id: string) =>
+      checks.executeQualified(a.payer, ['pinta', 'pensa', 'adult-pinta'], id)
+    expect((await read(a.id)).access.communities).toEqual([])
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId, source, profileId: a.id },
+      clock(),
+    )
+    const owned = await read(a.id)
+    expect(owned.access.communities).toEqual(['pinta'])
+    expect(owned.coverage.pinta).toEqual(new Date(base + 60000))
+    expect(owned.nextChangeAt).toEqual(new Date(base + 2000))
+    expect((await read(b.id)).access.communities).toEqual([])
+    expect(await failure(reserve(a))).toBeNull()
+    expect(await failure(reserve(b))).toBeInstanceOf(AccessDeniedError)
+    await rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, clock())
+    expect((await read(a.id)).access.communities).toEqual([])
+    expect(await failure(reserve(a))).toBeInstanceOf(AccessDeniedError)
+  })
   test('uma vaga familiar não vaza para o perfil assumido e só muda por alocação explícita', async () => {
     const a = subject(true),
       b = subject(true),

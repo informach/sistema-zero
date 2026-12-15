@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/core/family-tier'
 import { familyTierOfEntitlements } from '../../domain/entitlement/family-tier'
 import { CLUBE_ACCESS_REF } from '../../domain/gamification/missions'
+import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { ParentControlsService } from '../parent-controls/parent-controls.service'
 import type { ProfileScopedAccessService } from './profile-scoped-access.service'
@@ -127,14 +128,13 @@ export class AccessCheckService {
   ) {
     const asksClube = options.clube ?? courseRefs.some((ref) => CLUB_REFS.has(ref))
     const clube = profileId === undefined || !asksClube ? undefined : await this.clubeOf(profileId)
-    if (profileId && this.profiles) {
-      const scoped = await this.profiles.read(profileId, courseRefs)
-      if (scoped)
-        return {
-          ...scoped,
-          access: { ...scoped.access, ...(clube === undefined ? {} : { clube }) },
-        }
-    }
+    const scoped =
+      profileId && this.profiles ? await this.profiles.read(profileId, courseRefs, true) : null
+    if (scoped && !scoped.supplemental)
+      return {
+        ...scoped,
+        access: { ...scoped.access, ...(clube === undefined ? {} : { clube }) },
+      }
     const at = this.clock()
     const active = await this.entitlements.listActiveByUser(userId, at)
     const hasMaster = active.some((e) => e.accessType === 'all_courses')
@@ -177,6 +177,23 @@ export class AccessCheckService {
       coverage[ref] = covering.some((entry) => entry.expiresAt === null)
         ? null
         : new Date(Math.max(...covering.map((entry) => (entry.expiresAt as Date).getTime())))
+    }
+    if (scoped?.access.communities.length) {
+      // O perfil familiar pode ter produtos antigos e uma vaga comprada. A vaga só
+      // complementa as ferramentas expressamente concedidas ao próprio perfil.
+      if (this.clock().getTime() >= scoped.nextChangeAt.getTime())
+        throw new LearningIdentityUnavailableError()
+      boundaries.push(scoped.nextChangeAt.getTime())
+      for (const ref of scoped.access.communities) {
+        if (!communities.includes(ref)) communities.push(ref)
+        const end = scoped.coverage[ref]
+        const current = coverage[ref]
+        if (
+          end !== undefined &&
+          (current === undefined || (current !== null && (end === null || end > current)))
+        )
+          coverage[ref] = end
+      }
     }
     return {
       access,
