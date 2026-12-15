@@ -103,3 +103,19 @@ test('em outro aparelho uma ideia guardada na conta não ganha um projeto local 
       .created,
   ).toBe(false)
 })
+
+test('se outra aba guardar a ideia durante a consulta, a abertura preserva o projeto dela', async () => {
+  const namespace = crypto.randomUUID()
+  const result = await openCenaProjectFromPensaStory(story, {
+    boardId,
+    namespace,
+    existsInCloud: async () => {
+      await openCenaProjectFromPensaStory({ ...story, titulo: 'Outra aba' }, { boardId, namespace })
+      return false
+    },
+  })
+  expect(result.created).toBe(false)
+  expect((await loadProjectById(result.id, getProjectStorageScope(namespace)))?.name).toBe(
+    'Outra aba',
+  )
+})
