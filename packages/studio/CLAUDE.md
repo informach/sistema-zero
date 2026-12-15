@@ -33,8 +33,10 @@
 - **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
   não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
 - Catraca do motor (`cena-viva/__tests__/runtime.test.ts`): 66.947 antes da proposta, 65.550
-  depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**, 68.461 com a conferência do canvas (casa de origem
-  tracejada); teto de 67.800 para **69.250** (+1,5%, decisão dela: "subir com medição").
+  depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**, 68.461 com a conferência
+  do canvas (casa de origem tracejada) e 69.047 depois da mudança do `runtimeStage.ts` que veio da
+  staging no mesmo dia (sobram 203: a próxima melhoria no palco precisa de nova medição); teto de
+  67.800 para **69.250** (+1,5%, decisão dela: "subir com medição").
 - **O guia da Faísca** (L4, F6): `CENA_VIVA_FAISCA_HINT` (`window.__szCenaVivaJeito = "faisca"`,
   `stageHint.ts`) entra na prévia com `features.faisca` num projeto da Cena Viva (o Explorador
   tem a dele; o player e o site exportado, nenhuma). O motor grava as linhas (`TRACE`) e o palco
