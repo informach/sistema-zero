@@ -167,7 +167,7 @@ function StudioCoreBody({
   previewOriginAdapter,
   previewShellUrl,
   requireIsolatedPreview = false,
-  projectMuted = false,
+  projectMuted,
   features,
   allowedModes,
   initialMode,
@@ -457,6 +457,10 @@ function StudioCoreBody({
   )
   const hasProject = useProjectStore((s) => Boolean(s.project))
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
+  // O som do jogo: o host que passa `projectMuted` manda (a sala ao vivo, a aula); sem ele, vale o
+  // botão de som da barra (F10 da proposta do canvas da Faísca, `uiStore.soundOff`).
+  const soundOff = useUIStore((s) => s.soundOff)
+  const effectiveMuted = projectMuted ?? soundOff
   const loadSettings = useSettingsStore((s) => s.load)
   const settingsTheme = useSettingsStore((s) => s.theme)
   const effectiveTheme = theme ?? settingsTheme
@@ -760,7 +764,8 @@ function StudioCoreBody({
                                             shellUrl:
                                               previewShellUrl ?? hostPreviewShellUrl ?? undefined,
                                             requireIsolatedPreview,
-                                            muted: projectMuted,
+                                            muted: effectiveMuted,
+                                            soundControl: projectMuted === undefined,
                                             writerEpoch,
                                             [PRIVATE_REGIONAL_PROJECT]: regionalScope,
                                           }}

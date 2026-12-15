@@ -16,7 +16,7 @@
  */
 export const cenaView3DSource = `
   var W = 1180, H = 600;
-  var VIEW = { kind: '3d', addLabel: 'Trazer do Molda', addAction: 'trazer-molda', scenes: false };
+  var VIEW = { kind: '3d' };
   var V = { renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, cancelRecovery: null, sceneKey: '', lightKey: '' };
   var warned = {};
   function warn(message) { try { console.warn('[Cena Viva] ' + message); } catch (e) { /* sem console */ } }

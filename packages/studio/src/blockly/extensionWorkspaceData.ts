@@ -21,11 +21,17 @@ export function setExtensionWorkspaceData(
   workspace: Blockly.Workspace,
   key: string,
   value: unknown,
+  options: { undoable?: boolean } = {},
 ): void {
+  const before = extensionWorkspaceData(workspace, key)
   storeExtensionWorkspaceData(workspace, key, value)
   if (Blockly.Events.isEnabled())
     Blockly.Events.fire(
-      new ExtensionDataChange(workspace, key) as unknown as Blockly.Events.Abstract,
+      new ExtensionDataChange(
+        workspace,
+        key,
+        options.undoable ? { before, after: value } : undefined,
+      ) as unknown as Blockly.Events.Abstract,
     )
 }
 
@@ -34,13 +40,31 @@ class ExtensionDataChange extends Blockly.Events.Abstract {
   override type = EXTENSION_DATA_CHANGE_EVENT
   override isBlank = false
   key: string
+  private readonly swap?: { before: unknown; after: unknown }
 
-  constructor(workspace: Blockly.Workspace, key: string) {
+  constructor(
+    workspace: Blockly.Workspace,
+    key: string,
+    swap?: { before: unknown; after: unknown },
+  ) {
     super()
     this.workspaceId = workspace.id
     this.key = key
+    this.swap = swap
     // Fora do desfazer do Blockly: o palco não é bloco, e o desfazer da criança é dos blocos.
-    this.recordUndo = false
+    // A exceção (`undoable`) é a arrumação que anda junto com blocos no mesmo gesto (tirar um
+    // personagem com os programas dele): o Desfazer volta os blocos E o palco, no mesmo grupo.
+    this.recordUndo = swap !== undefined && this.recordUndo
+  }
+
+  override run(forward: boolean): void {
+    const workspace = this.getEventWorkspace_()
+    if (!this.swap) return
+    storeExtensionWorkspaceData(workspace, this.key, forward ? this.swap.after : this.swap.before)
+    // O Estúdio regera a IR e salva (o aviso em si não entra no desfazer).
+    Blockly.Events.fire(
+      new ExtensionDataChange(workspace, this.key) as unknown as Blockly.Events.Abstract,
+    )
   }
 }
 

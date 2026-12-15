@@ -1,7 +1,8 @@
-import { type JSX, type ReactNode, useEffect, useRef, useState } from 'react'
+import { type JSX, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
 import type { ImperativePanelGroupHandle } from 'react-resizable-panels'
 import { useShallow } from 'zustand/react/shallow'
 import { cn, IconColumns, IconMaximize, IconMinimize, IconPlay, IconRefresh, IconStop } from '#ui'
+import { javaScriptProject } from '../../core/editableProject'
 import { useFullscreen } from '../../hooks/useFullscreen'
 import { useMeasuredWidth } from '../../hooks/useMeasuredWidth'
 import { useHighlightStoreApi } from '../../state/highlightStore'
@@ -17,6 +18,25 @@ import { InventorPartes } from './InventorPartes'
 import { ProStageState, type ProStageSubject } from './ProStageState'
 import { stagePillFor } from './stagePill'
 import { UmaMudancaUmTeste } from './UmaMudancaUmTeste'
+
+/**
+ * O painel de arrumar a Cena Viva (L2 da proposta do canvas da Faísca), sob demanda: fora do
+ * pacote de abertura e só para projetos com a extensão.
+ */
+const CenaArrumacao = lazy(() =>
+  import('../../official-extensions/cena-viva/CenaArrumacao').then((m) => ({
+    default: m.CenaArrumacao,
+  })),
+)
+
+/**
+ * A proporção do palco da Cena Viva (a área do jogo) e a altura da barra de botões embaixo: a mesma
+ * do motor (`runtimeStage.ts`; o teste do painel confere, sem importar o motor no pacote).
+ */
+const CENA_STAGE_RATIO = 600 / 1180
+export const CENA_STAGE_BAR_PX = 100
+/** O painel de arrumar nunca fica menor que isto: o palco encolhe antes. */
+const CENA_PANEL_MIN_PX = 140
 
 /** Abaixo desta largura do PRÓPRIO palco, os botões do cabeçalho ficam só no ícone. */
 const STAGE_HEAD_COMPACT_MAX_PX = 520
@@ -71,6 +91,14 @@ export function ClassicStage({
   const fullscreen = useFullscreen(card)
   const compact = phone || (width > 0 && width < STAGE_HEAD_COMPACT_MAX_PX)
   const stageLarge = useUIStore((s) => s.stageLarge)
+  // A Cena Viva: o palco ocupa a largura toda na proporção dele (sem faixas) e a arrumação mora
+  // embaixo, no Estúdio. Só no jogo em JavaScript (a extensão não existe no Python).
+  const cena = useProjectStore(
+    (s) =>
+      subject === 'game' &&
+      (javaScriptProject(s.project)?.installedExtensions.some((ext) => ext.id === 'cena-viva') ??
+        false),
+  )
   const { state, canRun, canStop } = useProRun(
     useShallow((s) => ({
       state: s.state,
@@ -128,7 +156,14 @@ export function ClassicStage({
           <InventorPartes />
         </>
       ) : null}
-      <div className="relative min-h-0 flex-1">
+      <div
+        className={cn('relative min-h-0', cena ? 'sz-cena-palco' : 'flex-1')}
+        style={
+          cena && width > 0
+            ? { height: Math.round(width * CENA_STAGE_RATIO) + CENA_STAGE_BAR_PX }
+            : undefined
+        }
+      >
         {children}
         {state &&
         ((cards === 'all' && state.phase === 'idle') ||
@@ -146,6 +181,13 @@ export function ClassicStage({
           </div>
         ) : null}
       </div>
+      {cena ? (
+        <div className="sz-cena-arrumacao-slot" style={{ minHeight: CENA_PANEL_MIN_PX }}>
+          <Suspense fallback={null}>
+            <CenaArrumacao />
+          </Suspense>
+        </div>
+      ) : null}
       {phone ? (
         <div className="flex shrink-0 items-center justify-center gap-2 border-t border-sz-border bg-sz-panel p-2">
           <button

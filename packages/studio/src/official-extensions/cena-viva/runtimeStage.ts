@@ -3,22 +3,26 @@ import { CENA_MAX_STARS } from './stateVocabulary'
 
 /**
  * A casca dos dois palcos da Cena Viva (pranchas P1 e P2): tudo o que não é desenho. A barra de
- * cima com Rodar e Parar grandes e o placar de três estrelas; embaixo, a fileira de personagens
- * (o escolhido com a borda amarela, que é o que nasce nos "Quando") com o + que traz arte do
- * Pinta (2D) ou do Molda (3D), e a fileira de cenas. Parado, a criança arrasta um personagem para
- * a casa onde ele começa. Também o som, as falas gravadas e o palco que se apresenta ao motor da
- * linguagem com `SZCenaViva.usarPalco`.
+ * cima com Rodar e Parar grandes e o placar de três estrelas, e o palco. Parado, a criança arrasta
+ * um personagem para a casa onde ele começa. Também o som, as falas gravadas e o palco que se
+ * apresenta ao motor da linguagem com `SZCenaViva.usarPalco`.
+ *
+ * A fileira de personagens e de cenas, o + e o cartão do escolhido moram no ESTÚDIO desde o L2 da
+ * proposta do canvas da Faísca (15/12/2026, `cena-viva/CenaArrumacao.tsx`, embaixo da prévia): são
+ * edição do projeto, não jogo. Por isso o player e o site exportado não têm mais botões mortos.
+ * A barra tem altura fixa (`CENA_STAGE_BAR_PX`): o Estúdio dá ao documento a altura do palco
+ * (1180 × 600) mais a barra, e o palco ocupa a largura toda, sem faixas escuras.
  *
  * O desenho é de uma VISTA, injetada no marcador `__SZ_CENA_VIEW__` dentro do mesmo fecho
  * (`runtimeView2D.ts` com o canvas do Jogo 2D, `runtimeView3D.ts` com o three). A vista define:
- * - `VIEW` (`kind`, `title`, `addLabel`, `addAction`);
+ * - `VIEW` (`kind`);
  * - `viewBuild(box)`, que devolve o elemento que recebe o toque;
  * - `viewDraw(t)` (a cada quadro), `viewActorAt(e)` e `viewCellAt(e)` (pelo ponto do toque);
  * - `viewCelebrate()` e `viewDispose()`.
  * Ela lê `P` (o estado), `actorCell(a, t)` (a casa de cada um, fracionária durante o passo, e a
  * altura do pulo) e `P.drag` (quem a criança está arrastando e onde está o dedo).
  *
- * Os pedidos ao Estúdio (a casa nova, o escolhido, a cena do começo, trazer arte) saem pelo aviso
+ * Os pedidos ao Estúdio (a casa nova, o escolhido, Rodar e Parar) saem pelo aviso
  * `__szCenaVivaReport` da prévia; fora do Estúdio (player, site exportado) ele não existe e o
  * palco só joga.
  *
@@ -37,11 +41,17 @@ import { CENA_MAX_STARS } from './stateVocabulary'
  */
 export const CENA_VIEW_MARKER = '/*__SZ_CENA_VIEW__*/'
 
+/**
+ * A altura da barra do palco (Rodar, Parar, placar), em px: a mesma do `BAR` do texto abaixo. O
+ * Estúdio soma a altura do palco (largura × 600 / 1180) a ela para o documento não sobrar.
+ */
+export const CENA_STAGE_BAR_PX = 100
+
 export const cenaStageShellSource = `
 (function () {
   var CV = window.SZCenaViva, G = window.SZGame2D;
   if (!CV || !G || CV.__palco) return;
-  var COLS = 6, ROWS = 4;
+  var COLS = 6, ROWS = 4, BAR = 100;
   var READY = /*__SZ_CENA_READY_ART__*/ {};
   var READY2 = /*__SZ_CENA_READY_ART_2__*/ {};
   var FACES = /*__SZ_CENA_FACES__*/ {};
@@ -105,8 +115,7 @@ export const cenaStageShellSource = `
   var STOP_SVG = svg('<rect x="10" y="10" width="28" height="28" rx="5" fill="#fff"/>', 34);
   var BACK_SVG = svg('<path d="M15 13a15 15 0 1 1-4 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M9 5v10h10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>', 34);
   var LOOP_SVG = svg('<path d="M10 20a14 14 0 0 1 24-8l4 4M38 28a14 14 0 0 1-24 8l-4-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M38 8v8h-8M10 40v-8h8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>', 22);
-  var PLUS_SVG = svg('<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5"/>', 34, '0 0 24 24');
-  /** A miniatura de um modelo do Molda na fileira (o modelo não tem imagem pronta). */
+  /** Um modelo do Molda no palco 2D (o modelo não tem imagem pronta). */
   var CUBE_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#9b7bff"/><path d="M24 6l16 9-16 9-16-9z" fill="#c4b0ff"/><path d="M24 24v18l16-9V15z" fill="#6a4fd0"/></svg>');
 
   /** A vista do palco: o desenho (2D ou 3D) no mesmo fecho. */
@@ -126,17 +135,6 @@ export const cenaStageShellSource = `
     if (name) el('span', '', box).textContent = name;
     return b;
   }
-  function thumb(parent, src, label, selected) {
-    var t = el('button', 'width:76px;height:76px;border-radius:16px;background:#1b2540;display:flex;align-items:center;justify-content:center;border:3px solid ' + (selected ? '#ffc02e' : 'transparent') + ';padding:6px;cursor:pointer;touch-action:manipulation', parent);
-    t.type = 'button';
-    t.setAttribute('aria-label', label);
-    t.setAttribute('aria-pressed', selected ? 'true' : 'false');
-    var im = el('img', 'max-width:60px;max-height:60px;object-fit:contain;pointer-events:none', t);
-    im.alt = '';
-    if (src) im.src = src;
-    return t;
-  }
-
   function mount(info) {
     if (!P) build();
     if (P.pausedAt !== null && typeof G.resumeGame === 'function') G.resumeGame();
@@ -160,7 +158,6 @@ export const cenaStageShellSource = `
     if (info.condition) showCondition(info.condition.id, info.condition.resultado);
     if (info.notice) showNotice(info.notice);
     if (info.signal) showSignal(info.signal);
-    renderStrip();
     return 0;
   }
 
@@ -170,7 +167,7 @@ export const cenaStageShellSource = `
     document.body.style.cssText = 'margin:0;background:#121a30;font-family:' + FONT + ';height:100vh;overflow:hidden';
     var root = el('div', 'display:flex;flex-direction:column;height:100vh;background:#121a30', document.body);
     root.setAttribute('data-sz-cena-viva', VIEW.kind);
-    var bar = el('div', 'display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px', root);
+    var bar = el('div', 'display:flex;align-items:center;justify-content:space-between;height:' + BAR + 'px;box-sizing:border-box;padding:0 20px;gap:12px;flex:none', root);
     var buttons = el('div', 'display:flex;gap:14px;align-items:center', bar);
     bigButton(buttons, 'Rodar', '#0b7a3e', '#075a2d', FLAG_SVG, function () {
       P.parado = false;
@@ -211,13 +208,12 @@ export const cenaStageShellSource = `
     P.surface = viewBuild(stageBox);
     if (ex) {
       // "Repetindo: vez N de M" (prancha P6): a volta do Repetir que está rodando.
-      P.loop = el('div', 'display:none;align-items:center;gap:12px;padding:12px 20px 0;color:#cbd4e8;font-weight:800;font-size:17px', root);
+      P.loop = el('div', 'display:none;position:absolute;left:12px;bottom:12px;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:14px;background:rgba(13,20,38,.88);color:#cbd4e8;font-weight:800;font-size:17px', stageBox);
       P.loop.setAttribute('data-sz-cena-repetindo', '');
       var mark = el('span', 'width:34px;height:34px;border-radius:10px;background:#e0701a;display:flex;align-items:center;justify-content:center', P.loop);
       mark.innerHTML = LOOP_SVG;
       P.loopText = el('span', '', P.loop);
     }
-    P.strip = el('div', 'display:flex;gap:12px;align-items:center;padding:12px 18px;flex-wrap:wrap', root);
     P.surface.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
@@ -355,48 +351,6 @@ export const cenaStageShellSource = `
     return 0;
   }
 
-  /** As cenas da fileira: as prontas e as que o programa usa. */
-  function stripScenes() {
-    var list = ['pronta:praia', 'pronta:floresta', 'pronta:noite'];
-    function add(name) { if (isName(name) && list.indexOf(name) < 0 && imageUrl(name)) list.push(name); }
-    add(P.info && P.info.inicio);
-    add(P.scene);
-    ((P.info && P.info.cenas) || []).forEach(add);
-    return list;
-  }
-
-  function renderStrip() {
-    P.strip.innerHTML = '';
-    P.order.forEach(function (name) {
-      var t = thumb(P.strip, thumbUrl(name), name.replace('pronta:', ''), name === P.escolhido);
-      t.addEventListener('click', function () {
-        // Arrumar o palco é com ele parado: durante o jogo, a fileira não troca o escolhido (trocar
-        // grava no projeto e recarregaria a partida).
-        if (!P.parado || P.escolhido === name) return;
-        P.escolhido = name;
-        report({ acao: 'escolhido', quem: name });
-        renderStrip();
-      });
-    });
-    var add = el('button', 'width:76px;height:76px;border-radius:16px;border:3px dashed #74829f;background:transparent;color:#cbd4e8;display:flex;align-items:center;justify-content:center;cursor:pointer', P.strip);
-    add.type = 'button';
-    add.setAttribute('aria-label', VIEW.addLabel);
-    add.innerHTML = PLUS_SVG;
-    add.addEventListener('click', function () { report({ acao: VIEW.addAction }); });
-    // A fileira de cenas é do palco 2D (a prancha P2 da mesa 3D não a tem).
-    if (!VIEW.scenes) return;
-    el('span', 'flex:1 1 auto', P.strip);
-    stripScenes().forEach(function (name) {
-      var t = thumb(P.strip, imageUrl(name), 'cena ' + name.replace('pronta:', ''), name === (P.info && P.info.inicio));
-      t.addEventListener('click', function () {
-        if (P.info) P.info.inicio = name;
-        P.scene = name;
-        report({ acao: 'inicio', cena: name });
-        renderStrip();
-      });
-    });
-  }
-
   // ---------------------------------------------------------------- toque e arrastar
   function onPointerDown(e) {
     var name = viewActorAt(e), a = name ? P.actors[name] : null;
@@ -425,7 +379,6 @@ export const cenaStageShellSource = `
     P.escolhido = a.quem;
     report({ acao: 'casa', quem: a.quem, coluna: col, linha: row });
     report({ acao: 'escolhido', quem: a.quem });
-    renderStrip();
   }
 
   // ---------------------------------------------------------------- som

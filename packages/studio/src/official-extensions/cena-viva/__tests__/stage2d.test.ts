@@ -5,8 +5,8 @@ import { cenaVivaRuntime } from '../runtime'
 
 /**
  * O palco 2D da Cena Viva (prancha P1) com o motor INTEIRO da prévia (Jogo 2D + linguagem +
- * palco), no happy-dom. Aqui vale a parte de interface: a barra, o placar, as fileiras e os
- * pedidos ao Estúdio. O desenho no canvas (o happy-dom não tem) é conferido em navegador.
+ * palco), no happy-dom. Aqui vale a parte de interface: a barra, o placar e os pedidos ao
+ * Estúdio (a fileira e o + moram no Estúdio desde 15/12/2026). O desenho no canvas (o happy-dom não tem) é conferido em navegador.
  */
 interface CenaApi {
   runProject(fn: () => void): void
@@ -77,36 +77,20 @@ describe('palco 2D da Cena Viva', () => {
     expect(byLabel('Placar: 1 de 3 estrelas')).not.toBeNull()
   })
 
-  test('a fileira mostra quem está em cena (o escolhido marcado), o + e as cenas', () => {
+  test('a fileira, o + e as cenas moram no Estúdio: o palco do jogo não tem botões de arrumar', () => {
     boot()
-    const cat = byLabel('gato')
-    const fish = byLabel('peixe')
-    expect(cat?.getAttribute('aria-pressed')).toBe('false')
-    expect(fish?.getAttribute('aria-pressed')).toBe('true')
-    expect(byLabel('Trazer do Pinta')).not.toBeNull()
-    // As três cenas prontas (a floresta também é a que o programa usa), com a do começo marcada.
-    expect(byLabel('cena praia')?.getAttribute('aria-pressed')).toBe('true')
-    expect(byLabel('cena floresta')).not.toBeNull()
-    expect(byLabel('cena noite')).not.toBeNull()
+    expect(byLabel('gato')).toBeNull()
+    expect(byLabel('Trazer do Pinta')).toBeNull()
+    expect(byLabel('cena praia')).toBeNull()
+    // A barra tem a altura fixa que o Estúdio soma ao palco (sem faixas escuras).
+    const bar = byLabel('Rodar')?.closest('div[style*="height"]') as HTMLElement | null
+    expect(bar?.style.height).toBe('100px')
   })
 
-  test('tocar na fileira faz os pedidos ao Estúdio', () => {
+  test('o Parar avisa o Estúdio', () => {
     boot()
-    // Com o jogo rodando, a fileira não troca o escolhido (arrumar é com o palco parado).
-    byLabel('gato')?.click()
-    expect(reports).toEqual([])
     byLabel('Parar')?.click()
-    byLabel('gato')?.click()
-    byLabel('Trazer do Pinta')?.click()
-    byLabel('cena noite')?.click()
-    expect(reports).toEqual([
-      { acao: 'parar' },
-      { acao: 'escolhido', quem: 'pronta:gato' },
-      { acao: 'trazer' },
-      { acao: 'inicio', cena: 'pronta:noite' },
-    ])
-    expect(byLabel('gato')?.getAttribute('aria-pressed')).toBe('true')
-    expect(byLabel('cena noite')?.getAttribute('aria-pressed')).toBe('true')
+    expect(reports).toEqual([{ acao: 'parar' }])
   })
 
   test('o documento que nasceu de arrumar o palco abre parado; o Rodar roda', async () => {

@@ -1,5 +1,42 @@
 # @sistemazero/studio
 
+## O palco da Cena Viva arrumado no Estúdio (proposta do canvas da Faísca, L1 e L2, 15/12/2026)
+
+- **A arrumação saiu do jogo.** A fileira de personagens, o + e as cenas não moram mais no
+  documento do iframe (`runtimeStage.ts` não tem `renderStrip`; `VIEW` é só `{kind}`), então o
+  player e o site exportado também não têm botões de arrumar. No jogo ficam Rodar, Parar, Começo,
+  placar, palco e arrastar, numa barra de altura fixa (`CENA_STAGE_BAR_PX`, 100 px).
+- **O painel** `cena-viva/CenaArrumacao.tsx` (sob demanda, no `ClassicStage`, só num jogo em
+  JavaScript com a extensão): fileiras "Personagens" e "Cenários" (só no 2D), o + com a bandeja dos
+  prontos que não estão em cena e depois "Desenhar no Pinta" / "Trazer do Molda", e o cartão do
+  escolhido (Ouvir, "Tirar da cena"). Faísca: figura e voz, sem palavras nas miniaturas;
+  Explorador: a palavra embaixo da figura. Quem só assiste vê, sem pôr nem tirar. O palco ocupa a
+  largura toda na proporção 1180×600 + a barra; o painel rola (base 0, mínimo 140 px) e nunca
+  aperta o palco.
+- **Escreve só por filas** que o `BlocklyPanel` consome com as cercas de sempre (projeto aberto,
+  blocos carregados): `uiStore.cenaStageRequests` (escolhido, cenário do começo: os mesmos pedidos
+  do palco), `uiStore.cenaArrumacao` (`colocar`/`tirar`, `readCenaArrumacaoRequest`, NUNCA aceitos
+  de mensagem do iframe: o `inputBridge` só deixa passar casa, escolhido, início, rodar e parar) e
+  `uiStore.cenaVerBlocos` ("Ver os blocos": `showCenaActorBlocks` rola e põe `sz-cv-ver` por 2 s).
+- **Tirar tudo, com Desfazer** (`applyCenaArrumacaoToWorkspace`): os chapéus cujo QUEM é o
+  personagem e o palco mudam num grupo de eventos só. Para o palco entrar no desfazer,
+  `setExtensionWorkspaceData(…, {undoable: true})` grava um `ExtensionDataChange` com o antes e o
+  depois (o `run` do desfazer reemite uma mudança SEM desfazer, para o Estúdio regerar).
+  Personagem citado em EM/ATÉ de outro programa (`cenaActorUsage(...).citado`) não sai: o
+  `settleCenaStageData` o traria de volta como `auto`; o cartão oferece só "Ver os blocos".
+- **Parado** (F2): o Parar e o Começo do palco mandam `{acao: 'parar'}`; a prévia guarda
+  `cenaHeld` e publica `ProRunState.held` (pílula "Parado", botão "Rodar", sem o cartão por cima).
+  Arrumar, pelo palco ou pelo painel (a prévia escuta as filas), também segura o jogo.
+- **Controles do Blockly** (A6): na Faísca e no Explorador, zoom e lixeira num cartão
+  (`DockCard`, `.sz-dock-card`); a Faísca sem o botão de centralizar. **Tocar para pôr** (F5):
+  `revealBox` rola o mínimo, fora do cartão, e numa pilha mais alta que a tela mostra o fim dela.
+- **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
+  não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
+- Catraca do motor: medido 65.550 depois do L2 (era 66.947; teto segue 67.800).
+- Testes: `cena-viva/__tests__/arrumacao.test.ts` (pôr, tirar, Desfazer dos blocos e do palco,
+  citado), `cena-viva/CenaArrumacao.test.tsx`, `stageRequests.test.ts`, `stage2d.test.ts`,
+  `blockly/__tests__/tapToAdd.test.ts` e o "Parado" de `PreviewIframe.test.tsx`.
+
 ## A ponte do Pensa Faísca: "Minha ideia" (15/12/2026)
 
 - `official-extensions/cena-viva/pensaStory.ts`: a história do quadro (`PensaFaiscaStory`, só ids)

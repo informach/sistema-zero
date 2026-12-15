@@ -184,8 +184,9 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
     }, _szReportOrigin);
   };
   // Cena Viva: o palco pede ao Estúdio o que é do projeto (a casa onde um personagem começa, o
-  // escolhido da fileira, a cena do começo, trazer arte do Pinta ou do Molda). Só nomes de ator ou de
-  // cena e números de casa atravessam; o Estúdio confere de novo e aplica.
+  // escolhido, a cena do começo) e avisa Rodar e Parar. Só nomes de ator ou de cena e números de
+  // casa atravessam; o Estúdio confere de novo e aplica. Trazer arte do Pinta ou do Molda é do
+  // painel do Estúdio (desde 15/12/2026): o documento do jogo não abre janelas.
   var _szCenaName = /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/;
   window.__szCenaVivaReport = function (info) {
     if (!_szReportOrigin || !info || Date.now() - _szLastTrustedInput > 1500) return;
@@ -199,7 +200,7 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
     } else if (acao === 'inicio') {
       if (!_szCenaName.test(String(info.cena))) return;
       out.cena = info.cena;
-    } else if (acao !== 'trazer' && acao !== 'trazer-molda' && acao !== 'rodar' && acao !== 'parar') return;
+    } else if (acao !== 'rodar' && acao !== 'parar') return;
     window.parent.postMessage(out, _szReportOrigin);
   };
   // Cena Viva no jeito do Explorador: as linhas do script.js que rodam agora (o Estúdio acende o

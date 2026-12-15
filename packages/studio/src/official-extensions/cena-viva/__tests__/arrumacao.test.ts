@@ -1,0 +1,179 @@
+import { beforeAll, describe, expect, test } from 'bun:test'
+import * as Blockly from 'blockly/core'
+import { registerExtensionBlocks } from '../../../blockly/blocks'
+import {
+  extensionWorkspaceData,
+  setExtensionWorkspaceData,
+} from '../../../blockly/extensionWorkspaceData'
+import { ensureBlocklyInitialized } from '../../../blockly/setup'
+import { CENA_STAGE_DATA_KEY } from '../areas'
+import { cenaActorUsage, cenaStageOf } from '../arrumacao'
+import { cenaVivaBlocks } from '../blocks'
+import { CENA_MAX_CAST, firstFreeCenaCell } from '../stage'
+import { placeCenaActor, readCenaArrumacaoRequest, removeCenaActor } from '../stageRequests'
+import { applyCenaArrumacaoToWorkspace, cenaActorStacks } from '../stageWorkspace'
+
+beforeAll(() => {
+  ensureBlocklyInitialized()
+  registerExtensionBlocks(cenaVivaBlocks)
+})
+
+/** Os eventos do Blockly headless chegam na tarefa seguinte. */
+const tick = () => new Promise((resolve) => setTimeout(resolve, 0))
+
+const STAGE = {
+  palco: '2d',
+  inicio: 'pronta:praia',
+  casas: [
+    { quem: 'pronta:gato', coluna: 2, linha: 3 },
+    { quem: 'pronta:peixe', coluna: 3, linha: 3, auto: true },
+  ],
+  escolhido: 'pronta:gato',
+}
+
+describe('pôr e tirar personagem (painel do Estúdio)', () => {
+  test('o pedido só aceita colocar/tirar com um nome válido', () => {
+    expect(readCenaArrumacaoRequest({ acao: 'colocar', quem: 'pronta:sapo' })).toEqual({
+      acao: 'colocar',
+      quem: 'pronta:sapo',
+    })
+    expect(readCenaArrumacaoRequest({ acao: 'tirar', quem: 'pronta:gato' })?.acao).toBe('tirar')
+    expect(readCenaArrumacaoRequest({ acao: 'casa', quem: 'pronta:gato' })).toBeNull()
+    expect(readCenaArrumacaoRequest({ acao: 'colocar', quem: '<b>' })).toBeNull()
+    expect(readCenaArrumacaoRequest(null)).toBeNull()
+  })
+
+  test('colocar: casa livre, vira o escolhido; quem entrou sozinho vira escolha da criança', () => {
+    const placed = placeCenaActor(STAGE, 'pronta:sapo')
+    expect(placed.escolhido).toBe('pronta:sapo')
+    const sapo = placed.casas.find((m) => m.quem === 'pronta:sapo')
+    expect(sapo).toBeDefined()
+    expect(sapo?.auto).toBeUndefined()
+    const taken = STAGE.casas.map((m) => `${m.coluna},${m.linha}`)
+    expect(taken).not.toContain(`${sapo?.coluna},${sapo?.linha}`)
+    const peixe = placeCenaActor(STAGE, 'pronta:peixe')
+    expect(peixe.casas.find((m) => m.quem === 'pronta:peixe')).toEqual({
+      quem: 'pronta:peixe',
+      coluna: 3,
+      linha: 3,
+    })
+    expect(peixe.escolhido).toBe('pronta:peixe')
+  })
+
+  test('colocar com o palco cheio não muda nada', () => {
+    const casas: { quem: string; coluna: number; linha: number }[] = []
+    for (let i = 0; i < CENA_MAX_CAST; i++) {
+      const cell = firstFreeCenaCell(casas)
+      if (!cell) break
+      casas.push({ quem: `boneco-${i}`, coluna: cell[0], linha: cell[1] })
+    }
+    const full = { ...STAGE, casas }
+    expect(placeCenaActor(full, 'pronta:sapo').casas).toHaveLength(casas.length)
+  })
+
+  test('tirar: sai de cena, e o escolhido passa ao primeiro que ficou', () => {
+    const removed = removeCenaActor(STAGE, 'pronta:gato')
+    expect(removed.casas.map((m) => m.quem)).toEqual(['pronta:peixe'])
+    expect(removed.escolhido).toBe('pronta:peixe')
+    const alone = removeCenaActor(removed, 'pronta:peixe')
+    expect(alone.casas).toEqual([])
+    expect(alone.escolhido).toBeUndefined()
+  })
+
+  test('no workspace: tirar apaga os programas dele e o palco; um Desfazer volta tudo', async () => {
+    const workspace = new Blockly.Workspace()
+    try {
+      Blockly.serialization.workspaces.load(
+        {
+          blocks: {
+            languageVersion: 0,
+            blocks: [
+              { type: 'sz_frame_cv_comecar', fields: { QUEM: 'pronta:gato' } },
+              { type: 'sz_frame_cv_tocar', fields: { QUEM: 'pronta:gato' }, y: 200 },
+              { type: 'sz_frame_cv_comecar', fields: { QUEM: 'pronta:peixe' }, y: 400 },
+            ],
+          },
+        },
+        workspace,
+      )
+      Blockly.Events.disable()
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, STAGE)
+      Blockly.Events.enable()
+      await tick()
+      workspace.clearUndo()
+
+      const saved = Blockly.serialization.workspaces.save(workspace)
+      expect(cenaStageOf(saved)?.escolhido).toBe('pronta:gato')
+      expect(cenaActorUsage(saved, 'pronta:gato')).toEqual({ programas: 2, citado: false })
+      expect(cenaActorStacks(workspace, 'pronta:gato')).toHaveLength(2)
+
+      applyCenaArrumacaoToWorkspace(workspace, { acao: 'tirar', quem: 'pronta:gato' })
+      await tick()
+      expect(workspace.getTopBlocks(false).map((b) => b.getFieldValue('QUEM'))).toEqual([
+        'pronta:peixe',
+      ])
+      expect(
+        (extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY) as typeof STAGE).casas.map(
+          (m) => m.quem,
+        ),
+      ).toEqual(['pronta:peixe'])
+
+      workspace.undo(false)
+      await tick()
+      expect(workspace.getTopBlocks(false)).toHaveLength(3)
+      expect(extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)).toEqual(STAGE)
+
+      workspace.undo(true)
+      await tick()
+      expect(workspace.getTopBlocks(false)).toHaveLength(1)
+    } finally {
+      workspace.dispose()
+    }
+  })
+
+  test('citado noutro programa: o cartão só oferece "Ver os blocos"', () => {
+    const workspace = new Blockly.Workspace()
+    try {
+      Blockly.serialization.workspaces.load(
+        {
+          blocks: {
+            languageVersion: 0,
+            blocks: [
+              {
+                type: 'sz_frame_cv_encostar',
+                fields: { QUEM: 'pronta:peixe', EM: 'pronta:gato' },
+              },
+            ],
+          },
+        },
+        workspace,
+      )
+      const saved = Blockly.serialization.workspaces.save(workspace)
+      expect(cenaActorUsage(saved, 'pronta:gato')).toEqual({ programas: 0, citado: true })
+      expect(cenaActorUsage(saved, 'pronta:peixe')).toEqual({ programas: 1, citado: false })
+      expect(cenaActorStacks(workspace, 'pronta:gato')).toHaveLength(1)
+    } finally {
+      workspace.dispose()
+    }
+  })
+
+  test('colocar no workspace sem palco cria o palco com o personagem; só leitura: nada', async () => {
+    const workspace = new Blockly.Workspace()
+    try {
+      applyCenaArrumacaoToWorkspace(workspace, { acao: 'colocar', quem: 'pronta:sapo' })
+      await tick()
+      const data = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY) as typeof STAGE
+      expect(data.escolhido).toBe('pronta:sapo')
+      expect(data.casas.map((m) => m.quem)).toEqual(['pronta:sapo'])
+    } finally {
+      workspace.dispose()
+    }
+    const readOnly = new Blockly.Workspace(new Blockly.Options({ readOnly: true }))
+    try {
+      applyCenaArrumacaoToWorkspace(readOnly, { acao: 'colocar', quem: 'pronta:sapo' })
+      expect(extensionWorkspaceData(readOnly, CENA_STAGE_DATA_KEY)).toBeUndefined()
+    } finally {
+      readOnly.dispose()
+    }
+  })
+})

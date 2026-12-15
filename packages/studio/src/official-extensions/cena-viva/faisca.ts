@@ -171,6 +171,9 @@ export function cenaDrawerCss(): string {
     `${ex} .blocklyToolboxSelected.sz-cv-gaveta .blocklyTreeRowContentContainer::before{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #0f1a33,inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
     // O bloco que a Cena Viva roda agora (L8, prancha P6): o contorno amarelo aceso.
     `${ex} .sz-cv-aceso>.blocklyPath{stroke:#ffe27a!important;stroke-width:4px!important;filter:drop-shadow(0 0 6px rgb(255 192 46 / 0.9))}`,
+    // "Ver os blocos" (L2, cartão do escolhido): os programas do personagem brilham por 2 s.
+    `:is(${scope},${ex}) .sz-cv-ver>.blocklyPath{stroke:#ffc02e!important;stroke-width:5px!important}`,
+    `:is(${scope},${ex}) .sz-cv-ver{filter:drop-shadow(0 0 8px rgb(255 192 46 / 0.95))}`,
     perDrawer,
   ].join('\n')
 }

@@ -33,8 +33,12 @@ describe('a mensagem do palco', () => {
     expect(ok({ type: 'sz:cena-viva', acao: 'rodar' })).toEqual({ acao: 'rodar' })
     expect(ok({ type: 'sz:cena-viva', acao: 'parar' })).toEqual({ acao: 'parar' })
     expect(ok({ type: 'sz:cena-viva', acao: 'apagar-tudo' })).toBeNull()
-    expect(ok({ type: 'outra', acao: 'trazer' })).toBeNull()
-    const noProject = readCenaStageMessage({ type: 'sz:cena-viva', acao: 'trazer', projectId: 7 })
+    expect(ok({ type: 'outra', acao: 'rodar' })).toBeNull()
+    // Trazer arte e a arrumação do painel (pôr e tirar) nunca vêm do documento do jogo.
+    expect(ok({ type: 'sz:cena-viva', acao: 'trazer' })).toBeNull()
+    expect(ok({ type: 'sz:cena-viva', acao: 'colocar', quem: 'pronta:peixe' })).toBeNull()
+    expect(ok({ type: 'sz:cena-viva', acao: 'tirar', quem: 'pronta:gato' })).toBeNull()
+    const noProject = readCenaStageMessage({ type: 'sz:cena-viva', acao: 'rodar', projectId: 7 })
     expect(noProject?.projectId).toBeNull()
   })
 })
@@ -79,7 +83,7 @@ describe('o pedido muda o palco arrumado', () => {
   test('quem não está em cena não muda de casa nem vira o escolhido', () => {
     expect(
       applyCenaStageRequest(stage, { acao: 'casa', quem: 'pronta:lampada', coluna: 5, linha: 3 }),
-    ).toEqual(applyCenaStageRequest(stage, { acao: 'trazer' }))
+    ).toEqual(applyCenaStageRequest(stage, { acao: 'rodar' }))
     expect(
       applyCenaStageRequest(stage, { acao: 'escolhido', quem: 'pronta:lampada' }).escolhido,
     ).toBeUndefined()
@@ -164,15 +168,16 @@ describe('o aviso da prévia (__szCenaVivaReport)', () => {
   test('só depois de um toque REAL, só o que é válido, carimbado com o projeto', () => {
     const host = bridge('https://kids.test')
     // O código do projeto não forja isTrusted: sem um toque real da criança, nada passa.
-    host.report({ acao: 'trazer' })
+    host.report({ acao: 'rodar' })
     host.touch(false)
-    host.report({ acao: 'trazer' })
+    host.report({ acao: 'rodar' })
     expect(host.sent).toEqual([])
     host.touch(true)
     host.report({ acao: 'casa', quem: 'pronta:gato', coluna: 2, linha: 3, extra: 'x' })
     host.report({ acao: 'casa', quem: 'pronta:gato', coluna: 7, linha: 0 })
     host.report({ acao: 'rodar' })
     host.report({ acao: 'parar' })
+    host.report({ acao: 'trazer' })
     host.report({ acao: 'apagar' })
     expect(host.sent).toEqual([
       {
@@ -191,7 +196,7 @@ describe('o aviso da prévia (__szCenaVivaReport)', () => {
   test('sem quem hospede (player, site exportado), o aviso não manda nada', () => {
     const alone = bridge()
     alone.touch(true)
-    alone.report({ acao: 'trazer' })
+    alone.report({ acao: 'rodar' })
     expect(alone.sent).toEqual([])
   })
 })

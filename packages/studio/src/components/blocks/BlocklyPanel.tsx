@@ -85,7 +85,11 @@ import {
   ensureCenaDrawerStyle,
   faiscaToolbox,
 } from '../../official-extensions/cena-viva/faisca'
-import { applyCenaStageRequestToWorkspace } from '../../official-extensions/cena-viva/stageWorkspace'
+import {
+  applyCenaArrumacaoToWorkspace,
+  applyCenaStageRequestToWorkspace,
+  showCenaActorBlocks,
+} from '../../official-extensions/cena-viva/stageWorkspace'
 import { scriptDoTeste } from '../../preview/trialRun'
 import { blockGenerationInput } from '../../state/blockGenerationInput'
 import { getDisplayedSourceMap, primeCanonicalSourceMap } from '../../state/canonicalSourceMap'
@@ -1034,7 +1038,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   useEffect(() => {
     if (!workspace) return
     uiStoreApi.setState({ cenaStageEditorOpen: true })
-    return () => uiStoreApi.setState({ cenaStageEditorOpen: false, cenaStageRequests: [] })
+    return () =>
+      uiStoreApi.setState({ cenaStageEditorOpen: false, cenaStageRequests: [], cenaArrumacao: [] })
   }, [workspace, uiStoreApi])
   useEffect(() => {
     if (!workspace || cenaStageRequests.length === 0) return
@@ -1045,6 +1050,25 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     for (const entry of cenaStageRequests)
       if (entry.projectId === projectId) applyCenaStageRequestToWorkspace(workspace, entry.request)
   }, [workspace, cenaStageRequests, blocksState, blocksHydration, projectStoreApi, uiStoreApi])
+  // A arrumação do painel do Estúdio (pôr e tirar personagem), com as mesmas cercas.
+  const cenaArrumacao = useUIStore((s) => s.cenaArrumacao)
+  useEffect(() => {
+    if (!workspace || cenaArrumacao.length === 0) return
+    if (isApplyingStateRef.current || loadPendingRef.current) return
+    if (blocksState == null && blocksHydration === 'pending') return
+    const projectId = projectStoreApi.getState().project?.id
+    uiStoreApi.setState({ cenaArrumacao: [] })
+    for (const entry of cenaArrumacao)
+      if (entry.projectId === projectId) applyCenaArrumacaoToWorkspace(workspace, entry.request)
+  }, [workspace, cenaArrumacao, blocksState, blocksHydration, projectStoreApi, uiStoreApi])
+  // "Ver os blocos" do cartão do escolhido: rola até os programas do personagem e os destaca.
+  const cenaVerBlocos = useUIStore((s) => s.cenaVerBlocos)
+  useEffect(() => {
+    if (!workspace || !cenaVerBlocos) return
+    uiStoreApi.setState({ cenaVerBlocos: null })
+    if (cenaVerBlocos.projectId !== projectStoreApi.getState().project?.id) return
+    showCenaActorBlocks(workspace, cenaVerBlocos.quem)
+  }, [workspace, cenaVerBlocos, projectStoreApi, uiStoreApi])
 
   // Pilhas executáveis fora das Áreas do projeto são preservadas como rascunho,
   // mas precisam ficar inequivocamente diferentes do código que entra no preview.

@@ -8,7 +8,7 @@
  */
 export const cenaView2DSource = `
   var W = 1180, H = 600, LEFT = 60, TOP = 40, CELL_W = 176, CELL_H = 130;
-  var VIEW = { kind: '2d', addLabel: 'Trazer do Pinta', addAction: 'trazer', scenes: true };
+  var VIEW = { kind: '2d' };
   var V = { canvas: null, ctx: null, particles: [] };
 
   function cellX(col) { return LEFT + CELL_W * col + CELL_W / 2; }

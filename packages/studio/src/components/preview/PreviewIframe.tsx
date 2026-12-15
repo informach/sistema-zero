@@ -463,6 +463,22 @@ export function PreviewIframe(): JSX.Element {
   // Lido pelo ouvinte de mensagens (que não refaz a cada render): o projeto usa a Cena Viva?
   const cenaInstalledRef = useRef(false)
   cenaInstalledRef.current = installedExtensions.some((extension) => extension.id === 'cena-viva')
+  // Arrumar pelo painel do Estúdio (`CenaArrumacao`: pôr, tirar, escolher, trocar o cenário) também
+  // não roda o programa: o documento seguinte abre parado, como ao arrumar no palco.
+  useEffect(
+    () =>
+      ui.subscribe((state, previous) => {
+        if (!cenaInstalledRef.current) return
+        if (
+          state.cenaArrumacao.length > previous.cenaArrumacao.length ||
+          state.cenaStageRequests.length > previous.cenaStageRequests.length
+        ) {
+          cenaHoldRef.current = true
+          setCenaHeld(true)
+        }
+      }),
+    [ui],
+  )
   // O bloco aceso do Explorador: a prévia escreve as linhas que rodam (e as apaga a cada documento).
   const cenaHighlight = useHighlightStoreApi()
 
@@ -1554,14 +1570,6 @@ export function PreviewIframe(): JSX.Element {
           // O Parar do palco: "Parado" no Estúdio, e as edições seguintes abrem paradas.
           cenaHoldRef.current = true
           setCenaHeld(true)
-          return
-        }
-        if (stage.request.acao === 'trazer') {
-          ui.setState({ showAssets: true, assetsTab: 'images', libraryImportPending: 'pinta' })
-          return
-        }
-        if (stage.request.acao === 'trazer-molda') {
-          ui.setState({ showAssets: true, assetsTab: 'models3d', libraryImportPending: 'molda' })
           return
         }
         // Sem o editor de blocos aberto (modo Código), arrumar não grava nada no projeto.

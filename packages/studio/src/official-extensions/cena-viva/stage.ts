@@ -117,6 +117,28 @@ const DEFAULT_CELLS: readonly [number, number][] = [
   [0, 0],
 ]
 
+/**
+ * A primeira casa livre para quem entra (a mesma ordem de quem entra sozinho), ou null com o palco
+ * cheio. Determinística: o mesmo palco dá sempre a mesma casa.
+ */
+export function firstFreeCenaCell(
+  taken: ReadonlySet<string> | readonly { coluna: number; linha: number }[],
+): [number, number] | null {
+  const busy =
+    taken instanceof Set
+      ? (taken as ReadonlySet<string>)
+      : new Set(
+          (taken as readonly { coluna: number; linha: number }[]).map(
+            (m) => `${m.coluna},${m.linha}`,
+          ),
+        )
+  for (const cell of DEFAULT_CELLS) if (!busy.has(cell.join(','))) return [cell[0], cell[1]]
+  for (let linha = 0; linha < CENA_ROWS; linha++)
+    for (let coluna = 0; coluna < CENA_COLUMNS; coluna++)
+      if (!busy.has(`${coluna},${linha}`)) return [coluna, linha]
+  return null
+}
+
 /** Os atores que os blocos citam (quem faz, com quem encosta, até quem vai), em ordem. */
 export function actorsReferenced(
   fieldsInOrder: readonly Readonly<Record<string, string>>[],
@@ -150,16 +172,9 @@ export function resolveCenaStage(data: CenaStageData, referenced: readonly strin
     .slice(0, CENA_MAX_CAST)
     .map((m) => castMember(m.quem, m.coluna, m.linha, m.auto === true))
   const taken = new Set(elenco.map((m) => `${m.coluna},${m.linha}`))
-  const free = (): [number, number] | null => {
-    for (const cell of DEFAULT_CELLS) if (!taken.has(cell.join(','))) return cell
-    for (let linha = 0; linha < CENA_ROWS; linha++)
-      for (let coluna = 0; coluna < CENA_COLUMNS; coluna++)
-        if (!taken.has(`${coluna},${linha}`)) return [coluna, linha]
-    return null
-  }
   for (const quem of referenced) {
     if (elenco.length >= CENA_MAX_CAST || elenco.some((m) => m.quem === quem)) continue
-    const cell = free()
+    const cell = firstFreeCenaCell(taken)
     if (!cell) break
     taken.add(cell.join(','))
     elenco.push(castMember(quem, cell[0], cell[1], true))
