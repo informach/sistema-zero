@@ -536,6 +536,18 @@ export function cenaFieldParts(entry: CenaBlockEntry): readonly (CenaPart & { na
   return entry.parts.filter((part): part is CenaPart & { name: string } => Boolean(part.name))
 }
 
+const ACTOR_FIELDS = new Set(
+  CENA_BLOCKS.flatMap((entry) =>
+    cenaFieldParts(entry)
+      .filter((part) => part.kind === 'actor')
+      .map((part) => part.name),
+  ),
+)
+
+export function isCenaActorField(name: string): boolean {
+  return ACTOR_FIELDS.has(name)
+}
+
 /** Os argumentos de um chapéu além de quem faz (ex.: `EM`, `N`, `CENA`). */
 export function cenaHatArgParts(entry: CenaBlockEntry): readonly (CenaPart & { name: string })[] {
   return cenaFieldParts(entry).filter((part) => part.name !== 'QUEM')

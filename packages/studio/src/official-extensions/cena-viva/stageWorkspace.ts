@@ -4,7 +4,7 @@ import {
   setExtensionWorkspaceData,
 } from '../../blockly/extensionWorkspaceData'
 import { CENA_STAGE_DATA_KEY } from './areas'
-import { isCenaActorField } from './arrumacao'
+import { isCenaActorField } from './catalog'
 import { isCenaHatType } from './faisca'
 import { defaultCenaStageData } from './stage'
 import {

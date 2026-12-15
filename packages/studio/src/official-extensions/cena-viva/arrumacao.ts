@@ -1,5 +1,5 @@
 import { CENA_STAGE_DATA_KEY } from './areas'
-import { CENA_BLOCKS, cenaBlockType, cenaFieldParts } from './catalog'
+import { CENA_HAT_TYPES, isCenaActorField } from './catalog'
 import { type CenaStageData, normalizeCenaStageData } from './stage'
 
 /**
@@ -15,18 +15,7 @@ export function cenaStageOf(blocksState: unknown): CenaStageData | null {
   return raw && typeof raw === 'object' ? normalizeCenaStageData(raw) : null
 }
 
-const HAT_TYPES = new Set(CENA_BLOCKS.filter((entry) => entry.hat).map(cenaBlockType))
-const ACTOR_FIELDS = new Set(
-  CENA_BLOCKS.flatMap((entry) =>
-    cenaFieldParts(entry)
-      .filter((part) => part.kind === 'actor')
-      .map((part) => part.name),
-  ),
-)
-
-export function isCenaActorField(name: string): boolean {
-  return ACTOR_FIELDS.has(name)
-}
+const HAT_TYPES = new Set(CENA_HAT_TYPES)
 
 interface JsonBlock {
   type?: unknown
