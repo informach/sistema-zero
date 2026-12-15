@@ -368,7 +368,7 @@ function Mao({ cor, branca }: { cor: string; branca?: boolean }) {
     <span
       aria-hidden
       className={cn(
-        'hidden size-14 shrink-0 place-items-center self-end rounded-[1.125rem] bg-white lg:grid',
+        'hidden size-14 shrink-0 place-items-center self-end rounded-[1.125rem] bg-white @lg:grid',
         branca
           ? 'shadow-[0_0_0_2px_var(--sz-line),0_4px_0_2px_var(--sz-card-step)]'
           : 'shadow-[0_5px_0_rgb(0_0_0/0.22)]',
@@ -385,45 +385,45 @@ function TrilhaBloco({ track }: { track: LearnerTrackView }) {
   const cor = corDaAreaFaisca(track.areaSlug)
   const feita = track.total > 0 && track.done >= track.total
   return (
-    <li className="flex">
+    <li className="@container flex">
       <Link
         href={`/trilhas/${track.id}`}
         prefetch={false}
         aria-label={`${track.name}. ${etapasFalada(track.done, track.total)}`}
         className={cn(
-          'fx-bloco w-full min-h-[11.625rem] gap-2.5 rounded-3xl p-4 lg:min-h-[12.5rem] lg:flex-row lg:items-center lg:gap-6 lg:rounded-[1.875rem] lg:p-6',
+          'fx-bloco w-full min-h-[11.625rem] gap-2.5 rounded-3xl p-4 @max-[10rem]:px-2.5 @lg:min-h-[12.5rem] @sm:flex-row @sm:items-center @lg:gap-6 @lg:rounded-[1.875rem] @lg:p-6',
           feita &&
-            'bg-white! text-(--sz-ink)! shadow-[0_0_0_3px_#f2c14e,0_6px_0_3px_#e0a526]! lg:shadow-[0_0_0_3px_#f2c14e,0_8px_0_3px_#e0a526]!',
+            'bg-white! text-(--sz-ink)! shadow-[0_0_0_3px_#f2c14e,0_6px_0_3px_#e0a526]! @lg:shadow-[0_0_0_3px_#f2c14e,0_8px_0_3px_#e0a526]!',
         )}
         style={corDoBloco(cor)}
       >
         <span
-          className="fx-peca size-[4.5rem] shrink-0 rounded-[1.25rem] lg:size-32 lg:rounded-[1.875rem]"
+          className="fx-peca size-[4.5rem] shrink-0 rounded-[1.25rem] @lg:size-32 @lg:rounded-[1.875rem]"
           style={
             feita
               ? { background: cor, color: '#fff', boxShadow: '0 6px 0 var(--fx-degrau)' }
               : { color: cor }
           }
         >
-          <span className="lg:hidden">
+          <span className="@lg:hidden">
             <DesenhoDaArea slug={track.areaSlug} tamanho="p" />
           </span>
-          <span className="hidden lg:contents">
+          <span className="hidden @lg:contents">
             <DesenhoDaArea slug={track.areaSlug} tamanho="g" />
           </span>
         </span>
-        <span className="flex min-w-0 flex-1 flex-col gap-2.5 lg:gap-3.5">
-          <span className="sz-display text-[1.4375rem] leading-[1.05] break-words hyphens-auto lg:text-[2.125rem]">
+        <span className="flex min-w-0 flex-1 flex-col gap-2.5 @lg:gap-3.5">
+          <span className="sz-display text-[1.4375rem] leading-[1.05] break-words hyphens-auto @max-[10rem]:text-[1.1875rem] @lg:text-[2.125rem]">
             {track.name}
           </span>
           {feita ? (
-            <span className="mt-auto inline-flex min-h-8 w-fit items-center whitespace-nowrap gap-1.5 rounded-full bg-(--sz-yellow) pr-3 pl-2 font-black text-[#3d2a00] text-[0.9375rem] lg:mt-0 lg:min-h-10 lg:gap-2 lg:pr-4 lg:pl-2.5 lg:text-[1.1875rem]">
-              <Star className="size-[18px] lg:size-[22px]" fill="currentColor" aria-hidden />
-              <span className="lg:hidden">Terminou!</span>
-              <span className="hidden lg:inline">Você terminou!</span>
+            <span className="mt-auto inline-flex min-h-8 w-fit items-center whitespace-nowrap gap-1.5 rounded-full bg-(--sz-yellow) pr-3 pl-2 font-black text-[#3d2a00] text-[0.9375rem] @max-[10rem]:px-1.5 @lg:mt-0 @lg:min-h-10 @lg:gap-2 @lg:pr-4 @lg:pl-2.5 @lg:text-[1.1875rem]">
+              <Star className="size-[18px] @lg:size-[22px]" fill="currentColor" aria-hidden />
+              <span className="@lg:hidden">Terminou!</span>
+              <span className="hidden @lg:inline">Você terminou!</span>
             </span>
           ) : (
-            <span className="mt-auto lg:mt-0">
+            <span className="mt-auto @lg:mt-0">
               <Bolinhas track={track} />
             </span>
           )}
