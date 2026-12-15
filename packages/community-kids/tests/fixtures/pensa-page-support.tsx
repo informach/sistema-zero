@@ -43,6 +43,7 @@ async function clientProps() {
       aiAllowed?: boolean
       band?: string | null
       studioIdeas?: boolean
+      studioCreationSource?: string
     }
   }
   expect(element.type).toBe(PensaClient)
@@ -131,6 +132,19 @@ describe('"Fazer no Estúdio" do quadro da Faísca', () => {
       body: { access: { 'estudio-completo': true } },
     })
     expect((await clientProps()).studioIdeas).toBe(true)
+  })
+  test('usa a fonte do Estúdio para conferir o jogo existente em outro aparelho', async () => {
+    faiscaComEstudio()
+    checkCreativeToolsAccessReadonly.mockResolvedValue({
+      status: 200,
+      body: { access: { 'estudio-completo': true }, creationSource: 'canonical_subject' },
+    })
+    expect((await clientProps()).studioCreationSource).toBe('canonical_subject')
+    checkCreativeToolsAccessReadonly.mockResolvedValue({
+      status: 200,
+      body: { access: { 'estudio-completo': true }, creationSource: 'migrating' },
+    })
+    expect((await clientProps()).studioIdeas).toBe(false)
   })
   test('sem o Estúdio comprado, sem a leitura ou fora da Faísca, nada de botão', async () => {
     faiscaComEstudio()
