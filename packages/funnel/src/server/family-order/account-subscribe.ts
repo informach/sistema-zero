@@ -499,8 +499,13 @@ export function createAccountSubscribe(
     ): Promise<FamilyAccountSubscribeOrderView> {
       account.assertAccount(accountId)
       account.assertFor('subscribe-status', raw)
-      const { orderId } = FamilyAccountSubscribeStatusRequestSchema.parse(raw)
-      return present(await deps.orders.status(accountId, orderId, account), account)
+      // Só o BFF, quando a resposta se perde antes de devolver o orderId, usa a segunda
+      // forma. A consulta continua assinada, restrita à conta e sem efeitos de pagamento.
+      const lookup = FamilyAccountSubscribeStatusRequestSchema.or(
+        FamilyAccountSubscribeOrderRequestSchema.pick({ idempotencyKey: true, quoteId: true }),
+      ).parse(raw)
+      const reference = 'orderId' in lookup ? lookup.orderId : lookup
+      return present(await deps.orders.status(accountId, reference, account), account)
     },
   }
 }

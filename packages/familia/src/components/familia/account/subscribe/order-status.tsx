@@ -122,7 +122,11 @@ export function OrderStatus({
                   ? 'Liberado'
                   : component.paid
                     ? 'Pago'
-                    : 'Aguardando pagamento'}
+                    : phase === 'closed'
+                      ? 'Encerrado'
+                      : phase === 'failed'
+                        ? 'Pagamento não aprovado'
+                        : 'Aguardando pagamento'}
             </span>
           </li>
         ))}

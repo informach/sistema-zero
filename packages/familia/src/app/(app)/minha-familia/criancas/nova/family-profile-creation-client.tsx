@@ -100,6 +100,7 @@ export function FamilyProfileWorkspace({
     [declareAge, setDeclareAge] = useState(false),
     [admission, setAdmission] = useState<FamilyAdmissionView | null>(null),
     [pollRetry, setPollRetry] = useState(0),
+    [loadedFamilyId, setLoadedFamilyId] = useState<string | null>(null),
     [sourcesLoading, setSourcesLoading] = useState(false),
     [sourcesError, setSourcesError] = useState<string | null>(null),
     sourceRequest = useRef<AbortController | null>(null),
@@ -169,13 +170,17 @@ export function FamilyProfileWorkspace({
     sourceRequest.current?.abort()
     const controller = new AbortController()
     sourceRequest.current = controller
+    setLoadedFamilyId(null)
     setSourcesLoading(true)
     setSourcesError(null)
     setSources([])
     setSource('')
     try {
       const available = await readAvailableSources(familyId, controller.signal)
-      if (!controller.signal.aborted) setSources(available)
+      if (!controller.signal.aborted) {
+        setSources(available)
+        setLoadedFamilyId(familyId)
+      }
     } catch (cause) {
       if (!controller.signal.aborted) setSourcesError(guardianErrorCode(cause))
     } finally {
@@ -327,7 +332,7 @@ export function FamilyProfileWorkspace({
                   </li>
                 ))}
               </ul>
-              {!sourcesLoading && sources.length === 0 ? (
+              {!sourcesLoading && !sourcesError && sources.length === 0 ? (
                 <p>
                   Nenhum acesso disponível foi encontrado. Você pode atualizar novamente ou pedir
                   ajuda.
@@ -513,12 +518,12 @@ export function FamilyProfileWorkspace({
                   )
                 })}
               </fieldset>
-            ) : (
+            ) : family && loadedFamilyId === family.familyId && !sourcesLoading && !sourcesError ? (
               <p className="text-muted-foreground">
                 Sua família ainda não tem uma fonte com vaga para perfis. Uma compra, bolsa ou
                 ingresso aparece aqui assim que for confirmado.
               </p>
-            )}
+            ) : null}
           </ParentSection>
           <ParentSection title="Responsabilidade e idade">
             <div
