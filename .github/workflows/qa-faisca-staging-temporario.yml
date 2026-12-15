@@ -42,8 +42,11 @@ jobs:
             const v=variables[name]
             const reference='$'+'{{api-gateway.GATEWAY_HMAC_SECRET}}'
             if (typeof v!=='string')throw Error('Valor ausente ou oculto. Preservado.')
-            if (!['', '""', "''",reference].includes(v.trim()))throw Error('Valor diferente da referência temporária. Preservado.')
-            console.log(v.trim()===reference?'Referência da sincronização confirmada':'Campo sem conteúdo confirmado')
+            if (v.trim()===reference) return true
+            const gateway={...target,serviceId:"2b7748bc-d3e3-4aff-bd94-3f514b53c44f"}
+            const comparison=await call('query($projectId: String!, $environmentId: String!, $serviceId: String!){variables(projectId:$projectId,environmentId:$environmentId,serviceId:$serviceId)}',gateway)
+            if (v.length<24 || v.includes('*') || v!==comparison.variables?.GATEWAY_HMAC_SECRET)throw Error('Não corresponde à sincronização. Preservado.')
+            console.log('Referência da sincronização confirmada pelo Railway')
             return true
           }
           if(await empty()){
