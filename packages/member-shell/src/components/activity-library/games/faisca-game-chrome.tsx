@@ -70,13 +70,13 @@ export function FaiscaGameBar({
         type="button"
         onClick={onExit}
         aria-label={exitLabel}
-        className="grid size-14 shrink-0 place-items-center rounded-[1.1rem] bg-white text-[#0f1a33] sm:size-16"
+        className="grid size-14 shrink-0 place-items-center rounded-[1.1rem] bg-white text-[#0f1a33] sm:order-1 sm:size-16"
         style={{ boxShadow: `0 5px 0 ${ILHA_LINHA}` }}
       >
         <ArrowLeft className="size-7" strokeWidth={3} aria-hidden />
       </button>
       <div
-        className="flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-[1.1rem] py-1.5 pr-4 pl-1.5 text-white sm:min-h-16 sm:flex-none"
+        className="flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-[1.1rem] py-1.5 pr-4 pl-1.5 text-white sm:order-2 sm:min-h-16 sm:flex-none"
         style={{ background: ILHA, boxShadow: `0 5px 0 ${ILHA_ESCURA}` }}
       >
         {stop.number !== null ? (
@@ -96,11 +96,20 @@ export function FaiscaGameBar({
           <span className="sz-display break-words text-lg leading-tight sm:text-2xl">{title}</span>
         </span>
       </div>
+      <button
+        type="button"
+        onClick={onAdult}
+        aria-label="Para o adulto"
+        className="flex min-h-12 shrink-0 items-center gap-2 rounded-2xl bg-white px-3 font-extrabold text-[#33405c] text-sm sm:order-4 sm:px-4"
+        style={{ boxShadow: `0 0 0 2px ${ILHA_LINHA}` }}
+      >
+        <Users className="size-5" aria-hidden />
+        <span className="hidden md:inline">Para o adulto</span>
+      </button>
+      {/* No celular, as estrelas e o Ouvir descem para a segunda linha. */}
+      <span aria-hidden className="basis-full sm:hidden" />
       {rounds ? (
-        <nav
-          aria-label="Rodadas"
-          className="order-last flex w-full justify-center sm:order-none sm:w-auto sm:flex-1"
-        >
+        <nav aria-label="Rodadas" className="flex flex-1 justify-center sm:order-3">
           <ol className="m-0 flex list-none items-center p-0">
             {rounds.map((round, index) => (
               <li key={round.id} className="flex items-center">
@@ -134,19 +143,12 @@ export function FaiscaGameBar({
           </ol>
         </nav>
       ) : (
-        <span className="hidden flex-1 sm:block" />
+        <span className="flex-1 sm:order-3" />
       )}
-      <button
-        type="button"
-        onClick={onAdult}
-        aria-label="Para o adulto"
-        className="flex min-h-12 shrink-0 items-center gap-2 rounded-2xl bg-white px-3 font-extrabold text-[#33405c] text-sm sm:px-4"
-        style={{ boxShadow: `0 0 0 2px ${ILHA_LINHA}` }}
-      >
-        <Users className="size-5" aria-hidden />
-        <span className="hidden md:inline">Para o adulto</span>
-      </button>
-      <ZappyOuvirButton textos={listen} className="fx-ouvir min-h-14 shrink-0 px-4 sm:min-h-16" />
+      <ZappyOuvirButton
+        textos={listen}
+        className="fx-ouvir min-h-12 shrink-0 px-4 sm:order-5 sm:min-h-16"
+      />
     </div>
   )
 }
@@ -171,7 +173,7 @@ export function FaiscaRoundWin({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-5"
-      style={{ background: `color-mix(in srgb, ${ILHA} 88%, transparent)` }}
+      style={{ background: `color-mix(in srgb, ${ILHA} 95%, transparent)` }}
       role="presentation"
     >
       <div

@@ -82,6 +82,22 @@ const interactionsOf = (publication: ReturnType<typeof faiscaPublication>) =>
       step.workspace.kind === 'interactive' ? [[step.id, step.workspace.interaction] as const] : [],
     ),
   )
+/** As 13 paradas de um nível, como o acervo da biblioteca as entrega. */
+function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
+  return Array.from({ length: 13 }, (_, index) => {
+    const item = faiscaPublication(index + 1, nivel)
+    return {
+      activityId: `9b000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+      revisionId: '9e000000-0000-4000-8000-000000000001',
+      number: index + 1,
+      title: item?.title ?? '',
+      publishedAt: new Date().toISOString(),
+      variants: [],
+      levels: null,
+    }
+  })
+}
+let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 const fontCss =
   '@font-face{font-family:PreviewNunito;src:url(/nunito.woff2);font-weight:200 900;font-display:swap}@font-face{font-family:PreviewBaloo;src:url(/baloo.woff2);font-weight:400 800;font-display:swap}:root{--font-nunito:PreviewNunito;--font-baloo:PreviewBaloo}'
 
@@ -105,6 +121,10 @@ const server = Bun.serve({
     // As poses paradas do Zappy (a do balão e as que os jogos usam, como a da roda dos dias).
     if (/^\/edisvg\/[a-z]+\.[0-9a-f]+\.webp$/.test(path))
       return new Response(Bun.file(resolve(workspace, `packages/edisvg/assets${path.slice(7)}`)))
+    // A tela de fim busca a trilha e as tentativas, como no Kids: o acervo do nível aberto por último.
+    if (path.startsWith('/api/bibliotecas/acervo/'))
+      return Response.json({ items: trilhaDoNivel(ultimoNivel), hasMore: false, nextCursor: null })
+    if (path === '/api/bibliotecas/tentativas') return Response.json([])
     if (path === '/__preview/faisca') {
       // A ficha (abertura) de um jogo e a trilha da biblioteca, com dados públicos.
       const nivel = nivelDa(url)
@@ -113,22 +133,12 @@ const server = Bun.serve({
       if (!publication || !variant) return new Response('Jogo inexistente', { status: 404 })
       return Response.json({
         content: toLearnerActivityContent(publication, variant.id),
-        items: Array.from({ length: 13 }, (_, index) => {
-          const item = faiscaPublication(index + 1, nivel)
-          return {
-            activityId: `9b000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
-            revisionId: randomUUID(),
-            number: index + 1,
-            title: item?.title ?? '',
-            publishedAt: new Date().toISOString(),
-            variants: [],
-            levels: null,
-          }
-        }),
+        items: trilhaDoNivel(nivel),
       })
     }
     if (path === '/__preview/initial') {
       const jogo = url.searchParams.get('jogo')
+      ultimoNivel = nivelDa(url)
       const templateId = url.searchParams.get('template') ?? MISSAO_SABER_PILOT_ACTIVITIES[0]!.id
       if (!jogo && !MISSAO_SABER_PILOT_ACTIVITIES.some((item) => item.id === templateId))
         return new Response('Modelo inexistente', { status: 404 })

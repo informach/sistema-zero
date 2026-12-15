@@ -13,12 +13,7 @@ import {
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { KidsBackButton } from '@/components/kids/back-button'
-import {
-  FaiscaAdultoConteudo,
-  FaiscaJogoFim,
-  faiscaGameMechanic,
-  faiscaJogoNaTrilha,
-} from '@/components/kids/faisca/faisca-jogos'
+import { faiscaGameMechanic, faiscaTelaDoJogo } from '@/components/kids/faisca/faisca-jogos'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { usePlatformBand } from '@/components/kids/platform-supports'
@@ -95,39 +90,21 @@ export function AttemptPlayer({
   // Os jogos da Faísca: a tela de jogo na cor da ilha, com a barra, a gaveta do adulto e o fim.
   const mechanic = faiscaGameMechanic(view.content)
   if (mechanic) {
-    const naTrilha = faiscaJogoNaTrilha(view.activityTitle, mechanic)
     const libraryBack = activityBackTarget(view.attempt.libraryId, origin)
     const back = origin ? libraryBack : { ...libraryBack, label: 'Voltar ao mapa da trilha' }
+    const tela = faiscaTelaDoJogo(view, mechanic, {
+      back,
+      origin,
+      onExit: () => router.push(back.href),
+    })
     return (
       <KidsBand
         tone="branco"
         className="bg-(--fg-ilha-clara)"
         innerClassName="py-5 md:py-8"
-        style={naTrilha.cores}
+        style={tela.cores}
       >
-        {player({
-          stop: naTrilha.stop,
-          exitLabel: back.label,
-          onExit: () => router.push(back.href),
-          adult: ({ done, total }) => (
-            <FaiscaAdultoConteudo
-              content={view.content}
-              mechanic={mechanic}
-              andamento={`${done} de ${total} rodadas feitas. Se sair no meio, o jogo fica guardado e volta na mesma rodada.`}
-            />
-          ),
-          finish: (finished) => (
-            <FaiscaJogoFim
-              title={finished.activityTitle}
-              mechanic={mechanic}
-              libraryId={finished.attempt.libraryId}
-              activityId={finished.attempt.activityId}
-              revisionId={finished.attempt.revisionId}
-              back={back}
-              from={origin}
-            />
-          ),
-        })}
+        {player(tela.game)}
       </KidsBand>
     )
   }

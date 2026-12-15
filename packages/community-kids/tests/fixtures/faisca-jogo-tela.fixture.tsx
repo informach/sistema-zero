@@ -65,8 +65,9 @@ afterEach(() => {
   pushes.length = 0
 })
 
-const barquinho = FAISCA_BASICO_ACTIVITIES[1]
-if (!barquinho) throw new Error('Sem o barquinho no catálogo.')
+const barquinhoDoCatalogo = FAISCA_BASICO_ACTIVITIES[1]
+if (!barquinhoDoCatalogo) throw new Error('Sem o barquinho no catálogo.')
+const barquinho = barquinhoDoCatalogo
 const stepId = (index: number) => `9a000000-0000-4000-8000-00000000000${index + 1}`
 const base = playerView()
 const content = {

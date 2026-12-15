@@ -250,7 +250,10 @@ export function ActivitySheet(props: {
         style={faiscaJogoNaTrilha(content.title, mechanic).cores}
       >
         <FaiscaJogoAbertura
-          back={origin ? back : { ...back, label: 'Voltar ao mapa da trilha' }}
+          back={{
+            label: origin ? back.label : 'Voltar ao mapa da trilha',
+            onExit: () => router.push(back.href),
+          }}
           content={content}
           mechanic={mechanic}
           withdrawn={sheet.withdrawn}

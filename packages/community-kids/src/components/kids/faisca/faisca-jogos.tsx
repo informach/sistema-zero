@@ -4,6 +4,7 @@ import {
   type ActivityAttemptCard,
   ActivityAttemptCardSchema,
   ActivityCataloguePageSchema,
+  type ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
 import {
   FAISCA_GAME_MECHANIC_GUIDE,
@@ -16,6 +17,7 @@ import { cataloguePageQuery } from '@sistemazero/member-shell/components/activit
 import {
   FaiscaAdultDrawer,
   FaiscaGameBar,
+  type FaiscaGameChrome,
 } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { FaiscaGameFields } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-fields'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
@@ -46,7 +48,6 @@ import {
   Star,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { type CSSProperties, useEffect, useState } from 'react'
 import { libraryActivityHref } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
@@ -168,6 +169,45 @@ export function faiscaJogoNaTrilha(
   }
 }
 
+/** A casca da tela de jogo na tentativa: as cores da ilha e o que o player pede ao host. */
+export function faiscaTelaDoJogo(
+  view: ActivityPlayerView,
+  mechanic: FaiscaGameMechanic,
+  {
+    back,
+    origin,
+    onExit,
+  }: { back: { href: string; label: string }; origin?: string; onExit: () => void },
+): { cores: CSSProperties; game: FaiscaGameChrome } {
+  const naTrilha = faiscaJogoNaTrilha(view.activityTitle, mechanic)
+  return {
+    cores: naTrilha.cores,
+    game: {
+      stop: naTrilha.stop,
+      exitLabel: back.label,
+      onExit,
+      adult: ({ done, total }) => (
+        <FaiscaAdultoConteudo
+          content={view.content}
+          mechanic={mechanic}
+          andamento={`${done} de ${total} rodadas feitas. Se sair no meio, o jogo fica guardado e volta na mesma rodada.`}
+        />
+      ),
+      finish: (finished) => (
+        <FaiscaJogoFim
+          title={finished.activityTitle}
+          mechanic={mechanic}
+          libraryId={finished.attempt.libraryId}
+          activityId={finished.attempt.activityId}
+          revisionId={finished.attempt.revisionId}
+          back={back}
+          from={origin}
+        />
+      ),
+    },
+  }
+}
+
 /** O que a gaveta do adulto diz, igual na abertura e nas rodadas. */
 export function FaiscaAdultoConteudo({
   content,
@@ -282,9 +322,9 @@ export function FaiscaJogoAbertura({
   withdrawn: boolean
   message: string | null
   acao: AberturaAcao
-  back: { href: string; label: string }
+  /** O voltar da barra (ao mapa da trilha ou à origem). */
+  back: { label: string; onExit: () => void }
 }) {
-  const router = useRouter()
   const [adulto, setAdulto] = useState(false)
   const naTrilha = faiscaJogoNaTrilha(content.title, mechanic)
   const rodadas = content.steps.length
@@ -297,7 +337,7 @@ export function FaiscaJogoAbertura({
         title={content.title}
         stop={naTrilha.stop}
         exitLabel={back.label}
-        onExit={() => router.push(back.href)}
+        onExit={back.onExit}
         onAdult={() => setAdulto(true)}
         listen={[content.title, content.startingInstructions]}
       />
@@ -349,7 +389,10 @@ export function FaiscaJogoAbertura({
                   {index + 1}
                 </span>
                 {rodadaCartao(step) ? (
-                  <span className="font-black text-base" style={{ color: 'var(--fg-ilha-escura)' }}>
+                  <span
+                    className="whitespace-nowrap font-black text-sm sm:text-base"
+                    style={{ color: 'var(--fg-ilha-escura)' }}
+                  >
                     Cartão A–E
                   </span>
                 ) : (
@@ -507,7 +550,7 @@ export function FaiscaJogoFim({
       <div className="grid w-full max-w-xl grid-cols-2 gap-3">
         <Link
           href={back.href}
-          className="fx-botao fx-botao--branco"
+          className="fx-botao fx-botao--branco whitespace-nowrap px-3 text-xl"
           style={{ color: 'var(--fg-ilha)' }}
         >
           <MapIcon className="size-6" aria-hidden />
@@ -515,7 +558,7 @@ export function FaiscaJogoFim({
         </Link>
         <Link
           href={deNovo}
-          className="fx-botao fx-botao--branco"
+          className="fx-botao fx-botao--branco whitespace-nowrap px-3 text-xl"
           style={{ color: 'var(--fg-ilha)' }}
         >
           <RotateCcw className="size-6" aria-hidden />
