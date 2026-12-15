@@ -260,11 +260,13 @@ await runKidsComponentBrowser(
         }
         {
           // Marco C (C1): o Aprender numa coluna só, nas 7 faixas: as trilhas em lista, o desafio
-          // por último (nenhum no Realizador) e "Para relembrar" no fim. Sem liga, missões, mapa
+          // por último (nenhum no Realizador) e "Para relembrar" no fim, exceto na Faísca. Sem liga, missões, mapa
           // ou o "Caminho/Lista" (ficam no Início e na página da trilha). Curso só aparece dentro de
           // trilha: nem "Para todas as idades" nem "Seus outros cursos", mesmo com `allAges`.
           await page.goto(`${origin}/aprender-mais?band=${band}`)
-          await page.getByRole('heading', { name: 'Para relembrar', exact: true }).waitFor()
+          const faisca = band === 'faisca'
+          const ultimo = faisca ? 'Quer um desafio?' : 'Para relembrar'
+          await page.getByRole('heading', { name: ultimo, exact: true }).waitFor()
           for (const fora of ['Para todas as idades', 'Seus outros cursos'])
             assert.equal(
               await page.getByRole('heading', { name: fora, exact: true }).count(),
@@ -273,8 +275,37 @@ await runKidsComponentBrowser(
             )
           assert.equal(await page.getByText('Jogo da memória', { exact: true }).count(), 0)
           const titulos = await page.locator('main h2').allTextContents()
-          assert.equal(titulos.at(-1), 'Para relembrar', `${band}: ${titulos.join(' | ')}`)
-          const desafio = page.getByText(/^Desafio · faixa /)
+          assert.equal(titulos.at(-1), ultimo, `${band}: ${titulos.join(' | ')}`)
+          if (faisca) {
+            assert.equal(titulos.includes('Para relembrar'), false)
+            assert.equal(titulos.includes('Mais trilhas'), true)
+            const heroi = page.locator('section[aria-labelledby="faisca-sua-trilha"]')
+            assert.equal(await heroi.locator('a[href^="/cursos/"]').count(), 1)
+            assert.equal(await heroi.locator('a[href^="/trilhas/"]').count(), 1)
+            for (const id of ['mat', 'arte'])
+              assert.equal(await page.locator(`main a[href="/trilhas/${id}"]`).count(), 1)
+            if (width === widths[0]) {
+              const viewport = page.viewportSize()
+              await page.setViewportSize({ ...viewport, width: 320 })
+              await assertFonts()
+              await page.evaluate(
+                () =>
+                  new Promise((resolve) =>
+                    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                  ),
+              )
+              const linhas = await page
+                .locator('main a[href="/trilhas/mat"] .sz-display')
+                .evaluate((titulo) =>
+                  Math.round(titulo.offsetHeight / parseFloat(getComputedStyle(titulo).lineHeight)),
+                )
+              assert.equal(linhas, 1, 'Matemática deve caber sem partir a palavra em 320px')
+              await page.setViewportSize(viewport)
+            }
+          }
+          const desafio = faisca
+            ? page.locator('main a[href^="/trilhas/desafio?trilha="]')
+            : page.getByText(/^Desafio · faixa /)
           assert.equal(await desafio.count(), band === 'realizador' ? 0 : 1)
           assert.equal(await page.getByRole('button', { name: 'Lista', exact: true }).count(), 0)
           assert.equal(await page.getByText('Missões do dia').count(), 0)
@@ -360,6 +391,33 @@ await runKidsComponentBrowser(
     await page.waitForURL((url) => url.pathname === '/trilhas')
     await page.goBack()
     await page.locator('main[data-ready]').waitFor()
+    await page.goto(`${origin}/perfil?band=faisca`)
+    await page.locator('#platform-preferences').waitFor()
+    await assertFonts()
+    const anterior = page.viewportSize()
+    for (const width of [320, 360, 768, 1024]) {
+      await page.setViewportSize({ ...anterior, width })
+      const linhas = await page.locator('.kids-preferencias .sz-op-linha').evaluateAll((itens) =>
+        itens.map((item) => {
+          const caixa = item.getBoundingClientRect()
+          const trilho = item.querySelector('.sz-int__trilho').getBoundingClientRect()
+          return (
+            caixa.right <= innerWidth &&
+            item.scrollWidth <= item.clientWidth + 1 &&
+            trilho.width > 0 &&
+            trilho.left >= caixa.left &&
+            trilho.right <= caixa.right
+          )
+        }),
+      )
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+        true,
+        `Faísca: perfil e topo com sequência em ${width}px`,
+      )
+      assert.deepEqual(linhas, [true, true], `Faísca: interruptores do perfil em ${width}px`)
+    }
+    await page.setViewportSize(anterior)
     await page.goto(`${origin}/perfil?band=realizador`)
     // O interruptor é a linha inteira (o campo fica escondido para os olhos).
     await page

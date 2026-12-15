@@ -112,7 +112,13 @@ function Fixture() {
                   presentationBand={band}
                 />
                 <div className="min-w-0 flex-1">
-                  <MobileTopbar user={user} gamification={null} presentationBand={band} />
+                  <MobileTopbar
+                    user={user}
+                    gamification={
+                      location.pathname === '/perfil' && band === 'faisca' ? arqGamification : null
+                    }
+                    presentationBand={band}
+                  />
                   <main
                     className={`mx-auto space-y-6 px-4 pt-6 pb-28 md:px-8 ${band === 'arquiteto' ? 'max-w-[73.25rem] lg:px-10' : 'max-w-5xl'}`}
                     data-ready="true"

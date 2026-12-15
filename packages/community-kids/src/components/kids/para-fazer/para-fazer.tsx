@@ -629,7 +629,7 @@ function PedidoFaiscaCartao({ pedido }: { pedido: PedidoFaisca }) {
         <span className="sz-display text-[1.75rem] leading-[1.15] break-words hyphens-auto">
           {pedido.titulo}
         </span>
-        <span className="mt-auto flex items-center gap-2.5">
+        <span className="mt-auto flex flex-wrap items-center gap-2.5">
           {pedido.prazo ? (
             <span className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#fff3c4] px-3.5 font-black text-[#6b3a00] text-lg">
               <CalendarDays className="size-5" strokeWidth={2.4} aria-hidden />
