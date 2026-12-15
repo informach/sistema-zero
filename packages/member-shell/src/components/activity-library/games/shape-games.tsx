@@ -7,6 +7,7 @@ import {
   type FaiscaCell,
   type FaiscaGameConfigOf,
   faiscaAssemblyCells,
+  faiscaEncaixePieces,
   faiscaPlacedCells,
   faiscaRotateCells,
   faiscaTracePath,
@@ -86,15 +87,46 @@ function Shape({
 
 // ── 05 · Gira e encaixa ──────────────────────────────────────────────────────────────────
 
+/** As cores das peças, quando a rodada tem várias (laranja e roxa, como na proposta). */
+const PIECE_COLORS = [
+  { hex: '#ff8a3d', name: 'laranja' },
+  { hex: '#6d3bf5', name: 'roxa' },
+  { hex: '#1b5cf3', name: 'azul' },
+] as const
+
 export function EncaixeGame({ config, play, disabled, marks, onPlay }: FaiscaGameProps<'encaixe'>) {
-  const shape = faiscaRotateCells(config.piece, play.turns)
+  const pieces = faiscaEncaixePieces(config)
+  const several = pieces.length > 1
+  const selectedId = play.piece ?? pieces[0]?.id
+  const colorOf = (id: string | undefined) => {
+    if (!several) return { hex: '#22c55e', name: '' }
+    const index = Math.max(
+      0,
+      pieces.findIndex((piece) => piece.id === id),
+    )
+    return PIECE_COLORS[index % PIECE_COLORS.length] ?? PIECE_COLORS[0]
+  }
+  const selected = pieces.find((piece) => piece.id === selectedId) ?? pieces[0]
+  const shape = faiscaRotateCells(selected?.cells ?? [], play.turns)
   const rotate = () => onPlay({ ...play, turns: (play.turns + 1) % 4, hole: null })
-  const drag = useFaiscaDrag((_, target) => onPlay({ ...play, hole: target }))
+  /** Pegar outra peça: ela começa no giro inicial, fora do buraco. */
+  const choose = (id: string) =>
+    id === selectedId
+      ? rotate()
+      : onPlay({ ...play, piece: id, turns: config.startTurns, hole: null })
+  const drag = useFaiscaDrag((item, target) =>
+    onPlay(
+      item === selectedId || !several
+        ? { ...play, hole: target }
+        : { ...play, piece: item, turns: config.startTurns, hole: target },
+    ),
+  )
+  const inside = colorOf(selected?.id)
   return (
     <div className="flex flex-col items-center gap-6">
       <div className="flex flex-wrap items-end justify-center gap-8">
         {config.holes.map((hole) => {
-          const inside = play.hole === hole.id
+          const filled = play.hole === hole.id
           const holeShape = faiscaRotateCells(hole.cells, 0)
           return (
             <button
@@ -102,38 +134,61 @@ export function EncaixeGame({ config, play, disabled, marks, onPlay }: FaiscaGam
               type="button"
               data-fg-drop={hole.id}
               disabled={disabled}
-              aria-label={`Buraco ${config.holes.indexOf(hole) + 1}${inside ? ', com a peça' : ''}`}
-              aria-pressed={inside}
-              onClick={() => onPlay({ ...play, hole: inside ? null : hole.id })}
+              aria-label={`Buraco${config.holes.length > 1 ? ` ${config.holes.indexOf(hole) + 1}` : ''}${filled ? `, com a peça${several ? ` ${inside.name}` : ''}` : ''}`}
+              aria-pressed={filled}
+              onClick={() => onPlay({ ...play, hole: filled ? null : hole.id })}
               className={cn(
                 'relative rounded-3xl bg-amber-100 p-4',
                 marks.has(hole.id) && 'fg-wrong ring-4 ring-rose-400',
               )}
             >
               <Shape cells={holeShape} color="#78350f" />
-              {inside ? (
+              {filled ? (
                 <span className="fg-pop absolute left-4 top-4 opacity-90">
-                  <Shape cells={shape} color="#22c55e" />
+                  <Shape cells={shape} color={inside.hex} />
                 </span>
               ) : null}
             </button>
           )
         })}
       </div>
-      <div className="flex items-center gap-4">
-        {play.hole === null ? (
-          <button
-            type="button"
-            disabled={disabled}
-            aria-label="Peça: tocar gira"
-            {...drag.bind('peca', disabled)}
-            onClick={drag.tap(rotate)}
-            className="fg-turn touch-none rounded-2xl p-2"
-          >
-            <Shape cells={shape} color="#22c55e" />
-          </button>
-        ) : null}
-        <GameButton label="Girar a peça" tone="amber" disabled={disabled} onClick={rotate}>
+      <div className="flex flex-wrap items-center justify-center gap-4">
+        {pieces.map((piece) => {
+          const isSelected = piece.id === selected?.id
+          if (isSelected && play.hole !== null) return null
+          const color = colorOf(piece.id)
+          return (
+            <button
+              key={piece.id}
+              type="button"
+              disabled={disabled}
+              aria-label={
+                several
+                  ? `Peça ${color.name}${isSelected ? ', escolhida: tocar gira' : ': tocar escolhe'}`
+                  : 'Peça: tocar gira'
+              }
+              aria-pressed={several ? isSelected : undefined}
+              {...drag.bind(several ? piece.id : 'peca', disabled)}
+              onClick={drag.tap(() => (several ? choose(piece.id) : rotate()))}
+              className={cn(
+                'fg-turn touch-none rounded-2xl p-2',
+                several && isSelected && 'ring-4 ring-amber-400',
+                marks.has(piece.id) && 'fg-wrong ring-4 ring-rose-400',
+              )}
+            >
+              <Shape
+                cells={isSelected ? shape : faiscaRotateCells(piece.cells, config.startTurns)}
+                color={color.hex}
+              />
+            </button>
+          )
+        })}
+        <GameButton
+          label={several ? 'Girar a peça escolhida' : 'Girar a peça'}
+          tone="amber"
+          disabled={disabled}
+          onClick={rotate}
+        >
           <RotateCw className="size-7" aria-hidden="true" />
         </GameButton>
       </div>

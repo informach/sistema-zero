@@ -123,12 +123,20 @@ test('contar: ninhos, barquinho, balança e colar só com toques', async () => {
 test('formas: encaixe, caminho, montagem e medir só com toques', async () => {
   const encaixe = round('gira-e-encaixa', 2)
   if (encaixe.config.mechanic !== 'encaixe') throw new Error('mecânica')
-  const certo = encaixe.config.holes.find((hole) => hole.id === 'certo')
-  const turns = faiscaFittingTurns(encaixe.config.piece, certo?.cells ?? [])[0] ?? 0
+  // Duas peças parecidas e um buraco: a roxa é espelhada e nunca cabe; a laranja cabe girando.
+  const buraco = encaixe.config.holes[0]
+  const laranja = encaixe.config.pieces?.find((piece) => piece.id === 'laranja')
+  const turns = faiscaFittingTurns(laranja?.cells ?? [], buraco?.cells ?? [])[0] ?? 0
   expect(
     await play(encaixe, async (tap) => {
-      for (let i = 0; i < turns; i++) await tap('Girar a peça')
-      await tap('Buraco 2')
+      await tap('Peça roxa')
+      await tap('Buraco')
+    }),
+  ).toMatchObject({ result: 'not_yet', feedback: expect.stringContaining('espelhada') })
+  expect(
+    await play(encaixe, async (tap) => {
+      for (let i = 0; i < turns; i++) await tap('Girar a peça escolhida')
+      await tap('Buraco')
     }),
   ).toMatchObject({ result: 'passed' })
   expect(
@@ -152,7 +160,7 @@ test('formas: encaixe, caminho, montagem e medir só com toques', async () => {
   expect(
     await play(round('qual-cobrinha-e-maior', 2), async (tap) => {
       await tap('A cobrinha laranja é maior')
-      for (let i = 0; i < 4; i++) await tap('Levar a cobrinha verde para a parede')
+      for (let i = 0; i < 5; i++) await tap('Levar a cobrinha verde para a parede')
       await tap('2')
     }),
   ).toMatchObject({ result: 'passed' })

@@ -7,6 +7,7 @@ import {
   FaiscaGameConfigSchema,
   type FaiscaGamePlay,
   faiscaBeadBlanks,
+  faiscaEncaixePieces,
   faiscaTracePath,
   isFaiscaGameAnswered,
   parseFaiscaGameState,
@@ -134,10 +135,13 @@ function solvedPlay(item: FaiscaCatalogRound): FaiscaGamePlay {
     case 'encaixe': {
       if (solution.mechanic !== 'encaixe') break
       const hole = config.holes.find((entry) => entry.id === solution.hole)
+      const pieces = faiscaEncaixePieces(config)
+      const piece = pieces.find((entry) => entry.id === (solution.piece ?? pieces[0]?.id))
       return {
         mechanic: 'encaixe',
-        turns: faiscaFittingTurns(config.piece, hole?.cells ?? [])[0] ?? 0,
+        turns: faiscaFittingTurns(piece?.cells ?? [], hole?.cells ?? [])[0] ?? 0,
         hole: solution.hole,
+        ...(config.pieces ? { piece: piece?.id } : {}),
       }
     }
     case 'caminho':
@@ -277,7 +281,7 @@ describe('erros típicos recebem devolutiva e marcas', () => {
     const item = find('a-balanca-das-macas', 2)
     const result = run(item, { mechanic: 'balanca', left: 5, right: 5, moves: 4 })
     expect(result.result).toBe('not_yet')
-    expect(result.feedback).toContain('2 passadas')
+    expect(result.feedback).toContain('MENOS maçãs')
   })
 
   test('colar: contas fora do padrão e corte no lugar errado', () => {
@@ -292,15 +296,29 @@ describe('erros típicos recebem devolutiva e marcas', () => {
     expect(cut).toMatchObject({ result: 'not_yet', marks: ['corte-2'] })
   })
 
-  test('encaixe: giro errado diz quase; buraco espelhado explica o espelho', () => {
+  test('encaixe: giro errado diz quase; peça espelhada explica o espelho', () => {
     const item = find('gira-e-encaixa', 2)
     const play = solvedPlay(item)
     if (play.mechanic !== 'encaixe') throw new Error('mecânica')
+    expect(play.piece).toBe('laranja')
     expect(run(item, { ...play, turns: (play.turns + 1) % 4 }).feedback).toContain('Quase')
-    const mirrored = run(item, { mechanic: 'encaixe', turns: 0, hole: 'espelho' })
-    expect(mirrored.feedback).toContain('espelhado')
-    for (const turns of [0, 1, 2, 3])
-      expect(run(item, { mechanic: 'encaixe', turns, hole: 'espelho' }).result).toBe('not_yet')
+    for (const turns of [0, 1, 2, 3]) {
+      const mirrored = run(item, { mechanic: 'encaixe', turns, hole: 'buraco', piece: 'roxa' })
+      expect(mirrored).toMatchObject({ result: 'not_yet', marks: ['roxa'] })
+      expect(mirrored.feedback).toContain('espelhada')
+    }
+  })
+
+  test('encaixe: uma peça só ou várias, e com várias um buraco só', () => {
+    const item = find('gira-e-encaixa', 2)
+    if (item.config.mechanic !== 'encaixe') throw new Error('mecânica')
+    const both = { ...item.config, piece: item.config.pieces?.[0]?.cells }
+    expect(FaiscaGameConfigSchema.safeParse(both).success).toBe(false)
+    const twoHoles = {
+      ...item.config,
+      holes: [...item.config.holes, { id: 'outro', cells: [[0, 0]] }],
+    }
+    expect(FaiscaGameConfigSchema.safeParse(twoHoles).success).toBe(false)
   })
 
   test('caminho: bater na pedra marca o passo; caminho longo não é o mais curto', () => {
@@ -310,11 +328,14 @@ describe('erros típicos recebem devolutiva e marcas', () => {
     const long = ['down', 'down', 'right', 'right', 'right', 'right', 'up', 'up'] as const
     if (item.config.mechanic !== 'caminho') throw new Error('mecânica')
     expect(faiscaTracePath(item.config, long).reached).toBe(true)
-    expect(run(item, { mechanic: 'caminho', commands: long }).feedback).toContain('6 setas')
+    // Diz quantas setas a criança usou, nunca o mínimo (seria a resposta).
+    const longFeedback = run(item, { mechanic: 'caminho', commands: long }).feedback
+    expect(longFeedback).toContain('usou 8 setas')
+    expect(longFeedback).not.toContain('6')
     const around = ['up', 'right', 'right', 'right', 'right', 'down']
     expect(run(item, { mechanic: 'caminho', commands: around }).result).toBe('passed')
     const detour = ['up', 'right', 'right', 'right', 'right', 'right', 'down', 'left']
-    expect(run(item, { mechanic: 'caminho', commands: detour }).feedback).toContain('6 setas')
+    expect(run(item, { mechanic: 'caminho', commands: detour }).feedback).toContain('usou 8 setas')
   })
 
   test('montagem: sobreposição e peça sem girar', () => {

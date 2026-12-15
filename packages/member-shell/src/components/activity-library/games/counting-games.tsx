@@ -458,7 +458,7 @@ export function ColarGame(props: FaiscaGameProps<'colar'>) {
 
 // ── 01 · Filhotes: cada um come duas (ou três) minhocas ──────────────────────────────────
 
-function WormIcon({ className }: Readonly<{ className?: string }>) {
+export function WormIcon({ className }: Readonly<{ className?: string }>) {
   return (
     <svg viewBox="0 0 40 24" className={cn('h-8 w-12', className)} aria-hidden="true">
       <path
@@ -473,7 +473,7 @@ function WormIcon({ className }: Readonly<{ className?: string }>) {
   )
 }
 
-function ChickIcon({ full }: Readonly<{ full: boolean }>) {
+export function ChickIcon({ full }: Readonly<{ full: boolean }>) {
   return (
     <svg viewBox="0 0 64 56" className="h-14 w-16" aria-hidden="true">
       <ellipse cx="32" cy="50" rx="28" ry="6" fill="#92400e" />

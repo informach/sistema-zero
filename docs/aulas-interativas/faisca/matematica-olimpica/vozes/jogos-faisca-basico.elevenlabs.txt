@@ -82,11 +82,11 @@
 
 [cheerful, celebrating voice] Encaixou! Duas voltas e a peça ficou de cabeça para baixo.
 
-[warm, playful voice] Dois buracos parecidos. Só um serve para esta peça!
+[warm, playful voice] Duas peças parecidas. Só uma cabe no buraco!
 
-[gentle, encouraging voice] Gire a peça. Só um buraco consegue ficar igual a ela.
+[gentle, encouraging voice] Gire as duas. Só uma consegue ficar igual ao buraco.
 
-[cheerful, celebrating voice] Isso! O outro buraco é espelhado: girando, a peça nunca cabe nele.
+[cheerful, celebrating voice] Isso! A roxa é espelhada: girando, ela nunca cabe no buraco.
 
 [warm, playful voice] Monte as setas para o Zappy chegar em casa.
 

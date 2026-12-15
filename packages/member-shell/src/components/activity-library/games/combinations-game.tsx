@@ -11,7 +11,7 @@ import { type FaiscaGameProps, GameButton } from './faisca-game-kit'
 type ComboItem = (typeof FAISCA_COMBO_ITEMS)[number]
 
 /** Nome falado e cor de cada peça (chapéu, camiseta, sabor, cobertura). */
-const COMBO_STYLE: Record<ComboItem, { name: string; color: string }> = {
+export const COMBO_STYLE: Record<ComboItem, { name: string; color: string }> = {
   cartola: { name: 'Cartola', color: '#1e293b' },
   bone: { name: 'Boné', color: '#ef4444' },
   amarela: { name: 'Camiseta amarela', color: '#facc15' },
@@ -60,7 +60,7 @@ function Shirt({ color }: Readonly<{ color: string }>) {
  * O Zappy vestido (roupas) ou o sorvete montado. Sem escolha, a peça aparece tracejada: assim a
  * criança vê o que falta escolher.
  */
-function ComboFigure({
+export function ComboFigure({
   theme,
   row,
   column,
@@ -277,12 +277,32 @@ export function CombinacoesGame({
     )
   }
 
-  const album = (
+  /**
+   * O álbum cresce com o uso (como na proposta): só aparecem a linha e a coluna de uma peça que já
+   * entrou numa foto, ou que a conferência apontou. A tabela inteira de “?” contaria por ela.
+   */
+  const marked = (r: number | null, c: number | null) =>
+    [...marks].some((mark) => {
+      if (!mark.startsWith('foto-')) return false
+      const [, mr, mc] = mark.split('-')
+      return (r === null || Number(mr) === r) && (c === null || Number(mc) === c)
+    })
+  const shownRows = config.rows.flatMap((item, r) =>
+    play.photos.some(([pr]) => pr === r) || marked(r, null) ? [{ item, r }] : [],
+  )
+  const shownColumns = config.columns.flatMap((item, c) =>
+    play.photos.some(([, pc]) => pc === c) || marked(null, c) ? [{ item, c }] : [],
+  )
+  const album = !shownRows.length ? (
+    <p className="rounded-2xl border-4 border-dashed border-slate-200 px-5 py-4 font-bold text-slate-500">
+      O álbum está vazio. Tire a primeira foto!
+    </p>
+  ) : (
     <table className="border-separate border-spacing-1" aria-label="Álbum de fotos">
       <thead>
         <tr>
           <td />
-          {config.columns.map((item) => (
+          {shownColumns.map(({ item }) => (
             <th key={item} scope="col" className="p-0">
               <span className="sr-only">{COMBO_STYLE[item].name}</span>
               <span className="flex justify-center opacity-80" aria-hidden="true">
@@ -293,7 +313,7 @@ export function CombinacoesGame({
         </tr>
       </thead>
       <tbody>
-        {config.rows.map((rItem, r) => (
+        {shownRows.map(({ item: rItem, r }) => (
           <tr key={rItem}>
             <th scope="row" className="p-0">
               <span className="sr-only">{COMBO_STYLE[rItem].name}</span>
@@ -301,7 +321,7 @@ export function CombinacoesGame({
                 <PieceArt theme={config.theme} item={rItem} side="row" />
               </span>
             </th>
-            {config.columns.map((cItem, c) => {
+            {shownColumns.map(({ item: cItem, c }) => {
               const taken = has(r, c)
               const shaking = repeat?.row === r && repeat.column === c
               return (

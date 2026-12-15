@@ -53,7 +53,7 @@ export function Cubos3dGame({
   const cx = (Math.max(...xs) + Math.min(...xs)) / 2
   const cz = (Math.max(...zs) + Math.min(...zs)) / 2
   const place = ([x, y, z]: Cell) =>
-    `translate3d(${(x - cx) * SIZE * spread}px, ${-y * SIZE * spread}px, ${(z - cz) * SIZE * spread}px)`
+    `translate3d(${(x - cx) * SIZE * spread}px, ${-y * SIZE * spread}px, ${(cz - z) * SIZE * spread}px)`
   const interactive = Boolean(target) && mode !== 'still' && !disabled
   const toggle = (cell: Cell) => {
     const id = key(cell)
