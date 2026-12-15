@@ -174,6 +174,14 @@ export const cenaView3DSource = `
     V.ring = new THREE.Mesh(frameGeometry, new THREE.MeshBasicMaterial({ color: 0xffc02e, side: THREE.DoubleSide }));
     V.ring.visible = false;
     V.scene.add(V.ring);
+    // A7 e F6 como no 2D: a casa de destino do arraste (branca, vermelha se ocupada) e o rastro.
+    var spot = new THREE.PlaneGeometry(0.86, 0.86);
+    spot.rotateX(-Math.PI / 2);
+    V.alvo = new THREE.Mesh(spot, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+    V.alvo.add(new THREE.Mesh(frameGeometry, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })));
+    V.alvo.visible = false;
+    V.scene.add(V.alvo);
+    V.dots = [];
     // A camada segue o canvas: a fileira de baixo entra depois e muda o tamanho e o lugar dele.
     if (typeof ResizeObserver === 'function') {
       V.observer = new ResizeObserver(placeOverlay);
@@ -394,7 +402,7 @@ export const cenaView3DSource = `
         pos = { x: c.x, z: c.z, y: at.hop * 0.9 };
       }
       it.root.position.set(pos.x, pos.y, pos.z);
-      it.root.scale.setScalar(a.size || 1);
+      it.root.scale.setScalar((a.size || 1) * (dragging ? 1.15 : 1));
       it.root.visible = a.visible || P.parado || dragging;
       updateSprite(a, it);
       updateFace(a, it);
@@ -407,12 +415,43 @@ export const cenaView3DSource = `
         it.sprite.material.opacity = opacity;
       }
     });
-    var chosen = P.parado && P.actors[P.escolhido];
+    var chosen = P.parado && !P.drag && P.actors[P.escolhido];
     V.ring.visible = !!chosen;
     if (chosen) {
       var spot = cellCenter(chosen.col, chosen.row);
       V.ring.position.set(spot.x, 0.01, spot.z);
     }
+    var aim = P.drag && viewCellAt(P.drag);
+    V.alvo.visible = !!aim;
+    if (aim) {
+      var mid = cellCenter(aim.col, aim.row), busy = occupant(aim.col, aim.row, P.actors[P.drag.quem]);
+      V.alvo.position.set(mid.x, 0.012, mid.z);
+      V.alvo.material.color.setHex(busy ? 0xdc2626 : 0xffffff);
+      V.alvo.material.opacity = busy ? 0.35 : 0.45;
+    }
+    var used = 0;
+    P.order.forEach(function (name) {
+      (P.actors[name].trail || []).forEach(function (q, i, all) {
+        var dot = V.dots[used++];
+        if (!dot) {
+          var disc = new THREE.CircleGeometry(0.13, 20), edge = new THREE.RingGeometry(0.13, 0.17, 20);
+          disc.rotateX(-Math.PI / 2);
+          edge.rotateX(-Math.PI / 2);
+          dot = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+          // Um contorno escuro: o branco sozinho sumia no chão claro da mesa.
+          dot.add(new THREE.Mesh(edge, new THREE.MeshBasicMaterial({ color: 0x0d1426, transparent: true, depthWrite: false })));
+          V.dots.push(dot);
+          V.scene.add(dot);
+        }
+        var c = cellCenter(q.col, q.row);
+        dot.position.set(c.x, 0.015, c.z + 0.3);
+        dot.material.color.setScalar(dark ? 0.55 : 1);
+        dot.material.opacity = 0.3 + 0.5 * (i + 1) / all.length;
+        dot.children[0].material.opacity = dot.material.opacity * 0.6;
+        dot.visible = true;
+      });
+    });
+    for (var d = used; d < V.dots.length; d++) V.dots[d].visible = false;
     V.renderer.render(V.scene, V.camera);
     drawParticles(t);
   }

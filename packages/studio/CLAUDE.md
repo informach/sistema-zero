@@ -42,15 +42,19 @@
   nomes, número das estrelas ou "vez N de M"); com três botões eles têm 58 px, senão a terceira
   estrela some na prévia estreita. O bloco aceso (`sz-cv-aceso`) vale nos dois escopos e o
   `BlocklyPanel` acende com Faísca OU Explorador. **Rastro**: `stage.move` guarda as últimas 6
-  casas de cada um (`a.trail`, só com o guia; limpo no Começo e a cada partida) e a vista 2D as
-  pinta como pontinhos (a 3D não tem rastro).
+  casas de cada um (`a.trail`, só com o guia; limpo no Começo e a cada partida). A vista 2D as
+  pinta como pontinhos; a mesa 3D, como discos brancos com contorno escuro no chão (`V.dots`, um
+  conjunto que cresce e esconde as sobras), porque o branco sozinho sumia na areia.
 - **Trocar o escolhido** (F7, Faísca e Explorador): `applyCenaStageRequestToWorkspace` devolve se
   o palco mudou; com `escolhido` mudado, `showCenaActorBlocks(…, {onlyHats: true})` rola até os
   "Quando" do personagem (`cenaActorHats`, campo `QUEM` do chapéu) e os destaca por 2 s.
 - **Festa** (A7, no palco do jogo, também no player): a estrela ganha voa do meio do palco ao
   placar, que pula (`flyStar`, só quando o número SOBE); o fim (`fim`) mostra a estrela grande
   (`data-sz-cena-festa`, até 30% do palco, some em 2,2 s); arrastando na vista 2D, a casa de
-  destino acende (vermelha se ocupada) e o personagem cresce 15%. Movimento pelo
+  destino acende (vermelha se ocupada) e o personagem cresce 15%; na mesa 3D também (`V.alvo`, um
+  quadrado no chão da casa sob o dedo, nada fora da mesa; o anel do escolhido some enquanto
+  arrasta). Prova com o three de verdade e só a GPU trocada: `__tests__/stage3d.test.ts` (o falso
+  renderer atualiza as matrizes, como o de verdade, senão o raio do toque erra). Movimento pelo
   `element.animate`, nada com `prefers-reduced-motion` (a estrela grande aparece parada).
 - **Pílulas brancas e menus em grade** (L3, A1/F9, Faísca e Explorador): `cena-viva/pills.ts`.
   O editor marca o workspace com `__szCenaPills` (como a `__szBlockWords`) e a extensão de palavras
@@ -67,6 +71,11 @@
   `translate`, que soma ao `transform` do SVG, só sem `prefers-reduced-motion`), toca um "toc" pelo
   Web Audio só com o Estúdio com som (`useStudioExecution().muted`, lido na hora) e a lixeira ganha
   `sz-lixeira-perto` pelos ganchos `onDragEnter/onDragExit/onDrop` da própria instância.
+  ⚠️ O Blockly 12 arrasta o bloco numa camada própria POR CIMA do workspace
+  (`svg.blocklyBlockDragSurface`, z-index 80): a lixeira nunca fica à frente dele. Por isso os mesmos
+  ganchos põem `sz-sobre-lixeira` na injeção, e o CSS deixa a camada translúcida (0,4) e acende o
+  cartão do canto. ⚠️ Nada de `scale` no grupo `.blocklyTrash`: no SVG ele escalava em volta da
+  origem errada e a lixeira saía do cartão justo com o bloco chegando; o retorno é só o brilho.
 - **"Começar" fantasma** (F8, só Faísca): na bancada vazia, editável e com o chapéu na paleta
   (`starterGhostWanted`), um botão tracejado sobre a bancada (abaixo da paleta aberta); o toque
   põe o `sz_frame_cv_comecar` com o escolhido do palco num gesto com Desfazer
