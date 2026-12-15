@@ -5,7 +5,10 @@ import {
   type ActivityPlayerView,
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
-import { createFaiscaBasicoManifest } from '@sistemazero/core/activity-games/manifests'
+import {
+  createFaiscaBasicoManifest,
+  createFaiscaIntermediarioManifest,
+} from '@sistemazero/core/activity-games/manifests'
 import type { ActivityInteractionDefinition } from '@sistemazero/core/activity-interactions'
 import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
 import {
@@ -54,9 +57,16 @@ const sessions = new Map<
   string,
   { view: ActivityPlayerView; definitions: Map<string, ActivityInteractionDefinition> }
 >()
-// Os 13 jogos da Faísca · Básico (`?jogo=1` a `?jogo=13`), do mesmo manifesto 02 que vai ao Admin.
-const faiscaManifest = createFaiscaBasicoManifest()
-function faiscaPublication(number: number) {
+// Os 13 jogos da Faísca (`?jogo=1` a `?jogo=13`), do mesmo manifesto 02 que vai ao Admin: o Básico,
+// ou o Intermediário com `&nivel=intermediario`. `&rodada=3` abre direto na rodada 3 (o cartão).
+const faiscaManifests = {
+  basico: createFaiscaBasicoManifest(),
+  intermediario: createFaiscaIntermediarioManifest(),
+}
+const nivelDa = (url: URL) =>
+  url.searchParams.get('nivel') === 'intermediario' ? 'intermediario' : 'basico'
+function faiscaPublication(number: number, nivel: keyof typeof faiscaManifests = 'basico') {
+  const faiscaManifest = faiscaManifests[nivel]
   if (faiscaManifest.kind !== 'library') return null
   const entry = faiscaManifest.activities[number - 1]
   if (!entry) return null
@@ -72,6 +82,22 @@ const interactionsOf = (publication: ReturnType<typeof faiscaPublication>) =>
       step.workspace.kind === 'interactive' ? [[step.id, step.workspace.interaction] as const] : [],
     ),
   )
+/** As 13 paradas de um nível, como o acervo da biblioteca as entrega. */
+function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
+  return Array.from({ length: 13 }, (_, index) => {
+    const item = faiscaPublication(index + 1, nivel)
+    return {
+      activityId: `9b000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+      revisionId: '9e000000-0000-4000-8000-000000000001',
+      number: index + 1,
+      title: item?.title ?? '',
+      publishedAt: new Date().toISOString(),
+      variants: [],
+      levels: null,
+    }
+  })
+}
+let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 const fontCss =
   '@font-face{font-family:PreviewNunito;src:url(/nunito.woff2);font-weight:200 900;font-display:swap}@font-face{font-family:PreviewBaloo;src:url(/baloo.woff2);font-weight:400 800;font-display:swap}:root{--font-nunito:PreviewNunito;--font-baloo:PreviewBaloo}'
 
@@ -92,38 +118,32 @@ const server = Bun.serve({
       )
     if (path.startsWith('/marca/') && /^\/marca\/[a-z-]+\.svg$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
-    if (path === '/edisvg/thinking.ee7ed2421dca.webp')
-      return new Response(
-        Bun.file(resolve(workspace, 'packages/edisvg/assets/thinking.ee7ed2421dca.webp')),
-      )
+    // As poses paradas do Zappy (a do balão e as que os jogos usam, como a da roda dos dias).
+    if (/^\/edisvg\/[a-z]+\.[0-9a-f]+\.webp$/.test(path))
+      return new Response(Bun.file(resolve(workspace, `packages/edisvg/assets${path.slice(7)}`)))
+    // A tela de fim busca a trilha e as tentativas, como no Kids: o acervo do nível aberto por último.
+    if (path.startsWith('/api/bibliotecas/acervo/'))
+      return Response.json({ items: trilhaDoNivel(ultimoNivel), hasMore: false, nextCursor: null })
+    if (path === '/api/bibliotecas/tentativas') return Response.json([])
     if (path === '/__preview/faisca') {
       // A ficha (abertura) de um jogo e a trilha da biblioteca, com dados públicos.
-      const publication = faiscaPublication(Number(url.searchParams.get('jogo') ?? 1))
+      const nivel = nivelDa(url)
+      const publication = faiscaPublication(Number(url.searchParams.get('jogo') ?? 1), nivel)
       const variant = publication?.variants[0]
       if (!publication || !variant) return new Response('Jogo inexistente', { status: 404 })
       return Response.json({
         content: toLearnerActivityContent(publication, variant.id),
-        items: Array.from({ length: 13 }, (_, index) => {
-          const item = faiscaPublication(index + 1)
-          return {
-            activityId: `9b000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
-            revisionId: randomUUID(),
-            number: index + 1,
-            title: item?.title ?? '',
-            publishedAt: new Date().toISOString(),
-            variants: [],
-            levels: null,
-          }
-        }),
+        items: trilhaDoNivel(nivel),
       })
     }
     if (path === '/__preview/initial') {
       const jogo = url.searchParams.get('jogo')
+      ultimoNivel = nivelDa(url)
       const templateId = url.searchParams.get('template') ?? MISSAO_SABER_PILOT_ACTIVITIES[0]!.id
       if (!jogo && !MISSAO_SABER_PILOT_ACTIVITIES.some((item) => item.id === templateId))
         return new Response('Modelo inexistente', { status: 404 })
       const publication = jogo
-        ? faiscaPublication(Number(jogo))
+        ? faiscaPublication(Number(jogo), nivelDa(url))
         : ActivityPublicationContentSchema.parse(createMissaoSaberDraft(templateId, randomUUID))
       if (!publication) return new Response('Jogo inexistente', { status: 404 })
       const variant = publication.variants[0]!
@@ -135,7 +155,9 @@ const server = Bun.serve({
               MISSAO_SABER_PILOT_ACTIVITIES.find((item) => item.id === templateId)!.interaction,
             ]),
           )
-      const content = toLearnerActivityContent(publication, variant.id)!
+      const learner = toLearnerActivityContent(publication, variant.id)!
+      const rodada = Math.max(1, Number(url.searchParams.get('rodada') ?? 1))
+      const content = { ...learner, steps: learner.steps.slice(rodada - 1) }
       const base = playerView()
       const view: ActivityPlayerView = {
         ...base,

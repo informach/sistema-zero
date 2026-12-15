@@ -1,14 +1,29 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
-import { type ReactNode, useEffect, useState } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   FaiscaJogoAbertura,
   FaiscaTrilhaBiblioteca,
   faiscaGameMechanic,
+  faiscaJogoNaTrilha,
+  faiscaTelaDoJogo,
   faiscaTrilhaDaBiblioteca,
 } from '../../src/components/kids/faisca/faisca-jogos'
+
+const MAPA = { href: '#mapa', label: 'Voltar ao mapa da trilha' }
+
+/** A tela de jogo como a página da Faísca pinta: a cor clara da ilha de ponta a ponta. */
+function TelaDeJogo({ cores, children }: { cores: CSSProperties; children: ReactNode }) {
+  return (
+    <div className="min-h-dvh bg-(--fg-ilha-clara)" style={cores}>
+      <main className="mx-auto flex max-w-[73.25rem] flex-col gap-6 px-5 py-5 md:px-10 md:py-8 lg:px-16">
+        {children}
+      </main>
+    </div>
+  )
+}
 
 const api = createActivityPlayerApi('/__preview')
 const unused = () => null
@@ -42,19 +57,23 @@ function FaiscaTela({ tela }: { tela: string }) {
   const mechanic = faiscaGameMechanic(data.content)
   if (!mechanic) return <p role="alert">Não é um jogo.</p>
   return (
-    <FaiscaJogoAbertura
-      content={data.content}
-      mechanic={mechanic}
-      withdrawn={false}
-      message={null}
-      acao={{ kind: 'start', busy: false, onStart: () => {} }}
-    />
+    <TelaDeJogo cores={faiscaJogoNaTrilha(data.content.title, mechanic).cores}>
+      <FaiscaJogoAbertura
+        content={data.content}
+        mechanic={mechanic}
+        withdrawn={false}
+        message={null}
+        acao={{ kind: 'start', busy: false, onStart: () => {} }}
+        back={{ label: MAPA.label, onExit: () => (location.hash = 'saiu') }}
+      />
+    </TelaDeJogo>
   )
 }
 
 /** Ensaio local: usa o player e o CSS reais. Nenhuma chamada ao ambiente publicado. */
 function Preview() {
   const tela = new URLSearchParams(location.search).get('tela')
+  if (tela === 'abertura') return <FaiscaTela tela={tela} />
   if (tela)
     return (
       <Frame>
@@ -80,6 +99,29 @@ function PlayerPreview() {
       .then(setInitial)
       .catch((failure) => setError(String(failure)))
   }, [])
+  // Os jogos da Faísca abrem na tela de jogo, como na tentativa do Kids.
+  const mechanic = initial ? faiscaGameMechanic(initial.content) : null
+  if (initial && mechanic) {
+    const tela = faiscaTelaDoJogo(initial, mechanic, {
+      back: MAPA,
+      onExit: () => {
+        location.hash = 'saiu'
+      },
+    })
+    return (
+      <TelaDeJogo cores={tela.cores}>
+        <ActivityPlayer
+          key={initial.attempt.id}
+          initial={initial}
+          api={api}
+          workspace={unused}
+          playStage={unused}
+          onRestarted={() => location.reload()}
+          game={tela.game}
+        />
+      </TelaDeJogo>
+    )
+  }
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-6 p-4 sm:p-8">
       <header className="flex items-center justify-between gap-4 border-b border-border pb-4">

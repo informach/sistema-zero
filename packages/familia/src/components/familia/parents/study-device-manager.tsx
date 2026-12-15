@@ -4,6 +4,7 @@ import {
   STUDY_DURATIONS,
   type StudyDuration,
   type StudyGrantView,
+  studyDurationSchema,
   studyGrantSchema,
 } from '@sistemazero/member-shell/lib/study-access'
 import {
@@ -51,6 +52,7 @@ import {
   RevokeAccessDialog,
 } from './study-access-dialogs'
 import { AccessCodeResult, ChildJoinedNotice } from './study-access-result'
+import { StudyPin } from './study-pin'
 
 type CodeView = { code: string; codeExpiresAt: string }
 
@@ -82,12 +84,13 @@ export function GrantStateChip({ state }: { state: GrantState }) {
 
 /** O que muda quando um código é usado (o último uso fica de fora: muda a cada entrada). */
 function grantSignature(grant: StudyGrantView): string {
-  return `${grant.expiresAt}|${grant.revokedAt ?? ''}`
+  return `${grant.continuous ? 'continuous' : grant.expiresAt}|${grant.revokedAt ?? ''}`
 }
 
 function grantLine(grant: StudyGrantView, state: GrantState): string {
   if (state === 'revoked') return 'Para usar de novo, clique em Autorizar aparelho outra vez.'
   if (state === 'expired') return `O acesso terminou em ${formatAccessEnd(grant.expiresAt)}.`
+  if (grant.continuous) return 'Até você remover o acesso ou após 365 dias sem entrar.'
   if (state === 'expiring')
     return `Pode entrar até ${formatAccessEnd(grant.expiresAt)}. Renove para não interromper.`
   return `Pode entrar até ${formatAccessEnd(grant.expiresAt)}.`
@@ -107,6 +110,7 @@ export function StudyDeviceManager({
 }) {
   const [grants, setGrants] = useState<StudyGrantView[] | null>(null)
   const [adding, setAdding] = useState(false)
+  const [pinRequired, setPinRequired] = useState<boolean | null>(null)
   const [label, setLabel] = useState('Computador de casa')
   const [duration, setDuration] = useState<StudyDuration>(90)
   const [prepared, setPrepared] = useState(false)
@@ -139,8 +143,11 @@ export function StudyDeviceManager({
       undefined,
       'GET',
     )
-    const view = z.object({ grants: z.array(studyGrantSchema) }).safeParse(result)
+    const view = z
+      .object({ grants: z.array(studyGrantSchema), pinRequired: z.boolean().optional() })
+      .safeParse(result)
     if (!view.success) throw new StudyRequestError('INVALID_RESPONSE', CONNECTION_MESSAGE)
+    setPinRequired(view.data.pinRequired ?? null)
     setGrants(view.data.grants)
     onGrants?.(profileId, view.data.grants)
     const baseline = codeBaseline.current
@@ -172,7 +179,7 @@ export function StudyDeviceManager({
           // Só o código: um rascunho antigo do "Neste aparelho" é ignorado.
           mode: z.literal(GRANT_MODE),
           label: z.string(),
-          duration: z.union([z.literal(0), z.literal(7), z.literal(30), z.literal(90)]),
+          duration: studyDurationSchema,
         })
         .safeParse(JSON.parse(sessionStorage.getItem(draftKey) ?? 'null'))
       if (draft.success) {
@@ -200,12 +207,14 @@ export function StudyDeviceManager({
     setReauth(false)
     try {
       await action()
+      return true
     } catch (err) {
       setRevoking(null)
       setRenewing(null)
       setRenaming(null)
       setError(studyErrorMessage(err))
       setReauth(err instanceof StudyRequestError && err.code === 'PARENT_REAUTH_REQUIRED')
+      return false
     } finally {
       setBusy(false)
     }
@@ -337,6 +346,22 @@ export function StudyDeviceManager({
                     </div>
                   </div>
                   <p className="text-sm">{grantLine(grant, state)}</p>
+                  <button
+                    className="min-h-11 self-start font-bold text-sm text-primary underline"
+                    type="button"
+                    disabled={!prepared || busy}
+                    onClick={() => {
+                      setLabel(grant.label)
+                      setDuration(0)
+                      setAdding(true)
+                      setCode(null)
+                      setJoined(null)
+                      codeBaseline.current = null
+                      requestAnimationFrame(() => document.getElementById('device-label')?.focus())
+                    }}
+                  >
+                    Gerar novo código
+                  </button>
                 </li>
               )
             })}
@@ -370,7 +395,8 @@ export function StudyDeviceManager({
               <Smartphone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
               <span>
                 Você gera um código e {name} digita no Sistema Zero Kids, no aparelho em que vai
-                criar.
+                criar. O código libera o navegador em que for usado. Se perdeu um aparelho, encerre
+                o acesso dele também.
               </span>
             </p>
             <Field label="Nome do aparelho" htmlFor="device-label">
@@ -392,11 +418,13 @@ export function StudyDeviceManager({
               describedBy="device-end"
             />
             <p id="device-end" className="font-bold text-sm">
-              {`Se o código for usado hoje, termina ${endPhrase}.`}
+              {duration === 365
+                ? 'O acesso expira após 365 dias sem entrar.'
+                : `Se o código for usado hoje, termina ${endPhrase}.`}
             </p>
             <p className="text-muted-foreground text-sm">
-              No computador de casa, 90 dias evita novos pedidos de ajuda por mais tempo. Em um
-              aparelho emprestado, prefira somente hoje. Você pode encerrar antes.
+              Em casa, você pode escolher o acesso contínuo. Em um aparelho emprestado, prefira
+              somente hoje. Você pode encerrar antes.
             </p>
             <div className="rounded-2xl bg-(--band-creme) p-4 text-sm" aria-live="polite">
               <p className="font-bold">Resumo</p>
@@ -407,7 +435,10 @@ export function StudyDeviceManager({
                 <dd className="break-words">{label.trim() || 'Sem nome ainda'}</dd>
                 <dt className="text-muted-foreground">Prazo</dt>
                 <dd>
-                  {durationLabel}, termina {endPhrase} (contando a partir do uso do código)
+                  {durationLabel}
+                  {duration === 365
+                    ? ' ou após 365 dias sem entrar'
+                    : `, termina ${endPhrase} (contando a partir do uso do código)`}
                 </dd>
               </dl>
             </div>
@@ -492,6 +523,20 @@ export function StudyDeviceManager({
               criador(a) e clica no próprio perfil para continuar até o prazo terminar.
             </p>
           </section>
+        ) : null}
+        {pinRequired !== null ? (
+          <StudyPin
+            key={profileId}
+            name={name}
+            enabled={pinRequired}
+            busy={busy}
+            save={(pin) =>
+              run(async () => {
+                await studyRequest('/api/study/grants', { profileId, pin }, 'PATCH')
+                setPinRequired(pin !== null)
+              })
+            }
+          />
         ) : null}
         <section className="sz-card flex flex-col gap-2 p-5 text-sm">
           <h3 className="font-extrabold">Bom saber</h3>

@@ -94,4 +94,20 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
     skill: 'Desafio extra em 3D',
     home: 'Contar o que não se vê pede imaginar o espaço. Montem torres com blocos e contem juntos, inclusive os de baixo.',
   },
+  espelho: {
+    skill: 'Espelho',
+    home: 'No espelho, a figura fica virada, não copiada. Dobrem um papel, cortem um pedacinho e abram juntos para ver.',
+  },
+  roda: {
+    skill: 'Dias da semana',
+    home: 'Os dias andam em roda: depois de sábado vem domingo de novo. Contem nos dedos os dias até um passeio da família.',
+  },
+  casas: {
+    skill: 'Juntar pistas',
+    home: 'Usar duas pistas ao mesmo tempo, inclusive as que dizem “não”, é o coração da lógica. Pergunte: o que essa pista proíbe?',
+  },
+  combinacoes: {
+    skill: 'Combinar',
+    home: 'Arrumar as escolhas numa tabela ajuda a não esquecer nenhuma e a não repetir. Montem roupas de boneca juntos e contem.',
+  },
 }

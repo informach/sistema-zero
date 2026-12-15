@@ -110,7 +110,9 @@ export function RenewAccessDialog({
             <dt className="font-bold">Prazo atual</dt>
             <dd>
               {grantIsLive(grant)
-                ? `Até ${formatAccessEnd(grant.expiresAt)}`
+                ? grant.continuous
+                  ? 'Até você remover o acesso ou após 365 dias sem entrar.'
+                  : `Até ${formatAccessEnd(grant.expiresAt)}`
                 : `Venceu em ${formatAccessEnd(grant.expiresAt)}`}
             </dd>
           </dl>
@@ -124,7 +126,9 @@ export function RenewAccessDialog({
             describedBy="renew-end"
           />
           <p id="renew-end" className="text-sm font-bold">
-            Nova data: termina {accessEndPreviewPhrase(days)}.
+            {days === 365
+              ? 'O acesso expira após 365 dias sem entrar.'
+              : `Nova data: termina ${accessEndPreviewPhrase(days)}.`}
           </p>
           <p className="text-xs text-muted-foreground">
             Só muda o acesso de {name} neste aparelho. Os irmãos continuam como estão.

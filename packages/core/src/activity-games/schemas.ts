@@ -22,6 +22,11 @@ export const FAISCA_GAME_MECHANICS = [
   'sorteio',
   'desenho',
   'cubos3d',
+  // Intermediário: quatro mecânicas novas.
+  'espelho',
+  'roda',
+  'casas',
+  'combinacoes',
 ] as const
 export type FaiscaGameMechanic = (typeof FAISCA_GAME_MECHANICS)[number]
 
@@ -53,6 +58,35 @@ export const FAISCA_PICTURES = [
   'gato',
   'peixe',
 ] as const
+/** Figuras do trem (tema do colar): a cor da conta vira figura. */
+export const FAISCA_TRAIN_PICTURES = { amarelo: 'sol', azul: 'lua', rosa: 'estrela' } as const
+export const FAISCA_WEEK_DAYS = [
+  'domingo',
+  'segunda',
+  'terça',
+  'quarta',
+  'quinta',
+  'sexta',
+  'sábado',
+] as const
+export const FAISCA_PAPER_SHAPES = ['bola', 'triangulo_esquerda', 'triangulo_direita'] as const
+export const FAISCA_TRAIL_COLORS = ['azul', 'laranja', 'verde', 'rosa', 'roxo'] as const
+export const FAISCA_HOUSE_ITEMS = ['gato', 'cachorro', 'coelho', 'ana', 'bia', 'caio'] as const
+export const FAISCA_HOUSE_RULES = ['em', 'nao_em', 'pontas', 'nao_pontas', 'antes'] as const
+export const FAISCA_WAYPOINTS = ['maca', 'flor'] as const
+export const FAISCA_COMBO_ITEMS = [
+  'cartola',
+  'bone',
+  'amarela',
+  'verde',
+  'roxa',
+  'morango',
+  'chocolate',
+  'menta',
+  'granulado',
+  'calda',
+] as const
+export const FAISCA_CARD_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const
 export const FAISCA_CHANCE_ITEMS = ['estrela', 'lua'] as const
 export const FAISCA_CHANCE_ANSWERS = ['certeza', 'pode', 'impossivel'] as const
 export const FAISCA_MONSTER_COLORS = ['azul', 'verde', 'rosa'] as const
@@ -69,34 +103,92 @@ const id = z.string().regex(/^[a-z][a-z0-9_-]{0,39}$/)
 const int = (min: number, max: number) => z.number().int().min(min).max(max)
 const unique = (values: readonly unknown[]) =>
   new Set(values.map((value) => JSON.stringify(value))).size === values.length
-const options = z.array(int(0, 9)).min(2).max(4).refine(unique).readonly()
+/** Cartas de bolinhas: até 12 (o Intermediário conta até doze). */
+const options = z.array(int(0, 12)).min(2).max(4).refine(unique).readonly()
 const explanation = z.string().trim().min(1).max(800)
 const bead = z.enum(FAISCA_BEAD_COLORS)
 const picture = z.enum(FAISCA_PICTURES)
 const cell = z.tuple([int(-2, 12), int(-2, 12)]).readonly()
 const cells = z.array(cell).min(1).max(16).refine(unique).readonly()
 const point = z.strictObject({ x: int(0, 9), y: int(0, 9) }).readonly()
-const answer = int(0, 9).nullable()
+const answer = int(0, 12).nullable()
+const shortText = z.string().trim().min(1).max(200)
+
+/** Uma alternativa do cartão de desafio (rodada 3 do Intermediário). */
+const paperMark = z
+  .strictObject({ shape: z.enum(FAISCA_PAPER_SHAPES), x: int(0, 7), y: int(0, 4) })
+  .readonly()
+const cardOption = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('numero'), value: int(0, 12) }).readonly(),
+  /** Uma casa da malha do caminho; a figura marca a casa com a letra da alternativa. */
+  z.strictObject({ kind: z.literal('casa'), x: int(0, 9), y: int(0, 9) }).readonly(),
+  /** O papel aberto, com os furos nas duas metades. */
+  z
+    .strictObject({ kind: z.literal('folha'), marks: z.array(paperMark).min(1).max(8).readonly() })
+    .readonly(),
+  z.strictObject({ kind: z.literal('peca'), cells, color: bead }).readonly(),
+  z.strictObject({ kind: z.literal('dia'), day: int(0, 6) }).readonly(),
+  /** Uma pessoa; duas são “iguais”; nenhuma é “não dá para saber”. */
+  z
+    .strictObject({
+      kind: z.literal('pessoas'),
+      ids: z.array(z.enum(FAISCA_HOUSE_ITEMS)).max(2).refine(unique).readonly(),
+    })
+    .readonly(),
+  /** Um dos caminhos da formiga; a figura marca o caminho com a letra da alternativa. */
+  z.strictObject({ kind: z.literal('trilha'), id }).readonly(),
+])
+export type FaiscaCardOption = z.infer<typeof cardOption>
+/**
+ * Cartão de desafio: a figura é o próprio brinquedo da rodada, parado; as 5 alternativas ficam aqui
+ * e a certa fica na solução privada. “Testar no brinquedo” abre a mesma configuração e vira apoio.
+ */
+const card = z
+  .strictObject({
+    options: z.array(cardOption).length(5).refine(unique).readonly(),
+    /** O que o Zappy diz quando a criança abre o brinquedo. */
+    toyPrompt: shortText,
+  })
+  .readonly()
+export type FaiscaCard = z.infer<typeof card>
 
 const ninhos = z
   .strictObject({
     mechanic: z.literal('ninhos'),
-    birds: int(1, 8),
+    /** Quem se move (passarinhos; no tema filhotes, as minhocas). */
+    birds: int(1, 12),
+    /** Os lugares (ninhos; no tema filhotes, os filhotes). */
     nests: int(1, 8),
-    question: z.enum(['nos_ninhos', 'sem_ninho', 'ninhos_faltam']),
-    options,
+    /** Quantos cabem em cada lugar: 2 no “duas minhocas para cada filhote”. */
+    perNest: int(2, 3).optional(),
+    theme: z.enum(['filhotes']).optional(),
+    question: z.enum(['nos_ninhos', 'sem_ninho', 'ninhos_faltam', 'alimentar', 'faltam', 'total']),
+    options: options.optional(),
+    card: card.optional(),
   })
   .readonly()
 const barquinho = z
   .strictObject({
     mechanic: z.literal('barquinho'),
-    start: int(0, 9),
+    /** Quantos há no começo; com `ask: 'inicio'`, quantos há no FIM (a viagem volta). */
+    start: int(0, 12),
     moves: z
       .array(z.strictObject({ dir: z.enum(['in', 'out']), count: int(1, 5) }).readonly())
       .min(1)
       .max(3)
-      .readonly(),
+      .readonly()
+      .optional(),
+    /** Paradas em que gente entra E sai ao mesmo tempo (no lugar de `moves`). */
+    stops: z
+      .array(z.strictObject({ in: int(0, 5), out: int(0, 5) }).readonly())
+      .min(1)
+      .max(3)
+      .readonly()
+      .optional(),
+    theme: z.enum(['onibus']).optional(),
+    ask: z.enum(['fim', 'inicio']).optional(),
     options,
+    card: card.optional(),
   })
   .readonly()
 const balanca = z
@@ -105,6 +197,14 @@ const balanca = z
     left: int(0, 12),
     right: int(0, 12),
     maxMoves: int(1, 12).optional(),
+    /** Melancias no prato esquerdo, que fica fixo; cada uma pesa `weight` maçãs. */
+    melons: z
+      .strictObject({ count: int(1, 3), weight: int(2, 4) })
+      .readonly()
+      .optional(),
+    /** Maçãs na cesta, para pôr e tirar do prato direito (com melancias). */
+    basket: int(1, 12).optional(),
+    card: card.optional(),
   })
   .readonly()
 const colar = z
@@ -114,6 +214,19 @@ const colar = z
     beads: z.array(bead.nullable()).min(4).max(16).readonly(),
     leaf: z.array(int(0, 15)).max(4).refine(unique).readonly().optional(),
     cut: z.boolean(),
+    /**
+     * Tema trem: `beads` são os vagões à vista, os outros até `wagons` estão no túnel. Pergunta o
+     * vagão da bandeira (`flag`, contando do 1) ou quantas figuras de uma cor (`countOf`).
+     */
+    train: z
+      .strictObject({
+        wagons: int(4, 12),
+        flag: int(1, 12).optional(),
+        countOf: bead.optional(),
+      })
+      .readonly()
+      .optional(),
+    card: card.optional(),
   })
   .readonly()
 const encaixe = z
@@ -127,6 +240,7 @@ const encaixe = z
       .refine((holes) => unique(holes.map((hole) => hole.id)))
       .readonly(),
     startTurns: int(0, 3),
+    card: card.optional(),
   })
   .readonly()
 const caminho = z
@@ -135,9 +249,23 @@ const caminho = z
     columns: int(3, 8),
     rows: int(2, 6),
     start: point,
-    home: point,
+    /** Opcional só quando as setas já vêm prontas (`given`): o brinquedo do cartão. */
+    home: point.optional(),
     rocks: z.array(point).max(12).refine(unique).readonly(),
     maxCommands: int(1, 12),
+    /** Paradas obrigatórias: chegar em casa passando por todas. */
+    waypoints: z
+      .array(
+        z
+          .strictObject({ x: int(0, 9), y: int(0, 9), picture: z.enum(FAISCA_WAYPOINTS) })
+          .readonly(),
+      )
+      .max(2)
+      .readonly()
+      .optional(),
+    /** Setas já montadas: a criança só aperta Voar. */
+    given: z.array(z.enum(FAISCA_PATH_COMMANDS)).min(1).max(12).readonly().optional(),
+    card: card.optional(),
   })
   .readonly()
 const montagem = z
@@ -150,6 +278,11 @@ const montagem = z
       .max(5)
       .refine((pieces) => unique(pieces.map((piece) => piece.id)))
       .readonly(),
+    /** Casas já ocupadas (cinza), em volta do alvo. */
+    blocked: z.array(cell).max(16).refine(unique).readonly().optional(),
+    /** Há peças a mais: elas podem ficar na bandeja. */
+    spare: z.boolean().optional(),
+    card: card.optional(),
   })
   .readonly()
 const snake = z
@@ -163,10 +296,35 @@ const snake = z
 const medir = z
   .strictObject({
     mechanic: z.literal('medir'),
-    snakes: z.tuple([snake, snake]).readonly(),
+    /** Opcional só nos caminhos da formiga (`trails`). */
+    snakes: z.tuple([snake, snake]).readonly().optional(),
+    /** Medida de cada cobrinha em blocos: 1 pequeno, 2 grande. */
+    units: z
+      .tuple([int(1, 2), int(1, 2)])
+      .readonly()
+      .optional(),
+    /** Com `units`: a criança põe os blocos (senão eles já aparecem desenhados). */
+    fill: z.boolean().optional(),
+    /** Caminhos da formiga na malha de pontos, em pedacinhos de uma unidade. */
+    trails: z
+      .array(
+        z
+          .strictObject({
+            id,
+            color: z.enum(FAISCA_TRAIL_COLORS),
+            points: z.array(point).min(2).max(13).readonly(),
+          })
+          .readonly(),
+      )
+      .min(2)
+      .max(5)
+      .refine((items) => unique(items.map((item) => item.id)))
+      .readonly()
+      .optional(),
+    card: card.optional(),
     asks: z
-      .array(z.enum(['maior', 'diferenca']))
-      .min(1)
+      .array(z.enum(['maior', 'diferenca', 'quantos']))
+      .min(0)
       .max(2)
       .refine(unique)
       .readonly(),
@@ -185,6 +343,7 @@ const sequencia = z
       .refine((cards) => unique(cards.map((card) => card.id)))
       .readonly(),
     slots: int(3, 5),
+    card: card.optional(),
   })
   .readonly()
 const monster = z
@@ -220,6 +379,7 @@ const pistas = z
       .refine((items) => unique(items.map((item) => item.id)))
       .readonly(),
     askUseless: z.boolean(),
+    card: card.optional(),
   })
   .readonly()
 const chanceItem = z.enum(FAISCA_CHANCE_ITEMS)
@@ -234,6 +394,13 @@ const sorteio = z
     /** Arrumar o saquinho para que sair este item seja certo. */
     arrange: chanceItem.optional(),
     draws: int(0, 5),
+    /** Segundo saquinho: em qual é mais fácil tirar estrela? (`bag` é o primeiro) */
+    compareWith: z.array(chanceItem).min(1).max(6).readonly().optional(),
+    /** Itens na mesa para pôr no saquinho: arrumar para estrela e lua terem a mesma chance. */
+    equalize: z.array(chanceItem).max(6).readonly().optional(),
+    /** Tirar sem olhar até ter certeza de pegar este item (o brinquedo do cartão). */
+    guarantee: chanceItem.optional(),
+    card: card.optional(),
   })
   .readonly()
 const drawItem = z
@@ -259,6 +426,7 @@ const desenho = z
         .readonly(),
       z.strictObject({ kind: z.literal('pares'), from: picture, to: picture }).readonly(),
     ]),
+    card: card.optional(),
   })
   .readonly()
 const cubos3d = z
@@ -267,26 +435,139 @@ const cubos3d = z
     cubes: z
       .array(z.tuple([int(0, 3), int(0, 3), int(0, 3)]).readonly())
       .min(1)
-      .max(9)
+      .max(12)
       .refine(unique)
       .readonly(),
     options,
+    /** Caixa a completar (largura, altura, fundo): a pergunta vira “quantos faltam?”. */
+    target: z
+      .tuple([int(1, 3), int(1, 3), int(1, 3)])
+      .readonly()
+      .optional(),
+    card: card.optional(),
+  })
+  .readonly()
+const espelho = z
+  .strictObject({
+    mechanic: z.literal('espelho'),
+    /** Colunas de cada metade; o espelho fica entre `columns - 1` e `columns`. */
+    columns: int(2, 4),
+    rows: int(2, 5),
+    colors: z.array(bead).min(1).max(2).refine(unique).readonly(),
+    /** pintar: a criança pinta a metade direita. dobra: papel dobrado com furos (brinquedo do cartão). */
+    mode: z.enum(['pintar', 'dobra']),
+    /** Quadradinhos pintados da metade esquerda (modo pintar). */
+    cells: z
+      .array(z.strictObject({ x: int(0, 3), y: int(0, 4), color: bead }).readonly())
+      .max(10)
+      .readonly(),
+    /** Furos na metade esquerda do papel dobrado (modo dobra). */
+    marks: z.array(paperMark).max(4).readonly(),
+    card: card.optional(),
+  })
+  .readonly()
+const roda = z
+  .strictObject({
+    mechanic: z.literal('roda'),
+    /** Onde o Zappy começa (0 = domingo) e como esse dia se chama na história. */
+    start: int(0, 6),
+    label: z.enum(['hoje', 'ontem']),
+    /** Quantos dias andar a partir de `start`: o dia pedido. */
+    steps: int(-6, 13),
+    card: card.optional(),
+  })
+  .readonly()
+const houseClue = z
+  .strictObject({
+    item: z.enum(FAISCA_HOUSE_ITEMS),
+    rule: z.enum(FAISCA_HOUSE_RULES),
+    /** Casa (0 a 2, da esquerda) para `em` e `nao_em`. */
+    slot: int(0, 2).optional(),
+    /** Para `antes`: `item` vem antes de `other` (na fila, é mais alto). */
+    other: z.enum(FAISCA_HOUSE_ITEMS).optional(),
+  })
+  .readonly()
+const casas = z
+  .strictObject({
+    mechanic: z.literal('casas'),
+    /** casas: bichos em três casas (azul, amarela, verde). fila: crianças do mais alto ao mais baixo. */
+    mode: z.enum(['casas', 'fila']),
+    items: z.array(z.enum(FAISCA_HOUSE_ITEMS)).length(3).refine(unique).readonly(),
+    clues: z.array(houseClue).min(1).max(3).refine(unique).readonly(),
+    card: card.optional(),
+  })
+  .readonly()
+const combinacoes = z
+  .strictObject({
+    mechanic: z.literal('combinacoes'),
+    theme: z.enum(['roupas', 'sorvete']),
+    /** Linhas da tabela (chapéus, sabores) e colunas (camisetas, coberturas). */
+    rows: z.array(z.enum(FAISCA_COMBO_ITEMS)).min(2).max(3).refine(unique).readonly(),
+    columns: z.array(z.enum(FAISCA_COMBO_ITEMS)).min(2).max(3).refine(unique).readonly(),
+    card: card.optional(),
   })
   .readonly()
 
 function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[], string] | null {
+  const cardIssue = config.card ? faiscaCardOptionsIssue(config) : null
+  if (cardIssue) return [['card', 'options'], cardIssue]
+  if (config.mechanic === 'ninhos') {
+    const room = config.nests * (config.perNest ?? 1)
+    if (config.theme && !config.perNest)
+      return [['perNest'], 'No tema filhotes, diga quantas minhocas cada filhote come.']
+    if (config.question === 'alimentar') {
+      if (config.birds < room) return [['birds'], 'Para dar comida a todos, faltam minhocas.']
+    } else if (!config.options) return [['options'], 'Escolha as cartas da pergunta.']
+    if (config.question === 'faltam' && config.birds >= room)
+      return [['birds'], 'Para perguntar quantas faltam, precisa faltar alguma.']
+  }
   if (config.mechanic === 'barquinho') {
-    let total = config.start
-    for (const move of config.moves) {
-      total += move.dir === 'in' ? move.count : -move.count
-      if (total < 0 || total > 9) return [['moves'], 'O barquinho precisa ter de 0 a 9 sapos.']
+    if (!config.moves === !config.stops)
+      return [['moves'], 'Use passos (entra ou sai) ou paradas, um dos dois.']
+    const changes = config.stops
+      ? config.stops.flatMap((stop) => [stop.in, -stop.out])
+      : (config.moves ?? []).map((move) => (move.dir === 'in' ? move.count : -move.count))
+    let total = config.ask === 'inicio' ? config.start - faiscaBusDelta(config) : config.start
+    if (total < 0 || total > 12) return [['start'], 'O começo da viagem precisa ter de 0 a 12.']
+    for (const change of changes) {
+      total += change
+      if (total < 0 || total > 12)
+        return [['moves'], 'Em todo momento precisa haver de 0 a 12 passageiros.']
     }
   }
-  if (config.mechanic === 'balanca' && (config.left + config.right) % 2 !== 0)
-    return [['right'], 'A balança só equilibra com um total par de maçãs.']
-  if (config.mechanic === 'balanca' && config.left === config.right)
-    return [['right'], 'A balança não pode começar equilibrada.']
-  if (config.mechanic === 'colar') {
+  if (config.mechanic === 'balanca' && config.melons) {
+    const heavy = config.melons.count * config.melons.weight + config.left
+    if (config.basket === undefined) return [['basket'], 'Ponha maçãs na cesta.']
+    if (config.maxMoves !== undefined)
+      return [['maxMoves'], 'Com melancias não há limite de passadas.']
+    if (heavy === config.right) return [['right'], 'A balança não pode começar equilibrada.']
+    if (heavy > 12 || config.basket + config.right < heavy)
+      return [['basket'], 'A cesta precisa ter maçãs para equilibrar, até 12 no prato.']
+  } else if (config.mechanic === 'balanca') {
+    if (config.basket !== undefined) return [['basket'], 'A cesta só existe com melancias.']
+    if ((config.left + config.right) % 2 !== 0)
+      return [['right'], 'A balança só equilibra com um total par de maçãs.']
+    if (config.left === config.right) return [['right'], 'A balança não pode começar equilibrada.']
+  }
+  if (config.mechanic === 'colar' && config.train) {
+    const { wagons, flag, countOf } = config.train
+    if (config.beads.some((value) => value === null))
+      return [['beads'], 'No trem, os vagões à vista já vêm com figura.']
+    if (config.colors.some((color) => !(color in FAISCA_TRAIN_PICTURES)))
+      return [['colors'], 'O trem usa sol (amarelo), lua (azul) e estrela (rosa).']
+    if (config.beads.some((value) => value !== null && !config.colors.includes(value)))
+      return [['beads'], 'Os vagões precisam usar figuras da paleta.']
+    if (config.beads.length >= wagons) return [['train'], 'Deixe vagões dentro do túnel.']
+    if ((flag === undefined) === (countOf === undefined))
+      return [['train'], 'Pergunte o vagão da bandeira ou quantas figuras, um dos dois.']
+    if (flag !== undefined && (flag <= config.beads.length || flag > wagons))
+      return [['train', 'flag'], 'A bandeira fica num vagão dentro do túnel.']
+    if (countOf !== undefined && !config.colors.includes(countOf))
+      return [['train', 'countOf'], 'Conte uma figura do trem.']
+    if (countOf !== undefined && !config.card)
+      return [['card'], 'Contar as figuras do trem é o brinquedo do cartão.']
+    if (config.leaf?.length || config.cut) return [['train'], 'O trem não usa folha nem corte.']
+  } else if (config.mechanic === 'colar') {
     const blanks = config.beads.flatMap((value, index) => (value === null ? [index] : []))
     if (blanks.length === 0) return [['beads'], 'Deixe ao menos uma conta para a criança.']
     if (config.beads.some((value) => value !== null && !config.colors.includes(value)))
@@ -296,24 +577,78 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
   }
   if (config.mechanic === 'caminho') {
     const inside = (p: { x: number; y: number }) => p.x < config.columns && p.y < config.rows
-    if (![config.start, config.home, ...config.rocks].every(inside))
-      return [['rocks'], 'Tudo precisa ficar dentro da malha.']
+    const same = (a: { x: number; y: number }, b?: { x: number; y: number }) =>
+      b !== undefined && a.x === b.x && a.y === b.y
+    const stops = config.waypoints ?? []
     if (
-      config.rocks.some(
-        (rock) =>
-          (rock.x === config.start.x && rock.y === config.start.y) ||
-          (rock.x === config.home.x && rock.y === config.home.y),
+      ![config.start, ...(config.home ? [config.home] : []), ...config.rocks, ...stops].every(
+        inside,
       )
     )
+      return [['rocks'], 'Tudo precisa ficar dentro da malha.']
+    if (config.rocks.some((rock) => same(rock, config.start) || same(rock, config.home)))
       return [['rocks'], 'A pedra não pode estar no começo nem na casa.']
-    const shortest = faiscaShortestPath(config)
-    if (shortest === null || shortest > config.maxCommands)
-      return [['maxCommands'], 'O Zappy precisa conseguir chegar em casa com as setas permitidas.']
+    if (
+      stops.some(
+        (stop) =>
+          same(stop, config.start) ||
+          same(stop, config.home) ||
+          config.rocks.some((rock) => same(rock, stop)),
+      ) ||
+      new Set(stops.map((stop) => `${stop.x},${stop.y}`)).size !== stops.length
+    )
+      return [['waypoints'], 'Cada parada fica numa casa livre só dela.']
+    if (config.given) {
+      if (!config.card) return [['card'], 'Setas prontas só no brinquedo do cartão.']
+      if (config.given.length > config.maxCommands)
+        return [['given'], 'As setas prontas passam do limite.']
+      if (faiscaTracePath(config, config.given).blockedAt !== null)
+        return [['given'], 'Com as setas prontas o Zappy bate ou sai da malha.']
+    } else {
+      if (!config.home) return [['home'], 'Marque a casa do Zappy.']
+      const shortest = faiscaShortestPath(config)
+      if (shortest === null || shortest > config.maxCommands)
+        return [
+          ['maxCommands'],
+          'O Zappy precisa conseguir chegar em casa com as setas permitidas.',
+        ]
+    }
   }
-  if (config.mechanic === 'medir') {
+  if (config.mechanic === 'montagem' && config.blocked) {
+    const target = new Set(config.target.map(([x, y]) => `${x},${y}`))
+    if (config.blocked.some(([x, y]) => target.has(`${x},${y}`)))
+      return [['blocked'], 'As casas ocupadas ficam fora do alvo.']
+  }
+  if (config.mechanic === 'medir' && config.trails) {
+    if (config.snakes || config.units || config.asks.length)
+      return [['trails'], 'Os caminhos da formiga não usam cobrinhas.']
+    if (!config.card) return [['card'], 'Os caminhos da formiga são um cartão de desafio.']
+    for (const trail of config.trails)
+      if (faiscaTrailLength(trail.points) === null)
+        return [['trails'], 'Cada caminho anda de um ponto ao vizinho, sem pular.']
+  } else if (config.mechanic === 'medir') {
+    if (!config.snakes) return [['snakes'], 'Desenhe as duas cobrinhas.']
     const [a, b] = config.snakes
-    if (a.id === b.id || a.length === b.length)
-      return [['snakes'], 'As duas cobrinhas precisam ter tamanhos diferentes.']
+    if (a.id === b.id) return [['snakes'], 'As duas cobrinhas precisam de nomes diferentes.']
+    if (!config.asks.length) return [['asks'], 'Faça ao menos uma pergunta.']
+    if (config.units) {
+      if (config.snakes.some((item, index) => item.length % (config.units?.[index] ?? 1) !== 0))
+        return [['units'], 'Os blocos precisam cobrir cada cobrinha sem sobrar.']
+      if (config.units[0] === config.units[1] && a.length === b.length)
+        return [['snakes'], 'As duas cobrinhas precisam ter tamanhos diferentes.']
+      if (config.snakes.some((item) => item.offset !== 0))
+        return [['snakes'], 'Medindo com blocos, as cobrinhas começam na parede.']
+      if (config.asks.includes('quantos')) {
+        const blocks = b.length / config.units[1]
+        if (!config.options?.includes(blocks))
+          return [['options'], 'As cartas precisam incluir quantos blocos cobrem a segunda.']
+      }
+    } else {
+      if (a.length === b.length)
+        return [['snakes'], 'As duas cobrinhas precisam ter tamanhos diferentes.']
+      if (config.asks.includes('quantos') || config.fill)
+        return [['units'], 'Para contar blocos, diga o tamanho dos blocos.']
+    }
     if (
       config.asks.includes('diferenca') &&
       !config.options?.includes(Math.abs(a.length - b.length))
@@ -330,8 +665,89 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
         return [['clues'], 'A pista de olhos precisa dizer quantos.']
     }
   }
-  if (config.mechanic === 'sorteio' && config.questions.length === 0 && !config.arrange)
-    return [['questions'], 'Faça uma pergunta ou peça para arrumar o saquinho.']
+  if (config.mechanic === 'sorteio') {
+    const modes = [
+      config.questions.length > 0 || config.arrange !== undefined,
+      config.compareWith !== undefined,
+      config.equalize !== undefined,
+      config.guarantee !== undefined,
+    ].filter(Boolean).length
+    if (modes !== 1)
+      return [
+        ['questions'],
+        'Escolha uma brincadeira: perguntar, comparar dois saquinhos, igualar ou ter certeza.',
+      ]
+    if (config.equalize) {
+      const stars = [...config.bag, ...config.equalize].filter((item) => item === 'estrela').length
+      const moons = config.bag.length + config.equalize.length - stars
+      if (stars === 0 || moons === 0)
+        return [['equalize'], 'Para igualar, precisa haver estrela e lua.']
+      const bagStars = config.bag.filter((item) => item === 'estrela').length
+      if (bagStars * 2 === config.bag.length)
+        return [['bag'], 'O saquinho não pode começar com a mesma chance.']
+    }
+    if (config.guarantee && !config.bag.includes(config.guarantee))
+      return [['guarantee'], 'O saquinho precisa ter o item que se quer tirar.']
+    if (config.guarantee && !config.card)
+      return [['card'], 'Tirar até ter certeza é o brinquedo do cartão.']
+  }
+  if (config.mechanic === 'espelho') {
+    if (config.colors.length > 1 && config.mode === 'dobra')
+      return [['colors'], 'O papel dobrado tem uma cor só.']
+    if (config.mode === 'pintar') {
+      if (!config.cells.length) return [['cells'], 'Pinte ao menos um quadradinho da asa.']
+      if (config.marks.length) return [['marks'], 'Furos só no papel dobrado.']
+      if (config.cells.some((item) => item.x >= config.columns || item.y >= config.rows))
+        return [['cells'], 'Os quadradinhos ficam na metade esquerda.']
+      if (config.cells.some((item) => !config.colors.includes(item.color)))
+        return [['cells'], 'Use as cores da paleta.']
+      if (new Set(config.cells.map((item) => `${item.x},${item.y}`)).size !== config.cells.length)
+        return [['cells'], 'Um quadradinho aparece duas vezes.']
+    } else {
+      if (!config.marks.length) return [['marks'], 'Faça ao menos um furo no papel.']
+      if (config.cells.length) return [['cells'], 'O papel dobrado não tem quadradinhos pintados.']
+      if (!config.card) return [['card'], 'O papel dobrado é um cartão de desafio.']
+      if (config.marks.some((item) => item.x >= config.columns || item.y >= config.rows))
+        return [['marks'], 'Os furos ficam na metade dobrada.']
+    }
+  }
+  if (config.mechanic === 'casas') {
+    for (const clueItem of config.clues) {
+      if (!config.items.includes(clueItem.item))
+        return [['clues'], 'A pista fala de quem não está.']
+      const wantsSlot = clueItem.rule === 'em' || clueItem.rule === 'nao_em'
+      if (wantsSlot !== (clueItem.slot !== undefined))
+        return [['clues'], 'Só as pistas “mora em” e “não mora em” dizem a casa.']
+      if ((clueItem.rule === 'antes') !== (clueItem.other !== undefined))
+        return [['clues'], 'A pista de altura compara duas crianças.']
+      if (
+        clueItem.other &&
+        (clueItem.other === clueItem.item || !config.items.includes(clueItem.other))
+      )
+        return [['clues'], 'Compare duas crianças diferentes da fila.']
+      if ((config.mode === 'fila') !== (clueItem.rule === 'antes'))
+        return [['clues'], 'Na fila, as pistas comparam alturas; nas casas, dizem onde moram.']
+    }
+    if (faiscaHouseSolutions(config).length !== 1)
+      return [['clues'], 'As pistas precisam deixar um jeito só de arrumar.']
+  }
+  if (config.mechanic === 'combinacoes') {
+    const groups =
+      config.theme === 'roupas'
+        ? [
+            ['cartola', 'bone'],
+            ['amarela', 'verde', 'roxa'],
+          ]
+        : [
+            ['morango', 'chocolate', 'menta'],
+            ['granulado', 'calda'],
+          ]
+    if (
+      config.rows.some((item) => !groups[0]?.includes(item)) ||
+      config.columns.some((item) => !groups[1]?.includes(item))
+    )
+      return [['rows'], 'Use itens do tema: chapéus e camisetas, ou sabores e coberturas.']
+  }
   if (
     config.mechanic === 'desenho' &&
     config.items.some((item, index) =>
@@ -355,7 +771,14 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
       config.cubes.some((c) => c[0] === x && c[1] === y && c[2] === z)
     if (config.cubes.some(([x, y, z]) => y > 0 && !has(x, y - 1, z)))
       return [['cubes'], 'Todo cubinho de cima precisa estar apoiado em outro.']
-    if (!config.options.includes(config.cubes.length))
+    if (config.target) {
+      const [w, h, d] = config.target
+      if (config.cubes.some(([x, y, z]) => x >= w || y >= h || z >= d))
+        return [['cubes'], 'Os cubinhos ficam dentro da caixa.']
+      if (config.cubes.length >= w * h * d) return [['target'], 'Deixe buracos na caixa.']
+      if (!config.options.includes(faiscaCubesMissing(config)))
+        return [['options'], 'As cartas precisam incluir quantos faltam.']
+    } else if (!config.options.includes(config.cubes.length))
       return [['options'], 'As cartas precisam incluir a quantidade de cubinhos.']
   }
   return null
@@ -375,6 +798,10 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
   sorteio,
   desenho,
   cubos3d,
+  espelho,
+  roda,
+  casas,
+  combinacoes,
 ])
 export const FaiscaGameConfigSchema = faiscaGameConfigUnion
   .superRefine((config, ctx) => {
@@ -397,34 +824,78 @@ const poses = z
   .refine((items) => unique(items.map((item) => item.id)))
   .readonly()
 
+/** A alternativa certa do cartão e o porquê de cada errada (o Zappy diz depois de conferir). */
+const cardSolution = z
+  .strictObject({
+    answer: int(0, 4),
+    reasons: z.array(z.string().trim().max(300)).length(5).readonly(),
+  })
+  .readonly()
+
 export const FaiscaGameSolutionSchema = z
   .discriminatedUnion('mechanic', [
-    z.strictObject({ mechanic: z.literal('ninhos'), answer: int(0, 9), explanation }).readonly(),
-    z.strictObject({ mechanic: z.literal('barquinho'), answer: int(0, 9), explanation }).readonly(),
-    z.strictObject({ mechanic: z.literal('balanca'), explanation }).readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('ninhos'),
+        answer: int(0, 12),
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('barquinho'),
+        answer: int(0, 12),
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({ mechanic: z.literal('balanca'), explanation, card: cardSolution.optional() })
+      .readonly(),
     z
       .strictObject({
         mechanic: z.literal('colar'),
         block: z.array(bead).min(2).max(4).readonly(),
         cutAfter: int(1, 15).optional(),
         explanation,
+        card: cardSolution.optional(),
       })
       .readonly(),
-    z.strictObject({ mechanic: z.literal('encaixe'), hole: id, explanation }).readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('encaixe'),
+        hole: id,
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
     z
       .strictObject({
         mechanic: z.literal('caminho'),
         goal: z.enum(['reach', 'shortest']),
         explanation,
+        card: cardSolution.optional(),
       })
       .readonly(),
-    z.strictObject({ mechanic: z.literal('montagem'), reference: poses, explanation }).readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('montagem'),
+        reference: poses,
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
     z
       .strictObject({
         mechanic: z.literal('medir'),
-        bigger: id,
+        /** Opcional nos caminhos da formiga, que só têm cartão. */
+        bigger: id.optional(),
         difference: int(0, 9).optional(),
+        /** Quantos blocos cobrem a segunda cobrinha (pergunta `quantos`). */
+        count: int(0, 12).optional(),
         explanation,
+        card: cardSolution.optional(),
       })
       .readonly(),
     z
@@ -432,6 +903,7 @@ export const FaiscaGameSolutionSchema = z
         mechanic: z.literal('sequencia'),
         order: z.array(id).min(3).max(5).refine(unique).readonly(),
         explanation,
+        card: cardSolution.optional(),
       })
       .readonly(),
     z
@@ -440,13 +912,17 @@ export const FaiscaGameSolutionSchema = z
         hidden: id,
         useless: id.optional(),
         explanation,
+        card: cardSolution.optional(),
       })
       .readonly(),
     z
       .strictObject({
         mechanic: z.literal('sorteio'),
         answers: z.array(z.enum(FAISCA_CHANCE_ANSWERS)).max(2).readonly(),
+        /** Com dois saquinhos: o índice (0 = `bag`, 1 = `compareWith`) onde estrela é mais fácil. */
+        pick: int(0, 1).optional(),
         explanation,
+        card: cardSolution.optional(),
       })
       .readonly(),
     z
@@ -455,9 +931,44 @@ export const FaiscaGameSolutionSchema = z
         remainder: int(0, 9).optional(),
         more: picture.optional(),
         explanation,
+        card: cardSolution.optional(),
       })
       .readonly(),
-    z.strictObject({ mechanic: z.literal('cubos3d'), answer: int(0, 9), explanation }).readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('cubos3d'),
+        answer: int(0, 12),
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({ mechanic: z.literal('espelho'), explanation, card: cardSolution.optional() })
+      .readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('roda'),
+        answer: int(0, 6),
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('casas'),
+        /** Casa (ou lugar na fila) de cada item, na ordem de `items`. */
+        slots: z.array(int(0, 2)).length(3).refine(unique).readonly(),
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('combinacoes'),
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
   ])
   .readonly()
 export type FaiscaGameSolution = z.infer<typeof FaiscaGameSolutionSchema>
@@ -467,7 +978,7 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
   z
     .strictObject({
       mechanic: z.literal('ninhos'),
-      nestOf: z.array(int(0, 7).nullable()).max(8).readonly(),
+      nestOf: z.array(int(0, 7).nullable()).max(12).readonly(),
       answer,
     })
     .readonly(),
@@ -485,6 +996,8 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       mechanic: z.literal('colar'),
       filled: z.array(bead.nullable()).max(16).readonly(),
       cutAfter: int(1, 15).nullable(),
+      /** Trem: a figura escolhida para o vagão da bandeira. */
+      flag: bead.nullable().optional(),
     })
     .readonly(),
   z
@@ -503,6 +1016,12 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       offsets: z.tuple([int(0, 8), int(0, 8)]).readonly(),
       bigger: id.nullable(),
       difference: answer,
+      /** Blocos postos em cada cobrinha (com `fill`). */
+      filled: z
+        .tuple([int(0, 12), int(0, 12)])
+        .readonly()
+        .optional(),
+      count: answer.optional(),
     })
     .readonly(),
   z
@@ -524,6 +1043,10 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       answers: z.array(z.enum(FAISCA_CHANCE_ANSWERS).nullable()).max(2).readonly(),
       kept: z.array(z.boolean()).max(6).readonly(),
       draws: z.array(chanceItem).max(10).readonly(),
+      /** Dois saquinhos: qual foi escolhido. */
+      pick: int(0, 1).nullable().optional(),
+      /** Mesa: quais itens foram para o saquinho. */
+      added: z.array(z.boolean()).max(6).readonly().optional(),
     })
     .readonly(),
   z
@@ -537,7 +1060,53 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       more: picture.nullable(),
     })
     .readonly(),
-  z.strictObject({ mechanic: z.literal('cubos3d'), answer }).readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('cubos3d'),
+      answer,
+      /** Cubinhos que a criança pôs nos buracos da caixa. */
+      added: z
+        .array(z.tuple([int(0, 3), int(0, 3), int(0, 3)]).readonly())
+        .max(27)
+        .refine(unique)
+        .readonly()
+        .optional(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('espelho'),
+      painted: z
+        .array(z.strictObject({ x: int(0, 7), y: int(0, 4), color: bead }).readonly())
+        .max(40)
+        .readonly(),
+      opened: z.boolean(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('roda'),
+      zappy: int(0, 6),
+      answer: int(0, 6).nullable(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('casas'),
+      slotOf: z.array(int(0, 2).nullable()).length(3).readonly(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('combinacoes'),
+      /** Fotos tiradas: [linha, coluna]. */
+      photos: z
+        .array(z.tuple([int(0, 2), int(0, 2)]).readonly())
+        .max(9)
+        .refine(unique)
+        .readonly(),
+    })
+    .readonly(),
 ])
 export type FaiscaGamePlay = z.infer<typeof FaiscaGamePlaySchema>
 export type FaiscaGamePlayOf<M extends FaiscaGameMechanic> = Extract<
@@ -546,7 +1115,14 @@ export type FaiscaGamePlayOf<M extends FaiscaGameMechanic> = Extract<
 >
 
 export const ActivityFaiscaGameStateSchema = z
-  .strictObject({ kind: z.literal('faisca_game'), play: FaiscaGamePlaySchema })
+  .strictObject({
+    kind: z.literal('faisca_game'),
+    play: FaiscaGamePlaySchema,
+    /** Cartão de desafio: a alternativa escolhida (0 = A). */
+    choice: int(0, 4).nullable().optional(),
+    /** A criança abriu o brinquedo do cartão (conta como apoio). */
+    tested: z.boolean().optional(),
+  })
   .readonly()
 export type ActivityFaiscaGameState = z.infer<typeof ActivityFaiscaGameStateSchema>
 
@@ -555,14 +1131,27 @@ export function faiscaBeadBlanks(config: FaiscaGameConfigOf<'colar'>): number[] 
   return config.beads.flatMap((value, index) => (value === null ? [index] : []))
 }
 
-/** Menor número de setas; `null` sem caminho. Malha com y crescendo para baixo. */
+/**
+ * Menor número de setas até a casa passando por todas as paradas; `null` sem caminho (ou sem
+ * casa). Malha com y crescendo para baixo.
+ */
 export function faiscaShortestPath(config: FaiscaGameConfigOf<'caminho'>): number | null {
+  const home = config.home
+  if (!home) return null
   const blocked = new Set(config.rocks.map((rock) => `${rock.x},${rock.y}`))
-  const queue: [number, number, number][] = [[config.start.x, config.start.y, 0]]
-  const seen = new Set([`${config.start.x},${config.start.y}`])
+  const stops = config.waypoints ?? []
+  const all = (1 << stops.length) - 1
+  const maskAt = (x: number, y: number, mask: number) =>
+    stops.reduce(
+      (acc, stop, index) => (stop.x === x && stop.y === y ? acc | (1 << index) : acc),
+      mask,
+    )
+  const first = maskAt(config.start.x, config.start.y, 0)
+  const queue: [number, number, number, number][] = [[config.start.x, config.start.y, first, 0]]
+  const seen = new Set([`${config.start.x},${config.start.y},${first}`])
   for (let i = 0; i < queue.length; i++) {
-    const [x, y, distance] = queue[i] as [number, number, number]
-    if (x === config.home.x && y === config.home.y) return distance
+    const [x, y, mask, distance] = queue[i] as [number, number, number, number]
+    if (x === home.x && y === home.y && mask === all) return distance
     for (const [dx, dy] of [
       [0, -1],
       [1, 0],
@@ -573,9 +1162,11 @@ export function faiscaShortestPath(config: FaiscaGameConfigOf<'caminho'>): numbe
       const ny = y + dy
       const k = `${nx},${ny}`
       if (nx < 0 || ny < 0 || nx >= config.columns || ny >= config.rows) continue
-      if (blocked.has(k) || seen.has(k)) continue
-      seen.add(k)
-      queue.push([nx, ny, distance + 1])
+      const nextMask = maskAt(nx, ny, mask)
+      const key = `${k},${nextMask}`
+      if (blocked.has(k) || seen.has(key)) continue
+      seen.add(key)
+      queue.push([nx, ny, nextMask, distance + 1])
     }
   }
   return null
@@ -584,7 +1175,10 @@ export function faiscaShortestPath(config: FaiscaGameConfigOf<'caminho'>): numbe
 export type FaiscaPathTrace = Readonly<{
   points: readonly Readonly<{ x: number; y: number }>[]
   blockedAt: number | null
+  /** Chegou em casa (e parou lá). */
   reached: boolean
+  /** Índices das paradas obrigatórias por onde passou. */
+  visited: readonly number[]
 }>
 
 /** Segue as setas; para no primeiro passo que bate numa pedra ou sai da malha. */
@@ -605,12 +1199,23 @@ export function faiscaTracePath(
       ny >= config.rows ||
       config.rocks.some((rock) => rock.x === nx && rock.y === ny)
     )
-      return { points, blockedAt: index, reached: false }
+      return { points, blockedAt: index, reached: false, visited: visitedOf(points) }
     x = nx
     y = ny
     points.push({ x, y })
   }
-  return { points, blockedAt: null, reached: x === config.home.x && y === config.home.y }
+  const home = config.home
+  return {
+    points,
+    blockedAt: null,
+    reached: home !== undefined && x === home.x && y === home.y,
+    visited: visitedOf(points),
+  }
+  function visitedOf(path: readonly { x: number; y: number }[]): number[] {
+    return (config.waypoints ?? []).flatMap((stop, index) =>
+      path.some((p) => p.x === stop.x && p.y === stop.y) ? [index] : [],
+    )
+  }
 }
 
 export function faiscaMonsterMatches(
@@ -656,28 +1261,258 @@ export function faiscaAssemblyCells(
   }
 }
 
+/** Quanto a viagem muda (entra menos sai), somando passos ou paradas. */
+export function faiscaBusDelta(config: FaiscaGameConfigOf<'barquinho'>): number {
+  if (config.stops) return config.stops.reduce((sum, stop) => sum + stop.in - stop.out, 0)
+  return (config.moves ?? []).reduce(
+    (sum, move) => sum + (move.dir === 'in' ? move.count : -move.count),
+    0,
+  )
+}
+
+/** Pedacinhos de um caminho da formiga; `null` se ele pula, para no lugar ou anda torto. */
+export function faiscaTrailLength(
+  points: readonly Readonly<{ x: number; y: number }>[],
+): number | null {
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1] as { x: number; y: number }
+    const b = points[i] as { x: number; y: number }
+    if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) !== 1) return null
+  }
+  return points.length - 1
+}
+
+/** Quantos cubinhos faltam para completar a caixa. */
+export function faiscaCubesMissing(config: FaiscaGameConfigOf<'cubos3d'>): number {
+  const [w, h, d] = config.target ?? [0, 0, 0]
+  return w * h * d - config.cubes.length
+}
+
+/** A pista vale para esta arrumação? `slots[i]` é a casa (ou o lugar na fila) de `items[i]`. */
+export function faiscaHouseClueHolds(
+  config: FaiscaGameConfigOf<'casas'>,
+  clueItem: FaiscaGameConfigOf<'casas'>['clues'][number],
+  slots: readonly (number | null)[],
+): boolean | null {
+  const where = (item: string) => {
+    const index = config.items.indexOf(item as (typeof FAISCA_HOUSE_ITEMS)[number])
+    return index < 0 ? null : (slots[index] ?? null)
+  }
+  const slot = where(clueItem.item)
+  if (slot === null) return null
+  switch (clueItem.rule) {
+    case 'em':
+      return slot === clueItem.slot
+    case 'nao_em':
+      return slot !== clueItem.slot
+    case 'pontas':
+      return slot !== 1
+    case 'nao_pontas':
+      return slot === 1
+    case 'antes': {
+      const other = clueItem.other ? where(clueItem.other) : null
+      return other === null ? null : slot < other
+    }
+  }
+}
+
+/** Todas as arrumações (permutações das 3 casas) que cumprem todas as pistas. */
+export function faiscaHouseSolutions(config: FaiscaGameConfigOf<'casas'>): number[][] {
+  const perms = [
+    [0, 1, 2],
+    [0, 2, 1],
+    [1, 0, 2],
+    [1, 2, 0],
+    [2, 0, 1],
+    [2, 1, 0],
+  ]
+  return perms.filter((slots) =>
+    config.clues.every((clueItem) => faiscaHouseClueHolds(config, clueItem, slots) === true),
+  )
+}
+
+/** A metade direita esperada no espelho: (x, y) vira (2·colunas − 1 − x, y). */
+export function faiscaMirrorExpected(
+  config: FaiscaGameConfigOf<'espelho'>,
+): { x: number; y: number; color: (typeof FAISCA_BEAD_COLORS)[number] }[] {
+  return config.cells.map((item) => ({
+    x: config.columns * 2 - 1 - item.x,
+    y: item.y,
+    color: item.color,
+  }))
+}
+
+/** O papel aberto: cada furo aparece também espelhado do outro lado da dobra. */
+export function faiscaUnfoldedMarks(
+  config: FaiscaGameConfigOf<'espelho'>,
+): { shape: (typeof FAISCA_PAPER_SHAPES)[number]; x: number; y: number }[] {
+  const flip = {
+    bola: 'bola',
+    triangulo_esquerda: 'triangulo_direita',
+    triangulo_direita: 'triangulo_esquerda',
+  } as const
+  return [
+    ...config.marks,
+    ...config.marks.map((item) => ({
+      shape: flip[item.shape],
+      x: config.columns * 2 - 1 - item.x,
+      y: item.y,
+    })),
+  ]
+}
+
+const sameMarks = (
+  a: readonly { shape: string; x: number; y: number }[],
+  b: readonly { shape: string; x: number; y: number }[],
+) => {
+  const key = (item: { shape: string; x: number; y: number }) => `${item.shape}@${item.x},${item.y}`
+  const left = new Set(a.map(key))
+  return left.size === b.length && b.every((item) => left.has(key(item)))
+}
+
+/** As alternativas do cartão combinam com o brinquedo? */
+function faiscaCardOptionsIssue(config: z.infer<typeof faiscaGameConfigUnion>): string | null {
+  for (const option of config.card?.options ?? []) {
+    if (option.kind === 'numero') continue
+    if (option.kind === 'casa') {
+      if (config.mechanic !== 'caminho') return 'Casas da malha só no caminho.'
+      if (option.x >= config.columns || option.y >= config.rows)
+        return 'A casa da alternativa precisa estar na malha.'
+    } else if (option.kind === 'folha') {
+      if (config.mechanic !== 'espelho' || config.mode !== 'dobra')
+        return 'Papéis abertos só no papel dobrado.'
+      if (option.marks.some((item) => item.x >= config.columns * 2 || item.y >= config.rows))
+        return 'Os furos da alternativa precisam caber no papel.'
+    } else if (option.kind === 'peca') {
+      if (config.mechanic !== 'montagem') return 'Peças só na montagem.'
+    } else if (option.kind === 'dia') {
+      if (config.mechanic !== 'roda') return 'Dias só na roda dos dias.'
+    } else if (option.kind === 'pessoas') {
+      if (config.mechanic !== 'casas' || config.mode !== 'fila')
+        return 'Crianças só na fila das alturas.'
+      if (option.ids.some((item) => !config.items.includes(item)))
+        return 'A alternativa fala de quem não está na fila.'
+    } else if (option.kind === 'trilha') {
+      if (config.mechanic !== 'medir' || !config.trails?.some((item) => item.id === option.id))
+        return 'A alternativa precisa apontar um caminho da formiga.'
+    }
+  }
+  return null
+}
+
+/** A alternativa que o brinquedo garante, quando dá para calcular. */
+function faiscaCardExpected(config: FaiscaGameConfig, solution: FaiscaGameSolution): number | null {
+  const options = config.card?.options ?? []
+  const numberAt = (value: number) =>
+    options.findIndex((option) => option.kind === 'numero' && option.value === value)
+  switch (config.mechanic) {
+    case 'ninhos': {
+      const room = config.nests * (config.perNest ?? 1)
+      if (config.question === 'total' || config.question === 'alimentar') return numberAt(room)
+      if (config.question === 'faltam') return numberAt(room - config.birds)
+      return solution.mechanic === 'ninhos' ? numberAt(solution.answer) : null
+    }
+    case 'barquinho':
+      return solution.mechanic === 'barquinho' ? numberAt(solution.answer) : null
+    case 'balanca':
+      return config.melons
+        ? numberAt(config.melons.count * config.melons.weight + config.left)
+        : null
+    case 'colar': {
+      if (!config.train?.countOf || solution.mechanic !== 'colar') return null
+      const block = solution.block
+      let count = 0
+      for (let i = 0; i < config.train.wagons; i++)
+        if (block[i % block.length] === config.train.countOf) count++
+      return numberAt(count)
+    }
+    case 'caminho': {
+      if (!config.given) return null
+      const end = faiscaTracePath(config, config.given).points.at(-1)
+      return options.findIndex(
+        (option) => option.kind === 'casa' && option.x === end?.x && option.y === end?.y,
+      )
+    }
+    case 'montagem': {
+      const fits = options.flatMap((option, index) =>
+        option.kind === 'peca' &&
+        faiscaFittingTurns(option.cells as FaiscaCell[], config.target as FaiscaCell[]).length
+          ? [index]
+          : [],
+      )
+      return fits.length === 1 ? (fits[0] as number) : -1
+    }
+    case 'medir': {
+      if (!config.trails) return null
+      const lengths = config.trails.map((trail) => faiscaTrailLength(trail.points) ?? 0)
+      const max = Math.max(...lengths)
+      if (lengths.filter((value) => value === max).length !== 1) return -1
+      const longest = config.trails[lengths.indexOf(max)]?.id
+      return options.findIndex((option) => option.kind === 'trilha' && option.id === longest)
+    }
+    case 'sorteio': {
+      if (!config.guarantee) return null
+      return numberAt(config.bag.filter((item) => item !== config.guarantee).length + 1)
+    }
+    case 'espelho': {
+      if (config.mode !== 'dobra') return null
+      const open = faiscaUnfoldedMarks(config)
+      return options.findIndex((option) => option.kind === 'folha' && sameMarks(option.marks, open))
+    }
+    case 'roda': {
+      const day = (((config.start + config.steps) % 7) + 7) % 7
+      return options.findIndex((option) => option.kind === 'dia' && option.day === day)
+    }
+    case 'casas': {
+      if (config.mode !== 'fila') return null
+      const only = faiscaHouseSolutions(config)[0]
+      const last = only ? config.items[only.indexOf(2)] : undefined
+      return options.findIndex(
+        (option) => option.kind === 'pessoas' && option.ids.length === 1 && option.ids[0] === last,
+      )
+    }
+    case 'combinacoes':
+      return numberAt(config.rows.length * config.columns.length)
+    case 'cubos3d':
+      return config.target ? numberAt(faiscaCubesMissing(config)) : numberAt(config.cubes.length)
+    default:
+      return null
+  }
+}
+
 /** Erro editorial entre configuração e solução, ou `null`. */
 export function faiscaGameSolutionIssue(
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
 ): string | null {
   if (config.mechanic !== solution.mechanic) return 'A solução pertence a outra mecânica.'
+  if (!config.card !== !solution.card)
+    return 'O cartão de desafio precisa da alternativa certa na solução, e só ele.'
+  if (config.card && solution.card) {
+    const expected = faiscaCardExpected(config, solution)
+    if (expected !== null && expected !== solution.card.answer)
+      return 'A alternativa certa do cartão não corresponde ao brinquedo.'
+    if (solution.card.reasons.some((reason, index) => index !== solution.card?.answer && !reason))
+      return 'Explique por que cada alternativa errada não serve.'
+  }
   if (config.mechanic === 'ninhos' && solution.mechanic === 'ninhos') {
+    const room = config.nests * (config.perNest ?? 1)
     const expected =
       config.question === 'nos_ninhos'
-        ? Math.min(config.birds, config.nests)
-        : config.question === 'sem_ninho'
-          ? Math.max(0, config.birds - config.nests)
-          : Math.max(0, config.birds - config.nests)
+        ? Math.min(config.birds, room)
+        : config.question === 'sem_ninho' || config.question === 'ninhos_faltam'
+          ? Math.max(0, config.birds - room)
+          : config.question === 'faltam'
+            ? room - config.birds
+            : room
     if (solution.answer !== expected) return 'A resposta não corresponde aos ninhos e passarinhos.'
-    if (!config.options.includes(expected)) return 'As cartas precisam incluir a resposta.'
+    if (config.options && !config.options.includes(expected))
+      return 'As cartas precisam incluir a resposta.'
   }
   if (config.mechanic === 'barquinho' && solution.mechanic === 'barquinho') {
-    const total = config.moves.reduce(
-      (sum, move) => sum + (move.dir === 'in' ? move.count : -move.count),
-      config.start,
-    )
-    if (solution.answer !== total) return 'A resposta não corresponde aos sapos do barquinho.'
+    const delta = faiscaBusDelta(config)
+    const total = config.ask === 'inicio' ? config.start - delta : config.start + delta
+    if (solution.answer !== total) return 'A resposta não corresponde aos passageiros da viagem.'
     if (!config.options.includes(total)) return 'As cartas precisam incluir a resposta.'
   }
   if (config.mechanic === 'balanca' && config.maxMoves !== undefined) {
@@ -693,6 +1528,8 @@ export function faiscaGameSolutionIssue(
     if (wrong) return 'As contas mostradas não seguem o bloco da solução.'
     if (config.cut !== (solution.cutAfter !== undefined))
       return 'Informe onde cortar somente quando a rodada pede o corte.'
+    if (config.train && solution.block.length > config.beads.length)
+      return 'Mostre ao menos um pedaço inteiro do trem antes do túnel.'
     if (solution.cutAfter !== undefined && solution.cutAfter >= config.beads.length)
       return 'O corte precisa ficar dentro do colar.'
   }
@@ -710,18 +1547,37 @@ export function faiscaGameSolutionIssue(
   }
   if (config.mechanic === 'montagem' && solution.mechanic === 'montagem') {
     if (
-      solution.reference.length !== config.pieces.length ||
-      config.pieces.some((piece) => !solution.reference.some((pose) => pose.id === piece.id))
+      !config.spare &&
+      (solution.reference.length !== config.pieces.length ||
+        config.pieces.some((piece) => !solution.reference.some((pose) => pose.id === piece.id)))
     )
       return 'A referência precisa posicionar todas as peças.'
+    if (config.spare && solution.reference.length === config.pieces.length)
+      return 'Com peças a mais, ao menos uma fica na bandeja.'
     const result = faiscaAssemblyCells(config, solution.reference)
     if (result.outside.length || result.overlap.length || result.holes.length)
       return 'A referência precisa cobrir o alvo sem sobras nem sobreposição.'
   }
-  if (config.mechanic === 'medir' && solution.mechanic === 'medir') {
+  if (config.mechanic === 'medir' && solution.mechanic === 'medir' && config.trails) {
+    if (
+      solution.bigger !== undefined ||
+      solution.difference !== undefined ||
+      solution.count !== undefined
+    )
+      return 'Os caminhos da formiga só têm o cartão.'
+  } else if (config.mechanic === 'medir' && solution.mechanic === 'medir' && config.snakes) {
     const [a, b] = config.snakes
     const bigger = a.length > b.length ? a.id : b.id
-    if (solution.bigger !== bigger) return 'A cobrinha maior não corresponde aos tamanhos.'
+    // O Básico sempre traz a maior; ela só é obrigatória quando a rodada pergunta.
+    if (config.asks.includes('maior') && solution.bigger === undefined)
+      return 'Informe a cobrinha maior.'
+    if (solution.bigger !== undefined && solution.bigger !== bigger)
+      return 'A cobrinha maior não corresponde aos tamanhos.'
+    const wantsCount = config.asks.includes('quantos')
+    if (wantsCount !== (solution.count !== undefined))
+      return 'Informe quantos blocos somente quando a rodada pergunta.'
+    if (solution.count !== undefined && solution.count !== b.length / (config.units?.[1] ?? 1))
+      return 'A quantidade de blocos não corresponde à segunda cobrinha.'
     const wantsDifference = config.asks.includes('diferenca')
     if (wantsDifference !== (solution.difference !== undefined))
       return 'Informe a diferença somente quando a rodada pergunta.'
@@ -760,6 +1616,15 @@ export function faiscaGameSolutionIssue(
       return 'As respostas não correspondem ao saquinho.'
     if (config.arrange && !config.bag.includes(config.arrange))
       return 'O saquinho precisa ter o item que vai sair com certeza.'
+    if (config.compareWith) {
+      const ratio = (bag: readonly string[]) =>
+        bag.filter((item) => item === 'estrela').length / bag.length
+      const a = ratio(config.bag)
+      const b = ratio(config.compareWith)
+      if (a === b) return 'Os dois saquinhos não podem ter a mesma chance.'
+      if (solution.pick !== (a > b ? 0 : 1))
+        return 'O saquinho escolhido não é o de mais chance de estrela.'
+    } else if (solution.pick !== undefined) return 'Só há escolha de saquinho com dois saquinhos.'
   }
   if (config.mechanic === 'desenho' && solution.mechanic === 'desenho') {
     if (config.rule.kind === 'grupos') {
@@ -777,8 +1642,20 @@ export function faiscaGameSolutionIssue(
     }
   }
   if (config.mechanic === 'cubos3d' && solution.mechanic === 'cubos3d') {
-    if (solution.answer !== config.cubes.length)
-      return 'A resposta precisa contar todos os cubinhos.'
+    const expected = config.target ? faiscaCubesMissing(config) : config.cubes.length
+    if (solution.answer !== expected)
+      return config.target
+        ? 'A resposta precisa ser quantos cubinhos faltam.'
+        : 'A resposta precisa contar todos os cubinhos.'
+  }
+  if (config.mechanic === 'roda' && solution.mechanic === 'roda') {
+    if (solution.answer !== (((config.start + config.steps) % 7) + 7) % 7)
+      return 'O dia da resposta não corresponde aos passos.'
+  }
+  if (config.mechanic === 'casas' && solution.mechanic === 'casas') {
+    const only = faiscaHouseSolutions(config)[0]
+    if (!only || only.some((slot, index) => solution.slots[index] !== slot))
+      return 'A arrumação não cumpre as pistas.'
   }
   return null
 }
@@ -797,6 +1674,7 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
           mechanic: 'colar',
           filled: faiscaBeadBlanks(config).map(() => null),
           cutAfter: null,
+          ...(config.train?.flag !== undefined ? { flag: null } : {}),
         }
       case 'encaixe':
         return { mechanic: 'encaixe', turns: config.startTurns, hole: null }
@@ -807,9 +1685,11 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
       case 'medir':
         return {
           mechanic: 'medir',
-          offsets: [config.snakes[0].offset, config.snakes[1].offset],
+          offsets: [config.snakes?.[0].offset ?? 0, config.snakes?.[1].offset ?? 0],
           bigger: null,
           difference: null,
+          ...(config.fill ? { filled: [0, 0] as const } : {}),
+          ...(config.asks.includes('quantos') ? { count: null } : {}),
         }
       case 'sequencia':
         return { mechanic: 'sequencia', slots: Array(config.slots).fill(null) }
@@ -821,14 +1701,26 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
           answers: config.questions.map(() => null),
           kept: config.bag.map(() => true),
           draws: [],
+          ...(config.compareWith ? { pick: null } : {}),
+          ...(config.equalize ? { added: config.equalize.map(() => false) } : {}),
         }
       case 'desenho':
         return { mechanic: 'desenho', strokes: [], remainder: null, more: null }
       case 'cubos3d':
-        return { mechanic: 'cubos3d', answer: null }
+        return { mechanic: 'cubos3d', answer: null, ...(config.target ? { added: [] } : {}) }
+      case 'espelho':
+        return { mechanic: 'espelho', painted: [], opened: false }
+      case 'roda':
+        return { mechanic: 'roda', zappy: config.start, answer: null }
+      case 'casas':
+        return { mechanic: 'casas', slotOf: [null, null, null] }
+      case 'combinacoes':
+        return { mechanic: 'combinacoes', photos: [] }
     }
   })()
-  return { kind: 'faisca_game', play }
+  return config.card
+    ? { kind: 'faisca_game', play, choice: null, tested: false }
+    : { kind: 'faisca_game', play }
 }
 
 /** Estado incompleto é salvável; ids desconhecidos, tamanhos trocados e mecânica errada não são. */
@@ -842,20 +1734,30 @@ export function parseFaiscaGameState(
     throw new Error(message)
   }
   if (play.mechanic !== config.mechanic) fail('A resposta pertence a outro jogo.')
+  if (!config.card && (state.choice != null || state.tested)) fail('Este jogo não tem cartão.')
   if (config.mechanic === 'ninhos' && play.mechanic === 'ninhos') {
     if (play.nestOf.length !== config.birds) fail('A quantidade de passarinhos não confere.')
     if (play.nestOf.some((nest) => nest !== null && nest >= config.nests))
       fail('Um passarinho foi para um ninho que não existe.')
     const used = play.nestOf.filter((nest) => nest !== null)
-    if (new Set(used).size !== used.length) fail('Dois passarinhos no mesmo ninho.')
-    if (play.answer !== null && !config.options.includes(play.answer)) fail('Carta desconhecida.')
+    const room = config.perNest ?? 1
+    if (used.some((nest) => used.filter((other) => other === nest).length > room))
+      fail(room === 1 ? 'Dois passarinhos no mesmo ninho.' : 'Comida demais para um filhote.')
+    if (play.answer !== null && !config.options?.includes(play.answer)) fail('Carta desconhecida.')
   }
   if (config.mechanic === 'barquinho' && play.mechanic === 'barquinho') {
     if (play.answer !== null && !config.options.includes(play.answer)) fail('Carta desconhecida.')
   }
   if (config.mechanic === 'balanca' && play.mechanic === 'balanca') {
-    if (play.left + play.right !== config.left + config.right) fail('A quantidade de maçãs mudou.')
-    if (play.moves < Math.abs(play.left - config.left)) fail('As passadas não conferem.')
+    if (config.melons) {
+      if (play.left !== config.left) fail('O prato da melancia não se mexe.')
+      if (play.right > config.right + (config.basket ?? 0)) fail('Maçãs demais no prato.')
+      if (play.moves < Math.abs(play.right - config.right)) fail('As passadas não conferem.')
+    } else {
+      if (play.left + play.right !== config.left + config.right)
+        fail('A quantidade de maçãs mudou.')
+      if (play.moves < Math.abs(play.left - config.left)) fail('As passadas não conferem.')
+    }
   }
   if (config.mechanic === 'colar' && play.mechanic === 'colar') {
     if (play.filled.length !== faiscaBeadBlanks(config).length) fail('As contas não conferem.')
@@ -863,6 +1765,11 @@ export function parseFaiscaGameState(
       fail('Uma conta usa uma cor fora da paleta.')
     if (play.cutAfter !== null && (!config.cut || play.cutAfter >= config.beads.length))
       fail('Esse colar não pede corte ali.')
+    if (
+      play.flag != null &&
+      (config.train?.flag === undefined || !config.colors.includes(play.flag))
+    )
+      fail('Figura desconhecida.')
   }
   if (config.mechanic === 'encaixe' && play.mechanic === 'encaixe') {
     if (play.hole !== null && !config.holes.some((hole) => hole.id === play.hole))
@@ -870,16 +1777,32 @@ export function parseFaiscaGameState(
   }
   if (config.mechanic === 'caminho' && play.mechanic === 'caminho') {
     if (play.commands.length > config.maxCommands) fail('Setas demais para este caminho.')
+    if (config.given && play.commands.length) fail('As setas deste caminho já vêm prontas.')
   }
   if (config.mechanic === 'montagem' && play.mechanic === 'montagem') {
     if (play.placed.some((pose) => !config.pieces.some((piece) => piece.id === pose.id)))
       fail('Peça desconhecida.')
   }
   if (config.mechanic === 'medir' && play.mechanic === 'medir') {
-    if (play.bigger !== null && !config.snakes.some((item) => item.id === play.bigger))
+    if (play.bigger !== null && !config.snakes?.some((item) => item.id === play.bigger))
       fail('Cobrinha desconhecida.')
     if (play.difference !== null && !config.options?.includes(play.difference))
       fail('Carta desconhecida.')
+    if (play.count != null && !config.options?.includes(play.count)) fail('Carta desconhecida.')
+    if (play.filled && (!config.fill || !config.snakes || !config.units))
+      fail('Aqui não se põem blocos.')
+    if (
+      play.filled &&
+      config.snakes &&
+      config.units &&
+      play.filled.some(
+        (count, index) =>
+          count * (config.units?.[index] ?? 1) > (config.snakes?.[index]?.length ?? 0) + 2,
+      )
+    )
+      fail('Blocos demais.')
+    if (config.units && (play.offsets[0] !== 0 || play.offsets[1] !== 0))
+      fail('Medindo com blocos, as cobrinhas ficam na parede.')
   }
   if (config.mechanic === 'sequencia' && play.mechanic === 'sequencia') {
     if (play.slots.length !== config.slots) fail('As casinhas não conferem.')
@@ -897,11 +1820,15 @@ export function parseFaiscaGameState(
   if (config.mechanic === 'sorteio' && play.mechanic === 'sorteio') {
     if (play.answers.length !== config.questions.length) fail('As respostas não conferem.')
     if (play.kept.length !== config.bag.length) fail('O saquinho não confere.')
-    if (!config.arrange && play.kept.some((value) => !value)) fail('Este saquinho não se arruma.')
+    if (!config.arrange && !config.equalize && play.kept.some((value) => !value))
+      fail('Este saquinho não se arruma.')
     const bag = config.bag.filter((_, index) => play.kept[index])
     if (play.draws.some((item) => !bag.includes(item)))
       fail('Sorteio impossível para este saquinho.')
     if (play.draws.length > config.draws) fail('Sorteios demais.')
+    if (play.pick != null && !config.compareWith) fail('Só há um saquinho.')
+    if (play.added && play.added.length !== (config.equalize?.length ?? -1))
+      fail('A mesa não confere.')
   }
   if (config.mechanic === 'desenho' && play.mechanic === 'desenho') {
     if (
@@ -917,6 +1844,32 @@ export function parseFaiscaGameState(
   }
   if (config.mechanic === 'cubos3d' && play.mechanic === 'cubos3d') {
     if (play.answer !== null && !config.options.includes(play.answer)) fail('Carta desconhecida.')
+    if (play.added) {
+      const [w, h, d] = config.target ?? [0, 0, 0]
+      const taken = new Set(config.cubes.map((c) => c.join(',')))
+      if (play.added.some(([x, y, z]) => x >= w || y >= h || z >= d || taken.has(`${x},${y},${z}`)))
+        fail('Cubinho fora dos buracos.')
+    }
+  }
+  if (config.mechanic === 'espelho' && play.mechanic === 'espelho') {
+    if (config.mode === 'pintar' && play.opened) fail('Este papel não se abre.')
+    if (config.mode === 'dobra' && play.painted.length) fail('O papel dobrado não se pinta.')
+    if (
+      play.painted.some(
+        (item) =>
+          item.x < config.columns ||
+          item.x >= config.columns * 2 ||
+          item.y >= config.rows ||
+          !config.colors.includes(item.color),
+      )
+    )
+      fail('Quadradinho fora da asa da direita.')
+    if (new Set(play.painted.map((item) => `${item.x},${item.y}`)).size !== play.painted.length)
+      fail('Quadradinho pintado duas vezes.')
+  }
+  if (config.mechanic === 'casas' && play.mechanic === 'casas') {
+    const used = play.slotOf.filter((slot) => slot !== null)
+    if (new Set(used).size !== used.length) fail('Dois na mesma casa.')
   }
   return state
 }
@@ -929,16 +1882,23 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
   } catch {
     return false
   }
+  if (config.card) return state.choice != null
   const play = state.play
   switch (play.mechanic) {
     case 'ninhos':
+      return config.mechanic === 'ninhos' && config.question === 'alimentar'
+        ? play.nestOf.some((nest) => nest !== null)
+        : play.answer !== null
     case 'barquinho':
     case 'cubos3d':
+    case 'roda':
       return play.answer !== null
     case 'balanca':
       return play.moves > 0
     case 'colar':
-      return play.filled.every((value) => value !== null)
+      return play.flag !== undefined
+        ? play.flag !== null
+        : play.filled.every((value) => value !== null)
     case 'encaixe':
       return play.hole !== null
     case 'caminho':
@@ -946,7 +1906,12 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'montagem':
       return play.placed.length > 0
     case 'medir':
-      return play.bigger !== null || play.difference !== null
+      return (
+        play.bigger !== null ||
+        play.difference !== null ||
+        play.count != null ||
+        (play.filled?.some((count) => count > 0) ?? false)
+      )
     case 'sequencia':
       return play.slots.some((value) => value !== null)
     case 'pistas':
@@ -957,9 +1922,17 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
           config.questions.length > 0 &&
           play.answers.every((value) => value !== null)) ||
         play.kept.some((value) => !value) ||
-        play.draws.length > 0
+        play.draws.length > 0 ||
+        play.pick != null ||
+        (play.added?.some(Boolean) ?? false)
       )
     case 'desenho':
       return play.strokes.length > 0
+    case 'espelho':
+      return play.painted.length > 0
+    case 'casas':
+      return play.slotOf.some((slot) => slot !== null)
+    case 'combinacoes':
+      return play.photos.length > 0
   }
 }

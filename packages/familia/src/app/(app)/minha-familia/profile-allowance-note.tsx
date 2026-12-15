@@ -8,7 +8,7 @@ import {
 import { Button } from '@sistemazero/ui/button'
 import { RefreshCw } from 'lucide-react'
 import Link from 'next/link'
-import { FAMILY_PLANS_HREF, PARENT_SUPPORT_HREF } from './parent-routes'
+import { FAMILY_CHILD_HREF, FAMILY_PLANS_HREF, PARENT_SUPPORT_HREF } from './parent-routes'
 
 /** O caminho para a Comunidade, com a origem `pais-limite-perfis` no UTM. */
 const OFFER_HREF = comunidadeContinuarUrl('pais-limite-perfis')
@@ -86,13 +86,14 @@ export function ProfileAllowanceNote({
       </p>
     )
   }
+  // O limite individual não inclui as vagas compradas pela família, mesmo antes do primeiro filho.
   if (allowance.kind === 'none')
     return (
       <p className="mt-3 text-sm text-muted-foreground">
-        Seu acesso atual não inclui novos perfis.{' '}
-        <a href={OFFER_HREF} target="_blank" rel="noopener noreferrer" className={OFFER_LINK}>
-          Conheça a Comunidade dos Criadores
-        </a>
+        Para adicionar uma criança,{' '}
+        <Link href={FAMILY_CHILD_HREF} className={OFFER_LINK}>
+          confira as vagas da família
+        </Link>
         .
       </p>
     )

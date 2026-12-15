@@ -425,7 +425,10 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     expect(families.families.map((family) => family.id)).toEqual([home.familyId])
 
     // Gestão dos aparelhos (estudo): lista e cria com o token regular.
-    expect(await s.study.list(regular.claims, home.profileId)).toEqual({ grants: [] })
+    expect(await s.study.list(regular.claims, home.profileId)).toEqual({
+      grants: [],
+      pinRequired: false,
+    })
     const created = await s.study.create(regular.claims, codeCommand(home.profileId))
     expect(created).toHaveProperty('code')
     const [code] = await current()

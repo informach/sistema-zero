@@ -3,6 +3,7 @@
 import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
+  FAISCA_CARD_LETTERS,
   FAISCA_GAME_MECHANIC_GUIDE,
   type FaiscaGameConfig,
   type FaiscaGameMechanic,
@@ -16,11 +17,31 @@ import {
 } from '@sistemazero/core/activity-interactions'
 import { FaiscaGameFields } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-fields'
 import { Button } from '@sistemazero/ui/button'
-import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+import {
+  BalancaExtras,
+  BarquinhoExtras,
+  CaminhoExtras,
+  CardEditor,
+  CasasFields,
+  ColarExtras,
+  CombinacoesFields,
+  type ConfigOf,
+  CubosExtras,
+  EspelhoFields,
+  IntField,
+  MedirExtras,
+  MontagemExtras,
+  NEW_MECHANIC_TEMPLATES,
+  NinhosExtras,
+  RodaFields,
+  type SolutionOf,
+  SorteioExtras,
+  without,
+} from './activity-faisca-game-intermediario'
 
 type GameDefinition = Extract<ActivityInteractionDefinition, { kind: 'faisca_game' }>
 type Props = {
@@ -29,8 +50,6 @@ type Props = {
   disabled: boolean
   onChange: (value: GameDefinition) => void
 }
-type ConfigOf<M extends FaiscaGameMechanic> = Extract<FaiscaGameConfig, { mechanic: M }>
-type SolutionOf<M extends FaiscaGameMechanic> = Extract<FaiscaGameSolution, { mechanic: M }>
 
 const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   ninhos: 'Ninhos (ligar um a um)',
@@ -46,12 +65,20 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   sorteio: 'Sorteio (chance)',
   desenho: 'Desenho (mostrar o raciocínio)',
   cubos3d: 'Cubos em 3D (contar o escondido)',
+  espelho: 'Espelho (simetria e papel dobrado)',
+  roda: 'Roda dos dias (andar no calendário)',
+  casas: 'Casas e fila (lógica com pistas)',
+  combinacoes: 'Combinações (todas as fotos, sem repetir)',
 }
 const QUESTION_LABELS = {
   nos_ninhos: 'Quantos passarinhos ficam nos ninhos?',
   sem_ninho: 'Quantos passarinhos ficam sem ninho?',
   ninhos_faltam: 'Quantos ninhos faltam?',
+  alimentar: 'Dar a cada um o que cabe (sem cartas: a criança arrasta)',
+  faltam: 'Quantos faltam para encher?',
+  total: 'Quantos cabem ao todo?',
 } as const
+const NEW_MECHANICS = ['espelho', 'roda', 'casas', 'combinacoes'] as const
 
 const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
@@ -63,6 +90,18 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 )
 
 function fromRound(key: string): GameDefinition | null {
+  const fresh = NEW_MECHANICS.find((mechanic) => key === `novo-${mechanic}`)
+  if (fresh) {
+    const model = NEW_MECHANIC_TEMPLATES[fresh]
+    return structuredClone({
+      version: ACTIVITY_INTERACTION_VERSION,
+      kind: 'faisca_game',
+      prompt: model.prompt,
+      hints: [...model.hints],
+      config: model.config,
+      solution: model.solution,
+    }) as GameDefinition
+  }
   const found = ROUNDS.find((item) => item.key === key)
   if (!found) return null
   return structuredClone({
@@ -119,6 +158,13 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
+          <optgroup label="Brincadeiras novas do Intermediário (modelo)">
+            {NEW_MECHANICS.map((mechanic) => (
+              <option key={mechanic} value={`novo-${mechanic}`}>
+                {MECHANIC_LABELS[mechanic]}
+              </option>
+            ))}
+          </optgroup>
         </Select>
       </Field>
       <p className="text-sm text-muted-foreground">
@@ -161,18 +207,80 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
             max={12}
             onChange={(right) => setConfig({ ...config, right })}
           />
-          <IntField
-            id={`${id}-balanca-max`}
-            label="Máximo de passadas (0 = livre)"
-            value={config.maxMoves ?? 0}
-            min={0}
-            max={12}
-            onChange={(maxMoves) => {
-              const { maxMoves: _old, ...rest } = config
-              setConfig(maxMoves ? { ...rest, maxMoves } : rest)
-            }}
-          />
+          {config.melons ? null : (
+            <IntField
+              id={`${id}-balanca-max`}
+              label="Máximo de passadas (0 = livre)"
+              value={config.maxMoves ?? 0}
+              min={0}
+              max={12}
+              onChange={(maxMoves) => {
+                const rest = without(config, 'maxMoves')
+                setConfig(maxMoves ? { ...rest, maxMoves } : rest)
+              }}
+            />
+          )}
         </div>
+      ) : null}
+      {config.mechanic === 'balanca' ? (
+        <BalancaExtras id={id} config={config} onConfig={setConfig} />
+      ) : null}
+      {config.mechanic === 'colar' ? (
+        <ColarExtras id={id} config={config} onConfig={setConfig} />
+      ) : null}
+      {config.mechanic === 'caminho' && solution.mechanic === 'caminho' ? (
+        <CaminhoExtras
+          id={id}
+          config={config}
+          solution={solution}
+          onConfig={setConfig}
+          onSolution={setSolution}
+        />
+      ) : null}
+      {config.mechanic === 'montagem' ? (
+        <MontagemExtras id={id} config={config} onConfig={setConfig} />
+      ) : null}
+      {config.mechanic === 'medir' && solution.mechanic === 'medir' ? (
+        <MedirExtras
+          id={id}
+          config={config}
+          solution={solution}
+          onConfig={setConfig}
+          onSolution={setSolution}
+        />
+      ) : null}
+      {config.mechanic === 'sorteio' && solution.mechanic === 'sorteio' ? (
+        <SorteioExtras
+          id={id}
+          config={config}
+          solution={solution}
+          onConfig={setConfig}
+          onSolution={setSolution}
+        />
+      ) : null}
+      {config.mechanic === 'espelho' ? (
+        <EspelhoFields id={id} config={config} onConfig={setConfig} />
+      ) : null}
+      {config.mechanic === 'roda' && solution.mechanic === 'roda' ? (
+        <RodaFields
+          id={id}
+          config={config}
+          solution={solution}
+          onConfig={setConfig}
+          onSolution={setSolution}
+        />
+      ) : null}
+      {config.mechanic === 'casas' && solution.mechanic === 'casas' ? (
+        <CasasFields
+          id={id}
+          config={config}
+          solution={solution}
+          onConfig={setConfig}
+          onSolution={setSolution}
+        />
+      ) : null}
+      {config.mechanic === 'combinacoes' ? (
+        <CombinacoesFields id={id} config={config} onConfig={setConfig} />
       ) : null}
       {config.mechanic === 'cubos3d' && solution.mechanic === 'cubos3d' ? (
         <CubosFields
@@ -183,54 +291,28 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           onSolution={setSolution}
         />
       ) : null}
-      {['ninhos', 'barquinho', 'balanca', 'cubos3d'].includes(config.mechanic) ? null : (
+      {['encaixe', 'montagem', 'sequencia', 'pistas', 'desenho', 'colar', 'caminho'].includes(
+        config.mechanic,
+      ) ? (
         <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
           O desenho desta brincadeira (peças, malha, figuras) vem da rodada pronta. Para criar um
           desenho novo, peça à equipe de conteúdo para incluí-lo no catálogo dos jogos.
         </p>
-      )}
+      ) : null}
+      <CardEditor
+        id={id}
+        config={config}
+        solution={solution}
+        onChange={(nextConfig, nextSolution) =>
+          onChange({ ...value, config: nextConfig, solution: nextSolution })
+        }
+      />
       <FaiscaGameTryOut key={JSON.stringify(config)} id={id} value={value} />
     </fieldset>
   )
 }
 
-function IntField({
-  id,
-  label,
-  value,
-  min,
-  max,
-  onChange,
-}: {
-  id: string
-  label: string
-  value: number
-  min: number
-  max: number
-  onChange: (value: number) => void
-}) {
-  return (
-    <Field label={label} htmlFor={id}>
-      <Input
-        id={id}
-        type="number"
-        step={1}
-        min={min}
-        max={max}
-        value={value}
-        onChange={(event) =>
-          onChange(
-            Number.isFinite(event.target.valueAsNumber)
-              ? Math.min(max, Math.max(min, Math.trunc(event.target.valueAsNumber)))
-              : min,
-          )
-        }
-      />
-    </Field>
-  )
-}
-
-/** As cartas de resposta (2 a 4 números de 0 a 9) e qual delas é a certa. */
+/** As cartas de resposta (2 a 4 números de 0 a 12) e qual delas é a certa. */
 function OptionsFields({
   id,
   options,
@@ -254,7 +336,7 @@ function OptionsFields({
               label={`Carta ${index + 1}`}
               value={option}
               min={0}
-              max={9}
+              max={12}
               onChange={(next) => onOptions(options.map((old, at) => (at === index ? next : old)))}
             />
             <Button
@@ -272,7 +354,8 @@ function OptionsFields({
           variant="outline"
           disabled={options.length >= 4}
           onClick={() => {
-            const free = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find((n) => !options.includes(n)) ?? 0
+            const free =
+              Array.from({ length: 13 }, (_, n) => n).find((n) => !options.includes(n)) ?? 0
             onOptions([...options, free])
           }}
         >
@@ -284,7 +367,7 @@ function OptionsFields({
         label="Resposta certa (precisa estar nas cartas)"
         value={answer}
         min={0}
-        max={9}
+        max={12}
         onChange={onAnswer}
       />
     </div>
@@ -309,15 +392,15 @@ function NinhosFields({
       <div className="grid gap-3 sm:grid-cols-3">
         <IntField
           id={`${id}-ninhos-birds`}
-          label="Passarinhos"
+          label="Passarinhos (no tema filhotes, minhocas)"
           value={config.birds}
           min={1}
-          max={8}
+          max={12}
           onChange={(birds) => onConfig({ ...config, birds })}
         />
         <IntField
           id={`${id}-ninhos-nests`}
-          label="Ninhos"
+          label="Ninhos (no tema filhotes, filhotes)"
           value={config.nests}
           min={1}
           max={8}
@@ -327,12 +410,16 @@ function NinhosFields({
           <Select
             id={`${id}-ninhos-question`}
             value={config.question}
-            onChange={(event) =>
-              onConfig({
-                ...config,
-                question: event.target.value as ConfigOf<'ninhos'>['question'],
-              })
-            }
+            onChange={(event) => {
+              const question = event.target.value as ConfigOf<'ninhos'>['question']
+              if (question === 'alimentar') onConfig({ ...without(config, 'options'), question })
+              else
+                onConfig({
+                  ...config,
+                  question,
+                  options: config.options ?? [solution.answer, (solution.answer + 1) % 13],
+                })
+            }}
           >
             {Object.entries(QUESTION_LABELS).map(([question, label]) => (
               <option key={question} value={question}>
@@ -342,13 +429,25 @@ function NinhosFields({
           </Select>
         </Field>
       </div>
-      <OptionsFields
-        id={`${id}-ninhos`}
-        options={config.options}
-        answer={solution.answer}
-        onOptions={(options) => onConfig({ ...config, options })}
-        onAnswer={(answer) => onSolution({ ...solution, answer })}
-      />
+      <NinhosExtras id={id} config={config} onConfig={onConfig} />
+      {config.options ? (
+        <OptionsFields
+          id={`${id}-ninhos`}
+          options={config.options}
+          answer={solution.answer}
+          onOptions={(options) => onConfig({ ...config, options })}
+          onAnswer={(answer) => onSolution({ ...solution, answer })}
+        />
+      ) : (
+        <IntField
+          id={`${id}-ninhos-answer`}
+          label="Resposta certa"
+          value={solution.answer}
+          min={0}
+          max={12}
+          onChange={(answer) => onSolution({ ...solution, answer })}
+        />
+      )}
     </div>
   )
 }
@@ -366,74 +465,80 @@ function BarquinhoFields({
   onConfig: (config: ConfigOf<'barquinho'>) => void
   onSolution: (solution: SolutionOf<'barquinho'>) => void
 }) {
+  const moves = config.moves
   return (
     <div className="flex flex-col gap-3">
       <IntField
         id={`${id}-barquinho-start`}
-        label="Sapos no barco no começo"
+        label={config.ask === 'inicio' ? 'Passageiros no FIM da viagem' : 'Passageiros no começo'}
         value={config.start}
         min={0}
-        max={9}
+        max={12}
         onChange={(start) => onConfig({ ...config, start })}
       />
-      <ol className="flex flex-col gap-2">
-        {config.moves.map((move, index) => (
-          <li
-            key={`${id}-move-${index.toString()}`}
-            className="flex flex-wrap items-end gap-2 rounded-xl border border-border p-3"
-          >
-            <Field label={`Fase ${index + 1}`} htmlFor={`${id}-move-${index}-dir`}>
-              <Select
-                id={`${id}-move-${index}-dir`}
-                value={move.dir}
-                onChange={(event) =>
-                  onConfig({
-                    ...config,
-                    moves: config.moves.map((old, at) =>
-                      at === index ? { ...old, dir: event.target.value as 'in' | 'out' } : old,
-                    ),
-                  })
-                }
+      {moves ? (
+        <>
+          <ol className="flex flex-col gap-2">
+            {moves.map((move, index) => (
+              <li
+                key={`${id}-move-${index.toString()}`}
+                className="flex flex-wrap items-end gap-2 rounded-xl border border-border p-3"
               >
-                <option value="in">Entram</option>
-                <option value="out">Saem</option>
-              </Select>
-            </Field>
-            <IntField
-              id={`${id}-move-${index}-count`}
-              label="Quantos"
-              value={move.count}
-              min={1}
-              max={5}
-              onChange={(count) =>
-                onConfig({
-                  ...config,
-                  moves: config.moves.map((old, at) => (at === index ? { ...old, count } : old)),
-                })
-              }
-            />
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={`Remover fase ${index + 1}`}
-              disabled={config.moves.length <= 1}
-              onClick={() =>
-                onConfig({ ...config, moves: config.moves.filter((_, at) => at !== index) })
-              }
-            >
-              <Trash2 />
-            </Button>
-          </li>
-        ))}
-      </ol>
-      <Button
-        variant="outline"
-        className="w-fit"
-        disabled={config.moves.length >= 3}
-        onClick={() => onConfig({ ...config, moves: [...config.moves, { dir: 'in', count: 1 }] })}
-      >
-        <Plus /> Fase
-      </Button>
+                <Field label={`Fase ${index + 1}`} htmlFor={`${id}-move-${index}-dir`}>
+                  <Select
+                    id={`${id}-move-${index}-dir`}
+                    value={move.dir}
+                    onChange={(event) =>
+                      onConfig({
+                        ...config,
+                        moves: moves.map((old, at) =>
+                          at === index ? { ...old, dir: event.target.value as 'in' | 'out' } : old,
+                        ),
+                      })
+                    }
+                  >
+                    <option value="in">Entram</option>
+                    <option value="out">Saem</option>
+                  </Select>
+                </Field>
+                <IntField
+                  id={`${id}-move-${index}-count`}
+                  label="Quantos"
+                  value={move.count}
+                  min={1}
+                  max={5}
+                  onChange={(count) =>
+                    onConfig({
+                      ...config,
+                      moves: moves.map((old, at) => (at === index ? { ...old, count } : old)),
+                    })
+                  }
+                />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Remover fase ${index + 1}`}
+                  disabled={moves.length <= 1}
+                  onClick={() =>
+                    onConfig({ ...config, moves: moves.filter((_, at) => at !== index) })
+                  }
+                >
+                  <Trash2 />
+                </Button>
+              </li>
+            ))}
+          </ol>
+          <Button
+            variant="outline"
+            className="w-fit"
+            disabled={moves.length >= 3}
+            onClick={() => onConfig({ ...config, moves: [...moves, { dir: 'in', count: 1 }] })}
+          >
+            <Plus /> Fase
+          </Button>
+        </>
+      ) : null}
+      <BarquinhoExtras id={id} config={config} onConfig={onConfig} />
       <OptionsFields
         id={`${id}-barquinho`}
         options={config.options}
@@ -508,7 +613,7 @@ function CubosFields({
       <Button
         variant="outline"
         className="w-fit"
-        disabled={config.cubes.length >= 9}
+        disabled={config.cubes.length >= 12}
         onClick={() => {
           const used = new Set(config.cubes.map((cube) => cube.join(',')))
           const free =
@@ -520,6 +625,7 @@ function CubosFields({
       >
         <Plus /> Cubinho
       </Button>
+      <CubosExtras id={id} config={config} onConfig={onConfig} />
       <OptionsFields
         id={`${id}-cubos`}
         options={config.options}
@@ -567,6 +673,28 @@ function FaiscaGameTryOut({ id, value }: { id: string; value: GameDefinition }) 
             onSay={setSaid}
           />
           {said ? <p className="text-sm">Zappy: {said}</p> : null}
+          {value.config.card ? (
+            <Field label="Alternativa escolhida no cartão" htmlFor={`${id}-try-choice`}>
+              <Select
+                id={`${id}-try-choice`}
+                value={state.choice == null ? '' : String(state.choice)}
+                onChange={(event) => {
+                  setState({
+                    ...state,
+                    choice: event.target.value === '' ? null : Number(event.target.value),
+                  })
+                  setResult(null)
+                }}
+              >
+                <option value="">Nenhuma</option>
+                {FAISCA_CARD_LETTERS.map((letter, index) => (
+                  <option key={letter} value={index}>
+                    {letter}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          ) : null}
           <div className="flex flex-wrap gap-2">
             <Button
               onClick={() => {

@@ -8,12 +8,19 @@ import {
 } from './geometry'
 import {
   type ActivityFaiscaGameState,
+  FAISCA_CARD_LETTERS,
   FAISCA_DRAW_REACH,
+  FAISCA_TRAIN_PICTURES,
+  FAISCA_WEEK_DAYS,
   type FaiscaGameConfig,
   type FaiscaGameSolution,
   faiscaAssemblyCells,
   faiscaBeadBlanks,
+  faiscaBusDelta,
   faiscaChanceAnswer,
+  faiscaCubesMissing,
+  faiscaHouseClueHolds,
+  faiscaMirrorExpected,
   faiscaMonsterMatches,
   faiscaShortestPath,
   faiscaTracePath,
@@ -48,8 +55,24 @@ export function evaluateFaiscaGame(
   solution: FaiscaGameSolution,
   rawState: ActivityFaiscaGameState | unknown,
 ): FaiscaGameEvaluation {
-  const { play } = parseFaiscaGameState(config, rawState)
+  const state = parseFaiscaGameState(config, rawState)
+  const { play } = state
   const done = solution.explanation
+
+  // Cartão de desafio: só a alternativa conta; o brinquedo é apoio e não é conferido.
+  if (config.card && solution.card) {
+    const choice = state.choice ?? null
+    const tested = state.tested ? ' Testou no brinquedo.' : ''
+    if (choice === null)
+      return notYet('Escolha uma das cartas, de A até E.', `Sem escolha.${tested}`)
+    const letter = FAISCA_CARD_LETTERS[choice]
+    if (choice === solution.card.answer) return ok(done, `Cartão ${letter}.${tested}`)
+    return notYet(
+      solution.card.reasons[choice] || 'Olhe a figura de novo, com calma.',
+      `Cartão ${letter}.${tested}`,
+      [`opcao-${choice}`],
+    )
+  }
 
   if (
     config.mechanic === 'ninhos' &&
@@ -57,11 +80,24 @@ export function evaluateFaiscaGame(
     solution.mechanic === 'ninhos'
   ) {
     const placed = play.nestOf.filter((nest) => nest !== null).length
-    if (placed < Math.min(config.birds, config.nests))
-      return notYet(
-        'Coloque um passarinho em cada ninho que der.',
-        `${placed} passarinhos nos ninhos.`,
+    const per = config.perNest ?? 1
+    const room = config.nests * per
+    if (placed < Math.min(config.birds, room)) {
+      if (per === 1)
+        return notYet(
+          'Coloque um passarinho em cada ninho que der.',
+          `${placed} passarinhos nos ninhos.`,
+        )
+      const hungry = Array.from({ length: config.nests }, (_, nest) => nest).filter(
+        (nest) => play.nestOf.filter((value) => value === nest).length < per,
       )
+      return notYet(
+        `Cada filhote come ${per === 2 ? 'duas' : 'três'}. Dê comida até não dar mais.`,
+        `${placed} minhocas dadas.`,
+        hungry.map((nest) => `ninho-${nest}`),
+      )
+    }
+    if (config.question === 'alimentar') return ok(done, 'Todos comeram.')
     if (play.answer === null) return notYet('Agora escolha uma carta.', 'Sem carta.')
     return play.answer === solution.answer
       ? ok(done, `Carta ${play.answer}.`)
@@ -73,11 +109,39 @@ export function evaluateFaiscaGame(
     solution.mechanic === 'barquinho'
   ) {
     if (play.answer === null) return notYet('Escolha uma carta antes.', 'Sem carta.')
-    return play.answer === solution.answer
-      ? ok(done, `Previu ${play.answer}.`)
-      : notYet('Vamos ver os sapinhos pularem e contar juntos.', `Previu ${play.answer}.`, [
-          `carta-${play.answer}`,
-        ])
+    if (play.answer === solution.answer) return ok(done, `Previu ${play.answer}.`)
+    const bus = config.theme === 'onibus'
+    const startAndEnd = config.start + faiscaBusDelta(config)
+    const allIn = (config.stops ?? []).reduce((sum, stop) => sum + stop.in, config.start)
+    const feedback =
+      bus &&
+      config.stops?.some((stop) => stop.in > 0 && stop.in === stop.out) &&
+      play.answer === allIn
+        ? 'Quem entra e sai na mesma parada não muda nada. Veja a viagem!'
+        : bus
+          ? 'Vamos ver a viagem parada por parada e contar juntos.'
+          : 'Vamos ver os sapinhos pularem e contar juntos.'
+    return notYet(
+      startAndEnd === play.answer && config.ask === 'inicio'
+        ? 'Esse é o número depois das paradas. E antes?'
+        : feedback,
+      `Previu ${play.answer}.`,
+      [`carta-${play.answer}`],
+    )
+  }
+  if (config.mechanic === 'balanca' && play.mechanic === 'balanca' && config.melons) {
+    const heavy = config.melons.count * config.melons.weight + config.left
+    if (play.right < heavy)
+      return notYet(
+        `Ainda está leve deste lado. Lembre: uma melancia pesa como ${config.melons.weight} maçãs.`,
+        `${play.right} maçãs para ${heavy}.`,
+      )
+    if (play.right > heavy)
+      return notYet(
+        'Passou! Tire maçãs até a balança ficar reta.',
+        `${play.right} maçãs para ${heavy}.`,
+      )
+    return ok(done, `${play.right} maçãs.`)
   }
   if (config.mechanic === 'balanca' && play.mechanic === 'balanca') {
     if (play.left !== play.right)
@@ -91,6 +155,24 @@ export function evaluateFaiscaGame(
         `${play.moves} passadas.`,
       )
     return ok(done, `${play.left} e ${play.right}, ${play.moves} passadas.`)
+  }
+  if (
+    config.mechanic === 'colar' &&
+    play.mechanic === 'colar' &&
+    solution.mechanic === 'colar' &&
+    config.train?.flag !== undefined
+  ) {
+    const flag = config.train.flag
+    const expected = solution.block[(flag - 1) % solution.block.length]
+    if (play.flag == null) return notYet('Toque na figura do vagão da bandeira.', 'Sem figura.')
+    if (play.flag === expected) return ok(done, `Vagão ${flag}.`)
+    const name = (color: string) =>
+      FAISCA_TRAIN_PICTURES[color as keyof typeof FAISCA_TRAIN_PICTURES] ?? color
+    return notYet(
+      `Não é ${name(play.flag)}. Ache o pedaço que se repete e continue o trem até a bandeira.`,
+      `Escolheu ${name(play.flag)}.`,
+      [`figura-${play.flag}`],
+    )
   }
   if (config.mechanic === 'colar' && play.mechanic === 'colar' && solution.mechanic === 'colar') {
     const blanks = faiscaBeadBlanks(config)
@@ -157,6 +239,14 @@ export function evaluateFaiscaGame(
       )
     if (!trace.reached)
       return notYet('O Zappy ainda não chegou em casa. Faltam setas.', 'Não chegou.')
+    const stops = config.waypoints ?? []
+    const missed = stops.flatMap((stop, index) => (trace.visited.includes(index) ? [] : [stop]))
+    if (missed.length)
+      return notYet(
+        `Chegou, mas não passou pela ${missed[0]?.picture === 'flor' ? 'flor' : 'maçã'}. Tente outro caminho.`,
+        'Pulou uma parada.',
+        missed.map((stop) => `parada-${stop.x},${stop.y}`),
+      )
     const shortest = faiscaShortestPath(config)
     if (solution.goal === 'shortest' && shortest !== null && play.commands.length > shortest)
       return notYet(
@@ -167,7 +257,7 @@ export function evaluateFaiscaGame(
   }
   if (config.mechanic === 'montagem' && play.mechanic === 'montagem') {
     const tray = config.pieces.filter((piece) => !play.placed.some((pose) => pose.id === piece.id))
-    if (tray.length)
+    if (tray.length && !config.spare)
       return notYet(
         'Ainda tem peça fora do quadro.',
         'Peças na bandeja.',
@@ -180,11 +270,27 @@ export function evaluateFaiscaGame(
         'Sobreposição.',
         result.overlap.map((key) => `celula-${key}`),
       )
+    const blocked = new Set((config.blocked ?? []).map(([x, y]) => `${x},${y}`))
+    const onBlocked = result.outside.filter((key) => blocked.has(key))
+    if (onBlocked.length)
+      return notYet(
+        'Esse cantinho cinza já está ocupado.',
+        'Em cima da casa ocupada.',
+        onBlocked.map((key) => `celula-${key}`),
+      )
     if (result.outside.length)
       return notYet(
         'Tem pedaço fora do contorno.',
         'Fora do alvo.',
         result.outside.map((key) => `celula-${key}`),
+      )
+    if (result.holes.length && config.spare)
+      return notYet(
+        play.placed.length
+          ? 'Ainda tem buraco. Talvez outra peça sirva melhor.'
+          : 'Escolha as peças que servem e cubra o lugar tracejado.',
+        'Buraco.',
+        result.holes.map((key) => `celula-${key}`),
       )
     if (result.holes.length)
       return notYet(
@@ -193,6 +299,50 @@ export function evaluateFaiscaGame(
         result.holes.map((key) => `celula-${key}`),
       )
     return ok(done, 'Alvo coberto.')
+  }
+  if (
+    config.mechanic === 'medir' &&
+    play.mechanic === 'medir' &&
+    solution.mechanic === 'medir' &&
+    config.units &&
+    config.snakes
+  ) {
+    const { units, snakes } = config
+    if (config.fill) {
+      const filled = play.filled ?? [0, 0]
+      for (const index of [0, 1] as const) {
+        const need = snakes[index].length / units[index]
+        const word = units[index] === 1 ? 'pequenos' : 'grandes'
+        if (filled[index] < need)
+          return notYet(
+            `Cubra a fita ${index === 0 ? 'de cima' : 'de baixo'} toda, com blocos ${word}.`,
+            'Fita incompleta.',
+            [`fita-${index}`],
+          )
+        if (filled[index] > need)
+          return notYet('Passou do fim da fita. Tire um bloco.', 'Bloco a mais.', [`fita-${index}`])
+      }
+    }
+    if (config.asks.includes('quantos')) {
+      if (play.count == null)
+        return notYet('Quantos blocos grandes? Escolha uma carta.', 'Sem carta.')
+      if (play.count !== solution.count)
+        return notYet(
+          'Conte os blocos grandes na fita. Cada grande vale dois pequenos.',
+          `Carta ${play.count}.`,
+          [`carta-${play.count}`],
+        )
+    }
+    if (config.asks.includes('maior')) {
+      if (play.bigger === null) return notYet('Qual é mais comprida? Toque nela.', 'Sem escolha.')
+      if (play.bigger !== solution.bigger)
+        return notYet(
+          'Cuidado: os blocos não são do mesmo tamanho. Meça as duas com o mesmo bloco.',
+          'Comparou só os números.',
+          [play.bigger],
+        )
+    }
+    return ok(done, 'Mediu com blocos.')
   }
   if (config.mechanic === 'medir' && play.mechanic === 'medir' && solution.mechanic === 'medir') {
     if (play.offsets[0] !== 0 || play.offsets[1] !== 0)
@@ -268,6 +418,39 @@ export function evaluateFaiscaGame(
       }
     }
     return ok(done, 'Achou o monstrinho.')
+  }
+  if (
+    config.mechanic === 'sorteio' &&
+    play.mechanic === 'sorteio' &&
+    solution.mechanic === 'sorteio' &&
+    config.compareWith
+  ) {
+    if (play.pick == null) return notYet('Toque no saquinho escolhido.', 'Sem escolha.')
+    if (play.pick === solution.pick) return ok(done, `Saquinho ${play.pick === 0 ? 'A' : 'B'}.`)
+    return notYet(
+      'Conte as estrelas e as luas de cada saquinho. Onde as estrelas ganham?',
+      `Saquinho ${play.pick === 0 ? 'A' : 'B'}.`,
+      [`saquinho-${play.pick}`],
+    )
+  }
+  if (config.mechanic === 'sorteio' && play.mechanic === 'sorteio' && config.equalize) {
+    const table = config.equalize
+    const bag = [
+      ...config.bag.filter((_, index) => play.kept[index]),
+      ...table.filter((_, index) => play.added?.[index]),
+    ]
+    const stars = bag.filter((item) => item === 'estrela').length
+    const moons = bag.length - stars
+    if (!stars || !moons)
+      return notYet('Precisa ter estrela e lua no saquinho.', `${stars} e ${moons}.`)
+    if (stars !== moons)
+      return notYet(
+        stars > moons
+          ? 'A estrela ainda ganha. Ponha lua ou tire estrela.'
+          : 'A lua ainda ganha. Ponha estrela ou tire lua.',
+        `${stars} estrelas e ${moons} luas.`,
+      )
+    return ok(done, `${stars} estrelas e ${moons} luas.`)
   }
   if (
     config.mechanic === 'sorteio' &&
@@ -382,6 +565,18 @@ export function evaluateFaiscaGame(
   ) {
     if (play.answer === null) return notYet('Escolha uma carta.', 'Sem carta.')
     if (play.answer === solution.answer) return ok(done, `${play.answer} cubinhos.`)
+    if (config.target) {
+      const missing = faiscaCubesMissing(config)
+      return notYet(
+        play.answer === config.cubes.length
+          ? 'Esses são os que já estão lá. Quantos faltam?'
+          : play.answer < missing
+            ? 'Tem buraco escondido! Gire e olhe atrás e em cima.'
+            : 'Contou demais. Ponha um cubinho em cada buraco e conte.',
+        `Carta ${play.answer}.`,
+        [`carta-${play.answer}`],
+      )
+    }
     return notYet(
       play.answer < solution.answer
         ? 'Tem mais! Alguns estão escondidos. Gire ou separe.'
@@ -389,6 +584,97 @@ export function evaluateFaiscaGame(
       `Carta ${play.answer}.`,
       [`carta-${play.answer}`],
     )
+  }
+  if (config.mechanic === 'espelho' && play.mechanic === 'espelho' && config.mode === 'pintar') {
+    const expected = faiscaMirrorExpected(config)
+    const key = (item: { x: number; y: number }) => `${item.x},${item.y}`
+    const want = new Map(expected.map((item) => [key(item), item.color]))
+    const copy = new Set(config.cells.map((item) => key({ x: item.x + config.columns, y: item.y })))
+    const painted = play.painted
+    if (
+      painted.length === config.cells.length &&
+      painted.every((item) => copy.has(key(item))) &&
+      painted.some((item) => !want.has(key(item)))
+    )
+      return notYet(
+        'Você copiou igual. No espelho fica virado!',
+        'Copiou.',
+        painted.map((item) => `quadro-${key(item)}`),
+      )
+    const wrong = painted.filter((item) => want.get(key(item)) !== item.color)
+    if (wrong.length)
+      return notYet(
+        wrong.some((item) => want.has(key(item)))
+          ? 'Olhe a cor desse quadradinho no espelho.'
+          : 'Esses não aparecem no espelho. Olhe a mesma distância da linha.',
+        `${wrong.length} fora do espelho.`,
+        wrong.map((item) => `quadro-${key(item)}`),
+      )
+    const missing = expected.filter((item) => !painted.some((other) => key(other) === key(item)))
+    if (missing.length)
+      return notYet(
+        'Ainda falta pintar. Conte a distância de cada quadradinho até a linha.',
+        `${missing.length} faltando.`,
+      )
+    return ok(done, 'Asa espelhada.')
+  }
+  if (config.mechanic === 'roda' && play.mechanic === 'roda' && solution.mechanic === 'roda') {
+    if (play.answer === null) return notYet('Toque no dia certo da roda.', 'Sem dia.')
+    if (play.answer === solution.answer) return ok(done, FAISCA_WEEK_DAYS[play.answer] ?? '')
+    const wraps = config.start + config.steps > 6
+    const back = config.steps < 0 || config.label === 'ontem'
+    return notYet(
+      wraps && play.answer > config.start
+        ? 'Depois de sábado a roda volta para domingo. Ande com o Zappy e conte.'
+        : back && play.answer === (((config.start + config.steps - 1) % 7) + 7) % 7
+          ? 'Quase! Lembre de que dia é hoje antes de contar.'
+          : 'Ande com o Zappy um dia por vez e conte os passos.',
+      `Escolheu ${FAISCA_WEEK_DAYS[play.answer]}.`,
+      [`dia-${play.answer}`],
+    )
+  }
+  if (config.mechanic === 'casas' && play.mechanic === 'casas' && solution.mechanic === 'casas') {
+    const fila = config.mode === 'fila'
+    if (play.slotOf.some((slot) => slot === null))
+      return notYet(
+        fila ? 'Ponha as três crianças na fila.' : 'Leve cada bicho para uma casa.',
+        'Falta gente.',
+      )
+    const broken = config.clues.flatMap((clueItem, index) =>
+      faiscaHouseClueHolds(config, clueItem, play.slotOf) === false ? [`pista-${index}`] : [],
+    )
+    if (broken.length)
+      return notYet(
+        'A pista vermelha não está sendo cumprida. Ouça de novo.',
+        `${broken.length} pistas fora.`,
+        broken,
+      )
+    if (play.slotOf.some((slot, index) => slot !== solution.slots[index]))
+      return notYet(
+        'Tem outro jeito que cumpre as pistas melhor. Olhe de novo.',
+        'Outra arrumação.',
+      )
+    return ok(done, fila ? 'Fila certa.' : 'Cada um na sua casa.')
+  }
+  if (config.mechanic === 'combinacoes' && play.mechanic === 'combinacoes') {
+    const missing: string[] = []
+    config.rows.forEach((_, row) => {
+      config.columns.forEach((__, column) => {
+        if (!play.photos.some(([r, c]) => r === row && c === column))
+          missing.push(`foto-${row}-${column}`)
+      })
+    })
+    if (play.photos.some(([r, c]) => r >= config.rows.length || c >= config.columns.length))
+      return notYet('Essa foto não existe.', 'Foto inválida.')
+    if (missing.length)
+      return notYet(
+        play.photos.length
+          ? 'Ainda falta foto. Olhe a tabela: onde tem buraco?'
+          : 'Vista e tire uma foto de cada jeito.',
+        `${play.photos.length} fotos de ${config.rows.length * config.columns.length}.`,
+        missing,
+      )
+    return ok(done, `${play.photos.length} fotos.`)
   }
   throw new Error('A resposta não corresponde ao jogo fixado.')
 }

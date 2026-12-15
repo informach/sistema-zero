@@ -34,6 +34,17 @@
     animation: fg-agora 1.8s ease-out infinite;
   }
 
+  /* A estrela que a rodada ganha (a festa da tela de jogo) e as três da tela de fim. */
+  .fg-voa {
+    animation: fg-voa 0.7s ease-out both;
+  }
+  .fg-voa-2 {
+    animation: fg-voa 0.7s ease-out 0.25s both;
+  }
+  .fg-voa-3 {
+    animation: fg-voa 0.7s ease-out 0.5s both;
+  }
+
   /* Celebração: cinco estrelas que sobem a partir do centro. */
   .fg-star {
     animation: fg-star 1.1s ease-out forwards;
@@ -149,7 +160,25 @@
   }
 }
 
+@keyframes fg-voa {
+  0% {
+    transform: scale(0.3) rotate(-30deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .fg-voa,
+  .fg-voa-2,
+  .fg-voa-3,
   .fg-pop,
   .fg-wrong,
   .fg-hop,

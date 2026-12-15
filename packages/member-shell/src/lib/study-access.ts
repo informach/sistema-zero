@@ -5,10 +5,12 @@ export const studyDurationSchema = z.union([
   z.literal(7),
   z.literal(30),
   z.literal(90),
+  z.literal(365),
 ])
 export const studyProfileSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
+  pinRequired: z.boolean().optional(),
   available: z.boolean(),
   expiresAt: z.string().nullable(),
   revoked: z.boolean(),
@@ -21,6 +23,7 @@ export const studyGrantSchema = z.object({
   profileId: z.string().uuid(),
   label: z.string(),
   expiresAt: z.string(),
+  continuous: z.boolean().optional(),
   revokedAt: z.string().nullable(),
   lastUsedAt: z.string().nullable(),
   isCurrentDevice: z.boolean().optional(),
@@ -47,6 +50,7 @@ export const STUDY_DURATIONS: { value: StudyDuration; label: string }[] = [
   { value: 7, label: '7 dias' },
   { value: 30, label: '30 dias' },
   { value: 90, label: '90 dias' },
+  { value: 365, label: 'Até eu remover o acesso' },
 ]
 
 // Origem fictícia só para RESOLVER o destino; nunca sai daqui.

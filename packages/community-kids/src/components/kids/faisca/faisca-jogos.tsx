@@ -1,38 +1,65 @@
 'use client'
 
-import type { ActivityAttemptCard } from '@sistemazero/core/activity-attempts'
 import {
-  FAISCA_BASICO_ISLANDS,
+  type ActivityAttemptCard,
+  ActivityAttemptCardSchema,
+  ActivityCataloguePageSchema,
+  type ActivityPlayerView,
+} from '@sistemazero/core/activity-attempts'
+import {
   FAISCA_GAME_MECHANIC_GUIDE,
   type FaiscaGameMechanic,
+  type FaiscaTrail,
 } from '@sistemazero/core/activity-games'
+import { createActivityInteractionState } from '@sistemazero/core/activity-interactions'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import {
+  FaiscaAdultDrawer,
+  FaiscaGameBar,
+  type FaiscaGameChrome,
+} from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
+import { FaiscaGameFields } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-fields'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
+  ArrowLeft,
   Bird,
   Box,
+  CalendarDays,
   Check,
   Clock3,
+  FlipHorizontal2,
   Gem,
+  House,
   type LucideIcon,
+  Map as MapIcon,
   Pencil,
   Play,
   Puzzle,
+  RotateCcw,
   Route,
   Ruler,
   Sailboat,
   Scale,
   Search,
   Shapes,
+  Shirt,
   ShoppingBag,
   Star,
-  Users,
 } from 'lucide-react'
 import Link from 'next/link'
+import { type CSSProperties, useEffect, useState } from 'react'
 import { libraryActivityHref } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
-import type { FaiscaParada, Item } from '@/lib/faisca-biblioteca'
-import { corDa, type FaiscaParte, ZappyFala } from './faisca-parts'
+import {
+  type FaiscaParada,
+  faiscaParadaDoJogo,
+  faiscaTrilhaDaBiblioteca,
+  faiscaTrilhaDasParadas,
+  type Item,
+} from '@/lib/faisca-biblioteca'
+import { KidsMascot } from '../mascot'
+import { corDa, FAISCA_COR, type FaiscaParte, ZappyFala } from './faisca-parts'
 
 /**
  * Os jogos da Matemática · Faísca · Básico no Kids (proposta aprovada no Canvas, 15/12/2026): a
@@ -54,6 +81,10 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   sorteio: ShoppingBag,
   desenho: Pencil,
   cubos3d: Box,
+  espelho: FlipHorizontal2,
+  roda: CalendarDays,
+  casas: House,
+  combinacoes: Shirt,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -68,10 +99,21 @@ export function faiscaGameMechanic(content: LearnerActivityContent): FaiscaGameM
   return mechanic
 }
 
-const COR_DA_ILHA: Readonly<Record<1 | 2 | 3, FaiscaParte>> = {
-  1: 'aprender',
-  2: 'estudio',
-  3: 'criar',
+/** O Básico em três cores; o Intermediário todo em verdes, como no mapa aprovado. */
+const COR_DA_ILHA: Readonly<
+  Record<FaiscaTrail['level'], Readonly<Record<1 | 2 | 3, FaiscaParte>>>
+> = {
+  basico: { 1: 'aprender', 2: 'estudio', 3: 'criar' },
+  intermediario: { 1: 'aprender', 2: 'molda', 3: 'aprender' },
+}
+
+/** A rodada que é um cartão de desafio (a figura parada e as alternativas A–E). */
+function rodadaCartao(step: LearnerActivityContent['steps'][number]): boolean {
+  return (
+    step.workspace.kind === 'interactive' &&
+    step.workspace.interaction.kind === 'faisca_game' &&
+    step.workspace.interaction.config.card !== undefined
+  )
 }
 
 type AberturaAcao =
@@ -79,137 +121,513 @@ type AberturaAcao =
   | { kind: 'continue'; onContinue: () => void }
   | { kind: 'locked' }
 
-/** A abertura da atividade de jogo: no lugar da ficha comum, sem texto para ler sozinho. */
+/** Os tons claros de cada cor de ilha: o fundo da tela de jogo e as bordas. */
+const ILHA_CLARA: Readonly<Record<FaiscaParte, { clara: string; linha: string }>> = {
+  inicio: { clara: '#d5f2e1', linha: '#9fd8b8' },
+  aprender: { clara: '#d5f2e1', linha: '#9fd8b8' },
+  criar: { clara: '#ebe3fe', linha: '#c4b0fa' },
+  espaco: { clara: '#fbe6d0', linha: '#efbd8c' },
+  ajuda: { clara: '#fff3d0', linha: '#f2cf6b' },
+  pinta: { clara: '#ebe3fe', linha: '#c4b0fa' },
+  molda: { clara: '#d4eef0', linha: '#93d0d5' },
+  estudio: { clara: '#dde7fe', linha: '#a9c1fb' },
+  pensa: { clara: '#fbe6d0', linha: '#efbd8c' },
+  rosa: { clara: '#fbdcea', linha: '#f0a3c6' },
+}
+
+/** O jogo na trilha: a parada, a cor da ilha (variáveis da tela de jogo) e o rótulo da pílula. */
+export type FaiscaJogoNaTrilha = Readonly<{
+  parada: ReturnType<typeof faiscaParadaDoJogo>
+  cores: CSSProperties
+  stop: Readonly<{ number: number | null; eyebrow: string | null }>
+}>
+
+export function faiscaJogoNaTrilha(
+  title: string,
+  mechanic: FaiscaGameMechanic,
+): FaiscaJogoNaTrilha {
+  const parada = faiscaParadaDoJogo(title, mechanic)
+  const parte = parada
+    ? COR_DA_ILHA[parada.trail.level][parada.stop.island]
+    : ('aprender' satisfies FaiscaParte)
+  const { cor, degrau } = FAISCA_COR[parte]
+  const { clara, linha } = ILHA_CLARA[parte]
+  const ilha = parada?.trail.islands.find((each) => each.number === parada.stop.island)
+  return {
+    parada,
+    cores: {
+      ...corDa(parte),
+      '--fg-ilha': cor,
+      '--fg-ilha-escura': degrau,
+      '--fg-ilha-clara': clara,
+      '--fg-ilha-linha': linha,
+    } as CSSProperties,
+    stop: {
+      number: parada?.stop.number ?? null,
+      eyebrow: ilha ? `Ilha ${ilha.number} · ${ilha.title}` : 'Jogo de pensar',
+    },
+  }
+}
+
+/** A casca da tela de jogo na tentativa: as cores da ilha e o que o player pede ao host. */
+export function faiscaTelaDoJogo(
+  view: ActivityPlayerView,
+  mechanic: FaiscaGameMechanic,
+  {
+    back,
+    origin,
+    onExit,
+  }: { back: { href: string; label: string }; origin?: string; onExit: () => void },
+): { cores: CSSProperties; game: FaiscaGameChrome } {
+  const naTrilha = faiscaJogoNaTrilha(view.activityTitle, mechanic)
+  return {
+    cores: naTrilha.cores,
+    game: {
+      stop: naTrilha.stop,
+      exitLabel: back.label,
+      onExit,
+      adult: ({ done, total }) => (
+        <FaiscaAdultoConteudo
+          content={view.content}
+          mechanic={mechanic}
+          andamento={`${done} de ${total} rodadas feitas. Se sair no meio, o jogo fica guardado e volta na mesma rodada.`}
+        />
+      ),
+      finish: (finished) => (
+        <FaiscaJogoFim
+          title={finished.activityTitle}
+          mechanic={mechanic}
+          libraryId={finished.attempt.libraryId}
+          activityId={finished.attempt.activityId}
+          revisionId={finished.attempt.revisionId}
+          back={back}
+          from={origin}
+        />
+      ),
+    },
+  }
+}
+
+/** O que a gaveta do adulto diz, igual na abertura e nas rodadas. */
+export function FaiscaAdultoConteudo({
+  content,
+  mechanic,
+  andamento,
+}: {
+  content: LearnerActivityContent
+  mechanic: FaiscaGameMechanic
+  andamento: string
+}) {
+  const daTrilha = faiscaParadaDoJogo(content.title, mechanic)
+  const skill = daTrilha?.stop.skill ?? FAISCA_GAME_MECHANIC_GUIDE[mechanic].skill
+  const home = daTrilha?.stop.home ?? FAISCA_GAME_MECHANIC_GUIDE[mechanic].home
+  const cartoes = content.steps.some(rodadaCartao)
+  const rodadas = content.steps.length
+  return (
+    <div className="flex flex-col gap-4 text-base leading-relaxed">
+      <p className="rounded-2xl p-4" style={{ background: 'var(--fg-ilha-clara, #d5f2e1)' }}>
+        <strong>O que treina:</strong> {skill}. Lógica, raciocínio e resolver problemas, brincando.
+      </p>
+      <section aria-labelledby="adulto-ajudar" className="flex flex-col gap-1.5 text-[#33405c]">
+        <h3 id="adulto-ajudar" className="font-black text-[#0f1a33]">
+          Como ajudar sem dar a resposta
+        </h3>
+        <p>{home}</p>
+        <p>
+          São {rodadas} rodadas, cada uma um pouco mais difícil. A criança ouve o Zappy, mexe nas
+          peças e toca em Conferir. Errar faz parte: o jogo mostra onde olhar de novo. A Dica ajuda
+          sem dar a resposta, e usar a Dica fica registrado como ajuda.
+        </p>
+        {cartoes ? (
+          <p>
+            A última rodada é um cartão de desafio, como nas provas: uma figura e cinco alternativas
+            (A a E). O botão Testar no brinquedo abre a mesma brincadeira para experimentar antes de
+            escolher; conta como uma ajuda.
+          </p>
+        ) : null}
+      </section>
+      <section aria-labelledby="adulto-observar" className="flex flex-col gap-1.5 text-[#33405c]">
+        <h3 id="adulto-observar" className="font-black text-[#0f1a33]">
+          O que observar
+        </h3>
+        <p>• Ela diz o que vai fazer antes de mexer, ou tenta ao acaso?</p>
+        <p>• Depois de errar, olha de novo onde o jogo marcou?</p>
+        {cartoes ? <p>• No cartão, testa no brinquedo antes de escolher?</p> : null}
+      </section>
+      {daTrilha?.basico ? (
+        <p className="text-[#33405c]">
+          <strong className="text-[#0f1a33]">Se travar:</strong> vale rever o jogo do Básico “
+          {daTrilha.basico.title}”, que treina a mesma ideia com um passo a menos.
+        </p>
+      ) : null}
+      <ul className="m-0 flex list-none flex-wrap gap-2 p-0 font-extrabold text-sm">
+        <li className="rounded-full bg-[#e9eef6] px-3 py-1.5">
+          Cerca de {content.estimatedMinutes} minutos
+        </li>
+        <li className="rounded-full bg-[#e9eef6] px-3 py-1.5">Sem tempo e sem nota</li>
+        <li className="rounded-full bg-[#e9eef6] px-3 py-1.5">Pode repetir</li>
+      </ul>
+      <section
+        aria-labelledby="adulto-andamento"
+        className="flex flex-col gap-1 border-[#e9eef6] border-t-2 pt-3 text-[#33405c]"
+      >
+        <h3 id="adulto-andamento" className="font-black text-[#0f1a33]">
+          Andamento
+        </h3>
+        <p>{andamento}</p>
+      </section>
+    </div>
+  )
+}
+
+/** A primeira rodada parada, como figura: "assim é o jogo". */
+function JogoParado({ content }: { content: LearnerActivityContent }) {
+  const primeira = content.steps[0]
+  const interaction =
+    primeira?.workspace.kind === 'interactive' ? primeira.workspace.interaction : null
+  if (interaction?.kind !== 'faisca_game') return null
+  const state = createActivityInteractionState(interaction)
+  if (state.kind !== 'faisca_game') return null
+  return (
+    <div className="fg-stage pointer-events-none select-none" aria-hidden>
+      <FaiscaGameFields
+        id="abertura"
+        config={interaction.config}
+        state={state}
+        disabled
+        marks={NENHUMA_MARCA}
+        mode="still"
+        onChange={() => undefined}
+        onSay={() => undefined}
+      />
+    </div>
+  )
+}
+const NENHUMA_MARCA: ReadonlySet<string> = new Set()
+
+/**
+ * A abertura do jogo (proposta "A tela é o jogo", 15/12/2026): a barra de jogo, o próprio jogo
+ * parado, as rodadas de hoje, o "Vamos!", o Zappy falando e o adulto na gaveta.
+ */
 export function FaiscaJogoAbertura({
   content,
   mechanic,
   withdrawn,
   message,
   acao,
+  back,
 }: {
   content: LearnerActivityContent
   mechanic: FaiscaGameMechanic
   withdrawn: boolean
   message: string | null
   acao: AberturaAcao
+  /** O voltar da barra (ao mapa da trilha ou à origem). */
+  back: { label: string; onExit: () => void }
 }) {
-  const Icone = MECANICA_ICONE[mechanic]
-  const guia = FAISCA_GAME_MECHANIC_GUIDE[mechanic]
+  const [adulto, setAdulto] = useState(false)
+  const naTrilha = faiscaJogoNaTrilha(content.title, mechanic)
   const rodadas = content.steps.length
   return (
-    <article aria-labelledby="jogo-titulo" className="flex flex-col gap-6">
-      <section
-        className="fx-hero flex flex-wrap items-center gap-6 px-6 py-6 md:px-9"
-        style={corDa('aprender')}
-      >
-        <div className="flex min-w-0 flex-1 basis-64 flex-col gap-3">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 font-black text-sm uppercase tracking-[0.06em]">
-            <Puzzle className="size-4" aria-hidden />
-            Jogo de pensar
-          </span>
-          <div className="flex flex-wrap items-center gap-4">
-            <h2 id="jogo-titulo" className="sz-display fx-sombra text-4xl md:text-5xl">
-              {content.title}
-            </h2>
-            <ZappyOuvirButton
-              textos={[content.title, content.startingInstructions]}
-              className="fx-ouvir shrink-0 px-5"
-            />
-          </div>
-          <p className="font-extrabold text-lg opacity-95">{guia.skill}</p>
-        </div>
-        <span
-          aria-hidden
-          className="fx-peca fg-float mx-auto size-36 shrink-0 rounded-[2.2rem] md:size-44"
-          style={{ color: 'var(--fx-cor)' }}
-        >
-          <Icone className="size-20 md:size-24" strokeWidth={2.2} />
-        </span>
-      </section>
+    <article aria-labelledby="jogo-titulo" className="flex flex-col gap-5">
+      <h1 id="jogo-titulo" className="sr-only">
+        {content.title}
+      </h1>
+      <FaiscaGameBar
+        title={content.title}
+        stop={naTrilha.stop}
+        exitLabel={back.label}
+        onExit={back.onExit}
+        onAdult={() => setAdulto(true)}
+        listen={[content.title, content.startingInstructions]}
+      />
 
       {withdrawn ? (
-        <p role="status" className="rounded-2xl border border-border bg-white p-3 text-sm">
+        <p role="status" className="rounded-2xl bg-white p-3 font-bold text-sm">
           Esta versão foi substituída. Quem já começou continua; para começar, abra o jogo de novo
           pela biblioteca.
         </p>
       ) : null}
 
-      <ZappyFala texto={content.startingInstructions} pose="speaking" />
-
-      <ol
-        aria-label={`${rodadas} rodadas`}
-        className="m-0 flex list-none flex-wrap items-center justify-center gap-3 p-0"
-      >
-        {content.steps.map((step, index) => (
-          <li key={step.id} className="flex items-center gap-3">
-            {index ? (
-              <span aria-hidden className="h-1.5 w-8 rounded-full bg-white/80 sm:w-14" />
-            ) : null}
-            <span className="flex flex-col items-center gap-1">
-              <span className="fx-peca grid size-16 rounded-full text-[#ffc02e]">
-                <Star className="size-9" fill="currentColor" strokeWidth={1.5} aria-hidden />
-              </span>
-              <span className="font-black text-lg">Rodada {index + 1}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-
-      {message ? (
-        <p role="alert" className="rounded-2xl border border-border bg-white p-3 font-bold">
-          {message}
-        </p>
-      ) : null}
-      <div className="flex justify-center">
-        {acao.kind === 'continue' ? (
-          <button
-            type="button"
-            className="fx-botao fx-botao--g"
-            style={corDa('aprender')}
-            onClick={acao.onContinue}
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <figure
+            aria-label="Assim é o jogo"
+            className="relative m-0 overflow-hidden rounded-[2rem] bg-white p-3 sm:p-5"
+            style={{
+              boxShadow: '0 0 0 3px var(--fg-ilha-linha), 0 8px 0 3px var(--fg-ilha)',
+            }}
           >
-            <Play className="size-9" fill="currentColor" aria-hidden />
-            <span>Continuar o jogo</span>
-          </button>
-        ) : acao.kind === 'start' ? (
-          <button
-            type="button"
-            className="fx-botao fx-botao--g"
-            style={corDa('aprender')}
-            disabled={acao.busy}
-            aria-busy={acao.busy}
-            onClick={acao.onStart}
+            <JogoParado content={content} />
+            <figcaption className="absolute right-3 bottom-3 rounded-xl bg-[#0f1a33]/85 px-3 py-1 font-extrabold text-sm text-white">
+              Assim é o jogo
+            </figcaption>
+          </figure>
+          <ZappyFala texto={content.startingInstructions} pose="speaking" tamanho="size-24" />
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <h2 className="sz-display text-2xl" style={{ color: 'var(--fg-ilha-escura)' }}>
+            Hoje são {rodadas} rodadas
+          </h2>
+          <ol
+            aria-label={`${rodadas} rodadas`}
+            className="m-0 grid list-none grid-cols-3 gap-3 p-0 lg:grid-cols-1"
           >
-            <Play className="size-9" fill="currentColor" aria-hidden />
-            <span>{acao.busy ? 'Abrindo...' : 'Vamos!'}</span>
-          </button>
-        ) : (
-          <p role="status" className="font-bold">
-            Este jogo não está liberado para você agora.
-          </p>
-        )}
+            {content.steps.map((step, index) => (
+              <li
+                key={step.id}
+                className="flex flex-col items-center gap-1.5 rounded-2xl bg-white p-3 lg:flex-row lg:gap-3"
+                style={{
+                  boxShadow: '0 0 0 2px var(--fg-ilha-linha), 0 4px 0 2px var(--fg-ilha-linha)',
+                }}
+              >
+                <span
+                  className="sz-display grid size-10 shrink-0 place-items-center rounded-full text-white text-xl"
+                  style={{ background: 'var(--fg-ilha)' }}
+                >
+                  {index + 1}
+                </span>
+                {rodadaCartao(step) ? (
+                  <span
+                    className="whitespace-nowrap font-black text-sm sm:text-base"
+                    style={{ color: 'var(--fg-ilha-escura)' }}
+                  >
+                    Cartão A–E
+                  </span>
+                ) : (
+                  <Star
+                    className="size-8 fill-[#ffc02e] text-[#b98100]"
+                    strokeWidth={1.5}
+                    aria-label={`Rodada ${index + 1}`}
+                  />
+                )}
+              </li>
+            ))}
+          </ol>
+          {message ? (
+            <p role="alert" className="rounded-2xl bg-white p-3 font-bold">
+              {message}
+            </p>
+          ) : null}
+          {acao.kind === 'continue' ? (
+            <button type="button" className="fx-botao fx-botao--g w-full" onClick={acao.onContinue}>
+              <Play className="size-9" fill="currentColor" aria-hidden />
+              <span>Continuar o jogo</span>
+            </button>
+          ) : acao.kind === 'start' ? (
+            <button
+              type="button"
+              className="fx-botao fx-botao--g w-full"
+              disabled={acao.busy}
+              aria-busy={acao.busy}
+              onClick={acao.onStart}
+            >
+              <Play className="size-9" fill="currentColor" aria-hidden />
+              <span>{acao.busy ? 'Abrindo...' : 'Vamos!'}</span>
+            </button>
+          ) : (
+            <p role="status" className="font-bold">
+              Este jogo não está liberado para você agora.
+            </p>
+          )}
+        </div>
       </div>
 
-      <details className="rounded-3xl border-2 border-border bg-white p-4 [&_summary]:cursor-pointer">
-        <summary className="flex min-h-11 items-center gap-2 font-black text-lg">
-          <Users className="size-5" aria-hidden />
-          Para o adulto
-        </summary>
-        <div className="mt-3 flex flex-col gap-2 text-base">
-          <p>
-            <strong>O que treina:</strong> {guia.skill}. Lógica, raciocínio e resolver problemas,
-            brincando.
-          </p>
-          <p>{guia.home}</p>
-          <p>
-            São {rodadas} rodadas, cada uma um pouco mais difícil. A criança ouve o Zappy, mexe nas
-            peças e toca em Conferir. Errar faz parte: o jogo mostra onde olhar de novo, e a Dica
-            ajuda sem dar a resposta.
-          </p>
-        </div>
-      </details>
+      {adulto ? (
+        <FaiscaAdultDrawer onClose={() => setAdulto(false)}>
+          <FaiscaAdultoConteudo
+            content={content}
+            mechanic={mechanic}
+            andamento={
+              acao.kind === 'continue'
+                ? 'Já começou: o jogo continua de onde parou.'
+                : `Ainda não começou: 0 de ${rodadas} rodadas. Se sair no meio, o jogo fica guardado e volta na mesma rodada.`
+            }
+          />
+        </FaiscaAdultDrawer>
+      ) : null}
     </article>
   )
+}
+
+/**
+ * A tela de fim do jogo: as três estrelas, a festa e a próxima parada da trilha (do acervo da
+ * biblioteca e das tentativas da criança, os mesmos dados do mapa).
+ */
+export function FaiscaJogoFim({
+  title,
+  mechanic,
+  libraryId,
+  activityId,
+  revisionId,
+  back,
+  from,
+}: {
+  title: string
+  mechanic: FaiscaGameMechanic
+  libraryId: string
+  activityId: string
+  revisionId: string
+  back: { href: string; label: string }
+  from?: string
+}) {
+  const proxima = useProximaParada(libraryId, title, mechanic)
+  const deNovo = activityHrefDe(libraryId, { activityId, revisionId }, from)
+  const fala = proxima.parada
+    ? `Você fez o jogo todo! Três estrelas. A próxima parada é ${proxima.parada.title}.`
+    : 'Você fez o jogo todo! Três estrelas.'
+  return (
+    <div
+      className="relative flex flex-col items-center gap-5 overflow-hidden rounded-[2rem] px-4 py-6 text-center text-white sm:px-8 sm:py-10"
+      style={{ background: 'var(--fg-ilha)' }}
+    >
+      <div className="flex w-full items-center justify-between gap-3">
+        <Link
+          href={back.href}
+          aria-label={back.label}
+          className="grid size-14 place-items-center rounded-[1.1rem] bg-white text-[#0f1a33]"
+          style={{ boxShadow: '0 5px 0 var(--fg-ilha-escura)' }}
+        >
+          <ArrowLeft className="size-7" strokeWidth={3} aria-hidden />
+        </Link>
+        {proxima.total ? (
+          <span className="rounded-2xl bg-black/20 px-3 py-2 font-extrabold text-sm" role="status">
+            {proxima.feitas} de {proxima.total} paradas
+          </span>
+        ) : null}
+        <ZappyOuvirButton textos={[fala]} className="fx-ouvir min-h-14 px-4" />
+      </div>
+      <div
+        className="flex items-end gap-2"
+        role="img"
+        aria-label="Três estrelas: as três rodadas feitas"
+      >
+        <Star
+          className="fg-voa size-20 fill-[#ffc02e] text-[#b98100] sm:size-28"
+          strokeWidth={1}
+          aria-hidden
+        />
+        <Star
+          className="fg-voa-2 size-28 fill-[#ffc02e] text-[#b98100] sm:size-36"
+          strokeWidth={1}
+          aria-hidden
+        />
+        <Star
+          className="fg-voa-3 size-20 fill-[#ffc02e] text-[#b98100] sm:size-28"
+          strokeWidth={1}
+          aria-hidden
+        />
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-4">
+        <KidsMascot expression="celebrating" className="fg-float size-28 sm:size-32" />
+        <div className="flex flex-col gap-1">
+          <h2 className="sz-display text-4xl leading-none sm:text-5xl">Você fez o jogo todo!</h2>
+          <p className="font-extrabold text-lg opacity-95">Três rodadas, três estrelas.</p>
+        </div>
+      </div>
+      {proxima.parada && proxima.href ? (
+        <Link
+          href={proxima.href}
+          className="flex w-full max-w-xl items-center gap-4 rounded-[1.75rem] bg-[#ffc02e] p-3 pr-5 text-left text-[#0f1a33]"
+          style={{ boxShadow: '0 8px 0 #b98100' }}
+        >
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white sm:size-20">
+            <ProximoIcone mechanic={proxima.parada.mechanic} />
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <span className="font-black text-xs uppercase tracking-[0.06em] sm:text-sm">
+              Próxima parada · {proxima.parada.number}
+            </span>
+            <span className="sz-display break-words text-2xl leading-tight sm:text-4xl">
+              {proxima.parada.title}
+            </span>
+          </span>
+        </Link>
+      ) : proxima.fimDaTrilha ? (
+        <p className="sz-display text-2xl">Você terminou a trilha inteira!</p>
+      ) : null}
+      <div className="grid w-full max-w-xl grid-cols-2 gap-3">
+        <Link
+          href={back.href}
+          className="fx-botao fx-botao--branco whitespace-nowrap px-3 text-xl"
+          style={{ color: 'var(--fg-ilha)' }}
+        >
+          <MapIcon className="size-6" aria-hidden />
+          Mapa
+        </Link>
+        <Link
+          href={deNovo}
+          className="fx-botao fx-botao--branco whitespace-nowrap px-3 text-xl"
+          style={{ color: 'var(--fg-ilha)' }}
+        >
+          <RotateCcw className="size-6" aria-hidden />
+          De novo
+        </Link>
+      </div>
+    </div>
+  )
+}
+
+function ProximoIcone({ mechanic }: { mechanic: FaiscaGameMechanic }) {
+  const Icone = MECANICA_ICONE[mechanic]
+  return <Icone className="size-9 sm:size-11" style={{ color: 'var(--fg-ilha)' }} aria-hidden />
+}
+
+function activityHrefDe(
+  libraryId: string,
+  item: { activityId: string; revisionId: string },
+  from: string | undefined,
+): string {
+  const query = new URLSearchParams({ revisao: item.revisionId, biblioteca: libraryId })
+  if (from) query.set('de', from)
+  return `/bibliotecas/atividade/${encodeURIComponent(item.activityId)}?${query}`
+}
+
+/** A parada seguinte na trilha da biblioteca e quantas a criança já fez. */
+function useProximaParada(libraryId: string, title: string, mechanic: FaiscaGameMechanic) {
+  const [dados, setDados] = useState<{
+    paradas: readonly FaiscaParada[]
+    attempts: readonly ActivityAttemptCard[]
+  } | null>(null)
+  useEffect(() => {
+    const request = new AbortController()
+    void Promise.all([
+      fetch(
+        `/api/bibliotecas/acervo/${encodeURIComponent(libraryId)}?${cataloguePageQuery(null)}`,
+        {
+          cache: 'no-store',
+          signal: request.signal,
+        },
+      ).then(async (response) =>
+        response.ok ? ActivityCataloguePageSchema.parse(await response.json()).items : [],
+      ),
+      fetch('/api/bibliotecas/tentativas', { cache: 'no-store', signal: request.signal }).then(
+        async (response) =>
+          response.ok ? ActivityAttemptCardSchema.array().parse(await response.json()) : [],
+      ),
+    ])
+      .then(([items, attempts]) => {
+        if (request.signal.aborted) return
+        setDados({ paradas: faiscaTrilhaDaBiblioteca(items) ?? [], attempts })
+      })
+      .catch(() => undefined)
+    return () => request.abort()
+  }, [libraryId])
+  const atual = faiscaParadaDoJogo(title, mechanic)
+  if (!dados || !atual) return { parada: null, href: null, feitas: 0, total: 0, fimDaTrilha: false }
+  const situacoes = situacoesDaTrilha(dados.paradas, dados.attempts)
+  const feitas = dados.paradas.filter(
+    (parada, index) => situacoes[index] === 'feita' || parada.title === title,
+  ).length
+  const seguinte = dados.paradas.find((parada) => parada.number === atual.stop.number + 1) ?? null
+  return {
+    parada: seguinte,
+    href: seguinte ? activityHrefDe(libraryId, seguinte.item, undefined) : null,
+    feitas,
+    total: dados.paradas.length,
+    fimDaTrilha: dados.paradas.length > 0 && seguinte === null,
+  }
 }
 
 export { type FaiscaParada, faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
@@ -253,6 +671,7 @@ export function FaiscaTrilhaBiblioteca({
   attempts: readonly ActivityAttemptCard[]
   href: (item: Item) => string
 }) {
+  const trilha = faiscaTrilhaDasParadas(paradas)
   const situacoes = situacoesDaTrilha(paradas, attempts)
   const feitas = situacoes.filter((situacao) => situacao === 'feita').length
   const fala =
@@ -270,7 +689,7 @@ export function FaiscaTrilhaBiblioteca({
           {feitas} de {paradas.length} feitas
         </span>
       </div>
-      {FAISCA_BASICO_ISLANDS.map((ilha) => {
+      {trilha.islands.map((ilha) => {
         const daIlha = paradas
           .map((parada, index) => ({ parada, situacao: situacoes[index] ?? 'depois' }))
           .filter(({ parada }) => parada.island === ilha.number)
@@ -281,7 +700,7 @@ export function FaiscaTrilhaBiblioteca({
             key={ilha.number}
             aria-label={titulo}
             className="fx-hero flex flex-col gap-5 px-5 py-6 md:px-8"
-            style={corDa(COR_DA_ILHA[ilha.number])}
+            style={corDa(COR_DA_ILHA[trilha.level][ilha.number as 1 | 2 | 3])}
           >
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="sz-display fx-sombra text-2xl md:text-3xl">{titulo}</h2>

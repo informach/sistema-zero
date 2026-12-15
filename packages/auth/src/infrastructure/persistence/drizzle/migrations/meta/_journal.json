@@ -435,6 +435,13 @@
       "when": 1797112755311,
       "tag": "0061_cooing_vulture",
       "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1797355835557,
+      "tag": "0062_study_profile_pin_continuous",
+      "breakpoints": true
     }
   ]
 }

@@ -38,6 +38,7 @@ const deviceId = '44444444-4444-4444-8444-444444444444'
 const grantId = '55555555-5555-4555-8555-555555555555'
 const studentSession = '77777777-7777-4777-8777-777777777777'
 let valid = true
+let requiresPin = false
 let logoutFails = false
 let validationUnavailable = false
 let gatewayRejectsSignature = false
@@ -186,6 +187,7 @@ beforeEach(() => {
   jar.clear()
   requestHeaders = new Headers({ 'content-type': 'application/json' })
   valid = true
+  requiresPin = false
   logoutFails = false
   validationUnavailable = false
   gatewayRejectsSignature = false
@@ -241,12 +243,19 @@ beforeEach(() => {
               id: profileId,
               name: 'Ana',
               available: true,
+              pinRequired: requiresPin,
               expiresAt: '2099-01-01',
               revoked: false,
             },
           ],
         })
       if (path === '/members/internal/device-avatars') return Response.json({ photos: {} })
+      if (
+        path === '/auth/kids/enter' &&
+        requiresPin &&
+        JSON.parse(String(init?.body)).pin !== '0404'
+      )
+        return Response.json({ error: { code: 'STUDY_PIN_INVALID' } }, { status: 403 })
       if (path === '/auth/kids/enter')
         return Response.json({
           tokens: {
@@ -307,6 +316,26 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(await shell.study.getDeviceToken()).toBe(first)
     expect(cookieWrites.filter((name) => name.endsWith('_device'))).toHaveLength(2)
     expect(jar.has(shell.cookies.accessCookie)).toBe(false)
+  })
+  test('PIN inválido não encerra a sessão infantil anterior e somente o acerto troca os cookies', async () => {
+    await shell.routes.studyPrepare.POST()
+    await student()
+    const previous = jar.get(shell.cookies.accessCookie)
+    requiresPin = true
+    expect((await shell.routes.studyEnter.POST(request('enter', { profileId }))).status).toBe(403)
+    expect(calls).not.toContain('/auth/kids/enter')
+    expect(
+      (await shell.routes.studyEnter.POST(request('enter', { profileId, pin: '12345' }))).status,
+    ).toBe(400)
+    expect(
+      (await shell.routes.studyEnter.POST(request('enter', { profileId, pin: '1111' }))).status,
+    ).toBe(403)
+    expect(calls).not.toContain('/auth/logout')
+    expect(jar.get(shell.cookies.accessCookie)).toBe(previous)
+    expect(
+      (await shell.routes.studyEnter.POST(request('enter', { profileId, pin: '0404' }))).status,
+    ).toBe(200)
+    expect(jar.get(shell.cookies.accessCookie)).toBe('new-access')
   })
   test('só entrega a sessão infantil depois de revogar a sessão adulta', async () => {
     await shell.routes.studyPrepare.POST()

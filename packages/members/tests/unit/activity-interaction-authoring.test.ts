@@ -97,3 +97,26 @@ test('rodadas Faísca: o catálogo passa e uma rodada que já começa resolvida 
     { code: 'BASELINE_ALREADY_SATISFIES' },
   ])
 })
+
+test('rodadas Faísca Intermediário: as 39 rodadas passam, inclusive os cartões de desafio', async () => {
+  const { FAISCA_INTERMEDIARIO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-intermediario'
+  )
+  let cards = 0
+  for (const activity of FAISCA_INTERMEDIARIO_ACTIVITIES)
+    for (const round of activity.rounds) {
+      if (round.config.card) cards += 1
+      const issues = activityInteractionAuthoringIssues(
+        content({
+          version: 1,
+          kind: 'faisca_game',
+          prompt: round.prompt,
+          hints: round.hints,
+          config: round.config,
+          solution: round.solution,
+        } as never),
+      )
+      expect(issues).toEqual([])
+    }
+  expect(cards).toBe(13)
+})

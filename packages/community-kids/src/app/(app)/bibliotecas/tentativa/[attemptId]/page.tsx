@@ -1,8 +1,5 @@
 import { notFound, redirect } from 'next/navigation'
-import { KidsBackButton } from '@/components/kids/back-button'
-import { KidsBand } from '@/components/kids/kids-band'
 import { activityOrigin } from '@/lib/activity-return'
-import { resolveCourseBack } from '@/lib/course-return'
 import { getSession } from '@/server/session'
 import { AttemptPlayer } from './attempt-player'
 
@@ -23,13 +20,6 @@ export default async function TentativaPage({
   if (!UUID.test(attemptId)) notFound()
   const { de } = await searchParams
   const origin = activityOrigin(de)
-  const back = origin ? resolveCourseBack(origin) : null
-  return (
-    <KidsBand tone="creme">
-      {back ? (
-        <KidsBackButton href={back.href} label={back.label} showLabel className="mb-4" />
-      ) : null}
-      <AttemptPlayer attemptId={attemptId} from={origin} viewerId={session.id} />
-    </KidsBand>
-  )
+  // A banda e o voltar ficam no player: o jogo da Faísca abre em tela de jogo, na cor da ilha.
+  return <AttemptPlayer attemptId={attemptId} from={origin} viewerId={session.id} />
 }
