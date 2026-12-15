@@ -12,6 +12,7 @@ export function familyPricingGatewayRoutes(transforms: Route['transforms']): Rou
       ['library-search', 'POST', 'libraries/search', 60],
       ['prepared', 'GET', 'prepared', 60],
       ['state', 'GET', 'state', 60],
+      ['activate-staging', 'POST', 'activate-staging', 3],
       ['prepare', 'POST', 'prepare', 6],
       ['revision-create', 'POST', 'revisions', 30],
       ['revision-publish', 'POST', 'revisions/:id/publish', 30],

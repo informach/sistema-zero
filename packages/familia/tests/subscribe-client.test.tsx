@@ -77,6 +77,32 @@ function renderClient(over: Partial<Parameters<typeof SubscribeClient>[0]> = {})
 }
 
 describe('a tela de assinar o pacote', () => {
+  test('só pede os dados do pagador e a configuração do cartão com cotação disponível', async () => {
+    let enabled = false
+    install({
+      '/assinatura/cotacao': () =>
+        enabled
+          ? Response.json(quoteView())
+          : Response.json(
+              { error: { code: 'FAMILY_ORDER_CONFLICT', message: 'Assinatura indisponível.' } },
+              { status: 409 },
+            ),
+      '/card-config': () =>
+        Response.json({ available: false, accountIdentifier: null, environment: 'sandbox' }),
+    })
+    renderClient()
+    const retry = await screen.findByRole('button', { name: 'Tentar de novo' })
+    expect(screen.queryByLabelText('CPF') === null).toBe(true)
+    expect(calls.some(({ path }) => path.endsWith('/card-config'))).toBe(false)
+    enabled = true
+    fireEvent.click(retry)
+    expect(await screen.findByLabelText('CPF')).toBeTruthy()
+    await waitFor(() =>
+      expect(calls.filter(({ path }) => path.endsWith('/card-config'))).toHaveLength(1),
+    )
+    expect(posts('/pedido')).toHaveLength(0)
+  })
+
   test('anual no Pix com o crédito do curso: pede e mostra o Pix para pagar', async () => {
     install({
       '/assinatura/cotacao': () => Response.json(quoteView()),
@@ -380,6 +406,7 @@ describe('a tela de assinar o pacote', () => {
     expect(await screen.findByText('Assinatura liberada')).toBeTruthy()
     expect(posts('/estado')[0]?.body).toEqual({ orderId })
     expect(posts('/cotacao')).toHaveLength(0)
+    expect(calls.some(({ path }) => path.endsWith('/card-config'))).toBe(false)
     expect(screen.getByText('Liberado')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Ir para Minha família' }).getAttribute('href')).toBe(
       '/minha-familia',

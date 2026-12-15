@@ -65,9 +65,9 @@ import { useStudioTaskSession } from './use-studio-task-session'
 import { useKidsStudioTutor } from './use-studio-tutor'
 
 // O package do Estúdio é pesado (Monaco/Blockly/IndexedDB) e NÃO roda no SSR — por
-// isso carregamos o módulo inteiro DENTRO de um effect (igual ao public-player) e o
+// isso carregamos a galeria DENTRO de um effect (igual ao public-player) e o
 // server renderiza só o placeholder. `mod` guarda os exports carregados.
-type StudioModule = typeof import('@sistemazero/studio')
+type StudioModule = typeof import('./studio-gallery')
 type View =
   | { name: 'list' }
   | { name: 'editor' | 'pro'; projectId: string }
@@ -363,7 +363,7 @@ export function StudioFullClient({
       // despejá-los (Safari ~7 dias sem visita; pressão de disco). Best-effort, 1×/sessão.
       requestPersistentStorage()
       try {
-        const m = await import('@sistemazero/studio')
+        const m = await import('./studio-gallery')
         if (isCurrent && !isCurrent()) return
         // Isola o armazenamento LOCAL por PERFIL (kids): irmãos no mesmo navegador NÃO compartilham
         // a lista de projetos. ANTES de renderizar a ProjectList. Vazio (sem sessão) = store padrão.
@@ -416,8 +416,6 @@ export function StudioFullClient({
           setSyncing(false)
         }
         setMod(m)
-        // Aquece os chunks pesados (Blockly/Monaco) enquanto a criança olha a lista.
-        m.prefetchStudioModes()
       } catch {
         if (isCurrent && !isCurrent()) return
         setLoadError(true)

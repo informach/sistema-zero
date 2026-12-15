@@ -15,6 +15,12 @@ const BASE: Record<string, string> = {
 }
 
 describe('loadEnv — refines críticos (fail-fast no boot)', () => {
+  test('o Railway de staging recusa pagamentos reais inclusive em build de desenvolvimento', () => {
+    const env = { ...BASE, RAILWAY_ENVIRONMENT_ID: 'f634cff6-aafb-4804-8b69-172fad4e946e' }
+    expect(() => loadEnv({ ...env, EFI_SANDBOX: 'false' })).toThrow(/EFI_SANDBOX/)
+    expect(loadEnv({ ...env, EFI_SANDBOX: 'true' }).EFI_SANDBOX).toBe(true)
+    expect(loadEnv({ ...BASE, EFI_SANDBOX: 'false' }).EFI_SANDBOX).toBe(false)
+  })
   test('links de regularização recusam protocolos inseguros, credenciais e tokens na URL', () => {
     for (const value of [
       'ftp://kids.example.invalid/pais',

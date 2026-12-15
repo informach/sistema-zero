@@ -33,7 +33,7 @@ import { useFocusMode } from './focus-mode'
 import { openCreationInMolda, openDrawingInPinta } from './open-creation-tab'
 import { useStudioActivity } from './use-studio-activity'
 
-type StudioModule = typeof import('@sistemazero/studio')
+type StudioModule = typeof import('./studio-gallery')
 // "Editar no Pinta/Molda": aba nova já na criação (ver `open-creation-tab.ts`).
 type EditorState =
   | { status: 'loading' }

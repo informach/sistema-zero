@@ -77,7 +77,9 @@ describe('área da criança: o relógio e o limite', () => {
         document.dispatchEvent(new Event('visibilitychange'))
         if (!first) hide()
         visible('visible')
+        if (!first) document.dispatchEvent(new Event('visibilitychange'))
         window.dispatchEvent(new Event('pageshow'))
+        if (first) document.dispatchEvent(new Event('visibilitychange'))
       })
       expect(calls.map((c) => JSON.parse(String(c.init?.body)).action)).toEqual([
         'beat',
@@ -169,10 +171,11 @@ test('resposta antiga não reabre a área depois da confirmação do limite', as
   )
   render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
   await act(async () => {
-    document.dispatchEvent(new Event('visibilitychange'))
+    window.dispatchEvent(new Event('pagehide'))
+    window.dispatchEvent(new Event('pageshow'))
   })
   await screen.findByRole('alertdialog')
   await act(async () => first.resolve(Response.json(STATUS)))
   expect(screen.queryByRole('alertdialog') !== null).toBe(true)
-  expect(calls).toBe(3)
+  expect(calls).toBe(4)
 })

@@ -4,15 +4,17 @@ import {
   type ParentDashboard,
   ParentDashboardSchema,
 } from '@sistemazero/core/family-identity/parent-dashboard'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { skillPracticeText } from '@sistemazero/core/skills'
+import { parentReportFailure } from '@sistemazero/member-shell/lib/parent-report-source'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
 
 export type ChildrenStats =
   | { state: 'loading' }
-  | { state: 'failed' }
-  | { state: 'ready'; children: ParentDashboard[] }
+  | { state: 'failed'; pending?: boolean }
+  | { state: 'ready'; children: ParentDashboard[]; pendingProfileIds?: string[] }
 
 /**
  * O progresso das crianças (XP, sequência, medalhas, a semana, a jornada). Uma consulta por
@@ -24,18 +26,28 @@ export function useChildrenStats(enabled = true): ChildrenStats {
     if (!enabled) return
     let alive = true
     fetch('/api/familia/children-stats')
-      .then((res) => (res.ok ? res.json() : Promise.reject(res)))
+      .then(async (res) => {
+        if (res.ok) return res.json()
+        const body: unknown = await res.json().catch(() => null)
+        throw parentReportFailure({ status: res.status, body })
+      })
       .then((data: unknown) => {
         const body = z
-          .object({ children: z.array(ParentDashboardSchema) })
+          .object({
+            children: z.array(ParentDashboardSchema),
+            pendingProfileIds: z.array(IdentityUuidSchema).optional(),
+          })
           .strict()
           .parse(data)
-        if (new Set(body.children.map((child) => child.profileId)).size !== body.children.length)
-          throw new Error('Acompanhamento duplicado.')
-        if (alive) setStats({ state: 'ready', children: body.children })
+        const ids = [
+          ...body.children.map((child) => child.profileId),
+          ...(body.pendingProfileIds ?? []),
+        ]
+        if (new Set(ids).size !== ids.length) throw new Error('Acompanhamento duplicado.')
+        if (alive) setStats({ state: 'ready', ...body })
       })
-      .catch(() => {
-        if (alive) setStats({ state: 'failed' })
+      .catch((reason: unknown) => {
+        if (alive) setStats({ state: 'failed', pending: reason === 'pending' })
       })
     return () => {
       alive = false

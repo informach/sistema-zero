@@ -225,7 +225,7 @@ export default async function HomePage() {
             <div className="grid items-start gap-6 lg:grid-cols-2">
               <PrecisaDeVoce
                 aparelhos={aparelhos}
-                filhos={children.map((child) => ({ id: child.id, name: child.name }))}
+                filhos={children.map(({ id, name, attention }) => ({ id, name, attention }))}
               />
               {continuar}
             </div>
