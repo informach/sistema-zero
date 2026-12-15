@@ -157,20 +157,54 @@ export function cenaDrawerCss(): string {
     `${scope} .sz-cv-gaveta{background:var(--sz-cv-cor)!important;border:0!important;border-radius:20px;min-height:76px;min-width:76px;margin:8px 6px;padding:0!important;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -5px 0 rgb(0 0 0 / 0.2)}`,
     `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;align-items:center;justify-content:center;width:100%;height:76px}`,
     `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:50px;height:50px;background:var(--sz-cv-icone) center/contain no-repeat}`,
-    `${scope} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none}`,
+    `${scope} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none!important}`,
     `${scope} .sz-cv-gaveta-nome{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`,
     `${scope} .blocklyToolboxSelected.sz-cv-gaveta{box-shadow:0 0 0 4px #ffffff,0 0 0 8px #0f1a33,inset 0 -5px 0 rgb(0 0 0 / 0.2)}`,
     '.cv-palavra.blocklyText,.cv-palavra .blocklyText{font-size:15px!important;font-weight:800}',
     // Proposta visual do Explorador (11/12/2026, prancha F1): o quadrado colorido de 60px com o
     // ícone e, embaixo, o NOME da gaveta (o Explorador lê palavras curtas com apoio da figura).
-    `${ex} .sz-cv-gaveta{border:0!important;background:transparent!important;margin:6px 4px;padding:0!important;display:flex;flex-direction:column;align-items:center}`,
+    `${ex} .sz-cv-gaveta{border:0!important;background:transparent!important;height:auto!important;margin:6px 4px;padding:0!important;display:flex;flex-direction:column;align-items:center}`,
     `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0}`,
     `${ex} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:60px;height:60px;border-radius:18px;background:var(--sz-cv-icone) center/36px no-repeat,var(--sz-cv-cor);box-shadow:inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
-    `${ex} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none}`,
+    `${ex} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none!important}`,
     `${ex} .sz-cv-gaveta-palavra{font-size:14px!important;font-weight:900!important;color:var(--sz-ink,#0f1a33)!important;text-align:center;white-space:normal;line-height:1.1}`,
     `${ex} .blocklyToolboxSelected.sz-cv-gaveta .blocklyTreeRowContentContainer::before{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #0f1a33,inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
     // O bloco que a Cena Viva roda agora (L8, prancha P6): o contorno amarelo aceso.
     `${ex} .sz-cv-aceso>.blocklyPath{stroke:#ffe27a!important;stroke-width:4px!important;filter:drop-shadow(0 0 6px rgb(255 192 46 / 0.9))}`,
+    // Os campos em pílula branca (L3, A1): só nos blocos da Cena Viva (o Blockly põe o tipo como
+    // classe do bloco); a figura já vem tingida com a cor da gaveta (`pills.ts`).
+    `:is(${scope},${ex}) :is([class*="sz_cv_"],[class*="sz_frame_cv_"])>.blocklyEditableField>.blocklyFieldRect{fill:#ffffff!important;stroke:rgb(15 26 51 / 0.22)!important;stroke-width:2px!important;rx:18px;ry:18px}`,
+    `:is(${scope},${ex}) :is([class*="sz_cv_"],[class*="sz_frame_cv_"])>.blocklyDropdownField>image[width="12px"]{filter:brightness(0) opacity(0.45)}`,
+    // O menu da escolha em grade de toques de 72 px (F9); as setas em cruz.
+    '.blocklyDropDownDiv.sz-cv-menu{background:#ffffff!important;border:3px solid var(--sz-cv-cor)!important;border-radius:22px!important;padding:8px!important;box-shadow:0 8px 0 rgb(0 0 0 / 0.12)!important}',
+    '.sz-cv-menu .blocklyDropDownContent{height:auto!important;max-height:none!important;overflow:visible!important}',
+    '.sz-cv-menu .blocklyDropDownArrow{background:#ffffff!important;border-color:var(--sz-cv-cor)!important}',
+    '.sz-cv-menu .blocklyMenu{display:flex!important;flex-wrap:wrap;gap:8px;max-width:328px;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}',
+    '.sz-cv-menu .blocklyMenuItem{box-sizing:border-box;width:72px;height:72px;min-width:0!important;margin:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#f2f5fb;box-shadow:inset 0 0 0 2px rgb(15 26 51 / 0.1);cursor:pointer}',
+    '.sz-cv-menu .blocklyMenuItemContent{display:flex;align-items:center;justify-content:center;padding:0!important}',
+    '.sz-cv-menu .blocklyMenuItem img{width:52px!important;height:52px!important}',
+    '.sz-cv-menu .blocklyMenuItemCheckbox{display:none!important}',
+    '.sz-cv-menu .blocklyMenuItemSelected{background:#fff4d1;box-shadow:inset 0 0 0 4px var(--sz-cv-cor)}',
+    '.sz-cv-menu .blocklyMenuItemHighlight{background:#fff4d1}',
+    '.sz-cv-menu--cruz .blocklyMenu{display:grid!important;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,72px);max-width:none}',
+    '.sz-cv-menu--cruz .blocklyMenuItem:nth-child(1){grid-area:2/3}',
+    '.sz-cv-menu--cruz .blocklyMenuItem:nth-child(2){grid-area:2/1}',
+    '.sz-cv-menu--cruz .blocklyMenuItem:nth-child(3){grid-area:1/2}',
+    '.sz-cv-menu--cruz .blocklyMenuItem:nth-child(4){grid-area:3/2}',
+    // O encaixe quica (A3): `translate` soma ao `transform` do SVG; sem movimento para quem pediu.
+    '@keyframes sz-encaixe{0%{translate:0 0}35%{translate:0 -7px}65%{translate:0 2px}100%{translate:0 0}}',
+    `@media (prefers-reduced-motion:no-preference){${scope} .sz-encaixe{animation:sz-encaixe 360ms ease-out}}`,
+    // A lixeira cresce e fica vermelha com um bloco por cima (A3).
+    `${scope} .blocklyTrash{transform-box:fill-box;transform-origin:center;transition:scale .15s ease-out,filter .15s ease-out}`,
+    `${scope} .blocklyTrash.sz-lixeira-perto{scale:1.2;filter:drop-shadow(0 0 6px rgb(220 38 38 / 0.85))}`,
+    // O "Começar" fantasma da bancada vazia (F8): o chapéu tracejado que se põe com um toque.
+    '.sz-cv-fantasma{position:absolute;z-index:10;display:flex;align-items:center;gap:12px;height:84px;min-width:168px;padding:0 20px 0 14px;border:3px dashed #e8a317;border-radius:22px 22px 22px 6px;background:rgb(232 163 23 / 0.16);cursor:pointer;font:inherit}',
+    '.sz-cv-fantasma[hidden]{display:none}',
+    '.sz-cv-fantasma:focus-visible{outline:4px solid #0f1a33;outline-offset:3px}',
+    '.sz-cv-fantasma__icone{display:block;width:56px;height:56px;border-radius:16px;background:var(--sz-cv-icone) center/36px no-repeat,#e8a317;box-shadow:inset 0 -4px 0 rgb(0 0 0 / 0.2)}',
+    ".sz-cv-fantasma::after{content:'';width:0;height:0;border-left:16px solid #e8a317;border-top:11px solid transparent;border-bottom:11px solid transparent;opacity:.75}",
+    '@keyframes sz-cv-fantasma{50%{scale:1.05}}',
+    '@media (prefers-reduced-motion:no-preference){.sz-cv-fantasma{animation:sz-cv-fantasma 1.6s ease-in-out infinite}}',
     // "Ver os blocos" (L2, cartão do escolhido): os programas do personagem brilham por 2 s.
     `:is(${scope},${ex}) .sz-cv-ver>.blocklyPath{stroke:#ffc02e!important;stroke-width:5px!important}`,
     `:is(${scope},${ex}) .sz-cv-ver{filter:drop-shadow(0 0 8px rgb(255 192 46 / 0.95))}`,

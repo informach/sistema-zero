@@ -1,6 +1,6 @@
 # @sistemazero/studio
 
-## O palco da Cena Viva arrumado no Estúdio (proposta do canvas da Faísca, L1 e L2, 15/12/2026)
+## O palco da Cena Viva arrumado no Estúdio (proposta do canvas da Faísca, L1 a L3, 15/12/2026)
 
 - **A arrumação saiu do jogo.** A fileira de personagens, o + e as cenas não moram mais no
   documento do iframe (`runtimeStage.ts` não tem `renderStrip`; `VIEW` é só `{kind}`), então o
@@ -33,9 +33,33 @@
 - **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
   não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
 - Catraca do motor: medido 65.550 depois do L2 (era 66.947; teto segue 67.800).
+- **Pílulas brancas e menus em grade** (L3, A1/F9, Faísca e Explorador): `cena-viva/pills.ts`.
+  O editor marca o workspace com `__szCenaPills` (como a `__szBlockWords`) e a extensão de palavras
+  dos blocos (`blocklyWords.ts`) chama `applyCenaPills` no nascimento do bloco: a figura branca é
+  tingida com a cor da gaveta (`tintCenaIcon`), a quantidade vira número com barras
+  (`cenaCountIcon`, no lugar das bolinhas de `CENA_DOTS`) e o menu aberto ganha `sz-cv-menu`
+  (grade de 72 px; `sz-cv-menu--cruz` no campo `SETA`). Só a figura muda: valores, IR e código
+  iguais, e o mesmo projeto abre como sempre nas outras faixas. ⚠️ O Blockly refaz as classes do
+  menu ao mostrar: a classe entra DEPOIS do `showEditor_` original, e o
+  `.blocklyDropDownContent` precisa de `height:auto` (o Blockly grava a altura antiga inline).
+  O numeral usa Arial (a "Baloo 2" sem aspas dentro do SVG caía em serifa).
+- **Encaixe** (A3, só Faísca): `blockly/snapFeedback.ts` quica o bloco encaixado pela criança
+  (`isUserSnap`: `BLOCK_MOVE` com `connect` e `recordUndo`; classe `sz-encaixe`, animação com
+  `translate`, que soma ao `transform` do SVG, só sem `prefers-reduced-motion`), toca um "toc" pelo
+  Web Audio só com o Estúdio com som (`useStudioExecution().muted`, lido na hora) e a lixeira ganha
+  `sz-lixeira-perto` pelos ganchos `onDragEnter/onDragExit/onDrop` da própria instância.
+- **"Começar" fantasma** (F8, só Faísca): na bancada vazia, editável e com o chapéu na paleta
+  (`starterGhostWanted`), um botão tracejado sobre a bancada (abaixo da paleta aberta); o toque
+  põe o `sz_frame_cv_comecar` com o escolhido do palco num gesto com Desfazer
+  (`placeCenaStarterHat`, que reusa `placeNewRoot` do `tapToAdd`). Some com qualquer bloco.
+- As gavetas do Explorador ganharam `height:auto` (a altura de 22 px do Blockly as empilhava umas
+  sobre as outras) e o ícone escondido da categoria passou a `display:none!important` (o Blockly
+  põe `display` inline). O playground liga `features.explorador` como o host
+  (`?faixa=explorador`, só num projeto da Cena Viva).
 - Testes: `cena-viva/__tests__/arrumacao.test.ts` (pôr, tirar, Desfazer dos blocos e do palco,
   citado), `cena-viva/CenaArrumacao.test.tsx`, `stageRequests.test.ts`, `stage2d.test.ts`,
-  `blockly/__tests__/tapToAdd.test.ts` e o "Parado" de `PreviewIframe.test.tsx`.
+  `blockly/__tests__/tapToAdd.test.ts`, o "Parado" de `PreviewIframe.test.tsx`,
+  `cena-viva/__tests__/pills.test.ts` e o encaixe e o fantasma de `components/blocks/faiscaEditor.test.ts`.
 
 ## A ponte do Pensa Faísca: "Minha ideia" (15/12/2026)
 

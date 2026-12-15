@@ -134,6 +134,12 @@ function reveal(workspace: Blockly.WorkspaceSvg, block: Blockly.BlockSvg): void 
   else show()
 }
 
+/** Põe um programa novo (um chapéu recém-criado) no primeiro lugar livre e o mostra. */
+export function placeNewRoot(workspace: Blockly.WorkspaceSvg, block: Blockly.BlockSvg): void {
+  block.moveTo(freeSpot(workspace, block))
+  reveal(workspace, block)
+}
+
 export function attachTapToAdd(
   workspace: Blockly.WorkspaceSvg,
   options: TapToAddOptions,

@@ -108,6 +108,7 @@ import { useStudioGuided } from '../../studio/authoring'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
+import { useStudioExecution } from '../../studio/observation'
 import { useStudioPortalContainer } from '../../studio/portal-container'
 import { useStudioRecordedSpeech } from '../../studio/recorded-speech'
 import { useStudioTheme } from '../../studio/theme'
@@ -555,6 +556,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const faiscaRef = useRef(studioConfig.faisca)
   const blockWordsRef = useRef(studioConfig.blockWords)
   const exploradorRef = useRef(studioConfig.explorador)
+  // O "toc" do encaixe da Faísca obedece ao som do Estúdio (lido na hora: o botão muda em uso).
+  const execution = useStudioExecution()
+  const mutedRef = useRef(execution.muted)
+  mutedRef.current = execution.muted
   // A marca "veio do Zappy" só no editor do Construtor (fixada na montagem, como as outras faixas).
   const construtorRef = useRef(studioConfig.construtor)
   // O Inventor no toque: tocar no bloco da gaveta e depois no lugar (prancha T2).
@@ -1687,9 +1692,14 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     ).__szAddAsset = (name, dataUrl) => projectStoreApi.getState().addAsset({ name, dataUrl })
     // As palavras ao lado das figuras (faixa Explorador): lidas pelos blocos ao nascer.
     ;(injected as unknown as { __szBlockWords?: boolean }).__szBlockWords = blockWordsRef.current
+    // Os campos da Cena Viva em pílula branca (Faísca e Explorador, L3 da proposta do canvas).
+    ;(injected as unknown as { __szCenaPills?: boolean }).__szCenaPills =
+      faiscaRef.current || exploradorRef.current
     // A palavra do Explorador no tamanho da prancha E9 (a regra é da página, fora do modo Faísca).
     if (blockWordsRef.current || exploradorRef.current) ensureCenaDrawerStyle()
-    const detachFaisca = faiscaRef.current ? attachFaiscaEditor(injected) : () => {}
+    const detachFaisca = faiscaRef.current
+      ? attachFaiscaEditor(injected, { isMuted: () => mutedRef.current })
+      : () => {}
     // Miniaturas de sprite NO BLOCO: refresh automático quando um declarador de
     // sprite muda (watcher de eventos do workspace) e quando os ASSETS do projeto
     // mudam (renomear/trocar imagem na aba "Imagens" não gera evento Blockly —
