@@ -1,6 +1,6 @@
-import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test'
 import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
-import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
+import { IDBFactory, IDBKeyRange, IDBObjectStore } from 'fake-indexeddb'
 import { loadProjectById } from '../state/persistence'
 import { getProjectStorageScope } from '../state/projectStorageRuntime'
 import { openCenaProjectFromPensaStory, pensaIdeaProjectsExisting } from './pensaCenaProject'
@@ -131,4 +131,26 @@ test('se outra aba guardar a ideia durante a consulta, a abertura preserva o pro
   expect((await loadProjectById(result.id, getProjectStorageScope(namespace)))?.name).toBe(
     'Outra aba',
   )
+})
+
+test('a galeria e a abertura remota não leem documentos ausentes neste aparelho', async () => {
+  const namespace = crypto.randomUUID()
+  const read = spyOn(IDBObjectStore.prototype, 'get')
+  const keys = spyOn(IDBObjectStore.prototype, 'getAllKeys')
+  try {
+    expect(await pensaIdeaProjectsExisting([boardId, crypto.randomUUID()], { namespace })).toEqual(
+      [],
+    )
+    expect(keys).toHaveBeenCalledTimes(1)
+    const opened = await openCenaProjectFromPensaStory(story, {
+      boardId,
+      namespace,
+      existsInCloud: async () => true,
+    })
+    expect(opened.created).toBe(false)
+    expect(read).not.toHaveBeenCalled()
+  } finally {
+    read.mockRestore()
+    keys.mockRestore()
+  }
 })

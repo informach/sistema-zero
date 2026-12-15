@@ -131,3 +131,77 @@ describe('palco 2D da Cena Viva', () => {
     expect(document.querySelector('[data-sz-cena-festa]') !== null).toBe(true)
   })
 })
+
+describe('palco 2D da Cena Viva: o Estúdio guiando (F6 e A7 do canvas da Faísca)', () => {
+  const originalGetContext = HTMLCanvasElement.prototype.getContext
+  const originalRect = HTMLCanvasElement.prototype.getBoundingClientRect
+  const noop = () => {}
+  const context = new Proxy({} as Record<string, unknown>, {
+    get: (target, key) =>
+      key === 'measureText' ? () => ({ width: 10 }) : key in target ? target[key as string] : noop,
+    set: (target, key, value) => {
+      target[key as string] = value
+      return true
+    },
+  })
+  beforeEach(() => {
+    ;(win as unknown as Record<string, unknown>).__szCenaVivaJeito = 'faisca'
+    HTMLCanvasElement.prototype.getContext = (() =>
+      context) as unknown as typeof HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 1180, height: 600, right: 1180, bottom: 600 }) as DOMRect
+  })
+  afterEach(() => {
+    delete (win as unknown as Record<string, unknown>).__szCenaVivaJeito
+    HTMLCanvasElement.prototype.getContext = originalGetContext
+    HTMLCanvasElement.prototype.getBoundingClientRect = originalRect
+  })
+  /** O meio da casa no palco de 1180 × 600 (casas de 176 × 130, a partir de 60, 40). */
+  const cell = (col: number, row: number) => ({
+    clientX: 60 + 176 * col + 88,
+    clientY: 40 + 130 * row + 65,
+  })
+  function pointer(type: string, at: { clientX: number; clientY: number }, target: EventTarget) {
+    const event = new Event(type, { bubbles: true }) as Event & Record<string, number>
+    Object.assign(event, { ...at, pointerId: 1, button: 0 })
+    target.dispatchEvent(event)
+  }
+
+  test('F6: o balão de quem anda mostra a figura da direção do passo', async () => {
+    const api = boot()
+    const g = win.SZGame2D as unknown as { loadImage(url: string): unknown }
+    const asked: string[] = []
+    const load = g.loadImage.bind(g)
+    g.loadImage = (url: string) => {
+      asked.push(url)
+      return load(url)
+    }
+    await wait(250)
+    // A figura do bloco "andar para a direita" (o mesmo desenho do bloco: a seta de 8 a 36).
+    expect(asked.some((url) => decodeURIComponent(url).includes('M8 24h28'))).toBe(true)
+    expect(api.estado().personagens[0]?.coluna).toBeGreaterThanOrEqual(1)
+  })
+
+  test('A7: soltar numa casa livre toca o "encaixou"; numa ocupada, o personagem fica', async () => {
+    win.__szCenaVivaParado = true
+    boot()
+    const g = win.SZGame2D as unknown as { playSound(frequency: number, ms: number): void }
+    const sounds: number[] = []
+    g.playSound = (frequency: number) => sounds.push(frequency)
+    await wait(50)
+    const canvas = document.querySelector('#tela') as HTMLCanvasElement
+    // Sobre o peixe (4, 0): recusa, sem som.
+    pointer('pointerdown', cell(1, 2), canvas)
+    pointer('pointermove', cell(4, 0), window)
+    pointer('pointerup', cell(4, 0), window)
+    expect(sounds).toEqual([])
+    expect(reports.some((r) => r.acao === 'casa')).toBe(false)
+    // Numa casa livre: o som curto e a casa nova vai ao Estúdio.
+    pointer('pointerdown', cell(1, 2), canvas)
+    pointer('pointermove', cell(2, 3), window)
+    pointer('pointerup', cell(2, 3), window)
+    expect(sounds).toEqual([880])
+    // (O Estúdio grava a casa e refaz o documento; o motor desta prévia continua o mesmo.)
+    expect(reports).toContainEqual({ acao: 'casa', quem: 'pronta:gato', coluna: 2, linha: 3 })
+  })
+})

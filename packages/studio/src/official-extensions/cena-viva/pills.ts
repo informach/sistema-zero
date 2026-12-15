@@ -2,13 +2,14 @@
  * Os campos dos blocos da Cena Viva em pílula branca (L3 da proposta do canvas da Faísca,
  * 15/12/2026), na Faísca e no Explorador: a escolha mostra a figura na COR da gaveta sobre o
  * branco (A1), a quantidade vira número com barras (F9) e o menu abre em grade de toques de 72 px
- * (as setas em cruz).
+ * (as setas em cruz). Segurar um item do menu diz o nome dele (F9), sem escolhê-lo.
  *
  * Só a aparência: os valores dos campos, a IR e o código não mudam. O workspace pede pela marca
  * `__szCenaPills` (posta pelo editor, como a `__szBlockWords`); sem ela os blocos ficam como sempre
  * (figura branca no campo escuro), e o mesmo projeto abre igual nas outras faixas.
  */
 import * as Blockly from 'blockly/core'
+import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
 import { CENA_DOTS } from './icons'
 
@@ -80,6 +81,68 @@ export function cenaPillOptions(
 export const CENA_MENU_CLASS = 'sz-cv-menu'
 export const CENA_MENU_CROSS_CLASS = 'sz-cv-menu--cruz'
 
+const MENU_HOLD_MS = 600
+const MENU_SLOP_PX = 10
+
+function sayAloud(text: string): void {
+  if (speechAvailable()) speak(text)
+}
+
+/**
+ * Segurar um item do menu aberto diz o nome dele (F9 do canvas da Faísca): o `alt` da figura, ou
+ * o texto do item. Depois da fala, o soltar não chega ao menu (o Blockly escolhe no `pointerup`):
+ * ouvir não troca a escolha. Devolve quem desliga.
+ */
+export function holdMenuToHear(
+  content: HTMLElement,
+  say: (text: string) => void = sayAloud,
+): () => void {
+  let timer = 0
+  let start: { x: number; y: number } | null = null
+  let heard = false
+  const clear = () => {
+    if (timer) window.clearTimeout(timer)
+    timer = 0
+    start = null
+  }
+  const onDown = (event: PointerEvent) => {
+    clear()
+    heard = false
+    if (event.button > 0) return
+    const item = event.target instanceof Element ? event.target.closest('.blocklyMenuItem') : null
+    const name = item?.querySelector('img')?.alt || item?.textContent?.trim()
+    if (!name) return
+    start = { x: event.clientX, y: event.clientY }
+    timer = window.setTimeout(() => {
+      timer = 0
+      heard = true
+      say(name)
+    }, MENU_HOLD_MS)
+  }
+  const onMove = (event: PointerEvent) => {
+    if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > MENU_SLOP_PX)
+      clear()
+  }
+  const onUp = (event: PointerEvent) => {
+    clear()
+    if (!heard) return
+    heard = false
+    event.preventDefault()
+    event.stopPropagation()
+  }
+  content.addEventListener('pointerdown', onDown, true)
+  content.addEventListener('pointermove', onMove, true)
+  content.addEventListener('pointerup', onUp, true)
+  content.addEventListener('pointercancel', clear, true)
+  return () => {
+    clear()
+    content.removeEventListener('pointerdown', onDown, true)
+    content.removeEventListener('pointermove', onMove, true)
+    content.removeEventListener('pointerup', onUp, true)
+    content.removeEventListener('pointercancel', clear, true)
+  }
+}
+
 interface DropdownInternals {
   showEditor_?: (event?: Event) => void
   dropdownDispose_?: () => void
@@ -91,7 +154,10 @@ function markMenu(field: Blockly.FieldDropdown, colour: string, cross: boolean):
   const show = internals.showEditor_
   const dispose = internals.dropdownDispose_
   if (typeof show !== 'function' || typeof dispose !== 'function') return
+  let stopHearing: (() => void) | null = null
   const unmark = () => {
+    stopHearing?.()
+    stopHearing = null
     const div = Blockly.DropDownDiv.getContentDiv()?.parentElement
     div?.classList.remove(CENA_MENU_CLASS, CENA_MENU_CROSS_CLASS)
     div?.style.removeProperty('--sz-cv-cor')
@@ -103,6 +169,9 @@ function markMenu(field: Blockly.FieldDropdown, colour: string, cross: boolean):
     div?.classList.add(CENA_MENU_CLASS)
     div?.classList.toggle(CENA_MENU_CROSS_CLASS, cross)
     div?.style.setProperty('--sz-cv-cor', colour)
+    stopHearing?.()
+    const content = Blockly.DropDownDiv.getContentDiv()
+    stopHearing = content ? holdMenuToHear(content) : null
     // A grade muda o tamanho do menu: o Blockly o reposiciona junto do campo.
     Blockly.DropDownDiv.repositionForWindowResize?.()
   }

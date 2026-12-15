@@ -121,13 +121,9 @@ export default async function ProfilePage() {
     ? gamification?.rankingNotInPlan
       ? 'not-in-plan'
       : 'hidden-by-parent'
-    : rankingRead?.state === 'not-in-plan'
-      ? 'not-in-plan'
-      : rankingRead?.state === 'hidden-by-parent'
-        ? 'hidden-by-parent'
-        : rankingRead?.state === 'unavailable'
-          ? 'unavailable'
-          : null
+    : rankingRead && rankingRead.state !== 'ok'
+      ? rankingRead.state
+      : null
   const completed = tracks ? completedTracks(tracks) : []
   // Gavetas conquistadas: a cara visível do currículo (cada curso concluído + publicado
   // entrega os blocos que ensinou). Sem nenhuma, a parte some.

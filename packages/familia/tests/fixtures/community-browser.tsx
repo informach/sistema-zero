@@ -10,6 +10,7 @@ function Fixture() {
   return (
     <AppRouterContext.Provider value={router as never}>
       <SpaceViewClient
+        showcase={params.has('mural')}
         slug={params.get('slug') ?? 'clube-dos-criadores-adulto'}
         viewerId="22222222-aaaa-4222-8222-222222222222"
         initialChannel={params.get('canal')}

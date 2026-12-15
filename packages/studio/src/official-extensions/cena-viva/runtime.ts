@@ -29,6 +29,37 @@ const faces = {
   surpreso: CENA_ICONS.surpreso,
 }
 
+/**
+ * F6: as figuras do balão de quem age (o mesmo desenho do bloco), sem repetir o cabeçalho do SVG
+ * de cada uma: o palco remonta o endereço com `h` + o miolo. Chave: o método, ou a escolha do passo
+ * e do som.
+ */
+const ICON_PREFIX = 'data:image/svg+xml;charset=utf-8,'
+function iconParts(url: string): [string, string] {
+  const svg = decodeURIComponent(url.slice(ICON_PREFIX.length))
+  const open = svg.indexOf('>') + 1
+  return [svg.slice(0, open), svg.slice(open, -'</svg>'.length)]
+}
+const ACT_ICONS: Record<string, string> = {
+  direita: CENA_ICONS.direita,
+  esquerda: CENA_ICONS.esquerda,
+  cima: CENA_ICONS.cima,
+  baixo: CENA_ICONS.baixo,
+  pular: CENA_ICONS.pular,
+  irAte: CENA_ICONS.alvo,
+  voltar: CENA_ICONS.casa,
+  falar: CENA_ICONS.fala,
+  palma: CENA_ICONS.palma,
+  sino: CENA_ICONS.sino,
+  bicho: CENA_ICONS.bicho,
+  nota: CENA_ICONS.nota,
+  estrela: CENA_ICONS.estrela,
+}
+const acts = {
+  h: iconParts(CENA_ICONS.direita)[0],
+  b: Object.fromEntries(Object.entries(ACT_ICONS).map(([key, url]) => [key, iconParts(url)[1]])),
+}
+
 /** O palco com a vista, as artes prontas e as caras (os textos entram por função, nunca por `$`). */
 function stageWith(view: string): string {
   return cenaStageShellSource
@@ -36,6 +67,7 @@ function stageWith(view: string): string {
     .replace('/*__SZ_CENA_READY_ART__*/ {}', () => JSON.stringify(readyArt))
     .replace('/*__SZ_CENA_READY_ART_2__*/ {}', () => JSON.stringify(readyArt2))
     .replace('/*__SZ_CENA_FACES__*/ {}', () => JSON.stringify(faces))
+    .replace('/*__SZ_CENA_ACTS__*/ {}', () => JSON.stringify(acts))
 }
 
 /** A linguagem sem palco nem Jogo 2D (os testes do motor rodam só isto). */

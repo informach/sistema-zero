@@ -56,6 +56,7 @@ export const cenaStageShellSource = `
   var READY2 = /*__SZ_CENA_READY_ART_2__*/ {};
   var FACES = /*__SZ_CENA_FACES__*/ {};
   var STATE_ICONS = /*__SZ_CENA_STATE_ICONS__*/ {};
+  var ACTS = /*__SZ_CENA_ACTS__*/ {};
   var ASSETS = window.__SZGAME_ASSETS || {};
   var META = window.__SZGAME_ASSET_META || {};
   var SOUNDS = window.__SZGAME_SOUNDS || {};
@@ -153,6 +154,43 @@ export const cenaStageShellSource = `
   var LOOP_SVG = svg('<path d="M10 20a14 14 0 0 1 24-8l4 4M38 28a14 14 0 0 1-24 8l-4-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M38 8v8h-8M10 40v-8h8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>', 22);
   /** Um modelo do Molda no palco 2D (o modelo não tem imagem pronta). */
   var CUBE_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#9b7bff"/><path d="M24 6l16 9-16 9-16-9z" fill="#c4b0ff"/><path d="M24 24v18l16-9V15z" fill="#6a4fd0"/></svg>');
+
+  /** F6: a figura do bloco que roda (o passo e o som pela escolha), do mapa injetado. */
+  function actUrl(m, arg) {
+    var body = ACTS.b && ACTS.b[m === 'passo' || m === 'som' ? arg : m];
+    return body ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ACTS.h + body + '</svg>') : null;
+  }
+  /** F6: o halo amarelo e o balão com a figura do bloco sobre quem age (x, y: o meio; r: o raio). */
+  function drawActing(ctx, a, x, y, r) {
+    var g = P.agindo;
+    if (!g || g.quem !== a.quem || now() - g.t > 700) return;
+    var icon = g.url && G.loadImage(g.url), by = y - r - 36;
+    ctx.save();
+    ctx.strokeStyle = '#ffd34d';
+    ctx.lineWidth = 6;
+    ctx.shadowColor = '#ffd34d';
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.stroke();
+    if (icon) {
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#1b2540';
+      ctx.beginPath();
+      ctx.arc(x, by, 30, 0, Math.PI * 2);
+      ctx.moveTo(x - 10, by + 26);
+      ctx.lineTo(x, by + 42);
+      ctx.lineTo(x + 10, by + 26);
+      ctx.fill();
+      if (icon.loaded && icon.img) ctx.drawImage(icon.img, x - 20, by - 20, 40, 40);
+    }
+    ctx.restore();
+  }
+  /** A7: a casa ocupada recusa e o personagem treme um instante (menos movimento: nada). */
+  function shake(a, t) {
+    var p = (t - (a.treme || -1e9)) / 350;
+    return p < 1 && !STILL ? Math.sin(p * 40) * 10 * (1 - p) : 0;
+  }
 
   /** A vista do palco: o desenho (2D ou 3D) no mesmo fecho. */
   /*__SZ_CENA_VIEW__*/
@@ -292,6 +330,7 @@ export const cenaStageShellSource = `
       a.row = a.fromRow = a.startRow;
       a.dur = 0; a.jumpDur = 0; a.visible = true; a.size = 1; a.face = ''; a.frame = 1; a.trail = [];
     });
+    P.agindo = null;
     P.light = P.info ? P.info.light !== false : true;
     if (P.info) P.scene = P.info.scene;
     clearParty();
@@ -421,7 +460,11 @@ export const cenaStageShellSource = `
     if (!a || !cell) return;
     var col = Math.max(0, Math.min(COLS - 1, cell.col));
     var row = Math.max(0, Math.min(ROWS - 1, cell.row));
-    if (occupant(col, row, a) || (a.col === col && a.row === row)) return;
+    var busy = occupant(col, row, a);
+    if (busy) a.treme = now();
+    if (busy || (a.col === col && a.row === row)) return;
+    // A7: um som curto de "encaixou" (o som do Jogo 2D obedece ao mudo do projeto).
+    G.playSound(880, 70);
     a.col = a.fromCol = a.startCol = col;
     a.row = a.fromRow = a.startRow = row;
     a.dur = 0;
@@ -488,6 +531,7 @@ export const cenaStageShellSource = `
     scene: function (name) { if (P) P.scene = name; return 0; },
     stars: setStars,
     passos: steps,
+    agindo: function (name, m, arg) { if (P && P.guia) P.agindo = { quem: name, t: now(), url: actUrl(m, arg) }; return 0; },
     condition: showCondition,
     notice: showNotice,
     signal: showSignal,

@@ -399,7 +399,7 @@ export const cenaView3DSource = `
       }
       if (!pos) {
         var at = actorCell(a, t), c = cellCenter(at.col, at.row);
-        pos = { x: c.x, z: c.z, y: at.hop * 0.9 };
+        pos = { x: c.x + shake(a, t) * 0.02, z: c.z, y: at.hop * 0.9 };
       }
       it.root.position.set(pos.x, pos.y, pos.z);
       it.root.scale.setScalar((a.size || 1) * (dragging ? 1.15 : 1));
@@ -454,6 +454,15 @@ export const cenaView3DSource = `
     for (var d = used; d < V.dots.length; d++) V.dots[d].visible = false;
     V.renderer.render(V.scene, V.camera);
     drawParticles(t);
+    // F6: o halo e o balão de quem age, na camada de cima, sobre o meio da figura.
+    P.order.forEach(function (name) {
+      var a = P.actors[name], it = V.items[name];
+      if (!a.visible || !it) return;
+      var v = it.root.position.clone();
+      v.y += 0.5 * (a.size || 1);
+      v.project(V.camera);
+      drawActing(V.octx, a, (v.x + 1) / 2 * W, (1 - v.y) / 2 * H, 70 * (a.size || 1));
+    });
   }
 
   function viewCelebrate() {

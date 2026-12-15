@@ -17,6 +17,7 @@ export type ScoreboardRead<T> =
   | { state: 'ok'; data: T }
   | { state: 'not-in-plan' }
   | { state: 'hidden-by-parent' }
+  | { state: 'classification-required' }
   | { state: 'unavailable' }
 
 export function readScoreboard<T>(
@@ -24,6 +25,10 @@ export function readScoreboard<T>(
 ): ScoreboardRead<T> {
   if (!res) return { state: 'unavailable' }
   if (res.status === 200 && res.body) return { state: 'ok', data: res.body as T }
+  // A composição do placar depende de conferir a origem do histórico. Repetir a leitura
+  // não resolve uma pendência de classificação.
+  if (res.status === 409 && errorCode(res.body) === 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED')
+    return { state: 'classification-required' }
   if (res.status === 403) {
     const code = errorCode(res.body)
     if (code === RANKING_NOT_IN_PLAN) return { state: 'not-in-plan' }
