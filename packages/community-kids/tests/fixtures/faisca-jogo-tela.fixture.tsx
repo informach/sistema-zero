@@ -160,7 +160,9 @@ test('a rodada vira tela de jogo: barra com estrelas, festa, adulto na gaveta e 
   expect(screen.queryByRole('button', { name: 'Conferir' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: '5' }))
   const festa = await screen.findByRole('dialog', { name: 'Rodada 1 feita' })
-  expect(festa.textContent).toContain('Você ganhou uma estrela!')
+  // A festa fala a frase da rodada (a devolutiva do acerto), não uma frase de prêmio.
+  expect(festa.textContent).toContain('Isso! Três e mais dois dá cinco sapos.')
+  expect(festa.textContent).not.toContain('Você ganhou uma estrela!')
   fireEvent.click(within(festa).getByRole('button', { name: 'Próxima rodada' }))
   await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Rodada 1 feita' })).toBeNull())
   expect(screen.getByRole('button', { name: 'Rodada 1, feita' })).toBeTruthy()
@@ -208,6 +210,10 @@ test('a última estrela conclui e abre o fim com a próxima parada da trilha', a
       ])
     if (method === 'POST' && url.endsWith('/complete'))
       return Response.json(gameView(3, 'completed'))
+    if (method === 'POST' && url.endsWith('/restarts')) {
+      const fresh = gameView(0)
+      return Response.json({ ...fresh, attempt: { ...fresh.attempt, id: id(900) } })
+    }
     return Response.json(gameView(3))
   })
   render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
@@ -221,9 +227,13 @@ test('a última estrela conclui e abre o fim com a próxima parada da trilha', a
     `/bibliotecas/atividade/${id(3)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}`,
   )
   expect(screen.getByText('2 de 13 paradas')).toBeTruthy()
-  expect(screen.getByRole('link', { name: 'De novo' }).getAttribute('href')).toBe(
-    `/bibliotecas/atividade/${PLAYER_IDS.activity}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}`,
+  expect(screen.getByRole('link', { name: 'Voltar ao mapa' }).getAttribute('href')).toBe(
+    `/bibliotecas/${PLAYER_IDS.library}`,
   )
+  // Jogar de novo começa outra tentativa e vai direto à rodada 1 (sem passar pela abertura).
+  fireEvent.click(screen.getByRole('button', { name: 'Jogar de novo' }))
+  await waitFor(() => expect(pushes).toEqual([`/bibliotecas/tentativa/${id(900)}`]))
+  expect(calls.some((call) => call.method === 'POST' && call.url.endsWith('/restarts'))).toBe(true)
 })
 
 test('um jogo guardado com Parar e guardar volta jogando', async () => {

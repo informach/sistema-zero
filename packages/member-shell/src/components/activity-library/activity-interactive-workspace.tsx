@@ -44,6 +44,7 @@ export function ActivityInteractiveWorkspace({
   onDirty,
   feedbackMode = 'immediate',
   comoConferiu,
+  preencherJogo = false,
 }: Readonly<{
   attemptId: string
   stepId: string
@@ -62,6 +63,8 @@ export function ActivityInteractiveWorkspace({
    * junto da resposta de escolha, número ou padrão. Ausente, a área fica como sempre.
    */
   comoConferiu?: { viewerId: string | null }
+  /** A tela de jogo da Faísca (o Kids): a área do jogo vai até o fim da tela. */
+  preencherJogo?: boolean
 }>) {
   const [state, setState] = useState<ActivityInteractionState>(
     () => response?.state ?? createActivityInteractionState(interaction),
@@ -323,6 +326,7 @@ export function ActivityInteractiveWorkspace({
             markDirty()
             void record('submit', next)
           }}
+          preencher={preencherJogo}
         />
         {problems}
       </div>

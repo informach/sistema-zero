@@ -239,7 +239,29 @@ const server = Bun.serve({
             version: session.view.attempt.version + 1,
           },
         }
-      else if (route[2] === 'pause' || route[2] === 'resume')
+      else if (route[2] === 'restarts') {
+        // Jogar de novo: uma tentativa nova, do zero, com as mesmas rodadas.
+        const view: ActivityPlayerView = {
+          ...session.view,
+          attempt: {
+            ...session.view.attempt,
+            id: randomUUID(),
+            state: 'in_progress',
+            completedAt: null,
+            completionMode: null,
+            version: 1,
+          },
+          steps: session.view.steps.map((step) => ({ ...step, done: false })),
+          interactions: [],
+          missing: session.view.steps.map((step) => ({
+            kind: 'interactive_response' as const,
+            stepId: step.stepId,
+            criterionId: null,
+          })),
+        }
+        sessions.set(view.attempt.id, { view, definitions: session.definitions })
+        return Response.json(view)
+      } else if (route[2] === 'pause' || route[2] === 'resume')
         session.view = {
           ...session.view,
           attempt: {

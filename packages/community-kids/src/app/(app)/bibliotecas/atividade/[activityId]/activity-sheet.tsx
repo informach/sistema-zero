@@ -12,6 +12,7 @@ import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   FaiscaJogoAbertura,
+  FaiscaTelaDeJogo,
   faiscaGameMechanic,
   faiscaJogoNaTrilha,
 } from '@/components/kids/faisca/faisca-jogos'
@@ -243,12 +244,7 @@ export function ActivitySheet(props: {
   const mechanic = sheet.variants.length > 1 ? null : faiscaGameMechanic(content)
   if (mechanic)
     return (
-      <KidsBand
-        tone="branco"
-        className="bg-(--fg-ilha-clara)"
-        innerClassName="py-5 md:py-8"
-        style={faiscaJogoNaTrilha(content.title, mechanic).cores}
-      >
+      <FaiscaTelaDeJogo cores={faiscaJogoNaTrilha(content.title, mechanic).cores}>
         <FaiscaJogoAbertura
           back={{
             label: origin ? back.label : 'Voltar ao mapa da trilha',
@@ -269,7 +265,7 @@ export function ActivitySheet(props: {
                 : { kind: 'locked' }
           }
         />
-      </KidsBand>
+      </FaiscaTelaDeJogo>
     )
 
   return (

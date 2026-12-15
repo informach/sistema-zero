@@ -1,10 +1,11 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
-import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   FaiscaJogoAbertura,
+  FaiscaTelaDeJogo,
   FaiscaTrilhaBiblioteca,
   faiscaGameMechanic,
   faiscaJogoNaTrilha,
@@ -13,17 +14,6 @@ import {
 } from '../../src/components/kids/faisca/faisca-jogos'
 
 const MAPA = { href: '#mapa', label: 'Voltar ao mapa da trilha' }
-
-/** A tela de jogo como a página da Faísca pinta: a cor clara da ilha de ponta a ponta. */
-function TelaDeJogo({ cores, children }: { cores: CSSProperties; children: ReactNode }) {
-  return (
-    <div className="min-h-dvh bg-(--fg-ilha-clara)" style={cores}>
-      <main className="mx-auto flex max-w-[73.25rem] flex-col gap-6 px-5 py-5 md:px-10 md:py-8 lg:px-16">
-        {children}
-      </main>
-    </div>
-  )
-}
 
 const api = createActivityPlayerApi('/__preview')
 const unused = () => null
@@ -57,7 +47,7 @@ function FaiscaTela({ tela }: { tela: string }) {
   const mechanic = faiscaGameMechanic(data.content)
   if (!mechanic) return <p role="alert">Não é um jogo.</p>
   return (
-    <TelaDeJogo cores={faiscaJogoNaTrilha(data.content.title, mechanic).cores}>
+    <FaiscaTelaDeJogo cores={faiscaJogoNaTrilha(data.content.title, mechanic).cores}>
       <FaiscaJogoAbertura
         content={data.content}
         mechanic={mechanic}
@@ -66,7 +56,7 @@ function FaiscaTela({ tela }: { tela: string }) {
         acao={{ kind: 'start', busy: false, onStart: () => {} }}
         back={{ label: MAPA.label, onExit: () => (location.hash = 'saiu') }}
       />
-    </TelaDeJogo>
+    </FaiscaTelaDeJogo>
   )
 }
 
@@ -109,7 +99,7 @@ function PlayerPreview() {
       },
     })
     return (
-      <TelaDeJogo cores={tela.cores}>
+      <FaiscaTelaDeJogo cores={tela.cores}>
         <ActivityPlayer
           key={initial.attempt.id}
           initial={initial}
@@ -119,7 +109,7 @@ function PlayerPreview() {
           onRestarted={() => location.reload()}
           game={tela.game}
         />
-      </TelaDeJogo>
+      </FaiscaTelaDeJogo>
     )
   }
   return (
