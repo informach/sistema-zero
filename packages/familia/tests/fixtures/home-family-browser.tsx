@@ -12,7 +12,11 @@ function Fixture() {
         <ChildWeekSection
           profiles={[
             { id: '44444444-aaaa-4444-8444-444444444444', name: 'Theo', photoUrl: null },
-            { id: '55555555-aaaa-4555-8555-555555555555', name: 'Lia', photoUrl: null },
+            {
+              id: '55555555-aaaa-4555-8555-555555555555',
+              name: 'Lia Oliveira dos Santos',
+              photoUrl: null,
+            },
           ]}
         />
       </main>

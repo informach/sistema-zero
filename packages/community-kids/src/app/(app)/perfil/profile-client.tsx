@@ -15,7 +15,11 @@ import type { ProfileView } from '@/lib/types'
 import { LearnerProfileForm } from './learner-profile-form'
 
 /** Por que o "Meu perfil" não mostra posição (lote 12), além de "ainda sem XP". */
-export type RankingOff = 'not-in-plan' | 'hidden-by-parent' | 'unavailable'
+export type RankingOff =
+  | 'not-in-plan'
+  | 'hidden-by-parent'
+  | 'classification-required'
+  | 'unavailable'
 
 /** A colocação no ranking do mês da faixa; `null` = sem posição (a linha diz por quê). */
 export interface RankingInfo {
@@ -168,6 +172,12 @@ export function RankingPill({
     return (
       <Link href="/ranking" className={`${PILULA} ${TINTA} hover:underline`}>
         {ranking.position}º no ranking do mês
+      </Link>
+    )
+  if (rankingOff === 'classification-required')
+    return (
+      <Link href="/ranking" className={`${PILULA} ${TINTA} hover:underline`}>
+        Posição pendente de conferência
       </Link>
     )
   if (rankingOff === 'unavailable')
