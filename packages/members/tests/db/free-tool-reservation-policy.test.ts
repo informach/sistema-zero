@@ -8,6 +8,7 @@ import { LearningCreationContext } from '../../src/domain/creations/learning-cre
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
+import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import { assertNativeRecordedCourseRewardOn } from '../../src/infrastructure/persistence/drizzle/native-own-course-reward-license'
@@ -166,6 +167,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       { operationId: randomUUID(), allocationId, source, profileId: a.id },
       clock(),
     )
+    const reader = new DrizzleFreeToolAccessReader(db(), clock)
+    const preview = () =>
+      reader.read(a.source, selection, {
+        validUntil: a.context.validUntil,
+        assertCurrent: () => a.context.assertCurrent(),
+      })
+    expect((await preview()).licenseOwned).toBe(true)
     const owned = await read(a.id)
     expect(owned.access.communities).toEqual(['pinta'])
     expect(owned.coverage.pinta).toEqual(new Date(base + 60000))
@@ -175,6 +183,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
     expect(await failure(reserve(b))).toBeInstanceOf(AccessDeniedError)
     await rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, clock())
     expect((await read(a.id)).access.communities).toEqual([])
+    expect((await preview()).licenseOwned).toBe(false)
     expect(await failure(reserve(a))).toBeInstanceOf(AccessDeniedError)
   })
   test('uma vaga familiar não vaza para o perfil assumido e só muda por alocação explícita', async () => {

@@ -27,6 +27,8 @@ export async function readFreeToolAccessFactsOn(
   selection: FreeToolSelection,
   window: FreeToolAccessReadWindow,
   budget: () => Promise<void>,
+  // A prévia de uma reserva também recebe operation=reserve, mas roda em leitura.
+  phase: 'read' | 'commit',
   readEntitlements: (
     tx: Tx,
     userId: string,
@@ -77,7 +79,7 @@ export async function readFreeToolAccessFactsOn(
       { profileId: context.identity.profileId, resource: selection.resource, action: 'start' },
       () => window.assertCurrent(),
       budget,
-      selection.operation === 'reserve',
+      phase === 'commit',
       familyId ?? undefined,
     )
     if (coverage.state === 'unavailable') throw new FreeToolAccessUnavailableError()
