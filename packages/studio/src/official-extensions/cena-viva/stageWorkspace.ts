@@ -4,6 +4,7 @@ import {
   setExtensionWorkspaceData,
 } from '../../blockly/extensionWorkspaceData'
 import { CENA_STAGE_DATA_KEY } from './areas'
+import { isCenaActorField } from './arrumacao'
 import { isCenaHatType } from './faisca'
 import { defaultCenaStageData } from './stage'
 import {
@@ -46,7 +47,17 @@ export function applyCenaArrumacaoToWorkspace(workspace: Blockly.Workspace, valu
   const request = readCenaArrumacaoRequest(value)
   if (!request || workspace.options.readOnly) return
   const before = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY) ?? defaultCenaStageData()
-  Blockly.Events.setGroup(true)
+  // A fila pode chegar depois de outra edição. Confira as referências no workspace atual
+  // antes de apagar qualquer programa ou personagem.
+  if (
+    request.acao === 'tirar' &&
+    cenaActorStacks(workspace, request.quem).some(
+      (top) => isCenaHatType(top.type) && top.getFieldValue('QUEM') !== request.quem,
+    )
+  )
+    return
+  const group = Blockly.Events.getGroup()
+  if (!group) Blockly.Events.setGroup(true)
   try {
     if (request.acao === 'tirar') {
       for (const top of workspace.getTopBlocks(false))
@@ -60,7 +71,7 @@ export function applyCenaArrumacaoToWorkspace(workspace: Blockly.Workspace, valu
     if (JSON.stringify(after) !== JSON.stringify(before))
       setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, after, { undoable: true })
   } finally {
-    Blockly.Events.setGroup(false)
+    if (!group) Blockly.Events.setGroup(false)
   }
 }
 
@@ -73,7 +84,9 @@ export function cenaActorStacks(workspace: Blockly.Workspace, quem: string): Blo
         .getDescendants(false)
         .some((block) =>
           block.inputList.some((input) =>
-            input.fieldRow.some((field) => field.name && field.getValue() === quem),
+            input.fieldRow.some(
+              (field) => field.name && isCenaActorField(field.name) && field.getValue() === quem,
+            ),
           ),
         ),
     )

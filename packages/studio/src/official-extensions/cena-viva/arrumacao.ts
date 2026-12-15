@@ -24,6 +24,10 @@ const ACTOR_FIELDS = new Set(
   ),
 )
 
+export function isCenaActorField(name: string): boolean {
+  return ACTOR_FIELDS.has(name)
+}
+
 interface JsonBlock {
   type?: unknown
   fields?: Record<string, unknown>
@@ -41,7 +45,7 @@ function cites(block: JsonBlock | undefined, quem: string, depth = 0): boolean {
   // Um projeto torto (ou enorme) não trava o painel.
   for (let at = block, steps = 0; at && steps < 2000 && depth < 64; at = at.next?.block, steps++) {
     for (const [name, value] of Object.entries(at.fields ?? {}))
-      if (ACTOR_FIELDS.has(name) && value === quem) return true
+      if (isCenaActorField(name) && value === quem) return true
     for (const input of Object.values(at.inputs ?? {}))
       if (cites(input.block, quem, depth + 1) || cites(input.shadow, quem, depth + 1)) return true
   }
