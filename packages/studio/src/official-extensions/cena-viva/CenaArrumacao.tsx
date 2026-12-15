@@ -137,7 +137,8 @@ export function CenaArrumacao(): JSX.Element | null {
     pushArrumacao({ acao: 'tirar', quem: figure.value })
   }
   const askRemove = (figure: Figure) => {
-    if (usage && !usage.citado && usage.programas === 0) {
+    if (!usage || readOnly) return
+    if (!usage.citado && usage.programas === 0) {
       remove(figure)
       return
     }
