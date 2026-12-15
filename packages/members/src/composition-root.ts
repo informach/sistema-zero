@@ -30,6 +30,7 @@ import { CenariosService } from './application/cenarios/cenarios.service'
 import { criarConferenciaDoMolda } from './application/cenarios/molda-dos-cenarios'
 import { PublicacoesDeCenariosService } from './application/cenarios/publicacoes.service'
 import { SendChallengeLifecycleService } from './application/challenge-lifecycle/send-challenge-lifecycle.service'
+import { GetGuardianChildBandsService } from './application/children-stats/get-guardian-child-bands.service'
 import { GetGuardianChildrenStatsService } from './application/children-stats/get-guardian-children-stats.service'
 import { ClassRankingService } from './application/class-ranking/class-ranking.service'
 import {
@@ -1212,6 +1213,17 @@ export async function createApplication(env: Env): Promise<Application> {
     logger,
   })
   const guardianChildrenStats = new GetGuardianChildrenStatsService(guardianDashboard)
+  // Mesa da família (15/12/2026): a faixa de cada criança para a moldura do Família.
+  const guardianChildBands = new GetGuardianChildBandsService({
+    authority: guardianAuthority,
+    bands: {
+      bandsOf: async (profileIds) => {
+        const views = await learnerBands.service.ofProfiles(profileIds)
+        return new Map([...views].map(([id, view]) => [id, view.band]))
+      },
+    },
+    clock,
+  })
   const guardianGames = new GetGuardianGamesService({
     authority: guardianAuthority,
     lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
@@ -2322,6 +2334,7 @@ export async function createApplication(env: Env): Promise<Application> {
       getLeague,
       getRankingLeaderboard,
       guardianChildrenStats,
+      guardianChildBands,
       parentReportPrefs,
       parentControls,
       usageTime,

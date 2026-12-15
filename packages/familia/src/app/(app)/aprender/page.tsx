@@ -103,6 +103,8 @@ export default async function CatalogPage() {
   return (
     <>
       <PageBand
+        tone="aprender"
+        icon={BookOpen}
         kicker="Aprender"
         title={realizador.startTitle}
         lead={`${realizador.startDescription} Cada pessoa no seu ritmo.`}

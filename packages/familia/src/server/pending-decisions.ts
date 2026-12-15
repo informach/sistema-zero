@@ -1,0 +1,97 @@
+import 'server-only'
+import { attentionItems } from '@/app/(app)/minha-familia/_components/attention-list'
+import {
+  parentDirectoryEnrichmentTargets,
+  parentDirectoryGroups,
+} from '@/app/(app)/minha-familia/parent-directory-presentation'
+import {
+  consentDecisions,
+  guardianDecisions,
+  muralDecisions,
+  type PendingChild,
+  type PendingDecision,
+  type PendingDecisions,
+} from '@/lib/pending-decisions'
+import { listFamilyGrantsReadonly } from '@/server/family-access'
+import { readFrameChildren } from '@/server/family-children'
+import {
+  familyConsentChanges,
+  guardianManagement,
+  parentMuralPedidos,
+} from '@/server/guardian-management'
+import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
+import { getSession } from '@/server/session'
+
+/** Os aparelhos de cada filho que pedem uma decisão, na frase da área da família. */
+export async function aparelhosPendentes(
+  children: readonly PendingChild[],
+): Promise<Extract<PendingDecision, { kind: 'aparelho' }>[]> {
+  const directory = await readParentLearnerDirectory()
+  if (directory.kind !== 'ok') return []
+  const { legacy, guarded } = parentDirectoryGroups(directory.value)
+  const { grantIds } = parentDirectoryEnrichmentTargets(legacy, guarded)
+  if (!grantIds.length) return []
+  const access = await listFamilyGrantsReadonly(grantIds)
+  const comAcesso = children.filter((child) => grantIds.includes(child.id))
+  return attentionItems(comAcesso, access).map((item) => ({
+    kind: 'aparelho' as const,
+    profileId: item.profile.id,
+    name: item.profile.name,
+    title: item.title,
+    action: item.action,
+  }))
+}
+
+type Handler = (request: Request, context: { params: Promise<{ id: string }> }) => Promise<Response>
+
+/**
+ * Chama a rota da criança aqui mesmo, com a mesma sessão do documento: a guarda e a recusa são as
+ * da rota (o Auth e o members decidem). O que falha não entra.
+ */
+async function lerRota(
+  request: Request,
+  handler: Handler,
+  child: PendingChild,
+  caminho: string,
+): Promise<unknown> {
+  const url = new URL(
+    `/api/familia/children/${encodeURIComponent(child.id)}/${caminho}`,
+    request.url,
+  )
+  const response = await handler(
+    new Request(url, { headers: request.headers, signal: request.signal }),
+    { params: Promise.resolve({ id: child.id }) },
+  ).catch(() => null)
+  if (!response?.ok) return null
+  return response.json().catch(() => null)
+}
+
+/**
+ * As decisões que esperam pela pessoa, de todas as crianças: aparelhos, pedidos do Mural,
+ * autorizações que mudaram e quem aceitou acompanhar. Lido pelo menu (o número em "Minha família")
+ * e pelo Início.
+ */
+export async function readPendingDecisions(request: Request): Promise<PendingDecisions> {
+  const session = await getSession()
+  const { criancas } = await readFrameChildren(session).catch(() => ({ criancas: [] }))
+  if (criancas.length === 0) return { count: 0, items: [] }
+  const children = criancas.map((child) => ({ id: child.id, name: child.name }))
+  const now = Date.now()
+  const [aparelhos, ...porFilho] = await Promise.all([
+    aparelhosPendentes(children).catch(() => []),
+    ...children.map(async (child) => {
+      const [mural, consents, guardians] = await Promise.all([
+        lerRota(request, parentMuralPedidos.lista.GET, child, 'mural-pedidos'),
+        lerRota(request, familyConsentChanges.GET, child, 'consents/changes'),
+        lerRota(request, guardianManagement.management.GET, child, 'guardians?limit=50'),
+      ])
+      return [
+        ...muralDecisions(child, mural),
+        ...consentDecisions(child, consents),
+        ...guardianDecisions(child, guardians, now),
+      ]
+    }),
+  ])
+  const items = [...aparelhos, ...porFilho.flat()]
+  return { count: items.length, items }
+}

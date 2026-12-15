@@ -128,3 +128,23 @@ export const ParentDashboardSchema = z
   })
   .readonly()
 export type ParentDashboard = z.infer<typeof ParentDashboardSchema>
+
+/**
+ * A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026): a bolinha do
+ * menu e dos cartões na cor da faixa. Só os perfis com `read_progress` atual voltam; a faixa é a
+ * mesma que o resumo da semana já mostra (a efetiva), e `null` quando não há faixa conhecida.
+ */
+export const ParentChildBandsSchema = z
+  .strictObject({
+    bands: z
+      .array(
+        z.strictObject({
+          profileId: IdentityUuidSchema,
+          band: AgeBandSchema.nullable(),
+        }),
+      )
+      .max(100)
+      .readonly(),
+  })
+  .readonly()
+export type ParentChildBands = z.infer<typeof ParentChildBandsSchema>

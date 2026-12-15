@@ -18,9 +18,12 @@ import { UnreadBadge, UnreadDot, unreadLabel } from './recados-badge'
 export function PersonAvatar({
   user,
   className,
+  tone = 'acao',
 }: {
   user: Pick<SessionUserWithAvatar, 'avatarUrl' | 'firstName' | 'lastName' | 'email'>
   className?: string
+  /** `estrela`: as iniciais no amarelo com a tinta marinho, como no trilho (Mesa da família). */
+  tone?: 'acao' | 'estrela'
 }) {
   const base = cn(
     'inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full',
@@ -36,7 +39,15 @@ export function PersonAvatar({
       />
     )
   return (
-    <span aria-hidden className={cn(base, 'bg-primary font-bold text-primary-foreground')}>
+    <span
+      aria-hidden
+      className={cn(
+        base,
+        tone === 'estrela'
+          ? 'bg-(--estrela) font-black text-(--parte-conta)'
+          : 'bg-primary font-bold text-primary-foreground',
+      )}
+    >
       {getUserInitials(user.firstName, user.lastName, user.email)}
     </span>
   )
@@ -56,11 +67,14 @@ export function UserMenu({
   variant = 'avatar',
   unread = 0,
   arquipelagoLiberado = false,
+  nickname = null,
 }: {
   user: SessionUserWithAvatar
   /** Os recados ainda não lidos (o selo no item Recados e o ponto no botão). */
   unread?: number
   arquipelagoLiberado?: boolean
+  /** O apelido público, embaixo do nome no cartão do trilho. Sem ele, "Meu perfil". */
+  nickname?: string | null
   /** `avatar`: a foto redonda da barra do celular, o painel abre para baixo. `card`: o cartão da
    *  pessoa no pé do menu lateral (foto, nome e etapa), o painel abre para cima. */
   variant?: 'avatar' | 'card'
@@ -131,27 +145,22 @@ export function UserMenu({
           aria-expanded={open}
           aria-controls={panelId}
           className={cn(
-            'flex w-full min-w-0 items-center gap-3 rounded-[calc(1*var(--sz-community-rem,1rem))] bg-(--carta) p-3 text-left transition-colors hover:bg-(--carta-2)',
-            open && 'shadow-[inset_0_0_0_2px_var(--cta)]',
+            'flex w-full min-w-0 items-center gap-2.5 rounded-[14px] bg-(--carta) p-2.5 text-left transition-colors hover:bg-(--carta-2)',
+            open && 'shadow-[inset_0_0_0_2px_var(--estrela)]',
           )}
         >
-          <span className="relative flex shrink-0">
-            <PersonAvatar
-              user={user}
-              className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
-            />
-          </span>
+          <PersonAvatar user={user} tone="estrela" className="size-[1.8rem] text-[0.72rem]" />
           <span className="flex min-w-0 flex-1 flex-col">
-            <strong className="truncate text-(--texto-claro) text-[calc(0.9*var(--sz-community-rem,1rem))]">
-              {name}
+            <strong className="truncate text-(--menu-ativo) text-[0.78rem] leading-snug">
+              {user.firstName?.trim() || name}
             </strong>
-            <span className="truncate text-(--legenda-clara) text-[calc(0.85*var(--sz-community-rem,1rem))]">
-              Meu perfil
+            <span className="truncate text-(--texto-claro-2) text-[0.75rem] leading-snug">
+              {nickname ?? 'Meu perfil'}
             </span>
           </span>
           <ChevronRight
             className={cn(
-              'size-5 shrink-0 text-(--legenda-clara) transition-transform',
+              'size-[1.1rem] shrink-0 text-(--texto-claro-2) transition-transform',
               open && '-rotate-90',
             )}
             aria-hidden

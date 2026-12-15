@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Você, no celular</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.grp{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;min-height:60px;color:var(--ink);font-weight:600;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.it:hover{text-decoration:none;background:var(--paper)}
+.it b{font-size:16px}
+</style>
+</helmet>
+<div class="phone" style="min-height:1240px">
+  <header class="ptop">
+    <h1 style="color:#fff;font-size:22px">Você</h1>
+    <a href="InicioCelular.dc.html" aria-label="Fechar" style="width:44px;height:44px;display:grid;place-items:center;color:#fff;border-radius:12px;background:rgb(255 255 255/.08)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+  </header>
+
+  <div class="pbody">
+    <div class="card row" style="gap:14px;padding:16px">
+      <span class="av av-lg" style="background:var(--star);color:var(--navy)">M</span>
+      <div class="col" style="gap:0;flex:1"><h3>Mariana Souza</h3><span class="small muted">Apelido público: Lua Criadora</span></div>
+    </div>
+
+    <div class="col" style="gap:8px">
+      <span class="kicker" style="padding-left:4px">Mensagens</span>
+      <nav class="grp" aria-label="Mensagens">
+        <a class="it" href="Recados.dc.html"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="col" style="gap:0"><b>Recados</b><span class="xs muted">Seus e os das crianças, com a equipe</span></span><span class="tag t-st">1 novo</span></a>
+      </nav>
+    </div>
+
+    <div class="col" style="gap:8px">
+      <span class="kicker" style="padding-left:4px">Aprender</span>
+      <nav class="grp" aria-label="Aprender">
+        <a class="it" href="Percurso.dc.html"><span class="ico" style="background:var(--aprender-50);color:var(--aprender)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="col" style="gap:0"><b>Seu percurso</b><span class="xs muted">O que você já estudou e criou</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="it" href="Certificados.dc.html"><span class="ico" style="background:var(--aprender-50);color:var(--aprender)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7.5 4.5-2.5 4.5 2.5-1.5-7.5"/></svg></span><span class="col" style="gap:0"><b>Certificados</b><span class="xs muted">Os cursos que você concluiu</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="it" href="Oficinas.dc.html"><span class="ico" style="background:var(--aprender-50);color:var(--aprender)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><span class="col" style="gap:0"><b>Oficinas ao vivo</b><span class="xs muted">Seus encontros e os das crianças</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+
+    <div class="col" style="gap:8px">
+      <span class="kicker" style="padding-left:4px">Conta</span>
+      <nav class="grp" aria-label="Conta">
+        <a class="it" href="Conta.dc.html"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="col" style="gap:0"><b>Dados pessoais</b><span class="xs muted">Nome, apelido, telefone e senha</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="it" href="Conta.dc.html"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="col" style="gap:0"><b>Como prefiro usar</b><span class="xs muted">Texto maior, legendas, Ouvir, menos movimento</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="it" href="Compras.dc.html"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="col" style="gap:0"><b>Compras e assinatura</b><span class="xs muted">Pacote da família, cobranças e recibos</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="it" href="Conta.dc.html"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><span class="col" style="gap:0"><b>Indicações</b><span class="xs muted">Convide outra família</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+
+    <div class="col" style="gap:8px">
+      <span class="kicker" style="padding-left:4px">Ajuda</span>
+      <nav class="grp" aria-label="Ajuda">
+        <a class="it" href="Ajuda.dc.html"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></span><span class="col" style="gap:0"><b>Ajuda e passo a passo</b><span class="xs muted">Busque um assunto ou fale com a equipe</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><path d="m9 6 6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+
+    <a class="btn btn-s" href="Login.dc.html" style="width:100%">Sair</a>
+  </div>
+
+  <nav class="pnav" aria-label="Abas">
+    <a class="on" href="InicioCelular.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="FamiliaCelular.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Família</a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

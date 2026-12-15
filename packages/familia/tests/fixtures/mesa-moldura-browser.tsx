@@ -23,13 +23,24 @@ const user = {
   avatarUrl: null,
 } as never
 
-/** A moldura do Família no Realizador (12/12/2026), com o Início com e sem perfil de criança. */
+const CRIANCAS = [
+  { id: '44444444-aaaa-4444-8444-444444444444', name: 'Theo', band: 'explorador' as const },
+  { id: '55555555-aaaa-4555-8555-555555555555', name: 'Lia', band: 'construtor' as const },
+]
+
+/** A moldura da Mesa da família (15/12/2026), com o Início com e sem perfil de criança. */
 function Fixture() {
   return (
     <AppRouterContext.Provider value={router as never}>
       <PathnameContext.Provider value="/">
         <SearchParamsContext.Provider value={new URLSearchParams() as never}>
-          <CommunityFrame user={user} banner={null} temCrianca={temCrianca}>
+          <CommunityFrame
+            user={user}
+            banner={null}
+            temCrianca={temCrianca}
+            criancas={temCrianca ? CRIANCAS : []}
+            nickname="Lua Criadora"
+          >
             <PageBand
               title={`Boa tarde, ${temCrianca ? 'Carla' : 'Beatriz'}`}
               lead={

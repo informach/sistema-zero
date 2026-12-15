@@ -1,3 +1,4 @@
+import { Mail } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { PageBand, PageBody } from '@/components/community/page'
 import { cn } from '@/lib/cn'
@@ -22,9 +23,18 @@ export async function RecadosScreen({
   return (
     <>
       <PageBand
-        kicker={unread > 0 ? `${unread} ${unread === 1 ? 'novo' : 'novos'}` : undefined}
+        tone="conta"
+        icon={Mail}
+        kicker="Conversas com a equipe"
         title="Recados"
         lead="Suas conversas com a equipe: as dúvidas das aulas, as respostas às suas entregas e os avisos. Só você e a equipe veem."
+        actions={
+          unread > 0 ? (
+            <span className="sz-tag sz-tag-estrela">
+              {unread} {unread === 1 ? 'novo' : 'novos'}
+            </span>
+          ) : undefined
+        }
       />
       <PageBody className="pt-8">
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[23rem_minmax(0,1fr)]">

@@ -1452,6 +1452,17 @@ export function createMembersClient(
       })
     },
 
+    /**
+     * Mesa da família (15/12/2026): só a faixa de cada criança, para a moldura do Família. Leitura
+     * de Server Component (sem refresh nem cookie); a mesma régua `read_progress` do resumo.
+     */
+    getChildBandsReadonly(profileIds: string[]): Promise<GatewayResponse<unknown>> {
+      return gw.gatewayFetchReadonly('/members/parents/children-bands', {
+        query: { profileIds: profileIds.join(',') },
+        signal: AbortSignal.timeout(2500),
+      })
+    },
+
     /** Preferência do report SEMANAL dos pais (opt-out) — atrás do portão de senha. */
     getParentReportPrefs(): Promise<GatewayResponse<ParentReportPrefsView>> {
       return gw.gatewayFetch('/members/parents/report-prefs')

@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/core
 
+## A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026)
+
+`family-identity/parent-dashboard.ts`: `ParentChildBandsSchema` (`{bands: [{profileId, band}]}`,
+até 100, estrito; `band` nula quando não há faixa conhecida). É a resposta do
+`/members/parents/children-bands`, lida pelo member-shell (`getChildBandsReadonly`) para pintar a
+bolinha de cada criança no menu do Família.
+
 ## Classificação completa de dificuldade e BNCC (09/12/2026)
 
 - `src/missao-saber/classification-data/` contém a revisão editorial explícita das 896 atividades

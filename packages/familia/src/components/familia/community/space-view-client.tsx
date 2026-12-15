@@ -570,7 +570,14 @@ export function SpaceViewClient({
   // ── O fórum: canais, tópicos e conversa lado a lado no computador; um de cada vez no celular ──
   const paneOpen = Boolean(thread) || showNew
   const band = embedded ? (
-    <PageBand title={embedded.title} lead={embedded.lead} actions={<ModerationNotices />}>
+    <PageBand
+      tone="comunidade"
+      icon={MessageCircle}
+      kicker="Comunidade"
+      title={embedded.title}
+      lead={embedded.lead}
+      actions={<ModerationNotices />}
+    >
       {embedded.tabs}
     </PageBand>
   ) : (

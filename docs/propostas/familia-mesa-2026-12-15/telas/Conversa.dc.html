@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Comunidade · Uma conversa</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.react{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line-2);background:#fff;font:800 13px Nunito,sans-serif;color:var(--ink)}
+.react.on{background:var(--comunidade-50);border-color:var(--comunidade);color:var(--comunidade)}
+.more{width:36px;height:36px;border-radius:10px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink-2)}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a class="on" href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1100px">
+    <div class="crumbs"><a href="Comunidade.dc.html" style="color:var(--comunidade)">Comunidade</a><span aria-hidden="true">›</span><span>Telas e aparelhos</span></div>
+
+    <div class="row" style="background:var(--comunidade-50);border-radius:16px;padding:14px 18px;gap:14px;flex-wrap:wrap">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--comunidade)"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <p style="flex:1;min-width:280px"><b>Para participar, aceite os combinados.</b> Só adultos, por apelido, sem fotos de crianças, sem venda. Você pode ler à vontade antes de aceitar.</p>
+      <div class="row" style="gap:8px"><a class="btn btn-q btn-sm" href="Comunidade.dc.html" style="color:var(--comunidade)">Ler os combinados</a><a class="btn btn-p btn-sm" href="#" style="background:var(--comunidade)">Aceitar e participar</a></div>
+    </div>
+
+    <article class="card" style="padding:26px 28px;display:flex;flex-direction:column;gap:14px">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div class="row" style="gap:12px"><span class="av" style="background:#5C6680">R</span><div class="col" style="gap:0"><b>Rafa Inventa</b><span class="small muted">Telas e aparelhos · hoje, 13:05</span></div></div>
+        <button class="more" aria-label="Mais ações: denunciar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+      </div>
+      <h1 style="font-size:30px">Como vocês combinam o fim do tempo de tela sem briga?</h1>
+      <p style="max-width:760px">Aqui em casa o aviso aparece, mas o final ainda vira negociação. Quem tem um jeito que funcionou? Pode ser algo pequeno, como um ritual depois de desligar.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="react on">Também passo por isso · 9</button><button class="react">Ajudou · 4</button><button class="react">Obrigado · 2</button></div>
+    </article>
+
+    <section class="card" style="padding:8px 28px 18px" aria-labelledby="resp">
+      <div class="row" style="justify-content:space-between;padding:14px 0 6px"><h2 id="resp">12 respostas</h2><div class="row" style="gap:8px"><span class="chip on">Mais antigas</span><span class="chip">Mais recentes</span></div></div>
+      <div class="post">
+        <span class="av" style="background:#0A3A8C">C</span>
+        <div class="col" style="gap:8px">
+          <div class="row" style="justify-content:space-between"><div class="row" style="gap:8px"><b>Céu de Abril</b><span class="small muted">há 1 hora</span></div><button class="more" aria-label="Mais ações: denunciar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+          <p>A gente combina antes de começar: “quando o aviso aparecer, você termina a fase e salva”. Desde que virou combinado, e não ordem na hora, a briga diminuiu.</p>
+          <div class="row" style="gap:8px"><button class="react">Ajudou · 6</button><button class="react">Responder</button></div>
+        </div>
+      </div>
+      <div class="post">
+        <span class="av" style="background:var(--star);color:var(--navy)">M</span>
+        <div class="col" style="gap:8px">
+          <div class="row" style="justify-content:space-between"><div class="row" style="gap:8px"><b>Lua Criadora</b><span class="tag t-nv" style="height:22px">você</span><span class="small muted">há 40 min</span></div><button class="more" aria-label="Mais ações: editar ou apagar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+          <p>Ligar o “avisar 5 minutos antes” mudou muito por aqui. Ele já sabe que o tempo vai acabar e não leva susto.</p>
+          <div class="row" style="gap:8px"><button class="react">Ajudou · 3</button><button class="react">Responder</button></div>
+        </div>
+      </div>
+      <div class="post">
+        <span class="av" style="background:#47526B">P</span>
+        <div class="col" style="gap:8px">
+          <div class="row" style="justify-content:space-between"><div class="row" style="gap:8px"><b>Bem-te-vi</b><span class="small muted">há 20 min</span></div><button class="more" aria-label="Mais ações: denunciar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+          <p>Depois de desligar, a gente conta um para o outro o que fez no jogo. Vira conversa, e não castigo.</p>
+          <div class="row" style="gap:8px"><button class="react">Ajudou · 1</button><button class="react">Responder</button></div>
+        </div>
+      </div>
+      <div class="row" style="justify-content:center;padding-top:6px"><a class="btn btn-q" href="#" style="color:var(--comunidade)">Ver mais 9 respostas</a></div>
+    </section>
+
+    <section class="card col" style="gap:12px" aria-labelledby="sua">
+      <h3 id="sua">Sua resposta</h3>
+      <label class="small muted" for="resposta">Escreva sem identificar crianças ou terceiros. Fotos e anexos não são aceitos aqui.</label>
+      <textarea id="resposta" class="input" style="min-height:110px;padding:12px 14px;align-items:flex-start;resize:vertical" placeholder="Conte como é na sua casa"></textarea>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <button class="btn btn-s btn-sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Falar em vez de escrever</button>
+        <button class="btn btn-p" style="background:var(--comunidade)">Publicar resposta</button>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1520}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

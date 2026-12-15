@@ -1,5 +1,63 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Mesa da família: a moldura nova (15/12/2026, lote 1)
+
+Proposta aprovada no canvas "Família 18+ · proposta tela a tela", com a cópia durável em
+`docs/propostas/familia-mesa-2026-12-15/` (pranchas em `telas/`). O registro dos lotes está em
+`docs/implantacao/familia-mesa/README.md`. ⚠️ O que as seções de 12/12/2026 (Realizador) e de
+03/12/2026 dizem de cor, menu e abas é HISTÓRICO: vale esta seção.
+
+- **Tema:** chão azul-claro `#EEF3FA` (`--chao`, `--chao-2` `#E3EAF4`), linha `#D9E1EE`, marinho
+  `#012C73` (`--topo`, `--escuro`, `--parte-conta`), estrela `#FDB002` (`--estrela`) e um tom por
+  parte com o seu suave (`--parte-familia|aprender|criar|comunidade|conta` e `-suave`). Os valores
+  nascem em `packages/ui/src/tokens/recipe.ts` (`tokens:gen`); `system-familia.css` só dá os papéis
+  e `globals.css` só aponta para eles. A cor escolhida pela pessoa (`data-sz-palette`) continua sendo
+  a cor de ação dos botões.
+- **Peças** (`globals.css`): `sz-btn*`, `sz-chip`, `sz-tag` (ok, atenção, erro, azul, marinho,
+  estrela), `sz-filtro`, `sz-abas`, `sz-switch`, `sz-barra`, `sz-tabela`, `sz-ico` (+ `sz-ico-forte`,
+  o ladrilho cheio), `sz-parte-*` (põe `--parte`/`--parte-suave` no subárvore), `sz-av` (a bolinha da
+  criança) e `sz-band-tone` (o cabeçalho tingido da parte).
+- **Cabeçalho da parte:** `PageBand` (`components/community/page.tsx`) aceita `tone` (`familia`,
+  `aprender`, `criar`, `comunidade`, `conta`) e `icon`: a caixa tingida com o ladrilho do ícone, o
+  sobretítulo na cor da parte e as ações à direita; as abas vêm logo abaixo. Já usam: Aprender,
+  Bibliotecas, Criar, Recados, Comunidade e o Mural. Minha família entra no lote 3.
+- **Criança na cor da faixa:** `components/familia/child-tone.tsx` (`useChildTone`, `childInitial`,
+  `ChildAvatar`), pela `useBandNames().color(band)`. O `BandNamesProvider` agora envolve a moldura
+  inteira no `(app)/layout.tsx`.
+- **Trilho** (`community-nav.tsx`, `CommunitySidebar`, 248 px): marinho, item ativo em pílula branca
+  com tinta marinho; Início, Minha família (com o número de decisões em amarelo, `StarCount`, "9+"
+  no máximo, e o nome inteiro para o leitor de tela), Aprender, Criar e Comunidade; o bloco
+  **Crianças** (`<nav aria-label="Crianças">`, uma linha por criança com o `ChildAvatar` e o link
+  `childHref`); no pé, Recados (não lidos), Ajuda, Conta e o cartão da pessoa (`UserMenu
+  variant="card"`, com o apelido público). Ícones: Criar `Sparkles`, Comunidade `MessageCircle`.
+- **As crianças do trilho:** `readFrameChildren(session)` (`server/family-children.ts`) devolve
+  `{temCrianca, criancas: FrameChild[]}` (o tipo mora em `lib/frame-child.ts`, para a moldura do
+  cliente não importar `server/*`). A faixa vem da rota nova do members
+  `GET /members/parents/children-bands` (member-shell `getChildBandsReadonly`), em melhor esforço:
+  sem ela, a criança aparece sem cor de faixa. O layout cai em `{temCrianca: true, criancas: []}`
+  quando a leitura falha (o menu não esconde Minha família por um erro).
+- **Número de decisões:** `server/pending-decisions.ts` (`readPendingDecisions`) junta os aparelhos
+  (`aparelhosPendentes`, que saiu do Início), os pedidos do Mural, as autorizações que mudaram e quem
+  aceitou acompanhar nos últimos 7 dias. Cada leitura chama a rota da criança AQUI MESMO, com os
+  cabeçalhos do pedido original (`lerRota`): a guarda e a sessão do documento são as das rotas de
+  sempre, e a leitura que falha some sozinha. As regras puras e o contrato estrito estão em
+  `lib/pending-decisions.ts`. Rota `GET /api/familia/pendencias` (`requireParentGateAccountOnly`,
+  `no-store`); o cliente lê com `use-pending-decisions.ts` ao abrir, ao navegar e ao voltar para a
+  aba, no máximo uma vez a cada 60 s, guardando o último número se a leitura falhar.
+- **Celular:** barra do topo marinho com Recados (número) e o avatar, que leva a `/mais` ("Você",
+  `aria-label` "Você: conta, ajuda e mais"); a sala ao vivo (`compact`) mantém o `UserMenu`. Abas
+  claras: Início, Família, Aprender, Criar e Comunidade (`MOBILE_TABS` = `NAV_ITEMS`; a aba "Mais"
+  saiu), a ativa no azul suave com tinta marinho, letra de 12 px como na prancha.
+- **`/mais` é a página "Você"** (prancha MaisCelular): o cartão da pessoa com o apelido público,
+  Mensagens (Recados com "N novo(s)"), Aprender (percurso, certificados, oficinas), Conta (dados,
+  "Como prefiro usar", compras, indicações), Ajuda e **Sair** (`LogoutButton`). Na barra do topo, em
+  `/mais`, aparece "Você" e o X que fecha para o Início.
+- Provas: `tests/menu-recolhivel.test.tsx` (248 px, pílula, bloco Crianças, abas sem Mais),
+  `tests/pending-decisions.test.ts` (regras puras), `tests/pending-decisions-server.test.ts`
+  (a soma em processo próprio) e `tests/mesa-moldura-browser.mjs` (CSS e fontes reais: trilho
+  `rgb(1, 44, 115)`, chão `rgb(238, 243, 250)`, número de decisões, cores das faixas, "Comunidade"
+  sem corte a 390 px). Ela substitui a `realizador-moldura-browser.mjs`.
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
 
 - **Tela:** `components/familia/school/profile-merge-flow.tsx` (a prévia, o que fica no perfil da
