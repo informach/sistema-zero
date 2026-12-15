@@ -84,6 +84,16 @@ export function ActivityInteractiveWorkspace({
   const [conflict, setConflict] = useState(false)
   const pending = useRef<{ key: string; operationId: string } | null>(null)
   const inFlight = useRef(false)
+  /** A versão mais nova da tentativa: a conferência na fila sai antes de o pai redesenhar. */
+  const version = useRef(expectedVersion)
+  if (!inFlight.current) version.current = Math.max(version.current, expectedVersion)
+  /** O estado na tela agora: uma resposta que chega atrasada não apaga uma jogada mais nova. */
+  const latest = useRef(state)
+  latest.current = state
+  /** Jogo da Faísca: a jogada que decide enquanto outra ainda está sendo conferida. */
+  const queued = useRef<ActivityInteractionState | null>(null)
+  /** O próprio jogo conferindo: o jogo segue na mão da criança, sem apagar. */
+  const [checking, setChecking] = useState(false)
   const disabled = readOnly || busy || conflict
   const delayedFeedback = feedbackMode === 'after_finish'
   const recordingExplanation = interaction.kind === 'justification'
@@ -145,35 +155,47 @@ export function ActivityInteractiveWorkspace({
     setError(null)
   }
 
-  async function record(action: 'save' | 'submit') {
-    if (disabled || inFlight.current) return
+  async function record(action: 'save' | 'submit', played?: ActivityInteractionState) {
+    if (readOnly || conflict) return
+    if (inFlight.current) {
+      if (played) queued.current = played
+      return
+    }
+    if (busy && !played) return
+    const current = played ?? state
     const input = {
-      expectedVersion,
+      expectedVersion: version.current,
       stepId,
       action,
       // Sem o campo (outra faixa ou app), o "Como você conferiu?" já guardado segue intacto.
-      state: pedeConferiu ? comConferiu(state, conferiu) : state,
+      state: pedeConferiu ? comConferiu(current, conferiu) : current,
       withSupport,
       support: { access: accessSupport, solutionHint: withSupport, openedHints: hintCount },
     }
     const key = JSON.stringify(input)
     if (pending.current?.key !== key) pending.current = { key, operationId: crypto.randomUUID() }
     inFlight.current = true
+    if (played) setChecking(true)
     onBusy(true)
     setError(null)
+    let ok = false
     try {
       const next = await api.interact(attemptId, {
         ...input,
         operationId: pending.current.operationId,
       })
       pending.current = null
+      ok = true
+      version.current = next.attempt.version
       const saved = next.interactions?.find((item) => item.stepId === stepId)
       setResult(saved)
       setWithSupport(saved?.withSupport ?? withSupport)
       setAccessSupport(saved?.support?.access ?? accessSupport)
       setHintCount(saved?.support?.openedHints ?? hintCount)
-      setDirty(false)
-      onDirty(false)
+      // A criança mexeu enquanto conferia: o resultado é da jogada anterior e fica guardado.
+      const stillThere = latest.current === current
+      setDirty(!stillThere)
+      onDirty(!stillThere)
       onView(next)
     } catch (failure) {
       if (failure instanceof ActivityRequestError && failure.status === 409) {
@@ -191,8 +213,12 @@ export function ActivityInteractiveWorkspace({
         )
     } finally {
       inFlight.current = false
+      setChecking(false)
       onBusy(false)
     }
+    const after = queued.current
+    queued.current = null
+    if (ok && after) await record('submit', after)
   }
 
   async function reloadSaved() {
@@ -272,7 +298,7 @@ export function ActivityInteractiveWorkspace({
           config={interaction.config}
           state={state}
           result={dirty ? undefined : result}
-          disabled={disabled}
+          disabled={readOnly || conflict || (busy && !checking)}
           readOnly={readOnly}
           canCheck={!disabled && hasResponse}
           delayed={delayedFeedback}
@@ -291,6 +317,12 @@ export function ActivityInteractiveWorkspace({
             markDirty()
           }}
           onCheck={() => record('submit')}
+          onDecide={(next) => {
+            setState(next)
+            latest.current = next
+            markDirty()
+            void record('submit', next)
+          }}
         />
         {problems}
       </div>

@@ -269,7 +269,11 @@ describe('erros típicos recebem devolutiva e marcas', () => {
   test('ninhos: carta errada marca a carta', () => {
     const item = find('cada-passarinho-no-seu-ninho', 1)
     const play = { ...solvedPlay(item), answer: 2 }
-    expect(run(item, play)).toMatchObject({ result: 'not_yet', marks: ['carta-2'] })
+    expect(run(item, play)).toMatchObject({
+      result: 'not_yet',
+      feedback: 'Vamos contar juntos?',
+      marks: ['carta-2', 'contar-juntos'],
+    })
   })
 
   test('barquinho: somar tudo (7) não passa', () => {
@@ -398,7 +402,7 @@ describe('erros típicos recebem devolutiva e marcas', () => {
       kept: [false, true, true, true, false],
       draws: [],
     })
-    expect(mixed.feedback).toContain('outra coisa')
+    expect(mixed.feedback).toContain('Ainda tem lua lá dentro')
   })
 
   test('desenho: rodinha com quantidade errada é marcada', () => {

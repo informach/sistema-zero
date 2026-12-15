@@ -732,7 +732,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
         {
           mechanic: 'medir',
           snakes: [
-            { id: 'verde', color: 'verde', length: 8, offset: 0 },
+            { id: 'verde', color: 'verde', length: 8, offset: 0, coiled: true },
             { id: 'laranja', color: 'laranja', length: 6, offset: 0 },
           ],
           units: [2, 1],

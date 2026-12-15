@@ -27,6 +27,16 @@ import {
   faiscaTracePath,
   parseFaiscaGameState,
 } from './schemas'
+import {
+  FAISCA_PICTURE_NAMES,
+  faiscaBusTripSpeech,
+  faiscaCapitalize,
+  faiscaHouseClueSpeech,
+  faiscaNumberWord,
+  faiscaPictureIsFeminine,
+  faiscaPicturePlural,
+  faiscaWeekDayName,
+} from './speech'
 
 /**
  * Conferência dos jogos da Faísca, só no servidor e sobre a revisão fixada. A devolutiva é curta,
@@ -68,8 +78,10 @@ export function evaluateFaiscaGame(
       return notYet('Escolha uma das cartas, de A até E.', `Sem escolha.${tested}`)
     const letter = FAISCA_CARD_LETTERS[choice]
     if (choice === solution.card.answer) return ok(done, `Cartão ${letter}.${tested}`)
+    const reason = solution.card.reasons[choice] || 'Olhe a figura de novo, com calma.'
     return notYet(
-      solution.card.reasons[choice] || 'Olhe a figura de novo, com calma.',
+      // Errou sem ter mexido no brinquedo: o Zappy convida a testar antes de tocar outra carta.
+      state.tested ? reason : `${reason} Quer testar no brinquedo?`,
       `Cartão ${letter}.${tested}`,
       [`opcao-${choice}`],
     )
@@ -85,15 +97,12 @@ export function evaluateFaiscaGame(
     const room = config.nests * per
     if (placed < Math.min(config.birds, room)) {
       if (per === 1)
-        return notYet(
-          'Coloque um passarinho em cada ninho que der.',
-          `${placed} passarinhos nos ninhos.`,
-        )
+        return notYet('Ainda tem ninho vazio. Leve mais um!', `${placed} passarinhos nos ninhos.`)
       const hungry = Array.from({ length: config.nests }, (_, nest) => nest).filter(
         (nest) => play.nestOf.filter((value) => value === nest).length < per,
       )
       return notYet(
-        `Cada filhote come ${per === 2 ? 'duas' : 'três'}. Dê comida até não dar mais.`,
+        'Ainda tem filhote com fome e minhoca no chão!',
         `${placed} minhocas dadas.`,
         hungry.map((nest) => `ninho-${nest}`),
       )
@@ -102,7 +111,15 @@ export function evaluateFaiscaGame(
     if (play.answer === null) return notYet('Agora escolha uma carta.', 'Sem carta.')
     return play.answer === solution.answer
       ? ok(done, `Carta ${play.answer}.`)
-      : notYet('Conte de novo, um de cada vez.', `Carta ${play.answer}.`, [`carta-${play.answer}`])
+      : config.theme === 'filhotes'
+        ? notYet('Conte os buraquinhos vazios nos ninhos.', `Carta ${play.answer}.`, [
+            `carta-${play.answer}`,
+          ])
+        : // A tela conta junto, em voz alta, os passarinhos da pergunta.
+          notYet('Vamos contar juntos?', `Carta ${play.answer}.`, [
+            `carta-${play.answer}`,
+            'contar-juntos',
+          ])
   }
   if (
     config.mechanic === 'barquinho' &&
@@ -111,17 +128,12 @@ export function evaluateFaiscaGame(
   ) {
     if (play.answer === null) return notYet('Escolha uma carta antes.', 'Sem carta.')
     if (play.answer === solution.answer) return ok(done, `Previu ${play.answer}.`)
-    const bus = config.theme === 'onibus'
+    // A tela já mostrou a viagem e contou junto: o Zappy conta como foi.
     const startAndEnd = config.start + faiscaBusDelta(config)
-    const allIn = (config.stops ?? []).reduce((sum, stop) => sum + stop.in, config.start)
     const feedback =
-      bus &&
-      config.stops?.some((stop) => stop.in > 0 && stop.in === stop.out) &&
-      play.answer === allIn
-        ? 'Quem entra e sai na mesma parada não muda nada. Veja a viagem!'
-        : bus
-          ? 'Vamos ver a viagem parada por parada e contar juntos.'
-          : 'Vamos ver os sapinhos pularem e contar juntos.'
+      config.theme === 'onibus'
+        ? faiscaBusTripSpeech(config)
+        : `Ficaram ${startAndEnd}. Vamos tentar prever de novo?`
     return notYet(
       startAndEnd === play.answer && config.ask === 'inicio'
         ? 'Esse é o número depois das paradas. E antes?'
@@ -131,17 +143,23 @@ export function evaluateFaiscaGame(
     )
   }
   if (config.mechanic === 'balanca' && play.mechanic === 'balanca' && config.melons) {
-    const heavy = config.melons.count * config.melons.weight + config.left
-    if (play.right < heavy)
-      return notYet(
-        `Ainda está leve deste lado. Lembre: uma melancia pesa como ${config.melons.weight} maçãs.`,
-        `${play.right} maçãs para ${heavy}.`,
-      )
-    if (play.right > heavy)
-      return notYet(
-        'Passou! Tire maçãs até a balança ficar reta.',
-        `${play.right} maçãs para ${heavy}.`,
-      )
+    const { count, weight } = config.melons
+    const heavy = count * weight + config.left
+    const summary = `${play.right} maçãs para ${heavy}.`
+    if (play.right > heavy) return notYet('Agora as maçãs pesam mais. Tire uma maçã.', summary)
+    if (play.right < heavy) {
+      const one = faiscaCapitalize(faiscaNumberWord(weight, true))
+      if (play.right === weight && config.left > 0)
+        return notYet(
+          config.left === 1
+            ? `${one} maçãs equilibram a melancia. E a maçã que está com ela?`
+            : `${one} maçãs equilibram a melancia. E as ${faiscaNumberWord(config.left, true)} maçãs que estão com ela?`,
+          summary,
+        )
+      if (play.right === weight && count > 1)
+        return notYet(`${one} maçãs pesam uma melancia só. E a outra melancia?`, summary)
+      return notYet('O lado da melancia ainda pesa mais. Ponha mais maçãs.', summary)
+    }
     return ok(done, `${play.right} maçãs.`)
   }
   if (config.mechanic === 'balanca' && play.mechanic === 'balanca') {
@@ -169,31 +187,33 @@ export function evaluateFaiscaGame(
     if (play.flag === expected) return ok(done, `Vagão ${flag}.`)
     const name = (color: string) =>
       FAISCA_TRAIN_PICTURES[color as keyof typeof FAISCA_TRAIN_PICTURES] ?? color
-    return notYet(
-      `Não é ${name(play.flag)}. Ache o pedaço que se repete e continue o trem até a bandeira.`,
-      `Escolheu ${name(play.flag)}.`,
-      [`figura-${play.flag}`],
-    )
+    // A tela diz o trem junto, vagão por vagão, até antes da bandeira.
+    return notYet('Vamos dizer o trem juntos até a bandeira?', `Escolheu ${name(play.flag)}.`, [
+      `figura-${play.flag}`,
+      'dizer-juntos',
+    ])
   }
   if (config.mechanic === 'colar' && play.mechanic === 'colar' && solution.mechanic === 'colar') {
     const blanks = faiscaBeadBlanks(config)
     if (play.filled.some((value) => value === null))
-      return notYet('Ainda tem conta faltando no colar.', 'Colar incompleto.')
+      return notYet('Ainda falta conta no colar.', 'Colar incompleto.')
     const wrong = blanks.filter(
       (position, index) => play.filled[index] !== solution.block[position % solution.block.length],
     )
     if (wrong.length)
       return notYet(
-        'As contas vermelhas não seguem o padrão. Olhe o pedaço que se repete.',
+        'Uma conta não combina. Diga o colar em voz alta!',
         `${wrong.length} contas fora do padrão.`,
         wrong.map((position) => `conta-${position}`),
       )
     if (config.cut) {
       if (play.cutAfter === null)
-        return notYet('Agora corte o colar onde o pedaço termina.', 'Sem corte.')
+        return notYet('Agora toque na tesoura onde o colar recomeça.', 'Sem corte.')
       if (play.cutAfter !== solution.cutAfter)
         return notYet(
-          'Corte bem onde o pedaço que se repete termina.',
+          play.cutAfter < (solution.cutAfter ?? 0)
+            ? 'Ainda não recomeçou. Olhe mais para a frente.'
+            : 'Passou! O colar já tinha recomeçado antes.',
           `Corte depois de ${play.cutAfter}.`,
           [`corte-${play.cutAfter}`],
         )
@@ -253,42 +273,53 @@ export function evaluateFaiscaGame(
     solution.mechanic === 'caminho'
   ) {
     const trace = faiscaTracePath(config, play.commands)
-    if (trace.blockedAt !== null)
+    if (trace.blockedAt !== null) {
+      const from = trace.points[trace.points.length - 1] ?? config.start
+      const step = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] }[
+        play.commands[trace.blockedAt] ?? 'up'
+      ]
+      const [x, y] = [from.x + (step?.[0] ?? 0), from.y + (step?.[1] ?? 0)]
+      const rock = config.rocks.some((item) => item.x === x && item.y === y)
       return notYet(
-        `Opa! No passo ${trace.blockedAt + 1} o Zappy bate. Troque essa seta.`,
+        `Ops! ${rock ? 'Bateu na pedra' : 'Saiu da malha'} no passo ${trace.blockedAt + 1}. Troque essa seta.`,
         'Bateu.',
         [`passo-${trace.blockedAt}`],
       )
-    if (!trace.reached)
-      return notYet('O Zappy ainda não chegou em casa. Faltam setas.', 'Não chegou.')
+    }
+    if (!trace.reached) return notYet('Parou antes da casa. Falta caminho!', 'Não chegou.')
     const stops = config.waypoints ?? []
     const missed = stops.flatMap((stop, index) => (trace.visited.includes(index) ? [] : [stop]))
     if (missed.length)
       return notYet(
-        `Chegou, mas não passou pela ${missed[0]?.picture === 'flor' ? 'flor' : 'maçã'}. Tente outro caminho.`,
+        `Chegou em casa, mas esqueceu a ${missed[0]?.picture === 'flor' ? 'flor' : 'maçã'}!`,
         'Pulou uma parada.',
         missed.map((stop) => `parada-${stop.x},${stop.y}`),
       )
     const shortest = faiscaShortestPath(config)
     if (solution.goal === 'shortest' && shortest !== null && play.commands.length > shortest)
       return notYet(
-        `Chegou! Mas usou ${play.commands.length} setas. Dá para usar menos?`,
+        stops.length
+          ? `Pegou tudo! Mas usou ${play.commands.length} setas. Dá com ${shortest}.`
+          : `Chegou! Mas usou ${play.commands.length} setas. Dá para usar menos?`,
         `${play.commands.length} setas.`,
       )
     return ok(done, `${play.commands.length} setas.`)
   }
   if (config.mechanic === 'montagem' && play.mechanic === 'montagem') {
     const tray = config.pieces.filter((piece) => !play.placed.some((pose) => pose.id === piece.id))
-    if (tray.length && !config.spare)
+    const spare = Boolean(config.spare)
+    if (tray.length && !spare)
       return notYet(
-        'Ainda tem peça fora do quadro.',
+        'Ainda tem peça esperando aqui do lado.',
         'Peças na bandeja.',
         tray.map((p) => p.id),
       )
+    if (spare && play.placed.length === 0)
+      return notYet('Arraste uma peça para o lugar tracejado.', 'Nenhuma peça.')
     const result = faiscaAssemblyCells(config, play.placed)
     if (result.overlap.length)
       return notYet(
-        'Tem peça em cima de peça.',
+        spare ? 'Ficou peça em cima de outra.' : 'Duas peças ficaram uma em cima da outra.',
         'Sobreposição.',
         result.overlap.map((key) => `celula-${key}`),
       )
@@ -296,27 +327,21 @@ export function evaluateFaiscaGame(
     const onBlocked = result.outside.filter((key) => blocked.has(key))
     if (onBlocked.length)
       return notYet(
-        'Esse cantinho cinza já está ocupado.',
+        'Ficou peça em cima de outra.',
         'Em cima da casa ocupada.',
         onBlocked.map((key) => `celula-${key}`),
       )
     if (result.outside.length)
       return notYet(
-        'Tem pedaço fora do contorno.',
+        spare
+          ? 'Um pedaço saiu do lugar tracejado.'
+          : 'Um pedaço saiu da borda. Tente girar ou mover.',
         'Fora do alvo.',
         result.outside.map((key) => `celula-${key}`),
       )
-    if (result.holes.length && config.spare)
-      return notYet(
-        play.placed.length
-          ? 'Ainda tem buraco. Talvez outra peça sirva melhor.'
-          : 'Escolha as peças que servem e cubra o lugar tracejado.',
-        'Buraco.',
-        result.holes.map((key) => `celula-${key}`),
-      )
     if (result.holes.length)
       return notYet(
-        'Ficou um buraco. Gire uma peça.',
+        'Olha o buraco piscando! Falta cobrir ali.',
         'Buraco.',
         result.holes.map((key) => `celula-${key}`),
       )
@@ -330,57 +355,78 @@ export function evaluateFaiscaGame(
     config.snakes
   ) {
     const { units, snakes } = config
+    // Primeiro a fita dos pequenos; a dos grandes é para conferir a carta, se quiser.
+    const small = units[0] === 1 ? 0 : 1
+    const smallNeed = snakes[small].length
     if (config.fill) {
       const filled = play.filled ?? [0, 0]
-      for (const index of [0, 1] as const) {
-        const need = snakes[index].length / units[index]
-        const word = units[index] === 1 ? 'pequenos' : 'grandes'
-        if (filled[index] < need)
-          return notYet(
-            `Cubra a fita ${index === 0 ? 'de cima' : 'de baixo'} toda, com blocos ${word}.`,
-            'Fita incompleta.',
-            [`fita-${index}`],
-          )
-        if (filled[index] > need)
-          return notYet('Passou do fim da fita. Tire um bloco.', 'Bloco a mais.', [`fita-${index}`])
-      }
+      if (filled[small] < smallNeed)
+        return notYet('Ainda tem fita sem bloco. Ponha mais um.', 'Fita incompleta.', [
+          `fita-${small}`,
+        ])
+      for (const index of [0, 1] as const)
+        if (filled[index] * units[index] > snakes[index].length)
+          return notYet('Esse não cabe: passa do fim da fita.', 'Bloco a mais.', [`fita-${index}`])
     }
     if (config.asks.includes('quantos')) {
       if (play.count == null)
-        return notYet('Quantos blocos grandes? Escolha uma carta.', 'Sem carta.')
-      if (play.count !== solution.count)
         return notYet(
-          'Conte os blocos grandes na fita. Cada grande vale dois pequenos.',
-          `Carta ${play.count}.`,
-          [`carta-${play.count}`],
+          `${faiscaCapitalize(faiscaNumberWord(smallNeed))} pequenos! E blocos grandes: quantos cobrem a mesma fita?`,
+          'Sem carta.',
         )
+      if (play.count !== solution.count)
+        return notYet('Cubra a fita de baixo com blocos grandes e conte.', `Carta ${play.count}.`, [
+          `carta-${play.count}`,
+        ])
     }
     if (config.asks.includes('maior')) {
-      if (play.bigger === null) return notYet('Qual é mais comprida? Toque nela.', 'Sem escolha.')
-      if (play.bigger !== solution.bigger)
+      if (play.bigger === null) return notYet('Toque na cobra mais comprida.', 'Sem escolha.')
+      if (play.bigger !== solution.bigger) {
+        const [a, b] = snakes
+        const big = units[0] === 2 ? 0 : 1
+        const bigBlocks = snakes[big].length / 2
+        const smallBlocks = snakes[small].length
         return notYet(
-          'Cuidado: os blocos não são do mesmo tamanho. Meça as duas com o mesmo bloco.',
-          'Comparou só os números.',
+          play.measured
+            ? `Conte de novo: a ${a.color} tem ${a.length} pequenos, a ${b.color} tem ${b.length}.`
+            : smallBlocks > bigBlocks
+              ? `${faiscaCapitalize(faiscaNumberWord(smallBlocks))} é mais que ${faiscaNumberWord(bigBlocks)}, mas o bloco grande vale dois pequenos! Meça as duas com o pequeno.`
+              : 'O bloco grande vale dois pequenos! Meça as duas com o pequeno.',
+          play.measured ? 'Mediu e escolheu a menor.' : 'Comparou só os números.',
           [play.bigger],
         )
+      }
     }
     return ok(done, 'Mediu com blocos.')
   }
   if (config.mechanic === 'medir' && play.mechanic === 'medir' && solution.mechanic === 'medir') {
-    if (play.offsets[0] !== 0 || play.offsets[1] !== 0)
+    if (play.offsets[0] !== 0 || play.offsets[1] !== 0) {
+      // Escolheu antes de medir: o Zappy pede a prova, certa ou não.
+      if (config.asks.includes('maior') && play.bigger !== null)
+        return play.bigger === solution.bigger
+          ? notYet('Isso! Agora prove: encoste as duas na parede.', 'Escolheu antes de medir.')
+          : notYet('Será? Encoste as duas na parede para comparar!', 'Escolheu antes de medir.', [
+              play.bigger,
+            ])
       return notYet('Para comparar, encoste as duas cobrinhas na parede.', 'Fora da parede.')
+    }
     if (config.asks.includes('maior')) {
-      if (play.bigger === null) return notYet('Qual cobrinha é maior? Toque nela.', 'Sem escolha.')
+      if (play.bigger === null) return notYet('Qual é a maior? Toque nela.', 'Sem escolha.')
       if (play.bigger !== solution.bigger)
-        return notYet('Conte os blocos das duas de novo.', 'Escolheu a menor.', [play.bigger])
+        return notYet('Conte os blocos de novo.', 'Escolheu a menor.', [play.bigger])
     }
     if (config.asks.includes('diferenca')) {
+      const [a, b] = config.snakes ?? []
+      const longer = a && b && a.length >= b.length ? a : b
+      const shorter = longer === a ? b : a
       if (play.difference === null)
-        return notYet('Quantos blocos a mais? Escolha uma carta.', 'Sem carta.')
+        return notYet(`Quantos blocos a ${longer?.color ?? 'maior'} tem a mais?`, 'Sem carta.')
       if (play.difference !== solution.difference)
-        return notYet('Conte só os blocos que passam da outra.', `Carta ${play.difference}.`, [
-          `carta-${play.difference}`,
-        ])
+        return notYet(
+          `Olhe os blocos da ${longer?.color ?? 'maior'} que passam da ${shorter?.color ?? 'menor'}.`,
+          `Carta ${play.difference}.`,
+          [`carta-${play.difference}`],
+        )
     }
     return ok(done, 'Mediu do mesmo começo.')
   }
@@ -390,16 +436,20 @@ export function evaluateFaiscaGame(
     solution.mechanic === 'sequencia'
   ) {
     if (play.slots.some((value) => value === null))
-      return notYet('Ainda tem casinha vazia.', 'Casinhas vazias.')
+      return notYet('Ainda tem casinha vazia. Coloque uma figura em cada uma.', 'Casinhas vazias.')
     const intruders = play.slots.filter(
       (value): value is string => value !== null && !solution.order.includes(value),
     )
-    if (intruders.length)
+    if (intruders.length) {
+      const picture = config.cards.find((item) => item.id === intruders[0])?.picture
+      const feminine = picture ? faiscaPictureIsFeminine(picture) : true
+      const name = picture ? FAISCA_PICTURE_NAMES[picture] : 'figura'
       return notYet(
-        'Essa figura é de outra história. Tire ela daí.',
+        `${feminine ? 'Essa' : 'Esse'} ${name} é de outra história! Tire ${feminine ? 'ela' : 'ele'} daí.`,
         'Intruso na sequência.',
         intruders,
       )
+    }
     const wrong = play.slots.filter(
       (value, index): value is string => value !== null && value !== solution.order[index],
     )
@@ -417,15 +467,17 @@ export function evaluateFaiscaGame(
     solution.mechanic === 'pistas'
   ) {
     if (play.crossed.includes(solution.hidden))
-      return notYet('Opa! Você riscou um que combina com todas as pistas.', 'Riscou o escondido.', [
-        solution.hidden,
-      ])
+      return notYet(
+        'Opa! Esse combina com todas as pistas. Ele pode ser o escondido!',
+        'Riscou o escondido.',
+        [solution.hidden],
+      )
     const left = config.monsters.filter((item) => !play.crossed.includes(item.id))
     if (left.length > 1)
       return notYet('Ainda dá para riscar mais monstrinhos.', `${left.length} sobrando.`)
     if (config.askUseless) {
       if (play.useless === null)
-        return notYet('Qual pista não ajudou em nada? Toque nela.', 'Sem pista.')
+        return notYet('Achou! Agora: qual pista não ajudou em nada? Toque nela.', 'Sem pista.')
       if (play.useless !== solution.useless) {
         const clueItem = config.clues.find((item) => item.id === play.useless)
         const removes =
@@ -447,10 +499,14 @@ export function evaluateFaiscaGame(
     solution.mechanic === 'sorteio' &&
     config.compareWith
   ) {
-    if (play.pick == null) return notYet('Toque no saquinho escolhido.', 'Sem escolha.')
+    if (play.pick == null)
+      return notYet('Primeiro toque no saquinho onde é mais fácil tirar estrela.', 'Sem escolha.')
     if (play.pick === solution.pick) return ok(done, `Saquinho ${play.pick === 0 ? 'A' : 'B'}.`)
+    const chosen = play.pick === 0 ? config.bag : config.compareWith
+    const stars = chosen.filter((item) => item === 'estrela').length
+    const moons = chosen.length - stars
     return notYet(
-      'Conte as estrelas e as luas de cada saquinho. Onde as estrelas ganham?',
+      `No ${play.pick === 0 ? 'A' : 'B'} tem ${moons > stars ? 'mais lua que estrela' : moons === stars ? 'tanta lua quanto estrela' : 'menos estrela que no outro'}.${config.draws > 0 ? ` Quer tirar ${config.draws} vezes de cada para ver?` : ''}`,
       `Saquinho ${play.pick === 0 ? 'A' : 'B'}.`,
       [`saquinho-${play.pick}`],
     )
@@ -464,12 +520,15 @@ export function evaluateFaiscaGame(
     const stars = bag.filter((item) => item === 'estrela').length
     const moons = bag.length - stars
     if (!stars || !moons)
-      return notYet('Precisa ter estrela e lua no saquinho.', `${stars} e ${moons}.`)
+      return notYet(
+        stars ? 'Sem lua, ela nunca sai!' : 'Sem estrela, ela nunca sai!',
+        `${stars} e ${moons}.`,
+      )
     if (stars !== moons)
       return notYet(
         stars > moons
-          ? 'A estrela ainda ganha. Ponha lua ou tire estrela.'
-          : 'A lua ainda ganha. Ponha estrela ou tire lua.',
+          ? 'Tem mais estrela que lua. A estrela ainda tem mais chance.'
+          : 'Agora tem mais lua que estrela.',
         `${stars} estrelas e ${moons} luas.`,
       )
     return ok(done, `${stars} estrelas e ${moons} luas.`)
@@ -479,24 +538,45 @@ export function evaluateFaiscaGame(
     play.mechanic === 'sorteio' &&
     solution.mechanic === 'sorteio'
   ) {
-    const wrong = config.questions.flatMap((_, index) =>
-      play.answers[index] !== solution.answers[index] ? [`pergunta-${index}`] : [],
-    )
-    if (play.answers.some((value) => value === null))
-      return notYet('Responda olhando o saquinho.', 'Sem resposta.')
-    if (wrong.length)
-      return notYet('Olhe bem o que tem dentro do saquinho.', 'Resposta diferente.', wrong)
     const bag = config.bag.filter((_, index) => play.kept[index])
+    // Uma pergunta por vez, como no canvas: a primeira sem resposta ou com resposta trocada.
+    for (const [index, question] of config.questions.entries()) {
+      const answer = play.answers[index] ?? null
+      const target = question.target
+      if (answer === null)
+        return index === 0
+          ? notYet('Responda olhando o saquinho.', 'Sem resposta.')
+          : notYet(`Isso! E vai sair uma ${target}?`, `Falta a pergunta ${index + 1}.`, [
+              `pergunta-${index - 1}-certa`,
+            ])
+      if (answer !== solution.answers[index]) {
+        const other = target === 'estrela' ? 'lua' : 'estrela'
+        const feedback = !bag.includes(target)
+          ? answer === 'certeza'
+            ? `Não tem nenhuma ${target} lá dentro!`
+            : `Olhe bem: tem alguma ${target} lá dentro?`
+          : bag.every((item) => item === target)
+            ? answer === 'impossivel'
+              ? `Mas tem ${target} lá dentro! Pode sair sim.`
+              : `Olhe bem: só tem ${target} lá dentro!`
+            : answer === 'certeza'
+              ? `Tem ${other} lá dentro também. Pode sair ${other}!`
+              : `Mas tem ${target} lá dentro! Pode sair sim.`
+        return notYet(feedback, 'Resposta diferente.', [`pergunta-${index}`])
+      }
+    }
     if (config.arrange) {
+      const other = config.arrange === 'estrela' ? 'lua' : 'estrela'
       if (bag.length === 0)
-        return notYet('Saquinho vazio não dá nada! Ponha uma de volta.', 'Vazio.')
+        return notYet(`Saquinho vazio não dá nada! Ponha uma ${config.arrange} de volta.`, 'Vazio.')
       if (faiscaChanceAnswer(bag, config.arrange) !== 'certeza')
-        return notYet('Ainda pode sair outra coisa. Tire o que não serve.', 'Saquinho misturado.')
+        return notYet(`Ainda tem ${other} lá dentro. Pode sair ${other}!`, 'Saquinho misturado.')
     }
     if (play.draws.length < config.draws)
       return notYet(
-        `Agora teste: toque em Tirar ${config.draws} vezes.`,
+        `${config.arrange ? 'Agora vamos testar!' : 'Vamos testar!'} Toque em Tirar ${faiscaNumberWord(config.draws, true)} vezes.`,
         `${play.draws.length} sorteios.`,
+        config.questions.map((_, index) => `pergunta-${index}-certa`),
       )
     return ok(done, `${play.draws.length} sorteios.`)
   }
@@ -520,14 +600,14 @@ export function evaluateFaiscaGame(
       const twice = [...count].filter(([, n]) => n > 1).map(([item]) => item)
       if (twice.length)
         return notYet(
-          'Essa está em duas rodinhas. Cada uma fica numa rodinha só.',
+          'Essa está em duas rodinhas! Cada uma fica numa rodinha só.',
           'Repetida.',
           twice,
         )
       const bad = groups.find((group) => group.length !== size)
       if (bad)
         return notYet(
-          `Essa rodinha tem ${bad.length}. As rodinhas são de ${size}.`,
+          `Essa rodinha tem ${bad.length}. As rodinhas são de ${size}!`,
           'Grupo de outro tamanho.',
           bad,
         )
@@ -535,17 +615,24 @@ export function evaluateFaiscaGame(
       if (loose.length >= size)
         return notYet(
           groups.length
-            ? 'Ainda dá para fazer mais uma rodinha.'
+            ? 'Ainda dá para fazer mais uma rodinha com essas!'
             : 'Faça rodinhas em volta das figuras.',
           `${loose.length} soltas.`,
           loose,
         )
       if (config.rule.askRemainder) {
+        const picture = config.items[0]?.picture
+        const plural = picture ? faiscaPicturePlural(picture) : 'figuras'
+        const feminine = picture ? faiscaPictureIsFeminine(picture) : true
         if (play.remainder === null)
-          return notYet('Quantas ficaram fora das rodinhas?', 'Sem carta.', loose)
+          return notYet(
+            `Muito bem! E quant${feminine ? 'as' : 'os'} ${plural} sobraram fora das rodinhas?`,
+            'Sem carta.',
+            ['pergunta-sobra'],
+          )
         if (play.remainder !== solution.remainder)
           return notYet(
-            'Conte as que ficaram fora das rodinhas.',
+            `Conte ${feminine ? 'as' : 'os'} ${plural} que ficaram fora das rodinhas.`,
             `Carta ${play.remainder}.`,
             loose,
           )
@@ -571,13 +658,29 @@ export function evaluateFaiscaGame(
       config.items.filter((item) => item.picture === from).length,
       config.items.filter((item) => item.picture === to).length,
     )
+    const countOf = (picture: string) =>
+      config.items.filter((item) => item.picture === picture).length
+    const fewer = countOf(from) <= countOf(to) ? from : to
+    const more = fewer === from ? to : from
+    const a = (picture: string) => (faiscaPictureIsFeminine(picture) ? 'uma' : 'um')
+    const os = (picture: string) => (faiscaPictureIsFeminine(picture) ? 'as' : 'os')
     if (pairs.length < expected)
-      return notYet('Ligue cada um com um par, uma linha para cada.', `${pairs.length} pares.`, [
-        ...used,
-      ])
-    if (play.more === null) return notYet('Sobrou alguém sem par? Quem tem mais?', 'Sem escolha.')
+      return notYet(
+        `Ligue cada ${FAISCA_PICTURE_NAMES[fewer]} a ${a(more)} ${FAISCA_PICTURE_NAMES[more]} com uma linha.`,
+        `${pairs.length} pares.`,
+        [...used],
+      )
+    if (play.more === null)
+      return notYet(
+        `Tod${os(fewer)} ${os(fewer)} ${faiscaPicturePlural(fewer)} têm par. Sobrou alguém? Então, quem tem mais?`,
+        'Sem escolha.',
+      )
     if (play.more !== solution.more)
-      return notYet('Olhe quem ficou sem par.', 'Escolheu o grupo menor.', [`mais-${play.more}`])
+      return notYet(
+        `${faiscaCapitalize(os(play.more))} ${faiscaPicturePlural(play.more)} estão mais espalhad${os(play.more)}, mas olhe: sobrou ${a(more)} ${FAISCA_PICTURE_NAMES[more]} sem par!`,
+        'Escolheu o grupo menor.',
+        [`mais-${play.more}`],
+      )
     return ok(done, `${pairs.length} pares.`)
   }
   if (
@@ -587,25 +690,37 @@ export function evaluateFaiscaGame(
   ) {
     if (play.answer === null) return notYet('Escolha uma carta.', 'Sem carta.')
     if (play.answer === solution.answer) return ok(done, `${play.answer} cubinhos.`)
+    // Errou para menos: a tela ajuda sozinha (gira para ver atrás ou separa os cubinhos).
+    const card = `carta-${play.answer}`
     if (config.target) {
       const missing = faiscaCubesMissing(config)
-      return notYet(
-        play.answer === config.cubes.length
-          ? 'Esses são os que já estão lá. Quantos faltam?'
-          : play.answer < missing
-            ? 'Tem buraco escondido! Gire e olhe atrás e em cima.'
-            : 'Contou demais. Ponha um cubinho em cada buraco e conte.',
-        `Carta ${play.answer}.`,
-        [`carta-${play.answer}`],
-      )
+      return play.answer < missing
+        ? notYet('Tem mais buraco! Vou girar para você ver atrás.', `Carta ${play.answer}.`, [
+            card,
+            'ajuda-girar',
+          ])
+        : notYet('Passou! Ponha um cubinho em cada buraco e conte.', `Carta ${play.answer}.`, [
+            card,
+          ])
     }
-    return notYet(
-      play.answer < solution.answer
-        ? 'Tem mais! Alguns estão escondidos. Gire ou separe.'
-        : 'Contou demais. Separe e conte um por um.',
-      `Carta ${play.answer}.`,
-      [`carta-${play.answer}`],
-    )
+    const span = (axis: 0 | 1 | 2) => {
+      const values = config.cubes.map((cube) => cube[axis])
+      return Math.max(...values) - Math.min(...values) + 1
+    }
+    const box = span(0) * span(1) * span(2)
+    if (play.answer === box && box > solution.answer)
+      return notYet(
+        `Parece ${box}, mas olhe por trás! Vou girar para você.`,
+        `Carta ${play.answer}.`,
+        [card, 'ajuda-girar'],
+      )
+    return play.answer < solution.answer
+      ? notYet(
+          'Tem mais! Alguns estão escondidos. Vou separar para você contar.',
+          `Carta ${play.answer}.`,
+          [card, 'ajuda-separar'],
+        )
+      : notYet('Contou demais! Separe e conte de novo, um por um.', `Carta ${play.answer}.`, [card])
   }
   if (config.mechanic === 'espelho' && play.mechanic === 'espelho' && config.mode === 'pintar') {
     const expected = faiscaMirrorExpected(config)
@@ -627,47 +742,52 @@ export function evaluateFaiscaGame(
     if (wrong.length)
       return notYet(
         wrong.some((item) => want.has(key(item)))
-          ? 'Olhe a cor desse quadradinho no espelho.'
-          : 'Esses não aparecem no espelho. Olhe a mesma distância da linha.',
+          ? 'Esse quadradinho está com a cor trocada.'
+          : 'Esse quadradinho não tem par na outra asa.',
         `${wrong.length} fora do espelho.`,
         wrong.map((item) => `quadro-${key(item)}`),
       )
     const missing = expected.filter((item) => !painted.some((other) => key(other) === key(item)))
     if (missing.length)
-      return notYet(
-        'Ainda falta pintar. Conte a distância de cada quadradinho até a linha.',
-        `${missing.length} faltando.`,
-      )
+      return notYet('Quase! Ainda falta pintar. Olhe a outra asa.', `${missing.length} faltando.`)
     return ok(done, 'Asa espelhada.')
   }
   if (config.mechanic === 'roda' && play.mechanic === 'roda' && solution.mechanic === 'roda') {
     if (play.answer === null) return notYet('Toque no dia certo da roda.', 'Sem dia.')
     if (play.answer === solution.answer) return ok(done, FAISCA_WEEK_DAYS[play.answer] ?? '')
-    const wraps = config.start + config.steps > 6
-    const back = config.steps < 0 || config.label === 'ontem'
-    return notYet(
-      wraps && play.answer > config.start
-        ? 'Depois de sábado a roda volta para domingo. Ande com o Zappy e conte.'
-        : back && play.answer === (((config.start + config.steps - 1) % 7) + 7) % 7
-          ? 'Quase! Lembre de que dia é hoje antes de contar.'
-          : 'Ande com o Zappy um dia por vez e conte os passos.',
-      `Escolheu ${FAISCA_WEEK_DAYS[play.answer]}.`,
-      [`dia-${play.answer}`],
-    )
+    const day = (value: number) => faiscaCapitalize(faiscaWeekDayName(value))
+    let feedback = 'Ande com o Zappy um dia por vez e conte os passos.'
+    if (config.label === 'ontem') {
+      const today = config.start + 1
+      feedback =
+        play.answer === config.start
+          ? `${day(config.start)} foi ontem! Amanhã é depois de hoje.`
+          : play.answer === ((today % 7) + 7) % 7
+            ? `${day(today)} é hoje! E amanhã?`
+            : `Esse dia não é amanhã. Ontem ${faiscaWeekDayName(config.start)}, hoje...?`
+    } else if (play.answer === config.start) feedback = 'Esse é hoje! Ande com o Zappy.'
+    else if (config.steps > 0) {
+      const ahead = (((play.answer - config.start) % 7) + 7) % 7
+      feedback = `${day(play.answer)} é daqui a ${ahead === 1 ? 'um dia' : `${ahead} dias`}. Precisa de ${config.steps}.`
+    }
+    return notYet(feedback, `Escolheu ${FAISCA_WEEK_DAYS[play.answer]}.`, [`dia-${play.answer}`])
   }
   if (config.mechanic === 'casas' && play.mechanic === 'casas' && solution.mechanic === 'casas') {
     const fila = config.mode === 'fila'
     if (play.slotOf.some((slot) => slot === null))
       return notYet(
-        fila ? 'Ponha as três crianças na fila.' : 'Leve cada bicho para uma casa.',
+        fila ? 'Ainda tem criança fora da fila.' : 'Ainda tem bicho sem casa.',
         'Falta gente.',
       )
     const broken = config.clues.flatMap((clueItem, index) =>
       faiscaHouseClueHolds(config, clueItem, play.slotOf) === false ? [`pista-${index}`] : [],
     )
-    if (broken.length)
+    const firstBroken = config.clues.find(
+      (clueItem) => faiscaHouseClueHolds(config, clueItem, play.slotOf) === false,
+    )
+    if (broken.length && firstBroken)
       return notYet(
-        'A pista vermelha não está sendo cumprida. Ouça de novo.',
+        `Olhe a pista vermelha: ${faiscaHouseClueSpeech(firstBroken)}`,
         `${broken.length} pistas fora.`,
         broken,
       )
@@ -688,14 +808,19 @@ export function evaluateFaiscaGame(
     })
     if (play.photos.some(([r, c]) => r >= config.rows.length || c >= config.columns.length))
       return notYet('Essa foto não existe.', 'Foto inválida.')
-    if (missing.length)
+    const summary = `${play.photos.length} fotos de ${config.rows.length * config.columns.length}.`
+    const unused =
+      config.rows.some((_, row) => !play.photos.some(([r]) => r === row)) ||
+      config.columns.some((_, column) => !play.photos.some(([, c]) => c === column))
+    // Item sem uso: o álbum ainda não mostra a linha dele (marcar entregaria o que falta).
+    if (unused)
       return notYet(
-        play.photos.length
-          ? 'Ainda falta foto. Olhe a tabela: onde tem buraco?'
-          : 'Vista e tire uma foto de cada jeito.',
-        `${play.photos.length} fotos de ${config.rows.length * config.columns.length}.`,
-        missing,
+        config.theme === 'sorvete'
+          ? 'Tem sabor ou cobertura que você ainda não usou.'
+          : 'Tem roupa que você ainda não usou.',
+        summary,
       )
+    if (missing.length) return notYet('Falta foto! Olhe o buraco no álbum.', summary, missing)
     return ok(done, `${play.photos.length} fotos.`)
   }
   throw new Error('A resposta não corresponde ao jogo fixado.')

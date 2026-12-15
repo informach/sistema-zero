@@ -4,6 +4,7 @@ import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
   faiscaFittingTurns,
+  faiscaGameHasCheckButton,
 } from '@sistemazero/core/activity-games'
 import {
   FAISCA_BASICO_ACTIVITIES,
@@ -31,6 +32,8 @@ async function play(
   moves: (tap: (label: string, nth?: number) => Promise<void>) => Promise<void>,
 ) {
   let state: ActivityFaiscaGameState = createFaiscaGameState(item.config)
+  // Como o servidor: depois de cada jogada, as marcas da conferência voltam para a tela.
+  let marks: ReadonlySet<string> = new Set()
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
@@ -41,9 +44,11 @@ async function play(
         config={item.config}
         state={state}
         disabled={false}
-        marks={new Set()}
+        marks={marks}
         onChange={(next) => {
           state = next
+          const checked = evaluateFaiscaGame(item.config, item.solution, next)
+          marks = new Set(checked.result === 'not_yet' ? (checked.marks ?? []) : [])
           render()
         }}
         onSay={() => undefined}
@@ -84,9 +89,11 @@ test('as 39 rodadas aparecem sem levar a solução para a tela', () => {
           onChange={() => undefined}
           onReset={() => undefined}
           onCheck={() => undefined}
+          onDecide={() => undefined}
         />,
       )
-      expect(html).toContain('Conferir')
+      // Como nos canvas: só os jogos de montar e arrumar têm o Conferir; os outros respondem no toque.
+      expect(html.includes('aria-label="Conferir"')).toBe(faiscaGameHasCheckButton(item.config))
       expect(html).not.toContain(item.solution.explanation)
     }
 })
@@ -178,7 +185,7 @@ test('histórias: sequência, pistas e sorteio só com toques', async () => {
   expect(
     await play(round('quem-e-o-monstrinho', 2), async (tap) => {
       for (const monster of [1, 2, 3, 4, 6]) await tap(`Monstrinho ${monster}:`)
-      await tap('Tem boca.')
+      await tap('Ele tem boca.')
     }),
   ).toMatchObject({ result: 'passed' })
   expect(
@@ -206,6 +213,7 @@ test('desenho e cubos: rodinhas e pares por toque, e contar os cubinhos', async 
         for (const star of group) await tap('estrela', star)
         await tap('Fazer uma rodinha')
       }
+      await tap('Mostrar')
       await tap('1')
     }),
   ).toMatchObject({ result: 'passed' })

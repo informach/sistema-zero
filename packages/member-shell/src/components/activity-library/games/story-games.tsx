@@ -1,9 +1,12 @@
 'use client'
 
-import type {
-  FAISCA_CHANCE_ANSWERS,
-  FAISCA_CHANCE_ITEMS,
-  FaiscaGameConfigOf,
+import {
+  type FAISCA_CHANCE_ANSWERS,
+  type FAISCA_CHANCE_ITEMS,
+  type FaiscaGameConfigOf,
+  faiscaMonsterClueSpeech,
+  faiscaMonsterMatches,
+  faiscaMonsterOutReason,
 } from '@sistemazero/core/activity-games'
 import { Check, ChevronRight, Dices, Hand, Moon, RotateCcw, Star, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -24,6 +27,7 @@ export function SequenciaGame({
   disabled,
   marks,
   onPlay,
+  onSay,
 }: FaiscaGameProps<'sequencia'>) {
   const [picked, setPicked] = useState<string | null>(null)
   const cardOf = (id: string) => config.cards.find((card) => card.id === id)
@@ -32,6 +36,7 @@ export function SequenciaGame({
     slots[slot] = card
     onPlay({ ...play, slots })
     setPicked(null)
+    if (slots.every((value) => value !== null)) onSay('Pronto? Toque em Conferir.')
   }
   const drag = useFaiscaDrag((card, target) => {
     if (target === 'bandeja')
@@ -157,13 +162,7 @@ function MonsterArt({ monster }: Readonly<{ monster: Pick<Monster, 'color' | 'ey
 }
 
 export function clueSpeech(clue: Clue): string {
-  if (clue.about === 'boca') return clue.yes ? 'Tem boca.' : 'Não tem boca.'
-  if (clue.about === 'chifres') return clue.yes ? 'Tem chifres.' : 'Não tem chifres.'
-  if (clue.about === 'olhos') {
-    const eyes = clue.eyes === 1 ? 'um olho' : 'dois olhos'
-    return clue.yes ? `Tem ${eyes}.` : `Não tem ${eyes}.`
-  }
-  return clue.yes ? `É ${clue.color}.` : `Não é ${clue.color}.`
+  return faiscaMonsterClueSpeech(clue)
 }
 
 function ClueArt({ clue }: Readonly<{ clue: Clue }>) {
@@ -265,15 +264,24 @@ export function PistasGame({
               disabled={disabled}
               aria-label={`Monstrinho ${index + 1}: ${monster.color}, ${monster.eyes === 1 ? 'um olho' : 'dois olhos'}, ${monster.horns ? 'com chifres' : 'sem chifres'}${crossed ? ', riscado' : ''}`}
               aria-pressed={crossed}
-              onClick={() =>
-                onPlay({
-                  ...play,
-                  crossed: crossed
-                    ? play.crossed.filter((id) => id !== monster.id)
-                    : [...play.crossed, monster.id],
-                  useless: null,
-                })
-              }
+              onClick={() => {
+                if (crossed) {
+                  onPlay({
+                    ...play,
+                    crossed: play.crossed.filter((id) => id !== monster.id),
+                    useless: null,
+                  })
+                  return
+                }
+                // Como no canvas: o escondido não se risca, e cada risco tem o seu motivo.
+                const against = config.clues.find((clue) => !faiscaMonsterMatches(monster, clue))
+                if (!against) {
+                  onSay('Opa! Esse combina com todas as pistas. Ele pode ser o escondido!')
+                  return
+                }
+                onSay(faiscaMonsterOutReason(monster, against))
+                onPlay({ ...play, crossed: [...play.crossed, monster.id], useless: null })
+              }}
               className={cn(
                 'relative flex size-24 items-center justify-center rounded-3xl bg-white shadow-[0_5px_0_#e2e8f0]',
                 crossed && 'opacity-40',
@@ -319,15 +327,34 @@ export function SorteioGame(props: FaiscaGameProps<'sorteio'>) {
   return <SaquinhoPerguntas {...props} />
 }
 
+/** O "Pronto!" do canvas: a criança diz que terminou de arrumar, e o jogo confere. */
+function ProntoButton({ disabled, onClick }: Readonly<{ disabled: boolean; onClick: () => void }>) {
+  return (
+    <GameButton
+      label="Pronto!"
+      tone="green"
+      disabled={disabled}
+      onClick={onClick}
+      className="min-h-16 px-8 text-xl"
+    >
+      <Check className="size-7" aria-hidden="true" /> Pronto!
+    </GameButton>
+  )
+}
+
 function SaquinhoPerguntas({
   config,
   play,
   disabled,
   marks,
   onPlay,
+  onDecide,
   onSay,
 }: FaiscaGameProps<'sorteio'>) {
   const bag = config.bag.filter((_, index) => play.kept[index])
+  /** Uma pergunta por vez: a próxima aparece depois que a anterior foi respondida certa. */
+  const asked = (index: number) =>
+    index === 0 || play.answers[index] != null || marks.has(`pergunta-${index - 1}-certa`)
   const answered = play.answers.every((value) => value !== null)
   const draw = () => {
     if (bag.length === 0) {
@@ -340,7 +367,7 @@ function SaquinhoPerguntas({
     if (last && play.draws.every((value) => value === item) && bag.some((value) => value !== item))
       item = bag.find((value) => value !== item) as ChanceItem
     onPlay({ ...play, draws: [...play.draws, item] })
-    onSay(item === 'estrela' ? 'Saiu estrela!' : 'Saiu lua!')
+    onSay(`Saiu ${item}! E ela volta pro saquinho.`)
   }
   return (
     <div className="flex flex-col items-center gap-5">
@@ -387,45 +414,52 @@ function SaquinhoPerguntas({
           )}
         </div>
         <div className="flex flex-col gap-4">
-          {config.questions.map((question, index) => (
-            <div
-              // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da pergunta
-              key={index}
-              className={cn(
-                'flex flex-wrap items-center gap-2 rounded-3xl bg-white p-2 shadow',
-                marks.has(`pergunta-${index}`) && 'fg-wrong ring-4 ring-rose-300',
-              )}
-              role="group"
-              aria-label={`Vai sair ${question.target}?`}
-            >
-              <ChanceIcon item={question.target} />
-              {ANSWERS.map((answer) => (
-                <GameButton
-                  key={answer.value}
-                  label={answer.label}
-                  tone={answer.tone}
-                  pressed={play.answers[index] === answer.value}
-                  disabled={disabled}
-                  onClick={() =>
-                    onPlay({
-                      ...play,
-                      answers: play.answers.map((value, i) => (i === index ? answer.value : value)),
-                    })
-                  }
-                >
-                  {answer.value === 'certeza' ? (
-                    <Check className="size-6" aria-hidden="true" />
-                  ) : null}
-                  {answer.value === 'impossivel' ? (
-                    <X className="size-6" aria-hidden="true" />
-                  ) : null}
-                  {answer.value === 'pode' ? <span className="text-xl font-black">?</span> : null}
-                </GameButton>
-              ))}
-            </div>
-          ))}
+          {config.questions.map((question, index) =>
+            !asked(index) ? null : (
+              <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da pergunta
+                key={index}
+                className={cn(
+                  'flex flex-wrap items-center gap-2 rounded-3xl bg-white p-2 shadow',
+                  marks.has(`pergunta-${index}`) && 'fg-wrong ring-4 ring-rose-300',
+                )}
+                role="group"
+                aria-label={`Vai sair ${question.target}?`}
+              >
+                <ChanceIcon item={question.target} />
+                {ANSWERS.map((answer) => (
+                  <GameButton
+                    key={answer.value}
+                    label={answer.label}
+                    tone={answer.tone}
+                    pressed={play.answers[index] === answer.value}
+                    disabled={disabled}
+                    onClick={() =>
+                      onPlay({
+                        ...play,
+                        answers: play.answers.map((value, i) =>
+                          i === index ? answer.value : value,
+                        ),
+                      })
+                    }
+                  >
+                    {answer.value === 'certeza' ? (
+                      <Check className="size-6" aria-hidden="true" />
+                    ) : null}
+                    {answer.value === 'impossivel' ? (
+                      <X className="size-6" aria-hidden="true" />
+                    ) : null}
+                    {answer.value === 'pode' ? <span className="text-xl font-black">?</span> : null}
+                  </GameButton>
+                ))}
+              </div>
+            ),
+          )}
         </div>
       </div>
+      {config.arrange && config.questions.length === 0 ? (
+        <ProntoButton disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
+      ) : null}
       {config.draws > 0 ? (
         <div className="flex flex-wrap items-center justify-center gap-3">
           <GameButton
@@ -515,7 +549,9 @@ function DoisSaquinhos({
   play,
   disabled,
   marks,
+  mode = 'play',
   onPlay,
+  onDecide,
   onSay,
   other,
 }: FaiscaGameProps<'sorteio'> & Readonly<{ other: readonly ChanceItem[] }>) {
@@ -559,7 +595,10 @@ function DoisSaquinhos({
               disabled={disabled}
               aria-label={`Saquinho ${letter}: ${bagPhrase(bag)}`}
               aria-pressed={play.pick === index}
-              onClick={() => onPlay({ ...play, pick: play.pick === index ? null : index })}
+              onClick={() => {
+                onPlay({ ...play, pick: play.pick === index ? null : index })
+                if (play.pick !== index) onSay(`Saquinho ${letter}.`)
+              }}
               className={cn(
                 'relative flex min-h-40 w-56 flex-wrap content-center items-center justify-center gap-2 rounded-b-[5rem] rounded-t-3xl border-4 border-sky-200 bg-sky-50/70 p-4 pt-8 transition',
                 play.pick === index && 'border-amber-400 ring-4 ring-amber-300',
@@ -607,6 +646,11 @@ function DoisSaquinhos({
           </div>
         )
       })}
+      {mode === 'play' ? (
+        <div className="flex w-full justify-center">
+          <ProntoButton disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -616,7 +660,9 @@ function IgualarSaquinho({
   config,
   play,
   disabled,
+  mode = 'play',
   onPlay,
+  onDecide,
   table,
 }: FaiscaGameProps<'sorteio'> & Readonly<{ table: readonly ChanceItem[] }>) {
   const added = play.added ?? table.map(() => false)
@@ -673,6 +719,9 @@ function IgualarSaquinho({
       >
         {outside.map(piece)}
       </div>
+      {mode === 'play' ? (
+        <ProntoButton disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
+      ) : null}
     </div>
   )
 }

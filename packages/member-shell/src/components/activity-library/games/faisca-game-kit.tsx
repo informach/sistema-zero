@@ -24,7 +24,13 @@ import {
   TreeDeciduous,
   Worm,
 } from 'lucide-react'
-import { type ReactNode, type PointerEvent as ReactPointerEvent, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import { cn } from '../../../lib/cn'
 
 /**
@@ -39,6 +45,11 @@ export type FaiscaGameProps<M extends FaiscaGameMechanic> = Readonly<{
   /** O que a última conferência destacou (ids públicos). Vazio enquanto a criança mexe. */
   marks: ReadonlySet<string>
   onPlay: (play: FaiscaGamePlayOf<M>) => void
+  /**
+   * O botão que decide a rodada (Voar!, Mostrar, Pronto!, Medir com dois blocos): muda a jogada e
+   * confere na hora. Fora de um palco que confere, é o mesmo que `onPlay`.
+   */
+  onDecide?: (play: FaiscaGamePlayOf<M>) => void
   /** Fala curta do Zappy no balão (sem conferir nada). */
   onSay: (text: string) => void
   /**
@@ -314,4 +325,61 @@ export function useFaiscaDrag(onDrop: (item: string, target: string) => void) {
     }
   }
   return { bind, tap, dragging: dragging?.item ?? null }
+}
+
+/**
+ * O ritmo das animações que falam (contar junto, a viagem parada por parada), como no canvas.
+ * Mutável só para os testes de DOM andarem rápido.
+ */
+export const FAISCA_PACE = { count: 800, stop: 1600 }
+
+/**
+ * Contar junto, em voz alta: o Zappy diz cada número (ou a palavra de `say`) no ritmo do canvas e,
+ * um passo depois do último, chama `done`. `count` diz quantos já foram contados, para numerar.
+ */
+export function useFaiscaCountAloud(onSay: (text: string) => void) {
+  const [count, setCount] = useState(0)
+  const [running, setRunning] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const speak = useRef(onSay)
+  speak.current = onSay
+  const clear = () => {
+    if (timer.current) clearTimeout(timer.current)
+    timer.current = null
+  }
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current)
+    },
+    [],
+  )
+  const start = (
+    total: number,
+    done?: () => void,
+    say: (step: number) => string = (step) => String(step),
+  ) => {
+    clear()
+    setCount(0)
+    setRunning(true)
+    const tick = (step: number) => {
+      if (step > total) {
+        timer.current = null
+        setRunning(false)
+        done?.()
+        return
+      }
+      if (step > 0) {
+        setCount(step)
+        speak.current(say(step))
+      }
+      timer.current = setTimeout(() => tick(step + 1), FAISCA_PACE.count)
+    }
+    tick(0)
+  }
+  const stop = () => {
+    clear()
+    setCount(0)
+    setRunning(false)
+  }
+  return { count, running, start, stop }
 }

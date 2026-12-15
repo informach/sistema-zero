@@ -105,7 +105,7 @@ try {
         name.startsWith('faisca-int-jogo') ||
         name.startsWith('faisca-int-cartao')
       )
-        await page.getByRole('button', { name: 'Conferir' }).waitFor()
+        await page.locator('.fg-stage').waitFor()
       await page.evaluate(() => document.fonts.ready)
       if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
         throw new Error(`Conteúdo sai da tela: ${name}, ${viewport.width}px`)
@@ -150,14 +150,13 @@ try {
     await phone.getByRole('button', { name: 'Voltar ao cartão' }).click()
     const wrong = card.answer === 0 ? 1 : 0
     const option = (index: number) => phone.locator(`[data-fg-option="${index}"]`)
+    // Como no canvas: tocar a alternativa já responde (sem Conferir).
     await option(wrong).click()
-    await phone.getByRole('button', { name: 'Conferir' }).click()
     await phone
       .getByText(card.reasons[wrong] ?? '', { exact: false })
       .first()
       .waitFor()
     await option(card.answer).click()
-    await phone.getByRole('button', { name: 'Conferir' }).click()
     // Uma rodada só (a do cartão): o acerto já é a última estrela.
     await phone.getByRole('button', { name: 'Ver as estrelas' }).waitFor()
     await phone.keyboard.press('Escape')
@@ -217,7 +216,9 @@ try {
               exact: true,
             })
             .click()
-        await page.getByRole('button', { name: 'Conferir' }).click()
+        // A viagem do ônibus decide no fim (o Zappy conta junto); as cartas, no toque.
+        const viagem = page.getByRole('button', { name: 'Ver a viagem' })
+        if (await viagem.count()) await viagem.click()
         const festa = page.getByRole('dialog', { name: `Rodada ${index + 1} feita` })
         await festa.waitFor()
         if (index === 0) await shot(`${nome}-festa`)

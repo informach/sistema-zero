@@ -301,6 +301,8 @@ const snake = z
     color: z.enum(['verde', 'laranja']),
     length: int(2, 9),
     offset: int(0, 6),
+    /** Enrolada em zigue-zague, três gomos por linha: parece menor do que é. */
+    coiled: z.boolean().optional(),
   })
   .readonly()
 const medir = z
@@ -834,6 +836,9 @@ export const FaiscaGameConfigSchema = faiscaGameConfigUnion
   })
   .readonly()
 export type FaiscaGameConfig = z.infer<typeof FaiscaGameConfigSchema>
+export type FaiscaMonster = z.infer<typeof monster>
+export type FaiscaMonsterClue = z.infer<typeof clue>
+export type FaiscaHouseClue = z.infer<typeof houseClue>
 export type FaiscaGameConfigOf<M extends FaiscaGameMechanic> = Extract<
   FaiscaGameConfig,
   { mechanic: M }
@@ -1054,6 +1059,8 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
         .readonly()
         .optional(),
       count: answer.optional(),
+      /** Blocos diferentes: a criança já mediu as duas com o bloco pequeno. */
+      measured: z.boolean().optional(),
     })
     .readonly(),
   z
