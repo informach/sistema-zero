@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 /**
@@ -36,6 +36,7 @@ export function KidsBand({
   children,
   className,
   innerClassName,
+  style,
 }: {
   tone: BandTone
   children: ReactNode
@@ -43,6 +44,8 @@ export function KidsBand({
   className?: string
   /** Para o container interno (espaçamento vertical da parte). */
   innerClassName?: string
+  /** Variáveis de cor da faixa (a cor da ilha da tela de jogo da Faísca). */
+  style?: CSSProperties
 }) {
   return (
     <div
@@ -57,6 +60,7 @@ export function KidsBand({
         FUNDO[tone],
         className,
       )}
+      style={style}
     >
       <div
         className={cn(
