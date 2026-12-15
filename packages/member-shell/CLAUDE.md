@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Pensa Faísca → Estúdio: "Fazer no Estúdio" (15/12/2026)
+
+- `lib/pensa-idea.ts`: `pensaIdeaStudioPath(boardId)` (`/estudio?projeto=ideia-<hex>&ideia=<quadro>`),
+  `pensaIdeaBoardPath`, `pensaIdeaMatchesProject` (o `?ideia=` só vale para o projeto daquele quadro)
+  e `loadPensaIdeaStory` (relê `/api/pensa/boards/<id>` pelo `sessionFetch`, confere com o
+  `PensaBoardViewSchema` e devolve `readPensaFaiscaStory`; qualquer falha = `null`). O quadro é a
+  verdade: nada da história viaja no endereço.
+- `PensaClient` ganhou `studioIdeas` (padrão `false`): só no Kids e fora do suporte só leitura, liga
+  `adapter.onOpenStudio`, que carrega `@sistemazero/studio/pensa-cena` sob demanda, cria o projeto
+  no namespace do perfil (`creatorStorageNamespace`) e navega com `navigatePensaMission`.
+- `StudioFullClient` ganhou `ideaBoardId`: com o projeto da ideia aberto, lê a história e passa
+  `pensaIdea` ao `StudioFullEditor` (que repassa ao `StudioEditor`); "Voltar ao meu plano" vai a
+  `/pensa?quadro=<id>`. Leitura que falha só esconde a faixa.
+- Testes: `tests/pensa-idea.test.ts`; a porta do Kids em `community-kids/tests/fixtures/pensa-page-support.tsx`.
+
 ## O desenho como resposta na aula (Explorador, 11/12/2026)
 
 `routes/lesson-drawing.ts` (subpath `./routes/lesson-drawing`): `learningDrawing.GET|PUT`

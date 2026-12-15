@@ -111,6 +111,7 @@
     "./activity-guidance": "./src/activity-guidance/index.ts",
     "./activity-demos-list": "./src/activity-demos-list/index.ts",
     "./pensa": "./src/pensa/index.ts",
+    "./pensa/faisca": "./src/pensa/faisca.ts",
     "./cena-art": "./src/cena-art/index.ts",
     "./cena-art/icons": "./src/cena-art/icons.ts",
     "./live": "./src/live/index.ts",

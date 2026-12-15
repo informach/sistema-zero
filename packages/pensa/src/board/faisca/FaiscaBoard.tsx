@@ -16,6 +16,7 @@ import {
   PencilIcon,
   PlayIcon,
   PlusIcon,
+  SparkleIcon,
   TrashIcon,
 } from '../../components/icons'
 import type { PensaHostAdapter } from '../../core/types'
@@ -55,6 +56,7 @@ export function FaiscaBoard({
   adapter,
   onDraftChange,
   onOpenFree,
+  onOpenStudio,
 }: {
   doc: PensaBoardDocument
   view: FaiscaBoardView
@@ -69,12 +71,15 @@ export function FaiscaBoard({
   onDraftChange(editing: boolean): void
   /** "Mais coisas, para um adulto": o quadro livre de sempre. */
   onOpenFree(): void
+  /** "Fazer no Estúdio": guarda o quadro e abre a ideia no Estúdio (só com o host que sabe). */
+  onOpenStudio?: () => Promise<void>
 }) {
   const [selected, setSelected] = useState<FaiscaSlotId | null>(null)
   const [sheet, setSheet] = useState<Sheet>(null)
   const [balloon, setBalloon] = useState<FaiscaSlotId | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   const [story, setStory] = useState(false)
+  const [studio, setStudio] = useState<'idle' | 'opening' | 'failed'>('idle')
   const storyButton = useRef<HTMLButtonElement | null>(null)
   const opener = useRef<HTMLElement | null>(null)
   const locked = blocked || readOnly
@@ -115,7 +120,20 @@ export function FaiscaBoard({
     setToast(`Apagou ${name}`)
   }
 
+  async function openStudio() {
+    if (!onOpenStudio || studio === 'opening') return
+    setSelected(null)
+    setStudio('opening')
+    try {
+      await onOpenStudio()
+      setStudio('idle')
+    } catch {
+      setStudio('failed')
+    }
+  }
+
   const sheetSlot = sheet ? FAISCA_SLOT[sheet.slot] : null
+  const filled = FAISCA_SLOTS.some((slot) => view.items[slot.id])
   const steps = FAISCA_SLOTS.filter((slot) => slot.kind === 'step')
   const slotProps = (slot: FaiscaSlotInfo) => ({
     slot,
@@ -180,7 +198,7 @@ export function FaiscaBoard({
             ref={storyButton}
             type="button"
             className="pz-btn pz-btn--action"
-            disabled={balloon !== null || !FAISCA_SLOTS.some((slot) => view.items[slot.id])}
+            disabled={balloon !== null || !filled}
             onClick={() => {
               setSelected(null)
               setStory(true)
@@ -189,8 +207,24 @@ export function FaiscaBoard({
             <PlayIcon />
             Ver minha história
           </button>
+          {onOpenStudio && !readOnly ? (
+            <button
+              type="button"
+              className="pz-btn pz-btn--action"
+              disabled={blocked || balloon !== null || !filled || studio === 'opening'}
+              onClick={() => void openStudio()}
+            >
+              <SparkleIcon />
+              {studio === 'opening' ? 'Abrindo o Estúdio…' : 'Fazer no Estúdio'}
+            </button>
+          ) : null}
         </div>
       </div>
+      {studio === 'failed' ? (
+        <p className="pz-note" role="alert">
+          Não consegui abrir o Estúdio agora. A sua ideia está guardada. Tente de novo.
+        </p>
+      ) : null}
 
       <div className="pz-fx__zappy" role="status">
         {adapter.mascotImages?.happy ? (

@@ -217,6 +217,7 @@ export type {
   StudioHandle,
   StudioLessonProps,
   StudioLocale,
+  StudioPensaIdea,
   StudioProps,
   StudioTaskSession,
 } from './studio/types'

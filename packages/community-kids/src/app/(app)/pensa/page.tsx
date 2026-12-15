@@ -8,9 +8,15 @@ import { PensaClient } from '@/components/kids/pensa-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { getEnv } from '@/lib/env'
 import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
-import { checkPensaAccessReadonly, getGamificationReadonly } from '@/server/members'
+import {
+  checkCreativeToolsAccessReadonly,
+  checkPensaAccessReadonly,
+  getGamificationReadonly,
+  getStudioUnlocksReadonly,
+} from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
+import { studioGate } from '@/server/studio-gate'
 
 export const dynamic = 'force-dynamic'
 
@@ -54,6 +60,7 @@ export default async function PensaPage({
       ? await shell.auth.getMyProfileReadonly().catch(() => null)
       : null
   const perfilDaFala = profile?.status === 200 ? profile.body?.profile : null
+  const studioIdeas = await pensaStudioIdeasAvailable(tools)
   return (
     <PensaClient
       key={session?.id}
@@ -67,6 +74,25 @@ export default async function PensaPage({
       initialProjectId={plano ?? null}
       initialHelpMissionId={ajuda ?? null}
       supportReadOnly={isReadonlyImpersonation(session)}
+      studioIdeas={studioIdeas}
     />
   )
+}
+
+/**
+ * "Fazer no Estúdio" do quadro da Faísca: o Estúdio comprado e aberto para esta criança (a mesma
+ * porta do `/estudio`) com a Cena Viva no jeito da Faísca. Qualquer falha esconde o botão, nunca
+ * trava o Pensa.
+ */
+async function pensaStudioIdeasAvailable(
+  tools: NonNullable<ReturnType<typeof learnerTools>>,
+): Promise<boolean> {
+  if (!hasTool(tools, 'studio')) return false
+  const [access, unlocks] = await Promise.all([
+    checkCreativeToolsAccessReadonly().catch(() => null),
+    getStudioUnlocksReadonly().catch(() => null),
+  ])
+  if (access?.status !== 200 || access.body?.access?.['estudio-completo'] !== true) return false
+  const gate = studioGate(tools, unlocks)
+  return gate.kind === 'open' && gate.tier.cenaViva === 'faisca'
 }

@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Pensa Faísca: "Fazer no Estúdio" (15/12/2026)
+
+- `/pensa` passa `studioIdeas` ao `PensaClient` só quando a criança tem a ferramenta `studio`, o
+  Estúdio Completo comprado (`checkCreativeToolsAccessReadonly`, `estudio-completo`) e o
+  `studioGate` aberto com a Cena Viva no jeito da Faísca (`tier.cenaViva === 'faisca'`). Qualquer
+  leitura que falha esconde o botão (`pensaStudioIdeasAvailable`, no fim da página).
+- `/estudio?projeto=ideia-…&ideia=<quadro>` passa `ideaBoardId` ao `StudioFullClient` (a faixa
+  "Minha ideia"; CLAUDE.md do member-shell e do studio).
+- Teste: o bloco "Fazer no Estúdio" de `tests/fixtures/pensa-page-support.tsx`.
+
 ## Início: Últimos lançamentos (14/12/2026)
 
 - No lugar do `<details>` "Outros cursos disponíveis", todas as faixas mostram "Últimos

@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { CENA_READY_ART } from '@sistemazero/core/cena-art'
 import { CENA_ICONS } from '@sistemazero/core/cena-art/icons'
-import { PensaBoardDocumentSchema, pensaBoardNode } from '@sistemazero/core/pensa'
+import {
+  PensaBoardDocumentSchema,
+  pensaBoardNode,
+  readPensaFaiscaStory,
+} from '@sistemazero/core/pensa'
 import {
   clearFaiscaSlot,
   FAISCA_ACTIONS,
@@ -228,4 +232,51 @@ test('simplifyStroke tira pontos da reta e respeita o teto', () => {
   expect(simplifyStroke(line)).toHaveLength(2)
   const zigzag = Array.from({ length: 5000 }, (_, i) => ({ x: i % 3000, y: (i % 2) * 50 }))
   expect(simplifyStroke(zigzag).length).toBeLessThanOrEqual(2000)
+})
+
+test('a leitura da ponte (core) vê a mesma história que o quadro, sem o texto da criança', () => {
+  let doc = faiscaEmptyBoard()
+  const step = (
+    slot: 'quem' | 'onde' | 'primeiro' | 'depois' | 'final',
+    input: Parameters<typeof setFaiscaItem>[3],
+  ) => {
+    const view = faiscaSlots(doc)
+    if (!view) throw new Error('quadro fora dos lugares')
+    doc = setFaiscaItem(doc, view, slot, input).doc
+  }
+  step('quem', { figure: 'sapo' })
+  step('onde', { figure: 'lagoa' })
+  step('primeiro', { action: 'pular', caption: 'O sapo pula alto no meu quintal' })
+  step('depois', { figure: 'peixe' })
+  step('final', {
+    strokes: [
+      [
+        { x: 0, y: 0 },
+        { x: 10, y: 10 },
+      ],
+    ],
+  })
+  doc = { ...doc, title: 'O sapo' }
+  const view = faiscaSlots(doc)
+  const story = readPensaFaiscaStory(doc)
+  expect(view).not.toBeNull()
+  expect(story).toEqual({
+    titulo: 'O sapo',
+    quem: view?.items.quem?.figure ?? null,
+    onde: view?.items.onde?.figure ?? null,
+    passos: (['primeiro', 'depois', 'final'] as const).map((lugar) => ({
+      lugar,
+      acao: view?.items[lugar]?.action ?? null,
+      figura: view?.items[lugar]?.figure ?? null,
+    })),
+  })
+  expect(story?.passos.map((passo) => [passo.acao, passo.figura])).toEqual([
+    ['pular', null],
+    [null, 'peixe'],
+    [null, null],
+  ])
+  expect(JSON.stringify(story)).not.toContain('quintal')
+  expect(
+    readPensaFaiscaStory({ ...doc, nodes: doc.nodes.filter((node) => node.kind !== 'group') }),
+  ).toBeNull()
 })

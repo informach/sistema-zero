@@ -1,5 +1,23 @@
 # @sistemazero/studio
 
+## A ponte do Pensa Faísca: "Minha ideia" (15/12/2026)
+
+- `official-extensions/cena-viva/pensaStory.ts`: a história do quadro (`PensaFaiscaStory`, só ids)
+  vira o palco da Cena Viva (`cenaStageFromPensaStory`: o cenário do Onde, o personagem do Quem já
+  escolhido, a figura dos passos numa casa) e a IR (`cenaVivaIRFromPensaStory`). ⭐ Nenhum bloco vem
+  colocado: programar é da criança. `pensaStepMethod`/`pensaStepDone(ir, passo, ator)` dizem se o
+  bloco da ação do passo já está num "Quando" do personagem.
+- Subpath `@sistemazero/studio/pensa-cena` (`projects/pensaCenaProject.ts`):
+  `openCenaProjectFromPensaStory(story, {boardId, namespace})` cria e PERSISTE o projeto com o id
+  estável `ideia-<32 hex>` (`pensaIdeaProjectId`, do core) ou acha o que já existe. O palco nunca é
+  sobrescrito depois (mudar o quadro não apaga os blocos; por isso não há "Trocar o palco?").
+- Prop `pensaIdea?: StudioPensaIdea {story, projectId, onBack?}`: com o projeto aberto igual a
+  `projectId`, o `StudioCore` mostra a faixa `studio/IdeaStrip.tsx` (carregada sob demanda, fora do
+  pacote de abertura): o palco e os três passos com o ícone da ação e "Feito", recolhível, com
+  "Voltar ao meu plano" (`onBack`). CSS `.sz-idea-*` em `styles/studio.css`.
+- Testes: `cena-viva/__tests__/pensaStory.test.ts`, `projects/pensaCenaProject.test.ts` e
+  `studio/IdeaStrip.test.tsx`.
+
 ## A arte pronta e os ícones da Cena Viva moram no core (Pensa Faísca, 15/12/2026)
 
 - `cena-viva/art.ts` e `cena-viva/icons.ts` só reexportam `@sistemazero/core/cena-art` e

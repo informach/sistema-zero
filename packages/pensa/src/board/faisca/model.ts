@@ -18,6 +18,7 @@
 import { CENA_READY_ART, cenaReadyArtById } from '@sistemazero/core/cena-art'
 import {
   faiscaAction,
+  faiscaFigureArticle,
   type PensaBoardDocument,
   type PensaBoardNode,
   pensaBoardNode,
@@ -118,7 +119,6 @@ export interface FaiscaFigure {
   svg: string
 }
 
-const FEMININE = new Set(['estrela', 'lampada', 'praia', 'floresta', 'noite', 'lagoa'])
 // A ordem da prancha: os bichos primeiro, depois as coisas.
 const CHAR_ORDER = [
   'sapo',
@@ -139,7 +139,7 @@ function figureOf(id: string): FaiscaFigure | null {
   return {
     id: art.id,
     name: art.label,
-    article: FEMININE.has(art.id) ? 'a' : 'o',
+    article: faiscaFigureArticle(art.id),
     kind: art.kind === 'scene' ? 'place' : 'char',
     svg: art.svg,
   }

@@ -1,4 +1,8 @@
-import type { PensaDestination, PensaNarratableRef } from '@sistemazero/core/pensa'
+import type {
+  PensaDestination,
+  PensaFaiscaStory,
+  PensaNarratableRef,
+} from '@sistemazero/core/pensa'
 import type { ReactNode } from 'react'
 
 export interface PensaTransport {
@@ -72,6 +76,13 @@ export interface PensaHostAdapter {
     studioProjectId: string
     studioAuthoring: 'blocks' | 'code'
   }): void
+  /**
+   * "Fazer no Estúdio" do quadro da Faísca (15/12/2026): o host cria (ou acha) o projeto da Cena
+   * Viva da ideia e navega para ele. A história só leva ids (`readPensaFaiscaStory`), nunca o texto
+   * escrito pela criança. Recusa (lança) quando não consegue: o quadro mostra o recado. Sem o
+   * campo, o botão não aparece.
+   */
+  onOpenStudio?: (input: { story: PensaFaiscaStory; boardId: string }) => Promise<void>
 }
 
 export interface PensaHostChromeMenu {

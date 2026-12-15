@@ -35,9 +35,9 @@ export const dynamic = 'force-dynamic'
 export default async function EstudioPage({
   searchParams,
 }: {
-  searchParams: Promise<{ missao?: string; projeto?: string }>
+  searchParams: Promise<{ missao?: string; projeto?: string; ideia?: string }>
 }) {
-  const { missao, projeto } = await searchParams
+  const { missao, projeto, ideia } = await searchParams
   const readServices = prepareStudioServices()
   const [res, session, gam, unlocksRes] = await Promise.all([
     // ⚠️ Pede refs `estudio-completo,pinta,molda` numa ida SÓ: o gate segue sendo o
@@ -113,6 +113,8 @@ export default async function EstudioPage({
       )}
       taskId={missao ?? null}
       initialProjectId={projeto ?? null}
+      // "Fazer no Estúdio" do Pensa Faísca: o cliente só usa o quadro com o projeto dele.
+      ideaBoardId={ideia ?? null}
       pintaOwned={pintaOwned}
       moldaOwned={moldaOwned}
       // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).

@@ -10,13 +10,20 @@ import { beforeEach, describe, expect, mock, test } from 'bun:test'
 const getSession = mock()
 const checkPensaAccessReadonly = mock()
 const getGamificationReadonly = mock()
+const checkCreativeToolsAccessReadonly = mock()
+const getStudioUnlocksReadonly = mock()
 // A página lê a env (a chave da narração); um segredo de desenvolvimento basta para o parse.
 process.env.JWT_HS256_SECRET ??= 'pensa-page-support-test-secret-0123456789'
 
 mock.module('server-only', () => ({}))
 mock.module('@/server/session', () => ({ getSession }))
 mock.module('../../src/server/session', () => ({ getSession }))
-const membersMock = { checkPensaAccessReadonly, getGamificationReadonly }
+const membersMock = {
+  checkCreativeToolsAccessReadonly,
+  checkPensaAccessReadonly,
+  getGamificationReadonly,
+  getStudioUnlocksReadonly,
+}
 mock.module('@/server/members', () => membersMock)
 mock.module('../../src/server/members', () => membersMock)
 const shellMock = { shell: { auth: { getMyProfileReadonly: async () => null } } }
@@ -35,6 +42,7 @@ async function clientProps() {
       voiceEnabled?: boolean
       aiAllowed?: boolean
       band?: string | null
+      studioIdeas?: boolean
     }
   }
   expect(element.type).toBe(PensaClient)
@@ -45,6 +53,10 @@ beforeEach(() => {
   getSession.mockReset()
   checkPensaAccessReadonly.mockReset()
   getGamificationReadonly.mockReset()
+  checkCreativeToolsAccessReadonly.mockReset()
+  getStudioUnlocksReadonly.mockReset()
+  checkCreativeToolsAccessReadonly.mockResolvedValue({ status: 503, body: null })
+  getStudioUnlocksReadonly.mockResolvedValue({ status: 503, body: null })
   checkPensaAccessReadonly.mockResolvedValue({ status: 200, body: { access: { pensa: true } } })
   getGamificationReadonly.mockResolvedValue({
     status: 200,
@@ -97,5 +109,46 @@ describe('o quadro manual continua disponível com a conversa de IA desligada', 
     const props = await clientProps()
     expect(props.aiAllowed).toBe(false)
     expect(props.band).toBe('faisca')
+  })
+})
+
+describe('"Fazer no Estúdio" do quadro da Faísca', () => {
+  const faiscaComEstudio = () => {
+    getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'student' } })
+    getGamificationReadonly.mockResolvedValue({
+      status: 200,
+      body: { tools: kidsTools(['studio', 'pinta', 'molda', 'pensa'], 'faisca') },
+    })
+    getStudioUnlocksReadonly.mockResolvedValue({
+      status: 200,
+      body: { blocks: ['sz_frame_cv_comecar', 'sz_cv_andar'] },
+    })
+  }
+  test('com o Estúdio comprado e a Cena Viva da Faísca, o botão aparece', async () => {
+    faiscaComEstudio()
+    checkCreativeToolsAccessReadonly.mockResolvedValue({
+      status: 200,
+      body: { access: { 'estudio-completo': true } },
+    })
+    expect((await clientProps()).studioIdeas).toBe(true)
+  })
+  test('sem o Estúdio comprado, sem a leitura ou fora da Faísca, nada de botão', async () => {
+    faiscaComEstudio()
+    checkCreativeToolsAccessReadonly.mockResolvedValue({
+      status: 200,
+      body: { access: { 'estudio-completo': false } },
+    })
+    expect((await clientProps()).studioIdeas).toBe(false)
+    checkCreativeToolsAccessReadonly.mockRejectedValue(new Error('fora do ar'))
+    expect((await clientProps()).studioIdeas).toBe(false)
+    checkCreativeToolsAccessReadonly.mockResolvedValue({
+      status: 200,
+      body: { access: { 'estudio-completo': true } },
+    })
+    getGamificationReadonly.mockResolvedValue({
+      status: 200,
+      body: { tools: kidsTools(['studio', 'pinta', 'molda', 'pensa'], 'construtor') },
+    })
+    expect((await clientProps()).studioIdeas).toBe(false)
   })
 })

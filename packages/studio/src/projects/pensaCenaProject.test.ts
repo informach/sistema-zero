@@ -1,0 +1,76 @@
+import { afterAll, beforeAll, expect, test } from 'bun:test'
+import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
+import { loadProjectById } from '../state/persistence'
+import { getProjectStorageScope } from '../state/projectStorageRuntime'
+import { openCenaProjectFromPensaStory } from './pensaCenaProject'
+
+const originals = ['indexedDB', 'IDBKeyRange'].map(
+  (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
+)
+beforeAll(() => {
+  Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
+  Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
+})
+afterAll(() => {
+  for (const [name, descriptor] of originals) {
+    if (descriptor) Object.defineProperty(globalThis, name, descriptor)
+    else delete (globalThis as Record<string, unknown>)[name]
+  }
+})
+
+const story: PensaFaiscaStory = {
+  titulo: '  O sapo na lagoa  ',
+  quem: 'sapo',
+  onde: 'lagoa',
+  passos: [
+    { lugar: 'primeiro', acao: 'pular', figura: null },
+    { lugar: 'depois', acao: null, figura: null },
+    { lugar: 'final', acao: null, figura: null },
+  ],
+}
+const boardId = '0a1b2c3d-4e5f-4071-8899-aabbccddeeff'
+
+test('Fazer no Estúdio cria o projeto da ideia no perfil e, da segunda vez, abre o mesmo', async () => {
+  const namespace = `pensa-cena-${crypto.randomUUID()}`
+  const first = await openCenaProjectFromPensaStory(story, { boardId, namespace })
+  expect(first).toEqual({ id: 'ideia-0a1b2c3d4e5f40718899aabbccddeeff', created: true })
+  const saved = await loadProjectById(first.id, getProjectStorageScope(namespace))
+  expect(saved?.name).toBe('O sapo na lagoa')
+  expect(
+    ((saved?.installedExtensions ?? []) as Array<{ id: string }>).map((extension) => extension.id),
+  ).toEqual(['cena-viva'])
+  expect((saved?.blocksState as { szCenaViva?: { inicio?: string } })?.szCenaViva?.inicio).toBe(
+    'pronta:lagoa',
+  )
+
+  // A segunda vez não regrava: mudar o quadro depois não apaga os blocos da criança.
+  const again = await openCenaProjectFromPensaStory(
+    { ...story, onde: 'noite' },
+    { boardId, namespace },
+  )
+  expect(again).toEqual({ id: first.id, created: false })
+  const reopened = await loadProjectById(first.id, getProjectStorageScope(namespace))
+  expect((reopened?.blocksState as { szCenaViva?: { inicio?: string } })?.szCenaViva?.inicio).toBe(
+    'pronta:lagoa',
+  )
+
+  // Outro perfil, outro armazenamento.
+  const other = await openCenaProjectFromPensaStory(story, {
+    boardId,
+    namespace: `${namespace}-outro`,
+  })
+  expect(other.created).toBe(true)
+})
+
+test('pedido cancelado não grava nada', async () => {
+  const controller = new AbortController()
+  controller.abort()
+  await expect(
+    openCenaProjectFromPensaStory(story, {
+      boardId,
+      namespace: `pensa-cena-${crypto.randomUUID()}`,
+      signal: controller.signal,
+    }),
+  ).rejects.toThrow()
+})

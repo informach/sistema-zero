@@ -162,6 +162,11 @@ cada um com UM item e um balão. Sem schema novo nem migration: tudo é `PensaBo
 - "Minhas criações" (pôr um desenho do Pinta num lugar) ficou de fora: o lugar ainda não aceita nó
   `image`, e a leitura da biblioteca do Pinta do Estúdio (`use-studio-creation-libraries.ts`) é do
   host do Estúdio, não do Pensa.
+- **Fazer no Estúdio** (botão da barra de cima, só com `adapter.onOpenStudio`): o `PensaBoardApp`
+  grava antes (`flush`), relê a história do documento SALVO (`readPensaFaiscaStory`) e chama
+  `onOpenStudio({story, boardId})`; o host cria o projeto da Cena Viva e navega. Enquanto isso,
+  "Abrindo o Estúdio…"; falha = "Não consegui abrir o Estúdio agora. A sua ideia está guardada.
+  Tente de novo." O nome com artigo da figura ("o sapo") vem de `faiscaFigureArticle` (core).
 - CSS: `.pensa-planner .pz-fx*` no fim de `pensa.css` (uma coluna abaixo de 760px).
 - Testes: `board/faisca/model.test.ts`, `FaiscaBoard.test.tsx`, `FaiscaGallery.test.tsx`,
   `faiscaStarterBoard.test.ts`, o caso da Faísca de `PensaBoardApp.gallery.test.tsx` e o e2e

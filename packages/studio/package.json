@@ -39,6 +39,7 @@
     "./school-wall-runtime": "./src/runtime/schoolWallEnvironment.ts",
     "./project-factory": "./src/core/projectFactory.ts",
     "./pinta-game": "./src/projects/tilemapGame.ts",
+    "./pensa-cena": "./src/projects/pensaCenaProject.ts",
     "./authoring-options": "./src/core/authoringOptions.ts",
     "./free-project-options": "./src/core/freeProjectOptions.ts",
     "./project-migrations": "./src/project-migrations/index.ts",

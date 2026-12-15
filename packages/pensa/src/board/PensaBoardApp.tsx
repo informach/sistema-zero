@@ -11,6 +11,7 @@ import {
   type PensaBoardNode,
   type PensaBoardView,
   pensaBoardNode,
+  readPensaFaiscaStory,
 } from '@sistemazero/core/pensa'
 import {
   CREATOR_GALLERY_HEADER_START,
@@ -157,6 +158,19 @@ function BoardWorkspace({
   )
   const faiscaView = useMemo(() => (faiscaDoc ? faiscaSlots(faiscaDoc) : null), [faiscaDoc])
   const faiscaOn = faiscaView !== null && freeBoard !== (state.board?.id ?? null)
+  // "Fazer no Estúdio": grava o quadro ANTES de sair (o Estúdio relê a ideia do servidor) e só
+  // leva a história lida do que foi gravado. Quadro com algo nos lugares já foi gravado no
+  // formato dos cinco lugares (a conversão em memória grava na primeira mudança).
+  async function openInStudio(
+    open: PensaHostAdapter['onOpenStudio'],
+    boardId: string | undefined,
+  ): Promise<void> {
+    if (!open || !boardId) throw new Error('Sem quadro')
+    const saved = await state.flush()
+    const story = saved ? readPensaFaiscaStory(saved) : null
+    if (!story) throw new Error('O quadro não foi guardado')
+    await open({ story, boardId })
+  }
   const early =
     presentation.band === null ||
     presentation.band === 'faisca' ||
@@ -791,6 +805,9 @@ function BoardWorkspace({
             adapter={adapter}
             onDraftChange={setEditing}
             onOpenFree={() => setFreeBoard(state.board?.id ?? null)}
+            {...(adapter.onOpenStudio && state.board
+              ? { onOpenStudio: () => openInStudio(adapter.onOpenStudio, state.board?.id) }
+              : {})}
           />
         ) : (
           <>

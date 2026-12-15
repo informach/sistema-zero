@@ -1,6 +1,7 @@
 'use client'
 
 import type { AiCreditsView } from '@sistemazero/core/ai-credits'
+import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { useFreeStudioOptions } from '@sistemazero/member-shell/components/studio/use-free-options'
 // O CSS do Estúdio (tokens + @theme que GERA as utilitárias sz-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — um JS-import aqui só
@@ -28,6 +29,11 @@ import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
+import {
+  loadPensaIdeaStory,
+  pensaIdeaBoardPath,
+  pensaIdeaMatchesProject,
+} from '../../lib/pensa-idea'
 import { editorExitPath, linkStudioMission } from '../../lib/pensa-mission-link'
 import {
   clearPensaRestore,
@@ -96,6 +102,7 @@ export function StudioFullClient({
   aiCredits = null,
   taskId = null,
   initialProjectId = null,
+  ideaBoardId = null,
   pintaOwned = false,
   moldaOwned = false,
   narrationEnabled = false,
@@ -143,6 +150,11 @@ export function StudioFullClient({
   taskId?: string | null
   /** Resume an existing item from the creator hub; never creates a replacement. */
   initialProjectId?: string | null
+  /**
+   * O quadro do Pensa Faísca de onde veio o projeto (`?ideia=`, "Fazer no Estúdio"). Só vale com o
+   * `initialProjectId` daquele quadro: o editor mostra a faixa "Minha ideia" relida do quadro.
+   */
+  ideaBoardId?: string | null
   /**
    * Posse do PINTA (a página checa `refs=pinta,estudio-completo` numa ida) —
    * liga o "Trazer do Pinta" na aba "Imagens". Produtos vendidos à parte:
@@ -668,6 +680,32 @@ export function StudioFullClient({
     },
     [precisaPrepararAbertura, preparePensaOpen],
   )
+  // "Fazer no Estúdio" (Pensa Faísca): a faixa "Minha ideia" relê o quadro. Falha na leitura só
+  // deixa o projeto sem a faixa; o jogo abre igual.
+  const ideaProjectId =
+    !taskId && pensaIdeaMatchesProject(ideaBoardId, initialProjectId) ? initialProjectId : null
+  const [ideaStory, setIdeaStory] = useState<PensaFaiscaStory | null>(null)
+  useEffect(() => {
+    if (!ideaProjectId || !ideaBoardId) return
+    const controller = new AbortController()
+    void loadPensaIdeaStory(ideaBoardId, viewerId, controller.signal)
+      .then((story) => {
+        if (!controller.signal.aborted) setIdeaStory(story)
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [ideaProjectId, ideaBoardId, viewerId])
+  const pensaIdea = useMemo(
+    () =>
+      ideaStory && ideaProjectId && ideaBoardId
+        ? {
+            story: ideaStory,
+            projectId: ideaProjectId,
+            onBack: () => window.location.assign(pensaIdeaBoardPath(ideaBoardId)),
+          }
+        : undefined,
+    [ideaStory, ideaProjectId, ideaBoardId],
+  )
   const backToList = useCallback(() => {
     setView({ name: 'list' })
     // De volta à lista: uma descida de novo (single-flight, barata — a lista da nuvem e a
@@ -942,6 +980,7 @@ export function StudioFullClient({
                   recordedSpeechAllowed={recordedSpeechAllowed}
                   professional={proAvailable && tier.canPromoteToPro}
                   taskSession={taskSession}
+                  {...(pensaIdea && view.projectId === pensaIdea.projectId ? { pensaIdea } : {})}
                   pintaLibrary={pintaLibrary}
                   moldaLibrary={moldaLibrary}
                   teamLibrary={teamLibrary}

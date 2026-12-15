@@ -2877,3 +2877,111 @@
     box-shadow: none;
   }
 }
+
+/* A faixa "Minha ideia" do Pensa Faísca (15/12/2026, `studio/IdeaStrip.tsx`): a casca é a do
+   painel da missão (`tool-chrome.css`); aqui só o palco e os cartões dos passos. As cores das
+   gavetas são as dos blocos da Cena Viva (`FAISCA_DRAWERS` do core). */
+@layer components {
+  .sz-idea-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .sz-idea-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.625rem;
+    border-radius: 1rem;
+    background: var(--sz-tool-surface-2, var(--color-sz-panel-soft));
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+  .sz-idea-figure img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .sz-idea-figure__empty {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 2px dashed var(--sz-tool-line, var(--color-sz-border));
+    border-radius: 0.875rem;
+    color: var(--sz-tool-muted, var(--color-sz-fg-soft));
+    font-size: 1.5rem;
+  }
+  .sz-idea-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-idea-step {
+    --sz-idea-cor: var(--sz-tool-line, var(--color-sz-border));
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--sz-tool-line, var(--color-sz-border));
+    border-left: 6px solid var(--sz-idea-cor);
+    border-radius: 1rem;
+    background: var(--sz-tool-surface, var(--color-sz-panel));
+  }
+  .sz-idea-step[data-colour="mover"] {
+    --sz-idea-cor: #2f6fe0;
+  }
+  .sz-idea-step[data-colour="jeito"] {
+    --sz-idea-cor: #7b4fd6;
+  }
+  .sz-idea-step[data-colour="som"] {
+    --sz-idea-cor: #c93d78;
+  }
+  .sz-idea-step[data-colour="cena"] {
+    --sz-idea-cor: #15935a;
+  }
+  .sz-idea-step[data-done="true"] {
+    background: var(--sz-tool-sig-ok-tint, color-mix(in oklab, #15935a 14%, white));
+  }
+  .sz-idea-step__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: var(--sz-idea-cor);
+  }
+  .sz-idea-step__icon img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .sz-idea-step__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sz-idea-step__title {
+    font-family: var(--sz-tool-font-display, inherit);
+    font-weight: 800;
+  }
+  .sz-idea-step__done {
+    flex: none;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: #15935a;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .sz-idea-hint {
+    margin: 0;
+    color: var(--sz-tool-muted, var(--color-sz-fg-soft));
+  }
+}

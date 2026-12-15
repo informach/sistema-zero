@@ -20,6 +20,18 @@ export type StudioLocale = Locale
 
 export type StudioTaskSession = import('@sistemazero/ui/pensa-mission-session').PensaMissionSession
 
+/**
+ * A ideia do Pensa Faísca aberta no Estúdio (15/12/2026): a faixa "Minha ideia" ao lado dos
+ * blocos, no lugar da missão. Só aparece com o projeto `projectId` aberto.
+ */
+export interface StudioPensaIdea {
+  story: import('@sistemazero/core/pensa/faisca').PensaFaiscaStory
+  /** O projeto da ideia (`ideia-<32 hex>`). */
+  projectId: string
+  /** "Voltar ao meu plano". */
+  onBack?: () => void
+}
+
 /** Acesso imperativo à instância (prop `ref` do Studio — React 19). */
 export interface StudioHandle {
   /** Snapshot atual do projeto (síncrono). */
@@ -350,6 +362,8 @@ export type StudioCoreProps = StudioCommonProps &
     tutor?: StudioTutorConfig
     /** Interno: somente StudioEditor encaminha este contrato. */
     taskSession?: StudioTaskSession
+    /** Interno: somente StudioEditor encaminha este contrato. */
+    pensaIdea?: StudioPensaIdea
   }
 
 /**
@@ -363,6 +377,8 @@ export type StudioEditorProps = StudioCommonProps &
     tutor?: StudioTutorConfig
     /** Cartão de Criação restaurado pelo host via `?missao=`. */
     taskSession?: StudioTaskSession
+    /** A ideia do Pensa Faísca (`?ideia=`): a faixa "Minha ideia". A missão tem prioridade. */
+    pensaIdea?: StudioPensaIdea
   }
 
 /**

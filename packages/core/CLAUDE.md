@@ -19,6 +19,10 @@
 - `readPensaFaiscaStory(doc)`: a ideia de um quadro de cinco lugares só com ids (`quem`, `onde`, os
   três passos com `acao`/`figura`) e o título. Nunca leva o balão escrito pela criança. Quadro sem
   os cinco lugares = `null`. Teste: `src/pensa/faisca.test.ts`.
+- Subpath próprio `@sistemazero/core/pensa/faisca` (sem zod: o host e o Estúdio leem no navegador).
+  `faiscaFigureArticle` (o artigo da figura, "o sapo", "a lagoa") e `pensaIdeaProjectId(boardId)`:
+  o id do projeto do Estúdio de uma ideia, `ideia-<32 hex>` (o uuid do quadro sem hífens; quadro
+  inválido lança). ⚠️ `pensa-<32 hex>` é do jogo das missões do Pensa: os dois nunca se cruzam.
 
 ## Classificação completa de dificuldade e BNCC (09/12/2026)
 

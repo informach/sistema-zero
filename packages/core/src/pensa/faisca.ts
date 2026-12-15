@@ -133,6 +133,23 @@ export function faiscaAction(id: string | null): FaiscaAction | null {
   return id ? (ACTION_BY_ID.get(id) ?? null) : null
 }
 
+/** As figuras prontas que pedem "a" ("a lagoa", "a estrela"); as outras pedem "o". */
+const FEMININE_FIGURES = new Set(['estrela', 'lampada', 'praia', 'floresta', 'noite', 'lagoa'])
+export function faiscaFigureArticle(id: string): 'o' | 'a' {
+  return FEMININE_FIGURES.has(id) ? 'a' : 'o'
+}
+
+/**
+ * O id do projeto da ideia no Estúdio: estável por quadro, para "Fazer no Estúdio" abrir o MESMO
+ * projeto da segunda vez. `ideia-` (e não `pensa-`): `pensa-<32 hex>` é o jogo de um plano de
+ * missões, que o host trata de outro jeito (galeria própria, equipe, checkpoints).
+ */
+export function pensaIdeaProjectId(boardId: string): string {
+  const hex = boardId.replace(/-/g, '').toLowerCase()
+  if (!/^[0-9a-f]{32}$/.test(hex)) throw new Error('Quadro do Pensa inválido')
+  return `ideia-${hex}`
+}
+
 // ── A história da ponte ──────────────────────────────────────────────────────────────────────
 
 export const PENSA_FAISCA_STEPS = ['primeiro', 'depois', 'final'] as const

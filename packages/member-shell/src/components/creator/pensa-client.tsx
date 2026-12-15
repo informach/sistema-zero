@@ -1,6 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { PrivateZappyVoice } from '@sistemazero/member-shell/components/private-zappy-voice'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
@@ -12,6 +13,8 @@ import {
 } from '@sistemazero/ui/creator-presentation'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
+import { pensaIdeaStudioPath } from '../../lib/pensa-idea'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
@@ -34,6 +37,7 @@ export function PensaClient({
   aiAllowed = false,
   initialBoardId = null,
   initialPlanner = false,
+  studioIdeas = false,
 }: {
   audience?: 'kids' | 'adult'
   initialProjectId?: string | null
@@ -48,6 +52,11 @@ export function PensaClient({
   aiAllowed?: boolean
   initialBoardId?: string | null
   initialPlanner?: boolean
+  /**
+   * "Fazer no Estúdio" no quadro da Faísca: a página decide no servidor (Estúdio comprado, na faixa,
+   * com a Cena Viva liberada). Sem isso, o botão não aparece.
+   */
+  studioIdeas?: boolean
 }) {
   const { presentation, controls: presentationControls } = useCreatorPresentationState({
     viewerId: viewerId ?? null,
@@ -165,6 +174,25 @@ export function PensaClient({
           : undefined,
       onOpenMission: (mission) =>
         navigatePensaMission(pensaMissionPath(mission), (path) => router.push(path)),
+      ...(studioIdeas && audience === 'kids' && !supportReadOnly
+        ? {
+            onOpenStudio: async ({
+              story,
+              boardId,
+            }: {
+              story: PensaFaiscaStory
+              boardId: string
+            }) => {
+              const studio = await import('@sistemazero/studio/pensa-cena')
+              const { id } = await studio.openCenaProjectFromPensaStory(story, {
+                boardId,
+                namespace: creatorStorageNamespace(viewerId ?? null, audience),
+              })
+              if (id !== studio.pensaIdeaProjectId(boardId)) throw new Error('Projeto inesperado')
+              navigatePensaMission(pensaIdeaStudioPath(boardId), (path) => router.push(path))
+            },
+          }
+        : {}),
       onOpenGame: (game) =>
         navigatePensaMission(
           game.studioAuthoring === 'code'
@@ -182,6 +210,7 @@ export function PensaClient({
       audience,
       supportReadOnly,
       aiAllowed,
+      studioIdeas,
     ],
   )
   return (

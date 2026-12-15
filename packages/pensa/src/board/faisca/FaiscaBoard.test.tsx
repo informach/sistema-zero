@@ -10,7 +10,7 @@ import { useState } from 'react'
 import type { PensaHostAdapter } from '../../core/types'
 import { PensaBoardApp } from '../PensaBoardApp'
 import { FaiscaBoard } from './FaiscaBoard'
-import { faiscaEmptyBoard, faiscaSlots } from './model'
+import { faiscaEmptyBoard, faiscaSlots, setFaiscaItem } from './model'
 
 afterEach(cleanup)
 
@@ -318,5 +318,82 @@ describe('no PensaBoardApp', () => {
       expect(screen.queryByRole('region', { name: 'Ferramentas do quadro' }) !== null).toBe(true),
     )
     expect(screen.queryByRole('region', { name: 'Quem?' })).toBeNull()
+  })
+
+  test('"Fazer no Estúdio" leva só os ids da história gravada; a falha avisa', async () => {
+    const id = '00000000-0000-4000-8000-000000000010'
+    let document = faiscaEmptyBoard()
+    for (const [slot, input] of [
+      ['quem', { figure: 'sapo' }],
+      ['primeiro', { action: 'pular', caption: 'Meu sapo pula no quintal da vovó' }],
+    ] as const) {
+      const view = faiscaSlots(document)
+      if (!view) throw new Error('quadro fora dos lugares')
+      document = setFaiscaItem(document, view, slot, input).doc
+    }
+    const opened: unknown[] = []
+    let fail = true
+    const host = adapter()
+    host.onOpenStudio = async (input) => {
+      opened.push(input)
+      if (fail) throw new Error('offline')
+    }
+    host.transport = {
+      async request<T>(path: string): Promise<T> {
+        if (path === '/boards')
+          return [{ id, title: 'O sapo', revision: 1, updatedAt: '2026-12-10T10:00:00.000Z' }] as T
+        if (path === `/boards/${id}`)
+          return { id, revision: 1, updatedAt: '2026-12-10T10:00:00.000Z', document } as T
+        throw Error('offline')
+      },
+    }
+    render(
+      <PensaBoardApp
+        adapter={host}
+        presentation={creatorPedagogicalPresentation('pensa', 'faisca')}
+        aiAllowed={false}
+      />,
+    )
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Abrir quadro O sapo' }) !== null).toBe(true),
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir quadro O sapo' }))
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Fazer no Estúdio' }) !== null).toBe(true),
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
+    await waitFor(() => expect(screen.queryByRole('alert') !== null).toBe(true))
+    expect(screen.getByRole('alert').textContent).toContain('Não consegui abrir o Estúdio agora')
+    expect(opened).toEqual([
+      {
+        boardId: id,
+        story: {
+          titulo: document.title,
+          quem: 'sapo',
+          onde: null,
+          passos: [
+            { lugar: 'primeiro', acao: 'pular', figura: null },
+            { lugar: 'depois', acao: null, figura: null },
+            { lugar: 'final', acao: null, figura: null },
+          ],
+        },
+      },
+    ])
+    expect(JSON.stringify(opened)).not.toContain('vovó')
+
+    fail = false
+    fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
+    await waitFor(() => expect(opened.length).toBe(2))
+    await waitFor(() => expect(screen.queryByRole('alert') === null).toBe(true))
+  })
+
+  test('sem o host que sabe abrir o Estúdio, o botão não aparece', async () => {
+    setup('faisca')
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Nova ideia' }) !== null).toBe(true),
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Nova ideia' }))
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'Quem?' }) !== null).toBe(true))
+    expect(screen.queryByRole('button', { name: 'Fazer no Estúdio' })).toBeNull()
   })
 })

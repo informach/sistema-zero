@@ -4,7 +4,16 @@ import {
 } from '@sistemazero/ui/creator-presentation'
 import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
 import type { JSX } from 'react'
-import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { flushSync } from 'react-dom'
 import { type IDEMode, modesForKind } from '#core'
 import { ErrorBoundary } from '#ui'
@@ -62,6 +71,13 @@ import { StudioRecordedSpeechProvider } from './recorded-speech'
 import { StudioRuntimeEnvironmentProvider } from './runtime-environment'
 import { StudioShareDisabledProvider, StudioShareProvider } from './share'
 import { TaskGuidePanel } from './TaskGuidePanel'
+
+// A faixa "Minha ideia" do Pensa Faísca só chega com `?ideia=`: a arte pronta e o catálogo da
+// Cena Viva que ela lê não entram no pacote de quem abre o Estúdio sem ela.
+const IdeaStrip = lazy(() =>
+  import('./IdeaStrip').then((module) => ({ default: module.IdeaStrip })),
+)
+
 import { withSaveBeforeTaskActions } from './taskSessionSave'
 import { StudioTeamLibraryProvider } from './team-library'
 import { StudioThemeProvider } from './theme'
@@ -166,6 +182,7 @@ function StudioCoreBody({
   allowLevelReveal,
   tutor,
   taskSession,
+  pensaIdea,
   share,
   shareDisabledReason,
   onCloudSync,
@@ -434,6 +451,10 @@ function StudioCoreBody({
   const hydrateProject = useProjectStore((s) => s.hydrateProject)
   const unloadProject = useProjectStore((s) => s.unloadProject)
   const isDirty = useProjectStore((s) => s.isDirty)
+  // A faixa "Minha ideia" só acompanha o projeto da ideia (abrir outro projeto a esconde).
+  const ideaOpen = useProjectStore((s) =>
+    Boolean(pensaIdea && s.project?.id === pensaIdea.projectId),
+  )
   const hasProject = useProjectStore((s) => Boolean(s.project))
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
   const loadSettings = useSettingsStore((s) => s.load)
@@ -826,6 +847,10 @@ function StudioCoreBody({
                                                       panel={
                                                         sessaoDoGuia ? (
                                                           <TaskGuidePanel session={sessaoDoGuia} />
+                                                        ) : pensaIdea && ideaOpen ? (
+                                                          <Suspense fallback={null}>
+                                                            <IdeaStrip idea={pensaIdea} />
+                                                          </Suspense>
                                                         ) : null
                                                       }
                                                     >
