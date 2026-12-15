@@ -62,3 +62,20 @@ test('revogação e indisponibilidade são preservadas; somente lista medida vaz
   expect((await down.route.GET()).status).toBe(503)
   expect(down.calls).toHaveLength(0)
 })
+
+test('pendência explícita cobre só o irmão ausente, sem aceitar repetições ou perfis alheios', async () => {
+  const directory = { profiles: [{ id }, { id: other }] }
+  const mixed = { children: [view], pendingProfileIds: [other] }
+  const result = await fixture(mixed, 200, directory).route.GET()
+  expect(result.status).toBe(200)
+  expect(await result.json()).toEqual(mixed)
+  for (const pendingProfileIds of [
+    [],
+    [id],
+    [other, other],
+    ['33333333-3333-4333-8333-333333333333'],
+  ]) {
+    const bad = await fixture({ children: [view], pendingProfileIds }, 200, directory).route.GET()
+    expect(bad.status).toBe(503)
+  }
+})

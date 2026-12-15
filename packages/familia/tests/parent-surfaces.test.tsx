@@ -143,6 +143,14 @@ describe('o progresso de uma criança', () => {
     }
   })
 
+  test('só o perfil pendente do lote recebe o aviso de preparação', () => {
+    const stats: ChildrenStats = { state: 'ready', children: [child], pendingProfileIds: ['outra'] }
+    const view = render(<ChildProgress profileId="outra" stats={stats} />)
+    expect(screen.getByText(/O acompanhamento está em preparação/)).toBeTruthy()
+    view.rerender(<ChildProgress profileId={profileId} stats={stats} />)
+    expect(screen.queryByText(/O acompanhamento está em preparação/)).toBeNull()
+  })
+
   test('falha da consulta oferece tentar de novo; criança sem dados ganha um recado', () => {
     const failed = render(<ChildProgress profileId={profileId} stats={{ state: 'failed' }} />)
     expect(
