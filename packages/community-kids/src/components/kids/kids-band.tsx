@@ -36,9 +36,15 @@ export function KidsBand({
   children,
   className,
   innerClassName,
+  larga = false,
 }: {
   tone: BandTone
   children: ReactNode
+  /**
+   * Régua mais larga (85rem) para a tela que é feita de figuras grandes e precisa da largura (o
+   * Início da Faísca, 15/12/2026). As outras páginas ficam na régua das telas-modelo.
+   */
+  larga?: boolean
   /** Só para o fundo da faixa (decoração, `overflow`). */
   className?: string
   /** Para o container interno (espaçamento vertical da parte). */
@@ -62,7 +68,8 @@ export function KidsBand({
         className={cn(
           // 48px de respiro vertical: o chip do cabeçalho e o primeiro cartão das faixas
           // ficam a essa distância do topo nas telas-modelo (medido).
-          'mx-auto w-full max-w-[73.25rem] px-5 py-10 md:px-10 md:py-12 lg:px-16',
+          'mx-auto w-full px-5 py-10 md:px-10 md:py-12 lg:px-16',
+          larga ? 'max-w-[85rem]' : 'max-w-[73.25rem]',
           innerClassName,
         )}
       >

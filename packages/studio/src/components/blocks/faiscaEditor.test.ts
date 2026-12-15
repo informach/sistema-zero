@@ -12,6 +12,7 @@ import {
 } from '../../blockly/snapFeedback'
 import { cenaVivaBlocks } from '../../official-extensions/cena-viva/blocks'
 import { cenaDrawerCss } from '../../official-extensions/cena-viva/faisca'
+import { CENA_VENDO_CLASS } from '../../official-extensions/cena-viva/stageWorkspace'
 import {
   CENA_LIT_CLASS,
   CENA_STARTER_HAT,
@@ -184,6 +185,12 @@ describe('o encaixe da Faísca (L3, A3)', () => {
     )
     expect(css).toContain(
       '@media (prefers-reduced-motion:no-preference){[data-sz-faisca] .blocklyBlockDragSurface{transition',
+    )
+  })
+
+  test('F7: com os programas de um personagem em destaque, os outros esmaecem', () => {
+    expect(cenaDrawerCss()).toContain(
+      `.injectionDiv.${CENA_VENDO_CLASS} .blocklyBlockCanvas>.blocklyDraggable:not(.sz-cv-ver){opacity:.4}`,
     )
   })
 })

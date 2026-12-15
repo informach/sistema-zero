@@ -27,6 +27,7 @@ import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { AprenderLista } from '../../src/components/kids/faixa/aprender-faixa'
+import { FamilyWatchNotice } from '../../src/components/kids/family-watch-notice'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
@@ -469,6 +470,17 @@ function Fixture() {
                         pintaAvailable
                         model={model}
                         creations={sources.creations.flatMap((read) => read.items)}
+                        novidade={{
+                          courseId: 'id-farol',
+                          courseSlug: 'farol',
+                          title: 'A Chave do Farol',
+                          subtitle: null,
+                          coverImageUrl: null,
+                          access: { accessType: 'course', expiresAt: null },
+                          progress: { completedLessons: 0, totalLessons: 12, percent: 0 },
+                          continueLessonId: null,
+                        }}
+                        avisoFamilia={<FamilyWatchNotice variante="faisca" />}
                       />
                     ) : (
                       <>

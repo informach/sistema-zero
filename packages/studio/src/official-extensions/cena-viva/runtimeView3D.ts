@@ -426,8 +426,8 @@ export const cenaView3DSource = `
     if (aim) {
       var mid = cellCenter(aim.col, aim.row), busy = occupant(aim.col, aim.row, P.actors[P.drag.quem]);
       V.alvo.position.set(mid.x, 0.012, mid.z);
-      V.alvo.material.color.setHex(busy ? 0xdc2626 : 0xffffff);
-      V.alvo.material.opacity = busy ? 0.35 : 0.45;
+      V.alvo.material.color.setHex(busy ? 0xdc2626 : 0x22c55e);
+      V.alvo.material.opacity = busy ? 0.35 : 0.5;
     }
     var used = 0;
     P.order.forEach(function (name) {

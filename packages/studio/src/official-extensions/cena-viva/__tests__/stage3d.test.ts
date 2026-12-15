@@ -153,7 +153,8 @@ describe('mesa 3D da Cena Viva', () => {
     expect(spot?.position.x).toBeCloseTo(center(3, 1).x, 5)
     expect(spot?.position.z).toBeCloseTo(center(3, 1).z, 5)
     const material = spot?.material as REAL_THREE.MeshBasicMaterial
-    expect(material.color.getHex()).toBe(0xffffff)
+    // Casa livre em verde (o canvas: "a casa de destino acende em verde").
+    expect(material.color.getHex()).toBe(0x22c55e)
     // O gato arrastado fica 15% maior.
     const roots = new Set<REAL_THREE.Object3D>()
     scene.traverse((o) => {

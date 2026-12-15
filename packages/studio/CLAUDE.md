@@ -33,8 +33,8 @@
 - **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
   não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
 - Catraca do motor (`cena-viva/__tests__/runtime.test.ts`): 66.947 antes da proposta, 65.550
-  depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**; teto de 67.800 para **69.250**
-  (+1,5%, decisão dela: "subir com medição").
+  depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**, 68.461 com a conferência do canvas (casa de origem
+  tracejada); teto de 67.800 para **69.250** (+1,5%, decisão dela: "subir com medição").
 - **O guia da Faísca** (L4, F6): `CENA_VIVA_FAISCA_HINT` (`window.__szCenaVivaJeito = "faisca"`,
   `stageHint.ts`) entra na prévia com `features.faisca` num projeto da Cena Viva (o Explorador
   tem a dele; o player e o site exportado, nenhuma). O motor grava as linhas (`TRACE`) e o palco
@@ -47,11 +47,12 @@
   conjunto que cresce e esconde as sobras), porque o branco sozinho sumia na areia.
 - **Trocar o escolhido** (F7, Faísca e Explorador): `applyCenaStageRequestToWorkspace` devolve se
   o palco mudou; com `escolhido` mudado, `showCenaActorBlocks(…, {onlyHats: true})` rola até os
-  "Quando" do personagem (`cenaActorHats`, campo `QUEM` do chapéu) e os destaca por 2 s.
+  "Quando" do personagem (`cenaActorHats`, campo `QUEM` do chapéu) e os destaca por 2 s; no mesmo
+  instante os outros programas esmaecem (`sz-cv-vendo` na injeção, só o último pedido a tira).
 - **Festa** (A7, no palco do jogo, também no player): a estrela ganha voa do meio do palco ao
   placar, que pula (`flyStar`, só quando o número SOBE); o fim (`fim`) mostra a estrela grande
   (`data-sz-cena-festa`, até 30% do palco, some em 2,2 s); arrastando na vista 2D, a casa de
-  destino acende (vermelha se ocupada) e o personagem cresce 15%; na mesa 3D também (`V.alvo`, um
+  destino acende em verde (vermelha se ocupada) e a de onde saiu fica tracejada, e o personagem cresce 15%; na mesa 3D também (`V.alvo` verde, um
   quadrado no chão da casa sob o dedo, nada fora da mesa; o anel do escolhido some enquanto
   arrasta). Prova com o three de verdade e só a GPU trocada: `__tests__/stage3d.test.ts` (o falso
   renderer atualiza as matrizes, como o de verdade, senão o raio do toque erra). Movimento pelo

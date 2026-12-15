@@ -215,6 +215,7 @@ export function cenaDrawerCss(): string {
     // "Ver os blocos" (L2, cartão do escolhido): os programas do personagem brilham por 2 s.
     `:is(${scope},${ex}) .sz-cv-ver>.blocklyPath{stroke:#ffc02e!important;stroke-width:5px!important}`,
     `:is(${scope},${ex}) .sz-cv-ver{filter:drop-shadow(0 0 8px rgb(255 192 46 / 0.95))}`,
+    `:is(${scope},${ex}) .injectionDiv.sz-cv-vendo .blocklyBlockCanvas>.blocklyDraggable:not(.sz-cv-ver){opacity:.4}`,
     perDrawer,
   ].join('\n')
 }
