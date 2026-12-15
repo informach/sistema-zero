@@ -94,6 +94,7 @@ export function ActivityInteractiveWorkspace({
   const queued = useRef<ActivityInteractionState | null>(null)
   /** O próprio jogo conferindo: o jogo segue na mão da criança, sem apagar. */
   const [checking, setChecking] = useState(false)
+  const [retryGame, setRetryGame] = useState(false)
   const disabled = readOnly || busy || conflict
   const delayedFeedback = feedbackMode === 'after_finish'
   const recordingExplanation = interaction.kind === 'justification'
@@ -175,6 +176,7 @@ export function ActivityInteractiveWorkspace({
     const key = JSON.stringify(input)
     if (pending.current?.key !== key) pending.current = { key, operationId: crypto.randomUUID() }
     inFlight.current = true
+    setRetryGame(false)
     if (played) setChecking(true)
     onBusy(true)
     setError(null)
@@ -198,6 +200,10 @@ export function ActivityInteractiveWorkspace({
       onDirty(!stillThere)
       onView(next)
     } catch (failure) {
+      // Tocar a mesma alternativa não muda a resposta. A repetição explícita usa
+      // o operationId pendente se a partida e a jogada continuarem iguais.
+      if (played && (!(failure instanceof ActivityRequestError) || failure.status >= 500))
+        setRetryGame(true)
       if (failure instanceof ActivityRequestError && failure.status === 409) {
         setConflict(true)
         setDirty(true)
@@ -313,6 +319,7 @@ export function ActivityInteractiveWorkspace({
             markDirty()
           }}
           onReset={() => {
+            setRetryGame(false)
             setState(createActivityInteractionState(interaction))
             markDirty()
           }}
@@ -325,6 +332,15 @@ export function ActivityInteractiveWorkspace({
           }}
         />
         {problems}
+        {retryGame && !readOnly && !conflict && hasResponse ? (
+          <Button
+            className="min-h-14 self-center rounded-full px-6 text-lg"
+            disabled={busy}
+            onClick={() => void record('submit', state)}
+          >
+            Tentar de novo
+          </Button>
+        ) : null}
       </div>
     )
 
