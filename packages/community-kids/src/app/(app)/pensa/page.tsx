@@ -1,6 +1,10 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { aiChatAllowed } from '@sistemazero/member-shell/lib/ai-chat-controls'
-import { hasTool, learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
+import {
+  hasTool,
+  learnerTools,
+  learnerToolsForSession,
+} from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { KidsLockedPensa } from '@/components/kids/kids-locked-pensa'
 import { KidsPensaUnavailable } from '@/components/kids/kids-pensa-unavailable'
@@ -55,12 +59,15 @@ export default async function PensaPage({
   // de suporte, fala ligada no servidor, escolha dos pais relida no PRÓPRIO perfil). Decisão dela:
   // sem interruptor à parte para o texto que vai ao Zappy — é a dúvida da criança sobre o jogo
   // ("meu personagem não pulou"), o mesmo tipo de texto que ela já escreve à mão.
-  const profile =
+  const [profile, studioIdeas] = await Promise.all([
     session?.kids?.kind === 'student' && !session.act && isVoiceInputConfigured()
-      ? await shell.auth.getMyProfileReadonly().catch(() => null)
-      : null
+      ? shell.auth.getMyProfileReadonly().catch(() => null)
+      : null,
+    session?.id && !isReadonlyImpersonation(session) && learnerToolsForSession(gam.body, session)
+      ? pensaStudioIdeasAccess(tools)
+      : null,
+  ])
   const perfilDaFala = profile?.status === 200 ? profile.body?.profile : null
-  const studioIdeas = await pensaStudioIdeasAvailable(tools)
   return (
     <PensaClient
       key={session?.id}
@@ -74,7 +81,8 @@ export default async function PensaPage({
       initialProjectId={plano ?? null}
       initialHelpMissionId={ajuda ?? null}
       supportReadOnly={isReadonlyImpersonation(session)}
-      studioIdeas={studioIdeas}
+      studioIdeas={studioIdeas !== null}
+      studioCreationSource={studioIdeas?.creationSource}
     />
   )
 }
@@ -84,15 +92,16 @@ export default async function PensaPage({
  * porta do `/estudio`) com a Cena Viva no jeito da Faísca. Qualquer falha esconde o botão, nunca
  * trava o Pensa.
  */
-async function pensaStudioIdeasAvailable(
-  tools: NonNullable<ReturnType<typeof learnerTools>>,
-): Promise<boolean> {
-  if (!hasTool(tools, 'studio')) return false
+async function pensaStudioIdeasAccess(tools: NonNullable<ReturnType<typeof learnerTools>>) {
+  if (tools.band !== 'faisca' || !hasTool(tools, 'studio')) return null
   const [access, unlocks] = await Promise.all([
     checkCreativeToolsAccessReadonly().catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
   ])
-  if (access?.status !== 200 || access.body?.access?.['estudio-completo'] !== true) return false
+  if (access?.status !== 200 || access.body?.access?.['estudio-completo'] !== true) return null
+  // Durante a migração, a ausência no armazenamento antigo não prova que o jogo é novo.
+  if (access.body.creationSource === 'migrating') return null
   const gate = studioGate(tools, unlocks)
-  return gate.kind === 'open' && gate.tier.cenaViva === 'faisca'
+  if (gate.kind !== 'open' || gate.tier.cenaViva !== 'faisca') return null
+  return { creationSource: access.body.creationSource }
 }

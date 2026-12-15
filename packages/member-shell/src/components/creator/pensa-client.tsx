@@ -38,6 +38,7 @@ export function PensaClient({
   initialBoardId = null,
   initialPlanner = false,
   studioIdeas = false,
+  studioCreationSource,
 }: {
   audience?: 'kids' | 'adult'
   initialProjectId?: string | null
@@ -57,6 +58,7 @@ export function PensaClient({
    * com a Cena Viva liberada). Sem isso, o botão não aparece.
    */
   studioIdeas?: boolean
+  studioCreationSource?: 'canonical_subject'
 }) {
   const { presentation, controls: presentationControls } = useCreatorPresentationState({
     viewerId: viewerId ?? null,
@@ -174,7 +176,7 @@ export function PensaClient({
           : undefined,
       onOpenMission: (mission) =>
         navigatePensaMission(pensaMissionPath(mission), (path) => router.push(path)),
-      ...(studioIdeas && audience === 'kids' && !supportReadOnly
+      ...(studioIdeas && viewerId && audience === 'kids' && !supportReadOnly
         ? {
             onOpenStudio: async ({
               story,
@@ -186,7 +188,24 @@ export function PensaClient({
               const studio = await import('@sistemazero/studio/pensa-cena')
               const { id } = await studio.openCenaProjectFromPensaStory(story, {
                 boardId,
-                namespace: creatorStorageNamespace(viewerId ?? null, audience),
+                namespace: creatorStorageNamespace(viewerId, audience),
+                async existsInCloud(projectId) {
+                  const { createStudioCloudTransport } = await import(
+                    '../../lib/studio-cloud-transport'
+                  )
+                  const cloud = createStudioCloudTransport({
+                    viewerId,
+                    source: studioCreationSource === 'canonical_subject' ? 'canonical' : 'legacy',
+                  })
+                  try {
+                    if (!cloud.supported) throw new Error('Não foi possível conferir a conta')
+                    return (
+                      (await cloud.peek(projectId, { signal: AbortSignal.timeout(12000) })) !== null
+                    )
+                  } finally {
+                    cloud.dispose()
+                  }
+                },
               })
               if (id !== studio.pensaIdeaProjectId(boardId)) throw new Error('Projeto inesperado')
               navigatePensaMission(pensaIdeaStudioPath(boardId), (path) => router.push(path))
@@ -211,6 +230,7 @@ export function PensaClient({
       supportReadOnly,
       aiAllowed,
       studioIdeas,
+      studioCreationSource,
     ],
   )
   return (

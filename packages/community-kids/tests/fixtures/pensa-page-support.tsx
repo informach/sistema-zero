@@ -43,6 +43,7 @@ async function clientProps() {
       aiAllowed?: boolean
       band?: string | null
       studioIdeas?: boolean
+      studioCreationSource?: string
     }
   }
   expect(element.type).toBe(PensaClient)
@@ -132,6 +133,19 @@ describe('"Fazer no Estúdio" do quadro da Faísca', () => {
     })
     expect((await clientProps()).studioIdeas).toBe(true)
   })
+  test('usa a fonte do Estúdio para conferir o jogo existente em outro aparelho', async () => {
+    faiscaComEstudio()
+    checkCreativeToolsAccessReadonly.mockResolvedValue({
+      status: 200,
+      body: { access: { 'estudio-completo': true }, creationSource: 'canonical_subject' },
+    })
+    expect((await clientProps()).studioCreationSource).toBe('canonical_subject')
+    checkCreativeToolsAccessReadonly.mockResolvedValue({
+      status: 200,
+      body: { access: { 'estudio-completo': true }, creationSource: 'migrating' },
+    })
+    expect((await clientProps()).studioIdeas).toBe(false)
+  })
   test('sem o Estúdio comprado, sem a leitura ou fora da Faísca, nada de botão', async () => {
     faiscaComEstudio()
     checkCreativeToolsAccessReadonly.mockResolvedValue({
@@ -151,4 +165,21 @@ describe('"Fazer no Estúdio" do quadro da Faísca', () => {
     })
     expect((await clientProps()).studioIdeas).toBe(false)
   })
+})
+
+test('outras faixas e suporte só leitura não fazem as duas consultas exclusivas da Faísca', async () => {
+  getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'student' } })
+  expect((await clientProps()).studioIdeas).toBe(false)
+  getSession.mockResolvedValue({
+    id: 'perfil-1',
+    kids: { kind: 'student' },
+    act: { sub: 'equipe-1', mode: 'readonly' },
+  })
+  getGamificationReadonly.mockResolvedValue({
+    status: 200,
+    body: { tools: kidsTools(['studio', 'pensa'], 'faisca') },
+  })
+  expect((await clientProps()).studioIdeas).toBe(false)
+  expect(checkCreativeToolsAccessReadonly).not.toHaveBeenCalled()
+  expect(getStudioUnlocksReadonly).not.toHaveBeenCalled()
 })

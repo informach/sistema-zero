@@ -1,5 +1,5 @@
 import { CENA_STAGE_DATA_KEY } from './areas'
-import { CENA_BLOCKS, cenaBlockType, cenaFieldParts } from './catalog'
+import { CENA_HAT_TYPES, isCenaActorField } from './catalog'
 import { type CenaStageData, normalizeCenaStageData } from './stage'
 
 /**
@@ -15,14 +15,7 @@ export function cenaStageOf(blocksState: unknown): CenaStageData | null {
   return raw && typeof raw === 'object' ? normalizeCenaStageData(raw) : null
 }
 
-const HAT_TYPES = new Set(CENA_BLOCKS.filter((entry) => entry.hat).map(cenaBlockType))
-const ACTOR_FIELDS = new Set(
-  CENA_BLOCKS.flatMap((entry) =>
-    cenaFieldParts(entry)
-      .filter((part) => part.kind === 'actor')
-      .map((part) => part.name),
-  ),
-)
+const HAT_TYPES = new Set(CENA_HAT_TYPES)
 
 interface JsonBlock {
   type?: unknown
@@ -41,7 +34,7 @@ function cites(block: JsonBlock | undefined, quem: string, depth = 0): boolean {
   // Um projeto torto (ou enorme) não trava o painel.
   for (let at = block, steps = 0; at && steps < 2000 && depth < 64; at = at.next?.block, steps++) {
     for (const [name, value] of Object.entries(at.fields ?? {}))
-      if (ACTOR_FIELDS.has(name) && value === quem) return true
+      if (isCenaActorField(name) && value === quem) return true
     for (const input of Object.values(at.inputs ?? {}))
       if (cites(input.block, quem, depth + 1) || cites(input.shadow, quem, depth + 1)) return true
   }

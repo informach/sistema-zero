@@ -60,7 +60,19 @@ function Figure({ id, empty }: { id: string | null; empty: string }) {
  * faixa só lembra o plano. Usa as receitas do painel da missão (`tool-chrome.css`): coluna à
  * direita com espaço, faixa embaixo na tela estreita, e recolhe numa linha.
  */
-export function IdeaStrip({ idea }: { idea: StudioPensaIdea }) {
+export function IdeaStrip({ idea, save }: { idea: StudioPensaIdea; save: () => Promise<void> }) {
+  const [leaving, setLeaving] = useState<'idle' | 'saving' | 'failed'>('idle')
+  async function goBack() {
+    if (!idea.onBack || leaving === 'saving') return
+    setLeaving('saving')
+    try {
+      await save()
+      await idea.onBack()
+      setLeaving('idle')
+    } catch {
+      setLeaving('failed')
+    }
+  }
   const mainId = useId()
   const [collapsed, setCollapsed] = useState(false)
   const ir = useProjectStore((state) => state.project?.ir)
@@ -171,9 +183,17 @@ export function IdeaStrip({ idea }: { idea: StudioPensaIdea }) {
           </div>
           {idea.onBack ? (
             <div className="sz-tool-mission-panel__foot">
-              <button type="button" className="sz-tool-mission-panel__btn" onClick={idea.onBack}>
-                Voltar ao meu plano
+              <button
+                type="button"
+                className="sz-tool-mission-panel__btn"
+                disabled={leaving === 'saving'}
+                onClick={() => void goBack()}
+              >
+                {leaving === 'saving' ? 'Guardando…' : 'Voltar ao meu plano'}
               </button>
+              {leaving === 'failed' ? (
+                <p role="alert">Não consegui confirmar se o jogo foi guardado. Tente de novo.</p>
+              ) : null}
             </div>
           ) : null}
         </div>

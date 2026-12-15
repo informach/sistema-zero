@@ -74,3 +74,32 @@ test('pedido cancelado não grava nada', async () => {
     }),
   ).rejects.toThrow()
 })
+
+test('em outro aparelho uma ideia guardada na conta não ganha um projeto local vazio', async () => {
+  const namespace = crypto.randomUUID()
+  const scope = getProjectStorageScope(namespace)
+  const id = 'ideia-0a1b2c3d4e5f40718899aabbccddeeff'
+  const options = { namespace, boardId }
+  const unavailable = async () => {
+    throw new Error('offline')
+  }
+  await expect(
+    openCenaProjectFromPensaStory(story, { ...options, existsInCloud: unavailable }),
+  ).rejects.toThrow('offline')
+  expect(await loadProjectById(id, scope)).toBeNull()
+  expect(
+    await openCenaProjectFromPensaStory(story, {
+      ...options,
+      existsInCloud: async (key) => key === id,
+    }),
+  ).toEqual({ id, created: false })
+  expect(await loadProjectById(id, scope)).toBeNull()
+  expect(
+    (await openCenaProjectFromPensaStory(story, { ...options, existsInCloud: async () => false }))
+      .created,
+  ).toBe(true)
+  expect(
+    (await openCenaProjectFromPensaStory(story, { ...options, existsInCloud: unavailable }))
+      .created,
+  ).toBe(false)
+})

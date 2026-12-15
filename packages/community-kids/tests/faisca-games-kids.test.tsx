@@ -6,5 +6,5 @@ test('jogos da Faísca: abertura e trilha da biblioteca em processo isolado', as
   const diagnostic = result.stdout + result.stderr
   expect(result.timedOut, diagnostic).toBe(false)
   expect(result.code, diagnostic).toBe(0)
-  expect(result.passedCases, diagnostic).toBe(4)
+  expect(result.passedCases, diagnostic).toBe(5)
 }, 30_000)

@@ -82,7 +82,7 @@ export function FaiscaBoard({
   const [studio, setStudio] = useState<'idle' | 'opening' | 'failed'>('idle')
   const storyButton = useRef<HTMLButtonElement | null>(null)
   const opener = useRef<HTMLElement | null>(null)
-  const locked = blocked || readOnly
+  const locked = blocked || readOnly || studio === 'opening'
   const who = view.items.quem
   const next = faiscaNextSlot(view)
 
@@ -222,7 +222,7 @@ export function FaiscaBoard({
       </div>
       {studio === 'failed' ? (
         <p className="pz-note" role="alert">
-          Não consegui abrir o Estúdio agora. A sua ideia está guardada. Tente de novo.
+          Não consegui abrir o Estúdio agora. Confira se a ideia foi guardada e tente de novo.
         </p>
       ) : null}
 
