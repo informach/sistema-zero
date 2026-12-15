@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Remover somente a variável vazia da sincronização do Payments de staging
+      - name: Remover somente a variável temporária da sincronização do Payments de staging
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
@@ -39,11 +39,14 @@ jobs:
             const {variables}=await call('query($projectId: String!, $environmentId: String!, $serviceId: String!){variables(projectId:$projectId,environmentId:$environmentId,serviceId:$serviceId)}',target)
             if (!variables||!Object.keys(variables).length)throw Error('Consulta indisponível')
             if (!Object.hasOwn(variables,name))return false
-            if (variables[name]!=='')throw Error('Não está vazia. Preservada.')
+            const v=variables[name]
+            const reference='$'+'{{api-gateway.GATEWAY_HMAC_SECRET}}'
+            if (typeof v!=='string')throw Error('Valor ausente ou oculto. Preservado.')
+            if (!['', '""', "''",reference].includes(v.trim()))throw Error('Valor diferente da referência temporária. Preservado.')
+            console.log(v.trim()===reference?'Referência da sincronização confirmada':'Campo sem conteúdo confirmado')
             return true
           }
           if(await empty()){
-            console.log("Variável temporária vazia confirmada")
             const deleted=await call('mutation($input:VariableDeleteInput!){variableDelete(input:$input)}',{input:{...target,name}})
             if(!deleted.variableDelete||await empty())throw Error("Limpeza não confirmada")
           }
