@@ -1,7 +1,7 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { ProfileCommercialOrigin } from '@sistemazero/core/profile-admission'
 import { ProfileCommercialOriginSchema } from '@sistemazero/core/profile-admission'
-import { licenseCoverage } from '../../domain/access-rights/access-decision'
+import { isPurchasedFamilyTool, licenseCoverage } from '../../domain/access-rights/access-decision'
 import type { GrantEvidence } from '../../domain/access-rights/access-facts'
 import { legacyToolOf } from '../../domain/access-rights/legacy-coverage'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
@@ -42,9 +42,10 @@ export class ProfileScopedAccessService {
     return { profileId, origin, deadline, current }
   }
 
-  async read(profileInput: string, refs: readonly string[]) {
+  async read(profileInput: string, refs: readonly string[], includeFamilyTools = false) {
     const { profileId, origin, deadline, current } = await this.scope(profileInput)
-    if (origin.model === 'legacy_account') return null
+    const supplemental = origin.model === 'legacy_account'
+    if (supplemental && (!includeFamilyTools || !refs.some((ref) => legacyToolOf(ref)))) return null
     const access: AccessCheckResult = {
       grants: [],
       communities: [],
@@ -56,11 +57,15 @@ export class ProfileScopedAccessService {
     const coverage: Record<string, Date | null> = {}
     if (origin.model === 'unavailable_profile')
       return { access, nextChangeAt: new Date(deadline), coverage }
-    const evidence = await this.deps.inventory.profileEvidence(profileId)
+    const inventory = await this.deps.inventory.profileEvidence(profileId)
+    const evidence = supplemental
+      ? inventory.filter((item) => isPurchasedFamilyTool(item))
+      : inventory
     current()
     let until = deadline
     for (const ref of new Set(refs)) {
       const tool = legacyToolOf(ref)
+      if (supplemental && !tool) continue
       const course = tool ? null : await this.deps.courses.findCourseBySlug(ref)
       current()
       const resources = tool
@@ -96,7 +101,7 @@ export class ProfileScopedAccessService {
     }
     current()
     if (current().getTime() >= until) throw new LearningIdentityUnavailableError()
-    return { access, nextChangeAt: new Date(until), coverage }
+    return { access, nextChangeAt: new Date(until), coverage, supplemental }
   }
 }
 

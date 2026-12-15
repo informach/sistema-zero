@@ -21,6 +21,19 @@ function within(startsAt: string, endsAt: string | null, now: number): boolean {
   return Date.parse(startsAt) <= now && (endsAt === null || Date.parse(endsAt) > now)
 }
 
+// A assinatura familiar pode complementar produtos antigos da conta. Só uma compra
+// da família com alocação para o perfil pode fazer isso. licenseCoverage ainda
+// confere perfil, fonte, versão, ação, período e estado da alocação.
+export function isPurchasedFamilyTool(evidence: GrantEvidence, familyId?: string): boolean {
+  const { grant } = evidence
+  return (
+    grant.resource.kind === 'free_tool' &&
+    grant.source.kind === 'purchase' &&
+    grant.beneficiary.kind === 'family' &&
+    (familyId === undefined || grant.beneficiary.familyId === familyId)
+  )
+}
+
 function allocatedToProfile(
   grant: AccessGrant,
   allocation: GrantAllocation | null,
