@@ -10,10 +10,25 @@
  */
 import { type PensaFaiscaStory, pensaIdeaProjectId } from '@sistemazero/core/pensa/faisca'
 import type { CenaStageKind } from '../official-extensions/cena-viva/stage'
+import { readAllKeys } from '../state/idbTransaction'
 import { loadProjectSummaryById } from '../state/projectListStorage'
-import { captureProjectStorageScope, getProjectStorageScope } from '../state/projectStorageRuntime'
+import {
+  captureProjectStorageScope,
+  getProjectStorageScope,
+  type ProjectStorageScope,
+} from '../state/projectStorageRuntime'
+import { hasSynchronousExitJournal } from '../state/synchronousExitJournalProbe'
 
 export { pensaIdeaProjectId }
+
+// A busca de um resumo ausente aciona os leitores de documentos antigos. As chaves
+// das versões locais e de recuperação incluem o id da ideia. O diário de saída
+// pode existir só fora do IndexedDB, mesmo quando o aparelho parece vazio.
+async function localIdeaProbe(scope: ProjectStorageScope) {
+  const keys = await readAllKeys(scope.store)
+  const journal = hasSynchronousExitJournal(scope.exitJournalStorage, scope.identity)
+  return (id: string) => journal || keys.some((key) => typeof key !== 'string' || key.includes(id))
+}
 
 export interface PensaCenaProjectResult {
   id: string
@@ -39,7 +54,9 @@ export async function openCenaProjectFromPensaStory(
   const { signal } = options
   signal?.throwIfAborted()
   const id = pensaIdeaProjectId(options.boardId)
-  if (await loadProjectSummaryById(id, scope)) return { id, created: false }
+  const mayExist = await localIdeaProbe(scope)
+  signal?.throwIfAborted()
+  if (mayExist(id) && (await loadProjectSummaryById(id, scope))) return { id, created: false }
   signal?.throwIfAborted()
   if (options.existsInCloud) {
     // O Estúdio restaura o jogo remoto ao entrar. Uma cópia vazia com o mesmo id
@@ -71,6 +88,9 @@ export async function pensaIdeaProjectsExisting(
       ? captureProjectStorageScope()
       : getProjectStorageScope(options.namespace)
   const found: string[] = []
+  if (!boardIds.length) return found
+  options.signal?.throwIfAborted()
+  const mayExist = await localIdeaProbe(scope)
   for (const boardId of boardIds) {
     options.signal?.throwIfAborted()
     let id: string
@@ -79,7 +99,7 @@ export async function pensaIdeaProjectsExisting(
     } catch {
       continue
     }
-    if (await loadProjectSummaryById(id, scope)) found.push(boardId)
+    if (mayExist(id) && (await loadProjectSummaryById(id, scope))) found.push(boardId)
   }
   options.signal?.throwIfAborted()
   return found
