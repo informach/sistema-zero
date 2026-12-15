@@ -1,0 +1,56 @@
+name: Execução única da conta de QA da Faísca em staging
+on:
+  push:
+    branches: ['ops/qa-faisca-staging-20261215-run']
+    paths: ['.github/workflows/qa-faisca-staging-temporario.yml']
+permissions:
+  contents: read
+concurrency:
+  group: qa-faisca-staging-unica
+  cancel-in-progress: false
+jobs:
+  conferir:
+    if: github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/qa-faisca-staging-20261215-run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ce3bffcd6cbd9cc6e24b603b61cf2989d1c0f2b2
+          persist-credentials: false
+      - uses: ./.github/actions/setup-railway
+      - name: Preservar só o perfil fictício autorizado e sincronizar o consumidor de sandbox
+        shell: bash
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process'
+          import { prepareSsh } from './scripts/ci/kids-journey-rollout.mjs'
+          const ssh = prepareSsh(process.env)
+          const env = { PATH:process.env.PATH, HOME:process.env.HOME, RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN }
+          const project = '415d5a1c-5f75-432c-8445-b395d0977ce3'
+          const staging = 'f634cff6-aafb-4804-8b69-172fad4e946e'
+          function run(service, code, tag) {
+            let output = ''
+            try {
+              output = execFileSync('railway',['ssh','-p',project,'-e',staging,'-s',service,'-i',ssh.identity,'--','bun','-e',code], {env,encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:90000})
+            } catch (error) {
+              output = String(error.stdout ?? '')
+              process.exitCode=1
+            }
+            const receipt = output.split(/\r?\n/).find(line=>line.startsWith(tag+' '))
+            if (!receipt || !/^QA_FAMILY completed \{[0-9a-z_,":]+\}$|^QA_PAYMENTS (synced|aligned) (webhook_configured|no_webhook)$/.test(receipt)){
+              console.error(tag,'sem confirmação')
+              process.exitCode=1
+              return
+            }
+            console.log(receipt)
+          }
+          try {
+            run('8c57d71d-3a8e-48f1-9627-63f1528b9a48', "import {createDbConnection} from \"./packages/auth/src/infrastructure/persistence/drizzle/db.ts\";import {DrizzleFamilyIdentityBackfillRepository as Repo} from \"./packages/auth/src/infrastructure/persistence/drizzle/family-identity-backfill.repository.ts\";const e=process.env;if(e.RAILWAY_ENVIRONMENT_NAME!==\"staging\"||e.RAILWAY_ENVIRONMENT_ID!==\"f634cff6-aafb-4804-8b69-172fad4e946e\"||e.RAILWAY_SERVICE_ID!==\"8c57d71d-3a8e-48f1-9627-63f1528b9a48\"||!e.DATABASE_URL)throw Error(\"staging only\");if(e.RAILWAY_PROJECT_ID!==\"415d5a1c-5f75-432c-8445-b395d0977ce3\"||e.RAILWAY_GIT_COMMIT_SHA!==\"ce3bffcd6cbd9cc6e24b603b61cf2989d1c0f2b2\")throw Error(\"commit\");const c=createDbConnection(e.DATABASE_URL,{max:2});try{const id=\"fad91fa4-093f-434d-b8ff-e312d817a044\",runId=\"99348bb1-49ab-42f3-8965-f33177ebe294\";const [p]=await c.sql`select name,public_nickname from auth.profiles where id=${id}`;if(p?.public_nickname!==\"Lua Faísca\"||p.name!==\"Ideia Faísca\")throw Error(\"profile\");const r=new Repo(c.db,()=>crypto.randomUUID());const s=await r.start({runId,selection:{kind:\"profiles\",profileIds:[id]}},new Date());if(s.cohortCount!==1)throw Error(\"cohort\");const a=(await r.next(runId,new Date())).summary;console.log(\"QA_FAMILY\",a.state,JSON.stringify(a.counts));if(a.state!==\"completed\")process.exitCode=2;}catch{console.error(\"QA_OPERATION_FAILED\");process.exitCode=1}finally{await c.close()}", 'QA_FAMILY')
+            run('1d2455ac-05cd-436b-a39d-3f07392713f3', "import {createDbConnection} from \"./packages/payments/src/infrastructure/persistence/drizzle/db.ts\";const e=process.env;if(e.RAILWAY_ENVIRONMENT_NAME!==\"staging\"||e.RAILWAY_ENVIRONMENT_ID!==\"f634cff6-aafb-4804-8b69-172fad4e946e\"||e.RAILWAY_SERVICE_ID!==\"1d2455ac-05cd-436b-a39d-3f07392713f3\"||!e.DATABASE_URL)throw Error(\"staging only\");if(e.RAILWAY_PROJECT_ID!==\"415d5a1c-5f75-432c-8445-b395d0977ce3\"||e.RAILWAY_GIT_COMMIT_SHA!==\"ce3bffcd6cbd9cc6e24b603b61cf2989d1c0f2b2\")throw Error(\"commit\");const c=createDbConnection(e.DATABASE_URL,{max:2});try{const k=e.SEED_HMAC_SECRET?.trim();if(![\"true\",\"1\"].includes(e.EFI_SANDBOX?.toLowerCase())||!k||k.length<16||k.includes(\"GATEWAY_HMAC_SECRET\"))throw Error(\"sandbox\");await c.sql.begin(async t=>{const [g]=await t`select hmac_secret=${k} as synced,webhook_url is not null as webhook from payments.consumers where id=${\"gateway\"} and is_active for update`;if(!g)throw Error(\"gateway\");if(!g.synced)await t`update payments.consumers set hmac_secret=${k} where id=${\"gateway\"} and is_active`;console.log(\"QA_PAYMENTS\",g.synced?\"aligned\":\"synced\",g.webhook?\"webhook_configured\":\"no_webhook\")});}catch{console.error(\"QA_OPERATION_FAILED\");process.exitCode=1}finally{await c.close()}", 'QA_PAYMENTS')
+          } finally {ssh.dispose()}
+          NODE
