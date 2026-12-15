@@ -137,9 +137,24 @@ function field(part: CenaPart, entry: CenaBlockEntry): Record<string, unknown> {
   }
 }
 
+/**
+ * A ordem À VISTA das partes: a figura do bloco primeiro, depois as escolhas (canvas "Cena Viva:
+ * blocos e palco redesenhados", 15/12/2026: no chapéu, a bandeira vem antes de quem faz). Só a
+ * vista muda: os campos, os argumentos e o que é salvo continuam na ordem do catálogo.
+ */
+export function cenaMessageOrder(parts: readonly CenaPart[]): number[] {
+  const indexes = parts.map((_, index) => index)
+  return [
+    ...indexes.filter((index) => parts[index]?.kind === 'icon'),
+    ...indexes.filter((index) => parts[index]?.kind !== 'icon'),
+  ]
+}
+
 function blockOf(entry: CenaBlockEntry): BlockDefinition {
   const base = {
-    message0: entry.parts.map((_, index) => `%${index + 1}`).join(' '),
+    message0: cenaMessageOrder(entry.parts)
+      .map((index) => `%${index + 1}`)
+      .join(' '),
     args0: entry.parts.map((part) => field(part, entry)),
     inputsInline: true,
     tooltip: entry.tooltip,
@@ -187,7 +202,7 @@ export const CENA_PALETTE = CENA_DRAWERS.map((drawer) =>
 
 const CENA_PALETTE_VIEW = buildExtensionPalette({
   name: 'Cena Viva',
-  colour: CENA_DRAWERS[0]?.colour ?? '#e8a317',
+  colour: CENA_DRAWERS[0]?.colour ?? '#e0960a',
   tree: CENA_PALETTE,
   familyColours: CENA_DRAWERS.map((drawer) => drawer.colour),
   blocks: CENA_BLOCK_DEFINITIONS,

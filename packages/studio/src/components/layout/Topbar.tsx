@@ -603,7 +603,9 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
           {/* Esconder/mostrar o menu da comunidade (host): PRIMEIRO da barra, no canto mais
               perto do painel que ele controla, na receita compartilhada das ferramentas. */}
           {hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-          <CreatorPresentationControls />
+          {/* Na Faísca os apoios moram na direita, entre o som e o desfazer (canvas "Cena Viva:
+              blocos e palco redesenhados", 15/12/2026): a esquerda é só voltar, marca, nome e Salvo. */}
+          {config.faisca ? null : <CreatorPresentationControls />}
           <BackBrand
             onExit={onExit ? () => void exitToProjects() : undefined}
             showName={showBrand}
@@ -662,6 +664,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
           ) : null}
           {/* Faísca: o som do jogo liga e desliga daqui (F10), quando o host não o fixou. */}
           {config.faisca && execution.soundControl ? <SoundToggle /> : null}
+          {config.faisca ? <CreatorPresentationControls lado="fim" /> : null}
           {undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
           {/* Explorador: as Versões do projeto na barra (só ele; o componente confere). */}
           <ExploradorVersoes iconOnly={iconOnly} />

@@ -50,6 +50,7 @@ export async function assertFreeToolReservationOn(
         assertCurrent: () => context.assertCurrent(),
       },
       budget,
+      'commit',
       readActiveEntitlementsForReservation,
     )
     if (facts.nextChangeAt !== null) context.restrictUntil(facts.nextChangeAt)

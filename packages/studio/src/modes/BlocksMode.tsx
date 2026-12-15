@@ -53,7 +53,12 @@ export function BlocksMode(): JSX.Element {
   const previewAvailable = studioConfig.preview
   const { isNarrow } = useStudioLayout()
   const setSourceMap = useSourcemapStore((s) => s.setMap)
-  const stage = useClassicStage({ normal: [65, 35], large: [50, 50] }, showPreview)
+  // Faísca: o palco com 44% da largura, como no canvas "Cena Viva: blocos e palco redesenhados"
+  // (15/12/2026), para Personagens e Cenários caberem lado a lado.
+  const stage = useClassicStage(
+    { normal: faisca ? [56, 44] : [65, 35], large: [50, 50] },
+    showPreview,
+  )
   const stageSubject = useProjectStore((s) => classicStageSubject(javaScriptProject(s.project)))
 
   // Publica o source map canônico também no modo Blocos: o Console o usa para o
@@ -240,13 +245,18 @@ export function BlocksMode(): JSX.Element {
     <div className="flex h-full w-full min-h-0 flex-col">
       <ModeLimitationsNotice />
       <PanelGroup ref={stage.group} direction="horizontal" className="min-h-0 w-full flex-1">
-        <Panel id="blocks-workspace" order={1} defaultSize={showPreview ? 65 : 100} minSize={30}>
+        <Panel
+          id="blocks-workspace"
+          order={1}
+          defaultSize={showPreview ? (faisca ? 56 : 65) : 100}
+          minSize={30}
+        >
           <BlocksWorkspaceEditor />
         </Panel>
         {showPreview && (
           <>
             <PanelResizeHandle className="sz-resize-handle sz-resize-handle--vertical" />
-            <Panel id="blocks-preview" order={2} defaultSize={35} minSize={20}>
+            <Panel id="blocks-preview" order={2} defaultSize={faisca ? 44 : 35} minSize={20}>
               {stagePreview}
             </Panel>
           </>

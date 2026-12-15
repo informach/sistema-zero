@@ -40,6 +40,7 @@ import { cn } from '@/lib/cn'
 import { fromTrack } from '@/lib/course-return'
 import { areaColor } from '../band-tracks/track-parts'
 import { cenaComposta } from '../faisca/cena-art'
+import { AprenderFaisca } from '../faisca/faisca-aprender'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import type { ParaFazerLook } from '../para-fazer/para-fazer'
 
@@ -816,6 +817,9 @@ export function AprenderLista({
   /** O destaque "Para fazer" (`ParaFazerDestaque`), ou nada. */
   paraFazer?: ReactNode
 }) {
+  // A Faísca tem a página própria (canvas "Aprender da Faísca", 15/12/2026).
+  if (look.kind === 'faixa' && look.visual === 'faisca')
+    return <AprenderFaisca view={view} catalog={catalog} pedidos={paraFazer} />
   const p = pecas(look)
   const adulto = band === 'realizador'
   const { destaque, demais } = aprenderTrilhas(view)

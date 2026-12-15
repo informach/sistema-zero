@@ -3,6 +3,7 @@ import type { SchoolLearnerHomeActivityView } from '@sistemazero/core/institutio
 import { composeParaFazer } from '@sistemazero/member-shell/lib/para-fazer'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
+  diaDoPrazo,
   ParaFazerDestaque,
   ParaFazerPagina,
   schoolHomeHref,
@@ -151,5 +152,38 @@ describe('o Para fazer de casa', () => {
     expect(schoolHomeHref(escola, new Map())).toBe(
       `/bibliotecas/atividade/${escola.contentId}?revisao=${escola.contentRevisionId}&biblioteca=${escola.parentId}`,
     )
+  })
+
+  test('Faísca: "Pedidos para você" com o cartão inteiro como link e selos no lugar das frases', () => {
+    const view = composeParaFazer({
+      school: [escola, sala],
+      suggestions: [sugestao],
+      attempts: [tentativa('in_progress')],
+      withFamily: true,
+    })
+    const html = renderToStaticMarkup(
+      <ParaFazerDestaque
+        view={view}
+        look={{ kind: 'faixa', visual: 'faisca' }}
+        adulto={false}
+        courseSlugs={new Map()}
+      />,
+    )
+    expect(html).toContain('Pedidos para você')
+    expect(html).not.toContain('>Para fazer<')
+    // A escola: o dia do prazo num selo e o recado como envelope com o número.
+    expect(diaDoPrazo('2027-03-16')).toBe('terça')
+    expect(html).toContain('até terça')
+    expect(html).toContain('aria-label="1 recado novo da professora"')
+    expect(html).not.toContain('Prof. Rafael')
+    // A atividade da sala não é link e diz onde se faz.
+    expect(html).toContain('Na escola')
+    // Sem botões "Começar"/"Continuar": o cartão inteiro é o link.
+    expect(html).not.toMatch(/>Começar</)
+    expect(html).toContain(`href="/bibliotecas/atividade/${id(2)}`)
+    // O Ouvir da seção fica fora dos links (sem voz no teste ele não desenha);
+    // o "Ver todos" com o número no celular.
+    expect(/<a [^>]*>(?:(?!<\/a>).)*<button/s.test(html)).toBe(false)
+    expect(html).toContain('Ver todos os pedidos (4)')
   })
 })

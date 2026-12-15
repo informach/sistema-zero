@@ -144,6 +144,9 @@ describe('motor da Cena Viva', () => {
     // - 72.053: os itens que faltavam do canvas (15/12/2026): o halo e o balão de quem age (as
     //   figuras dos blocos, sem o cabeçalho do SVG repetido), o tremor da casa ocupada e o
     //   "encaixou". Teto de 73.150 (1,5%).
+    // - 72.252: o palco escuro do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026):
+    //   botões, estrelas, tabuleiro na cena inteira com a grade tracejada e a casa dourada. Mesmo
+    //   teto.
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
     expect(layer).toBeLessThanOrEqual(73_150)

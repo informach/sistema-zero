@@ -315,7 +315,7 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
         // A prateleira: desliza para o lado no celular e no tablet; no computador, as quatro lado
         // a lado. Cada nome tem o próprio Ouvir, com a voz do aparelho (o nome foi a criança quem
         // escreveu: `textoLivre`).
-        <ul className="m-0 flex list-none snap-x snap-mandatory gap-5 overflow-x-auto p-0 pt-1 pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible">
+        <ul className="relative m-0 flex list-none snap-x snap-mandatory gap-5 overflow-x-auto p-0 pt-1 pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible">
           {creations.slice(0, 4).map((creation) => {
             const ferramenta = creation.tool ? FAISCA_FERRAMENTA[creation.tool] : null
             const parte = ferramenta?.parte ?? 'criar'

@@ -116,7 +116,7 @@ export function ClassicStage({
   }
   return (
     <div ref={card} className="sz-pro-stage flex h-full min-h-0 flex-col bg-sz-bg">
-      <header className="sz-pro-stage__head">
+      <header className={cn('sz-pro-stage__head', cena && 'sz-pro-stage__head--cena')}>
         <h2 className="sz-pro-stage__title">{t(`pro.stage.title.${subject}`)}</h2>
         {pill ? (
           <span role="status" className={cn('sz-pro-pill', pill.tone)}>
@@ -124,6 +124,7 @@ export function ClassicStage({
           </span>
         ) : null}
         <span className="flex-1" />
+        {cena ? <span aria-hidden="true" className="sz-pro-stage__sep" /> : null}
         {onToggleLarge && !phone ? (
           <button
             type="button"

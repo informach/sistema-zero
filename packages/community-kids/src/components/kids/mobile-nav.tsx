@@ -61,7 +61,12 @@ export function MobileTopbar({
     <LessonMobileTopbar
       until={bandTabletBar(presentationBand, pathname) ? 'lg' : 'md'}
       brand={
-        <Link href="/" aria-label="Início" className="flex shrink-0 items-center" prefetch={false}>
+        <Link
+          href="/"
+          aria-label="Início"
+          className="flex min-w-0 flex-1 items-center"
+          prefetch={false}
+        >
           <KidsLogo fundo="escuro" />
         </Link>
       }

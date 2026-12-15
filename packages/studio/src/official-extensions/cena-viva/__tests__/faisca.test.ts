@@ -142,12 +142,17 @@ describe('palavras ao lado das figuras (faixa Explorador)', () => {
     const workspace = new Blockly.Workspace() as Blockly.Workspace & { __szBlockWords?: boolean }
     workspace.__szBlockWords = true
     const face = workspace.newBlock('sz_cv_cara')
+    const show = workspace.newBlock('sz_cv_mostrar')
     const hat = workspace.newBlock('sz_frame_cv_comecar')
-    expect(labels(face)).toEqual(['feliz'])
-    expect(labels(hat)).toEqual(['começar'])
+    // Canvas de 15/12/2026: a palavra do bloco com maiúscula; a Carinha não muda com a cara.
+    expect(labels(face)).toEqual(['Carinha'])
+    expect(labels(hat)).toEqual(['Começar'])
+    expect(labels(show)).toEqual(['Aparecer'])
     face.setFieldValue('surpreso', 'CARA')
+    show.setFieldValue('sumir', 'MODO')
     await new Promise((resolve) => setTimeout(resolve, 10))
-    expect(labels(face)).toEqual(['surpreso'])
+    expect(labels(face)).toEqual(['Carinha'])
+    expect(labels(show)).toEqual(['Sumir'])
     // A palavra não é campo do programa: não é salva nem vira dado do chapéu.
     const saved = Blockly.serialization.blocks.save(hat) as { fields?: Record<string, unknown> }
     expect(Object.keys(saved.fields ?? {})).toEqual(['QUEM'])

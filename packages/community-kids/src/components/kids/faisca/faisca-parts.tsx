@@ -46,16 +46,42 @@ export function FaiscaCabecalho({
   titulo,
   fala,
   extra,
+  compactoNoCelular = false,
 }: {
   titulo: string
   /** O que o Ouvir lê: o título e as escolhas da tela. */
   fala: readonly string[]
   extra?: ReactNode
+  /**
+   * No celular, tudo numa linha: o título um passo menor e o Ouvir redondo (o Aprender, canvas
+   * de 15/12/2026). A partir do `sm`, o cabeçalho de sempre.
+   */
+  compactoNoCelular?: boolean
 }) {
+  const pilula = 'fx-ouvir min-h-14 px-6 text-xl [&_svg]:size-6'
   return (
-    <header className="flex flex-wrap items-center gap-4">
-      <h1 className="sz-display text-5xl md:text-6xl">{titulo}</h1>
-      <ZappyOuvirButton textos={fala} className="fx-ouvir min-h-14 px-6 text-xl [&_svg]:size-6" />
+    <header
+      className={cn(
+        'flex items-center gap-4',
+        compactoNoCelular ? 'max-sm:gap-2.5 sm:flex-wrap' : 'flex-wrap',
+      )}
+    >
+      <h1
+        className={cn(
+          'sz-display text-5xl md:text-6xl',
+          compactoNoCelular && 'max-sm:text-[2.625rem] max-sm:leading-none',
+        )}
+      >
+        {titulo}
+      </h1>
+      {compactoNoCelular ? (
+        <>
+          <ZappyOuvirButton textos={fala} compacto className="fx-ouvir sm:hidden" />
+          <ZappyOuvirButton textos={fala} className={cn(pilula, 'max-sm:hidden')} />
+        </>
+      ) : (
+        <ZappyOuvirButton textos={fala} className={pilula} />
+      )}
       {extra ? <div className="ml-auto flex items-center gap-3">{extra}</div> : null}
     </header>
   )

@@ -156,10 +156,10 @@ describe('palco 2D da Cena Viva: o Estúdio guiando (F6 e A7 do canvas da Faísc
     HTMLCanvasElement.prototype.getContext = originalGetContext
     HTMLCanvasElement.prototype.getBoundingClientRect = originalRect
   })
-  /** O meio da casa no palco de 1180 × 600 (casas de 176 × 130, a partir de 60, 40). */
+  /** O meio da casa no palco de 1180 × 600 (casas de 1180/6 × 150, no cenário inteiro). */
   const cell = (col: number, row: number) => ({
-    clientX: 60 + 176 * col + 88,
-    clientY: 40 + 130 * row + 65,
+    clientX: (1180 / 6) * (col + 0.5),
+    clientY: 150 * (row + 0.5),
   })
   function pointer(type: string, at: { clientX: number; clientY: number }, target: EventTarget) {
     const event = new Event(type, { bubbles: true }) as Event & Record<string, number>
