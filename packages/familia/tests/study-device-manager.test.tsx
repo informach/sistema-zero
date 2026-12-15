@@ -72,6 +72,28 @@ async function renderManager(
 }
 
 describe('painel de aparelhos na área dos pais', () => {
+  test('PIN opcional exige confirmação e é removido em separado das autorizações', async () => {
+    const writes: unknown[] = []
+    install((path, body, method) => {
+      if (path.includes('/grants?')) return Response.json({ grants: [], pinRequired: false })
+      if (method === 'PATCH') writes.push(body)
+      return Response.json({ ok: true })
+    })
+    await renderManager()
+    fireEvent.click(screen.getByRole('button', { name: 'Criar PIN' }))
+    fireEvent.change(screen.getByLabelText(/Novo PIN/), { target: { value: '0182' } })
+    expect(screen.getByRole('button', { name: 'Salvar PIN' }).hasAttribute('disabled')).toBe(true)
+    fireEvent.change(screen.getByLabelText('Repita o PIN'), { target: { value: '0182' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar PIN' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Remover PIN' }))
+    expect(writes).toEqual([{ profileId, pin: '0182' }])
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar remoção' }))
+    expect(await screen.findByText('PIN removido.')).toBeTruthy()
+    expect(writes).toEqual([
+      { profileId, pin: '0182' },
+      { profileId, pin: null },
+    ])
+  })
   test('gerar o código mostra a data antes, o resumo e só oferece o código', async () => {
     // No Família só existe o código: este navegador é o do responsável, e a criança entra no Kids
     // (a opção "Neste aparelho" e a troca segura saíram com a mudança; a entrega é do 1.7).
@@ -169,7 +191,7 @@ describe('painel de aparelhos na área dos pais', () => {
     const dialog = screen.getByRole('dialog', { name: 'Renovar prazo' })
     expect(within(dialog).getByText('André')).toBeTruthy()
     expect(within(dialog).getByText('Computador de casa')).toBeTruthy()
-    expect(within(dialog).getByText(/^Até /)).toBeTruthy()
+    expect(within(dialog).getByText(/^Até /, { selector: 'dd' })).toBeTruthy()
     fireEvent.click(within(dialog).getByRole('radio', { name: '30 dias' }))
     expect(
       within(dialog).getByText(`Nova data: termina ${accessEndPreviewPhrase(30)}.`),

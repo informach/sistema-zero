@@ -13,7 +13,8 @@ describe('acesso infantil: códigos e prazo absoluto', () => {
     const now = new Date('2026-10-10T18:00:00Z')
     expect(studyAccessExpiresAt(7, now).toISOString()).toBe('2026-10-17T18:00:00.000Z')
     expect(studyAccessExpiresAt(90, now).toISOString()).toBe('2027-01-08T18:00:00.000Z')
-    expect(() => studyAccessExpiresAt(365, now)).toThrow()
+    expect(studyAccessExpiresAt(365, now).toISOString()).toBe('2027-10-10T18:00:00.000Z')
+    expect(() => studyAccessExpiresAt(366, now)).toThrow()
   })
   test('somente hoje acaba à meia-noite de São Paulo, inclusive perto da virada UTC', () => {
     expect(studyAccessExpiresAt(0, new Date('2026-10-11T02:50:00Z')).toISOString()).toBe(
