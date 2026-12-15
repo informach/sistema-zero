@@ -884,9 +884,12 @@ function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps
           ))}
         </span>
       </div>
-      <div className="fg-beam flex items-end gap-6" style={{ transform: `rotate(${tilt}deg)` }}>
+      <div
+        className="fg-beam flex items-end gap-3 sm:gap-6"
+        style={{ transform: `rotate(${tilt}deg)` }}
+      >
         <div
-          className="flex min-h-28 w-44 flex-wrap content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-slate-500 bg-slate-200 p-2"
+          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-slate-500 bg-slate-200 p-2"
           role="img"
           aria-label={`Prato da esquerda: ${melons.count} ${melons.count === 1 ? 'melancia' : 'melancias'}${config.left ? ` e ${config.left} maçãs` : ''}`}
         >
@@ -898,7 +901,7 @@ function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps
         </div>
         <div
           data-fg-drop="right"
-          className="flex min-h-28 w-44 flex-wrap content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-slate-500 bg-slate-200 p-2"
+          className="flex min-h-28 w-32 flex-wrap sm:w-44 content-end items-end justify-center gap-0.5 rounded-b-[3rem] border-b-8 border-slate-500 bg-slate-200 p-2"
           role="group"
           aria-label={`Prato da direita: ${play.right} maçãs`}
         >
@@ -1083,9 +1086,9 @@ function TremGame({
               setOpen(true)
               onSay('O túnel abriu! O trem continua igual.')
             }}
-            className="rounded-t-[3rem] border-8 border-b-0 border-stone-500 bg-stone-800 px-3 pt-8 pb-1 disabled:opacity-100"
+            className="max-w-full rounded-t-[3rem] border-8 border-b-0 border-stone-500 bg-stone-800 px-3 pt-8 pb-1 disabled:opacity-100"
           >
-            <span className="flex items-end gap-2" aria-hidden="true">
+            <span className="flex flex-wrap items-end justify-center gap-2" aria-hidden="true">
               {tunnel.map(wagon)}
             </span>
           </button>

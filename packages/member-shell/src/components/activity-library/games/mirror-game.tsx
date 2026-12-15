@@ -35,6 +35,8 @@ function AsaPintada({ config, play, disabled, marks, onPlay, onSay }: FaiscaGame
 
   const columns = Array.from({ length: config.columns }, (_, index) => index)
   const rows = Array.from({ length: config.rows }, (_, index) => index)
+  // No celular a asa da esquerda (só desenho) fica um pouco menor; a de tocar mantém 44px.
+  const leftCell = 'size-10 sm:size-14'
   const cellSize = 'size-11 sm:size-14'
   const grid = { gridTemplateColumns: `repeat(${config.columns}, auto)` }
 
@@ -64,9 +66,9 @@ function AsaPintada({ config, play, disabled, marks, onPlay, onSay }: FaiscaGame
           ))}
         </fieldset>
       ) : null}
-      <div className="flex max-w-full items-stretch justify-center gap-2 overflow-x-auto rounded-[2rem] bg-violet-100/70 px-2 py-5 sm:gap-3 sm:px-4">
+      <div className="mx-auto flex w-fit max-w-full items-stretch gap-1 overflow-x-auto rounded-[2rem] bg-violet-100/70 px-1 py-5 sm:gap-3 sm:px-4">
         <div
-          className="grid gap-1 rounded-2xl bg-white/70 p-1.5"
+          className="grid shrink-0 gap-0.5 rounded-2xl bg-white/70 p-0.5 sm:gap-1 sm:p-1.5"
           style={grid}
           role="img"
           aria-label={`Asa esquerda com ${config.cells.length} quadradinhos pintados`}
@@ -77,7 +79,7 @@ function AsaPintada({ config, play, disabled, marks, onPlay, onSay }: FaiscaGame
               return (
                 <span
                   key={`${x},${y}`}
-                  className={cn(cellSize, 'rounded-lg border-2 border-violet-100')}
+                  className={cn(leftCell, 'rounded-lg border-2 border-violet-100')}
                   style={{ background: paint ? BEAD_HEX[paint] : '#faf5ff' }}
                 />
               )
@@ -91,7 +93,7 @@ function AsaPintada({ config, play, disabled, marks, onPlay, onSay }: FaiscaGame
           <span className="absolute inset-y-0 border-l-4 border-dashed border-sky-400 drop-shadow-[0_0_6px_#38bdf8]" />
         </div>
         <fieldset
-          className="grid gap-1 rounded-2xl bg-white/70 p-1.5"
+          className="grid shrink-0 gap-0.5 rounded-2xl bg-white/70 p-0.5 sm:gap-1 sm:p-1.5"
           style={grid}
           disabled={disabled}
         >
