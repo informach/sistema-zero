@@ -684,13 +684,22 @@ export function StudioFullClient({
   // deixa o projeto sem a faixa; o jogo abre igual.
   const ideaProjectId =
     !taskId && pensaIdeaMatchesProject(ideaBoardId, initialProjectId) ? initialProjectId : null
-  const [ideaStory, setIdeaStory] = useState<PensaFaiscaStory | null>(null)
+  const [loadedIdea, setLoadedIdea] = useState<{
+    story: PensaFaiscaStory
+    boardId: string
+    viewerId: string | null
+  } | null>(null)
+  const ideaStory =
+    loadedIdea && loadedIdea.boardId === ideaBoardId && loadedIdea.viewerId === viewerId
+      ? loadedIdea.story
+      : null
   useEffect(() => {
     if (!ideaProjectId || !ideaBoardId) return
     const controller = new AbortController()
     void loadPensaIdeaStory(ideaBoardId, viewerId, controller.signal)
       .then((story) => {
-        if (!controller.signal.aborted) setIdeaStory(story)
+        if (!controller.signal.aborted)
+          setLoadedIdea(story ? { story, boardId: ideaBoardId, viewerId } : null)
       })
       .catch(() => {})
     return () => controller.abort()
@@ -701,10 +710,13 @@ export function StudioFullClient({
         ? {
             story: ideaStory,
             projectId: ideaProjectId,
+            sync: async () => {
+              if (cloud?.supported) await cloud.confirm(ideaProjectId, { timeoutMs: 12000 })
+            },
             onBack: () => window.location.assign(pensaIdeaBoardPath(ideaBoardId)),
           }
         : undefined,
-    [ideaStory, ideaProjectId, ideaBoardId],
+    [ideaStory, ideaProjectId, ideaBoardId, cloud],
   )
   const backToList = useCallback(() => {
     setView({ name: 'list' })

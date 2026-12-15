@@ -28,6 +28,8 @@ export interface StudioPensaIdea {
   story: import('@sistemazero/core/pensa/faisca').PensaFaiscaStory
   /** O projeto da ideia (`ideia-<32 hex>`). */
   projectId: string
+  /** Aguarda a fila do projeto antes de deixar o editor. */
+  sync?: () => Promise<void>
   /** "Voltar ao meu plano". */
   onBack?: () => void
 }

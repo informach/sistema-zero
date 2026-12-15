@@ -152,6 +152,10 @@ describe('pôr e tirar personagem (painel do Estúdio)', () => {
       expect(cenaActorUsage(saved, 'pronta:gato')).toEqual({ programas: 0, citado: true })
       expect(cenaActorUsage(saved, 'pronta:peixe')).toEqual({ programas: 1, citado: false })
       expect(cenaActorStacks(workspace, 'pronta:gato')).toHaveLength(1)
+      // O painel pode ter enfileirado a retirada antes de outro programa citar o gato.
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, STAGE)
+      applyCenaArrumacaoToWorkspace(workspace, { acao: 'tirar', quem: 'pronta:gato' })
+      expect(extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)).toEqual(STAGE)
     } finally {
       workspace.dispose()
     }

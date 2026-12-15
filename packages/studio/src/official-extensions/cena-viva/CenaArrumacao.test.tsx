@@ -128,8 +128,39 @@ describe('a arrumação da Cena Viva no Estúdio (L2)', () => {
     ])
   })
 
+  it('preserva o personagem citado por outro programa mesmo sem programa próprio', async () => {
+    const stores = palco()
+    await screen.findByRole('button', { name: 'gato' })
+    act(() => {
+      stores.project.setState({
+        project: {
+          ...stores.project.getState().project,
+          blocksState: {
+            ...BLOCKS,
+            blocks: {
+              languageVersion: 0,
+              blocks: [
+                {
+                  type: 'sz_frame_cv_encostar',
+                  fields: { QUEM: 'pronta:peixe', EM: 'pronta:gato' },
+                },
+              ],
+            },
+          },
+        } as never,
+      })
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Tirar gato da cena' }))
+    expect(stores.ui.getState().cenaArrumacao).toEqual([])
+    expect(screen.queryByRole('button', { name: 'Tirar tudo' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Ver os blocos' }))
+    expect(stores.ui.getState().cenaVerBlocos?.quem).toBe('pronta:gato')
+  })
+
   it('quem só assiste vê a fileira, sem pôr nem tirar', async () => {
-    palco({ observer: true })
+    const stores = palco({ observer: true })
+    fireEvent.click(await screen.findByRole('button', { name: 'peixe' }))
+    expect(stores.ui.getState().cenaStageRequests).toEqual([])
     await screen.findByRole('button', { name: 'gato' })
     expect(screen.queryByRole('button', { name: 'Pôr um personagem' }) === null).toBe(true)
     expect(screen.queryByRole('button', { name: 'Tirar gato da cena' }) === null).toBe(true)

@@ -27,14 +27,14 @@ const story: PensaFaiscaStory = {
   ],
 }
 
-test('a faixa mostra o palco e os passos, e o Feito chega com o bloco embaixo do sapo', () => {
+test('a faixa mostra o palco e os passos, e o Feito chega com o bloco embaixo do sapo', async () => {
   const project = {
     ...buildProjectFromIR('O sapo na lagoa', cenaVivaIRFromPensaStory(story, '2d')),
     id: 'ideia-0a1b2c3d4e5f40718899aabbccddeeff',
   }
   useProjectStore.setState({ project, isDirty: false })
   const onBack = mock(() => {})
-  render(<IdeaStrip idea={{ story, projectId: project.id, onBack }} />)
+  render(<IdeaStrip save={async () => {}} idea={{ story, projectId: project.id, onBack }} />)
 
   expect(screen.getByRole('complementary', { name: 'Minha ideia do Pensa' })).toBeTruthy()
   expect(screen.getByText('sapo')).toBeTruthy()
@@ -78,7 +78,9 @@ test('a faixa mostra o palco e os passos, e o Feito chega com o bloco embaixo do
   expect(screen.getAllByText('Feito')).toHaveLength(1)
   expect(screen.getByText('1 de 2 feitos')).toBeTruthy()
 
-  fireEvent.click(screen.getByRole('button', { name: 'Voltar ao meu plano' }))
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar ao meu plano' }))
+  })
   expect(onBack).toHaveBeenCalledTimes(1)
 
   // Recolhida, a faixa vira uma linha com o nome da ideia.
@@ -92,6 +94,7 @@ test('a faixa mostra o palco e os passos, e o Feito chega com o bloco embaixo do
 test('com o Quem desenhado (fora das figuras prontas), o gato do começo faz os passos', () => {
   render(
     <IdeaStrip
+      save={async () => {}}
       idea={{
         story: { ...story, quem: null, passos: [{ lugar: 'primeiro', acao: 'som', figura: null }] },
         projectId: 'ideia-x',
@@ -101,4 +104,25 @@ test('com o Quem desenhado (fora das figuras prontas), o gato do começo faz os 
   expect(screen.getByText('O gato faz um som')).toBeTruthy()
   expect(screen.getByText('Quem?')).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Voltar ao meu plano' })).toBeNull()
+})
+
+test('falha ao guardar mantém o editor e a volta só acontece após a nova gravação', async () => {
+  const onBack = mock(() => {})
+  let failed = true
+  const save = mock(async () => {
+    if (failed) throw new Error('offline')
+  })
+  render(<IdeaStrip save={save} idea={{ story, projectId: 'ideia-x', onBack }} />)
+  const back = screen.getByRole('button', { name: 'Voltar ao meu plano' })
+  await act(async () => {
+    fireEvent.click(back)
+  })
+  expect(onBack).not.toHaveBeenCalled()
+  expect(screen.getByRole('alert').textContent).toContain('Tente de novo')
+  failed = false
+  await act(async () => {
+    fireEvent.click(back)
+  })
+  expect(onBack).toHaveBeenCalledTimes(1)
+  expect(save).toHaveBeenCalledTimes(2)
 })
