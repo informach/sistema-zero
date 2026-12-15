@@ -14,8 +14,10 @@ import { placeCenaActor, readCenaArrumacaoRequest, removeCenaActor } from '../st
 import {
   applyCenaArrumacaoToWorkspace,
   applyCenaStageRequestToWorkspace,
+  CENA_VENDO_CLASS,
   cenaActorHats,
   cenaActorStacks,
+  showCenaActorBlocks,
 } from '../stageWorkspace'
 
 beforeAll(() => {
@@ -188,6 +190,40 @@ describe('pôr e tirar personagem (painel do Estúdio)', () => {
 })
 
 describe('trocar o escolhido mostra os "Quando" dele (L4, F7)', () => {
+  test('troca rápida deixa aceso só o último escolhido e limpa ao escolher quem não tem programa', () => {
+    const host = document.createElement('div')
+    const hat = (quem: string) => {
+      const mark = document.createElement('div').classList
+      const block = Object.create(Blockly.BlockSvg.prototype, {
+        type: { value: 'sz_frame_cv_comecar' },
+        getFieldValue: { value: () => quem },
+        getBoundingRectangle: { value: () => new Blockly.utils.Rect(0, 40, 0, 60) },
+        addClass: { value: (name: string) => mark.add(name) },
+        removeClass: { value: (name: string) => mark.remove(name) },
+        isDisposed: { value: () => false },
+      }) as Blockly.BlockSvg
+      return { block, mark }
+    }
+    const gato = hat('pronta:gato')
+    const peixe = hat('pronta:peixe')
+    const workspace = Object.create(Blockly.WorkspaceSvg.prototype, {
+      getTopBlocks: { value: () => [gato.block, peixe.block] },
+      getInjectionDiv: { value: () => host },
+      scrollBoundsIntoView: { value: () => {} },
+    }) as Blockly.WorkspaceSvg
+    const choose = (name: string) => showCenaActorBlocks(workspace, name, { onlyHats: true })
+    expect(choose('pronta:gato')).toBe(1)
+    expect(choose('pronta:peixe')).toBe(1)
+    expect(gato.mark.contains('sz-cv-ver')).toBe(false)
+    expect(peixe.mark.contains('sz-cv-ver')).toBe(true)
+    expect(host.classList.contains(CENA_VENDO_CLASS)).toBe(true)
+    expect(choose('pronta:gato')).toBe(1)
+    expect(peixe.mark.contains('sz-cv-ver')).toBe(false)
+    expect(choose('pronta:sapo')).toBe(0)
+    expect(gato.mark.contains('sz-cv-ver')).toBe(false)
+    expect(host.classList.contains(CENA_VENDO_CLASS)).toBe(false)
+  })
+
   test('só os chapéus do personagem; o pedido diz se mudou o palco', async () => {
     const workspace = new Blockly.Workspace()
     try {

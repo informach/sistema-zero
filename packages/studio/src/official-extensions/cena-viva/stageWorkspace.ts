@@ -103,7 +103,7 @@ export function cenaActorHats(workspace: Blockly.Workspace, quem: string): Block
 export const CENA_VER_BLOCOS_MS = 2000
 /** Na injeção, enquanto os programas de um personagem estão em destaque (os outros esmaecem). */
 export const CENA_VENDO_CLASS = 'sz-cv-vendo'
-const vendo = new WeakMap<Blockly.WorkspaceSvg, object>()
+const clearHighlight = new WeakMap<Blockly.WorkspaceSvg, () => void>()
 
 /**
  * "Ver os blocos" (F3) e a troca do escolhido (F7, só os chapéus dele): rola até os programas do personagem e os destaca por um instante
@@ -117,7 +117,10 @@ export function showCenaActorBlocks(
   const stacks = (
     options.onlyHats ? cenaActorHats(workspace, quem) : cenaActorStacks(workspace, quem)
   ).filter((block): block is Blockly.BlockSvg => block instanceof Blockly.BlockSvg)
-  if (stacks.length === 0 || !(workspace instanceof Blockly.WorkspaceSvg)) return stacks.length
+  if (!(workspace instanceof Blockly.WorkspaceSvg)) return stacks.length
+  // Inclusive sem chapéu próprio, a nova escolha encerra o destaque da anterior.
+  clearHighlight.get(workspace)?.()
+  if (stacks.length === 0) return 0
   const boxes = stacks.map((block) => block.getBoundingRectangle())
   const union = new Blockly.utils.Rect(
     Math.min(...boxes.map((box) => box.top)),
@@ -127,17 +130,15 @@ export function showCenaActorBlocks(
   )
   workspace.scrollBoundsIntoView?.(union, 16)
   for (const block of stacks) block.addClass('sz-cv-ver')
-  // O canvas (F7): os outros programas esmaecem no mesmo instante. Um pedido novo antes do fim
-  // renova o prazo: só o último tira a marca.
   const host = workspace.getInjectionDiv?.()
-  const token = {}
-  vendo.set(workspace, token)
   host?.classList.add(CENA_VENDO_CLASS)
-  setTimeout(() => {
+  const clear = () => {
+    clearTimeout(timer)
     for (const block of stacks) if (!block.isDisposed()) block.removeClass('sz-cv-ver')
-    if (vendo.get(workspace) !== token) return
-    vendo.delete(workspace)
     host?.classList.remove(CENA_VENDO_CLASS)
-  }, CENA_VER_BLOCOS_MS)
+    clearHighlight.delete(workspace)
+  }
+  const timer = setTimeout(clear, CENA_VER_BLOCOS_MS)
+  clearHighlight.set(workspace, clear)
   return stacks.length
 }
