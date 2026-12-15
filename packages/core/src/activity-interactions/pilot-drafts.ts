@@ -146,6 +146,7 @@ export function createMissaoSaberDraft(
             justification: 'Conte como pensou',
             lab: 'Investigue e compare',
             pieces: 'Monte a figura',
+            faisca_game: 'Vamos brincar',
           }[template.interaction.kind],
           learnerDocument: null,
           workspace: { kind: 'interactive', interaction: template.interaction },

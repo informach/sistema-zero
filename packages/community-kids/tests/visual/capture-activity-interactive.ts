@@ -67,9 +67,47 @@ try {
       .waitFor()
     await page.close()
   }
+  // Jogos da Faísca · Básico: as 13 rodadas iniciais, a abertura e a trilha, em três tamanhos.
+  let faisca = 0
+  for (const viewport of [
+    { width: 1440, height: 1000 },
+    { width: 820, height: 1180 },
+    { width: 390, height: 844 },
+  ]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' })
+    page.on('pageerror', (error) => errors.push(error.message))
+    const screens = [
+      ['faisca-abertura', '/?tela=abertura&jogo=5'],
+      ['faisca-trilha', '/?tela=trilha'],
+      ...Array.from({ length: 13 }, (_, index) => [
+        `faisca-jogo-${index + 1}`,
+        `/?jogo=${index + 1}`,
+      ]),
+    ] as const
+    for (const [name, path] of screens) {
+      await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
+      if (name.startsWith('faisca-jogo'))
+        await page.getByRole('button', { name: 'Conferir' }).waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
+        throw new Error(`Conteúdo sai da tela: ${name}, ${viewport.width}px`)
+      for (const action of await page.locator('.fg-stage button, .fx-botao').all()) {
+        const box = await action.boundingBox()
+        if (box && box.width > 0 && (box.height < 44 || box.width < 44))
+          throw new Error(`Alvo de toque menor que 44px: ${name}, ${viewport.width}px`)
+      }
+      await page.screenshot({
+        path: resolve(output, `${name}-${viewport.width}.png`),
+        fullPage: true,
+        animations: 'disabled',
+      })
+      faisca++
+    }
+    await page.close()
+  }
   if (errors.length) throw new Error(errors.join('\n'))
   console.log(
-    '12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos.',
+    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (13 jogos, abertura e trilha em 1440, 820 e 390), sem transbordamento e com alvos de 44px.`,
   )
 } finally {
   await browser.close()

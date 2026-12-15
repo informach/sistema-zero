@@ -1,0 +1,169 @@
+/* ============================================================
+   JOGOS DA FAÍSCA (15/12/2026): o movimento dos jogos `faisca_game` (biblioteca
+   Matemática · Faísca · Básico). Mora no member-shell porque dois hosts desenham o jogo:
+   o player da criança no kids e o "Testar" do admin. Importado pelo `globals.css` dos dois.
+   Em `@layer components`, para as utilitárias do Tailwind continuarem vencendo.
+   Quem pede menos movimento fica sem as animações (só a mudança de estado).
+   ============================================================ */
+@layer components {
+  .fg-stage {
+    --fg-sombra: 0 5px 0 rgb(15 23 42 / 0.12);
+  }
+  .fg-pop {
+    animation: fg-pop 0.28s ease-out;
+  }
+  .fg-wrong {
+    animation: fg-shake 0.45s ease-in-out 2;
+  }
+  .fg-hop {
+    animation: fg-hop 0.6s ease-in-out 2;
+  }
+  .fg-beam {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: 50% 100%;
+  }
+  .fg-turn > svg {
+    transition: transform 0.2s ease;
+  }
+
+  /* A abertura e a trilha da biblioteca (Kids): o desenho que flutua e a parada de agora. */
+  .fg-float {
+    animation: fg-hop 2.4s ease-in-out infinite;
+  }
+  .fg-agora {
+    animation: fg-agora 1.8s ease-out infinite;
+  }
+
+  /* Celebração: cinco estrelas que sobem a partir do centro. */
+  .fg-star {
+    animation: fg-star 1.1s ease-out forwards;
+    animation-delay: calc(var(--fg-i, 0) * 0.08s);
+    opacity: 0;
+  }
+  .fg-star:nth-child(1) {
+    --fg-x: -160px;
+    --fg-y: -90px;
+  }
+  .fg-star:nth-child(2) {
+    --fg-x: -70px;
+    --fg-y: -140px;
+  }
+  .fg-star:nth-child(3) {
+    --fg-x: 0px;
+    --fg-y: -170px;
+  }
+  .fg-star:nth-child(4) {
+    --fg-x: 80px;
+    --fg-y: -140px;
+  }
+  .fg-star:nth-child(5) {
+    --fg-x: 170px;
+    --fg-y: -90px;
+  }
+
+  /* Cubos em CSS 3D, sem WebGL. */
+  .fg-scene {
+    perspective: 900px;
+    overflow: hidden;
+    cursor: grab;
+  }
+  .fg-world {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease;
+  }
+  .fg-cube {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease;
+  }
+  .fg-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgb(255 255 255 / 0.85);
+    border-radius: 6px;
+    background: #f97316;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.25rem;
+    backface-visibility: hidden;
+  }
+}
+
+@keyframes fg-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0.3;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes fg-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+@keyframes fg-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes fg-agora {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 192 46 / 0.85);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgb(255 192 46 / 0);
+  }
+}
+@keyframes fg-star {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--fg-x), var(--fg-y)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-pop,
+  .fg-wrong,
+  .fg-hop,
+  .fg-float,
+  .fg-agora,
+  .fg-star {
+    animation: none;
+  }
+  .fg-star {
+    opacity: 0;
+  }
+  .fg-beam,
+  .fg-world,
+  .fg-cube {
+    transition: none;
+  }
+}

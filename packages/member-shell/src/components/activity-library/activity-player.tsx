@@ -14,6 +14,7 @@ import {
   activityLevelsLabel,
 } from '@sistemazero/core/activity-library'
 import { Button } from '@sistemazero/ui/button'
+import { ArrowRight, Star, Trophy } from 'lucide-react'
 import {
   type ComponentType,
   type ReactNode,
@@ -353,6 +354,16 @@ export function ActivityPlayer({
     }),
   })).filter((group) => group.steps.length > 0)
   const currentPhase = phases.find((group) => group.steps.some(({ item }) => item.id === current))
+  /** Rodadas da Faísca: todas as etapas são jogos; a navegação vira estrelas, sem texto. */
+  const gameMode =
+    view.content.steps.length > 0 &&
+    view.content.steps.every(
+      (item) =>
+        item.workspace.kind === 'interactive' && item.workspace.interaction.kind === 'faisca_game',
+    )
+  const rounds = phases.flatMap((group) => group.steps).sort((a, b) => a.index - b.index)
+  const currentRound = rounds.find((entry) => entry.item.id === current)
+  const nextRound = rounds.find((entry) => !entry.done && entry.item.id !== current)
   const subtitle = [
     ACTIVITY_FORMAT_LABELS[view.content.format],
     view.content.levels ? activityLevelsLabel(view.content.levels) : null,
@@ -465,7 +476,30 @@ export function ActivityPlayer({
         </div>
       ) : null}
 
-      <nav aria-label="Etapas da atividade" className="flex flex-col gap-2">
+      {gameMode ? (
+        <nav aria-label="Rodadas" className="flex flex-wrap items-center justify-center gap-3">
+          {rounds.map((entry, index) => (
+            <button
+              key={entry.item.id}
+              type="button"
+              aria-current={entry.item.id === current ? 'step' : undefined}
+              aria-label={`Rodada ${index + 1}${entry.done ? ', feita' : ''}`}
+              disabled={busy || interactionDirty}
+              onClick={() => setCurrent(entry.item.id)}
+              className="flex size-16 items-center justify-center rounded-full bg-card shadow-[0_5px_0_rgb(15_23_42/0.12)] aria-[current=step]:ring-4 aria-[current=step]:ring-amber-300 disabled:opacity-60"
+            >
+              <Star
+                className={
+                  entry.done ? 'size-10 fill-yellow-300 text-yellow-500' : 'size-10 text-slate-300'
+                }
+                aria-hidden="true"
+              />
+            </button>
+          ))}
+        </nav>
+      ) : null}
+
+      <nav aria-label="Etapas da atividade" className={gameMode ? 'hidden' : 'flex flex-col gap-2'}>
         <ol className="flex flex-wrap gap-2">
           {phases.map((group, index) => {
             const only = group.steps.length === 1 ? group.steps[0] : undefined
@@ -519,7 +553,15 @@ export function ActivityPlayer({
               : 'flex flex-col gap-3 rounded-3xl border border-border p-4'
           }
         >
-          <h2 className={interactive ? 'sz-display text-2xl font-bold' : 'text-lg font-semibold'}>
+          <h2
+            className={
+              gameMode
+                ? 'sr-only'
+                : interactive
+                  ? 'sz-display text-2xl font-bold'
+                  : 'text-lg font-semibold'
+            }
+          >
             {step.title}
           </h2>
           {guidance && workspace?.kind !== 'interactive' ? (
@@ -570,6 +612,17 @@ export function ActivityPlayer({
               onDirty={setInteractionDirty}
               comoConferiu={comoConferiu}
             />
+          ) : null}
+          {gameMode && currentRound?.done && nextRound ? (
+            <div className="flex justify-center">
+              <Button
+                className="min-h-16 gap-2 rounded-full px-8 text-xl"
+                disabled={busy || interactionDirty}
+                onClick={() => setCurrent(nextRound.item.id)}
+              >
+                Próxima rodada <ArrowRight className="size-7" aria-hidden="true" />
+              </Button>
+            </div>
           ) : null}
 
           {workspace?.kind === 'project' ? (
@@ -784,7 +837,20 @@ export function ActivityPlayer({
         </div>
       ) : null}
 
-      {open ? (
+      {open && gameMode && view.missing.length === 0 && !interactionDirty ? (
+        <div className="flex flex-col items-center gap-3">
+          <Button
+            className="min-h-16 gap-2 rounded-full px-8 text-xl"
+            disabled={busy || attempt.state === 'paused'}
+            onClick={() =>
+              run(() => api.complete(attempt.id, attempt.version), 'Atividade concluída.')
+            }
+          >
+            <Trophy className="size-7" aria-hidden="true" /> Terminei!
+          </Button>
+        </div>
+      ) : null}
+      {open && !gameMode ? (
         <footer
           className={`flex flex-col gap-3 rounded-3xl border border-border p-4 ${interactive ? 'bg-card sm:p-6' : ''}`}
         >
@@ -829,7 +895,7 @@ export function ActivityPlayer({
             </Button>
           </div>
         </footer>
-      ) : (
+      ) : open ? null : (
         <p role="status" className="rounded-3xl border border-border p-4 text-sm">
           {attempt.state === 'completed'
             ? interactive

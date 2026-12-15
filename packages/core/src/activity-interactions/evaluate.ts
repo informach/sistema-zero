@@ -1,3 +1,5 @@
+import { evaluateFaiscaGame } from '../activity-games/evaluate'
+import { isFaiscaGameAnswered } from '../activity-games/schemas'
 import { evaluateActivityLab } from '../activity-labs/evaluate'
 import { isActivityLabAnswered } from '../activity-labs/schemas'
 import { evaluateActivityPieces } from '../activity-pieces/evaluate'
@@ -35,6 +37,10 @@ export function evaluateActivityInteraction(
       summary: summary.slice(0, 1_200),
     })
 
+  if (definition.kind === 'faisca_game' && state.kind === 'faisca_game')
+    return ActivityInteractionEvaluationSchema.parse(
+      evaluateFaiscaGame(definition.config, definition.solution, state),
+    )
   if (definition.kind === 'lab' && state.kind === 'lab')
     return ActivityInteractionEvaluationSchema.parse(
       evaluateActivityLab(definition.config, definition.solution, state),
@@ -218,6 +224,8 @@ export function isActivityInteractionAnswered(
   } catch {
     return false
   }
+  if (definition.kind === 'faisca_game' && state.kind === 'faisca_game')
+    return isFaiscaGameAnswered(definition.config, state)
   if (definition.kind === 'lab' && state.kind === 'lab')
     return isActivityLabAnswered(definition.config, state)
   if (definition.kind === 'pieces' && state.kind === 'pieces')

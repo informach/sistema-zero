@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import {
   ACTIVITY_INTERACTION_REQUEST_MAX_BYTES,
+  ActivityInteractionMarksSchema,
   ActivityInteractionReviewSchema,
   ActivityInteractionStateSchema,
   ActivityInteractionSupportSchema,
@@ -219,6 +220,7 @@ export const ActivityInteractionViewSchema = z
     result: z.enum(['saved', 'passed', 'not_yet', 'recorded', 'pending']),
     submitted: z.boolean().optional(),
     review: ActivityInteractionReviewSchema.optional(),
+    marks: ActivityInteractionMarksSchema.optional(),
     feedback: z.string().max(4_000),
     summary: z.string().max(4_000),
     withSupport: z.boolean(),

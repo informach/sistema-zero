@@ -4,6 +4,7 @@ import type {
   ActivityInteractionView,
   ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
+import { isFaiscaGameAnswered } from '@sistemazero/core/activity-games'
 import {
   ACTIVITY_CHECKED_MAX,
   type ActivityInteractionState,
@@ -20,6 +21,7 @@ import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { ActivityInteractionFields } from './activity-interaction-fields'
 import { type ActivityPlayerApi, ActivityRequestError } from './activity-player-api'
+import { FaiscaGameStage } from './games/faisca-game-stage'
 
 const MathRepresentationBoard = lazy(() =>
   import('./math-representation-board').then((module) => ({
@@ -86,15 +88,17 @@ export function ActivityInteractiveWorkspace({
   const delayedFeedback = feedbackMode === 'after_finish'
   const recordingExplanation = interaction.kind === 'justification'
   const hasResponse =
-    interaction.kind === 'lab' && state.kind === 'lab'
-      ? isActivityLabAnswered(interaction.config, state)
-      : interaction.kind === 'pieces' && state.kind === 'pieces'
-        ? isActivityPiecesAnswered(interaction.config, state)
-        : state.kind === 'choice'
-          ? state.choiceId !== null
-          : state.kind === 'numeric' || state.kind === 'justification'
-            ? state.answer.trim().length > 0
-            : true
+    interaction.kind === 'faisca_game' && state.kind === 'faisca_game'
+      ? isFaiscaGameAnswered(interaction.config, state)
+      : interaction.kind === 'lab' && state.kind === 'lab'
+        ? isActivityLabAnswered(interaction.config, state)
+        : interaction.kind === 'pieces' && state.kind === 'pieces'
+          ? isActivityPiecesAnswered(interaction.config, state)
+          : state.kind === 'choice'
+            ? state.choiceId !== null
+            : state.kind === 'numeric' || state.kind === 'justification'
+              ? state.answer.trim().length > 0
+              : true
   const instructionsToRead = [
     interaction.prompt,
     ...(interaction.figure ? [interaction.figure.title, interaction.figure.description] : []),
@@ -231,6 +235,66 @@ export function ActivityInteractiveWorkspace({
       onBusy(false)
     }
   }
+
+  const problems = (
+    <>
+      {error ? (
+        <p role="alert" className="rounded-2xl border border-border p-3 text-sm">
+          {error}
+        </p>
+      ) : null}
+      {conflict ? (
+        <div className="flex flex-col items-start gap-2 rounded-2xl border border-border p-4">
+          <p className="text-sm">
+            Você pode carregar a resposta guardada. Isso substitui as mudanças que ainda estão nesta
+            tela.
+          </p>
+          <Button
+            className="min-h-11 rounded-full px-4"
+            variant="outline"
+            disabled={busy}
+            onClick={reloadSaved}
+          >
+            Carregar resposta guardada
+          </Button>
+        </div>
+      ) : null}
+    </>
+  )
+
+  if (interaction.kind === 'faisca_game' && state.kind === 'faisca_game')
+    return (
+      <div className="flex flex-col gap-4">
+        <FaiscaGameStage
+          stepId={stepId}
+          prompt={interaction.prompt}
+          hints={interaction.hints}
+          config={interaction.config}
+          state={state}
+          result={dirty ? undefined : result}
+          disabled={disabled}
+          readOnly={readOnly}
+          canCheck={!disabled && hasResponse}
+          delayed={delayedFeedback}
+          hintCount={hintCount}
+          onHint={() => {
+            setHintCount((value) => value + 1)
+            setWithSupport(true)
+            markDirty()
+          }}
+          onChange={(next) => {
+            setState(next)
+            markDirty()
+          }}
+          onReset={() => {
+            setState(createActivityInteractionState(interaction))
+            markDirty()
+          }}
+          onCheck={() => record('submit')}
+        />
+        {problems}
+      </div>
+    )
 
   return (
     <div className="flex flex-col gap-4">
@@ -400,27 +464,7 @@ export function ActivityInteractiveWorkspace({
           </div>
         </>
       ) : null}
-      {error ? (
-        <p role="alert" className="rounded-2xl border border-border p-3 text-sm">
-          {error}
-        </p>
-      ) : null}
-      {conflict ? (
-        <div className="flex flex-col items-start gap-2 rounded-2xl border border-border p-4">
-          <p className="text-sm">
-            Você pode carregar a resposta guardada. Isso substitui as mudanças que ainda estão nesta
-            tela.
-          </p>
-          <Button
-            className="min-h-11 rounded-full px-4"
-            variant="outline"
-            disabled={busy}
-            onClick={reloadSaved}
-          >
-            Carregar resposta guardada
-          </Button>
-        </div>
-      ) : null}
+      {problems}
       {dirty ? (
         <p role="status" className="text-sm">
           Você mudou a resposta. Salve ou registre antes de trocar de etapa.

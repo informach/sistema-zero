@@ -11,6 +11,7 @@ import {
 import { Button } from '@sistemazero/ui/button'
 import { ArrowDown, ArrowUp, CornerUpLeft, Eraser, Flag, MapPin, X } from 'lucide-react'
 import { ActivityInteractionFigureView } from './activity-interaction-figure'
+import { FaiscaGameFields } from './games/faisca-game-fields'
 import { ActivityLabFields } from './labs/activity-lab-fields'
 import { ActivityPiecesFields } from './pieces/activity-pieces-fields'
 
@@ -50,6 +51,19 @@ function InteractionResponseFields({
   hideResults = false,
   onChange,
 }: InteractionFieldsProps) {
+  if (interaction.kind === 'faisca_game' && state.kind === 'faisca_game') {
+    return (
+      <FaiscaGameFields
+        id={id}
+        config={interaction.config}
+        state={state}
+        disabled={disabled}
+        marks={new Set()}
+        onChange={onChange}
+        onSay={() => undefined}
+      />
+    )
+  }
   if (interaction.kind === 'pieces' && state.kind === 'pieces') {
     return (
       <ActivityPiecesFields

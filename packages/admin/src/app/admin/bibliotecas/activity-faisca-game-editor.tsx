@@ -1,0 +1,603 @@
+'use client'
+
+import {
+  type ActivityFaiscaGameState,
+  createFaiscaGameState,
+  FAISCA_GAME_MECHANIC_GUIDE,
+  type FaiscaGameConfig,
+  type FaiscaGameMechanic,
+  type FaiscaGameSolution,
+} from '@sistemazero/core/activity-games'
+import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
+import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import {
+  ACTIVITY_INTERACTION_VERSION,
+  type ActivityInteractionDefinition,
+} from '@sistemazero/core/activity-interactions'
+import { FaiscaGameFields } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-fields'
+import { Button } from '@sistemazero/ui/button'
+import { Input } from '@sistemazero/ui/input'
+import { Field } from '@sistemazero/ui/label'
+import { Select } from '@sistemazero/ui/select'
+import { Plus, Trash2 } from 'lucide-react'
+import { useState } from 'react'
+
+type GameDefinition = Extract<ActivityInteractionDefinition, { kind: 'faisca_game' }>
+type Props = {
+  id: string
+  value: GameDefinition
+  disabled: boolean
+  onChange: (value: GameDefinition) => void
+}
+type ConfigOf<M extends FaiscaGameMechanic> = Extract<FaiscaGameConfig, { mechanic: M }>
+type SolutionOf<M extends FaiscaGameMechanic> = Extract<FaiscaGameSolution, { mechanic: M }>
+
+const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
+  ninhos: 'Ninhos (ligar um a um)',
+  barquinho: 'Barquinho (entram e saem)',
+  balanca: 'Balança (deixar igual)',
+  colar: 'Colar (padrão que se repete)',
+  encaixe: 'Encaixe (girar a peça)',
+  caminho: 'Caminho (setas até a casa)',
+  montagem: 'Montagem (cobrir a figura)',
+  medir: 'Medir (alinhar e comparar)',
+  sequencia: 'Sequência (ordem no tempo)',
+  pistas: 'Pistas (eliminar)',
+  sorteio: 'Sorteio (chance)',
+  desenho: 'Desenho (mostrar o raciocínio)',
+  cubos3d: 'Cubos em 3D (contar o escondido)',
+}
+const QUESTION_LABELS = {
+  nos_ninhos: 'Quantos passarinhos ficam nos ninhos?',
+  sem_ninho: 'Quantos passarinhos ficam sem ninho?',
+  ninhos_faltam: 'Quantos ninhos faltam?',
+} as const
+
+const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: `${activity.number}-${index + 1}`,
+    activity,
+    index,
+    round,
+  })),
+)
+
+function fromRound(key: string): GameDefinition | null {
+  const found = ROUNDS.find((item) => item.key === key)
+  if (!found) return null
+  return structuredClone({
+    version: ACTIVITY_INTERACTION_VERSION,
+    kind: 'faisca_game',
+    prompt: found.round.prompt,
+    hints: [...found.round.hints],
+    config: found.round.config,
+    solution: found.round.solution,
+  }) as GameDefinition
+}
+
+/** O ponto de partida do tipo "Jogo da Faísca": a primeira rodada do Básico. */
+export function createDefaultFaiscaGameInteraction(): GameDefinition {
+  const first = fromRound('1-1')
+  if (!first) throw new Error('Catálogo da Faísca sem rodadas.')
+  return first
+}
+
+/**
+ * Autoria dos jogos da Faísca (somente equipe). Toda rodada começa de uma rodada pronta do
+ * catálogo; as mecânicas de contagem têm os números editáveis aqui. As outras mudam de desenho
+ * no catálogo (`core/src/activity-games/catalog.ts`), porque o desenho da rodada depende da
+ * geometria. Em todas, "Jogar aqui" confere com o mesmo avaliador do servidor.
+ */
+export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Props) {
+  const config = value.config
+  const solution = value.solution
+  const guide = FAISCA_GAME_MECHANIC_GUIDE[config.mechanic]
+  const setConfig = (next: FaiscaGameConfig) => onChange({ ...value, config: next })
+  const setSolution = (next: FaiscaGameSolution) => onChange({ ...value, solution: next })
+  return (
+    <fieldset disabled={disabled} className="flex min-w-0 flex-col gap-4">
+      <Field
+        label="Começar de uma rodada pronta"
+        htmlFor={`${id}-faisca-round`}
+        hint="Preenche o enunciado, as dicas, a brincadeira e a resposta. Depois ajuste o que quiser."
+      >
+        <Select
+          id={`${id}-faisca-round`}
+          value=""
+          onChange={(event) => {
+            const next = fromRound(event.target.value)
+            if (next) onChange(next)
+          }}
+        >
+          <option value="">Escolha uma rodada</option>
+          {FAISCA_BASICO_ACTIVITIES.map((activity) => (
+            <optgroup key={activity.number} label={`${activity.number}. ${activity.title}`}>
+              {ROUNDS.filter((item) => item.activity === activity).map((item) => (
+                <option key={item.key} value={item.key}>
+                  Rodada {item.index + 1}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </Select>
+      </Field>
+      <p className="text-sm text-muted-foreground">
+        <strong>{MECHANIC_LABELS[config.mechanic]}</strong> · treina: {guide.skill}.
+      </p>
+
+      {config.mechanic === 'ninhos' && solution.mechanic === 'ninhos' ? (
+        <NinhosFields
+          id={id}
+          config={config}
+          solution={solution}
+          onConfig={setConfig}
+          onSolution={setSolution}
+        />
+      ) : null}
+      {config.mechanic === 'barquinho' && solution.mechanic === 'barquinho' ? (
+        <BarquinhoFields
+          id={id}
+          config={config}
+          solution={solution}
+          onConfig={setConfig}
+          onSolution={setSolution}
+        />
+      ) : null}
+      {config.mechanic === 'balanca' ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          <IntField
+            id={`${id}-balanca-left`}
+            label="Maçãs no prato da esquerda"
+            value={config.left}
+            min={0}
+            max={12}
+            onChange={(left) => setConfig({ ...config, left })}
+          />
+          <IntField
+            id={`${id}-balanca-right`}
+            label="Maçãs no prato da direita"
+            value={config.right}
+            min={0}
+            max={12}
+            onChange={(right) => setConfig({ ...config, right })}
+          />
+          <IntField
+            id={`${id}-balanca-max`}
+            label="Máximo de passadas (0 = livre)"
+            value={config.maxMoves ?? 0}
+            min={0}
+            max={12}
+            onChange={(maxMoves) => {
+              const { maxMoves: _old, ...rest } = config
+              setConfig(maxMoves ? { ...rest, maxMoves } : rest)
+            }}
+          />
+        </div>
+      ) : null}
+      {config.mechanic === 'cubos3d' && solution.mechanic === 'cubos3d' ? (
+        <CubosFields
+          id={id}
+          config={config}
+          solution={solution}
+          onConfig={setConfig}
+          onSolution={setSolution}
+        />
+      ) : null}
+      {['ninhos', 'barquinho', 'balanca', 'cubos3d'].includes(config.mechanic) ? null : (
+        <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
+          O desenho desta brincadeira (peças, malha, figuras) vem da rodada pronta. Para criar um
+          desenho novo, peça à equipe de conteúdo para incluí-lo no catálogo dos jogos.
+        </p>
+      )}
+      <FaiscaGameTryOut key={JSON.stringify(config)} id={id} value={value} />
+    </fieldset>
+  )
+}
+
+function IntField({
+  id,
+  label,
+  value,
+  min,
+  max,
+  onChange,
+}: {
+  id: string
+  label: string
+  value: number
+  min: number
+  max: number
+  onChange: (value: number) => void
+}) {
+  return (
+    <Field label={label} htmlFor={id}>
+      <Input
+        id={id}
+        type="number"
+        step={1}
+        min={min}
+        max={max}
+        value={value}
+        onChange={(event) =>
+          onChange(
+            Number.isFinite(event.target.valueAsNumber)
+              ? Math.min(max, Math.max(min, Math.trunc(event.target.valueAsNumber)))
+              : min,
+          )
+        }
+      />
+    </Field>
+  )
+}
+
+/** As cartas de resposta (2 a 4 números de 0 a 9) e qual delas é a certa. */
+function OptionsFields({
+  id,
+  options,
+  answer,
+  onOptions,
+  onAnswer,
+}: {
+  id: string
+  options: readonly number[]
+  answer: number
+  onOptions: (options: number[]) => void
+  onAnswer: (answer: number) => void
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-end gap-3">
+        {options.map((option, index) => (
+          <div key={`${id}-option-${index.toString()}`} className="flex items-end gap-1">
+            <IntField
+              id={`${id}-option-${index}`}
+              label={`Carta ${index + 1}`}
+              value={option}
+              min={0}
+              max={9}
+              onChange={(next) => onOptions(options.map((old, at) => (at === index ? next : old)))}
+            />
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Remover carta ${index + 1}`}
+              disabled={options.length <= 2}
+              onClick={() => onOptions(options.filter((_, at) => at !== index))}
+            >
+              <Trash2 />
+            </Button>
+          </div>
+        ))}
+        <Button
+          variant="outline"
+          disabled={options.length >= 4}
+          onClick={() => {
+            const free = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find((n) => !options.includes(n)) ?? 0
+            onOptions([...options, free])
+          }}
+        >
+          <Plus /> Carta
+        </Button>
+      </div>
+      <IntField
+        id={`${id}-answer`}
+        label="Resposta certa (precisa estar nas cartas)"
+        value={answer}
+        min={0}
+        max={9}
+        onChange={onAnswer}
+      />
+    </div>
+  )
+}
+
+function NinhosFields({
+  id,
+  config,
+  solution,
+  onConfig,
+  onSolution,
+}: {
+  id: string
+  config: ConfigOf<'ninhos'>
+  solution: SolutionOf<'ninhos'>
+  onConfig: (config: ConfigOf<'ninhos'>) => void
+  onSolution: (solution: SolutionOf<'ninhos'>) => void
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="grid gap-3 sm:grid-cols-3">
+        <IntField
+          id={`${id}-ninhos-birds`}
+          label="Passarinhos"
+          value={config.birds}
+          min={1}
+          max={8}
+          onChange={(birds) => onConfig({ ...config, birds })}
+        />
+        <IntField
+          id={`${id}-ninhos-nests`}
+          label="Ninhos"
+          value={config.nests}
+          min={1}
+          max={8}
+          onChange={(nests) => onConfig({ ...config, nests })}
+        />
+        <Field label="Pergunta" htmlFor={`${id}-ninhos-question`}>
+          <Select
+            id={`${id}-ninhos-question`}
+            value={config.question}
+            onChange={(event) =>
+              onConfig({
+                ...config,
+                question: event.target.value as ConfigOf<'ninhos'>['question'],
+              })
+            }
+          >
+            {Object.entries(QUESTION_LABELS).map(([question, label]) => (
+              <option key={question} value={question}>
+                {label}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      </div>
+      <OptionsFields
+        id={`${id}-ninhos`}
+        options={config.options}
+        answer={solution.answer}
+        onOptions={(options) => onConfig({ ...config, options })}
+        onAnswer={(answer) => onSolution({ ...solution, answer })}
+      />
+    </div>
+  )
+}
+
+function BarquinhoFields({
+  id,
+  config,
+  solution,
+  onConfig,
+  onSolution,
+}: {
+  id: string
+  config: ConfigOf<'barquinho'>
+  solution: SolutionOf<'barquinho'>
+  onConfig: (config: ConfigOf<'barquinho'>) => void
+  onSolution: (solution: SolutionOf<'barquinho'>) => void
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      <IntField
+        id={`${id}-barquinho-start`}
+        label="Sapos no barco no começo"
+        value={config.start}
+        min={0}
+        max={9}
+        onChange={(start) => onConfig({ ...config, start })}
+      />
+      <ol className="flex flex-col gap-2">
+        {config.moves.map((move, index) => (
+          <li
+            key={`${id}-move-${index.toString()}`}
+            className="flex flex-wrap items-end gap-2 rounded-xl border border-border p-3"
+          >
+            <Field label={`Fase ${index + 1}`} htmlFor={`${id}-move-${index}-dir`}>
+              <Select
+                id={`${id}-move-${index}-dir`}
+                value={move.dir}
+                onChange={(event) =>
+                  onConfig({
+                    ...config,
+                    moves: config.moves.map((old, at) =>
+                      at === index ? { ...old, dir: event.target.value as 'in' | 'out' } : old,
+                    ),
+                  })
+                }
+              >
+                <option value="in">Entram</option>
+                <option value="out">Saem</option>
+              </Select>
+            </Field>
+            <IntField
+              id={`${id}-move-${index}-count`}
+              label="Quantos"
+              value={move.count}
+              min={1}
+              max={5}
+              onChange={(count) =>
+                onConfig({
+                  ...config,
+                  moves: config.moves.map((old, at) => (at === index ? { ...old, count } : old)),
+                })
+              }
+            />
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Remover fase ${index + 1}`}
+              disabled={config.moves.length <= 1}
+              onClick={() =>
+                onConfig({ ...config, moves: config.moves.filter((_, at) => at !== index) })
+              }
+            >
+              <Trash2 />
+            </Button>
+          </li>
+        ))}
+      </ol>
+      <Button
+        variant="outline"
+        className="w-fit"
+        disabled={config.moves.length >= 3}
+        onClick={() => onConfig({ ...config, moves: [...config.moves, { dir: 'in', count: 1 }] })}
+      >
+        <Plus /> Fase
+      </Button>
+      <OptionsFields
+        id={`${id}-barquinho`}
+        options={config.options}
+        answer={solution.answer}
+        onOptions={(options) => onConfig({ ...config, options })}
+        onAnswer={(answer) => onSolution({ ...solution, answer })}
+      />
+    </div>
+  )
+}
+
+function CubosFields({
+  id,
+  config,
+  solution,
+  onConfig,
+  onSolution,
+}: {
+  id: string
+  config: ConfigOf<'cubos3d'>
+  solution: SolutionOf<'cubos3d'>
+  onConfig: (config: ConfigOf<'cubos3d'>) => void
+  onSolution: (solution: SolutionOf<'cubos3d'>) => void
+}) {
+  const setCube = (index: number, axis: 0 | 1 | 2, next: number) =>
+    onConfig({
+      ...config,
+      cubes: config.cubes.map((cube, at) => {
+        if (at !== index) return cube
+        const copy: [number, number, number] = [cube[0], cube[1], cube[2]]
+        copy[axis] = next
+        return copy
+      }),
+    })
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm text-muted-foreground">
+        Cada cubinho tem uma posição (x, y, altura) de 0 a 3. Um cubinho no alto precisa de outro
+        embaixo.
+      </p>
+      <ol className="flex flex-col gap-2">
+        {config.cubes.map((cube, index) => (
+          <li
+            key={`${id}-cube-${index.toString()}`}
+            className="flex flex-wrap items-end gap-2 rounded-xl border border-border p-3"
+          >
+            {(['x', 'y', 'altura'] as const).map((axis, at) => (
+              <IntField
+                key={axis}
+                id={`${id}-cube-${index}-${axis}`}
+                label={`Cubinho ${index + 1}: ${axis}`}
+                value={cube[at] ?? 0}
+                min={0}
+                max={3}
+                onChange={(next) => setCube(index, at as 0 | 1 | 2, next)}
+              />
+            ))}
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Remover cubinho ${index + 1}`}
+              disabled={config.cubes.length <= 1}
+              onClick={() =>
+                onConfig({ ...config, cubes: config.cubes.filter((_, at) => at !== index) })
+              }
+            >
+              <Trash2 />
+            </Button>
+          </li>
+        ))}
+      </ol>
+      <Button
+        variant="outline"
+        className="w-fit"
+        disabled={config.cubes.length >= 9}
+        onClick={() => {
+          const used = new Set(config.cubes.map((cube) => cube.join(',')))
+          const free =
+            [0, 1, 2, 3]
+              .flatMap((x) => [0, 1, 2, 3].map((y) => [x, y, 0] as const))
+              .find((cube) => !used.has(cube.join(','))) ?? ([0, 0, 0] as const)
+          onConfig({ ...config, cubes: [...config.cubes, free] })
+        }}
+      >
+        <Plus /> Cubinho
+      </Button>
+      <OptionsFields
+        id={`${id}-cubos`}
+        options={config.options}
+        answer={solution.answer}
+        onOptions={(options) => onConfig({ ...config, options })}
+        onAnswer={(answer) => onSolution({ ...solution, answer })}
+      />
+    </div>
+  )
+}
+
+/** Jogar a rodada como a criança e conferir com o avaliador do servidor (nada é salvo). */
+function FaiscaGameTryOut({ id, value }: { id: string; value: GameDefinition }) {
+  const [open, setOpen] = useState(false)
+  const [state, setState] = useState<ActivityFaiscaGameState>(() =>
+    createFaiscaGameState(value.config),
+  )
+  const [said, setSaid] = useState<string | null>(null)
+  const [result, setResult] = useState<ReturnType<typeof evaluateFaiscaGame> | null>(null)
+  return (
+    <details
+      className="rounded-2xl border border-border p-4"
+      open={open}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold">
+        Jogar aqui e conferir
+      </summary>
+      {open ? (
+        <div className="mt-3 flex flex-col gap-3">
+          <p className="text-sm text-muted-foreground">
+            Mexa como a criança e toque em Conferir: a resposta vem do mesmo avaliador do servidor.
+            Nada fica salvo.
+          </p>
+          <FaiscaGameFields
+            id={`${id}-try`}
+            config={value.config}
+            state={state}
+            disabled={false}
+            marks={new Set(result?.result === 'not_yet' ? (result.marks ?? []) : [])}
+            onChange={(next) => {
+              setState(next)
+              setResult(null)
+            }}
+            onSay={setSaid}
+          />
+          {said ? <p className="text-sm">Zappy: {said}</p> : null}
+          <div className="flex flex-wrap gap-2">
+            <Button
+              onClick={() => {
+                try {
+                  setResult(evaluateFaiscaGame(value.config, value.solution, state))
+                } catch {
+                  setResult(null)
+                }
+              }}
+            >
+              Conferir
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setState(createFaiscaGameState(value.config))
+                setResult(null)
+                setSaid(null)
+              }}
+            >
+              Recomeçar
+            </Button>
+          </div>
+          {result ? (
+            <p role="status" className="rounded-xl border border-border p-3 text-sm">
+              <strong>{result.result === 'passed' ? 'Acertou.' : 'Ainda não.'}</strong>{' '}
+              {result.feedback}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+    </details>
+  )
+}

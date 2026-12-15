@@ -17,7 +17,7 @@ const entry =
       : 'activity-player.tsx'
 const entrypoint = resolve(import.meta.dirname, '../../src/components/activity-library', entry)
 const privatePath =
-  /activity-labs\/(?:engine\/|editorial\.ts|evaluate\.ts|manifests\.ts|source-contexts\.)|activity-pieces\/(?:editorial|solution|evaluate|verificar|solid-geometry|manifests)\.ts|activity-pieces\/catalogo\/|activity-interactions\/(?:evaluate|pilot|pilot-drafts)\.ts|missao-saber\/snapshot\//
+  /activity-labs\/(?:engine\/|editorial\.ts|evaluate\.ts|manifests\.ts|source-contexts\.)|activity-pieces\/(?:editorial|solution|evaluate|verificar|solid-geometry|manifests)\.ts|activity-pieces\/catalogo\/|activity-interactions\/(?:evaluate|pilot|pilot-drafts)\.ts|activity-games\/(?:evaluate|catalog)\.ts|missao-saber\/snapshot\//
 
 if (kind === 'player') {
   // O teste dos fields isolados não vê imports acrescentados pelo shell real. Inspecionar
