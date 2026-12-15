@@ -39,6 +39,12 @@ export function OrderStatus({
   onRestart: () => void
 }) {
   const copy = phaseCopy(kind, phase)
+  const amountLabel =
+    phase === 'done' || phase === 'activating'
+      ? 'Valor pago'
+      : phase === 'pix'
+        ? 'A pagar'
+        : 'Valor da cobrança'
   const pix = phase === 'pix' ? openPix(order) : null
   const waiting = phase === 'pix' || phase === 'processing' || phase === 'activating'
   return (
@@ -94,7 +100,7 @@ export function OrderStatus({
           </div>
         ) : null}
         <div className="flex justify-between gap-3 font-extrabold">
-          <dt>A pagar</dt>
+          <dt>{amountLabel}</dt>
           <dd>{money(order.newMoneyCents)}</dd>
         </div>
       </dl>
