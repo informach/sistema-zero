@@ -211,7 +211,8 @@ const colar = z
   .strictObject({
     mechanic: z.literal('colar'),
     colors: z.array(bead).min(2).max(4).refine(unique).readonly(),
-    beads: z.array(bead.nullable()).min(4).max(16).readonly(),
+    /** O colar tem ao menos 4 contas; o trem pode mostrar só 3 vagões (um pedaço). */
+    beads: z.array(bead.nullable()).min(3).max(16).readonly(),
     leaf: z.array(int(0, 15)).max(4).refine(unique).readonly().optional(),
     cut: z.boolean(),
     /**
@@ -232,7 +233,16 @@ const colar = z
 const encaixe = z
   .strictObject({
     mechanic: z.literal('encaixe'),
-    piece: cells,
+    /** Uma peça só (com um ou mais buracos)… */
+    piece: cells.optional(),
+    /** …ou duas ou três peças parecidas para um buraco só (só uma cabe). */
+    pieces: z
+      .array(z.strictObject({ id, cells }).readonly())
+      .min(2)
+      .max(3)
+      .refine((pieces) => unique(pieces.map((piece) => piece.id)))
+      .readonly()
+      .optional(),
     holes: z
       .array(z.strictObject({ id, cells }).readonly())
       .min(1)
@@ -511,6 +521,12 @@ const combinacoes = z
 function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[], string] | null {
   const cardIssue = config.card ? faiscaCardOptionsIssue(config) : null
   if (cardIssue) return [['card', 'options'], cardIssue]
+  if (config.mechanic === 'encaixe') {
+    if ((config.piece === undefined) === (config.pieces === undefined))
+      return [['pieces'], 'Use uma peça só ou duas a três peças, não os dois.']
+    if (config.pieces && config.holes.length !== 1)
+      return [['holes'], 'Com várias peças, o encaixe tem um buraco só.']
+  }
   if (config.mechanic === 'ninhos') {
     const room = config.nests * (config.perNest ?? 1)
     if (config.theme && !config.perNest)
@@ -549,6 +565,8 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
       return [['right'], 'A balança só equilibra com um total par de maçãs.']
     if (config.left === config.right) return [['right'], 'A balança não pode começar equilibrada.']
   }
+  if (config.mechanic === 'colar' && !config.train && config.beads.length < 4)
+    return [['beads'], 'O colar precisa de pelo menos quatro contas.']
   if (config.mechanic === 'colar' && config.train) {
     const { wagons, flag, countOf } = config.train
     if (config.beads.some((value) => value === null))
@@ -769,8 +787,14 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
   if (config.mechanic === 'cubos3d') {
     const has = (x: number, y: number, z: number) =>
       config.cubes.some((c) => c[0] === x && c[1] === y && c[2] === z)
-    if (config.cubes.some(([x, y, z]) => y > 0 && !has(x, y - 1, z)))
-      return [['cubes'], 'Todo cubinho de cima precisa estar apoiado em outro.']
+    if (config.target) {
+      // Na caixa com buracos, a criança põe cubinhos: cada um em cima de outro.
+      if (config.cubes.some(([x, y, z]) => y > 0 && !has(x, y - 1, z)))
+        return [['cubes'], 'Todo cubinho de cima precisa estar apoiado em outro.']
+    } else if (!cubesConnectedToGround(config.cubes)) {
+      // Na torre para contar, um cubinho pode ficar colado do lado (o escondido embaixo some).
+      return [['cubes'], 'Todo cubinho precisa estar colado na construção, ligada ao chão.']
+    }
     if (config.target) {
       const [w, h, d] = config.target
       if (config.cubes.some(([x, y, z]) => x >= w || y >= h || z >= d))
@@ -866,6 +890,8 @@ export const FaiscaGameSolutionSchema = z
       .strictObject({
         mechanic: z.literal('encaixe'),
         hole: id,
+        /** A peça certa, quando há várias. */
+        piece: id.optional(),
         explanation,
         card: cardSolution.optional(),
       })
@@ -1001,7 +1027,13 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
     })
     .readonly(),
   z
-    .strictObject({ mechanic: z.literal('encaixe'), turns: int(0, 3), hole: id.nullable() })
+    .strictObject({
+      mechanic: z.literal('encaixe'),
+      turns: int(0, 3),
+      hole: id.nullable(),
+      /** A peça escolhida, quando há várias (sem ela, a primeira). */
+      piece: id.optional(),
+    })
     .readonly(),
   z
     .strictObject({
@@ -1125,6 +1157,40 @@ export const ActivityFaiscaGameStateSchema = z
   })
   .readonly()
 export type ActivityFaiscaGameState = z.infer<typeof ActivityFaiscaGameStateSchema>
+
+/** Cada cubinho chega ao chão passando por cubinhos vizinhos (de lado, em cima ou embaixo). */
+function cubesConnectedToGround(cubes: readonly (readonly number[])[]): boolean {
+  const key = (cube: readonly number[]) => cube.join(',')
+  const all = new Set(cubes.map(key))
+  const reached = new Set(cubes.filter((cube) => cube[1] === 0).map(key))
+  const queue = [...reached]
+  while (queue.length) {
+    const [x = 0, y = 0, z = 0] = (queue.shift() ?? '').split(',').map(Number)
+    for (const [dx, dy, dz] of [
+      [1, 0, 0],
+      [-1, 0, 0],
+      [0, 1, 0],
+      [0, -1, 0],
+      [0, 0, 1],
+      [0, 0, -1],
+    ] as const) {
+      const next = `${x + dx},${y + dy},${z + dz}`
+      if (all.has(next) && !reached.has(next)) {
+        reached.add(next)
+        queue.push(next)
+      }
+    }
+  }
+  return reached.size === all.size
+}
+
+/** As peças do encaixe: a peça única (id `peca`) ou as peças parecidas da rodada. */
+export function faiscaEncaixePieces(
+  config: FaiscaGameConfigOf<'encaixe'>,
+): readonly Readonly<{ id: string; cells: readonly FaiscaCell[] }>[] {
+  if (config.pieces) return config.pieces as readonly { id: string; cells: FaiscaCell[] }[]
+  return config.piece ? [{ id: 'peca', cells: config.piece as FaiscaCell[] }] : []
+}
 
 /** Posições das contas que a criança preenche, em ordem. */
 export function faiscaBeadBlanks(config: FaiscaGameConfigOf<'colar'>): number[] {
@@ -1536,14 +1602,17 @@ export function faiscaGameSolutionIssue(
   if (config.mechanic === 'encaixe' && solution.mechanic === 'encaixe') {
     const hole = config.holes.find((item) => item.id === solution.hole)
     if (!hole) return 'O buraco certo precisa existir.'
-    if (faiscaFittingTurns(config.piece as FaiscaCell[], hole.cells as FaiscaCell[]).length === 0)
-      return 'A peça precisa caber no buraco certo depois de girar.'
-    if (
-      faiscaFittingTurns(config.piece as FaiscaCell[], hole.cells as FaiscaCell[]).includes(
-        config.startTurns,
-      )
-    )
+    const pieces = faiscaEncaixePieces(config)
+    if (config.pieces && solution.piece === undefined) return 'Diga qual peça é a certa.'
+    const right = pieces.find((piece) => piece.id === (solution.piece ?? pieces[0]?.id))
+    if (!right) return 'A peça certa precisa existir.'
+    const fits = (piece: { cells: readonly FaiscaCell[] }) =>
+      faiscaFittingTurns(piece.cells as FaiscaCell[], hole.cells as FaiscaCell[])
+    if (fits(right).length === 0) return 'A peça precisa caber no buraco certo depois de girar.'
+    if (fits(right).includes(config.startTurns))
       return 'A peça não pode começar já na posição certa.'
+    if (pieces.some((piece) => piece.id !== right.id && fits(piece).length > 0))
+      return 'Só uma peça pode caber no buraco.'
   }
   if (config.mechanic === 'montagem' && solution.mechanic === 'montagem') {
     if (
@@ -1677,7 +1746,14 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
           ...(config.train?.flag !== undefined ? { flag: null } : {}),
         }
       case 'encaixe':
-        return { mechanic: 'encaixe', turns: config.startTurns, hole: null }
+        return config.pieces
+          ? {
+              mechanic: 'encaixe',
+              turns: config.startTurns,
+              hole: null,
+              piece: config.pieces[0]?.id,
+            }
+          : { mechanic: 'encaixe', turns: config.startTurns, hole: null }
       case 'caminho':
         return { mechanic: 'caminho', commands: [] }
       case 'montagem':
@@ -1774,6 +1850,11 @@ export function parseFaiscaGameState(
   if (config.mechanic === 'encaixe' && play.mechanic === 'encaixe') {
     if (play.hole !== null && !config.holes.some((hole) => hole.id === play.hole))
       fail('Buraco desconhecido.')
+    if (
+      play.piece !== undefined &&
+      !faiscaEncaixePieces(config).some((piece) => piece.id === play.piece)
+    )
+      fail('Peça desconhecida.')
   }
   if (config.mechanic === 'caminho' && play.mechanic === 'caminho') {
     if (play.commands.length > config.maxCommands) fail('Setas demais para este caminho.')

@@ -376,7 +376,7 @@
                           "count": 2
                         }
                       ],
-                      "options": [2, 3, 7]
+                      "options": [2, 3, 4]
                     },
                     "solution": {
                       "mechanic": "barquinho",
@@ -419,7 +419,7 @@
                           "count": 3
                         }
                       ],
-                      "options": [1, 4, 7]
+                      "options": [3, 4, 7]
                     },
                     "solution": {
                       "mechanic": "barquinho",
@@ -1130,28 +1130,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois buracos parecidos. Só um serve para esta peça!",
-                    "hints": ["Gire a peça. Só um buraco consegue ficar igual a ela."],
+                    "prompt": "Duas peças parecidas. Só uma cabe no buraco!",
+                    "hints": ["Gire as duas. Só uma consegue ficar igual ao buraco."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "encaixe",
-                      "piece": [[0, 0], [0, 1], [1, 1], [1, 2]],
-                      "holes": [
+                      "pieces": [
                         {
-                          "id": "espelho",
-                          "cells": [[2, 1], [1, 2], [2, 2], [1, 3]]
+                          "id": "laranja",
+                          "cells": [[0, 0], [0, 1], [1, 1], [1, 2]]
                         },
                         {
-                          "id": "certo",
-                          "cells": [[6, 1], [7, 1], [5, 2], [6, 2]]
+                          "id": "roxa",
+                          "cells": [[1, 0], [0, 1], [1, 1], [0, 2]]
+                        }
+                      ],
+                      "holes": [
+                        {
+                          "id": "buraco",
+                          "cells": [[2, 1], [3, 1], [1, 2], [2, 2]]
                         }
                       ],
                       "startTurns": 0
                     },
                     "solution": {
                       "mechanic": "encaixe",
-                      "hole": "certo",
-                      "explanation": "Isso! O outro buraco é espelhado: girando, a peça nunca cabe nele."
+                      "hole": "buraco",
+                      "piece": "laranja",
+                      "explanation": "Isso! A roxa é espelhada: girando, ela nunca cabe no buraco."
                     }
                   }
                 },
@@ -1887,7 +1893,7 @@
                           "id": "verde",
                           "color": "verde",
                           "length": 5,
-                          "offset": 2
+                          "offset": 3
                         },
                         {
                           "id": "laranja",
@@ -1940,7 +1946,7 @@
                           "id": "laranja",
                           "color": "laranja",
                           "length": 6,
-                          "offset": 3
+                          "offset": 2
                         }
                       ],
                       "asks": ["diferenca"],
@@ -1983,7 +1989,7 @@
                           "id": "verde",
                           "color": "verde",
                           "length": 5,
-                          "offset": 4
+                          "offset": 5
                         },
                         {
                           "id": "laranja",
@@ -3433,7 +3439,7 @@
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cubos3d",
-                      "cubes": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0]],
+                      "cubes": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [1, 1, 0]],
                       "options": [3, 4, 5]
                     },
                     "solution": {
@@ -3502,11 +3508,11 @@
                       "cubes": [
                         [0, 0, 0],
                         [1, 0, 0],
-                        [0, 0, 1],
-                        [1, 0, 1],
                         [0, 1, 0],
                         [1, 1, 0],
-                        [0, 1, 1]
+                        [1, 0, 1],
+                        [0, 1, 1],
+                        [1, 1, 1]
                       ],
                       "options": [6, 7, 8]
                     },

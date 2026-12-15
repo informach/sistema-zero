@@ -319,7 +319,9 @@ describe('erros típicos do intermediário', () => {
     if (r2.config.mechanic !== 'caminho') throw new Error('caminho')
     expect(faiscaShortestPath(r2.config)).toBe(10)
     const longer = ['right', 'left', ...pathThrough(r2.config)] as const
-    expect(evaluate(r2, withPlay(r2, { commands: longer })).feedback).toContain('com 10 setas')
+    expect(evaluate(r2, withPlay(r2, { commands: longer })).feedback).toContain(
+      `usou ${longer.length} setas`,
+    )
     const toy = at(6, 2)
     if (toy.config.mechanic !== 'caminho' || !toy.config.given) throw new Error('toy')
     expect(faiscaTracePath(toy.config, toy.config.given).points.at(-1)).toEqual({ x: 3, y: 0 })

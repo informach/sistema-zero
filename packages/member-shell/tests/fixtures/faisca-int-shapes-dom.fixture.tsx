@@ -188,8 +188,8 @@ test('brinquedos dos cartões: voar, encaixar e contar os pedacinhos', async () 
   await mount(round(7, 2), 'toy', async ({ container, tap }) => {
     expect(container.querySelectorAll('[aria-label^="Peça "]')).toHaveLength(5)
     await tap('Peça d')
-    await tap('Girar a peça escolhida')
-    await tap('Casa 3, 3')
+    for (let i = 0; i < 3; i++) await tap('Girar a peça escolhida')
+    await tap('Casa 4, 2')
     expect(labels(container)).toContain('Quadro: a peça encaixou')
   })
   await mount(round(8, 2), 'toy', async ({ container, tap, wait }) => {

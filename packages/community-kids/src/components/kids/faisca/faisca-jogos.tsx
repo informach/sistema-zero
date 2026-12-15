@@ -59,7 +59,7 @@ import {
   type Item,
 } from '@/lib/faisca-biblioteca'
 import { KidsMascot } from '../mascot'
-import { corDa, FAISCA_COR, type FaiscaParte, ZappyFala } from './faisca-parts'
+import { ZappyFala } from './faisca-parts'
 
 /**
  * Os jogos da Matemática · Faísca · Básico no Kids (proposta aprovada no Canvas, 15/12/2026): a
@@ -99,12 +99,38 @@ export function faiscaGameMechanic(content: LearnerActivityContent): FaiscaGameM
   return mechanic
 }
 
-/** O Básico em três cores; o Intermediário todo em verdes, como no mapa aprovado. */
-const COR_DA_ILHA: Readonly<
-  Record<FaiscaTrail['level'], Readonly<Record<1 | 2 | 3, FaiscaParte>>>
-> = {
-  basico: { 1: 'aprender', 2: 'estudio', 3: 'criar' },
-  intermediario: { 1: 'aprender', 2: 'molda', 3: 'aprender' },
+/**
+ * As cores das ilhas, dos mapas aprovados das duas bibliotecas (Básico e Intermediário): Ilha 1
+ * azul, Ilha 2 verde, Ilha 3 roxa e o Desafio 3D (a parada dos cubos) em azul-marinho. A mesma ilha
+ * tem a mesma cor no mapa e na tela do jogo. `clara` é o fundo da tela de jogo e `linha`, as bordas.
+ */
+type CorDeIlha = Readonly<{ cor: string; degrau: string; clara: string; linha: string }>
+const COR_DA_ILHA: Readonly<Record<1 | 2 | 3 | 'desafio', CorDeIlha>> = {
+  1: { cor: '#1b5cf3', degrau: '#1343b8', clara: '#dbe6ff', linha: '#a9cdf0' },
+  // O verde da proposta (#0f9a55) um tom mais fundo: o texto branco miúdo da pílula pede 4,5:1.
+  2: { cor: '#0d874b', degrau: '#0a6e3c', clara: '#d5f2e1', linha: '#9fd8b8' },
+  3: { cor: '#6d3bf5', degrau: '#4b22c9', clara: '#e5e0f7', linha: '#c8bdf0' },
+  desafio: { cor: '#0f1a33', degrau: '#000000', clara: '#d6deea', linha: '#9fb3c8' },
+}
+
+/** A cor de uma parada: a da ilha, ou a do Desafio 3D na parada dos cubos. */
+export function faiscaCorDaParada(
+  island: 1 | 2 | 3,
+  mechanic: FaiscaGameMechanic | null,
+): CorDeIlha {
+  return mechanic === 'cubos3d' ? COR_DA_ILHA.desafio : COR_DA_ILHA[island]
+}
+
+/** As variáveis de cor (`--fx-*` das peças e `--fg-ilha*` da tela de jogo) de uma cor de ilha. */
+function variaveisDaIlha({ cor, degrau, clara, linha }: CorDeIlha): CSSProperties {
+  return {
+    '--fx-cor': cor,
+    '--fx-degrau': degrau,
+    '--fg-ilha': cor,
+    '--fg-ilha-escura': degrau,
+    '--fg-ilha-clara': clara,
+    '--fg-ilha-linha': linha,
+  } as CSSProperties
 }
 
 /** A rodada que é um cartão de desafio (a figura parada e as alternativas A–E). */
@@ -121,20 +147,6 @@ type AberturaAcao =
   | { kind: 'continue'; onContinue: () => void }
   | { kind: 'locked' }
 
-/** Os tons claros de cada cor de ilha: o fundo da tela de jogo e as bordas. */
-const ILHA_CLARA: Readonly<Record<FaiscaParte, { clara: string; linha: string }>> = {
-  inicio: { clara: '#d5f2e1', linha: '#9fd8b8' },
-  aprender: { clara: '#d5f2e1', linha: '#9fd8b8' },
-  criar: { clara: '#ebe3fe', linha: '#c4b0fa' },
-  espaco: { clara: '#fbe6d0', linha: '#efbd8c' },
-  ajuda: { clara: '#fff3d0', linha: '#f2cf6b' },
-  pinta: { clara: '#ebe3fe', linha: '#c4b0fa' },
-  molda: { clara: '#d4eef0', linha: '#93d0d5' },
-  estudio: { clara: '#dde7fe', linha: '#a9c1fb' },
-  pensa: { clara: '#fbe6d0', linha: '#efbd8c' },
-  rosa: { clara: '#fbdcea', linha: '#f0a3c6' },
-}
-
 /** O jogo na trilha: a parada, a cor da ilha (variáveis da tela de jogo) e o rótulo da pílula. */
 export type FaiscaJogoNaTrilha = Readonly<{
   parada: ReturnType<typeof faiscaParadaDoJogo>
@@ -147,21 +159,13 @@ export function faiscaJogoNaTrilha(
   mechanic: FaiscaGameMechanic,
 ): FaiscaJogoNaTrilha {
   const parada = faiscaParadaDoJogo(title, mechanic)
-  const parte = parada
-    ? COR_DA_ILHA[parada.trail.level][parada.stop.island]
-    : ('aprender' satisfies FaiscaParte)
-  const { cor, degrau } = FAISCA_COR[parte]
-  const { clara, linha } = ILHA_CLARA[parte]
+  const corDaIlha = parada
+    ? faiscaCorDaParada(parada.stop.island, parada.stop.mechanic)
+    : COR_DA_ILHA[1]
   const ilha = parada?.trail.islands.find((each) => each.number === parada.stop.island)
   return {
     parada,
-    cores: {
-      ...corDa(parte),
-      '--fg-ilha': cor,
-      '--fg-ilha-escura': degrau,
-      '--fg-ilha-clara': clara,
-      '--fg-ilha-linha': linha,
-    } as CSSProperties,
+    cores: variaveisDaIlha(corDaIlha),
     stop: {
       number: parada?.stop.number ?? null,
       eyebrow: ilha ? `Ilha ${ilha.number} · ${ilha.title}` : 'Jogo de pensar',
@@ -700,7 +704,7 @@ export function FaiscaTrilhaBiblioteca({
             key={ilha.number}
             aria-label={titulo}
             className="fx-hero flex flex-col gap-5 px-5 py-6 md:px-8"
-            style={corDa(COR_DA_ILHA[trilha.level][ilha.number as 1 | 2 | 3])}
+            style={variaveisDaIlha(COR_DA_ILHA[ilha.number as 1 | 2 | 3])}
           >
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="sz-display fx-sombra text-2xl md:text-3xl">{titulo}</h2>
@@ -749,7 +753,10 @@ function Parada({
           ? 'a próxima'
           : 'para jogar'
   return (
-    <li className={cn('flex w-32 flex-col items-center sm:w-36', baixa && 'sm:translate-y-8')}>
+    <li
+      className={cn('flex w-32 flex-col items-center sm:w-36', baixa && 'sm:translate-y-8')}
+      style={parada.mechanic === 'cubos3d' ? variaveisDaIlha(COR_DA_ILHA.desafio) : undefined}
+    >
       <Link
         href={href}
         prefetch={false}

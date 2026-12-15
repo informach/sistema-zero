@@ -19,6 +19,7 @@ import {
   faiscaBusDelta,
   faiscaChanceAnswer,
   faiscaCubesMissing,
+  faiscaEncaixePieces,
   faiscaHouseClueHolds,
   faiscaMirrorExpected,
   faiscaMonsterMatches,
@@ -146,12 +147,12 @@ export function evaluateFaiscaGame(
   if (config.mechanic === 'balanca' && play.mechanic === 'balanca') {
     if (play.left !== play.right)
       return notYet(
-        'A balança ainda está torta. Passe maçãs do lado mais pesado.',
+        'A balança ainda pende. Qual lado está mais pesado?',
         `${play.left} e ${play.right}.`,
       )
     if (config.maxMoves !== undefined && play.moves > config.maxMoves)
       return notYet(
-        `Equilibrou! Agora tente com só ${config.maxMoves} ${config.maxMoves === 1 ? 'passada' : 'passadas'}.`,
+        'Ficou reta! Mas dá para passar MENOS maçãs. Recomece e tente.',
         `${play.moves} passadas.`,
       )
     return ok(done, `${play.left} e ${play.right}, ${play.moves} passadas.`)
@@ -204,16 +205,37 @@ export function evaluateFaiscaGame(
     play.mechanic === 'encaixe' &&
     solution.mechanic === 'encaixe'
   ) {
-    if (play.hole === null) return notYet('Leve a peça até um buraco.', 'Sem buraco.')
+    const pieces = faiscaEncaixePieces(config)
+    if (play.hole === null)
+      return notYet(
+        pieces.length > 1 ? 'Leve uma das peças até o buraco.' : 'Leve a peça até um buraco.',
+        'Sem buraco.',
+      )
     const hole = config.holes.find((item) => item.id === play.hole)
     const holeCells = (hole?.cells ?? []) as FaiscaCell[]
-    const piece = config.piece as FaiscaCell[]
+    const chosen = pieces.find((item) => item.id === (play.piece ?? pieces[0]?.id))
+    const piece = (chosen?.cells ?? []) as FaiscaCell[]
+    const rightPiece = (solution.piece ?? pieces[0]?.id) === chosen?.id
+    if (pieces.length > 1 && !rightPiece) {
+      const mirrored =
+        faiscaFittingTurns(faiscaMirrorCells(piece), holeCells).length > 0 &&
+        !faiscaSameShape(piece, holeCells)
+      return notYet(
+        mirrored
+          ? 'Essa peça é espelhada! Girar não adianta. Tente a outra.'
+          : 'Essa peça não cabe no buraco. Tente a outra.',
+        mirrored ? 'Peça espelhada.' : 'Outra peça.',
+        [chosen?.id ?? play.hole],
+      )
+    }
     if (play.hole === solution.hole && faiscaFittingTurns(piece, holeCells).includes(play.turns))
       return ok(done, `Encaixou no buraco ${play.hole}.`)
     if (play.hole === solution.hole)
-      return notYet('Quase! Gire a peça e tente de novo.', 'Buraco certo, giro diferente.', [
-        play.hole,
-      ])
+      return notYet(
+        'Quase! Gire a peça para ela ficar igual ao buraco.',
+        'Buraco certo, giro diferente.',
+        [play.hole],
+      )
     if (
       faiscaFittingTurns(faiscaMirrorCells(piece), holeCells).length &&
       !faiscaSameShape(piece, holeCells)
@@ -250,7 +272,7 @@ export function evaluateFaiscaGame(
     const shortest = faiscaShortestPath(config)
     if (solution.goal === 'shortest' && shortest !== null && play.commands.length > shortest)
       return notYet(
-        `Chegou! Mas dá para chegar com ${shortest} setas. Tente um caminho mais curto.`,
+        `Chegou! Mas usou ${play.commands.length} setas. Dá para usar menos?`,
         `${play.commands.length} setas.`,
       )
     return ok(done, `${play.commands.length} setas.`)

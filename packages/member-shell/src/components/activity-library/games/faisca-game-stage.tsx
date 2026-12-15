@@ -8,6 +8,7 @@ import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { FaiscaCardOptions } from './faisca-card'
+import { faiscaCardFigure } from './faisca-card-figure'
 import { FaiscaGameFields } from './faisca-game-fields'
 import { GameButton } from './faisca-game-kit'
 
@@ -127,19 +128,21 @@ export function FaiscaGameStage({
               )}
             </div>
             <div data-fg-view={toy ? 'brinquedo' : 'cartao'}>
-              <FaiscaGameFields
-                id={stepId}
-                config={config}
-                state={state}
-                disabled={locked}
-                marks={toy ? new Set() : marks}
-                mode={toy ? 'toy' : 'still'}
-                onChange={(next) => {
-                  setSaid(null)
-                  onChange(next)
-                }}
-                onSay={setSaid}
-              />
+              {(!toy && faiscaCardFigure(config)) || (
+                <FaiscaGameFields
+                  id={stepId}
+                  config={config}
+                  state={state}
+                  disabled={locked}
+                  marks={toy ? new Set() : marks}
+                  mode={toy ? 'toy' : 'still'}
+                  onChange={(next) => {
+                    setSaid(null)
+                    onChange(next)
+                  }}
+                  onSay={setSaid}
+                />
+              )}
             </div>
             {toy ? null : (
               <FaiscaCardOptions
