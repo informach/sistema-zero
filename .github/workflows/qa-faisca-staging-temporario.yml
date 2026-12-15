@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   conferir:
-    if: github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/qa-faisca-staging-20261215-run'
+    if: github.event.before == 'a298645cccdf7df3f5a4243dad40e69b864cfbe2' && github.run_attempt == 1 && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/qa-faisca-staging-20261215-run'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
