@@ -2,18 +2,21 @@
 
 import type { ActivityAttemptCard } from '@sistemazero/core/activity-attempts'
 import {
-  FAISCA_BASICO_ISLANDS,
   FAISCA_GAME_MECHANIC_GUIDE,
   type FaiscaGameMechanic,
+  type FaiscaTrail,
 } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   Bird,
   Box,
+  CalendarDays,
   Check,
   Clock3,
+  FlipHorizontal2,
   Gem,
+  House,
   type LucideIcon,
   Pencil,
   Play,
@@ -24,6 +27,7 @@ import {
   Scale,
   Search,
   Shapes,
+  Shirt,
   ShoppingBag,
   Star,
   Users,
@@ -31,7 +35,12 @@ import {
 import Link from 'next/link'
 import { libraryActivityHref } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
-import type { FaiscaParada, Item } from '@/lib/faisca-biblioteca'
+import {
+  type FaiscaParada,
+  faiscaParadaDoJogo,
+  faiscaTrilhaDasParadas,
+  type Item,
+} from '@/lib/faisca-biblioteca'
 import { corDa, type FaiscaParte, ZappyFala } from './faisca-parts'
 
 /**
@@ -54,6 +63,10 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   sorteio: ShoppingBag,
   desenho: Pencil,
   cubos3d: Box,
+  espelho: FlipHorizontal2,
+  roda: CalendarDays,
+  casas: House,
+  combinacoes: Shirt,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -68,10 +81,21 @@ export function faiscaGameMechanic(content: LearnerActivityContent): FaiscaGameM
   return mechanic
 }
 
-const COR_DA_ILHA: Readonly<Record<1 | 2 | 3, FaiscaParte>> = {
-  1: 'aprender',
-  2: 'estudio',
-  3: 'criar',
+/** O Básico em três cores; o Intermediário todo em verdes, como no mapa aprovado. */
+const COR_DA_ILHA: Readonly<
+  Record<FaiscaTrail['level'], Readonly<Record<1 | 2 | 3, FaiscaParte>>>
+> = {
+  basico: { 1: 'aprender', 2: 'estudio', 3: 'criar' },
+  intermediario: { 1: 'aprender', 2: 'molda', 3: 'aprender' },
+}
+
+/** A rodada que é um cartão de desafio (a figura parada e as alternativas A–E). */
+function rodadaCartao(step: LearnerActivityContent['steps'][number]): boolean {
+  return (
+    step.workspace.kind === 'interactive' &&
+    step.workspace.interaction.kind === 'faisca_game' &&
+    step.workspace.interaction.config.card !== undefined
+  )
 }
 
 type AberturaAcao =
@@ -94,7 +118,12 @@ export function FaiscaJogoAbertura({
   acao: AberturaAcao
 }) {
   const Icone = MECANICA_ICONE[mechanic]
-  const guia = FAISCA_GAME_MECHANIC_GUIDE[mechanic]
+  const daTrilha = faiscaParadaDoJogo(content.title, mechanic)
+  const guia = {
+    skill: daTrilha?.stop.skill ?? FAISCA_GAME_MECHANIC_GUIDE[mechanic].skill,
+    home: daTrilha?.stop.home ?? FAISCA_GAME_MECHANIC_GUIDE[mechanic].home,
+  }
+  const cartoes = content.steps.some(rodadaCartao)
   const rodadas = content.steps.length
   return (
     <article aria-labelledby="jogo-titulo" className="flex flex-col gap-6">
@@ -146,10 +175,21 @@ export function FaiscaJogoAbertura({
               <span aria-hidden className="h-1.5 w-8 rounded-full bg-white/80 sm:w-14" />
             ) : null}
             <span className="flex flex-col items-center gap-1">
-              <span className="fx-peca grid size-16 rounded-full text-[#ffc02e]">
-                <Star className="size-9" fill="currentColor" strokeWidth={1.5} aria-hidden />
+              {rodadaCartao(step) ? (
+                <span
+                  className="fx-peca grid size-16 place-items-center rounded-2xl font-black text-[#0b7a54] text-lg tracking-tight"
+                  aria-hidden
+                >
+                  A–E
+                </span>
+              ) : (
+                <span className="fx-peca grid size-16 rounded-full text-[#ffc02e]">
+                  <Star className="size-9" fill="currentColor" strokeWidth={1.5} aria-hidden />
+                </span>
+              )}
+              <span className="font-black text-lg">
+                {rodadaCartao(step) ? `Rodada ${index + 1}: cartão` : `Rodada ${index + 1}`}
               </span>
-              <span className="font-black text-lg">Rodada {index + 1}</span>
             </span>
           </li>
         ))}
@@ -206,6 +246,19 @@ export function FaiscaJogoAbertura({
             peças e toca em Conferir. Errar faz parte: o jogo mostra onde olhar de novo, e a Dica
             ajuda sem dar a resposta.
           </p>
+          {cartoes ? (
+            <p>
+              A última rodada é um cartão de desafio, como nas provas: uma figura e cinco
+              alternativas (A a E). O botão Testar no brinquedo abre a mesma brincadeira para
+              experimentar antes de escolher; conta como uma ajuda.
+            </p>
+          ) : null}
+          {daTrilha?.basico ? (
+            <p>
+              <strong>Se travar:</strong> vale rever o jogo do Básico “{daTrilha.basico.title}”, que
+              treina a mesma ideia com um passo a menos.
+            </p>
+          ) : null}
         </div>
       </details>
     </article>
@@ -253,6 +306,7 @@ export function FaiscaTrilhaBiblioteca({
   attempts: readonly ActivityAttemptCard[]
   href: (item: Item) => string
 }) {
+  const trilha = faiscaTrilhaDasParadas(paradas)
   const situacoes = situacoesDaTrilha(paradas, attempts)
   const feitas = situacoes.filter((situacao) => situacao === 'feita').length
   const fala =
@@ -270,7 +324,7 @@ export function FaiscaTrilhaBiblioteca({
           {feitas} de {paradas.length} feitas
         </span>
       </div>
-      {FAISCA_BASICO_ISLANDS.map((ilha) => {
+      {trilha.islands.map((ilha) => {
         const daIlha = paradas
           .map((parada, index) => ({ parada, situacao: situacoes[index] ?? 'depois' }))
           .filter(({ parada }) => parada.island === ilha.number)
@@ -281,7 +335,7 @@ export function FaiscaTrilhaBiblioteca({
             key={ilha.number}
             aria-label={titulo}
             className="fx-hero flex flex-col gap-5 px-5 py-6 md:px-8"
-            style={corDa(COR_DA_ILHA[ilha.number])}
+            style={corDa(COR_DA_ILHA[trilha.level][ilha.number as 1 | 2 | 3])}
           >
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="sz-display fx-sombra text-2xl md:text-3xl">{titulo}</h2>
