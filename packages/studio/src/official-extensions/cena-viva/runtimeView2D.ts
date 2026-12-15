@@ -55,7 +55,7 @@ export const cenaView2DSource = `
   function actorPos(a, t) {
     if (P.drag && P.drag.quem === a.quem) return logical(P.drag);
     var at = actorCell(a, t);
-    return { x: cellX(at.col), y: cellY(at.row) - at.hop * 70 };
+    return { x: cellX(at.col) + shake(a, t), y: cellY(at.row) - at.hop * 70 };
   }
 
   function drawScene(ctx) {
@@ -194,6 +194,10 @@ export const cenaView2DSource = `
       ctx.fillStyle = 'rgba(5,10,30,0.55)';
       ctx.fillRect(0, 0, W, H);
     }
+    P.order.forEach(function (name) {
+      var a = P.actors[name], p = actorPos(a, t);
+      if (a.visible) drawActing(ctx, a, p.x, p.y, 62 * a.size);
+    });
     drawParticles(ctx, t);
   }
 

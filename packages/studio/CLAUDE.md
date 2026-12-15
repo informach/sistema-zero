@@ -35,8 +35,9 @@
 - Catraca do motor (`cena-viva/__tests__/runtime.test.ts`): 66.947 antes da proposta, 65.550
   depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**, 68.461 com a conferência
   do canvas (casa de origem tracejada) e 69.047 depois da mudança do `runtimeStage.ts` que veio da
-  staging no mesmo dia (sobram 203: a próxima melhoria no palco precisa de nova medição); teto de
-  67.800 para **69.250** (+1,5%, decisão dela: "subir com medição").
+  staging no mesmo dia; teto de 67.800 para 69.250 (+1,5%, decisão dela: "subir com medição").
+  Os itens que faltavam do canvas (halo e balão, tremor, "encaixou") levaram a **72.053**; teto
+  **73.150** (+1,5%, mesma decisão).
 - **O guia da Faísca** (L4, F6): `CENA_VIVA_FAISCA_HINT` (`window.__szCenaVivaJeito = "faisca"`,
   `stageHint.ts`) entra na prévia com `features.faisca` num projeto da Cena Viva (o Explorador
   tem a dele; o player e o site exportado, nenhuma). O motor grava as linhas (`TRACE`) e o palco
@@ -59,7 +60,17 @@
   arrasta). Prova com o three de verdade e só a GPU trocada: `__tests__/stage3d.test.ts` (o falso
   renderer atualiza as matrizes, como o de verdade, senão o raio do toque erra). Movimento pelo
   `element.animate`, nada com `prefers-reduced-motion` (a estrela grande aparece parada).
+- **Quem age** (F6, só com o guia): o motor chama `stage.agindo(quem, método, escolha)` a cada
+  passo (só com `TRACE`); o palco guarda `P.agindo` e as duas vistas chamam `drawActing` (halo
+  amarelo e balão escuro com a figura do bloco por 700 ms; na mesa 3D, na camada 2D de cima, pelo
+  ponto projetado da figura). As figuras vêm do mapa `__SZ_CENA_ACTS__` (`runtime.ts`): o cabeçalho
+  do SVG uma vez (`h`) e o miolo de cada figura (`b`), pelo método ou pela escolha do passo e do som.
+- **Casa ocupada treme; casa livre "encaixa"** (A7): soltar sobre alguém marca `a.treme` e a
+  vista soma `shake(a, t)` ao x por 350 ms (nada com `prefers-reduced-motion`); soltar numa casa
+  livre toca `G.playSound(880, 70)` (o som do Jogo 2D, que obedece ao mudo).
 - **Pílulas brancas e menus em grade** (L3, A1/F9, Faísca e Explorador): `cena-viva/pills.ts`.
+  Segurar um item do menu aberto 600 ms diz o nome (`holdMenuToHear`: o `alt` da figura) e engole
+  o `pointerup` seguinte, porque o menu do Blockly escolhe no soltar.
   O editor marca o workspace com `__szCenaPills` (como a `__szBlockWords`) e a extensão de palavras
   dos blocos (`blocklyWords.ts`) chama `applyCenaPills` no nascimento do bloco: a figura branca é
   tingida com a cor da gaveta (`tintCenaIcon`), a quantidade vira número com barras
@@ -83,6 +94,11 @@
   (`starterGhostWanted`), um botão tracejado sobre a bancada (abaixo da paleta aberta); o toque
   põe o `sz_frame_cv_comecar` com o escolhido do palco num gesto com Desfazer
   (`placeCenaStarterHat`, que reusa `placeNewRoot` do `tapToAdd`). Some com qualquer bloco.
+  Ao lado da bandeira, a figura do escolhido (arte pronta; desenho do projeto: só a bandeira); a
+  mãozinha (`__mao`, o ícone `toque`) sai da paleta até ele (parada sem movimento). Ao aparecer
+  diz "Comece pela bandeira" (`CENA_GHOST_SPEECH`; o iOS pode recusar sem um toque antes) e
+  segurá-lo 600 ms diz de novo, sem pôr o bloco (`attachCenaStarterGhost`, `speak`/`place`
+  trocáveis nos testes).
 - As gavetas do Explorador ganharam `height:auto` (a altura de 22 px do Blockly as empilhava umas
   sobre as outras) e o ícone escondido da categoria passou a `display:none!important` (o Blockly
   põe `display` inline). O playground liga `features.explorador` como o host

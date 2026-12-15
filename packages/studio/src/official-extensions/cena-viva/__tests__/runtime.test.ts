@@ -141,9 +141,12 @@ describe('motor da Cena Viva', () => {
     //   jogo (65.550 depois do L2); voltaram o guia da Faísca (bloco aceso, Começo, rastro), a casa
     //   de destino acesa ao arrastar, a estrela que voa ao placar e a estrela grande do fim.
     //   Teto de 69.250 (1,5%).
+    // - 72.053: os itens que faltavam do canvas (15/12/2026): o halo e o balão de quem age (as
+    //   figuras dos blocos, sem o cabeçalho do SVG repetido), o tremor da casa ocupada e o
+    //   "encaixou". Teto de 73.150 (1,5%).
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer).toBeLessThanOrEqual(69_250)
+    expect(layer).toBeLessThanOrEqual(73_150)
     expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 

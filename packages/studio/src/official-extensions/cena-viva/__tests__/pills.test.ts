@@ -6,7 +6,7 @@ import { cenaVivaBlocks } from '../blocks'
 import { CENA_DRAWERS } from '../catalog'
 import { cenaDrawerCss } from '../faisca'
 import { CENA_DOTS } from '../icons'
-import { cenaCountIcon, cenaPillOptions, cenaPillsOn, tintCenaIcon } from '../pills'
+import { cenaCountIcon, cenaPillOptions, cenaPillsOn, holdMenuToHear, tintCenaIcon } from '../pills'
 
 beforeAll(() => {
   ensureBlocklyInitialized()
@@ -89,5 +89,58 @@ describe('pílulas brancas (L3, A1 e F9)', () => {
     expect(pill).toContain('[data-sz-explorador]')
     expect(css).toContain('.blocklyDropDownDiv.sz-cv-menu')
     expect(css).toContain('.sz-cv-menu--cruz .blocklyMenu{display:grid')
+  })
+})
+
+describe('segurar um item do menu diz o nome (F9)', () => {
+  function menu() {
+    const content = document.createElement('div')
+    content.innerHTML =
+      '<div class="blocklyMenu"><div class="blocklyMenuItem"><img alt="direita" src="x.svg"></div><div class="blocklyMenuItem"><img alt="esquerda" src="y.svg"></div></div>'
+    document.body.append(content)
+    const chosen: string[] = []
+    // O Blockly escolhe no soltar, pelo próprio menu.
+    content.querySelector('.blocklyMenu')?.addEventListener('pointerup', (event) => {
+      const img = (event.target as Element).closest('.blocklyMenuItem')?.querySelector('img')
+      if (img) chosen.push(img.alt)
+    })
+    return { content, chosen, item: content.querySelectorAll('img')[0] as HTMLImageElement }
+  }
+  const press = (target: Element, type: string) => {
+    const event = new Event(type, { bubbles: true }) as Event & Record<string, number>
+    Object.assign(event, { clientX: 5, clientY: 5, button: 0, pointerId: 1 })
+    target.dispatchEvent(event)
+  }
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+  test('segurar fala o nome da figura e não escolhe; o toque curto escolhe', async () => {
+    const { content, chosen, item } = menu()
+    const said: string[] = []
+    const stop = holdMenuToHear(content, (text) => said.push(text))
+    press(item, 'pointerdown')
+    await wait(650)
+    press(item, 'pointerup')
+    expect(said).toEqual(['direita'])
+    expect(chosen).toEqual([])
+    press(item, 'pointerdown')
+    press(item, 'pointerup')
+    expect(chosen).toEqual(['direita'])
+    expect(said.length).toBe(1)
+    stop()
+    content.remove()
+  })
+
+  test('mexer o dedo antes do tempo não fala', async () => {
+    const { content, item } = menu()
+    const said: string[] = []
+    const stop = holdMenuToHear(content, (text) => said.push(text))
+    press(item, 'pointerdown')
+    const move = new Event('pointermove', { bubbles: true }) as Event & Record<string, number>
+    Object.assign(move, { clientX: 40, clientY: 5 })
+    item.dispatchEvent(move)
+    await wait(650)
+    expect(said).toEqual([])
+    stop()
+    content.remove()
   })
 })

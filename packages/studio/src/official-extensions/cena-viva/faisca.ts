@@ -210,8 +210,14 @@ export function cenaDrawerCss(): string {
     '.sz-cv-fantasma:focus-visible{outline:4px solid #0f1a33;outline-offset:3px}',
     '.sz-cv-fantasma__icone{display:block;width:56px;height:56px;border-radius:16px;background:var(--sz-cv-icone) center/36px no-repeat,#e8a317;box-shadow:inset 0 -4px 0 rgb(0 0 0 / 0.2)}',
     ".sz-cv-fantasma::after{content:'';width:0;height:0;border-left:16px solid #e8a317;border-top:11px solid transparent;border-bottom:11px solid transparent;opacity:.75}",
+    // F8: a figura do escolhido ao lado da bandeira e a mãozinha que vem da paleta até o botão
+    // (sem movimento, ela fica parada apontando o botão).
+    '.sz-cv-fantasma__figura{display:block;width:60px;height:60px;object-fit:contain}',
+    '.sz-cv-fantasma__figura[hidden]{display:none}',
+    '.sz-cv-fantasma__mao{position:absolute;left:-18px;bottom:-22px;width:46px;height:46px;border-radius:50%;background:var(--sz-cv-mao) center/30px no-repeat,#0f1a33;box-shadow:0 3px 0 rgb(0 0 0 / 0.25);pointer-events:none}',
     '@keyframes sz-cv-fantasma{50%{scale:1.05}}',
-    '@media (prefers-reduced-motion:no-preference){.sz-cv-fantasma{animation:sz-cv-fantasma 1.6s ease-in-out infinite}}',
+    '@keyframes sz-cv-mao{0%{translate:-120px 12px;opacity:0}20%{opacity:1}60%,85%{translate:0 0;opacity:1}100%{translate:0 0;opacity:0}}',
+    '@media (prefers-reduced-motion:no-preference){.sz-cv-fantasma{animation:sz-cv-fantasma 1.6s ease-in-out infinite}.sz-cv-fantasma__mao{animation:sz-cv-mao 2.6s ease-in-out infinite}}',
     // "Ver os blocos" (L2, cartão do escolhido): os programas do personagem brilham por 2 s.
     `:is(${scope},${ex}) .sz-cv-ver>.blocklyPath{stroke:#ffc02e!important;stroke-width:5px!important}`,
     `:is(${scope},${ex}) .sz-cv-ver{filter:drop-shadow(0 0 8px rgb(255 192 46 / 0.95))}`,

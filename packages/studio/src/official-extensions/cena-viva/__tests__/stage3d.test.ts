@@ -35,19 +35,33 @@ class FakeRenderer {
 }
 
 const noop = () => {}
-const fakeContext = new Proxy(
-  {},
-  {
-    get: (_, key) =>
-      key === 'measureText' ? () => ({ width: 10 }) : key === 'canvas' ? undefined : noop,
+/** O que a camada 2D de cima desenhou: cada traço de arco com a cor e o raio. */
+const strokes: { style: unknown; r: number; x: number; y: number }[] = []
+const fills: { style: unknown }[] = []
+const contextState: Record<string, unknown> = {}
+let lastArc = { x: 0, y: 0, r: 0 }
+const fakeContext = new Proxy(contextState, {
+  get: (target, key) => {
+    if (key === 'measureText') return () => ({ width: 10 })
+    if (key === 'canvas') return undefined
+    if (key === 'arc') return (x: number, y: number, r: number) => (lastArc = { x, y, r })
+    if (key === 'stroke') return () => strokes.push({ style: target.strokeStyle, ...lastArc })
+    if (key === 'fill') return () => fills.push({ style: target.fillStyle })
+    return key in target ? target[key as string] : noop
   },
-)
+  set: (target, key, value) => {
+    target[key as string] = value
+    return true
+  },
+})
 const originalGetContext = HTMLCanvasElement.prototype.getContext
 const originalRect = HTMLCanvasElement.prototype.getBoundingClientRect
 
 beforeEach(() => {
   document.body.innerHTML = ''
   drawn = null
+  strokes.length = 0
+  fills.length = 0
   for (const key of ['SZCenaViva', 'SZGame2D', '__SZProjectLifecycle', '__szCenaVivaParado'])
     delete win[key]
   win.__szCenaVivaJeito = 'faisca'
@@ -174,5 +188,60 @@ describe('mesa 3D da Cena Viva', () => {
     pointer('pointerup', screenOf(4, 0), window)
     await wait(80)
     expect(target()).toBeUndefined()
+  })
+
+  test('F6: quem age ganha o halo amarelo e o balão com a figura do bloco', async () => {
+    boot()
+    await wait(250)
+    const halo = strokes.filter((s) => s.style === '#ffd34d')
+    expect(halo.length).toBeGreaterThan(0)
+    expect(halo[0]?.r).toBeCloseTo(70, 5)
+    // O balão escuro acima do halo.
+    expect(fills.some((f) => f.style === '#1b2540')).toBe(true)
+    // Depois do último passo, o halo some (700 ms sem agir).
+    await wait(2200)
+    strokes.length = 0
+    await wait(80)
+    expect(strokes.filter((s) => s.style === '#ffd34d').length).toBe(0)
+  })
+
+  test('F6: sem o guia do Estúdio (player), nada de halo', async () => {
+    delete win.__szCenaVivaJeito
+    boot()
+    await wait(250)
+    expect(strokes.filter((s) => s.style === '#ffd34d').length).toBe(0)
+  })
+
+  test('A7: soltar numa casa ocupada faz o personagem tremer e voltar', async () => {
+    boot()
+    await wait(1600)
+    ;(document.querySelector('[aria-label="Voltar ao começo"]') as HTMLElement).click()
+    await wait(80)
+    const canvas = document.querySelector('#tela') as HTMLCanvasElement
+    const scene = drawn?.scene as REAL_THREE.Scene
+    const gato = () => {
+      let root: REAL_THREE.Object3D | null = null
+      scene.traverse((o) => {
+        if (!root && o.userData.szActor === 'pronta:gato') {
+          root = o
+          while (root.parent && root.parent !== scene) root = root.parent
+        }
+      })
+      return root as unknown as REAL_THREE.Object3D
+    }
+    pointer('pointerdown', screenOf(1, 2), canvas)
+    pointer('pointermove', screenOf(4, 0), window)
+    await wait(40)
+    pointer('pointerup', screenOf(4, 0), window)
+    const xs: number[] = []
+    for (let i = 0; i < 8; i++) {
+      await wait(30)
+      xs.push(gato().position.x)
+    }
+    // Ficou na casa de antes, mas balançou em volta dela.
+    expect(xs.some((x) => Math.abs(x - center(1, 2).x) > 0.01)).toBe(true)
+    await wait(400)
+    expect(gato().position.x).toBeCloseTo(center(1, 2).x, 5)
+    expect(gato().position.z).toBeCloseTo(center(1, 2).z, 5)
   })
 })

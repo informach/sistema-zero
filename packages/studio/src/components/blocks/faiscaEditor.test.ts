@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import type * as Blockly from 'blockly/core'
 import * as BlocklyCore from 'blockly/core'
 import { registerExtensionBlocks } from '../../blockly/blocks'
+import { storeExtensionWorkspaceData } from '../../blockly/extensionWorkspaceStore'
 import {
   attachSnapFeedback,
   isUserSnap,
@@ -10,10 +11,14 @@ import {
   SNAP_BOUNCE_MS,
   TRASH_NEAR_CLASS,
 } from '../../blockly/snapFeedback'
+import { CENA_STAGE_DATA_KEY } from '../../official-extensions/cena-viva/areas'
 import { cenaVivaBlocks } from '../../official-extensions/cena-viva/blocks'
 import { cenaDrawerCss } from '../../official-extensions/cena-viva/faisca'
 import { CENA_VENDO_CLASS } from '../../official-extensions/cena-viva/stageWorkspace'
 import {
+  attachCenaStarterGhost,
+  CENA_GHOST_CLASS,
+  CENA_GHOST_SPEECH,
   CENA_LIT_CLASS,
   CENA_STARTER_HAT,
   placeCenaStarterHat,
@@ -222,5 +227,90 @@ describe('o "Começar" fantasma (L3, F8)', () => {
     registerExtensionBlocks(cenaVivaBlocks)
     expect(placeCenaStarterHat(ghostWorkspace({ tops: 2 }))).toBeNull()
     expect(placeCenaStarterHat(ghostWorkspace({ readOnly: true }))).toBeNull()
+  })
+})
+
+describe('o "Começar" fantasma com a figura, a mão e a voz (F8 do canvas)', () => {
+  function liveWorkspace() {
+    const host = document.createElement('div')
+    document.body.append(host)
+    let listener: ((event: { isUiEvent: boolean; type: string }) => void) | null = null
+    const workspace = {
+      options: {
+        readOnly: false,
+        languageTree: { contents: [{ kind: 'block', type: CENA_STARTER_HAT }] },
+      },
+      getTopBlocks: () => [],
+      getInjectionDiv: () => host,
+      getMetricsManager: () => ({ getAbsoluteMetrics: () => ({ left: 0, top: 0 }) }),
+      addChangeListener: (fn: typeof listener) => {
+        listener = fn
+      },
+      removeChangeListener: () => {
+        listener = null
+      },
+    } as unknown as BlocklyCore.WorkspaceSvg
+    const changed = () => listener?.({ isUiEvent: false, type: 'change' })
+    return { host, workspace, changed }
+  }
+  const press = (target: Element, type: string) => {
+    const event = new Event(type, { bubbles: true }) as Event & Record<string, number>
+    Object.assign(event, { clientX: 10, clientY: 10, button: 0, pointerId: 1 })
+    target.dispatchEvent(event)
+  }
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+  test('mostra a figura do escolhido e a mãozinha, e diz "Comece pela bandeira" ao aparecer', () => {
+    registerExtensionBlocks(cenaVivaBlocks)
+    const { host, workspace, changed } = liveWorkspace()
+    storeExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, { escolhido: 'pronta:gato' })
+    const said: string[] = []
+    const detach = attachCenaStarterGhost(workspace, { speak: (text) => said.push(text) })
+    const ghost = host.querySelector(`.${CENA_GHOST_CLASS}`) as HTMLButtonElement
+    expect(ghost.hidden).toBe(false)
+    expect(said).toEqual([CENA_GHOST_SPEECH])
+    const figure = ghost.querySelector(`.${CENA_GHOST_CLASS}__figura`) as HTMLImageElement
+    expect(figure.hidden).toBe(false)
+    expect(figure.src.startsWith('data:image/svg+xml')).toBe(true)
+    const hand = ghost.querySelector(`.${CENA_GHOST_CLASS}__mao`) as HTMLElement
+    expect(hand.getAttribute('aria-hidden')).toBe('true')
+    // Trocar o escolhido troca a figura; a fala não se repete.
+    const before = figure.src
+    storeExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, { escolhido: 'pronta:peixe' })
+    changed()
+    expect(figure.src === before).toBe(false)
+    expect(said.length).toBe(1)
+    // Sem escolhido (ou um desenho do projeto): só a bandeira.
+    storeExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, { escolhido: 'meu-desenho' })
+    changed()
+    expect(figure.hidden).toBe(true)
+    detach()
+    host.remove()
+  })
+
+  test('segurar fala e não põe o bloco; o toque curto põe', async () => {
+    registerExtensionBlocks(cenaVivaBlocks)
+    const { host, workspace } = liveWorkspace()
+    const said: string[] = []
+    const placed: unknown[] = []
+    const detach = attachCenaStarterGhost(workspace, {
+      speak: (text) => said.push(text),
+      place: (ws) => placed.push(ws),
+    })
+    const ghost = host.querySelector(`.${CENA_GHOST_CLASS}`) as HTMLButtonElement
+    said.length = 0
+    press(ghost, 'pointerdown')
+    await wait(650)
+    press(ghost, 'pointerup')
+    ghost.click()
+    expect(said).toEqual([CENA_GHOST_SPEECH])
+    expect(placed.length).toBe(0)
+    press(ghost, 'pointerdown')
+    press(ghost, 'pointerup')
+    ghost.click()
+    expect(placed).toEqual([workspace])
+    expect(said.length).toBe(1)
+    detach()
+    host.remove()
   })
 })

@@ -3,7 +3,9 @@ import { extensionWorkspaceData } from '../../blockly/extensionWorkspaceData'
 import { attachHoldToHear } from '../../blockly/holdToHear'
 import { attachSnapFeedback } from '../../blockly/snapFeedback'
 import { attachTapToAdd, placeNewRoot } from '../../blockly/tapToAdd'
+import { speak as deviceSpeak, speechAvailable } from '../../core/deviceSpeech'
 import { CENA_STAGE_DATA_KEY } from '../../official-extensions/cena-viva/areas'
+import { cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
 import { CENA_DRAWERS, isCenaName } from '../../official-extensions/cena-viva/catalog'
 import {
   cenaBlockFieldNames,
@@ -13,6 +15,7 @@ import {
   isCenaCommandType,
   isCenaHatType,
 } from '../../official-extensions/cena-viva/faisca'
+import { CENA_ICONS } from '../../official-extensions/cena-viva/icons'
 
 /**
  * O editor de blocos no jeito da faixa Faísca (C4), ligado na injeção do workspace:
@@ -76,7 +79,7 @@ export function attachFaiscaEditor(
     isCommand: isCenaCommandType,
   })
   const detachSnap = attachSnapFeedback(workspace, { isMuted: options.isMuted ?? (() => false) })
-  const detachGhost = attachStarterGhost(workspace)
+  const detachGhost = attachCenaStarterGhost(workspace)
   return () => {
     detachHold()
     detachTap()
@@ -89,6 +92,11 @@ export function attachFaiscaEditor(
 /** O chapéu que o fantasma põe: "Quando começar", com o personagem escolhido no palco. */
 export const CENA_STARTER_HAT = 'sz_frame_cv_comecar'
 export const CENA_GHOST_CLASS = 'sz-cv-fantasma'
+/** O que a voz diz do fantasma (prancha F8 do canvas da Faísca). */
+export const CENA_GHOST_SPEECH = 'Comece pela bandeira'
+/** Segurar o fantasma por este tempo diz a frase (o mesmo do "segurar para ouvir"). */
+const GHOST_HOLD_MS = 600
+const GHOST_SLOP_PX = 10
 
 function toolboxOffers(workspace: Blockly.WorkspaceSvg, type: string): boolean {
   const tree = workspace.options.languageTree
@@ -111,10 +119,7 @@ export function starterGhostWanted(workspace: Blockly.WorkspaceSvg): boolean {
  */
 export function placeCenaStarterHat(workspace: Blockly.WorkspaceSvg): Blockly.BlockSvg | null {
   if (!starterGhostWanted(workspace)) return null
-  const data = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY) as
-    | { escolhido?: unknown }
-    | undefined
-  const escolhido = data?.escolhido
+  const escolhido = chosenOf(workspace)
   Blockly.Events.setGroup(true)
   try {
     const block = Blockly.serialization.blocks.append(
@@ -131,8 +136,36 @@ export function placeCenaStarterHat(workspace: Blockly.WorkspaceSvg): Blockly.Bl
   }
 }
 
-/** O botão fantasma, sobre a bancada (abaixo da paleta aberta), só enquanto ela está vazia. */
-function attachStarterGhost(workspace: Blockly.WorkspaceSvg): () => void {
+function chosenOf(workspace: Blockly.WorkspaceSvg): unknown {
+  const data = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY) as
+    | { escolhido?: unknown }
+    | undefined
+  return data?.escolhido
+}
+
+export interface CenaStarterGhostOptions {
+  /** A voz do aparelho (os testes trocam). */
+  speak?: (text: string) => void
+  /** O que o toque faz (os testes trocam): põe o "Quando começar". */
+  place?: (workspace: Blockly.WorkspaceSvg) => unknown
+}
+
+/**
+ * O botão fantasma, sobre a bancada (abaixo da paleta aberta), só enquanto ela está vazia (F8):
+ * a bandeira e a figura do escolhido do palco, a mãozinha que vem da paleta até ele e a voz
+ * "Comece pela bandeira" quando ele aparece (o iOS pode recusar a fala sem um toque antes) e ao
+ * segurá-lo. Depois de ouvir, soltar não põe o bloco.
+ */
+export function attachCenaStarterGhost(
+  workspace: Blockly.WorkspaceSvg,
+  options: CenaStarterGhostOptions = {},
+): () => void {
+  const say =
+    options.speak ??
+    ((text: string) => {
+      if (speechAvailable()) deviceSpeak(text)
+    })
+  const place = options.place ?? placeCenaStarterHat
   const host = workspace.getInjectionDiv()
   const ghost = document.createElement('button')
   ghost.type = 'button'
@@ -143,18 +176,71 @@ function attachStarterGhost(workspace: Blockly.WorkspaceSvg): () => void {
   const quando = CENA_DRAWERS.find((drawer) => drawer.id === 'quando')
   if (quando) icon.style.setProperty('--sz-cv-icone', `url("${quando.icon}")`)
   icon.setAttribute('aria-hidden', 'true')
-  ghost.append(icon)
+  const figure = document.createElement('img')
+  figure.className = `${CENA_GHOST_CLASS}__figura`
+  figure.alt = ''
+  figure.hidden = true
+  const hand = document.createElement('span')
+  hand.className = `${CENA_GHOST_CLASS}__mao`
+  hand.style.setProperty('--sz-cv-mao', `url("${CENA_ICONS.toque}")`)
+  hand.setAttribute('aria-hidden', 'true')
+  ghost.append(icon, figure, hand)
   ghost.hidden = true
+
+  let holdTimer = 0
+  let holdStart: { x: number; y: number } | null = null
+  let heard = false
+  const stopHold = () => {
+    if (holdTimer) window.clearTimeout(holdTimer)
+    holdTimer = 0
+    holdStart = null
+  }
+  ghost.addEventListener('pointerdown', (event) => {
+    stopHold()
+    heard = false
+    if (event.button > 0) return
+    holdStart = { x: event.clientX, y: event.clientY }
+    holdTimer = window.setTimeout(() => {
+      holdTimer = 0
+      heard = true
+      say(CENA_GHOST_SPEECH)
+    }, GHOST_HOLD_MS)
+  })
+  ghost.addEventListener('pointermove', (event) => {
+    if (!holdStart) return
+    if (Math.hypot(event.clientX - holdStart.x, event.clientY - holdStart.y) > GHOST_SLOP_PX)
+      stopHold()
+  })
+  ghost.addEventListener('pointerup', stopHold)
+  ghost.addEventListener('pointercancel', stopHold)
   ghost.addEventListener('click', () => {
-    placeCenaStarterHat(workspace)
+    if (heard) {
+      heard = false
+      return
+    }
+    place(workspace)
     update()
   })
   host.append(ghost)
 
+  let spoken = false
+  let figureOf: unknown = null
   const update = () => {
     const show = starterGhostWanted(workspace)
     ghost.hidden = !show
     if (!show) return
+    if (!spoken) {
+      spoken = true
+      say(CENA_GHOST_SPEECH)
+    }
+    const chosen = chosenOf(workspace)
+    if (chosen !== figureOf) {
+      figureOf = chosen
+      const art = typeof chosen === 'string' ? cenaReadyArt(chosen) : undefined
+      figure.hidden = !art
+      if (art) figure.src = svgDataUrl(art.svg)
+      else figure.removeAttribute('src')
+    }
     const area = workspace.getMetricsManager().getAbsoluteMetrics()
     ghost.style.left = `${area.left + 24}px`
     ghost.style.top = `${area.top + 24}px`
@@ -168,6 +254,7 @@ function attachStarterGhost(workspace: Blockly.WorkspaceSvg): () => void {
   resize?.observe(host)
   update()
   return () => {
+    stopHold()
     workspace.removeChangeListener(listener)
     resize?.disconnect()
     ghost.remove()
