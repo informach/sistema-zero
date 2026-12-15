@@ -5,7 +5,7 @@ import {
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { redirect } from 'next/navigation'
 import {
-  ProfilesNotIncluded,
+  FamilyProfileAccess,
   ProfilesUnavailable,
 } from '@/components/familia/parents/profiles-unavailable'
 import { canViewParentArea } from '@/lib/parent-view-session'
@@ -31,7 +31,7 @@ export default async function NewChildPage() {
   })
   // A trava real é o servidor; aqui só não se oferece um formulário que ele recusaria.
   if (!canAddProfile(allowance, count)) {
-    if (!count && allowance.kind === 'none') return <ProfilesNotIncluded />
+    if (!count && allowance.kind === 'none') return <FamilyProfileAccess />
     if (allowance.kind === 'unavailable') return <ProfilesUnavailable reason="allowance" />
     redirect('/minha-familia')
   }

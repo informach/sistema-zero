@@ -13,6 +13,7 @@ import {
 } from '../src/app/(app)/minha-familia/crianca/[id]/child-client'
 import { FamilyClient } from '../src/app/(app)/minha-familia/criancas/family-client'
 import { PARENT_SECTIONS } from '../src/app/(app)/minha-familia/parent-routes'
+import { FamilyProfileAccess } from '../src/components/familia/parents/profiles-unavailable'
 import type { ProfileView } from '../src/lib/types'
 
 /**
@@ -202,6 +203,26 @@ describe('Minha família: as crianças numa tela só', () => {
     })
     expect(screen.getByRole('link', { name: /Acesso nos aparelhos/ }).getAttribute('href')).toBe(
       `/minha-familia/crianca/${profileId}?aba=aparelhos&aluno=%2Fcursos%2Fcade%2Faulas%2F1`,
+    )
+  })
+
+  test('a primeira vaga da compra familiar independe do limite individual', () => {
+    install()
+    const page = renderFamilyPage({ profiles: [], allowance: { kind: 'none' } })
+    for (const name of ['Adicionar pela família', 'confira as vagas da família']) {
+      expect(screen.getByRole('link', { name }).getAttribute('href')).toBe(
+        '/minha-familia/criancas/nova',
+      )
+    }
+    expect(screen.queryByText(/não inclui novos perfis/)).toBeNull()
+    expect(screen.queryByRole('link', { name: /Comunidade dos Criadores/ })).toBeNull()
+    page.unmount()
+    render(<FamilyProfileAccess />)
+    expect(screen.getByRole('link', { name: 'Consultar planos' }).getAttribute('href')).toBe(
+      '/conta/assinar',
+    )
+    expect(screen.getByRole('link', { name: 'Ver vagas da família' }).getAttribute('href')).toBe(
+      '/minha-familia/criancas/nova',
     )
   })
 
