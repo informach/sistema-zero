@@ -41,7 +41,14 @@ export type FaiscaGameProps<M extends FaiscaGameMechanic> = Readonly<{
   onPlay: (play: FaiscaGamePlayOf<M>) => void
   /** Fala curta do Zappy no balão (sem conferir nada). */
   onSay: (text: string) => void
+  /**
+   * play: a rodada comum. still: a figura parada do cartão de desafio (sem mexer, sem cartas).
+   * toy: o brinquedo do cartão (mexe à vontade, sem as cartas de resposta da própria mecânica:
+   * quem responde é o cartão).
+   */
+  mode?: FaiscaGameMode
 }>
+export type FaiscaGameMode = 'play' | 'still' | 'toy'
 
 export type FaiscaPicture = (typeof FAISCA_PICTURES)[number]
 
@@ -118,10 +125,34 @@ export function FaiscaPictureIcon({
   )
 }
 
+/** Placas dos dias da semana (0 = domingo): cor e sigla, iguais na roda e no cartão. */
+export const FAISCA_DAY_STYLE = [
+  { short: 'DOM', name: 'domingo', color: '#ef4444' },
+  { short: 'SEG', name: 'segunda', color: '#f97316' },
+  { short: 'TER', name: 'terça', color: '#eab308' },
+  { short: 'QUA', name: 'quarta', color: '#22c55e' },
+  { short: 'QUI', name: 'quinta', color: '#06b6d4' },
+  { short: 'SEX', name: 'sexta', color: '#3b82f6' },
+  { short: 'SÁB', name: 'sábado', color: '#8b5cf6' },
+] as const
+
+/** Crianças da fila e bichos das casas: cor do crachá e nome falado. */
+export const FAISCA_PERSON_STYLE = {
+  ana: { name: 'Ana', color: '#ec4899', initial: 'A' },
+  bia: { name: 'Bia', color: '#8b5cf6', initial: 'B' },
+  caio: { name: 'Caio', color: '#0ea5e9', initial: 'C' },
+  gato: { name: 'gato', color: '#f97316', initial: 'G' },
+  cachorro: { name: 'cachorro', color: '#a16207', initial: 'C' },
+  coelho: { name: 'coelho', color: '#94a3b8', initial: 'C' },
+} as const
+
 /** Bolinhas como num dado: o número sem precisar ler o algarismo. */
 export function Dots({ count, className }: Readonly<{ count: number; className?: string }>) {
   return (
-    <span className={cn('grid grid-cols-3 gap-1', className)} aria-hidden="true">
+    <span
+      className={cn('grid gap-1', count > 9 ? 'grid-cols-4' : 'grid-cols-3', className)}
+      aria-hidden="true"
+    >
       {Array.from({ length: count }, (_, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: bolinhas iguais, sem identidade própria
         <span key={index} className="size-3 rounded-full bg-current" />

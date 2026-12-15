@@ -5,8 +5,8 @@ import type {
   FAISCA_CHANCE_ITEMS,
   FaiscaGameConfigOf,
 } from '@sistemazero/core/activity-games'
-import { Check, ChevronRight, Hand, Moon, Star, X } from 'lucide-react'
-import { useState } from 'react'
+import { Check, ChevronRight, Dices, Hand, Moon, RotateCcw, Star, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import {
   type FaiscaGameProps,
@@ -312,7 +312,14 @@ const ANSWERS: readonly { value: ChanceAnswer; label: string; tone: 'green' | 'a
     { value: 'impossivel', label: 'Impossível', tone: 'rose' },
   ]
 
-export function SorteioGame({
+export function SorteioGame(props: FaiscaGameProps<'sorteio'>) {
+  if (props.config.compareWith) return <DoisSaquinhos {...props} other={props.config.compareWith} />
+  if (props.config.equalize) return <IgualarSaquinho {...props} table={props.config.equalize} />
+  if (props.config.guarantee) return <SaquinhoFechado {...props} target={props.config.guarantee} />
+  return <SaquinhoPerguntas {...props} />
+}
+
+function SaquinhoPerguntas({
   config,
   play,
   disabled,
@@ -444,6 +451,359 @@ export function SorteioGame({
           </ol>
         </div>
       ) : null}
+    </div>
+  )
+}
+
+// ── 11 (Intermediário) · Dois saquinhos, igualar e ter certeza ────────────────────────────
+
+const CHANCE_NAME: Record<ChanceItem, { one: string; many: string }> = {
+  estrela: { one: 'estrela', many: 'estrelas' },
+  lua: { one: 'lua', many: 'luas' },
+}
+
+function chanceCount(count: number, item: ChanceItem): string {
+  return `${count} ${count === 1 ? CHANCE_NAME[item].one : CHANCE_NAME[item].many}`
+}
+
+function bagPhrase(bag: readonly ChanceItem[]): string {
+  const stars = bag.filter((item) => item === 'estrela').length
+  return `${chanceCount(stars, 'estrela')} e ${chanceCount(bag.length - stars, 'lua')}`
+}
+
+/** Temporizadores das animações (sortear, a pior ordem), limpos ao sair do jogo. */
+function useTimers() {
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
+  useEffect(
+    () => () => {
+      for (const timer of timers.current) clearTimeout(timer)
+    },
+    [],
+  )
+  return {
+    later(action: () => void, ms: number) {
+      timers.current.push(setTimeout(action, ms))
+    },
+    clear() {
+      for (const timer of timers.current) clearTimeout(timer)
+      timers.current = []
+    },
+  }
+}
+
+/** Contador grande: o ícone e o número, para comparar sem ler. */
+function ChanceTally({ item, count }: Readonly<{ item: ChanceItem; count: number }>) {
+  return (
+    <span
+      className="flex items-center gap-1 rounded-full bg-white px-3 py-1 shadow"
+      role="img"
+      aria-label={chanceCount(count, item)}
+    >
+      <ChanceIcon item={item} className="size-8" />
+      <span className="text-2xl font-black text-slate-700" aria-hidden="true">
+        {count}
+      </span>
+    </span>
+  )
+}
+
+const BAG_LETTERS = ['A', 'B'] as const
+
+/** Dois saquinhos transparentes: tocar escolhe onde é mais fácil sair estrela. */
+function DoisSaquinhos({
+  config,
+  play,
+  disabled,
+  marks,
+  onPlay,
+  onSay,
+  other,
+}: FaiscaGameProps<'sorteio'> & Readonly<{ other: readonly ChanceItem[] }>) {
+  const bags = [config.bag, other] as const
+  const [runs, setRuns] = useState<[ChanceItem[] | null, ChanceItem[] | null]>([null, null])
+  const [running, setRunning] = useState<number | null>(null)
+  const timers = useTimers()
+  const drawTen = (index: number) => {
+    const bag = bags[index] ?? []
+    const results = Array.from(
+      { length: 10 },
+      () => bag[Math.floor(Math.random() * bag.length)] as ChanceItem,
+    )
+    setRunning(index)
+    setRuns((current) => (index === 0 ? [[], current[1]] : [current[0], []]))
+    for (const [step, item] of results.entries())
+      timers.later(
+        () => {
+          setRuns((current) => {
+            const next = [...(current[index] ?? []), item]
+            return index === 0 ? [next, current[1]] : [current[0], next]
+          })
+          if (step === results.length - 1) {
+            setRunning(null)
+            const stars = results.filter((value) => value === 'estrela').length
+            onSay(`No saquinho ${BAG_LETTERS[index]}, saiu estrela ${stars} vezes em 10.`)
+          }
+        },
+        (step + 1) * 160,
+      )
+  }
+  return (
+    <div className="flex flex-wrap items-start justify-center gap-8">
+      {bags.map((bag, index) => {
+        const letter = BAG_LETTERS[index]
+        const run = runs[index]
+        return (
+          <div key={letter} className="flex flex-col items-center gap-3">
+            <button
+              type="button"
+              disabled={disabled}
+              aria-label={`Saquinho ${letter}: ${bagPhrase(bag)}`}
+              aria-pressed={play.pick === index}
+              onClick={() => onPlay({ ...play, pick: play.pick === index ? null : index })}
+              className={cn(
+                'relative flex min-h-40 w-56 flex-wrap content-center items-center justify-center gap-2 rounded-b-[5rem] rounded-t-3xl border-4 border-sky-200 bg-sky-50/70 p-4 pt-8 transition',
+                play.pick === index && 'border-amber-400 ring-4 ring-amber-300',
+                marks.has(`saquinho-${index}`) && 'fg-wrong border-rose-400',
+              )}
+            >
+              <span
+                className="absolute left-1/2 top-1 flex size-8 -translate-x-1/2 items-center justify-center rounded-full bg-sky-500 text-lg font-black text-white"
+                aria-hidden="true"
+              >
+                {letter}
+              </span>
+              {bag.map((item, position) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da peça
+                <ChanceIcon key={position} item={item} />
+              ))}
+            </button>
+            <GameButton
+              label={`Sortear 10 vezes no saquinho ${letter}`}
+              tone="sky"
+              disabled={disabled || running !== null}
+              onClick={() => drawTen(index)}
+            >
+              <Dices className="size-6" aria-hidden="true" /> 10
+            </GameButton>
+            {run ? (
+              <div className="flex flex-col items-center gap-2">
+                <ol className="flex max-w-56 flex-wrap justify-center gap-1" aria-hidden="true">
+                  {run.map((item, step) => (
+                    <li
+                      // biome-ignore lint/suspicious/noArrayIndexKey: a ordem é a identidade
+                      key={step}
+                      className="fg-pop"
+                    >
+                      <ChanceIcon item={item} className="size-6" />
+                    </li>
+                  ))}
+                </ol>
+                <ChanceTally
+                  item="estrela"
+                  count={run.filter((item) => item === 'estrela').length}
+                />
+              </div>
+            ) : null}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Saquinho e mesa: tocar tira do saquinho ou põe da mesa, até a chance ficar igual. */
+function IgualarSaquinho({
+  config,
+  play,
+  disabled,
+  onPlay,
+  table,
+}: FaiscaGameProps<'sorteio'> & Readonly<{ table: readonly ChanceItem[] }>) {
+  const added = play.added ?? table.map(() => false)
+  const pieces = [
+    ...config.bag.map((item, index) => ({
+      key: `saco-${index}`,
+      item,
+      inside: play.kept[index] ?? true,
+      toggle: () =>
+        onPlay({ ...play, kept: play.kept.map((value, i) => (i === index ? !value : value)) }),
+    })),
+    ...table.map((item, index) => ({
+      key: `mesa-${index}`,
+      item,
+      inside: added[index] ?? false,
+      toggle: () =>
+        onPlay({ ...play, added: added.map((value, i) => (i === index ? !value : value)) }),
+    })),
+  ]
+  const inside = pieces.filter((piece) => piece.inside)
+  const outside = pieces.filter((piece) => !piece.inside)
+  const stars = inside.filter((piece) => piece.item === 'estrela').length
+  const piece = (entry: (typeof pieces)[number]) => (
+    <button
+      key={entry.key}
+      type="button"
+      disabled={disabled}
+      aria-label={`${entry.item === 'estrela' ? 'Estrela' : 'Lua'} ${entry.inside ? 'no saquinho' : 'na mesa'}`}
+      onClick={entry.toggle}
+      className="fg-pop flex size-16 items-center justify-center rounded-full bg-white shadow-[0_4px_0_#e2e8f0]"
+    >
+      <ChanceIcon item={entry.item} />
+    </button>
+  )
+  return (
+    <div className="flex flex-col items-center gap-5">
+      <div className="flex flex-wrap items-center justify-center gap-6">
+        <div
+          className="flex min-h-40 w-72 flex-wrap content-center items-center justify-center gap-2 rounded-b-[5rem] rounded-t-3xl border-4 border-sky-200 bg-sky-50/70 p-4"
+          role="group"
+          aria-label="Saquinho: tocar tira"
+        >
+          {inside.map(piece)}
+        </div>
+        <div className="flex flex-col items-center gap-2">
+          <ChanceTally item="estrela" count={stars} />
+          <ChanceTally item="lua" count={inside.length - stars} />
+        </div>
+      </div>
+      <div
+        className="flex min-h-24 w-full max-w-md flex-wrap items-center justify-center gap-2 rounded-3xl border-b-8 border-amber-800 bg-amber-100 p-3"
+        role="group"
+        aria-label="Mesa: tocar põe no saquinho"
+      >
+        {outside.map(piece)}
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Saquinho fechado (o brinquedo do cartão): tirar sem olhar, uma de cada vez; “E se der azar?”
+ * mostra a pior ordem possível. Nada aqui é guardado na resposta: quem responde é o cartão.
+ */
+function SaquinhoFechado({
+  config,
+  disabled,
+  mode = 'play',
+  onSay,
+  target,
+}: FaiscaGameProps<'sorteio'> & Readonly<{ target: ChanceItem }>) {
+  const [drawn, setDrawn] = useState<ChanceItem[]>([])
+  const [unlucky, setUnlucky] = useState(false)
+  const timers = useTimers()
+  const others = config.bag.filter((item) => item !== target)
+  const targetName = CHANCE_NAME[target].one
+
+  if (mode === 'still')
+    return (
+      <div className="flex flex-col items-center gap-3">
+        <div
+          className="flex min-h-36 w-64 flex-wrap content-center items-center justify-center gap-2 rounded-b-[5rem] rounded-t-3xl border-4 border-sky-200 bg-sky-50/70 p-4"
+          role="img"
+          aria-label={`Saquinho com ${bagPhrase(config.bag)}`}
+        >
+          {config.bag.map((item, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da peça
+            <ChanceIcon key={index} item={item} />
+          ))}
+        </div>
+      </div>
+    )
+
+  const remaining = (() => {
+    const left = [...config.bag]
+    for (const item of drawn) left.splice(left.indexOf(item), 1)
+    return left
+  })()
+  const tell = (item: ChanceItem, count: number) => {
+    if (item === target)
+      onSay(`Saiu a ${targetName}! ${count === 1 ? 'Foi 1 tirada.' : `Foram ${count} tiradas.`}`)
+    else onSay(`Saiu ${CHANCE_NAME[item].one}.`)
+  }
+  const drawOne = () => {
+    if (!remaining.length) return
+    const item = remaining[Math.floor(Math.random() * remaining.length)] as ChanceItem
+    setDrawn([...drawn, item])
+    tell(item, drawn.length + 1)
+  }
+  const worst = () => {
+    timers.clear()
+    setUnlucky(true)
+    setDrawn([])
+    const order = [...others, ...config.bag.filter((item) => item === target)]
+    for (const step of order.keys())
+      timers.later(
+        () => {
+          setDrawn(order.slice(0, step + 1))
+          if (step === others.length)
+            onSay(`Com muito azar, a ${targetName} só sai na tirada ${step + 1}.`)
+          if (step === order.length - 1) setUnlucky(false)
+        },
+        (step + 1) * 650,
+      )
+  }
+  const putBack = () => {
+    timers.clear()
+    setUnlucky(false)
+    setDrawn([])
+  }
+  return (
+    <div className="flex flex-col items-center gap-5">
+      <div
+        className="flex h-36 w-56 items-center justify-center rounded-b-[5rem] rounded-t-3xl bg-amber-700/90"
+        role="img"
+        aria-label={`Saquinho fechado, com ${remaining.length} coisas dentro`}
+      >
+        <span className="text-5xl font-black text-amber-100" aria-hidden="true">
+          ?
+        </span>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <GameButton
+          label="Tirar uma"
+          tone="violet"
+          disabled={disabled || unlucky || remaining.length === 0}
+          onClick={drawOne}
+        >
+          <Hand className="size-7" aria-hidden="true" /> 1
+        </GameButton>
+        <GameButton
+          label="E se der azar?"
+          tone="rose"
+          disabled={disabled || unlucky}
+          onClick={worst}
+        >
+          <span className="text-2xl font-black" aria-hidden="true">
+            ?!
+          </span>
+        </GameButton>
+        <GameButton
+          label="Guardar tudo de volta"
+          tone="amber"
+          disabled={disabled || drawn.length === 0}
+          onClick={putBack}
+        >
+          <RotateCcw className="size-6" aria-hidden="true" />
+        </GameButton>
+      </div>
+      <ol className="flex flex-wrap justify-center gap-3" aria-label="O que saiu, em ordem">
+        {drawn.map((item, step) => (
+          <li
+            // biome-ignore lint/suspicious/noArrayIndexKey: a ordem é a identidade da tirada
+            key={step}
+            className={cn(
+              'fg-pop flex flex-col items-center gap-1 rounded-2xl bg-white p-2 shadow',
+              item === target && 'ring-4 ring-amber-300',
+            )}
+            aria-label={`${step + 1}: ${CHANCE_NAME[item].one}`}
+          >
+            <ChanceIcon item={item} />
+            <span className="text-xl font-black text-slate-600" aria-hidden="true">
+              {step + 1}
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }

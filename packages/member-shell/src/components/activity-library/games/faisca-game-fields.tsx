@@ -5,11 +5,16 @@ import type {
   FaiscaGameConfig,
   FaiscaGamePlay,
 } from '@sistemazero/core/activity-games'
+import { CombinacoesGame } from './combinations-game'
 import { BalancaGame, BarquinhoGame, ColarGame, NinhosGame } from './counting-games'
 import { Cubos3dGame } from './cubes-game'
 import { DesenhoGame } from './drawing-game'
+import type { FaiscaGameMode } from './faisca-game-kit'
+import { CasasGame } from './houses-game'
+import { EspelhoGame } from './mirror-game'
 import { CaminhoGame, EncaixeGame, MedirGame, MontagemGame } from './shape-games'
 import { PistasGame, SequenciaGame, SorteioGame } from './story-games'
+import { RodaGame } from './week-wheel-game'
 
 /** Despacha a mecânica; a configuração e o estado sempre vêm do mesmo jogo. */
 export function FaiscaGameFields({
@@ -18,6 +23,7 @@ export function FaiscaGameFields({
   state,
   disabled,
   marks,
+  mode = 'play',
   onChange,
   onSay,
 }: Readonly<{
@@ -26,16 +32,18 @@ export function FaiscaGameFields({
   state: ActivityFaiscaGameState
   disabled: boolean
   marks: ReadonlySet<string>
+  mode?: FaiscaGameMode
   onChange: (state: ActivityFaiscaGameState) => void
   onSay: (text: string) => void
 }>) {
   const play = state.play
   const common = {
     id,
-    disabled,
+    disabled: disabled || mode === 'still',
     marks,
+    mode,
     onSay,
-    onPlay: (next: FaiscaGamePlay) => onChange({ kind: 'faisca_game', play: next }),
+    onPlay: (next: FaiscaGamePlay) => onChange({ ...state, play: next }),
   }
   if (config.mechanic === 'ninhos' && play.mechanic === 'ninhos')
     return <NinhosGame {...common} config={config} play={play} />
@@ -63,5 +71,13 @@ export function FaiscaGameFields({
     return <DesenhoGame {...common} config={config} play={play} />
   if (config.mechanic === 'cubos3d' && play.mechanic === 'cubos3d')
     return <Cubos3dGame {...common} config={config} play={play} />
+  if (config.mechanic === 'espelho' && play.mechanic === 'espelho')
+    return <EspelhoGame {...common} config={config} play={play} />
+  if (config.mechanic === 'roda' && play.mechanic === 'roda')
+    return <RodaGame {...common} config={config} play={play} />
+  if (config.mechanic === 'casas' && play.mechanic === 'casas')
+    return <CasasGame {...common} config={config} play={play} />
+  if (config.mechanic === 'combinacoes' && play.mechanic === 'combinacoes')
+    return <CombinacoesGame {...common} config={config} play={play} />
   return null
 }
