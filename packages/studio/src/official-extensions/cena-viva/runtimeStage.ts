@@ -110,7 +110,7 @@ export const cenaStageShellSource = `
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (view || '0 0 48 48') + '" width="' + size + '" height="' + size + '" aria-hidden="true">' + body + '</svg>';
   }
   function starSvg(on, size) {
-    return svg('<path d="' + STAR_PATH + '" fill="' + (on ? '#ffd34d' : 'none') + '" stroke="#ffd34d" stroke-width="3"/>', size || 44);
+    return svg('<path d="' + STAR_PATH + '" fill="' + (on ? '#ffc02e' : 'none') + '" stroke="#ffc02e" stroke-width="3.4" stroke-linejoin="round"/>', size || 44);
   }
   // A7 (L4 do canvas): a festa. Com menos movimento pedido, nada voa nem pula.
   var STILL = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -198,12 +198,12 @@ export const cenaStageShellSource = `
   function thumbUrl(name) { return imageUrl(name) || (isModel(name) ? CUBE_SVG : null); }
 
   // ---------------------------------------------------------------- montagem
-  function bigButton(parent, label, colour, shadow, icon, onPress, name) {
+  function bigButton(parent, label, colour, icon, onPress, name) {
     // O Explorador lê palavras curtas: o nome embaixo do botão (o rótulo acessível é o mesmo).
     var box = name ? el('span', 'display:flex;flex-direction:column;align-items:center;gap:4px;color:#cbd4e8;font-size:13px;font-weight:800', parent) : parent;
     // A Faísca reduz as margens, os botões e as estrelas conforme a largura da prévia.
     var size = name ? '62px' : P.guia ? 'clamp(44px,14vw,58px)' : '72px';
-    var b = el('button', 'display:inline-flex;align-items:center;justify-content:center;width:' + size + ';height:' + size + ';border-radius:999px;border:0;cursor:pointer;background:' + colour + ';box-shadow:0 5px 0 ' + shadow + ';touch-action:manipulation', box);
+    var b = el('button', 'display:inline-flex;align-items:center;justify-content:center;width:' + size + ';height:' + size + ';border-radius:999px;border:0;cursor:pointer;background:' + colour + ';box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.25);touch-action:manipulation', box);
     b.type = 'button';
     b.setAttribute('aria-label', label);
     b.innerHTML = icon;
@@ -243,24 +243,24 @@ export const cenaStageShellSource = `
     // O Estúdio guia também a Faísca (F6): Começo, Parar que deixa tudo onde está, rastro e bloco
     // aceso; sem os textos do Explorador (nomes, número das estrelas, "vez N de M").
     var guia = P.guia = ex || jeito === 'faisca';
-    document.body.style.cssText = 'margin:0;background:#121a30;font-family:' + FONT + ';height:100vh;overflow:hidden';
-    var root = el('div', 'display:flex;flex-direction:column;height:100vh;background:#121a30', document.body);
+    document.body.style.cssText = 'margin:0;background:#1b2547;font-family:' + FONT + ';height:100vh;overflow:hidden';
+    var root = el('div', 'display:flex;flex-direction:column;height:100vh;background:#1b2547', document.body);
     root.setAttribute('data-sz-cena-viva', VIEW.kind);
     var bar = el('div', 'display:flex;align-items:center;justify-content:space-between;height:' + BAR + 'px;box-sizing:border-box;padding:0 20px;gap:12px;flex:none', root);
     var buttons = el('div', 'display:flex;gap:14px;align-items:center', bar);
-    bigButton(buttons, 'Rodar', '#0b7a3e', '#075a2d', FLAG_SVG, function () {
+    bigButton(buttons, 'Rodar', '#1fa35b', FLAG_SVG, function () {
       P.parado = false;
       report({ acao: 'rodar' });
       CV.restart();
     }, ex && 'Rodar');
-    bigButton(buttons, 'Parar', '#a3271f', '#7a1c16', STOP_SVG, function () {
+    bigButton(buttons, 'Parar', '#d93636', STOP_SVG, function () {
       CV.stop();
       // No Explorador o Parar deixa tudo onde está (para comparar com o que queria); o Começo volta.
       if (!guia) toStart();
       P.parado = true;
       report({ acao: 'parar' });
     }, ex && 'Parar');
-    if (guia) bigButton(buttons, 'Voltar ao começo', '#2a3656', '#0b1122', BACK_SVG, function () {
+    if (guia) bigButton(buttons, 'Voltar ao começo', '#3a4a85', BACK_SVG, function () {
       CV.stop();
       toStart();
       setStars(P.initialCount === null ? 0 : P.initialCount);
@@ -288,7 +288,7 @@ export const cenaStageShellSource = `
     // Só aparece quando um recurso novo é usado; os projetos anteriores conservam o palco.
     P.observations = el('div', 'display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:0 20px 12px;color:#fff;font-size:14px;font-weight:800', root);
     P.observations.setAttribute('data-sz-cena-observations', '');
-    var stageBox = P.stageBox = el('div', 'position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d1426', root);
+    var stageBox = P.stageBox = el('div', 'position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#22305d', root);
     P.surface = viewBuild(stageBox);
     if (ex) {
       // "Repetindo: vez N de M" (prancha P6): a volta do Repetir que está rodando.

@@ -25,6 +25,12 @@ const filled = (body: string) =>
 const STAR_PATH = 'M24 5l5.8 12 13.2 1.9-9.5 9.3 2.2 13.1L24 35l-11.7 6.3 2.2-13.1L5 18.9 18.2 17z'
 const BULB_PATH = 'M17 30a11 11 0 1 1 14 0v5H17z'
 const EYE_PATH = 'M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z'
+/** As duas setas em volta (Repetir), num quadro de 24 ampliado para 48. */
+const CICLO =
+  '<g transform="translate(2 2) scale(1.84)" stroke-width="2.2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></g>'
+/** Um pé com os dedos (as pegadas são dois). */
+const FOOT =
+  '<path d="M10 29c0-5 2.4-8.5 6-8.5s5.4 3.6 5.4 8.5-2 11-5.6 11S10 34 10 29z"/><circle cx="10.8" cy="16" r="2.3"/><circle cx="15" cy="13.6" r="2.6"/><circle cx="19.6" cy="14.6" r="2.3"/>'
 const MIC =
   '<rect x="18" y="6" width="12" height="22" rx="6"/><path d="M12 22a12 12 0 0 0 24 0M24 34v8"/>'
 
@@ -57,6 +63,8 @@ export const CENA_ICONS = {
     '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2" fill="#ffffff"/>',
   ),
   casa: stroke('<path d="M8 22L24 8l16 14"/><path d="M12 20v20h24V20"/><path d="M21 40V29h6v11"/>'),
+  // As pegadas do Andar (a figura do bloco; a direção fica na escolha).
+  pegadas: filled(`<g fill="#ffffff">${FOOT}<g transform="translate(16 -7)">${FOOT}</g></g>`),
   // Jeito
   feliz: stroke(
     '<circle cx="24" cy="24" r="17"/><path d="M17 20h.5M31 20h.5" stroke-width="5"/><path d="M15 28c3 5 15 5 18 0"/>',
@@ -81,6 +89,10 @@ export const CENA_ICONS = {
   desenho1: stroke(
     '<rect x="6" y="8" width="36" height="32" rx="3"/><circle cx="24" cy="22" r="6"/><path d="M18 36l6-8 6 8"/>',
   ),
+  // Trocar pose: duas molduras de foto, a da frente na cor da gaveta Jeito (cobre a de trás).
+  poses: stroke(
+    '<rect x="15" y="5" width="28" height="22" rx="4"/><rect x="5" y="15" width="30" height="27" rx="4" fill="#7b4fd6"/><circle cx="14" cy="24" r="3"/><path d="M8 38l8-7 6 5 5-4 8 7"/>',
+  ),
   desenho2: stroke(
     '<rect x="6" y="8" width="36" height="32" rx="3"/><circle cx="24" cy="22" r="6"/><path d="M16 30l4 6M32 30l-4 6M24 28v8"/>',
   ),
@@ -102,14 +114,23 @@ export const CENA_ICONS = {
     '<path d="M18 36V10l20-4v26"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/>',
   ),
   // Repetir
-  repetir: stroke('<path d="M38 20a14 14 0 1 0 2 10"/><path d="M40 8v12H28"/>'),
+  // As duas setas em volta (canvas "Cena Viva: blocos e palco redesenhados", 15/12/2026).
+  repetir: stroke(CICLO),
   sempre: stroke('<path d="M24 24c-4-6-12-6-12 0s8 6 12 0 12-6 12 0-8 6-12 0z"/>'),
+  // O relógio do Esperar e o cronômetro da escolha (o tempo: Pouco, Mais, Bastante).
   esperar: stroke(
-    '<path d="M14 6h20M14 42h20"/><path d="M16 6c0 10 16 10 16 18S16 32 16 42M32 42c0-10-16-10-16-18"/>',
+    '<circle cx="24" cy="24" r="19"/><path d="M24 15v9l7 5"/><path d="M24 7.5v3M24 37.5v3M7.5 24h3M37.5 24h3" stroke-width="3"/>',
   ),
-  se: stroke('<path d="M24 5l13 13-13 13-13-13zM24 31v11M37 18h7M38 12l6 6-6 6"/>'),
+  cronometro: stroke(
+    '<circle cx="24" cy="27" r="16"/><path d="M24 4v8"/><path d="M24 27l-6-7" stroke-width="3.5"/>',
+  ),
+  // O Se: o losango com a pergunta.
+  se: stroke(
+    '<path d="M24 4l20 20-20 20L4 24z"/><path d="M19 19.5a5 5 0 1 1 7 4.6c-1.4.7-2 1.6-2 3v1"/><circle cx="24" cy="33" r="1.4" fill="#ffffff"/>',
+  ),
+  // Repetir até: as duas setas com a bandeirinha de chegada no meio.
   repetirAte: stroke(
-    '<path d="M34 13a15 15 0 1 0 5 17M35 5v10H25"/><path d="M34 25l8 8-8 8-8-8z" fill="#e0701a"/>',
+    `<g transform="translate(6 6) scale(.75)">${CICLO}</g><path d="M20 31V17h9l-3 3.5 3 3.5h-9" stroke-width="3" fill="#2fbf71"/>`,
   ),
   // Cena
   iniciarEstrelas: stroke(

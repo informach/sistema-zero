@@ -1,13 +1,15 @@
 /**
- * A vista 2D da Cena Viva (prancha P1), injetada na casca (`runtimeStage.ts`): o cenário, as
- * casas com contorno duplo (6 × 4 sobre 1180 × 600; a do escolhido, cheia de amarelo), os personagens (artes prontas e desenhos do Pinta,
+ * A vista 2D da Cena Viva (prancha P1), injetada na casca (`runtimeStage.ts`): o cenário, a
+ * grade tracejada de 6 × 4 sobre o cenário inteiro de 1180 × 600 (canvas "Cena Viva: blocos e
+ * palco redesenhados", 15/12/2026; a casa do escolhido com o contorno dourado), afastada das
+ * bordas do painel escuro, os personagens (artes prontas e desenhos do Pinta,
  * com o segundo quadro da folha), a cara num balão roxo, a luz da cena e a festa do fim, num
  * canvas desenhado pelo laço do Jogo 2D (`SZGame2D.loadImage`).
  *
  * Regras do texto: JS ES5, SEM crase nem interpolação.
  */
 export const cenaView2DSource = `
-  var W = 1180, H = 600, LEFT = 60, TOP = 40, CELL_W = 176, CELL_H = 130;
+  var W = 1180, H = 600, LEFT = 0, TOP = 0, CELL_W = W / 6, CELL_H = H / 4;
   var VIEW = { kind: '2d' };
   var V = { canvas: null, ctx: null, particles: [] };
 
@@ -15,7 +17,7 @@ export const cenaView2DSource = `
   function cellY(row) { return TOP + CELL_H * row + CELL_H / 2; }
 
   function viewBuild(box) {
-    var canvas = el('canvas', 'display:block;max-width:100%;max-height:100%;aspect-ratio:1180/600;touch-action:none', box);
+    var canvas = el('canvas', 'display:block;max-width:90%;max-height:90%;aspect-ratio:1180/600;border-radius:6px;touch-action:none', box);
     canvas.width = W;
     canvas.height = H;
     canvas.id = 'tela';
@@ -78,21 +80,25 @@ export const cenaView2DSource = `
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
-  /** A2: cada casa com contorno duplo (escuro por fora, branco por dentro); a do escolhido, cheia. */
+  /** A2: a grade tracejada (as casas sem caixa, como no canvas); a casa do escolhido, dourada. */
   function drawGrid(ctx) {
     var chosen = P.parado && P.actors[P.escolhido] && !P.drag ? P.actors[P.escolhido] : null;
     ctx.save();
-    for (var c = 0; c < COLS; c++) for (var r = 0; r < ROWS; r++) {
-      box(ctx, LEFT + CELL_W * c + 5, TOP + CELL_H * r + 5, CELL_W - 10, CELL_H - 10, 16);
-      if (chosen && chosen.col === c && chosen.row === r) {
-        ctx.fillStyle = 'rgba(255,192,46,0.38)';
-        ctx.fill();
-      }
-      ctx.strokeStyle = 'rgba(12,22,52,0.35)';
-      ctx.lineWidth = 5;
-      ctx.stroke();
-      ctx.strokeStyle = chosen && chosen.col === c && chosen.row === r ? '#ffc02e' : 'rgba(255,255,255,0.85)';
-      ctx.lineWidth = chosen && chosen.col === c && chosen.row === r ? 4 : 2;
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([11, 11]);
+    ctx.beginPath();
+    for (var c = 1; c < COLS; c++) { ctx.moveTo(LEFT + CELL_W * c, TOP); ctx.lineTo(LEFT + CELL_W * c, TOP + CELL_H * ROWS); }
+    for (var r = 1; r < ROWS; r++) { ctx.moveTo(LEFT, TOP + CELL_H * r); ctx.lineTo(LEFT + CELL_W * COLS, TOP + CELL_H * r); }
+    ctx.rect(LEFT + 2, TOP + 2, CELL_W * COLS - 4, CELL_H * ROWS - 4);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (chosen) {
+      box(ctx, LEFT + CELL_W * chosen.col + 4, TOP + CELL_H * chosen.row + 4, CELL_W - 8, CELL_H - 8, 11);
+      ctx.fillStyle = 'rgba(255,192,46,0.12)';
+      ctx.fill();
+      ctx.strokeStyle = '#ffc02e';
+      ctx.lineWidth = 6.5;
       ctx.stroke();
     }
     // A7: arrastando, a casa de onde saiu fica tracejada e a de destino acende em verde
@@ -144,8 +150,8 @@ export const cenaView2DSource = `
     if (img) {
       var rect = frameRect(a.quem, a.frame, img);
       var sw = rect ? rect.sw : img.naturalWidth, sh = rect ? rect.sh : img.naturalHeight;
-      // A5: a figura ocupa a casa (até 80% da largura e 85% da altura).
-      var scale = Math.min(CELL_W * 0.8 / sw, CELL_H * 0.85 / sh) * a.size * lift, dw = sw * scale, dh = sh * scale;
+      // A5: a figura ocupa a casa (até 70% da largura e 72% da altura, com a grade no cenário inteiro).
+      var scale = Math.min(CELL_W * 0.7 / sw, CELL_H * 0.72 / sh) * a.size * lift, dw = sw * scale, dh = sh * scale;
       if (rect) ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, p.x - dw / 2, p.y - dh / 2, dw, dh);
       else ctx.drawImage(img, p.x - dw / 2, p.y - dh / 2, dw, dh);
     } else {

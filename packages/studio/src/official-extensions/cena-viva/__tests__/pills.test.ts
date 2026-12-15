@@ -2,11 +2,20 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import * as Blockly from 'blockly/core'
 import { registerExtensionBlocks } from '../../../blockly/blocks'
 import { ensureBlocklyInitialized } from '../../../blockly/setup'
+import { FieldCenaWord } from '../blocklyWords'
 import { cenaVivaBlocks } from '../blocks'
 import { CENA_DRAWERS } from '../catalog'
 import { cenaDrawerCss } from '../faisca'
 import { CENA_DOTS } from '../icons'
-import { cenaCountIcon, cenaPillOptions, cenaPillsOn, holdMenuToHear, tintCenaIcon } from '../pills'
+import {
+  CENA_PILL_INK,
+  cenaCountIcon,
+  cenaPillLook,
+  cenaPillOptions,
+  cenaPillsOn,
+  holdMenuToHear,
+  tintCenaIcon,
+} from '../pills'
 
 beforeAll(() => {
   ensureBlocklyInitialized()
@@ -50,13 +59,34 @@ describe('pílulas brancas (L3, A1 e F9)', () => {
     expect(tintCenaIcon('pronta:gato', '#000000')).toBe('pronta:gato')
   })
 
-  test('a quantidade é o número com o mesmo número de barras', () => {
+  test('a quantidade é o número escuro com as marcas na cor da gaveta', () => {
     for (const count of [1, 2, 3, 4]) {
-      const drawn = decode(cenaCountIcon(count, '#2f6fe0'))
-      expect(drawn).toContain(`>${count}</text>`)
-      expect(drawn.match(/<rect /g)?.length).toBe(count)
-      expect(drawn).toContain('font-family="Arial,Helvetica,sans-serif"')
+      const bars = decode(cenaCountIcon(count, '#2f6fe0', 'bar'))
+      expect(bars).toContain(`>${count}</text>`)
+      expect(bars).toContain(`fill="${CENA_PILL_INK}"`)
+      expect(bars.match(/<rect /g)?.length).toBe(count)
+      expect(bars).toContain('font-family="Arial,Helvetica,sans-serif"')
+      const dots = decode(cenaCountIcon(count, '#e0701a', 'dot'))
+      expect(dots.match(/<circle /g)?.length).toBe(count)
+      const stars = decode(cenaCountIcon(count, '#15935a', 'star'))
+      expect(stars.match(/<path /g)?.length).toBe(count)
     }
+    // Zero estrelas: só o número.
+    expect(decode(cenaCountIcon(0, '#15935a', 'star')).match(/<path /g)).toBeNull()
+  })
+
+  test('o Esperar mostra o cronômetro com a palavra; o menu, o tempo de verdade', () => {
+    const wait = Object.entries(CENA_DOTS)
+      .slice(0, 3)
+      .map(([count, src]) => [{ src, width: 40, height: 40, alt: count }, count] as const)
+    const look = cenaPillLook(wait, 'repetir', 'T')
+    expect(look?.options.map(([image]) => decode(image.src))).toEqual([
+      expect.stringContaining('>Pouco</text>'),
+      expect.stringContaining('>Mais</text>'),
+      expect.stringContaining('>Bastante</text>'),
+    ])
+    expect(decode(look?.menu.get('1')?.src ?? '')).toContain('>0,5 s</text>')
+    expect(look?.menu.get('3')?.word).toBe('Bastante')
   })
 
   test('as opções trocam só a figura: os valores ficam iguais', () => {
@@ -76,19 +106,68 @@ describe('pílulas brancas (L3, A1 e F9)', () => {
     const after = optionSources(pill, 'SETA')
     expect(after).toHaveLength(before.length)
     expect(after).not.toEqual(before)
-    expect(after.every((src) => decode(src).includes(MOVER))).toBe(true)
+    // A figura na pílula leva um tom mais escuro da gaveta (o azul puro some no branco).
+    expect(after.every((src) => decode(src).includes('#1f57c4'))).toBe(true)
     // O valor salvo é o mesmo nos dois jeitos.
     expect(pill.getFieldValue('SETA')).toBe(plain.getFieldValue('SETA'))
   })
 
   test('o CSS da pílula e do menu só vale nos blocos da Cena Viva', () => {
     const css = cenaDrawerCss()
-    const pill = css.split('\n').find((line) => line.includes('fill:#ffffff!important')) ?? ''
+    const pill =
+      css.split('\n').find((line) => line.includes('.blocklyFieldRect{fill:#ffffff')) ?? ''
     expect(pill).toContain('[class*="sz_cv_"]')
     expect(pill).toContain('[data-sz-faisca]')
     expect(pill).toContain('[data-sz-explorador]')
     expect(css).toContain('.blocklyDropDownDiv.sz-cv-menu')
     expect(css).toContain('.sz-cv-menu--cruz .blocklyMenu{display:grid')
+  })
+})
+
+describe('a ordem do bloco: figura, palavra, pílulas (canvas de 15/12/2026)', () => {
+  const kinds = (block: Blockly.Block) =>
+    (block.inputList[0]?.fieldRow ?? []).map((field) =>
+      field instanceof FieldCenaWord
+        ? `palavra:${field.getValue()}`
+        : field instanceof Blockly.FieldImage
+          ? 'figura'
+          : field instanceof Blockly.FieldLabel
+            ? `texto:${field.getValue()}`
+            : (field.name ?? '?'),
+    )
+
+  test('o chapéu põe a figura antes de quem faz; o Encostar ganha o "em"', () => {
+    const ws = workspaceWith(true)
+    expect(kinds(ws.newBlock('sz_frame_cv_comecar'))).toEqual(['figura', 'palavra:Começar', 'QUEM'])
+    expect(kinds(ws.newBlock('sz_frame_cv_encostar'))).toEqual([
+      'figura',
+      'palavra:Encostar',
+      'QUEM',
+      'texto:em',
+      'EM',
+    ])
+    expect(kinds(ws.newBlock('sz_cv_andar'))).toEqual(['figura', 'palavra:Andar', 'SETA', 'CASAS'])
+    expect(kinds(ws.newBlock('sz_cv_desenho'))).toEqual([
+      'figura',
+      'palavra:Trocar\npose',
+      'QUADRO',
+    ])
+  })
+
+  test('quem faz continua com o elenco (o menu não é congelado nem tingido)', () => {
+    const plain = workspaceWith(false).newBlock('sz_frame_cv_comecar')
+    const pill = workspaceWith(true).newBlock('sz_frame_cv_comecar')
+    expect(optionSources(pill, 'QUEM')).toEqual(optionSources(plain, 'QUEM'))
+  })
+
+  test('o que é salvo não muda com a pílula', () => {
+    const plain = workspaceWith(false).newBlock('sz_frame_cv_encostar')
+    const pill = workspaceWith(true).newBlock('sz_frame_cv_encostar')
+    const saved = (block: Blockly.Block) => {
+      const { id: _id, ...state } = Blockly.serialization.blocks.save(block) ?? {}
+      return state
+    }
+    expect(saved(pill)).toEqual(saved(plain))
   })
 })
 

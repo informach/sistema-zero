@@ -1,5 +1,58 @@
 # @sistemazero/studio
 
+## Blocos, palco e Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026)
+
+Decisão dela: blocos, palco e o Estúdio inteiro iguais ao canvas, com tudo branco no bloco (figura e
+palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz).
+
+- **A palavra do bloco** mora no catálogo (`CenaBlockEntry.label`, `\n` quebra a linha, como
+  "Trocar\npose"). `blocklyWords.ts` põe um `FieldCenaWord` (rótulo SEM nome, `cv-palavra`, 28 px Baloo
+  branco; mede cada linha com `getComputedTextLength`) depois das figuras, com Faísca OU Explorador.
+  Mostrar, tamanho e luz trocam a palavra pela escolha (`WORD_FROM_CHOICE`); o "em" do Encostar é
+  outro rótulo sem nome. `blocks.ts` monta o `message0` com as figuras primeiro
+  (`cenaMessageOrder`): ⚠️ só muda a ORDEM dos `%N`; nenhum campo com nome novo, então valores,
+  serialização, IR e código são os de sempre (provado em `pills.test.ts`, "a ordem do bloco").
+- **Pílulas** (`pills.ts`): branco sem borda, número azul-escuro `#0f1a33` com as marcas na cor da
+  gaveta (`cenaCountIcon`: barras no Andar, bolinhas no Repetir, estrelas), o Esperar com o
+  cronômetro e a palavra (Pouco 0,5 s, Mais 1 s, Bastante 2 s: os tempos do motor), o sino com a nota,
+  seta "V" azul-escura (`navyChevron`, `<image>` com a classe `sz-cv-seta`). O seletor de ator
+  (`FieldActorPicker`) não troca de opções: só o menu ganha a grade. Menu em grade de 88 px com
+  palavra embaixo; no `SETA`, a cruz com o personagem do chapéu no meio (`markMenu`).
+- **Figuras novas no core** (`core/src/cena-art/icons.ts`): o relógio (Esperar), as duas setas
+  (Repetir), o losango com "?" (Se), pegadas (Andar), poses (Trocar pose) e o cronômetro.
+- **CSS** (`faisca.ts`, `cenaDrawerCss`): o bloco sem contorno, com uma sombra interna embaixo
+  (filtro `#sz-cv-fundo`, posto num `<svg>` escondido por `ensureCenaDrawerStyle`); amarelo dos
+  chapéus `#e0960a`. Na Faísca: bancada `#eaf0f8` com pontinhos (no fundo do `.blocklySvg`, o
+  `.blocklyMainBackground` fica transparente, então os pontos não andam com a rolagem), a coluna
+  das gavetas branca com os cantos da direita redondos e gavetas de 86 px. O zoom vira botões
+  redondos desenhados ATRÁS da figura do Blockly, dentro do grupo de cada botão
+  (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
+  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (o Explorador
+  segue com o cartão: o desenho redondo é escondido fora da Faísca).
+- **Barra de cima da Faísca** (`Topbar.tsx` + `[data-sz-faisca] .sz-bar` em `studio.css`): os apoios
+  (`CreatorPresentationControls lado="fim"`) saem da esquerda e vão para a direita, entre o som e o
+  desfazer; quadrados brancos de cantos 16 com fio e degrau; marca de 2rem; nome e "Salvo" em
+  pílulas; o Compartilhar amarelo com degrau. As classes não mudaram (os testes conferem a
+  `className` exata dos botões).
+- **Palco escuro** (`runtimeStage.ts`, `runtimeView2D.ts`): fundo `#1b2547`, botões redondos com
+  degrau (Rodar verde, Parar vermelho, Começo azul), estrelas douradas vazadas; o tabuleiro cobre a
+  cena inteira (`LEFT = TOP = 0`, `CELL_W = W/6`, `CELL_H = H/4`), com a grade tracejada branca e,
+  parado, a casa do escolhido dourada. Catraca do motor: 72.252 (teto 73.150 mantido).
+  Cabeçalho do palco (`sz-pro-stage__head--cena`): título maior, pílula com bolinha, traço antes do
+  "Jogo maior". Na Faísca o palco nasce com 44% da largura (`BlocksMode`, `[56, 44]`).
+- **Painel de arrumação escuro** (`CenaArrumacao.tsx` + `.sz-cena-*`): o painel vai até o fim da tela
+  (pedido dela). Duas colunas em grade: Personagens (as miniaturas QUEBRAM LINHA, nada escondido numa
+  rolagem de lado; com rolagem o tracejado do "+" saía cortado) e Cenários com o traço.
+  `--cheio` (4+ personagens) põe os cenários em 2 × 2; `--lotado` (9+) diminui as miniaturas
+  (`--sz-cena-thumb` 4rem → 3,5rem). Pelo contêiner: abaixo de 42rem os cenários são sempre 2 × 2;
+  abaixo de 30rem as fileiras empilham e o cartão do escolhido fica numa linha só, compacto (em
+  duas linhas o "Tirar da cena" caía abaixo da dobra). Conferido no navegador com 1 a 9 personagens
+  em 1600, 1280 e 1024 px.
+- ⚠️ O playground do Vite NÃO recarrega mudança só no `studio.css`: toque um `.tsx` para o CSS novo
+  chegar (sem isso a conferência fotografa o CSS antigo).
+- Testes: `pills.test.ts`, `stateWords.test.ts`, `faisca.test.ts`, `stage2d.test.ts`, o teste
+  "Faísca: os apoios moram na direita" de `Topbar.test.tsx` e a catraca de `runtime.test.ts`.
+
 ## O palco da Cena Viva arrumado no Estúdio (proposta do canvas da Faísca, L1 a L4, 15/12/2026)
 
 - **A arrumação saiu do jogo.** A fileira de personagens, o + e as cenas não moram mais no

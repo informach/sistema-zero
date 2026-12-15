@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
-import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
+import {
+  CreatorPresentationActionsProvider,
+  type CreatorPresentationController,
+  CreatorPresentationProvider,
+} from '@sistemazero/ui/creator-presentation'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { createEmptyProject } from '#core'
@@ -8,6 +12,7 @@ import { useProjectStore } from '../../state/projectStore'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
 import { useUIStore } from '../../state/uiStore'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { type StudioHostChrome, StudioHostChromeProvider } from '../../studio/host-chrome'
 import { type StudioLayout, StudioLayoutProvider } from '../../studio/layoutContext'
 import {
@@ -837,4 +842,35 @@ it('palavras opcionais preservam os nomes acessíveis de Rodar e Parar', () => {
   expect(run.querySelector('span')?.className).toBe('sr-only')
   expect(stop.querySelector('span')?.className).toBe('sr-only')
   expect(view.container.querySelectorAll('[data-live-target="studio-run"]')).toHaveLength(1)
+})
+
+it('Faísca: os apoios moram na direita, antes do desfazer (canvas da Cena Viva, 15/12/2026)', () => {
+  const presentation = creatorPedagogicalPresentation('studio', 'inventor', { words: false })
+  const controller: CreatorPresentationController = {
+    scopeKey: 'teste',
+    status: 'ready',
+    canSave: true,
+    readOnly: false,
+    error: null,
+    save: async () => true,
+    reset: async () => true,
+    reload: () => {},
+  }
+  const wrap = (faisca: boolean) => (node: ReactElement) => (
+    <StudioConfigProvider value={{ ...STANDALONE_CONFIG, faisca }}>
+      <CreatorPresentationProvider value={presentation}>
+        <CreatorPresentationActionsProvider value={controller}>
+          {node}
+        </CreatorPresentationActionsProvider>
+      </CreatorPresentationProvider>
+    </StudioConfigProvider>
+  )
+  const faisca = mount(1600, null, wrap(true))
+  expect(faisca.container.querySelector('.sz-bar__start .sz-tool-supports') === null).toBe(true)
+  const end = faisca.container.querySelector('.sz-bar__end')
+  expect(end?.querySelector('.sz-tool-supports') !== null).toBe(true)
+  cleanup()
+  const outra = mount(1600, null, wrap(false))
+  expect(outra.container.querySelector('.sz-bar__start .sz-tool-supports') !== null).toBe(true)
+  expect(outra.container.querySelector('.sz-bar__end .sz-tool-supports') === null).toBe(true)
 })

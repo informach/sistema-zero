@@ -159,10 +159,18 @@ export function CenaArrumacao(): JSX.Element | null {
   }
 
   return (
-    <section className="sz-cena-arrumacao" aria-label="Arrumar o palco" data-sz-cena-arrumacao="">
+    <section
+      className={cn(
+        'sz-cena-arrumacao',
+        cast.length >= 4 && 'sz-cena-arrumacao--cheio',
+        cast.length >= 9 && 'sz-cena-arrumacao--lotado',
+      )}
+      aria-label="Arrumar o palco"
+      data-sz-cena-arrumacao=""
+    >
       <div className="sz-cena-arrumacao__rows">
         <div className="sz-cena-row">
-          <RowHead label="Personagens" icon={PEOPLE_ICON} words={words} />
+          <RowHead label="Personagens" />
           <div className="sz-cena-row__items">
             {cast.map((figure) => (
               <Thumb
@@ -225,8 +233,8 @@ export function CenaArrumacao(): JSX.Element | null {
           </fieldset>
         ) : null}
         {!table ? (
-          <div className="sz-cena-row">
-            <RowHead label="Cenários" icon={SCENE_ICON} words={words} />
+          <div className="sz-cena-row sz-cena-row--cenas">
+            <RowHead label="Cenários" />
             <div className="sz-cena-row__items">
               {sceneFigures(assets).map((figure) => (
                 <Thumb
@@ -258,11 +266,11 @@ export function CenaArrumacao(): JSX.Element | null {
               {speechAvailable() ? (
                 <button
                   type="button"
-                  className="sz-cena-btn"
+                  className={cn('sz-cena-btn', !words && 'sz-cena-btn--redondo')}
                   aria-label={`Ouvir: ${chosenFigure.label}`}
                   onClick={() => speak(chosenFigure.label)}
                 >
-                  <span aria-hidden="true">🔊</span>
+                  <SpeakerIcon />
                   {words ? <span>Ouvir</span> : null}
                 </button>
               ) : null}
@@ -273,7 +281,7 @@ export function CenaArrumacao(): JSX.Element | null {
                   aria-label={`Tirar ${chosenFigure.label} da cena`}
                   onClick={() => askRemove(chosenFigure)}
                 >
-                  <OutIcon />
+                  <TrashIcon />
                   <span>Tirar da cena</span>
                 </button>
               ) : null}
@@ -306,7 +314,7 @@ export function CenaArrumacao(): JSX.Element | null {
                       className="sz-cena-btn sz-cena-btn--out"
                       onClick={() => remove(chosenFigure)}
                     >
-                      <OutIcon />
+                      <TrashIcon />
                       <span>Tirar tudo</span>
                     </button>
                   ) : null}
@@ -320,15 +328,9 @@ export function CenaArrumacao(): JSX.Element | null {
   )
 }
 
-function RowHead({
-  label,
-  icon,
-  words,
-}: {
-  label: string
-  icon: JSX.Element
-  words: boolean
-}): JSX.Element {
+/** O título da fileira (canvas de 15/12/2026: "Personagens" e "Cenários" escritos, em branco); o
+ * toque diz o nome. */
+function RowHead({ label }: { label: string }): JSX.Element {
   return (
     <button
       type="button"
@@ -336,8 +338,7 @@ function RowHead({
       aria-label={`Ouvir: ${label}`}
       onClick={() => say(label)}
     >
-      {icon}
-      {words ? <span>{label}</span> : null}
+      {label}
     </button>
   )
 }
@@ -372,11 +373,11 @@ function Thumb({
   )
 }
 
-function OutIcon(): JSX.Element {
+function TrashIcon(): JSX.Element {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
       <path
-        d="M9 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3M15 8l4 4-4 4M19 12H9"
+        d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
         fill="none"
         stroke="currentColor"
         strokeWidth="2.4"
@@ -387,38 +388,17 @@ function OutIcon(): JSX.Element {
   )
 }
 
-const PEOPLE_ICON = (
-  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-    <circle cx="9" cy="8" r="3.2" fill="currentColor" />
-    <circle cx="17" cy="9" r="2.6" fill="currentColor" opacity="0.7" />
-    <path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6z" fill="currentColor" />
-    <path
-      d="M15 20c0-2.4-.7-4.1-1.8-5.2 3.3-.6 6.8 1.4 6.8 5.2z"
-      fill="currentColor"
-      opacity="0.7"
-    />
-  </svg>
-)
-
-const SCENE_ICON = (
-  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-    <rect
-      x="3"
-      y="4"
-      width="18"
-      height="16"
-      rx="3"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-    <circle cx="16" cy="9" r="2" fill="currentColor" />
-    <path
-      d="M3 17l5-5 4 4 3-3 6 5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
-  </svg>
-)
+function SpeakerIcon(): JSX.Element {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+      <path
+        d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
