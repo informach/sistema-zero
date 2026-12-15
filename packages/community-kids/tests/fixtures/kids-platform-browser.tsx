@@ -475,7 +475,15 @@ function Fixture() {
                         greetName="Lia"
                         pintaAvailable
                         model={model}
-                        creations={sources.creations.flatMap((read) => read.items)}
+                        creations={
+                          state === 'resume'
+                            ? [
+                                homeCreation,
+                                { ...homeCreation, href: '/pinta?desenho=2', title: 'A lagoa' },
+                                { ...homeCreation, href: '/pinta?desenho=3', title: 'O sapo' },
+                              ]
+                            : []
+                        }
                         novidade={{
                           courseId: 'id-farol',
                           courseSlug: 'farol',

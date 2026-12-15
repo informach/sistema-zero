@@ -108,6 +108,14 @@ await runKidsComponentBrowser(
                   .getAttribute('href'),
                 '/pinta?desenho=existente',
               )
+            if (state === 'resume' && width === 375) {
+              const prateleira = main.locator('ul.snap-x')
+              assert.equal(await prateleira.locator('li').count(), 3)
+              assert.equal(
+                await prateleira.evaluate((lista) => lista.scrollWidth > lista.clientWidth),
+                true,
+              )
+            }
             // Rever: o curso concluído não é a proposta principal; o herói oferece a próxima (a ferramenta).
             if (state === 'review')
               assert.equal(
