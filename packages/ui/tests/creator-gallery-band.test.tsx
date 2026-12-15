@@ -28,7 +28,7 @@ describe('a tela inicial das ferramentas por faixa', () => {
       ['estudio', 'Criar um jogo'],
       ['pinta', 'Desenhar'],
       ['molda', 'Montar'],
-      ['pensa', 'Guardar uma ideia'],
+      ['pensa', 'Nova ideia'],
     ] as const) {
       const html = renderToStaticMarkup(
         <CreatorGalleryBandIntro tool={tool} visual="faisca" onStart={() => {}} />,

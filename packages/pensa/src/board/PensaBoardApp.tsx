@@ -15,8 +15,8 @@ import {
 import {
   CREATOR_GALLERY_HEADER_START,
   CreatorGalleryBandIntro,
-  CreatorGalleryBlock,
   CreatorGalleryEmpty,
+  CreatorGalleryItemMenu,
   CreatorGalleryMeta,
   type CreatorGalleryOrder,
   CreatorGalleryRow,
@@ -24,7 +24,7 @@ import {
   sortCreatorGallery,
 } from '@sistemazero/ui/creator-gallery-band'
 import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
-import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { type Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CardIcon,
@@ -42,6 +42,9 @@ import { BoardCanvas } from './BoardCanvas'
 import { construtorStarterBoard } from './construtorStarterBoard'
 import { DuvidasAbertas } from './DuvidasAbertas'
 import { exploradorStarterBoard } from './exploradorStarterBoard'
+import { FaiscaBoard } from './faisca/FaiscaBoard'
+import { FaiscaGallery } from './faisca/FaiscaGallery'
+import { faiscaSlots, upgradeFaiscaBoard } from './faisca/model'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { inventorStarterBoard } from './inventorStarterBoard'
 import { NodeEditor } from './NodeEditor'
@@ -93,7 +96,7 @@ function BoardWorkspace({
     [deleting, setDeleting] = useState(false),
     [notice, setNotice] = useState('')
   const [editing, setEditing] = useState(false)
-  // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes com o "Guardar uma ideia"
+  // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes com o "Nova ideia"
   // enorme, Explorador com a frase e o "Nova ideia", Construtor na tabela de projetos. `null` (sem
   // faixa, Inventor em diante) = a galeria de sempre. O botão grande é o MESMO "Nova ideia".
   const bandVisual = creatorBandVisual(presentation.band)
@@ -144,6 +147,16 @@ function BoardWorkspace({
   const doc = state.board?.document,
     selected = doc?.nodes.find((node) => node.id === selection) ?? null
   const blocked = state.blocked || asking
+  // O quadro da Faísca (15/12/2026): os cinco lugares, fora da aula. O quadro inicial antigo vira
+  // os lugares só em memória (grava na primeira mudança); o que não cabe abre no quadro livre.
+  // "Mais coisas, para um adulto" abre o quadro livre daquele quadro, até voltar.
+  const [freeBoard, setFreeBoard] = useState<string | null>(null)
+  const faiscaDoc = useMemo(
+    () => (doc && bandVisual === 'faisca' && !lesson ? upgradeFaiscaBoard(doc) : null),
+    [doc, bandVisual, lesson],
+  )
+  const faiscaView = useMemo(() => (faiscaDoc ? faiscaSlots(faiscaDoc) : null), [faiscaDoc])
+  const faiscaOn = faiscaView !== null && freeBoard !== (state.board?.id ?? null)
   const early =
     presentation.band === null ||
     presentation.band === 'faisca' ||
@@ -527,21 +540,40 @@ function BoardWorkspace({
               disabled={adapter.readOnly}
               onStart={createBoard}
               zappy={!galeriaVazia}
+              // Na Faísca, abrir a cópia de um arquivo é coisa de adulto: fica no "⋯" da linha.
+              end={
+                bandVisual === 'faisca' ? (
+                  <CreatorGalleryItemMenu
+                    name="um adulto"
+                    disabled={adapter.readOnly}
+                    actions={[
+                      {
+                        id: 'abrir-copia',
+                        label: 'Abrir cópia de um quadro',
+                        ariaLabel: 'Abrir cópia de um quadro',
+                        onSelect: () => boardFile.current?.click(),
+                      },
+                    ]}
+                  />
+                ) : null
+              }
               {...(adapter.mascotImages?.happy ? { zappySrc: adapter.mascotImages.happy } : {})}
             />
-            <div className="pz-row pz-board__band-tools">
-              <button
-                type="button"
-                className="pz-btn pz-btn--card"
-                disabled={adapter.readOnly}
-                onClick={() => boardFile.current?.click()}
-              >
-                Abrir cópia de um quadro
-              </button>
-              {bandVisual === 'construtor' && state.items.length > 0 ? (
-                <CreatorGalleryOrderChoice value={order} onChange={setOrder} />
-              ) : null}
-            </div>
+            {bandVisual === 'faisca' ? null : (
+              <div className="pz-row pz-board__band-tools">
+                <button
+                  type="button"
+                  className="pz-btn pz-btn--card"
+                  disabled={adapter.readOnly}
+                  onClick={() => boardFile.current?.click()}
+                >
+                  Abrir cópia de um quadro
+                </button>
+                {bandVisual === 'construtor' && state.items.length > 0 ? (
+                  <CreatorGalleryOrderChoice value={order} onChange={setOrder} />
+                ) : null}
+              </div>
+            )}
             {galeriaVazia ? (
               <CreatorGalleryEmpty
                 tool="pensa"
@@ -577,46 +609,44 @@ function BoardWorkspace({
                   ))}
                 </CreatorGalleryTable>
               ) : null
+            ) : bandVisual === 'faisca' ? (
+              <FaiscaGallery
+                items={galleryItems}
+                readOnly={Boolean(adapter.readOnly)}
+                cover={(item) => <MiniaturaDoQuadro thumb={item.thumb} size={56} />}
+                onOpen={(id) => void state.open(id)}
+                onDelete={(id) => state.removeById(id)}
+                onDownload={(id) => {
+                  void state
+                    .read(id)
+                    .then(download)
+                    .catch(() => setNotice('Não foi possível baixar este quadro.'))
+                }}
+              />
             ) : (
-              <div
-                className={`pz-board__gallery${bandVisual === 'faisca' ? ' pz-board__gallery--blocks' : ''}`}
-              >
-                {galleryItems.map((item) =>
-                  bandVisual === 'faisca' ? (
-                    <CreatorGalleryBlock
-                      key={item.id}
-                      name={item.title}
-                      openLabel={`Abrir quadro ${item.title}`}
-                      onOpen={() => void state.open(item.id)}
-                      actions={[]}
-                    >
+              <div className="pz-board__gallery">
+                {galleryItems.map((item) => (
+                  <article key={item.id} className="pz-card pz-board__cover">
+                    {item.thumb ? (
                       <span className="sz-tool-cover pz-board__thumb">
-                        <MiniaturaDoQuadro thumb={item.thumb} size={56} />
+                        <MiniaturaDoQuadro thumb={item.thumb} size={32} />
                       </span>
-                    </CreatorGalleryBlock>
-                  ) : (
-                    <article key={item.id} className="pz-card pz-board__cover">
-                      {item.thumb ? (
-                        <span className="sz-tool-cover pz-board__thumb">
-                          <MiniaturaDoQuadro thumb={item.thumb} size={32} />
-                        </span>
-                      ) : (
-                        <CardIcon size={32} />
-                      )}
-                      <h2 className="pz-title">{item.title}</h2>
-                      <p className="pz-muted">
-                        {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
-                      </p>
-                      <button
-                        type="button"
-                        className="pz-btn pz-btn--card"
-                        onClick={() => void state.open(item.id)}
-                      >
-                        Abrir quadro
-                      </button>
-                    </article>
-                  ),
-                )}
+                    ) : (
+                      <CardIcon size={32} />
+                    )}
+                    <h2 className="pz-title">{item.title}</h2>
+                    <p className="pz-muted">
+                      {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
+                    </p>
+                    <button
+                      type="button"
+                      className="pz-btn pz-btn--card"
+                      onClick={() => void state.open(item.id)}
+                    >
+                      Abrir quadro
+                    </button>
+                  </article>
+                ))}
               </div>
             )}
           </>
@@ -746,8 +776,34 @@ function BoardWorkspace({
               <DuvidasAbertas transport={adapter.transport} onOpen={(id) => void state.open(id)} />
             ) : null}
           </div>
+        ) : faiscaOn && faiscaDoc && faiscaView ? (
+          <FaiscaBoard
+            key={state.board?.id}
+            doc={faiscaDoc}
+            view={faiscaView}
+            onChange={state.change}
+            blocked={blocked}
+            readOnly={adapter.readOnly === true}
+            canUndo={state.canUndo}
+            canRedo={state.canRedo}
+            onUndo={() => state.travel('undo')}
+            onRedo={() => state.travel('redo')}
+            adapter={adapter}
+            onDraftChange={setEditing}
+            onOpenFree={() => setFreeBoard(state.board?.id ?? null)}
+          />
         ) : (
           <>
+            {faiscaView && !lesson ? (
+              <button
+                type="button"
+                className="pz-btn pz-btn--card pz-board__back-faisca"
+                disabled={editing}
+                onClick={() => setFreeBoard(null)}
+              >
+                Voltar ao quadro da história
+              </button>
+            ) : null}
             <label className="pz-board__title">
               Nome do quadro
               <input

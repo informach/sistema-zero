@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/core
 
+## `cena-art`: a arte pronta da Cena Viva e do Pensa (15/12/2026)
+
+- `src/cena-art/index.ts` (subpath `@sistemazero/core/cena-art`): `CENA_READY_ART` (personagens e
+  cenários em SVG no traço da Cena Viva), `cenaReadyArt`, `cenaReadyArtById`, `cenaReadyArtOfKind` e
+  `svgDataUrl`. `src/cena-art/icons.ts` (`/cena-art/icons`): `CENA_ICONS`, os ícones das ações.
+- Vieram de `studio/src/official-extensions/cena-viva/` (o studio só reexporta), para o Pensa
+  Faísca usar as mesmas figuras sem depender do studio.
+- ⚠️ Módulos PUROS, sem nenhum import: entram na janela leve de criação da Cena Viva e no motor
+  (o teste `cenaVivaStartSpeech.test.ts` do studio confere). O `id` de cada figura é o `pronta:<id>`
+  dos projetos salvos e o `figura:<id>` dos quadros do Pensa: nunca renomear.
+
+## `pensa/faisca.ts`: as ações e a história da Faísca (15/12/2026)
+
+- `FAISCA_ACTIONS` (ícone de `CENA_ICONS`, verbo, gaveta e o bloco da Cena Viva de cada ação),
+  `FAISCA_DRAWERS` e `faiscaAction`, exportados em `@sistemazero/core/pensa`. O quadro do Pensa e a
+  ponte com o Estúdio leem o mesmo catálogo.
+- `readPensaFaiscaStory(doc)`: a ideia de um quadro de cinco lugares só com ids (`quem`, `onde`, os
+  três passos com `acao`/`figura`) e o título. Nunca leva o balão escrito pela criança. Quadro sem
+  os cinco lugares = `null`. Teste: `src/pensa/faisca.test.ts`.
+
 ## Classificação completa de dificuldade e BNCC (09/12/2026)
 
 - `src/missao-saber/classification-data/` contém a revisão editorial explícita das 896 atividades

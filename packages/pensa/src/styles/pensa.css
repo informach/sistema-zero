@@ -3878,3 +3878,387 @@
 [data-band] .pensa-planner .pz-board__canvas-wrap {
   box-shadow: 0 0 0 1px var(--pz-line);
 }
+
+/* ── Quadro da Faísca (canvas "Pensa Faísca", 15/12/2026) ───────────────────────────────────
+   Os cinco lugares fixos, uma coisa em cada. Alvos de toque de 44px ou mais; nada anda no hover. */
+.pensa-planner .pz-fx {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pensa-planner .pz-fx__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pensa-planner .pz-fx__name {
+  display: grid;
+  gap: 4px;
+  min-width: min(100%, 280px);
+  font-weight: 700;
+}
+.pensa-planner .pz-fx__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pensa-planner .pz-fx-flip {
+  display: inline-flex;
+  transform: scaleX(-1);
+}
+.pensa-planner .pz-fx__zappy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pensa-planner .pz-fx__bubble {
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 20px;
+  background: var(--pz-surface);
+  box-shadow: inset 0 0 0 2px var(--pz-yellow-line);
+  font-family: "Baloo 2", var(--pz-font, sans-serif);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+.pensa-planner .pz-fx__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pensa-planner .pz-fx__row {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pensa-planner .pz-fx__row--who {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pensa-planner .pz-fx__row--steps {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+}
+.pensa-planner .pz-fx__step {
+  display: flex;
+}
+.pensa-planner .pz-fx__arrow {
+  align-self: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--pz-amber-ink);
+}
+.pensa-planner .pz-fx-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 14px;
+  border-radius: 24px;
+  background: var(--pz-surface);
+  box-shadow: inset 0 0 0 2px var(--pz-line);
+}
+.pensa-planner .pz-fx__step > .pz-fx-slot {
+  flex: 1;
+}
+.pensa-planner .pz-fx-slot.is-current {
+  box-shadow: inset 0 0 0 3px var(--pz-amber);
+}
+.pensa-planner .pz-fx-slot__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+}
+.pensa-planner .pz-fx-slot__num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pz-amber);
+  color: var(--pz-on-amber);
+  font-weight: 800;
+}
+.pensa-planner .pz-fx-slot__title {
+  flex: 1;
+  margin: 0;
+  font-family: "Baloo 2", var(--pz-font, sans-serif);
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+.pensa-planner .pz-fx-slot__add,
+.pensa-planner .pz-fx-slot__item {
+  display: grid;
+  place-items: center;
+  min-width: 96px;
+  min-height: 96px;
+  padding: 8px;
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
+  color: var(--pz-ink);
+}
+.pensa-planner .pz-fx-slot__add {
+  background: var(--pz-yellow-tint);
+  box-shadow: inset 0 0 0 3px var(--pz-yellow-line);
+  color: var(--pz-amber-ink);
+}
+.pensa-planner .pz-fx-slot__item {
+  background: transparent;
+}
+.pensa-planner .pz-fx-slot__item[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px var(--pz-action);
+  background: var(--pz-action-tint);
+}
+.pensa-planner .pz-fx-slot__add:focus-visible,
+.pensa-planner .pz-fx-slot__item:focus-visible,
+.pensa-planner .pz-fx-balloon--empty:focus-visible,
+.pensa-planner .pz-fx-choice:focus-visible,
+.pensa-planner .pz-fx-pad:focus-visible {
+  outline: 3px solid var(--pz-action);
+  outline-offset: 3px;
+}
+.pensa-planner .pz-fx-item-art {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pensa-planner .pz-fx-figure {
+  display: block;
+  object-fit: contain;
+}
+.pensa-planner .pz-fx-action-art {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+.pensa-planner .pz-fx-drawing {
+  color: var(--pz-ink);
+}
+.pensa-planner .pz-fx-bar {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.pensa-planner .pz-fx-bar .pz-btn,
+.pensa-planner .pz-fx-icon-btn {
+  min-height: 44px;
+}
+.pensa-planner .pz-fx-icon-btn {
+  min-width: 44px;
+  padding-inline: 10px;
+}
+.pensa-planner .pz-fx-balloon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: stretch;
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--pz-surface-2);
+  color: var(--pz-ink);
+  font: inherit;
+  text-align: start;
+}
+.pensa-planner .pz-fx-balloon p {
+  flex: 1;
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.pensa-planner .pz-fx-balloon.is-free {
+  background: var(--pz-yellow-tint);
+}
+.pensa-planner .pz-fx-balloon--empty {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--pz-muted);
+  box-shadow: inset 0 0 0 2px var(--pz-line);
+  border-radius: 18px;
+}
+.pensa-planner .pz-fx-balloon--edit {
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--pz-surface);
+  box-shadow: inset 0 0 0 3px var(--pz-action);
+}
+.pensa-planner .pz-fx-balloon--edit textarea {
+  resize: vertical;
+  width: 100%;
+  font-size: 1.05rem;
+}
+.pensa-planner .pz-fx-balloon__sample {
+  margin: 0;
+  color: var(--pz-muted);
+  font-size: 0.9rem;
+}
+.pensa-planner .pz-fx-balloon__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 6px;
+}
+.pensa-planner .pz-fx__adult {
+  align-self: start;
+}
+.pensa-planner .pz-fx-toast {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  align-self: center;
+  padding: 10px 12px 10px 18px;
+  border-radius: 999px;
+  background: var(--pz-ink);
+  color: var(--pz-surface);
+  font-weight: 700;
+  z-index: 5;
+}
+.pensa-planner .pz-fx-toast--gallery {
+  width: fit-content;
+  margin: 16px auto 0;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-sheet {
+  width: min(100%, 560px);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-sheet--wide {
+  width: min(100%, 760px);
+}
+.pensa-planner .pz-fx-scrim .pz-fx-sheet__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-sheet__head h2 {
+  flex: 1;
+  margin: 0;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-pick__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-pick__row,
+.pensa-planner .pz-fx-scrim .pz-fx-pick__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 10px 6px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--pz-surface-2);
+  color: var(--pz-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-choice--action {
+  box-shadow: inset 0 -4px 0 var(--pz-fx-drawer, var(--pz-line));
+}
+.pensa-planner .pz-fx-scrim .pz-fx-action-art {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-draw-btn {
+  align-self: start;
+}
+.pensa-planner .pz-fx-scrim .pz-fx-pad {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  background: white;
+  box-shadow: inset 0 0 0 2px var(--pz-line);
+  color: #0f1a33;
+  touch-action: none;
+  cursor: crosshair;
+}
+@media (max-width: 760px) {
+  .pensa-planner .pz-fx__row--who,
+  .pensa-planner .pz-fx__row--steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pensa-planner .pz-fx__arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+.pensa-planner .pz-fx-story {
+  display: grid;
+  gap: 16px;
+}
+.pensa-planner .pz-fx-story__count {
+  margin: 0;
+  color: var(--pz-muted);
+  font-weight: 700;
+}
+.pensa-planner .pz-fx-story__page {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 20px;
+  border-radius: 24px;
+  background: color-mix(in oklab, var(--pz-amber) 10%, transparent);
+  text-align: center;
+}
+.pensa-planner .pz-fx-story__label {
+  margin: 0;
+  font-family: var(--pz-font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.pensa-planner .pz-fx-story__art {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  min-height: 120px;
+}
+.pensa-planner .pz-fx-story__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.pensa-planner .pz-fx-story__line p {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.pensa-planner .pz-fx-story__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}

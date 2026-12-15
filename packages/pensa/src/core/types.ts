@@ -43,6 +43,17 @@ export interface PensaHostAdapter {
   /** Optional AI only; existing projects and manual boards remain usable. */
   aiAllowed?: boolean
   renderListen?: (reference: PensaNarratableRef) => ReactNode
+  /**
+   * O "Ouvir" da Faísca (15/12/2026): o texto que a PLATAFORMA escreveu (a pergunta do lugar, o
+   * nome da figura, a frase da ação) sai na voz do Zappy (ElevenLabs, no Kids). Com `textoLivre`,
+   * o texto é da criança: o host lê com a voz do aparelho e nunca o manda a um serviço de voz.
+   * Sem o campo, o botão não aparece.
+   */
+  renderPlatformListen?: (input: {
+    textos: string[]
+    rotulo: string
+    textoLivre?: boolean
+  }) => ReactNode
   renderVoiceInput?: (input: {
     value: string
     onChange(value: string): void

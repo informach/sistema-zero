@@ -227,6 +227,26 @@ export function usePensaBoard(
       if (active.current) setBusy(false)
     }
   }
+  /**
+   * Apaga um quadro da galeria sem abri-lo (o apagar com Desfazer da Faísca: a galeria esconde o
+   * cartão e só chama isto quando o tempo de desfazer passa). Não usa a trava do quadro aberto: é
+   * outro quadro.
+   */
+  async function removeById(id: string) {
+    if (singleBoard || readOnly) return false
+    try {
+      await transport.request(`/boards/${id}`, { method: 'DELETE' })
+      if (active.current) await refresh().catch(() => {})
+      return true
+    } catch {
+      if (active.current) setError('Não foi possível apagar o quadro.')
+      return false
+    }
+  }
+  /** Lê um quadro sem abri-lo (baixar uma cópia pela galeria). */
+  async function read(id: string) {
+    return PensaBoardViewSchema.parse(await transport.request(`/boards/${id}`)).document
+  }
   function resolveConflict(keepLocal: boolean) {
     if (!conflict || !board) return
     const doc = keepLocal ? board.document : conflict.document
@@ -264,6 +284,8 @@ export function usePensaBoard(
     history,
     version,
     remove,
+    removeById,
+    read,
     resolveConflict,
     refresh,
   }

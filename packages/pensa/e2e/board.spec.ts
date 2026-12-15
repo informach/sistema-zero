@@ -1,33 +1,20 @@
 import { expect, test } from '@playwright/test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands'
 
-for (const band of AGE_BANDS)
+// A Faísca tem o quadro dos cinco lugares (teste próprio abaixo); as outras, o quadro livre.
+for (const band of AGE_BANDS.filter((band) => band !== 'faisca'))
   test(`quadro livre: ${band}`, async ({ page }, info) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(`/?faixa=${band}&shell=0`)
-    // A Faísca começa pelo quadro de Quem?, Onde? e O que acontece? (6 lugares), e o texto é
-    // para o adulto escrever, recolhido no painel da ideia. O Explorador começa pelo plano do jogo
+    // O Explorador começa pelo plano do jogo
     // (Começo, Acontece, Final, Do que preciso, O que eu quero fazer e Meus passos: 15 lugares).
     // O Construtor começa pelo projeto em A fazer/Fazendo/Feito, o mapa das fases, a ficha do
     // herói e "De onde veio" (14 lugares). O Inventor começa pelo projeto, as quatro partes e os
     // cartões Dúvida, Hipótese, Verifiquei e Fonte (9 lugares).
     const inicio =
-      band === 'faisca'
-        ? 6
-        : band === 'explorador'
-          ? 15
-          : band === 'construtor'
-            ? 14
-            : band === 'inventor'
-              ? 9
-              : 0
+      band === 'explorador' ? 15 : band === 'construtor' ? 14 : band === 'inventor' ? 9 : 0
     // A galeria da faixa tem o botão grande da faixa (`CREATOR_GALLERY_BAND_COPY` do ui).
-    const novo =
-      band === 'faisca'
-        ? 'Guardar uma ideia'
-        : band === 'construtor' || band === 'inventor'
-          ? 'Novo projeto'
-          : 'Nova ideia'
+    const novo = band === 'construtor' || band === 'inventor' ? 'Novo projeto' : 'Nova ideia'
     // A galeria comum junta a frase ao nome do cartão: só o botão grande da faixa é exato.
     await page
       .getByRole('button', { name: novo, exact: novo !== 'Nova ideia' })
@@ -36,7 +23,6 @@ for (const band of AGE_BANDS)
     const saved = page.getByRole('status').filter({ hasText: 'Guardado na conta' })
     await expect(saved).toBeVisible()
     await page.getByRole('button', { name: 'Ideia', exact: true }).click()
-    if (band === 'faisca') await page.getByText('Escrever (para um adulto)').click()
     const text = page.getByLabel('O que você está pensando?')
     await text.fill('Minha floresta')
     await expect(page.getByRole('button', { name: 'Desenhar', exact: true })).toBeDisabled()
@@ -64,7 +50,7 @@ for (const band of AGE_BANDS)
     await expect(page.getByRole('button', { name: 'Minha floresta', exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Minha floresta', exact: true }).click()
     await expect(page.getByText('Pedir uma ideia ao Zappy', { exact: true })).toHaveCount(
-      ['faisca', 'explorador'].includes(band) ? 0 : 1,
+      band === 'explorador' ? 0 : 1,
     )
     await page.getByRole('button', { name: 'Ver quadro', exact: true }).click()
     await page.screenshot({ path: info.outputPath(`${band}-desktop.png`) })
@@ -72,7 +58,6 @@ for (const band of AGE_BANDS)
     await page.screenshot({ path: info.outputPath(`${band}-tablet.png`) })
     expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
     await page.reload()
-    // No bloco da Faísca o botão de abrir leva o nome do quadro ("Abrir quadro <nome>").
     await page
       .getByRole('button', { name: /^Abrir quadro/ })
       .first()
@@ -82,6 +67,87 @@ for (const band of AGE_BANDS)
     await page.getByRole('button', { name: 'Versões', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Versões guardadas' })).toBeVisible()
   })
+
+test('quadro da Faísca: figura, ação, balão, apagar e desfazer, e o quadro livre do adulto', async ({
+  page,
+}, info) => {
+  await page.setViewportSize({ width: 1180, height: 900 })
+  await page.goto('/?faixa=faisca&shell=0')
+  await page.getByRole('button', { name: 'Nova ideia', exact: true }).click()
+  const saved = page.getByRole('status').filter({ hasText: 'Guardado na conta' })
+  for (const name of ['Quem?', 'Onde?', 'Primeiro', 'Depois', 'No final'])
+    await expect(page.getByRole('region', { name, exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Pôr algo em Quem?' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'sapo', exact: true }).click()
+  await page.getByRole('button', { name: 'Pôr algo em Onde?' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'lagoa', exact: true }).click()
+  await page.getByRole('button', { name: 'Pôr algo em Primeiro' }).click()
+  await expect(page.getByRole('dialog', { name: 'O que o sapo faz primeiro?' })).toBeVisible()
+  await page.getByRole('dialog').getByRole('button', { name: 'Pular', exact: true }).click()
+  await expect(page.getByText('O sapo pula', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Contar o que acontece em Depois' }).click()
+  await page.getByPlaceholder('Fale ou peça a um adulto para escrever').fill('Ele acha um peixe')
+  await page.getByRole('button', { name: 'Pronto', exact: true }).click()
+  await page.getByRole('button', { name: 'Pôr algo em No final' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Desenhar', exact: true }).click()
+  const pad = page.getByRole('img', { name: 'Folha para desenhar' })
+  const box = await pad.boundingBox()
+  if (!box) throw Error('Folha ausente')
+  await page.mouse.move(box.x + 40, box.y + 40)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 200, box.y + 160, { steps: 12 })
+  await page.mouse.up()
+  await page.getByRole('button', { name: 'Pronto', exact: true }).click()
+  await expect(saved).toBeVisible()
+  await page.screenshot({ path: info.outputPath('faisca-1180.png'), fullPage: true })
+
+  await page.getByRole('button', { name: 'O que fazer com o sapo', exact: true }).click()
+  await page
+    .getByRole('group', { name: 'O que fazer com o sapo', exact: true })
+    .getByRole('button', { name: 'Apagar' })
+    .click()
+  await expect(page.getByText('Apagou o sapo')).toBeVisible()
+  await expect(page.getByText('Alguém pula', { exact: true })).toBeVisible()
+  await page.locator('.pz-fx-toast').getByRole('button', { name: 'Desfazer' }).click()
+  await expect(page.getByText('O sapo pula', { exact: true })).toBeVisible()
+  await expect(saved).toBeVisible()
+
+  await page.setViewportSize({ width: 820, height: 1180 })
+  await page.screenshot({ path: info.outputPath('faisca-820.png'), fullPage: true })
+  expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
+
+  // Ver minha história: as páginas em ordem, com a figura e a frase.
+  await page.getByRole('button', { name: 'Ver minha história' }).click()
+  const story = page.getByRole('dialog')
+  await expect(story.getByText('Página 1 de 4')).toBeVisible()
+  await story.getByRole('button', { name: 'Próxima página' }).click()
+  await expect(story.getByText('Primeiro: O sapo pula.')).toBeVisible()
+  await page.screenshot({ path: info.outputPath('faisca-historia-820.png') })
+  await page.keyboard.press('Escape')
+  await expect(story).toHaveCount(0)
+
+  await page.reload()
+  // Minhas ideias: o "⋯" do cartão guarda as coisas de adulto.
+  await page.getByRole('button', { name: 'Mais para Minha ideia' }).click()
+  await expect(page.getByRole('button', { name: /^Baixar uma cópia de / })).toBeVisible()
+  await page.screenshot({ path: info.outputPath('faisca-galeria-820.png'), fullPage: true })
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Mais para um adulto' }).click()
+  await expect(page.getByRole('button', { name: 'Abrir cópia de um quadro' })).toBeVisible()
+  await page.screenshot({ path: info.outputPath('faisca-galeria-adulto-820.png') })
+  await page.keyboard.press('Escape')
+  await page
+    .getByRole('button', { name: /^Abrir quadro/ })
+    .first()
+    .click()
+  await expect(page.getByText('O sapo pula', { exact: true })).toBeVisible()
+  await expect(page.getByText('Ele acha um peixe', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Mais coisas, para um adulto' }).click()
+  // O quadro livre do mesmo documento: os cinco lugares e as cinco coisas.
+  await expect(page.locator('[data-node-id]')).toHaveCount(10)
+  await page.getByRole('button', { name: 'Voltar ao quadro da história' }).click()
+  await expect(page.getByRole('region', { name: 'No final', exact: true })).toBeVisible()
+})
 
 test('quadro completo: grupos, referências, imagem privada, versões e cópia recuperável', async ({
   page,

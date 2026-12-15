@@ -1,5 +1,14 @@
 # @sistemazero/studio
 
+## A arte pronta e os ícones da Cena Viva moram no core (Pensa Faísca, 15/12/2026)
+
+- `cena-viva/art.ts` e `cena-viva/icons.ts` só reexportam `@sistemazero/core/cena-art` e
+  `@sistemazero/core/cena-art/icons` (módulos puros, sem import). O Pensa desenha as mesmas figuras e
+  não pode depender do studio. Figura nova entra no core e vale para os dois.
+- Figuras novas: sapo, cachorro, pássaro, robô, foguete e o cenário lagoa. O motor da Cena Viva leva
+  toda a arte pronta, por isso a catraca subiu para 67.800 (`__tests__/runtime.test.ts`).
+- `components/projects/cenaVivaStartSpeech.test.ts` confere que o `art.ts` só importa o core.
+
 ## Build e prontidão do WebKit em CI (revisão Família, 12/12/2026)
 
 O build de produção roda em uma etapa anterior ao Playwright, no mesmo runner. Os modos
@@ -122,7 +131,8 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   "Mostrar o bloco" apontavam errado). O código gerado não mudou.
 - **Palco**: nome embaixo dos botões, Começo (volta casas e estrelas), Parar que deixa tudo onde está,
   "Estrelas" com o número (`data-sz-cena-estrelas`) e o selo "Repetindo: vez N de M"
-  (`data-sz-cena-repetindo`). Catraca do motor: 59.500 (medido 58.681).
+  (`data-sz-cena-repetindo`). Catraca do motor: 67.800 (medido 66.947 em 15/12/2026, com as
+  figuras novas do Pensa Faísca; era 59.500).
 - **"Uma mudança, um teste"** (`components/preview/UmaMudancaUmTeste.tsx`, no `ClassicStage`) e
   **Versões** (`components/layout/ExploradorVersoes.tsx`, na `Topbar`, só com `config.extensions`):
   `uiStore.cenaRodadas` (a prévia soma a cada Rodar) e `uiStore.versoesAbertas`. A versão é cópia
