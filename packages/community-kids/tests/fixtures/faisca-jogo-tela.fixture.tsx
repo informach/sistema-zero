@@ -181,6 +181,27 @@ test('a rodada vira tela de jogo: barra com estrelas, festa, adulto na gaveta e 
   )
 })
 
+test('uma resposta automática indisponível permite repetir a mesma operação sem refazer a jogada', async () => {
+  const enviados: unknown[] = []
+  network(({ url, method, body }) => {
+    if (method !== 'POST' || !url.endsWith('/interactions')) return Response.json(gameView(0))
+    enviados.push(body)
+    if (enviados.length === 1)
+      return Response.json(
+        { error: { code: 'ACTIVITY_UNAVAILABLE', message: 'Tente novamente.' } },
+        { status: 503 },
+      )
+    return Response.json(gameView(1))
+  })
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  fireEvent.click(await screen.findByRole('button', { name: '5' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Tentar de novo' }))
+  await screen.findByRole('dialog', { name: 'Rodada 1 feita' })
+  expect(enviados).toHaveLength(2)
+  expect(enviados[1]).toEqual(enviados[0])
+  expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
+})
+
 test('a última estrela conclui e abre o fim com a próxima parada da trilha', async () => {
   const id = (n: number) => `9b000000-0000-4000-8000-${String(n).padStart(12, '0')}`
   const items = FAISCA_BASICO_ACTIVITIES.map((activity) => ({

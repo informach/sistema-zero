@@ -6,5 +6,5 @@ test('tela de jogo da Faísca: rodadas, festa, adulto, Sair e fim em processo is
   const diagnostic = result.stdout + result.stderr
   expect(result.timedOut, diagnostic).toBe(false)
   expect(result.code, diagnostic).toBe(0)
-  expect(result.passedCases, diagnostic).toBe(3)
+  expect(result.passedCases, diagnostic).toBe(4)
 }, 30_000)
