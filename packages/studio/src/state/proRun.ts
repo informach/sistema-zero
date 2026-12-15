@@ -48,6 +48,12 @@ export interface ProRunState {
   errorHint?: string
   /** `runtime` = o jogo abriu e parou no meio (o cartão diz "Opa, o jogo parou"). */
   errorKind?: 'runtime'
+  /**
+   * O documento do jogo está aberto, mas o programa está parado (o Parar do palco da Cena Viva, ou
+   * a prévia que abriu parada depois de arrumar o palco). A pílula diz "Parado", o botão diz
+   * "Rodar" e o palco fica à vista (sem o cartão "Aperte Rodar"): a criança segue arrumando.
+   */
+  held?: boolean
 }
 
 export interface ProRunActions {
@@ -111,8 +117,8 @@ export function useProRunApi(): StoreApi<ProRunStore> {
 
 /** O rótulo do botão principal: "Rodar" parado, "Rodar de novo" com algo em andamento ou feito. */
 export function proRunLabelKey(
-  state: Pick<ProRunState, 'phase'> | null,
+  state: Pick<ProRunState, 'phase' | 'held'> | null,
 ): 'run.run' | 'run.runAgain' {
-  if (!state) return 'run.run'
+  if (!state || state.held) return 'run.run'
   return state.phase === 'idle' || state.phase === 'unsupported' ? 'run.run' : 'run.runAgain'
 }

@@ -1262,6 +1262,31 @@ describe('PreviewIframe — o jeito do Explorador na Cena Viva', () => {
     await waitFor(() => expect(useHighlightStore.getState().cenaRunningLines).toEqual([]))
   })
 
+  it('o Parar do palco vira "Parado" no Estúdio (F2); o Rodar do palco volta a "Rodando"', async () => {
+    await renderWith(false)
+    const iframe = screen.getByTitle('Pré-visualização') as HTMLIFrameElement
+    const contentWindow = iframe.contentWindow
+    if (!contentWindow) throw new Error('O happy-dom não deu janela ao iframe')
+    const send = (data: unknown) =>
+      act(() => {
+        window.dispatchEvent(
+          new MessageEvent('message', { source: contentWindow, origin: 'null', data }),
+        )
+      })
+    await waitFor(() => expect(useProRun.getState().state?.phase).toBe('running'))
+    expect(useProRun.getState().state?.held).toBeUndefined()
+    // De outro projeto (um documento antigo) não muda nada.
+    send({ type: 'sz:cena-viva', projectId: 'outro', acao: 'parar' })
+    expect(useProRun.getState().state?.held).toBeUndefined()
+    send({ type: 'sz:cena-viva', projectId: 'project-preview', acao: 'parar' })
+    await waitFor(() => expect(useProRun.getState().state?.held === true).toBe(true))
+    // O palco segue à vista (fase de jogo aberto), sem o Parar da barra.
+    expect(useProRun.getState().state?.phase).toBe('running')
+    expect(useProRun.getState().state?.canStop).toBe(false)
+    send({ type: 'sz:cena-viva', projectId: 'project-preview', acao: 'rodar' })
+    await waitFor(() => expect(useProRun.getState().state?.held === undefined).toBe(true))
+  })
+
   it('sem o jeito (Faísca e as outras faixas), a dica não entra no documento', async () => {
     await renderWith(false)
     // O motor cita a dica (lê se ela existe); o que não pode entrar é o script que a define.

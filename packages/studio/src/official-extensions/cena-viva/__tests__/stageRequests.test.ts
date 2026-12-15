@@ -31,6 +31,7 @@ describe('a mensagem do palco', () => {
       cena: 'pronta:noite',
     })
     expect(ok({ type: 'sz:cena-viva', acao: 'rodar' })).toEqual({ acao: 'rodar' })
+    expect(ok({ type: 'sz:cena-viva', acao: 'parar' })).toEqual({ acao: 'parar' })
     expect(ok({ type: 'sz:cena-viva', acao: 'apagar-tudo' })).toBeNull()
     expect(ok({ type: 'outra', acao: 'trazer' })).toBeNull()
     const noProject = readCenaStageMessage({ type: 'sz:cena-viva', acao: 'trazer', projectId: 7 })
@@ -171,6 +172,7 @@ describe('o aviso da prévia (__szCenaVivaReport)', () => {
     host.report({ acao: 'casa', quem: 'pronta:gato', coluna: 2, linha: 3, extra: 'x' })
     host.report({ acao: 'casa', quem: 'pronta:gato', coluna: 7, linha: 0 })
     host.report({ acao: 'rodar' })
+    host.report({ acao: 'parar' })
     host.report({ acao: 'apagar' })
     expect(host.sent).toEqual([
       {
@@ -182,6 +184,7 @@ describe('o aviso da prévia (__szCenaVivaReport)', () => {
         linha: 3,
       },
       { type: 'sz:cena-viva', projectId: 'projeto-1', acao: 'rodar' },
+      { type: 'sz:cena-viva', projectId: 'projeto-1', acao: 'parar' },
     ])
   })
 

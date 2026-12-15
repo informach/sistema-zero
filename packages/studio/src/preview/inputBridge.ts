@@ -199,7 +199,7 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
     } else if (acao === 'inicio') {
       if (!_szCenaName.test(String(info.cena))) return;
       out.cena = info.cena;
-    } else if (acao !== 'trazer' && acao !== 'trazer-molda' && acao !== 'rodar') return;
+    } else if (acao !== 'trazer' && acao !== 'trazer-molda' && acao !== 'rodar' && acao !== 'parar') return;
     window.parent.postMessage(out, _szReportOrigin);
   };
   // Cena Viva no jeito do Explorador: as linhas do script.js que rodam agora (o Estúdio acende o

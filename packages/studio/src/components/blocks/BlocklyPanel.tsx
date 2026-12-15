@@ -1706,8 +1706,14 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     })
     // Sons de encaixar/desconectar/descartar bloco, servidos pelo host (mesma origem).
     preloadBlockSounds(injected)
-    // Lixeira e zoom mais para cima (ver `cornerSpacer.ts`).
-    installCornerSpacer(injected)
+    // Lixeira e zoom mais para cima (ver `cornerSpacer.ts`). Faísca e Explorador: os dois num
+    // cartão só (A6 da proposta do canvas da Faísca); na Faísca sem o "centralizar".
+    installCornerSpacer(
+      injected,
+      faiscaRef.current || exploradorRef.current
+        ? { dock: { withoutReset: faiscaRef.current } }
+        : undefined,
+    )
     // Corrida de fonte web: o Blockly mede a geometria dos blocos com a fonte
     // vigente NO RENDER; se Baloo 2/Nunito ainda não aplicaram, o texto mede
     // errado e os blocos saem tortos/colapsados — e o load da fonte NÃO muda o

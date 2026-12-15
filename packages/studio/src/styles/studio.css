@@ -2624,6 +2624,18 @@
   /* biome-ignore lint/complexity/noImportantStyles: o Blockly anima a opacidade da lixeira inline (0,4 parada). */
   opacity: 0.85 !important;
 }
+/* A6 da proposta do canvas da Faísca (15/12/2026): o cartão do canto, atrás do zoom e da lixeira
+   (`DockCard` em `blockly/workspaceControls.ts`). Só desenho: o toque passa para quem está embaixo. */
+[data-sz-theme] .sz-dock-card {
+  fill: var(--color-sz-panel);
+  stroke: var(--color-sz-border);
+  stroke-width: 2px;
+  filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.12));
+  pointer-events: none;
+}
+[data-sz-theme] .injectionDiv[data-sz-controls="pending"] .sz-dock-card {
+  visibility: hidden;
+}
 /* Até a lixeira e o zoom irem para o lugar deles (mais altos, a lixeira por cima dos blocos, o
    desenho em vetor: `blockly/workspaceControls.ts`, baixado logo depois da injeção), eles ficam
    escondidos, para não pularem de lugar. Só nos editores do Estúdio, que marcam `pending`. */

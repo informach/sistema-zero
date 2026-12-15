@@ -15,7 +15,7 @@ import { proLayoutTier } from '../layout/layoutBreakpoints'
 import { ConstrutorConferencia } from './ConstrutorConferencia'
 import { InventorPartes } from './InventorPartes'
 import { ProStageState, type ProStageSubject } from './ProStageState'
-import { STAGE_PILL } from './stagePill'
+import { stagePillFor } from './stagePill'
 import { UmaMudancaUmTeste } from './UmaMudancaUmTeste'
 
 /** Abaixo desta largura do PRÓPRIO palco, os botões do cabeçalho ficam só no ícone. */
@@ -79,7 +79,8 @@ export function ClassicStage({
     })),
   )
   const phase = state?.phase ?? null
-  const pill = phase ? STAGE_PILL[phase] : null
+  const held = state?.held === true
+  const pill = stagePillFor(state)
   const run = () => {
     const { actions, revealStage } = api.getState()
     actions?.run()
@@ -154,8 +155,12 @@ export function ClassicStage({
             disabled={!canRun}
             onClick={run}
           >
-            {phase && proRunLabelKey({ phase }) === 'run.runAgain' ? <IconRefresh /> : <IconPlay />}
-            <span>{t(proRunLabelKey(phase ? { phase } : null))}</span>
+            {phase && proRunLabelKey({ phase, held }) === 'run.runAgain' ? (
+              <IconRefresh />
+            ) : (
+              <IconPlay />
+            )}
+            <span>{t(proRunLabelKey(phase ? { phase, held } : null))}</span>
           </button>
           <button
             type="button"
@@ -265,13 +270,14 @@ export function useClassicStage(
 export function ClassicRunFab(): JSX.Element {
   const t = useT()
   const api = useProRunApi()
-  const { phase, canRun } = useProRun(
+  const { phase, held, canRun } = useProRun(
     useShallow((s) => ({
       phase: s.state?.phase ?? null,
+      held: s.state?.held === true,
       canRun: Boolean(s.actions && s.state?.canRun),
     })),
   )
-  const key = proRunLabelKey(phase ? { phase } : null)
+  const key = proRunLabelKey(phase ? { phase, held } : null)
   return (
     <button
       type="button"

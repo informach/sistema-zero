@@ -5,6 +5,10 @@ import { type JSX, useEffect, useState } from 'react'
  * Blocos e Jogo em abas, e a criança perde de vista o efeito do que montou, que é o centro do que
  * o guia pede para a faixa. Então o editor pede para deitar o tablet com uma figura (quem ainda
  * não lê entende pela figura; a frase é para o adulto).
+ *
+ * A8 da proposta do canvas da Faísca (15/12/2026): o aviso fica acima da paleta e do flyout do
+ * Blockly (z-index 70 e 20 na folha dele; a busca do Estúdio usa 90). Com `z-50` as gavetas
+ * pintavam por cima do aviso e o toque nelas não fazia nada.
  */
 const PORTRAIT = '(orientation: portrait)'
 
@@ -29,7 +33,7 @@ export function FaiscaTabletNotice({ narrow }: { narrow: boolean }): JSX.Element
   return (
     <div
       role="alert"
-      className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-sz-bg/95 p-8 text-center"
+      className="absolute inset-0 z-[110] flex flex-col items-center justify-center gap-6 bg-sz-bg/95 p-8 text-center"
     >
       <svg viewBox="0 0 200 160" width="220" height="176" aria-hidden="true">
         {/* O tablet em pé, a seta que gira e o tablet deitado. */}

@@ -100,6 +100,7 @@ describe('palco 2D da Cena Viva', () => {
     byLabel('Trazer do Pinta')?.click()
     byLabel('cena noite')?.click()
     expect(reports).toEqual([
+      { acao: 'parar' },
       { acao: 'escolhido', quem: 'pronta:gato' },
       { acao: 'trazer' },
       { acao: 'inicio', cena: 'pronta:noite' },

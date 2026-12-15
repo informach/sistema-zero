@@ -182,6 +182,7 @@ export const cenaStageShellSource = `
       // No Explorador o Parar deixa tudo onde está (para comparar com o que queria); o Começo volta.
       if (!ex) toStart();
       P.parado = true;
+      report({ acao: 'parar' });
     }, ex && 'Parar');
     if (ex) bigButton(buttons, 'Voltar ao começo', '#2a3656', '#0b1122', BACK_SVG, function () {
       CV.stop();
@@ -189,6 +190,7 @@ export const cenaStageShellSource = `
       setStars(P.initialCount === null ? 0 : P.initialCount);
       showLoop(null);
       P.parado = true;
+      report({ acao: 'parar' });
     }, 'Começo');
     // Sem título na barra do palco (C4, 12/12/2026): o cabeçalho do Estúdio já diz "Jogo".
     // O Explorador lê o número: "Estrelas" em cima, as estrelas e o número ao lado.

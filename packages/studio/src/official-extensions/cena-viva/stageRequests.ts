@@ -21,6 +21,11 @@ export type CenaStageRequest =
   | { acao: 'trazer-molda' }
   /** O Rodar do palco: as edições seguintes voltam a rodar sozinhas. */
   | { acao: 'rodar' }
+  /**
+   * O Parar (e o Começo) do palco: o Estúdio mostra "Parado" e as edições seguintes abrem paradas,
+   * até o próximo Rodar (F2 da proposta do canvas da Faísca, 15/12/2026).
+   */
+  | { acao: 'parar' }
 
 export interface CenaStageMessage {
   type: 'sz:cena-viva'
@@ -62,6 +67,8 @@ export function readCenaStageMessage(value: unknown): CenaStageMessage | null {
       return { type: 'sz:cena-viva', projectId, request: { acao: 'trazer-molda' } }
     case 'rodar':
       return { type: 'sz:cena-viva', projectId, request: { acao: 'rodar' } }
+    case 'parar':
+      return { type: 'sz:cena-viva', projectId, request: { acao: 'parar' } }
     default:
       return null
   }

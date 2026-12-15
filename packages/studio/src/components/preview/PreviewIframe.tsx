@@ -451,6 +451,15 @@ export function PreviewIframe(): JSX.Element {
   // Cena Viva: o documento que nasce de arrumar o palco (a casa de um personagem, a cena do começo)
   // abre PARADO, para a criança seguir arrumando; só o Rodar roda (`cenaVivaStageHint`).
   const cenaHoldRef = useRef(false)
+  // F2 (proposta do canvas da Faísca, 15/12/2026): o palco está parado (o Parar do palco, ou o
+  // documento que abriu parado depois de arrumar). A pílula diz "Parado" e o botão diz "Rodar".
+  const [cenaHeld, setCenaHeld] = useState(false)
+  // Outro projeto abre como sempre (roda sozinho, sem "Parado").
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `projectId` é só o GATILHO
+  useEffect(() => {
+    cenaHoldRef.current = false
+    setCenaHeld(false)
+  }, [projectId])
   // Lido pelo ouvinte de mensagens (que não refaz a cada render): o projeto usa a Cena Viva?
   const cenaInstalledRef = useRef(false)
   cenaInstalledRef.current = installedExtensions.some((extension) => extension.id === 'cena-viva')
@@ -471,6 +480,7 @@ export function PreviewIframe(): JSX.Element {
     if (execution.editingAccess === 'observer') return
     // Rodar roda: o próximo documento não abre parado, mesmo logo depois de arrumar o palco.
     cenaHoldRef.current = false
+    setCenaHeld(false)
     // E conta como um teste no "Uma mudança, um teste" do Explorador.
     ui.setState((state) => ({ cenaRodadas: state.cenaRodadas + 1 }))
     void preparation.run(() => {
@@ -1536,7 +1546,14 @@ export function PreviewIframe(): JSX.Element {
         if (stage.request.acao === 'rodar') {
           // O Rodar do palco: daqui em diante as edições voltam a rodar sozinhas.
           cenaHoldRef.current = false
+          setCenaHeld(false)
           ui.setState((state) => ({ cenaRodadas: state.cenaRodadas + 1 }))
+          return
+        }
+        if (stage.request.acao === 'parar') {
+          // O Parar do palco: "Parado" no Estúdio, e as edições seguintes abrem paradas.
+          cenaHoldRef.current = true
+          setCenaHeld(true)
           return
         }
         if (stage.request.acao === 'trazer') {
@@ -1551,6 +1568,7 @@ export function PreviewIframe(): JSX.Element {
         if (!ui.getState().cenaStageEditorOpen) return
         // Arrumar o palco (a casa, o escolhido, a cena do começo) não roda o programa.
         cenaHoldRef.current = true
+        setCenaHeld(true)
         ui.setState((state) => ({
           cenaStageRequests: [...state.cenaStageRequests, { projectId, request: stage.request }],
         }))
@@ -1648,8 +1666,10 @@ export function PreviewIframe(): JSX.Element {
       }
     if (!documentResourcesReady)
       return { phase: 'preparing', step: { index: 1, total: 1 }, canRun: false, canStop: !observer }
+    if (cenaHeld) return { phase: 'running', held: true, canRun: !observer, canStop: false }
     return { phase: 'running', canRun: !observer, canStop: !observer }
   }, [
+    cenaHeld,
     preparingRun,
     preparationError,
     previewRunning,
