@@ -4,7 +4,16 @@ import {
 } from '@sistemazero/ui/creator-presentation'
 import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
 import type { JSX } from 'react'
-import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { flushSync } from 'react-dom'
 import { type IDEMode, modesForKind } from '#core'
 import { ErrorBoundary } from '#ui'
@@ -62,6 +71,13 @@ import { StudioRecordedSpeechProvider } from './recorded-speech'
 import { StudioRuntimeEnvironmentProvider } from './runtime-environment'
 import { StudioShareDisabledProvider, StudioShareProvider } from './share'
 import { TaskGuidePanel } from './TaskGuidePanel'
+
+// A faixa "Minha ideia" do Pensa Faísca só chega com `?ideia=`: a arte pronta e o catálogo da
+// Cena Viva que ela lê não entram no pacote de quem abre o Estúdio sem ela.
+const IdeaStrip = lazy(() =>
+  import('./IdeaStrip').then((module) => ({ default: module.IdeaStrip })),
+)
+
 import { withSaveBeforeTaskActions } from './taskSessionSave'
 import { StudioTeamLibraryProvider } from './team-library'
 import { StudioThemeProvider } from './theme'
@@ -151,7 +167,7 @@ function StudioCoreBody({
   previewOriginAdapter,
   previewShellUrl,
   requireIsolatedPreview = false,
-  projectMuted = false,
+  projectMuted,
   features,
   allowedModes,
   initialMode,
@@ -166,6 +182,7 @@ function StudioCoreBody({
   allowLevelReveal,
   tutor,
   taskSession,
+  pensaIdea,
   share,
   shareDisabledReason,
   onCloudSync,
@@ -434,8 +451,16 @@ function StudioCoreBody({
   const hydrateProject = useProjectStore((s) => s.hydrateProject)
   const unloadProject = useProjectStore((s) => s.unloadProject)
   const isDirty = useProjectStore((s) => s.isDirty)
+  // A faixa "Minha ideia" só acompanha o projeto da ideia (abrir outro projeto a esconde).
+  const ideaOpen = useProjectStore((s) =>
+    Boolean(pensaIdea && s.project?.id === pensaIdea.projectId),
+  )
   const hasProject = useProjectStore((s) => Boolean(s.project))
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
+  // O som do jogo: o host que passa `projectMuted` manda (a sala ao vivo, a aula); sem ele, vale o
+  // botão de som da barra (F10 da proposta do canvas da Faísca, `uiStore.soundOff`).
+  const soundOff = useUIStore((s) => s.soundOff)
+  const effectiveMuted = projectMuted ?? soundOff
   const loadSettings = useSettingsStore((s) => s.load)
   const settingsTheme = useSettingsStore((s) => s.theme)
   const effectiveTheme = theme ?? settingsTheme
@@ -739,7 +764,8 @@ function StudioCoreBody({
                                             shellUrl:
                                               previewShellUrl ?? hostPreviewShellUrl ?? undefined,
                                             requireIsolatedPreview,
-                                            muted: projectMuted,
+                                            muted: effectiveMuted,
+                                            soundControl: projectMuted === undefined,
                                             writerEpoch,
                                             [PRIVATE_REGIONAL_PROJECT]: regionalScope,
                                           }}
@@ -826,6 +852,31 @@ function StudioCoreBody({
                                                       panel={
                                                         sessaoDoGuia ? (
                                                           <TaskGuidePanel session={sessaoDoGuia} />
+                                                        ) : pensaIdea && ideaOpen ? (
+                                                          <Suspense fallback={null}>
+                                                            <IdeaStrip
+                                                              idea={pensaIdea}
+                                                              save={async () => {
+                                                                const project =
+                                                                  projectStoreApi.getState().project
+                                                                if (
+                                                                  project?.id !==
+                                                                  pensaIdea.projectId
+                                                                )
+                                                                  throw new Error('O jogo mudou')
+                                                                await persistence.save()
+                                                                await pensaIdea.sync?.()
+                                                                const latest =
+                                                                  projectStoreApi.getState()
+                                                                if (
+                                                                  latest.project?.id !==
+                                                                    pensaIdea.projectId ||
+                                                                  latest.isDirty
+                                                                )
+                                                                  throw new Error('O jogo mudou')
+                                                              }}
+                                                            />
+                                                          </Suspense>
                                                         ) : null
                                                       }
                                                     >

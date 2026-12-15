@@ -13,6 +13,7 @@ import {
 } from '../src/app/(app)/minha-familia/crianca/[id]/child-client'
 import { FamilyClient } from '../src/app/(app)/minha-familia/criancas/family-client'
 import { PARENT_SECTIONS } from '../src/app/(app)/minha-familia/parent-routes'
+import { FamilyProfileAccess } from '../src/components/familia/parents/profiles-unavailable'
 import type { ProfileView } from '../src/lib/types'
 
 /**
@@ -205,6 +206,26 @@ describe('Minha família: as crianças numa tela só', () => {
     )
   })
 
+  test('a primeira vaga da compra familiar independe do limite individual', () => {
+    install()
+    const page = renderFamilyPage({ profiles: [], allowance: { kind: 'none' } })
+    for (const name of ['Adicionar pela família', 'confira as vagas da família']) {
+      expect(screen.getByRole('link', { name }).getAttribute('href')).toBe(
+        '/minha-familia/criancas/nova',
+      )
+    }
+    expect(screen.queryByText(/não inclui novos perfis/)).toBeNull()
+    expect(screen.queryByRole('link', { name: /Comunidade dos Criadores/ })).toBeNull()
+    page.unmount()
+    render(<FamilyProfileAccess />)
+    expect(screen.getByRole('link', { name: 'Consultar planos' }).getAttribute('href')).toBe(
+      '/conta/assinar',
+    )
+    expect(screen.getByRole('link', { name: 'Ver vagas da família' }).getAttribute('href')).toBe(
+      '/minha-familia/criancas/nova',
+    )
+  })
+
   test('o limite de perfis explica o plano e oferece o caminho', () => {
     install()
     const free = renderFamilyPage({ allowance: { kind: 'limited', maxProfiles: 2 } })
@@ -249,6 +270,21 @@ describe('a página do filho', () => {
       />,
     )
   }
+
+  test('o primeiro acesso pendente não vira progresso zerado nem falha genérica', async () => {
+    globalThis.fetch = Object.assign(
+      mock(async () =>
+        Response.json(
+          { error: { code: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' } },
+          { status: 409 },
+        ),
+      ),
+      { preconnect: originalFetch.preconnect },
+    )
+    renderChild('progresso')
+    expect(await screen.findByText(/abra o Kids com ele/)).toBeTruthy()
+    expect(screen.queryByText('Esta semana')).toBeNull()
+  })
 
   test('as abas trocam entre aparelhos e progresso, e o endereço acompanha', async () => {
     install(() => [], [stats])
@@ -409,4 +445,17 @@ describe('a página do filho', () => {
     expect(screen.getByRole('tab', { name: /Perfil/ }).getAttribute('aria-selected')).toBe('true')
     expect(window.location.search).toBe('?aba=perfil')
   })
+})
+
+test('um perfil da conta recebe pedidos do Mural sem buscar convites ou consentimentos da guarda', async () => {
+  install()
+  renderFamily()
+  const paths = () =>
+    (globalThis.fetch as unknown as { mock: { calls: [string][] } }).mock.calls.map(([url]) =>
+      String(url),
+    )
+  await waitFor(() => expect(paths().some((path) => path.endsWith('/mural-pedidos'))).toBe(true))
+  expect(
+    paths().some((path) => path.includes('/guardians') || path.includes('/consents/changes')),
+  ).toBe(false)
 })

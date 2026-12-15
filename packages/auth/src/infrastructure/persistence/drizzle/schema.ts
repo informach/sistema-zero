@@ -802,6 +802,16 @@ export const studyDevices = auth.table(
   ],
 )
 
+/** Um PIN por perfil, nunca parte da projeção pública de perfil ou da autorização. */
+export const studyProfilePins = auth.table('study_profile_pins', {
+  profileId: uuid('profile_id')
+    .primaryKey()
+    .references(() => profiles.id, { onDelete: 'cascade' }),
+  pinHash: text('pin_hash').notNull(),
+  failures: integer('failures').notNull().default(0),
+  blockedUntil: timestamp('blocked_until', { withTimezone: true }),
+})
+
 function studyGrantColumns() {
   return {
     id: uuid('id').primaryKey(),
@@ -815,6 +825,7 @@ function studyGrantColumns() {
       .notNull()
       .references(() => studyDevices.id, { onDelete: 'cascade' }),
     label: text('label').notNull(),
+    continuous: boolean('continuous').notNull().default(false),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
     lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
@@ -2798,6 +2809,7 @@ export const schema = {
   desktopPairings,
   desktopDevices,
   studyDevices,
+  studyProfilePins,
   studyGrants,
   studyGrantHistory,
   studyCodes,

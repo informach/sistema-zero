@@ -4,7 +4,11 @@ import { join } from 'node:path'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { AprenderLista, ComoAprender } from '../src/components/kids/faixa/aprender-faixa'
+import {
+  AprenderLista,
+  ComoAprender,
+  capaDaTrilha,
+} from '../src/components/kids/faixa/aprender-faixa'
 import type { ParaFazerLook } from '../src/components/kids/para-fazer/para-fazer'
 import {
   aprenderDesafios,
@@ -134,6 +138,50 @@ describe('Aprender numa coluna só', () => {
         expect([band, fora, html.includes(fora)]).toEqual([band, fora, false])
       // Sem mascote no Realizador (a arte do destaque é só a estrela).
       expect(html).toContain('Para relembrar')
+    })
+
+  test('a capa da trilha é a da próxima etapa; sem ela, a primeira que houver', () => {
+    const base = trilha('k', 'K', 1, 3)
+    const comCapas = (capas: (string | null)[]) => ({
+      items: base.items.map((item, index) => ({ ...item, coverImageUrl: capas[index] ?? null })),
+    })
+    expect(capaDaTrilha(comCapas(['/a.png', '/b.png', '/c.png']))).toBe('/b.png')
+    expect(capaDaTrilha(comCapas(['/a.png', null, '/c.png']))).toBe('/a.png')
+    expect(capaDaTrilha(comCapas([null, null, null]))).toBeNull()
+  })
+
+  for (const band of ['faisca', 'explorador', 'construtor', 'inventor'] as const)
+    test(`${band}: o banner da trilha em andamento, "Outras trilhas" e cartões com capa e botão`, () => {
+      const view = visao(band)
+      const html = renderToStaticMarkup(
+        <AprenderLista
+          look={LOOKS[band]}
+          band={band}
+          view={{
+            ...view,
+            official: view.official.map((track) => ({
+              ...track,
+              items: track.items.map((item, index) => ({
+                ...item,
+                coverImageUrl: `/capa-${track.id}-${index}.png`,
+              })),
+            })),
+          }}
+          catalog={null}
+        />,
+      )
+      const pos = (texto: string) => html.indexOf(texto)
+      // O banner: o nome da trilha em cima, a próxima etapa grande e a capa dela.
+      expect(pos('Criação de jogos')).toBeLessThan(pos('Etapa 4'))
+      expect(html).toContain('src="/capa-b-3.png"')
+      expect(pos('Etapa 4')).toBeLessThan(pos('Outras trilhas'))
+      expect(html).not.toContain('Suas trilhas')
+      // Os cartões: a capa da próxima etapa, o nome, a frase e o botão.
+      expect(pos('Outras trilhas')).toBeLessThan(pos('Missão Saber'))
+      expect(html).toContain('src="/capa-a-0.png"')
+      expect(html).toContain(visao(band).official[0]?.objective ?? '')
+      expect(html).toContain('0 de 6 etapas')
+      expect(html).toMatch(/fx-botao[^"]*w-full[^"]*"[^>]*>.*?Começar/)
     })
 
   test('curso só aparece dentro de trilha: sem "Para todas as idades" nem cursos soltos', () => {

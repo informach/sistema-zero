@@ -644,7 +644,7 @@ afterEach(() => {
 /** Só a casca compartilhada: o desenho 2D/WebGL tem seus próprios testes em navegador. */
 function attachHud(h: ReturnType<typeof harness>, kind: '2d' | '3d') {
   h.win.SZGame2D = { gameLoop: () => () => {}, resumeGame: () => {}, playFx: () => {} }
-  const view = `var VIEW = { kind: '${kind}', title: 'Cena Viva', scenes: false, addLabel: 'Trazer', addAction: 'trazer' };
+  const view = `var VIEW = { kind: '${kind}' };
     function viewBuild(box) { return el('div', '', box); }
     function viewDraw() {}
     function viewActorAt() { return null; }

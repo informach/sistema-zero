@@ -5,7 +5,7 @@ import { findIdAtLine, reverseSourceMap } from '../../../generators/sourceMap'
 import { parseJS } from '../../../parsers/js'
 import { buildInputBridgeRuntime } from '../../../preview/inputBridge'
 import { cenaVivaRuntime, cenaVivaRuntimeSource } from '../runtime'
-import { CENA_VIVA_EXPLORADOR_HINT, CENA_VIVA_HOLD_HINT } from '../stageHint'
+import { CENA_VIVA_EXPLORADOR_HINT, CENA_VIVA_FAISCA_HINT, CENA_VIVA_HOLD_HINT } from '../stageHint'
 import { CENA_MAX_RUNNING_LINES, readCenaRunningLines } from '../stageRequests'
 
 /**
@@ -135,8 +135,9 @@ describe('o mapa de origem da cena aponta cada bloco na linha dele', () => {
 })
 
 describe('motor: as linhas que rodam (o bloco aceso)', () => {
-  function bootWithStage(jeito: boolean) {
-    if (jeito) new Function(CENA_VIVA_EXPLORADOR_HINT)()
+  function bootWithStage(jeito: boolean | 'faisca') {
+    if (jeito)
+      new Function(jeito === 'faisca' ? CENA_VIVA_FAISCA_HINT : CENA_VIVA_EXPLORADOR_HINT)()
     new Function(cenaVivaRuntimeSource)()
     const calls: { lines: number[]; loop: Loop }[] = []
     ;(win.SZCenaViva as CenaApi).usarPalco({
@@ -171,7 +172,14 @@ describe('motor: as linhas que rodam (o bloco aceso)', () => {
     expect([...new Set(loops)]).toEqual(['1 de 3', '2 de 3', '3 de 3'])
   })
 
-  test('sem a dica (Faísca, outras faixas, player): o palco nunca é avisado', async () => {
+  test('na Faísca (L4, F6), o palco também recebe as linhas', async () => {
+    const calls = bootWithStage('faisca')
+    runAsStudent(project().files['script.js'] ?? '')
+    await wait(400)
+    expect(calls.some((call) => call.lines.length > 0)).toBe(true)
+  })
+
+  test('sem a dica (outras faixas, player): o palco nunca é avisado', async () => {
     const calls = bootWithStage(false)
     runAsStudent(project().files['script.js'] ?? '')
     await wait(400)
@@ -191,8 +199,9 @@ describe('palco no jeito do Explorador', () => {
   const byLabel = (label: string) =>
     document.querySelector(`[aria-label="${label}"]`) as HTMLElement | null
 
-  function boot(jeito: boolean) {
-    if (jeito) new Function(CENA_VIVA_EXPLORADOR_HINT)()
+  function boot(jeito: boolean | 'faisca') {
+    if (jeito)
+      new Function(jeito === 'faisca' ? CENA_VIVA_FAISCA_HINT : CENA_VIVA_EXPLORADOR_HINT)()
     const forwarded: number[][] = []
     win.__szCenaVivaPassos = (lines) => forwarded.push(lines)
     new Function(cenaVivaRuntime)()
@@ -239,7 +248,24 @@ describe('palco no jeito do Explorador', () => {
     expect(byLabel('Placar: 0 de 3 estrelas')).not.toBeNull()
   })
 
-  test('sem a dica (Faísca e as outras faixas) o palco é o de sempre', async () => {
+  test('na Faísca (L4, F6): Começo e bloco aceso, sem nenhum texto; o Parar deixa onde está', async () => {
+    const { api, forwarded } = boot('faisca')
+    expect(byLabel('Voltar ao começo')).not.toBeNull()
+    const text = document.body.textContent ?? ''
+    for (const word of ['Rodar', 'Parar', 'Começo', 'Estrelas'])
+      expect(text.includes(word)).toBe(false)
+    expect(document.querySelector('[data-sz-cena-estrelas]')).toBeNull()
+    await wait(150)
+    expect(document.querySelector('[data-sz-cena-repetindo]')).toBeNull()
+    expect(forwarded.some((lines) => lines.length > 0)).toBe(true)
+    await wait(350)
+    byLabel('Parar')?.click()
+    expect(api.estado().personagens[0]?.coluna ?? 0).toBeGreaterThan(1)
+    // O Começo volta a VISTA do palco (as casas guardadas); o motor fica parado onde parou.
+    expect(() => byLabel('Voltar ao começo')?.click()).not.toThrow()
+  })
+
+  test('sem a dica (as outras faixas) o palco é o de sempre', async () => {
     const { forwarded } = boot(false)
     await wait(150)
     expect(byLabel('Voltar ao começo')).toBeNull()
@@ -254,7 +280,7 @@ describe('palco no jeito do Explorador', () => {
   })
 
   test('as dicas do Estúdio são texto sem crase (entram na CSP como os outros scripts)', () => {
-    for (const hint of [CENA_VIVA_EXPLORADOR_HINT, CENA_VIVA_HOLD_HINT])
+    for (const hint of [CENA_VIVA_EXPLORADOR_HINT, CENA_VIVA_FAISCA_HINT, CENA_VIVA_HOLD_HINT])
       expect(hint.includes('`')).toBe(false)
   })
 })

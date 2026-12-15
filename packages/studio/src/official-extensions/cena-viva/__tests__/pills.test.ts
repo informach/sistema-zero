@@ -1,0 +1,93 @@
+import { beforeAll, describe, expect, test } from 'bun:test'
+import * as Blockly from 'blockly/core'
+import { registerExtensionBlocks } from '../../../blockly/blocks'
+import { ensureBlocklyInitialized } from '../../../blockly/setup'
+import { cenaVivaBlocks } from '../blocks'
+import { CENA_DRAWERS } from '../catalog'
+import { cenaDrawerCss } from '../faisca'
+import { CENA_DOTS } from '../icons'
+import { cenaCountIcon, cenaPillOptions, cenaPillsOn, tintCenaIcon } from '../pills'
+
+beforeAll(() => {
+  ensureBlocklyInitialized()
+  registerExtensionBlocks(cenaVivaBlocks)
+})
+
+const decode = (src: string) => decodeURIComponent(src.slice(src.indexOf(',') + 1))
+const svg = (body: string) =>
+  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg>${body}</svg>`)}`
+const MOVER = CENA_DRAWERS.find((drawer) => drawer.id === 'mover')?.colour ?? ''
+
+/** Um workspace headless com (ou sem) a marca das pílulas, posta antes dos blocos nascerem. */
+function workspaceWith(pills: boolean): Blockly.Workspace {
+  const workspace = new Blockly.Workspace()
+  if (pills) (workspace as unknown as { __szCenaPills: boolean }).__szCenaPills = true
+  return workspace
+}
+
+function optionSources(block: Blockly.Block, name: string): string[] {
+  const field = block.getField(name) as Blockly.FieldDropdown
+  return field
+    .getOptions(false)
+    .map(([content]) => (content as Blockly.ImageProperties).src ?? String(content))
+}
+
+describe('pílulas brancas (L3, A1 e F9)', () => {
+  test('a marca vale no workspace e no flyout dele', () => {
+    expect(cenaPillsOn({ __szCenaPills: true })).toBe(true)
+    expect(cenaPillsOn({ targetWorkspace: { __szCenaPills: true } })).toBe(true)
+    expect(cenaPillsOn({})).toBe(false)
+    expect(cenaPillsOn(null)).toBe(false)
+  })
+
+  test('a figura branca ganha a cor da gaveta; as outras cores ficam', () => {
+    const src = svg('<path fill="#FFFFFF"/><path fill="#ffc02e"/>')
+    const tinted = decode(tintCenaIcon(src, '#2f6fe0'))
+    expect(tinted).toContain('fill="#2f6fe0"')
+    expect(tinted).toContain('#ffc02e')
+    expect(tinted.toLowerCase()).not.toContain('#ffffff')
+    // Imagem que não é SVG embutido fica como está.
+    expect(tintCenaIcon('pronta:gato', '#000000')).toBe('pronta:gato')
+  })
+
+  test('a quantidade é o número com o mesmo número de barras', () => {
+    for (const count of [1, 2, 3, 4]) {
+      const drawn = decode(cenaCountIcon(count, '#2f6fe0'))
+      expect(drawn).toContain(`>${count}</text>`)
+      expect(drawn.match(/<rect /g)?.length).toBe(count)
+      expect(drawn).toContain('font-family="Arial,Helvetica,sans-serif"')
+    }
+  })
+
+  test('as opções trocam só a figura: os valores ficam iguais', () => {
+    const dots = Object.entries(CENA_DOTS) as [string, string][]
+    const options = dots.map(([count, src]) => [{ src, width: 48, height: 48, alt: count }, count])
+    const pills = cenaPillOptions(options as never, MOVER)
+    expect(pills?.map(([, value]) => value)).toEqual(dots.map(([count]) => count))
+    expect(decode(pills?.[1]?.[0].src ?? '')).toContain('>2</text>')
+    // Um campo de texto (sem figura) não vira pílula.
+    expect(cenaPillOptions([['andar', 'a']], MOVER)).toBeNull()
+  })
+
+  test('com a marca, o bloco nasce com a pílula; sem ela, igual a sempre', () => {
+    const plain = workspaceWith(false).newBlock('sz_cv_andar')
+    const pill = workspaceWith(true).newBlock('sz_cv_andar')
+    const before = optionSources(plain, 'SETA')
+    const after = optionSources(pill, 'SETA')
+    expect(after).toHaveLength(before.length)
+    expect(after).not.toEqual(before)
+    expect(after.every((src) => decode(src).includes(MOVER))).toBe(true)
+    // O valor salvo é o mesmo nos dois jeitos.
+    expect(pill.getFieldValue('SETA')).toBe(plain.getFieldValue('SETA'))
+  })
+
+  test('o CSS da pílula e do menu só vale nos blocos da Cena Viva', () => {
+    const css = cenaDrawerCss()
+    const pill = css.split('\n').find((line) => line.includes('fill:#ffffff!important')) ?? ''
+    expect(pill).toContain('[class*="sz_cv_"]')
+    expect(pill).toContain('[data-sz-faisca]')
+    expect(pill).toContain('[data-sz-explorador]')
+    expect(css).toContain('.blocklyDropDownDiv.sz-cv-menu')
+    expect(css).toContain('.sz-cv-menu--cruz .blocklyMenu{display:grid')
+  })
+})

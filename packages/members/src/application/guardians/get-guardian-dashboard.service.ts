@@ -5,6 +5,7 @@ import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-
 import type { Logger } from '@sistemazero/core/logging'
 import { effectiveStreak, localDateSaoPaulo } from '../../domain/gamification/gamification'
 import { captureGuardianActionWindow } from '../../domain/guardians/guardian-action-authorization'
+import { LearningSubjectClassificationRequiredError } from '../../domain/learning/learning-subject.errors'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import { MAX_STREAK_FREEZES } from '../../domain/ports/gamification-repository.port'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
@@ -70,6 +71,7 @@ export class GetGuardianDashboardService {
   async execute(actor: ParentProfileActor, profileId: string) {
     const prepared = await this.prepare(actor, profileId)
     prepared.assertCurrent()
+    if ('pending' in prepared) throw prepared.pending
     return prepared.value
   }
 
@@ -82,10 +84,25 @@ export class GetGuardianDashboardService {
     })
     const current = captureGuardianActionWindow(authorization, 'read_progress', this.deps.clock)
     const [facts, tracks] = await Promise.all([
-      this.deps.reader.read(current.authorization),
+      // Um perfil novo ainda pode não ter sujeito de aprendizagem. Preserve a
+      // janela original também para ele. Conflitos de identidade continuam erros.
+      this.deps.reader.read(current.authorization).catch((error: unknown) => {
+        if (
+          error instanceof LearningSubjectClassificationRequiredError &&
+          error.reason === 'unclassified_subject'
+        )
+          return error
+        throw error
+      }),
       this.childTracks(authorization.profileId, current),
     ])
     current.assertCurrent()
+    if (facts instanceof LearningSubjectClassificationRequiredError)
+      return {
+        pending: facts,
+        profileId: authorization.profileId,
+        assertCurrent: current.assertCurrent,
+      }
     if (facts.profileId !== authorization.profileId) throw new ParentAuthorityUnavailableError()
     if (facts.gamification && facts.gamification.userId !== authorization.profileId)
       throw new ParentAuthorityUnavailableError()

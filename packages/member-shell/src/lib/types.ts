@@ -378,6 +378,12 @@ export interface MyCourseView {
   progress: CourseProgress
   /** Atalho seguro do card: última aula acessada, ou a próxima liberada se a última travou. */
   continueLessonId: string | null
+  /** Primeira ida ao ar (ISO). Ausente = members antigo; nula = sem data. */
+  publishedAt?: string | null
+  /** Faixa do curso (nula = sem faixa). Ausente = members antigo. */
+  ageBand?: string | null
+  /** "Para todas as idades". Ausente = members antigo. */
+  allAges?: boolean
 }
 
 export interface LessonOutlineView {

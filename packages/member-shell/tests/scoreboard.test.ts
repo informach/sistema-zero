@@ -6,6 +6,17 @@ import {
 } from '../src/lib/scoreboard'
 
 describe('leitura do ranking e da liga gerais (lote 12)', () => {
+  test('conflito de classificação é diferente de indisponibilidade passageira', () => {
+    expect(
+      readScoreboard({
+        status: 409,
+        body: { error: { code: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' } },
+      }),
+    ).toEqual({ state: 'classification-required' })
+    expect(readScoreboard({ status: 409, body: { error: { code: 'SESSION_CHANGED' } } })).toEqual({
+      state: 'unavailable',
+    })
+  })
   test('200 com corpo: o placar', () => {
     expect(readScoreboard<{ total: number }>({ status: 200, body: { total: 3 } })).toEqual({
       state: 'ok',

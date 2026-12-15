@@ -8,6 +8,7 @@
  */
 import * as Blockly from 'blockly/core'
 import { CENA_WORDS_EXTENSION, cenaEntryOfBlock, cenaFieldParts } from './catalog'
+import { applyCenaPills } from './pills'
 
 export { CENA_WORDS_EXTENSION }
 
@@ -48,6 +49,8 @@ export function registerCenaWordsExtension(): void {
   }
   registered = true
   Blockly.Extensions.register(CENA_WORDS_EXTENSION, function (this: Blockly.Block) {
+    // Os campos em pílula branca (Faísca e Explorador, L3): a mesma extensão, sem mudar os blocos.
+    applyCenaPills(this)
     if (!blockWordsOn(this.workspace)) return
     const input = this.inputList[0]
     if (!input) return

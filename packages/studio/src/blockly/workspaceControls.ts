@@ -62,6 +62,77 @@ class CornerSpacer implements Blockly.IPositionable {
   }
 }
 
+/** Margem do cartão do canto em volta da lixeira e do zoom. */
+const DOCK_PAD_PX = 8
+const DOCK_WEIGHT = 10
+
+/**
+ * A6 da proposta do canvas da Faísca (15/12/2026): zoom e lixeira num cartão só, de ~60 px, por
+ * cima dos blocos (os blocos passam por baixo dele, como passam pela lixeira). É um componente
+ * posicionável que o Blockly chama DEPOIS da lixeira e do zoom (peso 10, os dois são 2 e 3): ele
+ * só lê onde os dois ficaram e desenha o retângulo atrás deles. Não ocupa lugar
+ * (`getBoundingRectangle` nulo) e não recebe toque (`pointer-events: none` no CSS).
+ */
+class DockCard implements Blockly.IPositionable {
+  readonly id = 'szDockCard'
+  readonly element: SVGRectElement
+
+  constructor(private readonly workspace: Blockly.WorkspaceSvg) {
+    this.element = Blockly.utils.dom.createSvgElement(Blockly.utils.Svg.RECT, {
+      class: 'sz-dock-card',
+      rx: 22,
+      ry: 22,
+    })
+    const root = workspace.getSvgGroup()
+    const trash = root.querySelector(':scope > .blocklyTrash')
+    const zoom = root.querySelector(':scope > .blocklyZoom, :scope > g > .blocklyZoom')
+    const first = trash ?? zoom?.closest(':scope > g') ?? null
+    if (first?.parentNode === root) root.insertBefore(this.element, first)
+    else root.appendChild(this.element)
+  }
+
+  position(): void {
+    const boxes = [
+      this.workspace.trashcan?.getBoundingRectangle() ?? null,
+      this.workspace.zoomControls_?.getBoundingRectangle() ?? null,
+    ].filter((box): box is Blockly.utils.Rect => box !== null)
+    if (boxes.length === 0) {
+      this.element.setAttribute('display', 'none')
+      return
+    }
+    const left = Math.min(...boxes.map((box) => box.left)) - DOCK_PAD_PX
+    const top = Math.min(...boxes.map((box) => box.top)) - DOCK_PAD_PX
+    const right = Math.max(...boxes.map((box) => box.right)) + DOCK_PAD_PX
+    const bottom = Math.max(...boxes.map((box) => box.bottom)) + DOCK_PAD_PX
+    this.element.removeAttribute('display')
+    this.element.setAttribute('x', String(left))
+    this.element.setAttribute('y', String(top))
+    this.element.setAttribute('width', String(right - left))
+    this.element.setAttribute('height', String(bottom - top))
+  }
+
+  getBoundingRectangle(): Blockly.utils.Rect | null {
+    return null
+  }
+}
+
+/**
+ * Tira o "centralizar" do zoom (a criança da Faísca não usa, e ele parece mais um botão de
+ * aproximar). O Blockly só cria o botão quando o workspace se move e não tem opção para tirá-lo;
+ * sem o grupo, a conta da altura do zoom (`getBoundingRectangle`) já desconta o lugar dele.
+ */
+function removeZoomReset(workspace: Blockly.WorkspaceSvg): void {
+  const zoom = workspace.zoomControls_ as unknown as { zoomResetGroup?: SVGGElement | null } | null
+  if (!zoom?.zoomResetGroup) return
+  zoom.zoomResetGroup.remove()
+  zoom.zoomResetGroup = null
+}
+
+export interface WorkspaceControlsOptions {
+  /** Faísca e Explorador: zoom e lixeira num cartão só; `withoutReset` tira o "centralizar". */
+  dock?: { withoutReset: boolean }
+}
+
 /** O desenho em vetor do SDK, na mesma pasta de mídia da injeção. */
 export const VECTOR_SPRITE = 'sprites.svg'
 
@@ -72,6 +143,7 @@ export const VECTOR_SPRITE = 'sprites.svg'
 export function installWorkspaceControls(
   workspace: Blockly.WorkspaceSvg,
   height = CORNER_SPACER_HEIGHT_PX,
+  options: WorkspaceControlsOptions = {},
 ): void {
   const root = workspace.getSvgGroup()
   if (!root?.isConnected) return
@@ -87,6 +159,15 @@ export function installWorkspaceControls(
       weight: SPACER_WEIGHT,
       capabilities: [Blockly.ComponentManager.Capability.POSITIONABLE],
     })
+  if (options.dock) {
+    if (options.dock.withoutReset) removeZoomReset(workspace)
+    if (!manager.getComponent('szDockCard'))
+      manager.addComponent({
+        component: new DockCard(workspace),
+        weight: DOCK_WEIGHT,
+        capabilities: [Blockly.ComponentManager.Capability.POSITIONABLE],
+      })
+  }
   workspace.resize()
   workspace.getInjectionDiv().setAttribute('data-sz-controls', 'ready')
 }

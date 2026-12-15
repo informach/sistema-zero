@@ -123,6 +123,30 @@ describe('percurso parental por guarda', () => {
     )
   })
 
+  for (const role of ['principal', 'companion'] as const) {
+    test(`consulta as pendências permitidas para ${role} com gestão de consentimentos`, () => {
+      install()
+      render(
+        <FamilyClient
+          parentName="Bia"
+          profiles={[]}
+          guardedProfiles={[
+            {
+              ...profile,
+              guardian: { ...profile.guardian, role, permissions: ['manage_consents'] },
+            },
+          ]}
+          profileAllowance={{ kind: 'none' }}
+          avatarPhotoByProfile={{}}
+          access={{}}
+        />,
+      )
+      expect(paths.some((path) => path.endsWith('/mural-pedidos'))).toBe(true)
+      expect(paths.some((path) => path.endsWith('/consents/changes'))).toBe(true)
+      expect(paths.some((path) => path.includes('/guardians?'))).toBe(role === 'principal')
+    })
+  }
+
   test('Família não transforma quantidade de crianças acompanhadas em vagas pagas', () => {
     install()
     render(
@@ -146,6 +170,7 @@ describe('percurso parental por guarda', () => {
     // Arquipélago e as vagas do plano antigo continuam fora.
     expect(paths.some((path) => path.includes('children-stats'))).toBe(true)
     expect(paths.some((path) => path.includes('arquipelago'))).toBe(false)
+    expect(paths.some((path) => /mural-pedidos|consents|guardians/.test(path))).toBe(false)
   })
 
   test('Início mostra a criança guardada sem orientar o convidado a criar um primeiro perfil', () => {

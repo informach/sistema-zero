@@ -1,5 +1,35 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Ouvir redondo: `ZappyOuvirButton compacto` (15/12/2026)
+
+- `compacto` mostra só o alto-falante num círculo de 48 px (`size-12`); a palavra "Ouvir" (ou
+  "Parar", "Carregando…") fica `sr-only`, então o nome acessível não muda e os testes que acham o
+  botão por `{ name: 'Ouvir' }` seguem valendo. Usado no Início da Faísca (canvas de 15/12/2026).
+
+## Pensa Faísca → Estúdio: "Fazer no Estúdio" (15/12/2026)
+
+- `lib/pensa-idea.ts`: `pensaIdeaStudioPath(boardId)` (`/estudio?projeto=ideia-<hex>&ideia=<quadro>`),
+  `pensaIdeaBoardPath`, `pensaIdeaMatchesProject` (o `?ideia=` só vale para o projeto daquele quadro)
+  e `loadPensaIdeaStory` (relê `/api/pensa/boards/<id>` pelo `sessionFetch`, confere com o
+  `PensaBoardViewSchema` e devolve `readPensaFaiscaStory`; qualquer falha = `null`). O quadro é a
+  verdade: nada da história viaja no endereço.
+- `PensaClient` ganhou `studioIdeas` (padrão `false`): só no Kids e fora do suporte só leitura, liga
+  `adapter.onOpenStudio`, que carrega `@sistemazero/studio/pensa-cena` sob demanda, cria o projeto
+  no namespace do perfil (`creatorStorageNamespace`) e navega com `navigatePensaMission`.
+- `StudioFullClient` ganhou `ideaBoardId`: com o projeto da ideia aberto, lê a história e passa
+  `pensaIdea` ao `StudioFullEditor` (que repassa ao `StudioEditor`); "Voltar ao meu plano" vai a
+  `/pensa?quadro=<id>`. Leitura que falha só esconde a faixa.
+- Testes: `tests/pensa-idea.test.ts`; a porta do Kids em `community-kids/tests/fixtures/pensa-page-support.tsx`.
+- **Selo "No Estúdio" e "Meus desenhos" (15/12/2026).** Com `studioIdeas`, o adaptador também ganha
+  `ideasInStudio` (`pensaIdeaProjectsExisting` do `@sistemazero/studio/pensa-cena`, no namespace do
+  perfil). A prop `pintaDrawings` (padrão `false`; só Kids, com `viewerId` e fora do suporte) liga
+  `adapter.pintaDrawings` de `lib/pensa-pinta-drawings.ts` (`createPensaPintaDrawings`): a lista
+  vem de `listGalleryForStudio` (import dinâmico de `@sistemazero/pinta/studio-library`, nunca a
+  raiz), só os desenhos com miniatura (lembradas; um id desconhecido relê a lista); `image` redesenha a
+  miniatura num canvas de até 256 px e exporta WebP 0,8 (PNG onde não há WebP). O resultado precisa
+  ser PNG, JPEG ou WebP de até 350.000 caracteres, senão "O desenho não coube no quadro.". O canvas não roda
+  no happy-dom: o tamanho é conferido no e2e do Pensa. Teste: `tests/pensa-pinta-drawings.test.ts`.
+
 ## O desenho como resposta na aula (Explorador, 11/12/2026)
 
 `routes/lesson-drawing.ts` (subpath `./routes/lesson-drawing`): `learningDrawing.GET|PUT`

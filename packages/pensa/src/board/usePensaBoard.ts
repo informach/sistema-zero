@@ -227,6 +227,56 @@ export function usePensaBoard(
       if (active.current) setBusy(false)
     }
   }
+  /**
+   * Apaga um quadro da galeria sem abri-lo (o apagar com Desfazer da Faísca: a galeria esconde o
+   * cartão e só chama isto quando o tempo de desfazer passa). Não usa a trava do quadro aberto: é
+   * outro quadro.
+   */
+  async function removeById(id: string) {
+    if (singleBoard || readOnly) return false
+    try {
+      await transport.request(`/boards/${id}`, { method: 'DELETE' })
+      if (active.current) await refresh().catch(() => {})
+      return true
+    } catch {
+      if (active.current) setError('Não foi possível apagar o quadro.')
+      return false
+    }
+  }
+  /** Lê um quadro sem abri-lo (baixar uma cópia pela galeria). */
+  async function read(id: string) {
+    return PensaBoardViewSchema.parse(await transport.request(`/boards/${id}`)).document
+  }
+  /**
+   * Grava um quadro que não está aberto (o "⋯" da galeria da Faísca: mudar o nome e fazer uma
+   * cópia). Lê a revisão de agora e grava por cima dela; quadro novo = id novo e revisão 0. Uma
+   * gravação que encontra outra mais nova não passa por cima (`false`).
+   */
+  async function writeById(
+    id: string,
+    edit: (document: PensaBoardDocument) => PensaBoardDocument,
+    fresh = false,
+  ): Promise<boolean> {
+    if (singleBoard || readOnly) return false
+    try {
+      const source = PensaBoardViewSchema.parse(await transport.request(`/boards/${id}`))
+      const document = PensaBoardDocumentSchema.parse(edit(source.document))
+      const result = PensaBoardSaveResultSchema.parse(
+        await transport.request(`/boards/${fresh ? crypto.randomUUID() : id}`, {
+          method: 'PUT',
+          body: {
+            requestId: crypto.randomUUID(),
+            baseRevision: fresh ? 0 : source.revision,
+            document,
+          },
+        }),
+      )
+      if (active.current) await refresh().catch(() => {})
+      return !result.conflict
+    } catch {
+      return false
+    }
+  }
   function resolveConflict(keepLocal: boolean) {
     if (!conflict || !board) return
     const doc = keepLocal ? board.document : conflict.document
@@ -264,6 +314,9 @@ export function usePensaBoard(
     history,
     version,
     remove,
+    removeById,
+    read,
+    writeById,
     resolveConflict,
     refresh,
   }

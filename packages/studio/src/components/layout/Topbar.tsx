@@ -50,13 +50,14 @@ import { useProjectStore } from '../../state/projectStore'
 import { useSettingsStore } from '../../state/settingsStore'
 import { StudioStoresContext } from '../../state/storesContext'
 import { useStudioPersistence } from '../../state/studioStores'
-import { resolveConsoleVisibility, useUIStore } from '../../state/uiStore'
+import { resolveConsoleVisibility, useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioCloudSync } from '../../studio/cloud-sync'
 import { useStudioConfig } from '../../studio/config'
 import { useStudioHostChrome } from '../../studio/host-chrome'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { useStudioMoldaLibrary } from '../../studio/molda-library'
+import { useStudioExecution } from '../../studio/observation'
 import { useStudioOpenProject } from '../../studio/open-project'
 import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
 import { useStudioShare, useStudioShareDisabledReason } from '../../studio/share'
@@ -178,6 +179,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const showTerminal = useUIStore((s) => s.showTerminal)
   const setShowTerminal = useUIStore((s) => s.setShowTerminal)
   const config = useStudioConfig()
+  const execution = useStudioExecution()
   const runtimeEnvironment = useStudioRuntimeEnvironment()
   const showConsole = resolveConsoleVisibility(projectMode, consoleVisibilityOverride)
   const { width, isNarrow, isCompact } = useStudioLayout()
@@ -658,6 +660,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
               {!zappyIconOnly ? <span>Zappy</span> : null}
             </button>
           ) : null}
+          {/* Faísca: o som do jogo liga e desliga daqui (F10), quando o host não o fixou. */}
+          {config.faisca && execution.soundControl ? <SoundToggle /> : null}
           {undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
           {/* Explorador: as Versões do projeto na barra (só ele; o componente confere). */}
           <ExploradorVersoes iconOnly={iconOnly} />
@@ -768,5 +772,43 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
         ) : null}
       </ConfirmDialog>
     </>
+  )
+}
+
+/** O botão de som da Faísca (F10 da proposta do canvas): figura do alto-falante, sem texto. */
+function SoundToggle(): JSX.Element {
+  const ui = useUIStoreApi()
+  const off = useUIStore((s) => s.soundOff)
+  const label = off ? 'Ligar o som do jogo' : 'Desligar o som do jogo'
+  return (
+    <button
+      type="button"
+      className="sz-bar-pill sz-bar-pill--soft sz-bar-pill--icon"
+      aria-label={label}
+      aria-pressed={off}
+      title={label}
+      onClick={() => ui.setState({ soundOff: !off })}
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+        {off ? (
+          <path
+            d="M16 9l5 6M21 9l-5 6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+        ) : (
+          <path
+            d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        )}
+      </svg>
+    </button>
   )
 }

@@ -1,3 +1,5 @@
+import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { createFaiscaGameState } from '@sistemazero/core/activity-games/schemas'
 import type {
   ActivityPublicationContent,
   ActivityPublicationIssue,
@@ -14,9 +16,29 @@ export function activityInteractionAuthoringIssues(
   const issues: ActivityPublicationIssue[] = []
   content.variants.forEach((variant, variantIndex) => {
     variant.steps.forEach((step, stepIndex) => {
-      if (step.workspace.kind !== 'interactive' || step.workspace.interaction.kind !== 'pieces')
+      if (step.workspace.kind !== 'interactive') return
+      const interaction = step.workspace.interaction
+      if (interaction.kind === 'faisca_game') {
+        const start = createFaiscaGameState(interaction.config)
+        if (evaluateFaiscaGame(interaction.config, interaction.solution, start).result === 'passed')
+          issues.push({
+            code: 'BASELINE_ALREADY_SATISFIES',
+            path: [
+              'variants',
+              variantIndex,
+              'steps',
+              stepIndex,
+              'workspace',
+              'interaction',
+              'config',
+            ],
+            message:
+              'A rodada já começa resolvida. Mude a configuração para que a criança tenha algo a fazer.',
+          })
         return
-      const { config } = step.workspace.interaction
+      }
+      if (interaction.kind !== 'pieces') return
+      const { config } = interaction
       if (isActivityPiecesSolved(config, config.initialArrangement))
         issues.push({
           code: 'BASELINE_ALREADY_SATISFIES',

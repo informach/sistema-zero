@@ -99,6 +99,7 @@ const GALLERY_GRID_CLASS = 'sz-tool-grid'
 export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX.Element {
   const { adapter, gallery, persistence, scene } = useMoldaApp()
   const bandVisual = useCreatorGalleryBand()
+  const faisca = bandVisual === 'faisca'
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
   // cabeçalho; sai o cartão "Nova criação" da grade), o portfólio do Visionário e a tabela do
   // Realizador. Sem faixa, a galeria de sempre.
@@ -437,7 +438,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                   {hostChrome?.menu || hostChrome?.back ? (
                     <div className="sz-tool-header__nav">
                       {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-                      <CreatorPresentationControls />
+                      {faisca ? null : <CreatorPresentationControls />}
                       {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                     </div>
                   ) : null}
@@ -448,7 +449,9 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                 </div>
                 <div className="sz-tool-header__actions">
                   {headerPill ? <HostCloudStatus status={headerPill} variant="header" /> : null}
-                  {adapter.onOpenCenarios ? (
+                  {/* Na Faísca o "Cenários" e o "Abrir o Estúdio" moram na linha do Zappy, em
+                      blocos brancos ao lado do "Montar" (a imagem-modelo de 14/12/2026). */}
+                  {adapter.onOpenCenarios && !faisca ? (
                     <button
                       type="button"
                       className="sz-tool-pill sz-tool-pill--quiet"
@@ -459,7 +462,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                       {COPY.gallery.openCenarios}
                     </button>
                   ) : null}
-                  {adapter.studioOwned && adapter.onOpenStudio ? (
+                  {adapter.studioOwned && adapter.onOpenStudio && !faisca ? (
                     <button
                       type="button"
                       className="sz-tool-pill sz-tool-pill--quiet"
@@ -492,6 +495,8 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                     aria-label={COPY.gallery.importJson}
                     className="hidden"
                   />
+                  {/* Na Faísca o "Ouvir" e os "Apoios" ficam no canto direito do cabeçalho. */}
+                  {faisca ? <CreatorPresentationControls lado="fim" /> : null}
                 </div>
               </div>
 
@@ -501,23 +506,50 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                   visual={bandVisual}
                   onStart={() => setNewOpen(true)}
                   zappy={!empty}
+                  extra={
+                    faisca ? (
+                      <>
+                        {adapter.onOpenCenarios ? (
+                          <button
+                            type="button"
+                            className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
+                            onClick={adapter.onOpenCenarios}
+                            title={COPY.gallery.cenariosHint}
+                          >
+                            <Mountain aria-hidden="true" />
+                            {COPY.gallery.openCenarios}
+                          </button>
+                        ) : null}
+                        {adapter.studioOwned && adapter.onOpenStudio ? (
+                          <button
+                            type="button"
+                            className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
+                            onClick={adapter.onOpenStudio}
+                            title={COPY.gallery.studioHint}
+                          >
+                            <ExternalLink aria-hidden="true" />
+                            {COPY.gallery.openStudio}
+                          </button>
+                        ) : null}
+                      </>
+                    ) : null
+                  }
+                  end={
+                    faisca && ready && assets.length > 0 ? (
+                      // Faísca: poucas palavras na frente. Os filtros e a busca seguem guardados no
+                      // "Procurar" (aberto, é a mesma linha de sempre).
+                      <details className="sz-tool-band-search">
+                        <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
+                          <Search aria-hidden="true" />
+                          Procurar
+                        </summary>
+                        {toolbar}
+                      </details>
+                    ) : null
+                  }
                 />
               ) : null}
-              {ready && assets.length > 0 ? (
-                bandVisual === 'faisca' ? (
-                  // Faísca: poucas palavras na frente. Os filtros e a busca seguem guardados no
-                  // "Procurar" (aberto, é a mesma linha de sempre).
-                  <details className="mt-6">
-                    <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
-                      <Search aria-hidden="true" />
-                      Procurar
-                    </summary>
-                    {toolbar}
-                  </details>
-                ) : (
-                  toolbar
-                )
-              ) : null}
+              {ready && assets.length > 0 && !faisca ? toolbar : null}
             </div>
           </header>
 

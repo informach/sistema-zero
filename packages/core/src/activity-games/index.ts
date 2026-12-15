@@ -1,0 +1,6 @@
+export * from './basico'
+export * from './card-speech'
+export * from './geometry'
+export * from './intermediario'
+export * from './schemas'
+export * from './trilhas'

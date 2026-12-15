@@ -13,6 +13,7 @@ import { PageBand, PageBody } from '@/components/community/page'
 import { PersonFace } from '@/components/community/person-face'
 import { ComunidadeTabs } from '@/components/familia/comunidade-tabs'
 import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
+import type { AdultScoreboard } from '@/lib/adult-scoreboard'
 import { cn } from '@/lib/cn'
 
 const leagueNames: Record<string, string> = {
@@ -89,8 +90,8 @@ export function RankingClient({
   league,
   viewerId = null,
 }: {
-  initial: RankingLeaderboardView | null
-  league: LeagueMeView | null
+  initial: AdultScoreboard<RankingLeaderboardView>
+  league: AdultScoreboard<LeagueMeView>
   /** A conta própria escolhe aparecer ou não para os outros (Realizador, 12/12/2026). */
   viewerId?: string | null
 }) {
@@ -103,19 +104,21 @@ export function RankingClient({
       >
         <ComunidadeTabs current="ranking" />
         <div className="mt-6 flex flex-col gap-5">
-          {viewerId ? <SairDoRanking viewerId={viewerId} /> : null}
+          {viewerId && (initial.state === 'ok' || league.state === 'ok') ? (
+            <SairDoRanking viewerId={viewerId} />
+          ) : null}
           <LeagueSection league={league} />
         </div>
       </PageBand>
       <PageBody>
-        <RankingSection initial={initial} />
+        <RankingSection key={initial.state} initial={initial} />
       </PageBody>
     </>
   )
 }
 
-function RankingSection({ initial }: { initial: RankingLeaderboardView | null }) {
-  const [ranking, setRanking] = useState(initial)
+function RankingSection({ initial }: { initial: AdultScoreboard<RankingLeaderboardView> }) {
+  const [ranking, setRanking] = useState(initial.state === 'ok' ? initial.data : null)
   const [history, setHistory] = useState<RankingLeaderboardView[]>([])
   const [busy, setBusy] = useState(false)
   const pending = useRef<AbortController | null>(null)
@@ -225,6 +228,8 @@ function RankingSection({ initial }: { initial: RankingLeaderboardView | null })
             </button>
           </div>
         </>
+      ) : initial.state === 'not-in-plan' ? (
+        <p className="text-muted-foreground">Seu plano não inclui o ranking geral.</p>
       ) : (
         <p role="status" className="text-muted-foreground">
           Ranking indisponível agora. Tente atualizar a página.
@@ -262,7 +267,8 @@ function RankingRow({ entry, detached = false }: { entry: RankingEntryView; deta
   )
 }
 
-function LeagueSection({ league }: { league: LeagueMeView | null }) {
+function LeagueSection({ league: result }: { league: AdultScoreboard<LeagueMeView> }) {
+  const league = result.state === 'ok' ? result.data : null
   const total = league?.entries.length ?? 0
   return (
     <section aria-labelledby="liga-semanal" className="flex flex-col gap-4">
@@ -348,6 +354,8 @@ function LeagueSection({ league }: { league: LeagueMeView | null }) {
             </p>
           ) : null}
         </>
+      ) : result.state === 'not-in-plan' ? (
+        <p className="text-muted-foreground">Seu plano não inclui a liga semanal.</p>
       ) : (
         <p role="status" className="text-muted-foreground">
           Liga indisponível agora. Tente atualizar a página.

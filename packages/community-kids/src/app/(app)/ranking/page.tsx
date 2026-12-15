@@ -93,6 +93,8 @@ export default async function RankingPage() {
         }
         initialRanking={ranking}
         league={league}
+        rankingReview={rankingRead.state === 'classification-required'}
+        leagueReview={leagueRead.state === 'classification-required'}
         rankingOutside={rankingRead.state === 'not-in-plan'}
         leagueOutside={leagueRead.state === 'not-in-plan'}
         hiddenByParent={

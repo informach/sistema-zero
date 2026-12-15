@@ -183,7 +183,10 @@ export function VectorRightColumn(): JSX.Element {
 
   return (
     // A coluna BRANCA da tela-modelo (11/09/2026): os painéis viram seções sem moldura.
-    <div className="pin-col pin-col--end relative flex min-h-0 w-68 shrink-0 flex-col">
+    // Faísca: a coluna um pouco mais larga (w-80), para os quadradinhos de cor maiores (C8).
+    <div
+      className={`pin-col pin-col--end relative flex min-h-0 shrink-0 flex-col ${faisca ? 'pin-col--faisca w-80' : 'w-68'}`}
+    >
       <div
         ref={columnRef}
         data-pin-right-column=""
@@ -193,11 +196,17 @@ export function VectorRightColumn(): JSX.Element {
           {faisca ? (
             // Faísca (proposta visual de 11/12/2026): a coluna é a paleta. Camadas e Aparência
             // continuam no editor, recolhidas em "Mais opções", para quando um adulto precisar.
+            // O desenho (quadradinhos grandes, "Aparência" em título grande, rótulos em negrito
+            // sobre os controles) mora no `pinta.css`, em `.pin-col--faisca` (só layout, C8).
             <>
               <VectorColorsPanel disclosure={disclosure('colors')} />
-              <details className="border-t border-pin-border px-3 py-2">
-                <summary className="flex min-h-11 cursor-pointer items-center font-bold text-pin-muted text-sm">
+              <details className="pin-mais-opcoes px-3 pb-3">
+                <summary className="pin-mais-opcoes__resumo">
                   Mais opções
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="pin-mais-opcoes__seta size-5 shrink-0"
+                  />
                 </summary>
                 <VectorLayerPanel />
                 <VectorPropertiesPanel />

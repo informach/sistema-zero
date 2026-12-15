@@ -114,6 +114,7 @@ export async function causalCreationIndex(
         name: entry.name,
         itemUpdatedAt: entry.itemUpdatedAt,
         bytes: entry.bytes,
+        thumb: entry.thumb ?? null,
       })),
       nextCursor: nextCursor
         ? `pinta-causal.${Buffer.from(JSON.stringify({ source, epoch, cursor: nextCursor })).toString('base64url')}`

@@ -65,3 +65,17 @@ test('a real child profile token cannot inherit the adult course purchased by it
   })
   expect(course.status()).toBe(403)
 })
+
+test('uma sessão anônima não pode gerenciar os perfis da família', async ({ page }) => {
+  await page.goto('/login')
+  const statuses = await page.evaluate(async () => {
+    const send = async (path: string, method: string) =>
+      (await fetch(path, { method, body: method === 'DELETE' ? undefined : '{}' })).status
+    return Promise.all([
+      send('/api/profiles', 'POST'),
+      send('/api/profiles/id-invalido', 'PATCH'),
+      send('/api/profiles/id-invalido', 'DELETE'),
+    ])
+  })
+  expect(statuses).toEqual([401, 401, 401])
+})

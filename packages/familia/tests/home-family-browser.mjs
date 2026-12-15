@@ -10,9 +10,10 @@ const LIA = '55555555-aaaa-4555-8555-555555555555'
 
 function dashboard(profileId, { lessons, skills, inProgress }) {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     profileId,
-    journey: { policyVersion: 1, mode: 'active', level: 'noob', nextLevel: null, curriculum: null },
+    band: { band: 'construtor', source: 'age', classEndsOn: null, stale: false },
+    tracks: { state: 'read', items: [], challenges: null },
     gamification: { state: 'not_recorded' },
     counts: { badges: 0, coursesInProgress: inProgress, coursesCompleted: 0, submissions: 0 },
     week: {
@@ -86,12 +87,29 @@ await runFamiliaComponentBrowser(
       `/minha-familia/crianca/${THEO}?aba=progresso`,
     )
 
-    const lia = page.getByRole('region', { name: 'A semana de Lia' })
+    const lia = page.getByRole('region', { name: 'A semana de Lia Oliveira dos Santos' })
     await lia.getByText('Semana indisponível agora.').waitFor()
     await lia.getByText('Sem leitura agora.').waitFor()
     await page.screenshot({ path: join(artifacts, 'inicio-semana-1280.png'), fullPage: true })
 
-    await page.setViewportSize({ width: 390, height: 844 })
+    const handoff = lia.getByRole('button', { name: 'Abrir o Kids de Lia Oliveira dos Santos' })
+    for (const width of [320, 375, 390]) {
+      await page.setViewportSize({ width, height: 844 })
+      assert.equal(
+        await handoff.evaluate((el) => {
+          const card = el.closest('section')?.getBoundingClientRect()
+          const rect = el.getBoundingClientRect()
+          return (
+            card &&
+            rect.left >= card.left &&
+            rect.right <= card.right &&
+            el.scrollWidth <= el.clientWidth + 1
+          )
+        }),
+        true,
+        `O botão com nome comprido deve caber no cartão a ${width}px`,
+      )
+    }
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       true,

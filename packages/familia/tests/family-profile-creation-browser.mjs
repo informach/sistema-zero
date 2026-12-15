@@ -202,6 +202,7 @@ await runFamiliaComponentBrowser(
     await page.goto(`${origin}/minha-familia/criancas/nova`)
     await page.getByRole('radio', { name: /Família de Ana/ }).waitFor()
     assert.equal(sourceReads, 0)
+    assert.equal(await page.getByText(/Sua família ainda não tem uma fonte/).count(), 0)
     await page.getByRole('radio', { name: /Família de Ana/ }).check()
     await page.getByLabel('Nome completo (só a família e o certificado veem)').fill('Criança Teste')
     await page.getByLabel('Apelido (o que aparece para os colegas)').fill('Lia')

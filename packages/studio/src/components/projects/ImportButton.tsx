@@ -31,6 +31,11 @@ export interface ImportButtonProps {
   javascriptAvailable?: boolean
   authorizeJavaScript?: (kind: 'classic' | 'pro', signal?: AbortSignal) => Promise<void>
   authorizePython?: (snapshot: unknown, signal?: AbortSignal) => Promise<void>
+  /**
+   * Esconde só a pílula (a Faísca mostra o "Importar" na linha do Zappy, que abre este mesmo
+   * input pelo `ref`). O input e o aviso continuam montados.
+   */
+  hidden?: boolean
   ref?: Ref<ImportButtonHandle>
 }
 
@@ -40,6 +45,7 @@ export function ImportButton({
   javascriptAvailable = true,
   authorizeJavaScript,
   authorizePython,
+  hidden = false,
   ref,
 }: ImportButtonProps): JSX.Element {
   const t = useSharedT()
@@ -179,14 +185,16 @@ export function ImportButton({
       />
       {/* A pílula branca das telas-modelo (`.sz-tool-pill--quiet` de
           `@sistemazero/ui/tool-chrome.css`). O nome acessível segue "Importar" (os e2e usam). */}
-      <button
-        type="button"
-        className="sz-tool-pill sz-tool-pill--quiet"
-        onClick={() => inputRef.current?.click()}
-      >
-        <IconUpload />
-        {t('projects.import')}
-      </button>
+      {hidden ? null : (
+        <button
+          type="button"
+          className="sz-tool-pill sz-tool-pill--quiet"
+          onClick={() => inputRef.current?.click()}
+        >
+          <IconUpload />
+          {t('projects.import')}
+        </button>
+      )}
       <Modal
         open={open}
         onClose={dismiss}

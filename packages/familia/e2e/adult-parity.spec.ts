@@ -41,3 +41,23 @@ test('adult enters as the account, sees persisted progress and the Realizador ba
     expect(status, path).toBe(200)
   }
 })
+
+test('a página da família alcança as três operações de perfil pelo BFF', async ({ page }) => {
+  // Dados inválidos param no contrato do shell sem alterar a criança usada pela suíte.
+  const statuses = await page.evaluate(async () => {
+    const send = async (path: string, method: string) =>
+      (
+        await fetch(path, {
+          method,
+          headers: { 'content-type': 'application/json' },
+          body: method === 'DELETE' ? undefined : '{}',
+        })
+      ).status
+    return Promise.all([
+      send('/api/profiles', 'POST'),
+      send('/api/profiles/id-invalido', 'PATCH'),
+      send('/api/profiles/id-invalido', 'DELETE'),
+    ])
+  })
+  expect(statuses).toEqual([400, 400, 400])
+})

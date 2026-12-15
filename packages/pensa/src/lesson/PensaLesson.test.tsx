@@ -72,7 +72,7 @@ test('falha ao abrir a aula não oferece criar um quadro livre', async () => {
   await waitFor(() =>
     expect(screen.getByText('Não foi possível abrir o quadro desta aula.')).toBeTruthy(),
   )
-  expect(screen.queryByRole('button', { name: 'Guardar uma ideia' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Nova ideia' })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Abrir cópia de um quadro' })).toBeNull()
   expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
 })

@@ -222,7 +222,19 @@
  * utilitárias do cartão (`mt-2`, `flex-1`, `w-full`), que existem para o cartão de sempre.
  */
 [data-sz-theme] .sz-project-card--block {
-  contain-intrinsic-size: auto 240px 320px;
+  contain-intrinsic-size: auto 240px 368px;
+}
+/* Faísca: o nome numa linha (o ⋯ redondo ao lado), os selos logo abaixo e a capa grande. */
+[data-sz-theme] .sz-project-card--block > .sz-project-card__name {
+  min-height: 0;
+  align-items: center;
+}
+[data-sz-theme] .sz-project-card--block > .sz-project-card__name .sz-tool-card-title {
+  -webkit-line-clamp: 1;
+}
+[data-sz-theme] .sz-project-card--block > .sz-project-card__cover {
+  margin-top: 0.75rem;
+  border-radius: 1rem;
 }
 [data-sz-theme] .sz-project-card--row {
   contain-intrinsic-size: auto 600px 88px;
@@ -2465,6 +2477,17 @@
   background: #bfdbfe;
   color: #0f2a5c;
 }
+/* Faísca: os selos numa linha própria abaixo do nome, um pouco maiores. */
+.sz-project-tags--inline {
+  position: static;
+  margin-top: 0.5rem;
+  gap: 6px;
+}
+.sz-project-tags--inline > .sz-project-tag {
+  padding: 3px 10px;
+  font-size: 13px;
+  border: 1px solid color-mix(in oklab, var(--color-sz-fg) 12%, transparent);
+}
 /* O passeio de primeiros passos: um balão azul-marinho perto da peça que ele apresenta. */
 .sz-tour {
   position: fixed;
@@ -2600,6 +2623,18 @@
 [data-sz-theme] .blocklyTrash {
   /* biome-ignore lint/complexity/noImportantStyles: o Blockly anima a opacidade da lixeira inline (0,4 parada). */
   opacity: 0.85 !important;
+}
+/* A6 da proposta do canvas da Faísca (15/12/2026): o cartão do canto, atrás do zoom e da lixeira
+   (`DockCard` em `blockly/workspaceControls.ts`). Só desenho: o toque passa para quem está embaixo. */
+[data-sz-theme] .sz-dock-card {
+  fill: var(--color-sz-panel);
+  stroke: var(--color-sz-border);
+  stroke-width: 2px;
+  filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.12));
+  pointer-events: none;
+}
+[data-sz-theme] .injectionDiv[data-sz-controls="pending"] .sz-dock-card {
+  visibility: hidden;
 }
 /* Até a lixeira e o zoom irem para o lugar deles (mais altos, a lixeira por cima dos blocos, o
    desenho em vetor: `blockly/workspaceControls.ts`, baixado logo depois da injeção), eles ficam
@@ -2852,5 +2887,346 @@
   }
   [data-band] .sz-pro-hard {
     box-shadow: none;
+  }
+}
+
+/* A faixa "Minha ideia" do Pensa Faísca (15/12/2026, `studio/IdeaStrip.tsx`): a casca é a do
+   painel da missão (`tool-chrome.css`); aqui só o palco e os cartões dos passos. As cores das
+   gavetas são as dos blocos da Cena Viva (`FAISCA_DRAWERS` do core). */
+@layer components {
+  .sz-idea-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .sz-idea-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.625rem;
+    border-radius: 1rem;
+    background: var(--sz-tool-surface-2, var(--color-sz-panel-soft));
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+  .sz-idea-figure img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .sz-idea-figure__empty {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 2px dashed var(--sz-tool-line, var(--color-sz-border));
+    border-radius: 0.875rem;
+    color: var(--sz-tool-muted, var(--color-sz-fg-soft));
+    font-size: 1.5rem;
+  }
+  .sz-idea-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-idea-step {
+    --sz-idea-cor: var(--sz-tool-line, var(--color-sz-border));
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--sz-tool-line, var(--color-sz-border));
+    border-left: 6px solid var(--sz-idea-cor);
+    border-radius: 1rem;
+    background: var(--sz-tool-surface, var(--color-sz-panel));
+  }
+  .sz-idea-step[data-colour="mover"] {
+    --sz-idea-cor: #2f6fe0;
+  }
+  .sz-idea-step[data-colour="jeito"] {
+    --sz-idea-cor: #7b4fd6;
+  }
+  .sz-idea-step[data-colour="som"] {
+    --sz-idea-cor: #c93d78;
+  }
+  .sz-idea-step[data-colour="cena"] {
+    --sz-idea-cor: #15935a;
+  }
+  .sz-idea-step[data-done="true"] {
+    background: var(--sz-tool-sig-ok-tint, color-mix(in oklab, #15935a 14%, white));
+  }
+  .sz-idea-step__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: var(--sz-idea-cor);
+  }
+  .sz-idea-step__icon img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .sz-idea-step__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sz-idea-step__title {
+    font-family: var(--sz-tool-font-display, inherit);
+    font-weight: 800;
+  }
+  .sz-idea-step__done {
+    flex: none;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: #15935a;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .sz-idea-hint {
+    margin: 0;
+    color: var(--sz-tool-muted, var(--color-sz-fg-soft));
+  }
+}
+
+/* A arrumação do palco da Cena Viva no Estúdio (L2 da proposta do canvas da Faísca, 15/12/2026,
+   `official-extensions/cena-viva/CenaArrumacao.tsx`): embaixo do palco, as fileiras Personagens
+   e Cenários e o cartão do escolhido. Toques de 72px, figuras e voz. */
+@layer components {
+  .sz-cena-palco {
+    flex: 0 1 auto;
+  }
+  /* Base zero: o que o painel tem dentro (a bandeja aberta) rola nele e não aperta o palco; o
+     palco só encolhe quando o painel não teria nem o mínimo (o `min-height` do componente). */
+  .sz-cena-arrumacao-slot {
+    flex: 1 1 0;
+    container-type: inline-size;
+    overflow: auto;
+    border-top: 2px solid var(--sz-tool-line, var(--color-sz-border));
+    background: var(--sz-tool-surface, var(--color-sz-panel));
+  }
+  .sz-cena-arrumacao {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    align-items: flex-start;
+  }
+  .sz-cena-arrumacao__rows {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .sz-cena-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .sz-cena-row__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 0.875rem;
+    background: transparent;
+    color: var(--sz-tool-muted, var(--color-sz-fg-soft));
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sz-cena-row__items,
+  .sz-cena-tray {
+    display: flex;
+    gap: 0.5rem;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 0.375rem 0.25rem;
+    scrollbar-width: thin;
+  }
+  .sz-cena-tray {
+    margin: 0 0 0 3.5rem;
+    border: 2px dashed var(--sz-tool-line, var(--color-sz-border));
+    border-radius: 1.25rem;
+    padding: 0.5rem;
+  }
+  .sz-cena-thumb {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 1.125rem;
+    background: #ffffff;
+    color: #0f1a33;
+    box-shadow:
+      inset 0 0 0 2px var(--sz-tool-line, var(--color-sz-border)),
+      0 4px 0 rgb(0 0 0 / 0.12);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-cena-thumb img {
+    width: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .sz-cena-thumb--wide {
+    width: 6.5rem;
+  }
+  .sz-cena-thumb--wide img {
+    object-fit: cover;
+    border-radius: 0.75rem;
+  }
+  .sz-cena-thumb__word {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sz-cena-thumb[aria-pressed="true"] {
+    background: #fff4d1;
+    box-shadow:
+      0 0 0 4px #ffc02e,
+      0 0 0 7px #0f1a33,
+      0 4px 0 rgb(0 0 0 / 0.12);
+  }
+  .sz-cena-thumb--add,
+  .sz-cena-thumb--bring {
+    background: transparent;
+    color: var(--color-sz-fg);
+    box-shadow: inset 0 0 0 3px var(--sz-tool-line, var(--color-sz-border));
+  }
+  .sz-cena-thumb--add {
+    border: 3px dashed var(--sz-tool-line, var(--color-sz-border));
+    box-shadow: none;
+  }
+  .sz-cena-thumb--add.is-open {
+    background: #fff4d1;
+    color: #0f1a33;
+    border-color: #ffc02e;
+  }
+  .sz-cena-thumb:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .sz-cena-thumb:focus-visible,
+  .sz-cena-btn:focus-visible,
+  .sz-cena-row__head:focus-visible {
+    outline: 3px solid var(--color-sz-accent);
+    outline-offset: 3px;
+  }
+  .sz-cena-card {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.625rem;
+    width: 17rem;
+    padding: 0.625rem;
+    border-radius: 1.25rem;
+    background: var(--sz-tool-surface-2, var(--color-sz-panel-soft));
+    box-shadow: inset 0 0 0 2px var(--sz-tool-line, var(--color-sz-border));
+  }
+  .sz-cena-card__figure {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1rem;
+    background: #ffffff;
+  }
+  .sz-cena-card__figure img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+  }
+  .sz-cena-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+  .sz-cena-card__name {
+    margin: 0;
+    overflow: hidden;
+    font-weight: 900;
+    text-overflow: ellipsis;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+  .sz-cena-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .sz-cena-card__ask {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-cena-card__ask p {
+    margin: 0 0 0.375rem;
+    font-weight: 700;
+  }
+  .sz-cena-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 3rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--sz-tool-surface, var(--color-sz-panel));
+    color: var(--color-sz-fg);
+    font-weight: 800;
+    box-shadow:
+      inset 0 0 0 2px var(--sz-tool-line, var(--color-sz-border)),
+      0 3px 0 rgb(0 0 0 / 0.12);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-cena-btn--out {
+    background: #ffe3e0;
+    color: #8a1c12;
+    box-shadow:
+      inset 0 0 0 2px #e4594a,
+      0 3px 0 rgb(0 0 0 / 0.12);
+  }
+  @container (max-width: 46rem) {
+    .sz-cena-arrumacao {
+      flex-direction: column;
+    }
+    .sz-cena-card {
+      width: 100%;
+    }
+    .sz-cena-tray {
+      margin-left: 0;
+    }
   }
 }

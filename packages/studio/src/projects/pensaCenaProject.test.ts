@@ -1,0 +1,134 @@
+import { afterAll, beforeAll, expect, test } from 'bun:test'
+import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
+import { loadProjectById } from '../state/persistence'
+import { getProjectStorageScope } from '../state/projectStorageRuntime'
+import { openCenaProjectFromPensaStory, pensaIdeaProjectsExisting } from './pensaCenaProject'
+
+const originals = ['indexedDB', 'IDBKeyRange'].map(
+  (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
+)
+beforeAll(() => {
+  Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
+  Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
+})
+afterAll(() => {
+  for (const [name, descriptor] of originals) {
+    if (descriptor) Object.defineProperty(globalThis, name, descriptor)
+    else delete (globalThis as Record<string, unknown>)[name]
+  }
+})
+
+const story: PensaFaiscaStory = {
+  titulo: '  O sapo na lagoa  ',
+  quem: 'sapo',
+  onde: 'lagoa',
+  passos: [
+    { lugar: 'primeiro', acao: 'pular', figura: null },
+    { lugar: 'depois', acao: null, figura: null },
+    { lugar: 'final', acao: null, figura: null },
+  ],
+}
+const boardId = '0a1b2c3d-4e5f-4071-8899-aabbccddeeff'
+
+test('Fazer no Estúdio cria o projeto da ideia no perfil e, da segunda vez, abre o mesmo', async () => {
+  const namespace = `pensa-cena-${crypto.randomUUID()}`
+  const first = await openCenaProjectFromPensaStory(story, { boardId, namespace })
+  expect(first).toEqual({ id: 'ideia-0a1b2c3d4e5f40718899aabbccddeeff', created: true })
+  const saved = await loadProjectById(first.id, getProjectStorageScope(namespace))
+  expect(saved?.name).toBe('O sapo na lagoa')
+  expect(
+    ((saved?.installedExtensions ?? []) as Array<{ id: string }>).map((extension) => extension.id),
+  ).toEqual(['cena-viva'])
+  expect((saved?.blocksState as { szCenaViva?: { inicio?: string } })?.szCenaViva?.inicio).toBe(
+    'pronta:lagoa',
+  )
+
+  // A segunda vez não regrava: mudar o quadro depois não apaga os blocos da criança.
+  const again = await openCenaProjectFromPensaStory(
+    { ...story, onde: 'noite' },
+    { boardId, namespace },
+  )
+  expect(again).toEqual({ id: first.id, created: false })
+  const reopened = await loadProjectById(first.id, getProjectStorageScope(namespace))
+  expect((reopened?.blocksState as { szCenaViva?: { inicio?: string } })?.szCenaViva?.inicio).toBe(
+    'pronta:lagoa',
+  )
+
+  // Outro perfil, outro armazenamento.
+  const other = await openCenaProjectFromPensaStory(story, {
+    boardId,
+    namespace: `${namespace}-outro`,
+  })
+  expect(other.created).toBe(true)
+})
+
+test('pedido cancelado não grava nada', async () => {
+  const controller = new AbortController()
+  controller.abort()
+  await expect(
+    openCenaProjectFromPensaStory(story, {
+      boardId,
+      namespace: `pensa-cena-${crypto.randomUUID()}`,
+      signal: controller.signal,
+    }),
+  ).rejects.toThrow()
+})
+
+test('em outro aparelho uma ideia guardada na conta não ganha um projeto local vazio', async () => {
+  const namespace = crypto.randomUUID()
+  const scope = getProjectStorageScope(namespace)
+  const id = 'ideia-0a1b2c3d4e5f40718899aabbccddeeff'
+  const options = { namespace, boardId }
+  const unavailable = async () => {
+    throw new Error('offline')
+  }
+  await expect(
+    openCenaProjectFromPensaStory(story, { ...options, existsInCloud: unavailable }),
+  ).rejects.toThrow('offline')
+  expect(await loadProjectById(id, scope)).toBeNull()
+  expect(
+    await openCenaProjectFromPensaStory(story, {
+      ...options,
+      existsInCloud: async (key) => key === id,
+    }),
+  ).toEqual({ id, created: false })
+  expect(await loadProjectById(id, scope)).toBeNull()
+  expect(
+    (await openCenaProjectFromPensaStory(story, { ...options, existsInCloud: async () => false }))
+      .created,
+  ).toBe(true)
+  expect(
+    (await openCenaProjectFromPensaStory(story, { ...options, existsInCloud: unavailable }))
+      .created,
+  ).toBe(false)
+})
+
+test('o selo "No Estúdio": só os quadros com o projeto da ideia neste perfil', async () => {
+  const namespace = `pensa-cena-${crypto.randomUUID()}`
+  const outro = '11111111-2222-4333-8444-555555555555'
+  expect(await pensaIdeaProjectsExisting([boardId, outro], { namespace })).toEqual([])
+  await openCenaProjectFromPensaStory(story, { boardId, namespace })
+  expect(await pensaIdeaProjectsExisting([boardId, outro, 'nao-e-quadro'], { namespace })).toEqual([
+    boardId,
+  ])
+  expect(
+    await pensaIdeaProjectsExisting([boardId], { namespace: `${namespace}-outro-perfil` }),
+  ).toEqual([])
+})
+
+test('se outra aba guardar a ideia durante a consulta, a abertura preserva o projeto dela', async () => {
+  const namespace = crypto.randomUUID()
+  const result = await openCenaProjectFromPensaStory(story, {
+    boardId,
+    namespace,
+    existsInCloud: async () => {
+      await openCenaProjectFromPensaStory({ ...story, titulo: 'Outra aba' }, { boardId, namespace })
+      return false
+    },
+  })
+  expect(result.created).toBe(false)
+  expect((await loadProjectById(result.id, getProjectStorageScope(namespace)))?.name).toBe(
+    'Outra aba',
+  )
+})

@@ -72,7 +72,11 @@ export function PrecisaDeVoce({
   aluno,
 }: {
   aparelhos: readonly AparelhoPendente[]
-  filhos: readonly { id: string; name: string }[]
+  filhos: readonly {
+    id: string
+    name: string
+    attention?: { canManageConsents: boolean; principal: boolean }
+  }[]
   /** Na Minha família o cartão se chama "Precisa da sua atenção". */
   titulo?: string
   /** Na Minha família, sem nada pendente, o cartão não aparece. */
@@ -83,14 +87,15 @@ export function PrecisaDeVoce({
   const [pedidos, setPedidos] = useState<readonly PedidoPendente[]>([])
   const [mudancas, setMudancas] = useState<readonly MudancaPendente[]>([])
   const [aceites, setAceites] = useState<readonly AceitePendente[]>([])
-  const chave = filhos.map((filho) => filho.id).join(',')
+  const chave = JSON.stringify(filhos)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a chave resume a lista de filhos.
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
+    // O dono do perfil legado também decide pedidos do Mural.
     lerPorFilho(
-      filhos,
+      filhos.filter(({ attention }) => !attention || attention.canManageConsents),
       (id) => `/api/familia/children/${id}/mural-pedidos`,
       (filho, body) => {
         const parsed = PedidosMuralDoResponsavelSchema.safeParse(body)
@@ -107,7 +112,7 @@ export function PrecisaDeVoce({
     })
     // Realizador (12/12/2026): a autorização mudou depois que a pessoa permitiu.
     lerPorFilho(
-      filhos,
+      filhos.filter(({ attention }) => attention?.canManageConsents),
       (id) => `/api/familia/children/${id}/consents/changes`,
       (filho, body) => {
         const parsed = ParentConsentChangesSchema.safeParse(body)
@@ -124,7 +129,7 @@ export function PrecisaDeVoce({
     })
     // Quem aceitou acompanhar nos últimos 7 dias (só o responsável principal lê; 403 cai calado).
     lerPorFilho(
-      filhos,
+      filhos.filter(({ attention }) => attention?.canManageConsents && attention.principal),
       (id) => `/api/familia/children/${id}/guardians?limit=50`,
       (filho, body) => {
         const parsed = GuardianManagementViewSchema.safeParse(body)

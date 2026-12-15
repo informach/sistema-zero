@@ -1226,11 +1226,11 @@ describe('PreviewIframe — o jeito do Explorador na Cena Viva', () => {
     }
   }
 
-  async function renderWith(explorador: boolean) {
+  async function renderWith(explorador: boolean, faisca = false) {
     const { STANDALONE_CONFIG, StudioConfigProvider } = await import('../../studio/config')
     useProjectStore.setState({ project: cenaProject(), isDirty: false, saveError: null })
     render(
-      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, explorador }}>
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, explorador, faisca }}>
         <PreviewIframe />
       </StudioConfigProvider>,
     )
@@ -1262,9 +1262,41 @@ describe('PreviewIframe — o jeito do Explorador na Cena Viva', () => {
     await waitFor(() => expect(useHighlightStore.getState().cenaRunningLines).toEqual([]))
   })
 
-  it('sem o jeito (Faísca e as outras faixas), a dica não entra no documento', async () => {
+  it('o Parar do palco vira "Parado" no Estúdio (F2); o Rodar do palco volta a "Rodando"', async () => {
+    await renderWith(false)
+    const iframe = screen.getByTitle('Pré-visualização') as HTMLIFrameElement
+    const contentWindow = iframe.contentWindow
+    if (!contentWindow) throw new Error('O happy-dom não deu janela ao iframe')
+    const send = (data: unknown) =>
+      act(() => {
+        window.dispatchEvent(
+          new MessageEvent('message', { source: contentWindow, origin: 'null', data }),
+        )
+      })
+    await waitFor(() => expect(useProRun.getState().state?.phase).toBe('running'))
+    expect(useProRun.getState().state?.held).toBeUndefined()
+    // De outro projeto (um documento antigo) não muda nada.
+    send({ type: 'sz:cena-viva', projectId: 'outro', acao: 'parar' })
+    expect(useProRun.getState().state?.held).toBeUndefined()
+    send({ type: 'sz:cena-viva', projectId: 'project-preview', acao: 'parar' })
+    await waitFor(() => expect(useProRun.getState().state?.held === true).toBe(true))
+    // O palco segue à vista (fase de jogo aberto), sem o Parar da barra.
+    expect(useProRun.getState().state?.phase).toBe('running')
+    expect(useProRun.getState().state?.canStop).toBe(false)
+    send({ type: 'sz:cena-viva', projectId: 'project-preview', acao: 'rodar' })
+    await waitFor(() => expect(useProRun.getState().state?.held === undefined).toBe(true))
+  })
+
+  it('sem o jeito (as outras faixas), a dica não entra no documento', async () => {
     await renderWith(false)
     // O motor cita a dica (lê se ela existe); o que não pode entrar é o script que a define.
+    expect(getPreviewSrcDoc().includes('window.__szCenaVivaJeito = "explorador";')).toBe(false)
+    expect(getPreviewSrcDoc().includes('window.__szCenaVivaJeito = "faisca";')).toBe(false)
+  })
+
+  it('na Faísca (L4, F6), a dica da Faísca vai ao documento (bloco aceso, Começo, rastro)', async () => {
+    await renderWith(false, true)
+    expect(getPreviewSrcDoc()).toContain('window.__szCenaVivaJeito = "faisca";')
     expect(getPreviewSrcDoc().includes('window.__szCenaVivaJeito = "explorador";')).toBe(false)
   })
 })

@@ -1,4 +1,8 @@
 import { z } from 'zod'
+import { PENSA_FAISCA_SLOTS } from './faisca'
+
+/** O id de uma figura da arte pronta (`sapo`, `lagoa`) no resumo da Faísca. */
+const faiscaFigureId = z.string().regex(/^[a-z][a-z0-9-]{0,39}$/)
 
 const point = z.strictObject({
   x: z.number().finite().min(0).max(4000),
@@ -98,6 +102,20 @@ export const PensaBoardListSchema = z
        * Members ao salvar). Opcional: o quadro salvo antes dela (e o Members de antes) não tem.
        */
       thumb: z.string().max(20_000).nullable().optional(),
+      /**
+       * O resumo de um quadro da Faísca (`pensaFaiscaSummary`, guardado pelo Members ao salvar),
+       * para a capa e os selos da galeria: os lugares preenchidos e a figura pronta de Quem? e
+       * Onde?. `null` no quadro que não tem os cinco lugares. Opcional: o quadro salvo antes da
+       * coluna (e o Members de antes) não tem.
+       */
+      faisca: z
+        .strictObject({
+          filled: z.array(z.enum(PENSA_FAISCA_SLOTS)).max(5),
+          quem: faiscaFigureId.nullable(),
+          onde: faiscaFigureId.nullable(),
+        })
+        .nullable()
+        .optional(),
     }),
   )
   .max(100)

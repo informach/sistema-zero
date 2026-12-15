@@ -1,6 +1,6 @@
 /**
  * A vista 2D da Cena Viva (prancha P1), injetada na casca (`runtimeStage.ts`): o cenário, as
- * casas tracejadas (6 × 4 sobre 1180 × 600), os personagens (artes prontas e desenhos do Pinta,
+ * casas com contorno duplo (6 × 4 sobre 1180 × 600; a do escolhido, cheia de amarelo), os personagens (artes prontas e desenhos do Pinta,
  * com o segundo quadro da folha), a cara num balão roxo, a luz da cena e a festa do fim, num
  * canvas desenhado pelo laço do Jogo 2D (`SZGame2D.loadImage`).
  *
@@ -8,7 +8,7 @@
  */
 export const cenaView2DSource = `
   var W = 1180, H = 600, LEFT = 60, TOP = 40, CELL_W = 176, CELL_H = 130;
-  var VIEW = { kind: '2d', addLabel: 'Trazer do Pinta', addAction: 'trazer', scenes: true };
+  var VIEW = { kind: '2d' };
   var V = { canvas: null, ctx: null, particles: [] };
 
   function cellX(col) { return LEFT + CELL_W * col + CELL_W / 2; }
@@ -23,6 +23,7 @@ export const cenaView2DSource = `
     canvas.setAttribute('aria-label', 'Palco');
     V.canvas = canvas;
     V.ctx = canvas.getContext('2d');
+    V.still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     return canvas;
   }
   function viewDispose() {}
@@ -68,27 +69,83 @@ export const cenaView2DSource = `
       ctx.fillRect(0, 0, W, H);
     }
   }
-  function drawGrid(ctx) {
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 8]);
+  function box(ctx, x, y, w, h, r) {
     ctx.beginPath();
-    for (var c = 0; c <= COLS; c++) { ctx.moveTo(LEFT + CELL_W * c, TOP); ctx.lineTo(LEFT + CELL_W * c, TOP + CELL_H * ROWS); }
-    for (var r = 0; r <= ROWS; r++) { ctx.moveTo(LEFT, TOP + CELL_H * r); ctx.lineTo(LEFT + CELL_W * COLS, TOP + CELL_H * r); }
-    ctx.stroke();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  /** A2: cada casa com contorno duplo (escuro por fora, branco por dentro); a do escolhido, cheia. */
+  function drawGrid(ctx) {
+    var chosen = P.parado && P.actors[P.escolhido] && !P.drag ? P.actors[P.escolhido] : null;
+    ctx.save();
+    for (var c = 0; c < COLS; c++) for (var r = 0; r < ROWS; r++) {
+      box(ctx, LEFT + CELL_W * c + 5, TOP + CELL_H * r + 5, CELL_W - 10, CELL_H - 10, 16);
+      if (chosen && chosen.col === c && chosen.row === r) {
+        ctx.fillStyle = 'rgba(255,192,46,0.38)';
+        ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(12,22,52,0.35)';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.strokeStyle = chosen && chosen.col === c && chosen.row === r ? '#ffc02e' : 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = chosen && chosen.col === c && chosen.row === r ? 4 : 2;
+      ctx.stroke();
+    }
+    // A7: arrastando, a casa de onde saiu fica tracejada e a de destino acende em verde
+    // (vermelha se já tem alguém).
+    if (P.drag) {
+      var from = P.actors[P.drag.quem];
+      if (from) {
+        box(ctx, LEFT + CELL_W * from.col + 7, TOP + CELL_H * from.row + 7, CELL_W - 14, CELL_H - 14, 14);
+        ctx.setLineDash([10, 8]);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      var at = viewCellAt(P.drag), dc = Math.max(0, Math.min(COLS - 1, at.col)), dr = Math.max(0, Math.min(ROWS - 1, at.row));
+      box(ctx, LEFT + CELL_W * dc + 5, TOP + CELL_H * dr + 5, CELL_W - 10, CELL_H - 10, 16);
+      ctx.fillStyle = occupant(dc, dr, from) ? 'rgba(220,38,38,0.35)' : 'rgba(34,197,94,0.45)';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+    }
+    // F6: o rastro, pontinhos nas casas por onde cada um passou (os mais antigos, mais claros).
+    P.order.forEach(function (name) {
+      (P.actors[name].trail || []).forEach(function (q, i, all) {
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + 0.5 * (i + 1) / all.length) + ')';
+        ctx.beginPath();
+        ctx.arc(cellX(q.col), cellY(q.row) + 40, 13, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    });
     ctx.restore();
   }
   function drawActor(ctx, a, t) {
     if (!a.visible && !(P.drag && P.drag.quem === a.quem)) return;
-    var p = actorPos(a, t), size = 110 * a.size;
+    // A7: quem é arrastado fica um pouco maior (levantado do chão).
+    var lift = P.drag && P.drag.quem === a.quem ? 1.15 : 1;
+    var p = actorPos(a, t), size = 110 * a.size * lift;
+    // A5: parado, um balanço leve (menos movimento: nenhum).
+    if (P.parado && !V.still && !(P.drag && P.drag.quem === a.quem)) p = { x: p.x, y: p.y + Math.sin(t / 420 + a.col * 1.7 + a.row) * 3 };
     var handle = image(a.quem, a.frame), img = handle && handle.loaded ? handle.img : null;
     ctx.save();
     if (!a.visible) ctx.globalAlpha = 0.35;
+    // A2: a sombra no chão da casa.
+    ctx.fillStyle = 'rgba(8,16,40,0.22)';
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y + 48 * a.size, 46 * a.size, 10 * a.size, 0, 0, Math.PI * 2);
+    ctx.fill();
     if (img) {
       var rect = frameRect(a.quem, a.frame, img);
       var sw = rect ? rect.sw : img.naturalWidth, sh = rect ? rect.sh : img.naturalHeight;
-      var scale = size / Math.max(sw, sh), dw = sw * scale, dh = sh * scale;
+      // A5: a figura ocupa a casa (até 80% da largura e 85% da altura).
+      var scale = Math.min(CELL_W * 0.8 / sw, CELL_H * 0.85 / sh) * a.size * lift, dw = sw * scale, dh = sh * scale;
       if (rect) ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, p.x - dw / 2, p.y - dh / 2, dw, dh);
       else ctx.drawImage(img, p.x - dw / 2, p.y - dh / 2, dw, dh);
     } else {
@@ -105,12 +162,6 @@ export const cenaView2DSource = `
       ctx.arc(bx, by, br, 0, Math.PI * 2);
       ctx.fill();
       if (face && face.loaded && face.img) ctx.drawImage(face.img, bx - 18, by - 18, 36, 36);
-    }
-    if (P.parado && a.quem === P.escolhido) {
-      ctx.strokeStyle = '#ffc02e';
-      ctx.lineWidth = 4;
-      ctx.setLineDash([]);
-      ctx.strokeRect(p.x - CELL_W / 2 + 6, p.y - CELL_H / 2 + 6, CELL_W - 12, CELL_H - 12);
     }
     ctx.restore();
   }

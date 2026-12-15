@@ -1,6 +1,8 @@
 'use client'
 
 import {
+  type ActivityAttemptCard,
+  ActivityAttemptCardSchema,
   type ActivityCatalogueCursor,
   type ActivityCataloguePage,
   ActivityCataloguePageSchema,
@@ -12,12 +14,18 @@ import {
 import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  FaiscaTrilhaBiblioteca,
+  faiscaTrilhaDaBiblioteca,
+} from '@/components/kids/faisca/faisca-jogos'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 
 const activityKey = (item: { activityId: string }) => item.activityId
+const activityHref = (libraryId: string) => (item: { activityId: string; revisionId: string }) =>
+  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`
 export function LibraryActivities({
   libraryId,
   subjectKey,
@@ -41,6 +49,10 @@ export function LibraryActivities({
     load,
     activityKey,
   )
+  const items = catalog.page?.items
+  // A biblioteca dos jogos da Faísca vira uma trilha com ilhas; as outras seguem a lista.
+  const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
+  const attempts = useTrailAttempts(trilha !== null)
   if (catalog.error && !catalog.page)
     return <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
   if (!catalog.page)
@@ -51,12 +63,18 @@ export function LibraryActivities({
     )
   return (
     <div className="flex flex-col gap-4">
-      {catalog.page.items.length ? (
+      {trilha ? (
+        <FaiscaTrilhaBiblioteca
+          paradas={trilha}
+          attempts={attempts}
+          href={activityHref(libraryId)}
+        />
+      ) : catalog.page.items.length ? (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {catalog.page.items.map((item) => (
             <li key={item.activityId}>
               <Link
-                href={`/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`}
+                href={activityHref(libraryId)(item)}
                 className="kids-carta flex min-h-11 flex-col gap-1 p-4"
               >
                 <PedagogicalDifficultyBadges
@@ -87,4 +105,23 @@ export function LibraryActivities({
       ) : null}
     </div>
   )
+}
+
+/** As tentativas da criança, para marcar as paradas feitas e a de agora (sem elas, a trilha abre igual). */
+function useTrailAttempts(enabled: boolean): readonly ActivityAttemptCard[] {
+  const [attempts, setAttempts] = useState<readonly ActivityAttemptCard[]>([])
+  useEffect(() => {
+    if (!enabled) return
+    const request = new AbortController()
+    void fetch('/api/bibliotecas/tentativas', { cache: 'no-store', signal: request.signal })
+      .then(async (response) =>
+        response.ok ? ActivityAttemptCardSchema.array().parse(await response.json()) : [],
+      )
+      .then((cards) => {
+        if (!request.signal.aborted) setAttempts(cards)
+      })
+      .catch(() => undefined)
+    return () => request.abort()
+  }, [enabled])
+  return attempts
 }

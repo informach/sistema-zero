@@ -121,13 +121,9 @@ export default async function ProfilePage() {
     ? gamification?.rankingNotInPlan
       ? 'not-in-plan'
       : 'hidden-by-parent'
-    : rankingRead?.state === 'not-in-plan'
-      ? 'not-in-plan'
-      : rankingRead?.state === 'hidden-by-parent'
-        ? 'hidden-by-parent'
-        : rankingRead?.state === 'unavailable'
-          ? 'unavailable'
-          : null
+    : rankingRead && rankingRead.state !== 'ok'
+      ? rankingRead.state
+      : null
   const completed = tracks ? completedTracks(tracks) : []
   // Gavetas conquistadas: a cara visível do currículo (cada curso concluído + publicado
   // entrega os blocos que ensinou). Sem nenhuma, a parte some.
@@ -159,13 +155,11 @@ export default async function ProfilePage() {
               nome={profile.name}
               fotoDoAvatar={avatarPhotoUrl}
               trilhas={tracks}
-              selos={
-                <>
-                  <BandChip band="faisca" catalog={catalog} large />
-                  {position || rankingOff ? (
-                    <RankingPill ranking={position ? { position } : null} rankingOff={rankingOff} />
-                  ) : null}
-                </>
+              selos={<BandChip band="faisca" catalog={catalog} large />}
+              ranking={
+                position || rankingOff ? (
+                  <RankingPill ranking={position ? { position } : null} rankingOff={rankingOff} />
+                ) : null
               }
               editar={
                 <EditarPerfilBotao profileId={profile.id} className="fx-botao fx-botao--branco" />

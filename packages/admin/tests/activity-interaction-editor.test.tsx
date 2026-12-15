@@ -274,3 +274,186 @@ test('editing an imported illustration preserves its geometry and representation
     await editor.close()
   }
 })
+
+test('jogo da Faísca: tipo próprio, as 39 rodadas prontas e o Jogar aqui com o avaliador', async () => {
+  const { FAISCA_BASICO_ACTIVITIES } = await import('@sistemazero/core/activity-games/catalog')
+  const editor = await mount(template('explicar-caminho'))
+  try {
+    await editor.change('interaction-kind', 'faisca_game')
+    expect(editor.value().kind).toBe('faisca_game')
+    expect(ActivityInteractionDefinitionSchema.safeParse(editor.value()).success).toBe(true)
+    for (const activity of FAISCA_BASICO_ACTIVITIES)
+      for (const [index, round] of activity.rounds.entries()) {
+        await editor.change('interaction-faisca-round', `${activity.number}-${index + 1}`)
+        const value = editor.value()
+        expect(value).toMatchObject({
+          kind: 'faisca_game',
+          prompt: round.prompt,
+          config: round.config,
+          solution: round.solution,
+        })
+        expect(ActivityInteractionDefinitionSchema.safeParse(value).success).toBe(true)
+      }
+    // Números editáveis nas brincadeiras de contar; a resposta fora das cartas é recusada.
+    await editor.change('interaction-faisca-round', '13-1')
+    const cubos = editor.value()
+    if (cubos.kind !== 'faisca_game' || cubos.solution.mechanic !== 'cubos3d')
+      throw new Error('rodada de cubos esperada')
+    const answer = cubos.solution.answer
+    const wrong = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find(
+      (n) => cubos.config.mechanic === 'cubos3d' && !cubos.config.options.includes(n),
+    )
+    await editor.change('interaction-cubos-answer', String(wrong))
+    expect(editor.container.querySelector('[role="alert"]')).not.toBeNull()
+    await editor.change('interaction-cubos-answer', String(answer))
+    expect(editor.container.querySelector('[role="alert"]')).toBeNull()
+    // Jogar aqui: escolher a carta certa e conferir com o avaliador do servidor.
+    const details = [...editor.container.querySelectorAll('details')].find((item) =>
+      item.textContent?.includes('Jogar aqui e conferir'),
+    )
+    if (!details) throw new Error('Jogar aqui ausente')
+    await act(async () => {
+      details.open = true
+      details.dispatchEvent(new Event('toggle'))
+    })
+    const card = details.querySelector<HTMLButtonElement>(`button[aria-label="${answer}"]`)
+    if (!card) throw new Error('carta da resposta ausente')
+    await act(async () => card.click())
+    const check = [...details.querySelectorAll('button')].find((b) => b.textContent === 'Conferir')
+    await act(async () => check?.click())
+    expect(details.querySelector('[role="status"]')?.textContent).toContain('Acertou.')
+  } finally {
+    await editor.close()
+  }
+})
+
+async function click(container: HTMLElement, id: string) {
+  const element = container.querySelector<HTMLInputElement>(`#${id}`)
+  if (!element) throw new Error(`Campo ausente: ${id}`)
+  await act(async () => element.click())
+}
+
+function faiscaValid(value: ActivityInteractionDefinition) {
+  if (value.kind !== 'faisca_game') return false
+  return ActivityInteractionDefinitionSchema.safeParse(value).success
+}
+
+test('jogo da Faísca: os modelos das quatro brincadeiras novas do Intermediário valem', async () => {
+  const { FaiscaGameConfigSchema, faiscaGameSolutionIssue } = await import(
+    '@sistemazero/core/activity-games'
+  )
+  const editor = await mount(template('explicar-caminho'))
+  try {
+    await editor.change('interaction-kind', 'faisca_game')
+    for (const mechanic of ['espelho', 'roda', 'casas', 'combinacoes'] as const) {
+      await editor.change('interaction-faisca-round', `novo-${mechanic}`)
+      const value = editor.value()
+      if (value.kind !== 'faisca_game') throw new Error('jogo da Faísca esperado')
+      expect(value.config.mechanic).toBe(mechanic)
+      expect(FaiscaGameConfigSchema.safeParse(value.config).success).toBe(true)
+      expect(faiscaGameSolutionIssue(value.config, value.solution)).toBeNull()
+      expect(faiscaValid(value)).toBe(true)
+      expect(editor.container.querySelector('[role="alert"]')).toBeNull()
+    }
+  } finally {
+    await editor.close()
+  }
+})
+
+test('jogo da Faísca: o cartão de desafio liga, fica válido depois de preenchido e desliga', async () => {
+  const editor = await mount(template('explicar-caminho'))
+  try {
+    await editor.change('interaction-kind', 'faisca_game')
+    // Roda: começa na segunda (1) e anda 2 dias: quarta (3).
+    await editor.change('interaction-faisca-round', 'novo-roda')
+    const before = editor.value()
+    await click(editor.container, 'interaction-card')
+    const on = editor.value()
+    if (on.kind !== 'faisca_game') throw new Error('jogo da Faísca esperado')
+    expect(on.config.card?.options).toHaveLength(5)
+    expect(on.solution.card?.reasons).toHaveLength(5)
+    // Cartas de bolinhas não apontam um dia: ainda não vale.
+    expect(faiscaValid(on)).toBe(false)
+    expect(editor.container.querySelector('[role="alert"]')).not.toBeNull()
+    for (const index of [0, 1, 2, 3, 4])
+      await editor.change(`interaction-card-option-${index}-kind`, 'dia')
+    await editor.change('interaction-card-option-4-day', '6')
+    await click(editor.container, 'interaction-card-answer-D')
+    for (const index of [0, 1, 2, 4])
+      await editor.change(`interaction-card-reason-${index}`, 'Conte de novo a partir de segunda.')
+    const filled = editor.value()
+    if (filled.kind !== 'faisca_game') throw new Error('jogo da Faísca esperado')
+    expect(
+      filled.config.card?.options.map((option) => option.kind === 'dia' && option.day),
+    ).toEqual([0, 1, 2, 3, 6])
+    expect(filled.solution.card?.answer).toBe(3)
+    expect(faiscaValid(filled)).toBe(true)
+    expect(editor.container.querySelector('[role="alert"]')).toBeNull()
+    // A alternativa certa pode ficar sem porquê; uma errada sem porquê é recusada.
+    await editor.change('interaction-card-reason-0', '')
+    expect(faiscaValid(editor.value())).toBe(false)
+    await editor.change('interaction-card-reason-0', 'Domingo é antes de segunda.')
+    // Desligar tira o cartão das duas metades: volta ao que era.
+    await click(editor.container, 'interaction-card')
+    const off = editor.value()
+    if (off.kind !== 'faisca_game') throw new Error('jogo da Faísca esperado')
+    expect('card' in off.config).toBe(false)
+    expect('card' in off.solution).toBe(false)
+    expect(editor.value()).toEqual(before)
+  } finally {
+    await editor.close()
+  }
+})
+
+test('jogo da Faísca: seção opcional desligada some da configuração', async () => {
+  const { FAISCA_BASICO_ACTIVITIES } = await import('@sistemazero/core/activity-games/catalog')
+  const key = (mechanic: string) => {
+    for (const activity of FAISCA_BASICO_ACTIVITIES)
+      for (const [index, round] of activity.rounds.entries())
+        if (round.config.mechanic === mechanic) return `${activity.number}-${index + 1}`
+    throw new Error(`rodada ausente: ${mechanic}`)
+  }
+  const editor = await mount(template('explicar-caminho'))
+  try {
+    await editor.change('interaction-kind', 'faisca_game')
+    // Balança com melancias: liga melons + cesta (e tira o limite de passadas).
+    await editor.change('interaction-faisca-round', key('balanca'))
+    const balanca = editor.value()
+    await click(editor.container, 'interaction-balanca-melons')
+    const melons = editor.value()
+    if (melons.kind !== 'faisca_game' || melons.config.mechanic !== 'balanca')
+      throw new Error('balança esperada')
+    expect(melons.config.melons).toEqual({ count: 1, weight: 3 })
+    expect(melons.config.basket).toBe(6)
+    expect('maxMoves' in melons.config).toBe(false)
+    await click(editor.container, 'interaction-balanca-melons')
+    const back = editor.value()
+    if (back.kind !== 'faisca_game') throw new Error('jogo da Faísca esperado')
+    expect('melons' in back.config).toBe(false)
+    expect('basket' in back.config).toBe(false)
+    if (balanca.kind === 'faisca_game' && !('maxMoves' in balanca.config))
+      expect(back).toEqual(balanca)
+    // Cubos com caixa a completar: liga e desliga sem deixar rastro.
+    await editor.change('interaction-faisca-round', key('cubos3d'))
+    const cubos = editor.value()
+    await click(editor.container, 'interaction-cubos-target')
+    const target = editor.value()
+    if (target.kind !== 'faisca_game' || target.config.mechanic !== 'cubos3d')
+      throw new Error('cubos esperados')
+    expect(target.config.target).toEqual([2, 2, 2])
+    await click(editor.container, 'interaction-cubos-target')
+    expect(editor.value()).toEqual(cubos)
+    // Caminho: paradas obrigatórias ligam e desligam.
+    await editor.change('interaction-faisca-round', key('caminho'))
+    const caminho = editor.value()
+    await click(editor.container, 'interaction-caminho-waypoints')
+    const withStops = editor.value()
+    if (withStops.kind !== 'faisca_game' || withStops.config.mechanic !== 'caminho')
+      throw new Error('caminho esperado')
+    expect(withStops.config.waypoints).toHaveLength(1)
+    await click(editor.container, 'interaction-caminho-waypoints')
+    expect(editor.value()).toEqual(caminho)
+  } finally {
+    await editor.close()
+  }
+})

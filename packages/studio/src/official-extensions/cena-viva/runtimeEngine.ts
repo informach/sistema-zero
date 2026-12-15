@@ -435,7 +435,7 @@ export const cenaEngineSource = `
 
   // ---------------------------------------------------------------- partida
   function setup(def) {
-    TRACE = window.__szCenaVivaJeito === 'explorador';
+    TRACE = window.__szCenaVivaJeito === 'explorador' || window.__szCenaVivaJeito === 'faisca';
     S.def = def;
     placeCast(def && def.elenco);
     S.scene = def && isName(def.inicio) ? def.inicio : 'pronta:praia';

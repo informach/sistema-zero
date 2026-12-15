@@ -12,6 +12,7 @@ import type {
   StudioHandle,
   StudioMoldaLibraryAdapter,
   StudioMultiplayerOnline,
+  StudioPensaIdea,
   StudioPintaLibraryAdapter,
   StudioShareAdapter,
   StudioTaskSession,
@@ -33,7 +34,7 @@ import { useFocusMode } from './focus-mode'
 import { openCreationInMolda, openDrawingInPinta } from './open-creation-tab'
 import { useStudioActivity } from './use-studio-activity'
 
-type StudioModule = typeof import('@sistemazero/studio')
+type StudioModule = typeof import('./studio-gallery')
 // "Editar no Pinta/Molda": aba nova já na criação (ver `open-creation-tab.ts`).
 type EditorState =
   | { status: 'loading' }
@@ -61,6 +62,7 @@ export function StudioFullEditor({
   recordedSpeechAllowed = false,
   professional,
   taskSession,
+  pensaIdea,
   pintaLibrary,
   moldaLibrary,
   teamLibrary,
@@ -91,6 +93,8 @@ export function StudioFullEditor({
   recordedSpeechAllowed?: boolean
   professional: boolean
   taskSession: StudioTaskSession | undefined
+  /** A faixa "Minha ideia" do Pensa Faísca (o projeto aberto por "Fazer no Estúdio"). */
+  pensaIdea?: StudioPensaIdea
   pintaLibrary: StudioPintaLibraryAdapter | undefined
   moldaLibrary: StudioMoldaLibraryAdapter | undefined
   /**
@@ -361,6 +365,7 @@ export function StudioFullEditor({
             multiplayerOnline={multiplayerOnline}
             recordedSpeechAllowed={recordedSpeechAllowed}
             taskSession={taskSession}
+            {...(pensaIdea ? { pensaIdea } : {})}
           />
         )}
       </div>

@@ -57,7 +57,10 @@ export function KidsHandoffButton({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const label = childName ? `Abrir o Kids de ${childName}` : 'Ir para a área da criança'
-  const buttonClass = cn(className ?? 'sz-btn-outline min-h-11 gap-2 px-5 text-sm')
+  const buttonClass = cn(
+    className ?? 'sz-btn-outline min-h-11 gap-2 px-5 text-sm',
+    'min-w-0 max-w-full whitespace-normal py-2 [overflow-wrap:anywhere]',
+  )
   if (disabled)
     return (
       <span aria-disabled="true" className={cn(buttonClass, 'opacity-60')}>

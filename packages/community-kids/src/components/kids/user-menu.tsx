@@ -29,8 +29,7 @@ const AVATAR_SOBRE_O_ESCURO = '[&>span]:bg-primary [&>span]:text-primary-foregro
  * e-mail dos pais — decisão 06/2026), itens Trocar de perfil, Meu perfil, Área dos pais e
  * Sair (o "Mudar tema" saiu em 17/09/2026: a cor é escolhida no perfil, num lugar só).
  * "Área dos pais" abre o Sistema Zero Família numa aba nova (07/12/2026): a criança continua no
- * Kids, e o Família pede o login do responsável (outra sessão, outro app). "Sair" pede confirmação porque encerra o acesso
- * deste perfil neste navegador (outro código para voltar). SEM
+ * Kids, e o Família pede o login do responsável (outra sessão, outro app). "Sair" mantém o navegador autorizado. SEM
  * "Compras" (decisão da v1 kids: a compra é do RESPONSÁVEL — histórico financeiro
  * não aparece na área da criança). Dropdown custom.
  *
@@ -239,7 +238,8 @@ export function UserMenu({
             type="button"
             onClick={() => {
               setOpen(false)
-              setConfirmLogout(true)
+              if (user.act) setConfirmLogout(true)
+              else void leave('/login')
             }}
             disabled={busy}
             className={`${itemClass} disabled:opacity-50`}
@@ -247,6 +247,19 @@ export function UserMenu({
             <LogOut className="size-4" />
             Sair
           </button>
+          {!user.act ? (
+            <button
+              type="button"
+              disabled={busy}
+              className={`${itemClass} text-muted-foreground disabled:opacity-50`}
+              onClick={() => {
+                setOpen(false)
+                setConfirmLogout(true)
+              }}
+            >
+              Esquecer este aparelho
+            </button>
+          ) : null}
         </div>
       ) : null}
       {/* ⚠️ No `<body>`, por portal (10/10/2026): montado aqui dentro, o diálogo herdava o
@@ -259,7 +272,7 @@ export function UserMenu({
               onClose={() => {
                 if (!busy) setConfirmLogout(false)
               }}
-              title={user.act ? 'Encerrar sessão de suporte?' : 'Sair deste aparelho?'}
+              title={user.act ? 'Encerrar sessão de suporte?' : 'Esquecer este aparelho?'}
               footer={
                 // Pílulas de 44px: a criança decide aqui se sai deste aparelho.
                 <div className="flex flex-wrap justify-end gap-2 [&_button]:min-h-11 [&_button]:rounded-full [&_button]:px-4">
@@ -271,7 +284,7 @@ export function UserMenu({
                     Continuar aqui
                   </Button>
                   <Button disabled={busy} onClick={() => void leave('/login', true)}>
-                    {user.act ? 'Encerrar suporte' : 'Sair deste aparelho'}
+                    {user.act ? 'Encerrar suporte' : 'Esquecer este aparelho'}
                   </Button>
                 </div>
               }
@@ -279,7 +292,7 @@ export function UserMenu({
               <p>
                 {user.act
                   ? 'Os acessos da família neste aparelho continuam como estavam.'
-                  : 'Para entrar de novo com seu perfil, você vai precisar de outro código do responsável. Seu progresso fica guardado.'}
+                  : 'Só seu perfil perde o acesso neste navegador. Para voltar, peça outro código ao responsável. Seu progresso fica guardado.'}
               </p>
             </Dialog>,
             document.body,

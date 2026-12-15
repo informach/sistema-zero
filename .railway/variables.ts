@@ -707,7 +707,8 @@ const extra: Record<string, Record<string, string[]>> = {
       // Só quando o Multiplayer abrir para as famílias (depois dos convites da 5.3).
       'MULTIPLAYER_FAMILY_CONTROLS',
     ],
-    funnel: [],
+    // O checkout de homologação usa a chave também no Funnel. O valor fica no Railway.
+    funnel: ['FAMILY_COMMERCE_ENABLED'],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
     members: [
       'CENARIOS_MODO',

@@ -170,3 +170,18 @@ describe('buildScrollKeyGuardRuntime', () => {
     expect(vivas).toBe(1)
   })
 })
+
+describe('buildScrollKeyGuardRuntime: alvo que lança ao ser lido', () => {
+  it('não quebra o ouvinte quando ler o alvo lança (Firefox, evento de uma extensão)', () => {
+    const { listeners } = load()
+    const event = new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true })
+    Object.defineProperty(event, 'target', {
+      get() {
+        throw new Error('Permission denied to access property "target"')
+      },
+    })
+    expect(() => {
+      for (const { fn } of listeners) fn(event)
+    }).not.toThrow()
+  })
+})

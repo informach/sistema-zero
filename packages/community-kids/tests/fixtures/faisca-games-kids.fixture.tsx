@@ -1,0 +1,305 @@
+import { afterEach, expect, mock, test } from 'bun:test'
+import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
+import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
+import { ACTIVITY_INTERACTION_VERSION } from '@sistemazero/core/activity-interactions'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import type { ReactNode } from 'react'
+import { PLAYER_IDS, playerView } from './activity-player-view'
+
+// Os jogos da Faísca no Kids: a abertura da atividade e a trilha da biblioteca, com HTTP de mentira.
+const pushes: string[] = []
+mock.module('next/navigation', () => ({
+  useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
+}))
+mock.module('next/link', () => ({
+  default: ({
+    href,
+    children,
+    prefetch: _prefetch,
+    ...rest
+  }: {
+    href: string
+    children: ReactNode
+    prefetch?: boolean
+  }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}))
+mock.module('@/components/kids/mascot', () => ({ KidsMascot: () => null }))
+const { ActivitySheet } = await import(
+  '../../src/app/(app)/bibliotecas/atividade/[activityId]/activity-sheet'
+)
+const { LibraryActivities } = await import(
+  '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
+)
+const originalFetch = globalThis.fetch
+function network(read: (url: string, init?: RequestInit) => Response | Promise<Response>) {
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => read(String(input), init),
+    { preconnect: originalFetch.preconnect },
+  )
+}
+afterEach(() => {
+  cleanup()
+  globalThis.fetch = originalFetch
+  pushes.length = 0
+})
+
+const props = {
+  subjectKey: 'child',
+  activityId: PLAYER_IDS.activity,
+  revisionId: PLAYER_IDS.revision,
+  libraryId: PLAYER_IDS.library,
+}
+const pistas = FAISCA_BASICO_ACTIVITIES[9]
+function gameSheet(
+  game: (typeof FAISCA_BASICO_ACTIVITIES)[number] | undefined = pistas,
+  instructions = 'Ajude o Zappy a achar o monstrinho escondido.',
+) {
+  const base = playerView().content
+  return {
+    ...props,
+    libraryAccess: {
+      libraryId: PLAYER_IDS.library,
+      title: 'Matemática · Faísca · Básico',
+      description: '',
+      libraryLicenseId: PLAYER_IDS.license,
+    },
+    withdrawn: false,
+    variants: [{ id: PLAYER_IDS.variant, title: 'Jogar' }],
+    content: {
+      ...base,
+      title: game?.title,
+      startingInstructions: instructions,
+      steps: game?.rounds.map((round, index) => ({
+        id: `9a000000-0000-4000-8000-00000000000${index + 1}`,
+        title: `Rodada ${index + 1}`,
+        learnerDocument: base.steps[0]?.learnerDocument,
+        workspace: {
+          kind: 'interactive',
+          interaction: {
+            version: ACTIVITY_INTERACTION_VERSION,
+            kind: 'faisca_game',
+            prompt: round.prompt,
+            hints: round.hints,
+            config: round.config,
+          },
+        },
+        criterionIds: [],
+        assets: [],
+      })),
+    },
+  }
+}
+
+test('a atividade de jogo abre com a brincadeira, as 3 rodadas, o Vamos! e a gaveta do adulto', async () => {
+  const posts: unknown[] = []
+  network((url, init) => {
+    if (init?.method === 'POST') {
+      posts.push(JSON.parse(String(init.body)))
+      return Response.json({ attempt: { id: PLAYER_IDS.attempt } })
+    }
+    if (url.includes('/tentativas?')) return Response.json([])
+    return Response.json(gameSheet())
+  })
+  render(<ActivitySheet {...props} />)
+  const vamos = await screen.findByRole('button', { name: 'Vamos!' })
+  expect(screen.getByRole('heading', { name: 'Quem é o monstrinho?' })).toBeTruthy()
+  const rodadas = screen.getByRole('list', { name: '3 rodadas' })
+  expect(within(rodadas).getAllByRole('listitem')).toHaveLength(3)
+  expect(screen.queryByRole('button', { name: 'Começar' })).toBeNull()
+  // A gaveta do adulto fala de raciocínio; o objetivo olímpico fica só com a equipe.
+  // A tela de jogo: a parada da trilha na barra e o próprio jogo parado no lugar do ícone.
+  expect(screen.getByText('Ilha 3 · Tempo, pistas e descobertas')).toBeTruthy()
+  expect(screen.getByRole('figure', { name: 'Assim é o jogo' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Voltar ao mapa da trilha' })).toBeTruthy()
+  expect(screen.queryByText('Bibliotecas')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Para o adulto' }))
+  const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
+  expect(adulto.textContent).toContain('Eliminar o que não serve')
+  expect(adulto.textContent).toContain('Ainda não começou: 0 de 3 rodadas')
+  fireEvent.click(within(adulto).getByRole('button', { name: 'Fechar' }))
+  expect(document.body.textContent?.toLowerCase()).not.toContain('olimp')
+  // Nada da solução chega à abertura.
+  expect(JSON.stringify(gameSheet())).not.toContain('"solution"')
+  fireEvent.click(vamos)
+  await waitFor(() => expect(pushes).toEqual([`/bibliotecas/tentativa/${PLAYER_IDS.attempt}`]))
+  expect(posts[0]).toMatchObject({ revisionId: PLAYER_IDS.revision, variantId: PLAYER_IDS.variant })
+})
+
+test('com o jogo começado, a abertura oferece continuar', async () => {
+  network((url) =>
+    url.includes('/tentativas?')
+      ? Response.json([
+          {
+            attemptId: PLAYER_IDS.attempt,
+            activityId: PLAYER_IDS.activity,
+            libraryId: PLAYER_IDS.library,
+            activityTitle: 'Quem é o monstrinho?',
+            state: 'in_progress',
+            sharedSessionId: null,
+            updatedAt: '2026-12-15T00:00:00Z',
+          },
+        ])
+      : Response.json(gameSheet()),
+  )
+  render(<ActivitySheet {...props} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Continuar o jogo' }))
+  expect(pushes).toEqual([`/bibliotecas/tentativa/${PLAYER_IDS.attempt}`])
+})
+
+const id = (n: number) => `9b000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+const item = (n: number, title: string) => ({
+  activityId: id(n),
+  revisionId: PLAYER_IDS.revision,
+  number: n,
+  title,
+  publishedAt: '2026-12-15T00:00:00.000Z',
+  variants: [{ id: PLAYER_IDS.variant, title: 'Jogar' }],
+  levels: null,
+})
+const attempt = (n: number, state: string) => ({
+  attemptId: id(100 + n),
+  activityId: id(n),
+  libraryId: PLAYER_IDS.library,
+  activityTitle: 'x',
+  state,
+  sharedSessionId: null,
+  updatedAt: '2026-12-15T00:00:00Z',
+})
+
+test('a biblioteca dos jogos vira a trilha: 3 ilhas, feitas, a de agora e a começada', async () => {
+  // O acervo chega fora de ordem: a trilha segue a ordem das paradas.
+  const items = [...FAISCA_BASICO_ACTIVITIES]
+    .reverse()
+    .map((activity) => item(activity.number, activity.title))
+  network((url) => {
+    if (url.startsWith('/api/bibliotecas/tentativas'))
+      return Response.json([attempt(1, 'completed'), attempt(2, 'completed'), attempt(5, 'paused')])
+    return Response.json({ items, hasMore: false, nextCursor: null })
+  })
+  render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
+  const ilha1 = await screen.findByRole('region', { name: 'Ilha 1: Contar e perceber padrões' })
+  expect(screen.getByRole('region', { name: 'Ilha 2: Formas, caminhos e medidas' })).toBeTruthy()
+  expect(screen.getByRole('region', { name: 'Ilha 3: Tempo, pistas e descobertas' })).toBeTruthy()
+  await screen.findByText('2 de 13 feitas')
+  const links = within(ilha1).getAllByRole('link')
+  expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
+    'Parada 1: Cada passarinho no seu ninho, feita',
+    'Parada 2: O barquinho dos sapos, feita',
+    'Parada 3: A balança das maçãs, a próxima',
+    'Parada 4: O colar que se repete, para jogar',
+  ])
+  expect(
+    screen.getByRole('link', { name: 'Parada 5: Gira e encaixa, começada' }).getAttribute('href'),
+  ).toBe(
+    `/bibliotecas/atividade/${id(5)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}`,
+  )
+})
+
+test('uma atividade fora da trilha devolve a lista comum', async () => {
+  network((url) =>
+    url.startsWith('/api/bibliotecas/tentativas')
+      ? Response.json([])
+      : Response.json({
+          items: [item(1, 'Cada passarinho no seu ninho'), item(30, 'Outra atividade')],
+          hasMore: false,
+          nextCursor: null,
+        }),
+  )
+  render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
+  await screen.findByText('Outra atividade')
+  expect(screen.queryByRole('region', { name: /^Ilha/ })).toBeNull()
+  expect(screen.getAllByText('Ver a atividade')).toHaveLength(2)
+})
+
+test('Aprender abre a mesma trilha de 13 jogos com progresso, revisão e volta à origem', async () => {
+  const { LibraryStep } = await import('../../src/components/kids/band-tracks/library-step')
+  const activities = [...FAISCA_BASICO_ACTIVITIES].reverse().map((a) => ({
+    id: id(a.number),
+    title: a.title,
+    revisionId: PLAYER_IDS.revision,
+    done: a.number === 1,
+  }))
+  const trackId = id(61)
+  render(
+    <LibraryStep
+      trackId={trackId}
+      trackName="Matemática"
+      look="faixa"
+      item={{
+        kind: 'library',
+        id: PLAYER_IDS.library,
+        slug: null,
+        title: 'Matemática · Faísca · Básico',
+        subtitle: null,
+        coverImageUrl: null,
+        ageBand: 'faisca',
+        done: false,
+        lessons: null,
+        activity: null,
+        library: { libraryId: PLAYER_IDS.library, activities, done: 1, total: 13 },
+      }}
+    />,
+  )
+  expect(screen.getAllByRole('region', { name: /^Ilha/ })).toHaveLength(3)
+  expect(screen.getAllByRole('link', { name: /^Parada/ })).toHaveLength(13)
+  expect(screen.getByText('1 de 13 feitas')).toBeTruthy()
+  const next = screen.getByRole('link', { name: 'Parada 2: O barquinho dos sapos, a próxima' })
+  expect(next.getAttribute('href')).toBe(
+    `/bibliotecas/atividade/${id(2)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}&de=trilha-${trackId}`,
+  )
+})
+
+test('o Intermediário abre com o que a parada treina, o cartão A–E e o jogo do Básico para rever', async () => {
+  const onibus = FAISCA_INTERMEDIARIO_ACTIVITIES[1] as never
+  network((url) =>
+    url.includes('/tentativas?')
+      ? Response.json([])
+      : Response.json(gameSheet(onibus, 'Quantas pessoas ficam no ônibus?')),
+  )
+  render(<ActivitySheet {...props} />)
+  await screen.findByRole('button', { name: 'Vamos!' })
+  expect(screen.getByText('Cartão A–E')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Para o adulto' }))
+  const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
+  expect(adulto.textContent).toContain('Entra, sai e volta o filme')
+  expect(adulto.textContent).toContain('cartão de desafio')
+  expect(adulto.textContent).toContain('“O barquinho dos sapos”')
+  expect(JSON.stringify(gameSheet(onibus))).not.toContain('"solution"')
+  expect(JSON.stringify(gameSheet(onibus))).not.toContain('reasons')
+})
+
+test('a biblioteca do Intermediário vira a trilha de 3 ilhas (azul, verde, roxa) e 13 paradas', async () => {
+  const items = [...FAISCA_INTERMEDIARIO_ACTIVITIES]
+    .reverse()
+    .map((activity) => item(activity.number, activity.title))
+  network((url) =>
+    url.startsWith('/api/bibliotecas/tentativas')
+      ? Response.json([attempt(1, 'completed')])
+      : Response.json({ items, hasMore: false, nextCursor: null }),
+  )
+  render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
+  const ilha1 = await screen.findByRole('region', { name: 'Ilha 1: Contar e combinar' })
+  expect(screen.getByRole('region', { name: 'Ilha 2: Formas, caminhos e medidas' })).toBeTruthy()
+  expect(screen.getByRole('region', { name: 'Ilha 3: Tempo, pistas e escolhas' })).toBeTruthy()
+  // As cores do mapa aprovado: Ilha 1 azul, Ilha 2 verde, Ilha 3 roxa; a parada 13 em azul-marinho.
+  expect(ilha1.getAttribute('style')).toContain('#1b5cf3')
+  expect(
+    screen
+      .getByRole('region', { name: 'Ilha 2: Formas, caminhos e medidas' })
+      .getAttribute('style'),
+  ).toContain('#0d874b')
+  expect(
+    screen.getByRole('region', { name: 'Ilha 3: Tempo, pistas e escolhas' }).getAttribute('style'),
+  ).toContain('#6d3bf5')
+  const cubao = screen.getByRole('link', { name: /^Parada 13:/ }).closest('li')
+  expect(cubao?.getAttribute('style')).toContain('#0f1a33')
+  expect(screen.getAllByRole('link', { name: /^Parada/ })).toHaveLength(13)
+  await screen.findByText('1 de 13 feitas')
+  expect(
+    screen.getByRole('link', { name: 'Parada 2: O ônibus da Debinha, a próxima' }),
+  ).toBeTruthy()
+})

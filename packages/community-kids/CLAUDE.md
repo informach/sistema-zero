@@ -1,5 +1,55 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Início da Faísca redesenhado (canvas de 15/12/2026, opção A "Novidade")
+
+- Canvas "Início da Faísca: estudo e proposta" (artifact 1Jamwjf1BodnZNW3cEGErw). Ordem:
+  cabeçalho (Ouvir de 56 px) → herói → as três portas → **Novidade** (um curso novo por vez, só
+  fora da primeira visita) → Suas criações → a faixa menta da família. A Faísca NÃO mostra mais
+  `UltimosLancamentos` nem a banda separada do aviso: `app/(app)/page.tsx` passa `novidade` e
+  `avisoFamilia` ao `FaiscaHome` e usa `KidsBand larga` (85rem).
+- **Herói** (`Retomar`): no computador, o Zappy com o balão e o Ouvir redondo dentro da coluna de
+  texto (46fr/54fr), o título, o botão amarelo grande (`FaiscaBotao amarelo grande`) e as
+  estrelas "para ganhar" embaixo; no tablet e no celular, uma pílula do Zappy sobre a arte e o
+  botão da largura toda no celular. Curso com as 3 estrelas: o botão diz "Rever".
+- **Portas** (`faisca-porta.tsx`): segurar 550 ms diz o nome pela voz do aparelho (e o toque que
+  vem depois não navega); o alto-falante ao lado do título só no `xl`.
+- **Suas criações**: miniatura 4:3 com a pílula colorida da ferramenta e o nome numa linha com o
+  Ouvir redondo (`textoLivre`: o nome é da criança). Sem criações, um cartão "Faça sua primeira
+  criação" leva ao Criar.
+- **Novidade**: o cartão inteiro é o link (`after:inset-0`), o Ouvir fica por cima (`z-10`) e o
+  "Ver" é desenho (`aria-hidden`).
+- **Família**: `FamilyWatchNotice variante="faisca"` é a faixa menta com o coração e o Ouvir; a
+  frase mantém "quanto tempo você usa" (ECA).
+- Testes: `tests/faisca-home.test.tsx` (ordem, primeira vez sem novidade, prateleira vazia,
+  Rever); fotos: `node tests/faisca-visual-browser.mjs inicio-retomar inicio-primeira-vez inicio-rever`.
+
+## Pensa Faísca: "Fazer no Estúdio" (15/12/2026)
+
+- `/pensa` passa `studioIdeas` ao `PensaClient` só quando a criança tem a ferramenta `studio`, o
+  Estúdio Completo comprado (`checkCreativeToolsAccessReadonly`, `estudio-completo`) e o
+  `studioGate` aberto com a Cena Viva no jeito da Faísca (`tier.cenaViva === 'faisca'`). Qualquer
+  leitura que falha esconde o botão (`pensaStudioIdeasAvailable`, no fim da página).
+- `/estudio?projeto=ideia-…&ideia=<quadro>` passa `ideaBoardId` ao `StudioFullClient` (a faixa
+  "Minha ideia"; CLAUDE.md do member-shell e do studio).
+- "Meus desenhos" (15/12/2026): `/pensa` passa `pintaDrawings` só fora do suporte só leitura, na
+  faixa Faísca, com a ferramenta `pinta` e o Pinta liberado na conta (`checkPintaAccessReadonly`,
+  `access.pinta === true`); qualquer falha esconde a seção (`pensaPintaDrawingsAccess`, no fim da
+  página).
+- Teste: os blocos "Fazer no Estúdio" e "Meus desenhos" de `tests/fixtures/pensa-page-support.tsx`.
+
+## Início: Últimos lançamentos (14/12/2026)
+
+- No lugar do `<details>` "Outros cursos disponíveis", todas as faixas mostram "Últimos
+  lançamentos": os 3 cursos publicados mais recentes da faixa do aluno, com "Ver todos" para
+  `/trilhas` (`components/kids/home/ultimos-lancamentos.tsx`, regra pura em
+  `lib/ultimos-lancamentos.ts`). Filtro: `allAges` ou a `ageBand` do curso igual à faixa; sem
+  acesso fica de fora; ordem pelo `publishedAt` (sem data, no fim); o curso do destaque
+  "Continuar" não se repete. Botão "Começar agora", "Continuar" ou "Revisar curso".
+- A data é a primeira ida ao ar (`courses.published_at`, migration 0332 do members; os antigos
+  receberam o `created_at`). `MyCourseView.publishedAt`/`ageBand`/`allAges` são opcionais: um
+  members antigo deixa a lista na ordem de chegada.
+- Teste: `tests/ultimos-lancamentos.test.tsx`.
+
 ## Visual por faixa: Faísca e Explorador (11/12/2026)
 
 - Quem decide é `src/lib/band-visual.ts` (`bandVisual(band) → 'faisca' | 'explorador' | null`); nas
@@ -118,7 +168,8 @@ da aula (`lessonDraftCloudForSource`). Em `legacy`, a nuvem V1 de sempre. Prova 
 - **Continuar do Início:** `lib/course-state.ts` (`pickContinueCourse(courses, tracks)`): o primeiro
   curso não feito da trilha principal da faixa (`mainTrack`) que a criança tem; sem trilha, o
   primeiro curso em andamento, senão o primeiro a começar. `courseState`/`COURSE_STATE_RANK`
-  ordenam os "Outros cursos". Saiu o `courseJourneyState`/`nextJourneyCourse` do core.
+  continuam no `lib/course-state.ts`; os "Outros cursos" saíram do Início em 14/12/2026 (seção
+  "Início: Últimos lançamentos"). Saiu o `courseJourneyState`/`nextJourneyCourse` do core.
 - **Publicação pendente:** `lib/course-badge.ts` virou `coursePublicationPending` (concluído, sem
   publicação e com `showcaseLessonId`), igual para todos os cursos: a seção `#publicar` do detalhe
   e a comemoração da última aula usam a mesma régua. O cartão da home e o herói não têm mais o

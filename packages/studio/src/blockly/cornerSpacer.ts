@@ -10,11 +10,14 @@ import { BLOCKS_FROM_TOP_PADDING } from './offscreenThreshold'
  * onde o Blockly os põe. Só os editores do Estúdio marcam: outro editor de blocos dentro do tema
  * (o do Arquipélago) não é afetado.
  */
-export function installCornerSpacer(workspace: Blockly.WorkspaceSvg): void {
+export function installCornerSpacer(
+  workspace: Blockly.WorkspaceSvg,
+  options?: { dock?: { withoutReset: boolean } },
+): void {
   const injection = workspace.getInjectionDiv()
   injection.setAttribute('data-sz-controls', 'pending')
   void import('./workspaceControls').then(
-    (controls) => controls.installWorkspaceControls(workspace),
+    (controls) => controls.installWorkspaceControls(workspace, undefined, options),
     () => injection.setAttribute('data-sz-controls', 'ready'),
   )
 }
