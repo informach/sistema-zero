@@ -15,6 +15,13 @@ import * as Blockly from 'blockly/core'
 export const SNAP_BOUNCE_CLASS = 'sz-encaixe'
 export const SNAP_BOUNCE_MS = 360
 export const TRASH_NEAR_CLASS = 'sz-lixeira-perto'
+/**
+ * Na injeção do editor, com um bloco sobre a lixeira. O Blockly 12 arrasta o bloco numa camada
+ * própria POR CIMA do workspace (`svg.blocklyBlockDragSurface`, z-index 80), então a lixeira, no
+ * SVG de baixo, nunca fica à frente dele: o CSS deixa a camada translúcida e a lixeira acesa
+ * aparece através do bloco.
+ */
+export const OVER_TRASH_CLASS = 'sz-sobre-lixeira'
 
 export interface SnapFeedbackOptions {
   isMuted: () => boolean
@@ -97,7 +104,11 @@ export function attachSnapFeedback(
   const trashGroup = workspace.getParentSvg().querySelector<SVGGElement>('.blocklyTrash')
   const restore: (() => void)[] = []
   if (trash && trashGroup) {
-    const near = (on: boolean) => trashGroup.classList.toggle(TRASH_NEAR_CLASS, on)
+    const injection = workspace.getInjectionDiv?.() ?? null
+    const near = (on: boolean) => {
+      trashGroup.classList.toggle(TRASH_NEAR_CLASS, on)
+      injection?.classList.toggle(OVER_TRASH_CLASS, on)
+    }
     for (const [hook, on] of [
       ['onDragEnter', true],
       ['onDragExit', false],
