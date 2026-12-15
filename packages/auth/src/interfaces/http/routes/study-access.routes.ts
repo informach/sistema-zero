@@ -8,7 +8,14 @@ import { extractBearer, resolveClientIp } from '../auth'
 
 const id = t.String({ format: 'uuid' })
 const deviceToken = t.String({ minLength: 43, maxLength: 43, pattern: '^[A-Za-z0-9_-]{43}$' })
-const durationDays = t.Union([t.Literal(0), t.Literal(7), t.Literal(30), t.Literal(90)])
+const durationDays = t.Union([
+  t.Literal(0),
+  t.Literal(7),
+  t.Literal(30),
+  t.Literal(90),
+  t.Literal(365),
+])
+const pin = t.String({ pattern: '^([0-9]{4}|[0-9]{6})$', maxLength: 6 })
 
 export function studyAccessRoutes(deps: {
   service: StudyAccessService
@@ -80,6 +87,16 @@ export function studyAccessRoutes(deps: {
           }),
         },
       )
+      .post(
+        '/pin',
+        async ({ body, headers }) =>
+          deps.service.setPin(
+            await guardianClaims(headers.authorization),
+            body.profileId,
+            body.pin,
+          ),
+        { body: t.Object({ profileId: id, pin: t.Union([pin, t.Null()]) }) },
+      )
       .post('/device', ({ body }) => deps.service.recognize(body.deviceToken), {
         body: t.Object({ deviceToken }),
       })
@@ -114,7 +131,7 @@ export function studyAccessRoutes(deps: {
               deps.trustedProxyHops,
             ),
           }),
-        { body: t.Object({ deviceToken, profileId: id }) },
+        { body: t.Object({ deviceToken, profileId: id, pin: t.Optional(pin) }) },
       )
       .post(
         '/suspend',

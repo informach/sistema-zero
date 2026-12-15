@@ -22,6 +22,7 @@ import {
   StudyAuthorityUnavailableError,
 } from '../../domain/study-access/errors'
 import {
+  CONTINUOUS_STUDY_DAYS,
   createStudyCode,
   isRecentParentAuth,
   normalizeStudyCode,
@@ -50,14 +51,26 @@ export class StudyAccessService {
     const device = deviceToken
       ? await this.repository.getDevice(deviceHash(deviceToken), new Date())
       : null
-    const grants = await this.repository.listProfileGrants(scope.profile.id)
+    const [grants, pinRequired] = await Promise.all([
+      this.repository.listProfileGrants(scope.profile.id),
+      this.repository.hasPin(scope.profile.id),
+    ])
     assertCurrent(scope.validUntil)
     return {
+      pinRequired,
       grants: grants.map((grant) => ({
         ...grantView(grant),
         isCurrentDevice: grant.deviceId === device?.id,
       })),
     }
+  }
+
+  async setPin(claims: AccessTokenClaims, profileId: string, pin: string | null) {
+    if (pin !== null && !/^(?:[0-9]{4}|[0-9]{6})$/.test(pin))
+      throw new ValidationError('Use 4 ou 6 números.')
+    const scope = await this.requireProfile(claims, profileId)
+    await this.repository.setPinAsParent(scope.authority, pin)
+    return { ok: true }
   }
 
   async create(
@@ -84,6 +97,7 @@ export class StudyAccessService {
         profileId: scope.profile.id,
         deviceHash: deviceHash(input.deviceToken ?? ''),
         label,
+        continuous: input.durationDays === CONTINUOUS_STUDY_DAYS,
         expiresAt,
         now,
       })
@@ -155,6 +169,7 @@ export class StudyAccessService {
   async enter(input: {
     deviceToken: string
     profileId: string
+    pin?: string
     userAgent?: string | null
     ip?: string | null
   }) {
@@ -165,6 +180,7 @@ export class StudyAccessService {
       input.profileId,
       sessionId,
       now,
+      input.pin,
     )
     if (!grant) throw new StudyAccessRequiredError()
     const [account, profile] = await Promise.all([
@@ -225,6 +241,7 @@ export class StudyAccessService {
     if (input.action === 'renew')
       changed = await this.repository.updateAsParent(scope.authority, grantId, {
         action: 'renew',
+        continuous: input.durationDays === CONTINUOUS_STUDY_DAYS,
         expiresAt: studyAccessExpiresAt(input.durationDays ?? -1, now),
       })
     if (input.action === 'revoke')
@@ -302,6 +319,7 @@ function grantView(grant: StudyGrant) {
     id: grant.id,
     profileId: grant.profileId,
     label: grant.label,
+    continuous: grant.continuous ?? false,
     expiresAt: grant.expiresAt.toISOString(),
     revokedAt: grant.revokedAt?.toISOString() ?? null,
     lastUsedAt: grant.lastUsedAt?.toISOString() ?? null,

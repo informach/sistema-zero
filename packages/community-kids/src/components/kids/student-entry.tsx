@@ -67,6 +67,8 @@ export function StudentEntry({
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
   const [entering, setEntering] = useState<string | null>(null)
+  const [pinTarget, setPinTarget] = useState<{ id: string; name?: string } | null>(null)
+  const [pin, setPin] = useState('')
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
   const [codeError, setCodeError] = useState('')
@@ -116,16 +118,36 @@ export function StudentEntry({
       openCode(profile, profile.id)
       return
     }
+    if (profile.pinRequired) {
+      setPinTarget(profile)
+      return
+    }
+    await enter(profile)
+  }
+  async function enter(profile: { id: string; name?: string }, value?: string) {
+    if (busy && pinTarget) return
+    setError('')
     setBusy(true)
     setEntering(profile.id)
     try {
-      await enterStudyProfile(profile.id, destination)
+      await enterStudyProfile(profile.id, destination, value)
     } catch (err) {
       setBusy(false)
       setEntering(null)
+      setPin('')
+      if (
+        err instanceof StudyRequestError &&
+        (err.code === 'STUDY_PIN_REQUIRED' || err.code === 'STUDY_PIN_INVALID')
+      ) {
+        setPinTarget(profile)
+        if (err.code === 'STUDY_PIN_INVALID') setError(studyErrorMessage(err))
+        return
+      }
       // O prazo acabou entre abrir a página e escolher: o caminho é o código deste perfil.
       if (err instanceof StudyRequestError && err.code === 'STUDY_ACCESS_REQUIRED') {
-        openCode({ ...profile, available: false }, profile.id)
+        setPinTarget(null)
+        const known = profiles.find((p) => p.id === profile.id)
+        openCode(known ? { ...known, available: false } : null, profile.id)
         return
       }
       setError(studyErrorMessage(err))
@@ -141,13 +163,59 @@ export function StudentEntry({
         code,
         expectedProfileId: selected?.id,
       })
-      await enterStudyProfile(result.profileId, destination)
+      setCode('')
+      await enter(profiles.find((p) => p.id === result.profileId) ?? { id: result.profileId })
     } catch (err) {
       if (isCodeProblem(err)) setCodeError(studyErrorMessage(err))
       else setError(studyErrorMessage(err))
       setBusy(false)
     }
   }
+  if (pinTarget)
+    return (
+      <section className={`${AUTH_CARD} w-full p-6 sm:p-8`} aria-labelledby="pin-title">
+        <h1 id="pin-title" className="sz-display text-3xl">
+          {pinTarget.name ? `Olá, ${pinTarget.name}!` : 'Quase lá!'}
+        </h1>
+        <form
+          className="mt-5 grid gap-4"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (!busy && (pin.length === 4 || pin.length === 6)) void enter(pinTarget, pin)
+          }}
+        >
+          <Field label="PIN do perfil" htmlFor="study-pin">
+            <Input
+              id="study-pin"
+              type="password"
+              autoComplete="off"
+              inputMode="numeric"
+              required
+              maxLength={6}
+              value={pin}
+              onChange={(e) => setPin(e.target.value.replace(/[^0-9]/g, ''))}
+              disabled={busy}
+              aria-describedby="pin-help"
+            />
+          </Field>
+          <p id="pin-help" className="text-sm">
+            São 4 ou 6 números. Esqueceu? Peça ao responsável para trocar seu PIN no Família.
+          </p>
+          {error ? <p role="alert">{error}</p> : null}
+          <Button disabled={busy || !(pin.length === 4 || pin.length === 6)} type="submit">
+            {busy ? 'Entrando…' : 'Entrar'}
+          </Button>
+          <button
+            className={FOOT_LINK}
+            type="button"
+            disabled={busy}
+            onClick={() => window.location.replace('/login/aluno')}
+          >
+            Voltar aos perfis
+          </button>
+        </form>
+      </section>
+    )
   return (
     <section className={`${AUTH_CARD} w-full p-6 sm:p-8`} aria-labelledby="student-entry-title">
       {/* Na escolha de perfil tudo fica no eixo do meio (o cartão de um perfil só nasce

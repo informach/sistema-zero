@@ -14,6 +14,14 @@ export class StudyAuthorityUnavailableError extends DomainError {
   }
 }
 
+export class StudyPinError extends DomainError {
+  readonly code: 'STUDY_PIN_REQUIRED' | 'STUDY_PIN_INVALID'
+  constructor(missing: boolean) {
+    super(missing ? 'Digite o PIN do seu perfil.' : 'PIN incorreto. Confira os números.')
+    this.code = missing ? 'STUDY_PIN_REQUIRED' : 'STUDY_PIN_INVALID'
+  }
+}
+
 export class StudyAccessRequiredError extends DomainError {
   readonly code = 'STUDY_ACCESS_REQUIRED'
   constructor() {

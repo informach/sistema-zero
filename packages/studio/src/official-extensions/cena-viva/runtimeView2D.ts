@@ -95,11 +95,21 @@ export const cenaView2DSource = `
       ctx.lineWidth = chosen && chosen.col === c && chosen.row === r ? 4 : 2;
       ctx.stroke();
     }
-    // A7: arrastando, a casa de destino acende (vermelha se já tem alguém).
+    // A7: arrastando, a casa de onde saiu fica tracejada e a de destino acende em verde
+    // (vermelha se já tem alguém).
     if (P.drag) {
+      var from = P.actors[P.drag.quem];
+      if (from) {
+        box(ctx, LEFT + CELL_W * from.col + 7, TOP + CELL_H * from.row + 7, CELL_W - 14, CELL_H - 14, 14);
+        ctx.setLineDash([10, 8]);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
       var at = viewCellAt(P.drag), dc = Math.max(0, Math.min(COLS - 1, at.col)), dr = Math.max(0, Math.min(ROWS - 1, at.row));
       box(ctx, LEFT + CELL_W * dc + 5, TOP + CELL_H * dr + 5, CELL_W - 10, CELL_H - 10, 16);
-      ctx.fillStyle = occupant(dc, dr, P.actors[P.drag.quem]) ? 'rgba(220,38,38,0.35)' : 'rgba(255,255,255,0.45)';
+      ctx.fillStyle = occupant(dc, dr, from) ? 'rgba(220,38,38,0.35)' : 'rgba(34,197,94,0.45)';
       ctx.fill();
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 5;

@@ -3,6 +3,7 @@ import {
   type GuardianAuthorizationDecision,
   GuardianAuthorizationDecisionSchema,
 } from '@sistemazero/core/family-identity'
+import { TooManyRequestsError } from '@sistemazero/core/http'
 import type { KidsSessionClaim } from '@sistemazero/core/security'
 import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lt, lte, or, sql } from 'drizzle-orm'
 import type {
@@ -18,15 +19,20 @@ import {
   StudyAccessRequiredError,
   StudyAuthorityUnavailableError,
   StudyGrantClosedError,
+  StudyPinError,
 } from '../../../domain/study-access/errors'
 import {
+  CONTINUOUS_STUDY_DAYS,
   isRecentParentAuth,
   PARENT_AUTH_MAX_AGE_SECONDS,
   STUDY_ATTEMPT_LIMIT,
   STUDY_ATTEMPT_WINDOW_MS,
   STUDY_DEVICE_TTL_MS,
+  STUDY_PIN_LIMIT,
+  STUDY_PIN_LOCK_MS,
   studyAccessExpiresAt,
 } from '../../../domain/study-access/policy'
+import { createBunPasswordHasher } from '../../security/bun-password-hasher'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
@@ -43,6 +49,7 @@ import {
   studyDevices,
   studyGrantHistory,
   studyGrants,
+  studyProfilePins,
   users,
 } from './schema'
 import {
@@ -207,6 +214,40 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     } catch (cause) {
       throwStudyDatabaseError(cause)
     }
+  }
+
+  async hasPin(profileId: string) {
+    const [row] = await this.db
+      .select({ profileId: studyProfilePins.profileId })
+      .from(studyProfilePins)
+      .where(eq(studyProfilePins.profileId, profileId))
+      .limit(1)
+    return Boolean(row)
+  }
+
+  async setPinAsParent(authority: GuardianAuthorizationDecision, pin: string | null) {
+    const profileId = authority.profileId
+    const pinHash = pin === null ? null : await createBunPasswordHasher().hash(pin)
+    await this.withParentAuthority(authority, async (tx) => {
+      if (pinHash === null) {
+        await tx.delete(studyProfilePins).where(eq(studyProfilePins.profileId, profileId))
+      } else {
+        await tx
+          .insert(studyProfilePins)
+          .values({ profileId, pinHash })
+          .onConflictDoUpdate({
+            target: studyProfilePins.profileId,
+            set: { pinHash, failures: 0, blockedUntil: null },
+          })
+      }
+      await recordParentStudyAction(
+        tx,
+        authority,
+        pinHash === null ? 'pin_removed' : 'pin_set',
+        profileId,
+        this.clock(),
+      )
+    })
   }
 
   async createAsParent(
@@ -422,6 +463,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
       const grant = await saveGrant(tx, {
         ...code,
         deviceId: device.id,
+        continuous: code.durationDays === CONTINUOUS_STUDY_DAYS,
         expiresAt: studyAccessExpiresAt(code.durationDays, input.now),
         now: input.now,
       })
@@ -481,6 +523,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
               familyId: profiles.familyId,
               hasGuardianHistory: profileHasGuardianHistory(),
             },
+            pinRequired: sql<boolean>`exists(select 1 from ${studyProfilePins} where ${studyProfilePins.profileId} = ${profiles.id})`,
             grant: studyGrants,
           })
           .from(profiles)
@@ -539,11 +582,12 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
         if (device.expiresAt <= completedAt || !visible.some((row) => live(row.grant))) return []
         const latest = visible
           .map((row) => row.grant)
-          .filter((grant): grant is StudyGrant => Boolean(grant?.lastUsedAt))
+          .filter((grant): grant is NonNullable<typeof grant> => Boolean(grant?.lastUsedAt))
           .sort(
             (left, right) => (right.lastUsedAt?.getTime() ?? 0) - (left.lastUsedAt?.getTime() ?? 0),
           )[0]
-        return visible.map(({ profile, grant }) => ({
+        return visible.map(({ profile, grant, pinRequired }) => ({
+          ...(live(grant) && pinRequired ? { pinRequired: true } : {}),
           id: profile.id,
           name: profile.publicNickname ?? 'Criador(a)',
           available: live(grant),
@@ -599,6 +643,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     profileId: string,
     sessionId: string,
     now: Date,
+    pin?: string,
   ): Promise<StudyGrant | null> {
     const [hint] = await this.db
       .select({ accountUserId: studyGrants.accountUserId })
@@ -615,8 +660,14 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
       .orderBy(desc(studyGrants.createdAt))
       .limit(1)
     if (!hint) return null
-    return this.db.transaction(async (tx) => {
+    const result = await this.db.transaction(async (tx) => {
       await lockProfileAccount(tx, hint.accountUserId)
+      // Serializa a instalação do primeiro PIN mesmo quando ainda não existe linha.
+      await tx
+        .select({ id: profiles.id })
+        .from(profiles)
+        .where(eq(profiles.id, profileId))
+        .for('share')
       const [device] = await tx
         .select()
         .from(studyDevices)
@@ -650,14 +701,28 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
         .for('update')
         .limit(1)
       if (!grant) return null
+      const verdict = await verifyStudyPin(tx, profileId, pin, now)
+      if (verdict !== 'ok') return verdict
       if (device.activeSessionId) await revokeFamily(tx, device.activeSessionId, now)
       await tx
         .update(studyDevices)
         .set({ activeSessionId: sessionId, activeGrantId: grant.id })
         .where(eq(studyDevices.id, device.id))
-      await tx.update(studyGrants).set({ lastUsedAt: now }).where(eq(studyGrants.id, grant.id))
-      return { ...grant, lastUsedAt: now }
+      const expiresAt = grant.continuous
+        ? new Date(now.getTime() + STUDY_DEVICE_TTL_MS)
+        : grant.expiresAt
+      if (grant.continuous)
+        await tx.update(studyDevices).set({ expiresAt }).where(eq(studyDevices.id, device.id))
+      await tx
+        .update(studyGrants)
+        .set({ lastUsedAt: now, expiresAt })
+        .where(eq(studyGrants.id, grant.id))
+      return { ...grant, lastUsedAt: now, expiresAt }
     })
+    // A falha precisa ser confirmada antes de responder, inclusive entre aparelhos diferentes.
+    if (result === 'blocked') throw new TooManyRequestsError(STUDY_PIN_LOCK_MS / 1000)
+    if (result === 'invalid' || result === 'missing') throw new StudyPinError(result === 'missing')
+    return result
   }
 
   async suspend(deviceHash: string, now: Date): Promise<void> {
@@ -1042,6 +1107,29 @@ async function prepareDevice(
   return prepared ?? null
 }
 
+async function verifyStudyPin(
+  tx: Transaction,
+  profileId: string,
+  pin: string | undefined,
+  now: Date,
+) {
+  const match = eq(studyProfilePins.profileId, profileId)
+  const [credential] = await tx.select().from(studyProfilePins).where(match).for('update')
+  if (!credential) return 'ok' as const
+  if (credential.blockedUntil && credential.blockedUntil > now) return 'blocked' as const
+  if (!pin) return 'missing' as const
+  if (!(await createBunPasswordHasher().verify(pin, credential.pinHash))) {
+    const failures = (credential.blockedUntil ? 0 : credential.failures) + 1
+    const blockedUntil =
+      failures >= STUDY_PIN_LIMIT ? new Date(now.getTime() + STUDY_PIN_LOCK_MS) : null
+    await tx.update(studyProfilePins).set({ failures, blockedUntil }).where(match)
+    return blockedUntil ? ('blocked' as const) : ('invalid' as const)
+  }
+  if (credential.failures)
+    await tx.update(studyProfilePins).set({ failures: 0, blockedUntil: null }).where(match)
+  return 'ok' as const
+}
+
 async function saveGrant(
   tx: Transaction,
   input: {
@@ -1049,6 +1137,7 @@ async function saveGrant(
     profileId: string
     deviceId: string
     label: string
+    continuous?: boolean
     expiresAt: Date
     now: Date
   },
@@ -1064,7 +1153,11 @@ async function saveGrant(
   if (previous && !previous.revokedAt && previous.accountUserId === input.accountUserId) {
     const [renewed] = await tx
       .update(studyGrants)
-      .set({ label: input.label, expiresAt: input.expiresAt })
+      .set({
+        label: input.label,
+        expiresAt: input.expiresAt,
+        continuous: input.continuous ?? false,
+      })
       .where(eq(studyGrants.id, previous.id))
       .returning()
     if (!renewed) throw new Error('Autorização não foi renovada.')
@@ -1089,6 +1182,7 @@ async function saveGrant(
       profileId: input.profileId,
       deviceId: input.deviceId,
       label: input.label,
+      continuous: input.continuous ?? false,
       expiresAt: input.expiresAt,
       revokedAt: null,
       lastUsedAt: null,
@@ -1182,7 +1276,7 @@ async function updateGrant(
   if (input.action === 'renew') {
     const [changed] = await tx
       .update(studyGrants)
-      .set({ expiresAt: input.expiresAt })
+      .set({ expiresAt: input.expiresAt, continuous: input.continuous ?? false })
       .where(and(filter, isNull(studyGrants.revokedAt)))
       .returning({ deviceId: studyGrants.deviceId })
     if (!changed) return false
@@ -1289,7 +1383,14 @@ function throwStudyDatabaseError(cause: unknown): never {
 async function recordParentStudyAction(
   tx: Transaction,
   authority: GuardianAuthorizationDecision,
-  action: 'code_created' | 'device_authorized' | 'renew' | 'rename' | 'revoke',
+  action:
+    | 'pin_set'
+    | 'pin_removed'
+    | 'code_created'
+    | 'device_authorized'
+    | 'renew'
+    | 'rename'
+    | 'revoke',
   targetId: string,
   now: Date,
 ) {
@@ -1297,7 +1398,10 @@ async function recordParentStudyAction(
     id: randomUUID(),
     actorId: authority.actor.userId,
     action: `auth.study.${action}`,
-    method: action === 'code_created' || action === 'device_authorized' ? 'POST' : 'PATCH',
+    method:
+      action.startsWith('pin_') || action === 'code_created' || action === 'device_authorized'
+        ? 'POST'
+        : 'PATCH',
     path: `/auth/profiles/${authority.profileId}/study-access`,
     targetId,
     status: 200,
@@ -1311,6 +1415,7 @@ function studyGrantProjection(table: typeof studyGrants | typeof studyGrantHisto
     accountUserId: table.accountUserId,
     profileId: table.profileId,
     deviceId: table.deviceId,
+    continuous: table.continuous,
     label: table.label,
     expiresAt: table.expiresAt,
     revokedAt: table.revokedAt,
