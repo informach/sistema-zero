@@ -391,6 +391,33 @@ await runKidsComponentBrowser(
     await page.waitForURL((url) => url.pathname === '/trilhas')
     await page.goBack()
     await page.locator('main[data-ready]').waitFor()
+    await page.goto(`${origin}/perfil?band=faisca`)
+    await page.locator('#platform-preferences').waitFor()
+    await assertFonts()
+    const anterior = page.viewportSize()
+    for (const width of [320, 360, 768, 1024]) {
+      await page.setViewportSize({ ...anterior, width })
+      const linhas = await page.locator('.kids-preferencias .sz-op-linha').evaluateAll((itens) =>
+        itens.map((item) => {
+          const caixa = item.getBoundingClientRect()
+          const trilho = item.querySelector('.sz-int__trilho').getBoundingClientRect()
+          return (
+            caixa.right <= innerWidth &&
+            item.scrollWidth <= item.clientWidth + 1 &&
+            trilho.width > 0 &&
+            trilho.left >= caixa.left &&
+            trilho.right <= caixa.right
+          )
+        }),
+      )
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+        true,
+        `Faísca: perfil e topo com sequência em ${width}px`,
+      )
+      assert.deepEqual(linhas, [true, true], `Faísca: interruptores do perfil em ${width}px`)
+    }
+    await page.setViewportSize(anterior)
     await page.goto(`${origin}/perfil?band=realizador`)
     // O interruptor é a linha inteira (o campo fica escondido para os olhos).
     await page

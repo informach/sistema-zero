@@ -54,7 +54,7 @@ export function PlatformPreferences() {
       {readOnly ? <p>Esta sessão permite apenas consultar as preferências.</p> : null}
       <fieldset disabled={travado} className="flex min-w-0 flex-col gap-4">
         <legend className="sr-only">Apoios e apresentação</legend>
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="kids-preferencias grid grid-cols-1 gap-3 md:grid-cols-2">
           <LinhaInterruptor
             icone={<Maximize2 />}
             cor="#1b5cf3"
