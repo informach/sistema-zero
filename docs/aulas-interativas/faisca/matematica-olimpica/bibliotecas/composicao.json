@@ -59,9 +59,7 @@
         "key": "mo.faisca.jogo.basic.13"
       }
     ],
-    "arquivos": [
-      "matematica-faisca-basico-02.json"
-    ],
+    "arquivos": ["matematica-faisca-basico-02.json"],
     "experienciasNovas": 0,
     "versaoDoConteudo": 2,
     "substitui": {
@@ -130,9 +128,7 @@
         "key": "mo.faisca.jogo.intermediate.13"
       }
     ],
-    "arquivos": [
-      "matematica-faisca-intermediario-02.json"
-    ],
+    "arquivos": ["matematica-faisca-intermediario-02.json"],
     "experienciasNovas": 0,
     "versaoDoConteudo": 2,
     "substitui": {
@@ -217,9 +213,7 @@
         "key": "mo.faisca.oficina-pecas.advanced"
       }
     ],
-    "arquivos": [
-      "matematica-faisca-avancado-01.json"
-    ],
+    "arquivos": ["matematica-faisca-avancado-01.json"],
     "experienciasNovas": 1
   }
 ]
