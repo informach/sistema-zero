@@ -1,6 +1,6 @@
 # @sistemazero/studio
 
-## O palco da Cena Viva arrumado no Estúdio (proposta do canvas da Faísca, L1 a L3, 15/12/2026)
+## O palco da Cena Viva arrumado no Estúdio (proposta do canvas da Faísca, L1 a L4, 15/12/2026)
 
 - **A arrumação saiu do jogo.** A fileira de personagens, o + e as cenas não moram mais no
   documento do iframe (`runtimeStage.ts` não tem `renderStrip`; `VIEW` é só `{kind}`), então o
@@ -32,7 +32,26 @@
   `revealBox` rola o mínimo, fora do cartão, e numa pilha mais alta que a tela mostra o fim dela.
 - **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
   não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
-- Catraca do motor: medido 65.550 depois do L2 (era 66.947; teto segue 67.800).
+- Catraca do motor (`cena-viva/__tests__/runtime.test.ts`): 66.947 antes da proposta, 65.550
+  depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**; teto de 67.800 para **69.250**
+  (+1,5%, decisão dela: "subir com medição").
+- **O guia da Faísca** (L4, F6): `CENA_VIVA_FAISCA_HINT` (`window.__szCenaVivaJeito = "faisca"`,
+  `stageHint.ts`) entra na prévia com `features.faisca` num projeto da Cena Viva (o Explorador
+  tem a dele; o player e o site exportado, nenhuma). O motor grava as linhas (`TRACE`) e o palco
+  (`P.guia`) mostra o Começo e o Parar que deixa tudo onde está, SEM os textos do Explorador (sem
+  nomes, número das estrelas ou "vez N de M"); com três botões eles têm 58 px, senão a terceira
+  estrela some na prévia estreita. O bloco aceso (`sz-cv-aceso`) vale nos dois escopos e o
+  `BlocklyPanel` acende com Faísca OU Explorador. **Rastro**: `stage.move` guarda as últimas 6
+  casas de cada um (`a.trail`, só com o guia; limpo no Começo e a cada partida) e a vista 2D as
+  pinta como pontinhos (a 3D não tem rastro).
+- **Trocar o escolhido** (F7, Faísca e Explorador): `applyCenaStageRequestToWorkspace` devolve se
+  o palco mudou; com `escolhido` mudado, `showCenaActorBlocks(…, {onlyHats: true})` rola até os
+  "Quando" do personagem (`cenaActorHats`, campo `QUEM` do chapéu) e os destaca por 2 s.
+- **Festa** (A7, no palco do jogo, também no player): a estrela ganha voa do meio do palco ao
+  placar, que pula (`flyStar`, só quando o número SOBE); o fim (`fim`) mostra a estrela grande
+  (`data-sz-cena-festa`, até 30% do palco, some em 2,2 s); arrastando na vista 2D, a casa de
+  destino acende (vermelha se ocupada) e o personagem cresce 15%. Movimento pelo
+  `element.animate`, nada com `prefers-reduced-motion` (a estrela grande aparece parada).
 - **Pílulas brancas e menus em grade** (L3, A1/F9, Faísca e Explorador): `cena-viva/pills.ts`.
   O editor marca o workspace com `__szCenaPills` (como a `__szBlockWords`) e a extensão de palavras
   dos blocos (`blocklyWords.ts`) chama `applyCenaPills` no nascimento do bloco: a figura branca é
@@ -59,7 +78,9 @@
 - Testes: `cena-viva/__tests__/arrumacao.test.ts` (pôr, tirar, Desfazer dos blocos e do palco,
   citado), `cena-viva/CenaArrumacao.test.tsx`, `stageRequests.test.ts`, `stage2d.test.ts`,
   `blockly/__tests__/tapToAdd.test.ts`, o "Parado" de `PreviewIframe.test.tsx`,
-  `cena-viva/__tests__/pills.test.ts` e o encaixe e o fantasma de `components/blocks/faiscaEditor.test.ts`.
+  `cena-viva/__tests__/pills.test.ts`, o encaixe e o fantasma de `components/blocks/faiscaEditor.test.ts`,
+  o guia da Faísca em `explorador.test.ts` e `PreviewIframe.test.tsx`, F7 em `arrumacao.test.ts` e a
+  festa em `stage2d.test.ts`.
 
 ## A ponte do Pensa Faísca: "Minha ideia" (15/12/2026)
 

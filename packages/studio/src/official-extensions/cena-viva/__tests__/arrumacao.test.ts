@@ -11,7 +11,12 @@ import { cenaActorUsage, cenaStageOf } from '../arrumacao'
 import { cenaVivaBlocks } from '../blocks'
 import { CENA_MAX_CAST, firstFreeCenaCell } from '../stage'
 import { placeCenaActor, readCenaArrumacaoRequest, removeCenaActor } from '../stageRequests'
-import { applyCenaArrumacaoToWorkspace, cenaActorStacks } from '../stageWorkspace'
+import {
+  applyCenaArrumacaoToWorkspace,
+  applyCenaStageRequestToWorkspace,
+  cenaActorHats,
+  cenaActorStacks,
+} from '../stageWorkspace'
 
 beforeAll(() => {
   ensureBlocklyInitialized()
@@ -174,6 +179,40 @@ describe('pôr e tirar personagem (painel do Estúdio)', () => {
       expect(extensionWorkspaceData(readOnly, CENA_STAGE_DATA_KEY)).toBeUndefined()
     } finally {
       readOnly.dispose()
+    }
+  })
+})
+
+describe('trocar o escolhido mostra os "Quando" dele (L4, F7)', () => {
+  test('só os chapéus do personagem; o pedido diz se mudou o palco', async () => {
+    const workspace = new Blockly.Workspace()
+    try {
+      Blockly.serialization.workspaces.load(
+        {
+          blocks: {
+            languageVersion: 0,
+            blocks: [
+              { type: 'sz_frame_cv_comecar', fields: { QUEM: 'pronta:gato' } },
+              { type: 'sz_frame_cv_tocar', fields: { QUEM: 'pronta:peixe' }, y: 200 },
+              { type: 'sz_frame_cv_comecar', fields: { QUEM: 'pronta:peixe' }, y: 400 },
+            ],
+          },
+        },
+        workspace,
+      )
+      Blockly.Events.disable()
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, STAGE)
+      Blockly.Events.enable()
+      await tick()
+      expect(cenaActorHats(workspace, 'pronta:peixe')).toHaveLength(2)
+      expect(cenaActorHats(workspace, 'pronta:gato')).toHaveLength(1)
+      expect(cenaActorHats(workspace, 'pronta:sapo')).toHaveLength(0)
+      const pedido = { acao: 'escolhido', quem: 'pronta:peixe' }
+      expect(applyCenaStageRequestToWorkspace(workspace, pedido)).toBe(true)
+      // O mesmo pedido de novo não muda nada (e o Estúdio não rola de novo).
+      expect(applyCenaStageRequestToWorkspace(workspace, pedido)).toBe(false)
+    } finally {
+      workspace.dispose()
     }
   })
 })

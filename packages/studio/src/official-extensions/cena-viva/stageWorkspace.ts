@@ -22,17 +22,18 @@ import {
 export function applyCenaStageRequestToWorkspace(
   workspace: Blockly.Workspace,
   request: unknown,
-): void {
-  if (workspace.options.readOnly || !request || typeof request !== 'object') return
+): boolean {
+  if (workspace.options.readOnly || !request || typeof request !== 'object') return false
   const message = readCenaStageMessage({ ...request, type: 'sz:cena-viva' })
   const acao = message?.request.acao
-  if (!message || acao === 'rodar' || acao === 'parar') return
+  if (!message || acao === 'rodar' || acao === 'parar') return false
   // Sem palco no projeto (nenhum "Quando" ainda), não há quem arrumar: o pedido não cria dados.
   const before = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)
-  if (before === undefined) return
+  if (before === undefined) return false
   const after = applyCenaStageRequest(before, message.request)
-  if (JSON.stringify(after) === JSON.stringify(before)) return
+  if (JSON.stringify(after) === JSON.stringify(before)) return false
   setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, after)
+  return true
 }
 
 /**
@@ -79,16 +80,27 @@ export function cenaActorStacks(workspace: Blockly.Workspace, quem: string): Blo
     )
 }
 
+/** Os programas que COMEÇAM com o personagem (o "Quando" dele, campo QUEM do chapéu). */
+export function cenaActorHats(workspace: Blockly.Workspace, quem: string): Blockly.Block[] {
+  return workspace
+    .getTopBlocks(true)
+    .filter((top) => isCenaHatType(top.type) && top.getFieldValue('QUEM') === quem)
+}
+
 export const CENA_VER_BLOCOS_MS = 2000
 
 /**
- * "Ver os blocos" (F7): rola até os programas do personagem e os destaca por um instante
+ * "Ver os blocos" (F3) e a troca do escolhido (F7, só os chapéus dele): rola até os programas do personagem e os destaca por um instante
  * (`sz-cv-ver`, CSS em `cenaDrawerCss`). Devolve quantos achou. Sem efeito num workspace sem SVG.
  */
-export function showCenaActorBlocks(workspace: Blockly.Workspace, quem: string): number {
-  const stacks = cenaActorStacks(workspace, quem).filter(
-    (block): block is Blockly.BlockSvg => block instanceof Blockly.BlockSvg,
-  )
+export function showCenaActorBlocks(
+  workspace: Blockly.Workspace,
+  quem: string,
+  options: { onlyHats?: boolean } = {},
+): number {
+  const stacks = (
+    options.onlyHats ? cenaActorHats(workspace, quem) : cenaActorStacks(workspace, quem)
+  ).filter((block): block is Blockly.BlockSvg => block instanceof Blockly.BlockSvg)
   if (stacks.length === 0 || !(workspace instanceof Blockly.WorkspaceSvg)) return stacks.length
   const boxes = stacks.map((block) => block.getBoundingRectangle())
   const union = new Blockly.utils.Rect(

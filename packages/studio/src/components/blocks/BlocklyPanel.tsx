@@ -1052,8 +1052,20 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     if (blocksState == null && blocksHydration === 'pending') return
     const projectId = projectStoreApi.getState().project?.id
     uiStoreApi.setState({ cenaStageRequests: [] })
-    for (const entry of cenaStageRequests)
-      if (entry.projectId === projectId) applyCenaStageRequestToWorkspace(workspace, entry.request)
+    for (const entry of cenaStageRequests) {
+      if (entry.projectId !== projectId) continue
+      const changed = applyCenaStageRequestToWorkspace(workspace, entry.request)
+      // F7 (L4 do canvas): trocar o escolhido mostra os "Quando" dele por um instante, na Faísca e
+      // no Explorador ("o escolhido é o que aparece nos Quando").
+      const request = entry.request as { acao?: unknown; quem?: unknown }
+      if (
+        changed &&
+        request.acao === 'escolhido' &&
+        typeof request.quem === 'string' &&
+        (faiscaRef.current || exploradorRef.current)
+      )
+        showCenaActorBlocks(workspace, request.quem, { onlyHats: true })
+    }
   }, [workspace, cenaStageRequests, blocksState, blocksHydration, projectStoreApi, uiStoreApi])
   // A arrumação do painel do Estúdio (pôr e tirar personagem), com as mesmas cercas.
   const cenaArrumacao = useUIStore((s) => s.cenaArrumacao)
@@ -1371,11 +1383,11 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         : null
     setRuntimeErrorBlock(workspace as Blockly.WorkspaceSvg, id, runtimeMark?.message ?? '')
   }, [workspace, runtimeMark, cross])
-  // O bloco aceso do Explorador (L8): as linhas que a Cena Viva roda agora viram os blocos delas
+  // O bloco aceso do Explorador (L8) e da Faísca (L4 do canvas, F6): as linhas que a Cena Viva roda agora viram os blocos delas
   // pelo mapa de origem, com a classe que o CSS das gavetas pinta (`cenaDrawerCss`).
   const litBlocksRef = useRef<string[]>([])
   useEffect(() => {
-    if (!workspace || !exploradorRef.current) return
+    if (!workspace || !(exploradorRef.current || faiscaRef.current)) return
     const ids = cenaRunningLines.flatMap((line) => {
       const id = cross.lookupLine('script.js', line)
       return id ? [id] : []

@@ -169,8 +169,8 @@ export function cenaDrawerCss(): string {
     `${ex} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none!important}`,
     `${ex} .sz-cv-gaveta-palavra{font-size:14px!important;font-weight:900!important;color:var(--sz-ink,#0f1a33)!important;text-align:center;white-space:normal;line-height:1.1}`,
     `${ex} .blocklyToolboxSelected.sz-cv-gaveta .blocklyTreeRowContentContainer::before{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #0f1a33,inset 0 -4px 0 rgb(0 0 0 / 0.2)}`,
-    // O bloco que a Cena Viva roda agora (L8, prancha P6): o contorno amarelo aceso.
-    `${ex} .sz-cv-aceso>.blocklyPath{stroke:#ffe27a!important;stroke-width:4px!important;filter:drop-shadow(0 0 6px rgb(255 192 46 / 0.9))}`,
+    // O bloco que a Cena Viva roda agora (L8, prancha P6; na Faísca desde o L4): o contorno aceso.
+    `:is(${scope},${ex}) .sz-cv-aceso>.blocklyPath{stroke:#ffe27a!important;stroke-width:4px!important;filter:drop-shadow(0 0 6px rgb(255 192 46 / 0.9))}`,
     // Os campos em pílula branca (L3, A1): só nos blocos da Cena Viva (o Blockly põe o tipo como
     // classe do bloco); a figura já vem tingida com a cor da gaveta (`pills.ts`).
     `:is(${scope},${ex}) :is([class*="sz_cv_"],[class*="sz_frame_cv_"])>.blocklyEditableField>.blocklyFieldRect{fill:#ffffff!important;stroke:rgb(15 26 51 / 0.22)!important;stroke-width:2px!important;rx:18px;ry:18px}`,

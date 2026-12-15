@@ -12,3 +12,9 @@ export const CENA_VIVA_HOLD_HINT = 'window.__szCenaVivaParado = true;'
  * rodam (o bloco aceso). Fora do Estúdio (player, site exportado, conferência) ela não existe.
  */
 export const CENA_VIVA_EXPLORADOR_HINT = 'window.__szCenaVivaJeito = "explorador";'
+
+/**
+ * A dica do jeito da Faísca (L4 da proposta do canvas, F6, 15/12/2026): o mesmo guia do
+ * Explorador (bloco aceso, Começo, Parar que deixa tudo onde está, rastro), sem os textos.
+ */
+export const CENA_VIVA_FAISCA_HINT = 'window.__szCenaVivaJeito = "faisca";'

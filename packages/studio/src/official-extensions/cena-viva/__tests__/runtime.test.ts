@@ -137,9 +137,13 @@ describe('motor da Cena Viva', () => {
     // - 66.947: as figuras novas do Pensa Faísca (15/12/2026: sapo, cachorro, pássaro, robô,
     //   foguete e a lagoa), que o palco precisa desenhar quando a ideia vira cena no Estúdio.
     //   Teto de 67.800 (1,3%).
+    // - 68.224: a proposta do canvas da Faísca (L1 a L4, 15/12/2026). A faixa e o + saíram do
+    //   jogo (65.550 depois do L2); voltaram o guia da Faísca (bloco aceso, Começo, rastro), a casa
+    //   de destino acesa ao arrastar, a estrela que voa ao placar e a estrela grande do fim.
+    //   Teto de 69.250 (1,5%).
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer).toBeLessThanOrEqual(67_800)
+    expect(layer).toBeLessThanOrEqual(69_250)
     expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 

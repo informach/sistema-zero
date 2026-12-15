@@ -112,4 +112,22 @@ describe('palco 2D da Cena Viva', () => {
     expect(api.estado().rodando).toBe(0)
     expect(api.estado().personagens[0]?.coluna).toBe(1)
   })
+
+  test('A7: a estrela ganha voa ao placar e o fim mostra a estrela grande', async () => {
+    new Function(cenaVivaRuntime)()
+    const api = win.SZCenaViva as CenaApi
+    const source = `SZCenaViva.cena({
+  palco: "2d",
+  inicio: "pronta:praia",
+  elenco: [{ quem: "pronta:gato", coluna: 1, linha: 2 }],
+  roteiros: [
+    { quando: "comecar", quem: "pronta:gato", com: [], fazer: function (eu) { eu.estrela(); eu.fim(); } },
+  ],
+});`
+    const program = new Function('SZCenaViva', compileStatements(parseJS(source), 0))
+    api.runProject(() => program(api))
+    await wait(150)
+    expect(byLabel('Placar: 1 de 3 estrelas') !== null).toBe(true)
+    expect(document.querySelector('[data-sz-cena-festa]') !== null).toBe(true)
+  })
 })

@@ -95,11 +95,32 @@ export const cenaView2DSource = `
       ctx.lineWidth = chosen && chosen.col === c && chosen.row === r ? 4 : 2;
       ctx.stroke();
     }
+    // A7: arrastando, a casa de destino acende (vermelha se já tem alguém).
+    if (P.drag) {
+      var at = viewCellAt(P.drag), dc = Math.max(0, Math.min(COLS - 1, at.col)), dr = Math.max(0, Math.min(ROWS - 1, at.row));
+      box(ctx, LEFT + CELL_W * dc + 5, TOP + CELL_H * dr + 5, CELL_W - 10, CELL_H - 10, 16);
+      ctx.fillStyle = occupant(dc, dr, P.actors[P.drag.quem]) ? 'rgba(220,38,38,0.35)' : 'rgba(255,255,255,0.45)';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+    }
+    // F6: o rastro, pontinhos nas casas por onde cada um passou (os mais antigos, mais claros).
+    P.order.forEach(function (name) {
+      (P.actors[name].trail || []).forEach(function (q, i, all) {
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + 0.5 * (i + 1) / all.length) + ')';
+        ctx.beginPath();
+        ctx.arc(cellX(q.col), cellY(q.row) + 40, 13, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    });
     ctx.restore();
   }
   function drawActor(ctx, a, t) {
     if (!a.visible && !(P.drag && P.drag.quem === a.quem)) return;
-    var p = actorPos(a, t), size = 110 * a.size;
+    // A7: quem é arrastado fica um pouco maior (levantado do chão).
+    var lift = P.drag && P.drag.quem === a.quem ? 1.15 : 1;
+    var p = actorPos(a, t), size = 110 * a.size * lift;
     // A5: parado, um balanço leve (menos movimento: nenhum).
     if (P.parado && !V.still && !(P.drag && P.drag.quem === a.quem)) p = { x: p.x, y: p.y + Math.sin(t / 420 + a.col * 1.7 + a.row) * 3 };
     var handle = image(a.quem, a.frame), img = handle && handle.loaded ? handle.img : null;
@@ -114,7 +135,7 @@ export const cenaView2DSource = `
       var rect = frameRect(a.quem, a.frame, img);
       var sw = rect ? rect.sw : img.naturalWidth, sh = rect ? rect.sh : img.naturalHeight;
       // A5: a figura ocupa a casa (até 80% da largura e 85% da altura).
-      var scale = Math.min(CELL_W * 0.8 / sw, CELL_H * 0.85 / sh) * a.size, dw = sw * scale, dh = sh * scale;
+      var scale = Math.min(CELL_W * 0.8 / sw, CELL_H * 0.85 / sh) * a.size * lift, dw = sw * scale, dh = sh * scale;
       if (rect) ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, p.x - dw / 2, p.y - dh / 2, dw, dh);
       else ctx.drawImage(img, p.x - dw / 2, p.y - dh / 2, dw, dh);
     } else {

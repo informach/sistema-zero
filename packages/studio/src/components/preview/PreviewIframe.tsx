@@ -47,6 +47,7 @@ import { rememberProjectSnapshot } from '../../cover/latestSnapshot'
 import { useDebounced } from '../../hooks/useDebounced'
 import {
   CENA_VIVA_EXPLORADOR_HINT,
+  CENA_VIVA_FAISCA_HINT,
   CENA_VIVA_HOLD_HINT,
 } from '../../official-extensions/cena-viva/stageHint'
 import {
@@ -208,7 +209,7 @@ export function PreviewIframe(): JSX.Element {
     [projectStore, runIdentity, persistence, pendingEdits],
   )
   const pushLog = useLogsStore((s) => s.push)
-  const { previewSecurity, explorador } = useStudioConfig()
+  const { previewSecurity, explorador, faisca } = useStudioConfig()
   const previewRunning = useUIStore((s) => s.previewRunning)
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
   const iframeRef = useRef<HTMLIFrameElement>(null)
@@ -968,6 +969,8 @@ export function PreviewIframe(): JSX.Element {
           ...(cenaHoldRef.current ? [CENA_VIVA_HOLD_HINT] : []),
           // O jeito do Explorador no palco da Cena Viva (Começo, número das estrelas, bloco aceso).
           ...(explorador && cenaInstalledRef.current ? [CENA_VIVA_EXPLORADOR_HINT] : []),
+          // E o da Faísca (F6): o mesmo guia, sem os textos.
+          ...(faisca && !explorador && cenaInstalledRef.current ? [CENA_VIVA_FAISCA_HINT] : []),
         ],
         extensionImports,
         installedPermissions,
@@ -1022,6 +1025,7 @@ export function PreviewIframe(): JSX.Element {
     models3dManifest,
     previewSecurity,
     explorador,
+    faisca,
     renderNonce,
     execution.editingAccess,
     shell?.origin,

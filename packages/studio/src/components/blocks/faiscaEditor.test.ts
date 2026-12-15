@@ -55,11 +55,10 @@ describe('o bloco aceso do Explorador (L8)', () => {
     expect(lit()).toEqual(['andar'])
   })
 
-  test('o contorno aceso só vale no escopo do Explorador (a Faísca não muda)', () => {
+  test('o contorno aceso vale no Explorador e na Faísca (L4, F6), não nas outras faixas', () => {
     const css = cenaDrawerCss()
     const rule = css.split('\n').find((line) => line.includes(CENA_LIT_CLASS)) ?? ''
-    expect(rule.startsWith('[data-sz-explorador] ')).toBe(true)
-    expect(css.includes(`[data-sz-faisca] .${CENA_LIT_CLASS}`)).toBe(false)
+    expect(rule.startsWith(':is([data-sz-faisca],[data-sz-explorador]) ')).toBe(true)
   })
 })
 
