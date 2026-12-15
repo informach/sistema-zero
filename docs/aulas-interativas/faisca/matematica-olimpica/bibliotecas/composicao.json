@@ -59,7 +59,9 @@
         "key": "mo.faisca.jogo.basic.13"
       }
     ],
-    "arquivos": ["matematica-faisca-basico-02.json"],
+    "arquivos": [
+      "matematica-faisca-basico-02.json"
+    ],
     "experienciasNovas": 0,
     "versaoDoConteudo": 2,
     "substitui": {
@@ -73,91 +75,71 @@
     "faixa": "faisca",
     "dificuldade": "intermediate",
     "existentes": 0,
-    "novas": 19,
+    "novas": 13,
     "atividades": [
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.intermediate.1"
+        "key": "mo.faisca.jogo.intermediate.01"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.intermediate.2"
+        "key": "mo.faisca.jogo.intermediate.02"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.intermediate.3"
+        "key": "mo.faisca.jogo.intermediate.03"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.intermediate.4"
+        "key": "mo.faisca.jogo.intermediate.04"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.intermediate.1"
+        "key": "mo.faisca.jogo.intermediate.05"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.intermediate.2"
+        "key": "mo.faisca.jogo.intermediate.06"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.intermediate.3"
+        "key": "mo.faisca.jogo.intermediate.07"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.intermediate.4"
+        "key": "mo.faisca.jogo.intermediate.08"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-padrao.intermediate.1"
+        "key": "mo.faisca.jogo.intermediate.09"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-padrao.intermediate.2"
+        "key": "mo.faisca.jogo.intermediate.10"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-padrao.intermediate.3"
+        "key": "mo.faisca.jogo.intermediate.11"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-padrao.intermediate.4"
+        "key": "mo.faisca.jogo.intermediate.12"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-forma.intermediate.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-caminho.intermediate.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-medida.intermediate.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-pistas.intermediate.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-chance.intermediate.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-tempo.intermediate.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-montagem.intermediate.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.oficina-pecas.intermediate"
+        "key": "mo.faisca.jogo.intermediate.13"
       }
     ],
-    "arquivos": ["matematica-faisca-intermediario-01.json"],
-    "experienciasNovas": 1
+    "arquivos": [
+      "matematica-faisca-intermediario-02.json"
+    ],
+    "experienciasNovas": 0,
+    "versaoDoConteudo": 2,
+    "substitui": {
+      "arquivo": "matematica-faisca-intermediario-01.json",
+      "atividades": 20,
+      "observacao": "As 20 atividades da versão 1 saem da composição, mas não são apagadas: tentativas e direitos continuam."
+    }
   },
   {
     "id": "matematica-faisca-avancado",
@@ -235,7 +217,9 @@
         "key": "mo.faisca.oficina-pecas.advanced"
       }
     ],
-    "arquivos": ["matematica-faisca-avancado-01.json"],
+    "arquivos": [
+      "matematica-faisca-avancado-01.json"
+    ],
     "experienciasNovas": 1
   }
 ]
