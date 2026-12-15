@@ -202,3 +202,41 @@ test('uma atividade fora da trilha devolve a lista comum', async () => {
   expect(screen.queryByRole('region', { name: /^Ilha/ })).toBeNull()
   expect(screen.getAllByText('Ver a atividade')).toHaveLength(2)
 })
+
+test('Aprender abre a mesma trilha de 13 jogos com progresso, revisão e volta à origem', async () => {
+  const { LibraryStep } = await import('../../src/components/kids/band-tracks/library-step')
+  const activities = [...FAISCA_BASICO_ACTIVITIES].reverse().map((a) => ({
+    id: id(a.number),
+    title: a.title,
+    revisionId: PLAYER_IDS.revision,
+    done: a.number === 1,
+  }))
+  const trackId = id(61)
+  render(
+    <LibraryStep
+      trackId={trackId}
+      trackName="Matemática"
+      look="faixa"
+      item={{
+        kind: 'library',
+        id: PLAYER_IDS.library,
+        slug: null,
+        title: 'Matemática · Faísca · Básico',
+        subtitle: null,
+        coverImageUrl: null,
+        ageBand: 'faisca',
+        done: false,
+        lessons: null,
+        activity: null,
+        library: { libraryId: PLAYER_IDS.library, activities, done: 1, total: 13 },
+      }}
+    />,
+  )
+  expect(screen.getAllByRole('region', { name: /^Ilha/ })).toHaveLength(3)
+  expect(screen.getAllByRole('link', { name: /^Parada/ })).toHaveLength(13)
+  expect(screen.getByText('1 de 13 feitas')).toBeTruthy()
+  const next = screen.getByRole('link', { name: 'Parada 2: O barquinho dos sapos, a próxima' })
+  expect(next.getAttribute('href')).toBe(
+    `/bibliotecas/atividade/${id(2)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}&de=trilha-${trackId}`,
+  )
+})

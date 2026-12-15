@@ -123,7 +123,7 @@ export function CenaArrumacao(): JSX.Element | null {
   const choose = (figure: Figure) => {
     say(figure.label)
     setAsking(null)
-    if (figure.value !== chosen) pushStage({ acao: 'escolhido', quem: figure.value })
+    if (!readOnly && figure.value !== chosen) pushStage({ acao: 'escolhido', quem: figure.value })
   }
   const place = (figure: Figure) => {
     say(`${figure.label} entrou na cena`)
@@ -137,7 +137,8 @@ export function CenaArrumacao(): JSX.Element | null {
     pushArrumacao({ acao: 'tirar', quem: figure.value })
   }
   const askRemove = (figure: Figure) => {
-    if (!usage || usage.programas === 0) {
+    if (!usage || readOnly) return
+    if (!usage.citado && usage.programas === 0) {
       remove(figure)
       return
     }
@@ -168,6 +169,7 @@ export function CenaArrumacao(): JSX.Element | null {
                 key={figure.value}
                 figure={figure}
                 pressed={figure.value === chosen}
+                disabled={readOnly}
                 words={words}
                 onPress={() => choose(figure)}
               />
@@ -276,7 +278,7 @@ export function CenaArrumacao(): JSX.Element | null {
                 </button>
               ) : null}
             </div>
-            {asking === chosenFigure.value && usage ? (
+            {!readOnly && asking === chosenFigure.value && usage ? (
               <fieldset className="sz-cena-card__ask" aria-label="Tirar da cena">
                 <p>
                   {usage.citado
