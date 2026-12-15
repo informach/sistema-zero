@@ -5,6 +5,12 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { forwardRef, type ReactNode } from 'react'
 import { PLAYER_IDS, playerView } from './activity-player-view'
 
+const { FAISCA_PACE } = await import(
+  '@sistemazero/member-shell/components/activity-library/games/faisca-game-kit'
+)
+// O barquinho conta junto antes de responder: aqui, depressa.
+FAISCA_PACE.count = 5
+
 // A tela de jogo da Faísca na tentativa (proposta "A tela é o jogo"): a barra, a festa de cada
 // rodada, a gaveta do adulto, o Sair que guarda e a tela de fim com a próxima parada.
 const pushes: string[] = []
@@ -150,8 +156,9 @@ test('a rodada vira tela de jogo: barra com estrelas, festa, adulto na gaveta e 
   expect(screen.queryByRole('button', { name: 'Pausar' })).toBeNull()
   expect(screen.queryByText('Em andamento')).toBeNull()
 
+  // Como no canvas: tocar a carta mostra os sapos pulando, conta junto e já responde.
+  expect(screen.queryByRole('button', { name: 'Conferir' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: '5' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
   const festa = await screen.findByRole('dialog', { name: 'Rodada 1 feita' })
   expect(festa.textContent).toContain('Você ganhou uma estrela!')
   fireEvent.click(within(festa).getByRole('button', { name: 'Próxima rodada' }))

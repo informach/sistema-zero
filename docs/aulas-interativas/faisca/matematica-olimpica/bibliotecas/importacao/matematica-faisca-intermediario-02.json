@@ -2378,7 +2378,8 @@
                           "id": "verde",
                           "color": "verde",
                           "length": 8,
-                          "offset": 0
+                          "offset": 0,
+                          "coiled": true
                         },
                         {
                           "id": "laranja",

@@ -1,7 +1,12 @@
 'use client'
 
 import type { ActivityInteractionView } from '@sistemazero/core/activity-attempts'
-import type { ActivityFaiscaGameState, FaiscaGameConfig } from '@sistemazero/core/activity-games'
+import {
+  type ActivityFaiscaGameState,
+  type FaiscaGameConfig,
+  faiscaGameDecides,
+  faiscaGameHasCheckButton,
+} from '@sistemazero/core/activity-games'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, Star, ToyBrick } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '../../../lib/cn'
@@ -13,8 +18,10 @@ import { FaiscaGameFields } from './faisca-game-fields'
 import { GameButton } from './faisca-game-kit'
 
 /**
- * Palco dos jogos da Faísca: o Zappy fala (balão + voz), a criança mexe no jogo e confere.
- * Sem caixas de texto nem listas escritas: a dica sai no balão e conta como apoio.
+ * Palco dos jogos da Faísca: o Zappy fala (balão + voz) e o jogo responde na hora, no movimento
+ * que decide (a carta, a peça no buraco, o "Voar!"), como nos canvas; os jogos de montar e
+ * arrumar mantêm o Conferir. Sem caixas de texto nem listas escritas: a dica sai no balão e conta
+ * como apoio. Com a devolutiva só no fim (`delayed`), todo jogo tem o Conferir: lá ele só guarda.
  */
 export function FaiscaGameStage({
   stepId,
@@ -32,6 +39,7 @@ export function FaiscaGameStage({
   onChange,
   onReset,
   onCheck,
+  onDecide,
 }: Readonly<{
   stepId: string
   prompt: string
@@ -49,6 +57,8 @@ export function FaiscaGameStage({
   onChange: (state: ActivityFaiscaGameState) => void
   onReset: () => void
   onCheck: () => void
+  /** A jogada que decide: guarda e confere já. */
+  onDecide: (state: ActivityFaiscaGameState) => void
 }>) {
   const [said, setSaid] = useState<string | null>(null)
   const card = config.card
@@ -64,6 +74,12 @@ export function FaiscaGameStage({
   const balloon = said ?? (checked && result?.feedback && !toy ? result.feedback : asked)
   const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
   const locked = disabled || readOnly || passed
+  /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
+  function play(next: ActivityFaiscaGameState, decided = false) {
+    setSaid(null)
+    if (!delayed && !toy && (decided || faiscaGameDecides(config, state, next))) onDecide(next)
+    else onChange(next)
+  }
   return (
     <section className="fg-stage flex flex-col gap-4" aria-label="Jogo">
       <div className="flex items-start gap-3">
@@ -140,6 +156,10 @@ export function FaiscaGameStage({
                     setSaid(null)
                     onChange(next)
                   }}
+                  onDecide={(next) => {
+                    setSaid(null)
+                    onChange(next)
+                  }}
                   onSay={setSaid}
                 />
               )}
@@ -150,10 +170,7 @@ export function FaiscaGameStage({
                 choice={state.choice ?? null}
                 disabled={locked}
                 marks={marks}
-                onChoose={(choice) => {
-                  setSaid(null)
-                  onChange({ ...state, choice })
-                }}
+                onChoose={(choice) => play({ ...state, choice })}
               />
             )}
           </div>
@@ -164,10 +181,8 @@ export function FaiscaGameStage({
             state={state}
             disabled={locked}
             marks={marks}
-            onChange={(next) => {
-              setSaid(null)
-              onChange(next)
-            }}
+            onChange={(next) => play(next)}
+            onDecide={(next) => play(next, true)}
             onSay={setSaid}
           />
         )}
@@ -214,15 +229,17 @@ export function FaiscaGameStage({
           >
             <RotateCcw className="size-7" aria-hidden="true" />
           </GameButton>
-          <GameButton
-            label="Conferir"
-            tone="green"
-            disabled={!canCheck || toy}
-            onClick={onCheck}
-            className="min-h-16 px-8 text-xl"
-          >
-            <Check className="size-8" aria-hidden="true" /> Conferir
-          </GameButton>
+          {delayed || faiscaGameHasCheckButton(config) ? (
+            <GameButton
+              label="Conferir"
+              tone="green"
+              disabled={!canCheck || toy}
+              onClick={onCheck}
+              className="min-h-16 px-8 text-xl"
+            >
+              <Check className="size-8" aria-hidden="true" /> Conferir
+            </GameButton>
+          ) : null}
         </div>
       ) : null}
       {delayed && result ? (

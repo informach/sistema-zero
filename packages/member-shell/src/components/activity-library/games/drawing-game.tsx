@@ -7,9 +7,11 @@ import {
   FAISCA_DRAW_STROKES_MAX,
   FAISCA_DRAW_WIDTH,
   faiscaNearestItem,
+  faiscaPictureIsFeminine,
+  faiscaPicturePlural,
   faiscaPointInStroke,
 } from '@sistemazero/core/activity-games'
-import { CircleDashed, Eraser, Undo2 } from 'lucide-react'
+import { CircleDashed, Eraser, Eye, Undo2 } from 'lucide-react'
 import { type PointerEvent, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import {
@@ -77,7 +79,9 @@ export function DesenhoGame({
   play,
   disabled,
   marks,
+  mode = 'play',
   onPlay,
+  onDecide,
   onSay,
 }: FaiscaGameProps<'desenho'>) {
   const svg = useRef<SVGSVGElement>(null)
@@ -88,6 +92,8 @@ export function DesenhoGame({
   const viewHeight = upright ? FAISCA_DRAW_WIDTH : FAISCA_DRAW_HEIGHT
   const [drawing, setDrawing] = useState<Point[] | null>(null)
   const [chosen, setChosen] = useState<string[]>([])
+  /** Depois do Mostrar, a pergunta de quantas sobraram fica na tela. */
+  const [showed, setShowed] = useState(false)
   const groups = config.rule.kind === 'grupos'
   const rule = config.rule
 
@@ -109,12 +115,66 @@ export function DesenhoGame({
     if (!first || !last) return null
     const a = config.items[faiscaNearestItem(first, config.items, FAISCA_DRAW_REACH)]
     const b = config.items[faiscaNearestItem(last, config.items, FAISCA_DRAW_REACH)]
-    return a && b && a.picture !== b.picture ? [a, b] : null
+    return a && b && a.picture !== b.picture ? ([a, b] as const) : null
   }
+  /** Os pares já ligados (cada bichinho num par só), como a conferência conta. */
+  const linked = (strokes: readonly (readonly (readonly [number, number])[])[]) => {
+    const used = new Set<string>()
+    let pairs = 0
+    for (const stroke of strokes) {
+      const ends = pairEnds(stroke)
+      if (!ends || used.has(ends[0].id) || used.has(ends[1].id)) continue
+      used.add(ends[0].id)
+      used.add(ends[1].id)
+      pairs++
+    }
+    return { used, pairs }
+  }
+  const countOf = (picture: string) =>
+    config.items.filter((item) => item.picture === picture).length
+  const fewer = rule.kind === 'pares' && countOf(rule.from) > countOf(rule.to) ? 'to' : 'from'
+  const expectedPairs = rule.kind === 'pares' ? Math.min(countOf(rule.from), countOf(rule.to)) : 0
+  const pairsNow = rule.kind === 'pares' ? linked(play.strokes).pairs : 0
+  const um = (picture: string) => (faiscaPictureIsFeminine(picture) ? 'uma' : 'um')
+  const PAIR_WORDS = ['Um par!', 'Dois pares!', 'Três pares!', 'Quatro pares!', 'Cinco pares!']
   const addStroke = (stroke: Point[]) => {
     if (stroke.length < 2) return
     if (play.strokes.length >= FAISCA_DRAW_STROKES_MAX) {
       onSay('Já tem traço demais. Apague um pouco.')
+      return
+    }
+    if (rule.kind === 'pares') {
+      // Como no canvas: cada linha é conferida ao levantar o dedo; a errada não fica.
+      const first = stroke[0] ?? [0, 0]
+      const last = stroke[stroke.length - 1] ?? first
+      const a = config.items[faiscaNearestItem(first, config.items, FAISCA_DRAW_REACH)]
+      const b = config.items[faiscaNearestItem(last, config.items, FAISCA_DRAW_REACH)]
+      if (!a || !b || a.id === b.id) {
+        onSay('Comece num bichinho e termine no outro.')
+        return
+      }
+      if (a.picture === b.picture) {
+        const other = a.picture === rule.from ? rule.to : rule.from
+        onSay(
+          a.picture === rule[fewer]
+            ? `Ligue ${um(a.picture)} ${PICTURE_NAMES[a.picture]} a ${um(other)} ${PICTURE_NAMES[other]}.`
+            : `Ligue ${um(a.picture)} ${PICTURE_NAMES[a.picture]} a ${um(other)} ${PICTURE_NAMES[other]}, não a outro ${PICTURE_NAMES[a.picture]}.`,
+        )
+        return
+      }
+      const before = linked(play.strokes)
+      if (before.used.has(a.id) || before.used.has(b.id)) {
+        onSay('Esse já tem par! Escolha outro.')
+        return
+      }
+      onPlay({ ...play, strokes: [...play.strokes, stroke] })
+      const pairs = before.pairs + 1
+      const few = rule[fewer]
+      onSay(
+        pairs >= expectedPairs
+          ? `Tod${faiscaPictureIsFeminine(few) ? 'as as' : 'os os'} ${faiscaPicturePlural(few)} têm par. Sobrou alguém? Então, quem tem mais?`
+          : (PAIR_WORDS[pairs - 1] ?? `${pairs} pares!`),
+      )
       return
     }
     onPlay({ ...play, strokes: [...play.strokes, stroke] })
@@ -123,9 +183,9 @@ export function DesenhoGame({
       onSay(
         count === rule.size
           ? `Isso, uma rodinha com ${count}!`
-          : `Essa rodinha tem ${count}. As rodinhas são de ${rule.size}.`,
+          : `Essa rodinha tem ${count}. As rodinhas são de ${rule.size}!`,
       )
-    } else if (!pairEnds(stroke)) onSay('Ligue um bichinho a outro, de ponta a ponta.')
+    }
   }
   const tapItem = (id: string) => {
     if (disabled) return
@@ -138,7 +198,7 @@ export function DesenhoGame({
       const [a, b] = next.map((value) => config.items.find((item) => item.id === value))
       if (a && b && a.picture !== b.picture)
         addStroke([clampPoint([a.x, a.y]), clampPoint([b.x, b.y])])
-      else onSay('Ligue um gatinho a um peixinho.')
+      else if (a && b) addStroke([clampPoint([a.x, a.y]), clampPoint([b.x, b.y])])
       setChosen([])
       return
     }
@@ -267,8 +327,25 @@ export function DesenhoGame({
         >
           <Eraser className="size-7" aria-hidden="true" />
         </GameButton>
+        {groups && mode === 'play' ? (
+          <GameButton
+            label="Mostrar"
+            tone="green"
+            disabled={disabled || play.strokes.length === 0}
+            onClick={() => {
+              setShowed(true)
+              ;(onDecide ?? onPlay)(play)
+            }}
+            className="px-6 text-xl"
+          >
+            <Eye className="size-7" aria-hidden="true" /> Mostrar
+          </GameButton>
+        ) : null}
       </div>
-      {rule.kind === 'grupos' && rule.askRemainder && rule.options && play.strokes.length > 0 ? (
+      {rule.kind === 'grupos' &&
+      rule.askRemainder &&
+      rule.options &&
+      (showed || play.remainder !== null || marks.has('pergunta-sobra')) ? (
         <AnswerCards
           options={rule.options}
           value={play.remainder}
@@ -278,7 +355,7 @@ export function DesenhoGame({
           onPick={(remainder) => onPlay({ ...play, remainder })}
         />
       ) : null}
-      {rule.kind === 'pares' && play.strokes.length > 0 ? (
+      {rule.kind === 'pares' && (pairsNow >= expectedPairs || play.more !== null) ? (
         <div className="flex gap-4" role="group" aria-label="Quem tem mais?">
           {[rule.from, rule.to].map((picture) => (
             <button

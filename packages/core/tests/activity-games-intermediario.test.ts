@@ -209,7 +209,14 @@ describe('cartão de desafio', () => {
         if (choice === answer) continue
         const result = evaluate(entry, { ...createFaiscaGameState(entry.config), choice })
         expect(result.result).toBe('not_yet')
-        expect(result.feedback).toBe(entry.solution.card?.reasons[choice] as string)
+        // Sem ter testado no brinquedo, o Zappy convida a testar.
+        expect(result.feedback).toBe(
+          `${entry.solution.card?.reasons[choice]} Quer testar no brinquedo?`,
+        )
+        expect(
+          evaluate(entry, { ...createFaiscaGameState(entry.config), choice, tested: true })
+            .feedback,
+        ).toBe(entry.solution.card?.reasons[choice] as string)
         expect(result.marks).toEqual([`opcao-${choice}`])
       }
     }
@@ -276,7 +283,7 @@ describe('erros típicos do intermediário', () => {
   test('filhotes: parar no meio pede mais comida; faltam errado marca a carta', () => {
     const r1 = at(1, 0)
     expect(evaluate(r1, withPlay(r1, { nestOf: [0, 1, 2, null, null, null] })).feedback).toContain(
-      'come duas',
+      'com fome e minhoca no chão',
     )
     const r2 = at(1, 1)
     const full = solved(r2)
@@ -286,18 +293,23 @@ describe('erros típicos do intermediário', () => {
 
   test('ônibus: somar quem entra e esquecer quem sai na mesma parada', () => {
     const r2 = at(2, 1)
-    expect(evaluate(r2, withPlay(r2, { answer: 8 })).feedback).toContain('não muda nada')
+    expect(evaluate(r2, withPlay(r2, { answer: 8 })).feedback).toBe(
+      'Começou com 4. Na parada 1, entraram 3 e saíram 3. Na parada 2, entraram 1. Ficaram 5.',
+    )
   })
 
   test('melancia: pôr só três maçãs quando há duas do lado dela', () => {
     const r2 = at(3, 1)
-    expect(evaluate(r2, withPlay(r2, { right: 3, moves: 3 })).feedback).toContain('leve')
-    expect(evaluate(r2, withPlay(r2, { right: 7, moves: 7 })).feedback).toContain('Passou')
+    expect(evaluate(r2, withPlay(r2, { right: 3, moves: 3 })).feedback).toContain('E as duas maçãs')
+    expect(evaluate(r2, withPlay(r2, { right: 7, moves: 7 })).feedback).toContain('pesam mais')
   })
 
   test('trem: figura errada no vagão da bandeira', () => {
     const r2 = at(4, 1)
-    expect(evaluate(r2, withPlay(r2, { flag: 'azul' })).marks).toEqual(['figura-azul'])
+    expect(evaluate(r2, withPlay(r2, { flag: 'azul' })).marks).toEqual([
+      'figura-azul',
+      'dizer-juntos',
+    ])
   })
 
   test('espelho: copiar igual em vez de espelhar', () => {
@@ -314,7 +326,7 @@ describe('erros típicos do intermediário', () => {
     const r1 = at(6, 0)
     expect(
       evaluate(r1, withPlay(r1, { commands: ['right', 'right', 'right', 'right'] })).feedback,
-    ).toContain('não passou pela maçã')
+    ).toContain('esqueceu a maçã')
     const r2 = at(6, 1)
     if (r2.config.mechanic !== 'caminho') throw new Error('caminho')
     expect(faiscaShortestPath(r2.config)).toBe(10)
@@ -330,21 +342,27 @@ describe('erros típicos do intermediário', () => {
   test('peça que sobra: o quadrado não cabe e o cantinho ocupado é avisado', () => {
     const r2 = at(7, 1)
     const onBlocked = withPlay(r2, { placed: [{ id: 'a', x: 2, y: 1, turns: 0 }] })
-    expect(evaluate(r2, onBlocked).feedback).toContain('ocupado')
+    expect(evaluate(r2, onBlocked).feedback).toContain('em cima de outra')
     const square = withPlay(r2, { placed: [{ id: 'd', x: 3, y: 2, turns: 0 }] })
     expect(evaluate(r2, square).result).toBe('not_yet')
   })
 
   test('dois blocos: a pegadinha de comparar só os números', () => {
     const r2 = at(8, 1)
-    expect(evaluate(r2, withPlay(r2, { bigger: 'laranja' })).feedback).toContain('mesmo bloco')
+    expect(evaluate(r2, withPlay(r2, { bigger: 'laranja' })).feedback).toContain(
+      'Seis é mais que quatro',
+    )
     const r1 = at(8, 0)
-    expect(evaluate(r1, withPlay(r1, { filled: [6, 2] })).marks).toEqual(['fita-1'])
+    expect(evaluate(r1, withPlay(r1, { filled: [4, 0] })).marks).toEqual(['fita-0'])
+    // Com a fita dos pequenos coberta, a pergunta já vem (a dos grandes é para conferir).
+    expect(evaluate(r1, withPlay(r1, { filled: [6, 0] })).feedback).toContain('Seis pequenos!')
   })
 
   test('roda: esquecer que a semana dá a volta', () => {
     const r2 = at(9, 1)
-    expect(evaluate(r2, withPlay(r2, { answer: 6 })).feedback).toContain('volta para domingo')
+    expect(evaluate(r2, withPlay(r2, { answer: 6 })).feedback).toBe(
+      'Sábado é daqui a um dia. Precisa de 3.',
+    )
   })
 
   test('casas: a pista quebrada fica vermelha; as pistas deixam um jeito só', () => {
@@ -360,7 +378,7 @@ describe('erros típicos do intermediário', () => {
     expect(evaluate(r1, withPlay(r1, { pick: 1 })).marks).toEqual(['saquinho-1'])
     const r2 = at(11, 1)
     expect(evaluate(r2, withPlay(r2, { added: [true, true, false] })).feedback).toContain(
-      'estrela ainda ganha',
+      'estrela ainda tem mais chance',
     )
     expect(evaluate(r2, withPlay(r2, { kept: [false, false, false, true, true] })).result).toBe(
       'passed',
@@ -387,7 +405,7 @@ describe('erros típicos do intermediário', () => {
   test('cubão: escolher os que já estão lá', () => {
     const r1 = at(13, 0)
     const wrong = withPlay(r1, { answer: 1 })
-    expect(evaluate(r1, wrong).feedback).toContain('buraco escondido')
+    expect(evaluate(r1, wrong).feedback).toContain('Vou girar')
   })
 })
 

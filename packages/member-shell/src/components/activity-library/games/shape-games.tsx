@@ -29,7 +29,7 @@ import {
   Ruler,
   Undo2,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { BEAD_HEX } from './counting-games'
 import { TRAIL_HEX } from './faisca-card'
@@ -227,9 +227,13 @@ export function CaminhoGame({
   marks,
   mode = 'play',
   onPlay,
+  onDecide,
   onSay,
 }: FaiscaGameProps<'caminho'>) {
   const [step, setStep] = useState<number | null>(null)
+  /** O voo decide a rodada: no fim dele, o Zappy confere (como o "Voar!" do canvas). */
+  const decide = useRef(onDecide)
+  decide.current = onDecide
   /** Só com setas prontas: depois de voar, o Zappy fica onde parou. */
   const [landed, setLanded] = useState(false)
   const given = config.given
@@ -248,17 +252,18 @@ export function CaminhoGame({
               ? 'Opa! O Zappy bateu.'
               : 'O Zappy parou aqui. Qual letra é essa casa?',
           )
-        } else if (trace.blockedAt !== null) onSay('Opa! O Zappy bateu. Troque a seta vermelha.')
-        else if (!trace.reached) onSay('Ainda não chegou. Faltam setas.')
+        } else if (mode === 'play' && decide.current) decide.current(play)
+        else if (trace.blockedAt !== null) onSay('Opa! O Zappy bateu. Troque a seta vermelha.')
+        else if (!trace.reached) onSay('Parou antes da casa. Falta caminho!')
       }, 600)
       return () => clearTimeout(timer)
     }
     const timer = setTimeout(() => setStep(step + 1), 450)
     return () => clearTimeout(timer)
-  }, [step, trace, onSay, given])
+  }, [step, trace, onSay, given, mode, play])
   const add = (command: PathCommand) => {
     if (play.commands.length >= config.maxCommands) {
-      onSay('Não cabem mais setas.')
+      onSay(`Cabem só ${config.maxCommands} setas.`)
       return
     }
     onPlay({ ...play, commands: [...play.commands, command] })
@@ -408,6 +413,7 @@ export function CaminhoGame({
             onClick={() => {
               setLanded(false)
               setStep(0)
+              onSay('Lá vai o Zappy!')
             }}
           >
             <Play className="size-7" aria-hidden="true" /> Voar!
@@ -678,6 +684,7 @@ function SnakesMedir({
   disabled,
   marks,
   onPlay,
+  onSay,
 }: FaiscaGameProps<'medir'> & Readonly<{ snakes: Snakes }>) {
   const aligned = play.offsets[0] === 0 && play.offsets[1] === 0
   const askBigger = config.asks.includes('maior') && (config.askBeforeAligning || aligned)
@@ -685,6 +692,9 @@ function SnakesMedir({
     const offsets = [...play.offsets] as [number, number]
     offsets[index] = Math.max(0, Math.min(8, value))
     onPlay({ ...play, offsets })
+    // As duas chegaram na parede: o jogo mede sozinho, como no canvas.
+    if (!aligned && offsets[0] === 0 && offsets[1] === 0)
+      onSay('Agora as duas começam juntas. Vamos medir!')
   }
   return (
     <div className="flex flex-col items-center gap-5">
@@ -804,6 +814,60 @@ function Blocks({ count, unit, limit }: Readonly<{ count: number; unit: 1 | 2; l
   )
 }
 
+/**
+ * A cobra enrolada do canvas: três gomos por linha, em zigue-zague, com a cabeça no último. Antes
+ * de medir, cada par de gomos é um bloco grande (numerado); medida, cada gomo é um pequeno.
+ */
+function CoiledSnake({
+  length,
+  color,
+  unit,
+  small,
+}: Readonly<{ length: number; color: keyof typeof SNAKE_HEX; unit: 1 | 2; small: boolean }>) {
+  const rows = Math.ceil(length / 3)
+  const cells = Array.from({ length }, (_, k) => {
+    const row = Math.floor(k / 3)
+    const column = row % 2 === 0 ? k % 3 : 2 - (k % 3)
+    return { k, row, column }
+  })
+  const block = (k: number) => (small ? k : Math.floor(k / unit))
+  return (
+    <span
+      className="grid gap-0.5 rounded-2xl bg-white/60 p-1"
+      style={{
+        gridTemplateColumns: 'repeat(3, var(--fg-u))',
+        gridTemplateRows: `repeat(${rows}, var(--fg-u))`,
+      }}
+    >
+      {cells.map(({ k, row, column }) => {
+        const first = small || k % unit === 0
+        return (
+          <span
+            key={k}
+            className="relative flex items-center justify-center rounded-lg border-2 text-xs font-black"
+            style={{
+              gridRow: row + 1,
+              gridColumn: column + 1,
+              background: SNAKE_HEX[color],
+              borderColor: small ? BLOCK_STYLE[1].hex : BLOCK_STYLE[2].hex,
+              filter: !small && block(k) % 2 === 1 ? 'brightness(0.85)' : undefined,
+              color: '#ffffff',
+            }}
+          >
+            {first ? block(k) + 1 : ''}
+            {k === length - 1 ? (
+              <span className="absolute top-0.5 right-0.5 flex gap-0.5" aria-hidden="true">
+                <span className="size-1.5 rounded-full bg-slate-900" />
+                <span className="size-1.5 rounded-full bg-slate-900" />
+              </span>
+            ) : null}
+          </span>
+        )
+      })}
+    </span>
+  )
+}
+
 /** Intermediário: medir com blocos pequenos e grandes (pôr os blocos ou ler os já postos). */
 function UnitsMedir({
   config,
@@ -814,17 +878,37 @@ function UnitsMedir({
   marks,
   mode = 'play',
   onPlay,
+  onSay,
 }: FaiscaGameProps<'medir'> &
   Readonly<{ snakes: Snakes; units: NonNullable<FaiscaGameConfigOf<'medir'>['units']> }>) {
-  const [inSmall, setInSmall] = useState(false)
+  const [toySmall, setToySmall] = useState(false)
+  // Na rodada, medir com o pequeno fica na jogada: o Zappy sabe se a criança já mediu.
+  const inSmall = mode === 'play' ? Boolean(play.measured) : toySmall
   const still = mode === 'still'
   const span = Math.max(...snakes.map((snake) => snake.length)) + 2
   const filled = play.filled ?? [0, 0]
+  const smallSlot: 0 | 1 = units[0] === 1 ? 0 : 1
+  const smallDone = filled[smallSlot] >= (snakes[smallSlot]?.length ?? 0)
   const setFilled = (index: 0 | 1, value: number) => {
     const unit = units[index]
-    const max = Math.floor(((snakes[index]?.length ?? 0) + 2) / unit)
+    const length = snakes[index]?.length ?? 0
+    if (value > filled[index]) {
+      // As recusas do canvas: primeiro os pequenos em cima; nada passa do fim da fita.
+      if (unit !== 1 && !smallDone) {
+        onSay('Primeiro a fita de cima, com os pequenos.')
+        return
+      }
+      if (value * unit > length) {
+        onSay(
+          unit === 1 && index === smallSlot
+            ? 'A fita de cima já está coberta. Agora use os grandes embaixo.'
+            : 'Esse não cabe: passa do fim da fita.',
+        )
+        return
+      }
+    }
     const next = [...filled] as [number, number]
-    next[index] = Math.max(0, Math.min(max, value))
+    next[index] = Math.max(0, value)
     onPlay({ ...play, filled: next })
   }
   const drag = useFaiscaDrag((item, target) => {
@@ -871,6 +955,41 @@ function UnitsMedir({
               </span>
             </div>
           )
+          const measuredAs = inSmall ? 1 : unit
+          const sign = (
+            <span
+              className="flex items-center gap-1 rounded-xl bg-white px-2 py-1 text-xl font-black shadow"
+              aria-hidden="true"
+            >
+              <span
+                className="h-5 rounded border-2 border-white"
+                style={{
+                  width: `${measuredAs * 14}px`,
+                  background: BLOCK_STYLE[measuredAs].hex,
+                }}
+              />
+              {snake.length / measuredAs}
+            </span>
+          )
+          const body =
+            snake.coiled && !config.fill ? (
+              <span className="flex items-center gap-3">
+                <CoiledSnake
+                  length={snake.length}
+                  color={snake.color}
+                  unit={unit}
+                  small={inSmall || unit === 1}
+                />
+                {sign}
+              </span>
+            ) : config.fill ? (
+              tape
+            ) : (
+              <span className="flex items-center gap-3">
+                {tape}
+                {sign}
+              </span>
+            )
           return (
             <div
               key={snake.id}
@@ -938,20 +1057,25 @@ function UnitsMedir({
                     marks.has(snake.id) && 'fg-wrong ring-4 ring-rose-400',
                   )}
                 >
-                  {tape}
+                  {body}
                 </button>
               )}
             </div>
           )
         })}
       </div>
-      {!config.fill && !still ? (
+      {!config.fill && !still && !(mode === 'play' && inSmall) ? (
         <GameButton
           label="Medir com pequenos"
           tone="amber"
           pressed={inSmall}
           disabled={disabled}
-          onClick={() => setInSmall(!inSmall)}
+          onClick={() => {
+            if (mode === 'play') {
+              onPlay({ ...play, measured: true })
+              onSay('Agora as duas estão medidas com o bloco pequeno. Conte!')
+            } else setToySmall(!toySmall)
+          }}
         >
           <Ruler className="size-6" aria-hidden="true" />
           <span
@@ -960,7 +1084,7 @@ function UnitsMedir({
           />
         </GameButton>
       ) : null}
-      {config.asks.includes('quantos') && config.options && mode === 'play' ? (
+      {config.asks.includes('quantos') && config.options && mode === 'play' && smallDone ? (
         <AnswerCards
           options={config.options}
           value={play.count ?? null}

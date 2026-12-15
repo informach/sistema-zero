@@ -22,13 +22,15 @@ import {
   Sun,
   TrainFront,
 } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import {
   AnswerCards,
   Dots,
+  FAISCA_PACE,
   type FaiscaGameProps,
   GameButton,
+  useFaiscaCountAloud,
   useFaiscaDrag,
 } from './faisca-game-kit'
 
@@ -45,10 +47,25 @@ function NinhosClassic({
   onSay,
 }: FaiscaGameProps<'ninhos'>) {
   const [picked, setPicked] = useState<number | null>(null)
+  const counting = useFaiscaCountAloud(onSay)
+  /** Quem a pergunta conta: os dos ninhos, ou os que ficaram no chão. */
+  const counted =
+    config.question === 'nos_ninhos'
+      ? [...play.nestOf.keys()]
+          .filter((bird) => play.nestOf[bird] !== null)
+          .sort((a, b) => (play.nestOf[a] ?? 0) - (play.nestOf[b] ?? 0))
+      : [...play.nestOf.keys()].filter((bird) => play.nestOf[bird] === null)
+  const together = marks.has('contar-juntos')
+  // Errou a carta: o Zappy conta junto, em voz alta, um número em cima de cada passarinho.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: conta uma vez a cada devolutiva
+  useEffect(() => {
+    if (together) counting.start(counted.length)
+    else counting.stop()
+  }, [together])
   const placeIn = (bird: number, nest: number) => {
     const owner = play.nestOf.indexOf(nest)
     if (owner !== -1 && owner !== bird) {
-      onSay('Esse ninho já tem passarinho. Escolha outro.')
+      onSay('Esse ninho já tem passarinho!')
       return
     }
     onPlay({ ...play, nestOf: play.nestOf.map((value, index) => (index === bird ? nest : value)) })
@@ -75,11 +92,19 @@ function NinhosClassic({
         setPicked(picked === index ? null : index)
       })}
       className={cn(
-        'fg-pop flex size-16 touch-none items-center justify-center rounded-full bg-amber-100',
+        'fg-pop relative flex size-16 touch-none items-center justify-center rounded-full bg-amber-100',
         picked === index && 'ring-4 ring-sky-400',
       )}
     >
       <Bird className="size-10 text-amber-500" strokeWidth={2.4} aria-hidden="true" />
+      {together && counted.indexOf(index) !== -1 && counted.indexOf(index) < counting.count ? (
+        <span
+          className="fg-pop absolute -top-3 -right-2 flex size-8 items-center justify-center rounded-full bg-sky-600 text-lg font-black text-white"
+          aria-hidden="true"
+        >
+          {counted.indexOf(index) + 1}
+        </span>
+      ) : null}
     </button>
   )
   const ground = play.nestOf.flatMap((nest, index) => (nest === null ? [index] : []))
@@ -164,9 +189,11 @@ function BarquinhoClassic({
   marks,
   mode = 'play',
   onPlay,
+  onDecide,
   onSay,
 }: FaiscaGameProps<'barquinho'>) {
   const [shown, setShown] = useState(false)
+  const counting = useFaiscaCountAloud(onSay)
   const moves = config.moves ?? []
   const entering = moves
     .filter((move) => move.dir === 'in')
@@ -175,6 +202,14 @@ function BarquinhoClassic({
     .filter((move) => move.dir === 'out')
     .reduce((sum, move) => sum + move.count, 0)
   const inBoat = shown ? config.start + entering - leaving : config.start
+  /** Como no canvas: tocar a carta já mostra os sapos pulando, conta junto e então responde. */
+  const predict = (answer: number) => {
+    const next = { ...play, answer }
+    onPlay(next)
+    setShown(true)
+    onSay('Vamos ver o que acontece!')
+    counting.start(config.start + entering - leaving, () => (onDecide ?? onPlay)(next))
+  }
   return (
     <div className="flex flex-col items-center gap-5">
       <div className="flex w-full flex-wrap items-end justify-center gap-6">
@@ -205,6 +240,14 @@ function BarquinhoClassic({
                 // biome-ignore lint/suspicious/noArrayIndexKey: sapos iguais
                 <span key={index} className="relative">
                   <Frog className={shown ? 'fg-hop' : undefined} />
+                  {shown && index < counting.count ? (
+                    <span
+                      className="fg-pop absolute -top-4 left-3 flex size-7 items-center justify-center rounded-full bg-sky-600 font-black text-white"
+                      aria-hidden="true"
+                    >
+                      {index + 1}
+                    </span>
+                  ) : null}
                   {goingOut ? (
                     <ArrowUp
                       className="absolute -top-5 left-3 size-6 text-rose-500"
@@ -223,17 +266,17 @@ function BarquinhoClassic({
         <AnswerCards
           options={config.options}
           value={play.answer}
-          disabled={disabled || shown}
+          disabled={disabled || counting.running}
           marks={marks}
           label="Quantos vão ficar no barco?"
-          onPick={(answer) => onPlay({ ...play, answer })}
+          onPick={predict}
         />
       ) : null}
-      {mode === 'still' ? null : (
+      {mode === 'toy' ? (
         <GameButton
           label={shown ? 'Ver de novo' : 'Ver os sapos pularem'}
           tone="green"
-          disabled={disabled || (mode === 'play' && play.answer === null)}
+          disabled={disabled || counting.running}
           onClick={() => {
             setShown(!shown)
             if (!shown) onSay('Vamos ver o que acontece!')
@@ -241,7 +284,7 @@ function BarquinhoClassic({
         >
           <Play className="size-6" aria-hidden="true" /> {shown ? 'De novo' : 'Ver'}
         </GameButton>
-      )}
+      ) : null}
     </div>
   )
 }
@@ -330,6 +373,16 @@ export const BEAD_HEX: Record<(typeof FAISCA_BEAD_COLORS)[number], string> = {
   laranja: '#f97316',
 }
 
+/** A conta do colar é uma figura (sol, lua, estrela), como no canvas: dá para dizer em voz alta. */
+function BeadFace({ color }: Readonly<{ color: (typeof FAISCA_BEAD_COLORS)[number] }>) {
+  const picture = FAISCA_TRAIN_PICTURES[color as TrainColor]
+  if (!picture) return null
+  const Icon = picture === 'sol' ? Sun : picture === 'lua' ? Moon : Star
+  return <Icon className="size-7 fill-white text-white" strokeWidth={2} aria-hidden="true" />
+}
+
+const beadName = (color: string) => TRAIN_NAMES[color as TrainColor] ?? color
+
 function ColarClassic({ config, play, disabled, marks, onPlay, onSay }: FaiscaGameProps<'colar'>) {
   const blanks = faiscaBeadBlanks(config)
   const full = play.filled.every((value) => value !== null)
@@ -340,6 +393,7 @@ function ColarClassic({ config, play, disabled, marks, onPlay, onSay }: FaiscaGa
       return
     }
     onPlay({ ...play, filled: play.filled.map((value, index) => (index === slot ? color : value)) })
+    onSay(beadName(color))
   }
   return (
     <div className="flex flex-col items-center gap-6">
@@ -357,16 +411,18 @@ function ColarClassic({ config, play, disabled, marks, onPlay, onSay }: FaiscaGa
                 ) : null}
                 {blank === -1 ? (
                   <span
-                    className="block size-12 rounded-full border-4 border-white shadow"
+                    className="flex size-12 items-center justify-center rounded-full border-4 border-white shadow"
                     style={{ background: color ? BEAD_HEX[color] : undefined }}
                     role="img"
-                    aria-label={`Conta ${position + 1}: ${color}`}
-                  />
+                    aria-label={`Conta ${position + 1}: ${color ? beadName(color) : 'vazia'}`}
+                  >
+                    {color ? <BeadFace color={color} /> : null}
+                  </span>
                 ) : (
                   <button
                     type="button"
                     disabled={disabled || !color}
-                    aria-label={`Conta ${position + 1}: ${color ?? 'vazia'}${leaf ? ', embaixo da folha' : ''}`}
+                    aria-label={`Conta ${position + 1}: ${color ? beadName(color) : 'vazia'}${leaf ? ', embaixo da folha' : ''}`}
                     onClick={() =>
                       onPlay({
                         ...play,
@@ -375,12 +431,14 @@ function ColarClassic({ config, play, disabled, marks, onPlay, onSay }: FaiscaGa
                       })
                     }
                     className={cn(
-                      'block size-12 rounded-full border-4',
+                      'flex size-12 items-center justify-center rounded-full border-4',
                       color ? 'border-white shadow' : 'border-dashed border-slate-400 bg-white',
                       marks.has(`conta-${position}`) && 'fg-wrong border-rose-500',
                     )}
                     style={{ background: color ? BEAD_HEX[color] : undefined }}
-                  />
+                  >
+                    {color ? <BeadFace color={color} /> : null}
+                  </button>
                 )}
               </span>
               {config.cut && full && position < config.beads.length - 1 ? (
@@ -417,11 +475,13 @@ function ColarClassic({ config, play, disabled, marks, onPlay, onSay }: FaiscaGa
             key={color}
             type="button"
             disabled={disabled}
-            aria-label={`Pôr conta ${color}`}
+            aria-label={`Pôr conta ${color}${FAISCA_TRAIN_PICTURES[color as TrainColor] ? ` (${beadName(color)})` : ''}`}
             onClick={() => put(color)}
-            className="fg-pop size-16 rounded-full border-4 border-white shadow-[0_5px_0_rgb(0_0_0/0.15)]"
+            className="fg-pop flex size-16 items-center justify-center rounded-full border-4 border-white shadow-[0_5px_0_rgb(0_0_0/0.15)]"
             style={{ background: BEAD_HEX[color] }}
-          />
+          >
+            <BeadFace color={color} />
+          </button>
         ))}
       </div>
     </div>
@@ -507,7 +567,7 @@ function FilhotesGame({
   const placeIn = (worm: number, nest: number) => {
     if (play.nestOf[worm] === nest) return setPicked(null)
     if (eaten(nest) >= per) {
-      onSay('Esse filhote já comeu. Escolha outro.')
+      onSay(`Esse filhote já comeu ${per === 2 ? 'duas' : 'três'}! Dê para outro.`)
       return
     }
     onPlay({ ...play, nestOf: play.nestOf.map((value, index) => (index === worm ? nest : value)) })
@@ -637,8 +697,18 @@ function ViagemGame({
   marks,
   mode = 'play',
   onPlay,
+  onDecide,
   onSay,
 }: FaiscaGameProps<'barquinho'>) {
+  const counting = useFaiscaCountAloud(onSay)
+  const [touring, setTouring] = useState(false)
+  const tour = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(
+    () => () => {
+      if (tour.current) clearTimeout(tour.current)
+    },
+    [],
+  )
   const stops =
     config.stops ??
     (config.moves ?? []).map((move) =>
@@ -665,38 +735,58 @@ function ViagemGame({
     const parts = [stop.in ? `entram ${stop.in}` : '', stop.out ? `saem ${stop.out}` : '']
     onSay(`Parada ${k}: ${parts.filter(Boolean).join(' e ') || 'ninguém entra'}.`)
   }
-  const waiting = mode === 'play' && play.answer === null
-  const advance = () => {
-    if (back) {
-      if (step === 0) {
-        setStep(last)
-        onSay('O filme está no fim da viagem.')
+  /**
+   * Como no canvas: a viagem anda sozinha, parada por parada, o Zappy conta junto quem ficou e só
+   * então responde a carta escolhida.
+   */
+  const travel = () => {
+    if (mode === 'play' && play.answer === null) {
+      onSay(`Primeiro escolha uma carta: quant${bus ? 'as' : 'os'} ${who} no fim?`)
+      return
+    }
+    const chosen = play
+    if (tour.current) clearTimeout(tour.current)
+    counting.stop()
+    setTouring(true)
+    setStep(0)
+    const go = (k: number) => {
+      if (k > last) {
+        counting.start(countAt(last), () => {
+          setTouring(false)
+          if (mode === 'play') (onDecide ?? onPlay)(chosen)
+        })
         return
       }
-      const stop = stops[step - 1]
-      setStep(step - 1)
-      if (stop)
-        onSay(
-          `Voltando o filme: ${stop.in ? `saem as ${stop.in} que entraram` : ''}${stop.in && stop.out ? ' e ' : ''}${stop.out ? `voltam as ${stop.out} que saíram` : ''}.`,
-        )
+      setStep(k)
+      sayStop(k)
+      tour.current = setTimeout(() => go(k + 1), FAISCA_PACE.stop)
+    }
+    tour.current = setTimeout(() => go(1), FAISCA_PACE.stop / 2)
+  }
+  const advance = () => {
+    if (!back) {
+      travel()
       return
     }
-    if (step >= last) {
-      setStep(0)
+    if (step === 0) {
+      setStep(last)
+      onSay('O filme está no fim da viagem.')
       return
     }
-    setStep(step + 1)
-    sayStop(step + 1)
+    const stop = stops[step - 1]
+    setStep(step - 1)
+    if (stop)
+      onSay(
+        `Voltando o filme: ${stop.in ? `saem as ${stop.in} que entraram` : ''}${stop.in && stop.out ? ' e ' : ''}${stop.out ? `voltam as ${stop.out} que saíram` : ''}.`,
+      )
   }
   const label = back
     ? step === 0
       ? 'Ver de novo'
       : 'Voltar o filme'
-    : step === 0
+    : step === 0 && !touring
       ? 'Ver a viagem'
-      : step < last
-        ? 'Próxima parada'
-        : 'Ver de novo'
+      : 'Ver de novo'
   return (
     <div className="flex flex-col items-center gap-5">
       <div className="flex flex-col items-center">
@@ -723,7 +813,19 @@ function ViagemGame({
                   bus ? 'bg-sky-100' : 'bg-orange-300/60',
                 )}
               >
-                {seat < people ? <span className="fg-pop">{figure(seat)}</span> : null}
+                {seat < people ? (
+                  <span className="fg-pop relative">
+                    {figure(seat)}
+                    {!back && step === last && seat < counting.count ? (
+                      <span
+                        className="absolute -top-1 -right-2 flex size-6 items-center justify-center rounded-full bg-sky-600 text-sm font-black text-white"
+                        aria-hidden="true"
+                      >
+                        {seat + 1}
+                      </span>
+                    ) : null}
+                  </span>
+                ) : null}
               </span>
             ))}
           </div>
@@ -787,17 +889,20 @@ function ViagemGame({
         <AnswerCards
           options={config.options}
           value={play.answer}
-          disabled={disabled || step !== first}
+          disabled={disabled || (back ? step !== first : touring)}
           marks={marks}
           label={back ? 'Quantas havia antes?' : `Quantos ${who} no fim?`}
-          onPick={(answer) => onPlay({ ...play, answer })}
+          onPick={(answer) => {
+            onPlay({ ...play, answer })
+            if (!back) onSay('Agora aperte Ver a viagem!')
+          }}
         />
       ) : null}
       {mode === 'still' ? null : (
         <GameButton
           label={label}
           tone={back ? 'violet' : 'green'}
-          disabled={disabled || waiting}
+          disabled={disabled || touring}
           onClick={advance}
         >
           {back && step > 0 ? (
@@ -848,10 +953,13 @@ function MelanciaGame({ config, play, disabled, onPlay, onSay }: FaiscaGameProps
       return
     }
     onPlay({ ...play, right: play.right + 1, moves: play.moves + 1 })
+    // Como no canvas: o Zappy conta as maçãs do prato a cada uma.
+    onSay(play.right + 1 === 1 ? 'Uma maçã.' : `${play.right + 1} maçãs.`)
   }
   const takeBack = () => {
     if (play.right <= 0) return
     onPlay({ ...play, right: play.right - 1, moves: play.moves + 1 })
+    onSay(play.right - 1 === 1 ? 'Uma maçã.' : `${play.right - 1} maçãs.`)
   }
   const drag = useFaiscaDrag((item, target) => {
     if (item.startsWith('cesta') && target === 'right') put()
@@ -990,11 +1098,33 @@ function TremGame({
   }
   const [open, setOpen] = useState(false)
   const [lit, setLit] = useState<readonly number[]>([])
+  /** A tesoura: depois de qual vagão a criança cortou (só para ela ver onde o trem recomeça). */
+  const [cut, setCut] = useState<number | null>(null)
+  /** O que a criança imagina em cada vagão do túnel (tocar troca: vazio, sol, lua, estrela). */
+  const [guess, setGuess] = useState<Readonly<Record<number, TrainColor | null>>>({})
+  const counting = useFaiscaCountAloud(onSay)
   const period = trainPeriod(config.beads)
   const pictureAt = (index: number) => config.beads[index % period] ?? null
   const visible = config.beads.length
   const canOpen = mode === 'toy' && !disabled
   const countOf = train.countOf
+  const flagRound = mode === 'play' && train.flag !== undefined
+  const cutRight = cut === period
+  const together = flagRound && marks.has('dizer-juntos')
+  const nameOf = (color: string | null) =>
+    color ? (TRAIN_NAMES[color as TrainColor] ?? color) : ''
+  // Errou a figura: o Zappy diz o trem junto, vagão por vagão, até antes da bandeira.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: diz uma vez a cada devolutiva
+  useEffect(() => {
+    if (together && train.flag)
+      counting.start(
+        train.flag - 1,
+        () => onSay('E no vagão da bandeira?'),
+        (step) => nameOf(pictureAt(step - 1)),
+      )
+    else counting.stop()
+  }, [together])
+  const said = (index: number) => together && index < counting.count
   const wagonShell = (index: number, inside: ReactNode, hidden: boolean) => (
     <span className="relative flex flex-col items-center">
       {train.flag === index + 1 ? (
@@ -1007,7 +1137,16 @@ function TremGame({
         className={cn(
           'flex h-16 w-16 flex-col items-center justify-center rounded-xl border-4',
           hidden ? 'border-slate-600 bg-slate-700' : 'border-sky-700 bg-sky-100',
-          lit.includes(index) && 'border-amber-400 bg-amber-100 ring-4 ring-amber-300',
+          (lit.includes(index) || said(index)) &&
+            'border-amber-400 bg-amber-100 ring-4 ring-amber-300',
+          // Cortou certo: o pedaço que se repete, inteiro no começo e tracejado até a bandeira.
+          cutRight &&
+            train.flag !== undefined &&
+            index < train.flag &&
+            cn(
+              'outline-4 outline-offset-2 outline-emerald-500',
+              index < period ? 'outline' : 'outline-dashed',
+            ),
         )}
       >
         {inside}
@@ -1021,23 +1160,41 @@ function TremGame({
     const color = pictureAt(index)
     if (!countOf || !color) return
     if (color !== countOf) {
-      onSay(
-        `Esse vagão leva ${TRAIN_NAMES[color as TrainColor] ?? color}. Conte só ${TRAIN_NAMES[countOf as TrainColor] ?? countOf}.`,
-      )
+      onSay(`Esse é ${nameOf(color)}. Conte só ${nameOf(countOf)}s.`)
       return
     }
     const next = lit.includes(index) ? lit.filter((value) => value !== index) : [...lit, index]
     setLit(next)
     onSay(`${next.length}`)
   }
+  const snip = (after: number) => {
+    setCut(after)
+    onSay(
+      after === period
+        ? 'Isso! Aqui o trem recomeça. Continue até a bandeira.'
+        : after < period
+          ? 'Ainda não recomeçou. Olhe mais para a frente.'
+          : 'Passou! O trem já tinha recomeçado antes.',
+    )
+  }
+  const imagine = (index: number) => {
+    const order: (TrainColor | null)[] = [null, ...(config.colors as TrainColor[])]
+    const next = order[(order.indexOf(guess[index] ?? null) + 1) % order.length] ?? null
+    setGuess({ ...guess, [index]: next })
+    onSay(next ? nameOf(next) : 'Vazio.')
+  }
   const wagon = (index: number) => {
     const color = pictureAt(index)
     const hidden = index >= visible && !open
-    const name = color ? (TRAIN_NAMES[color as TrainColor] ?? color) : ''
-    const flagChoice = !hidden || train.flag !== index + 1 ? null : (play.flag ?? null)
+    const name = nameOf(color)
+    const flagWagon = train.flag === index + 1
+    const flagChoice = !hidden || !flagWagon ? null : (play.flag ?? null)
+    const imagined = hidden && !flagWagon ? (said(index) ? color : (guess[index] ?? null)) : null
     const inside = hidden ? (
       flagChoice ? (
         <TrainPicture color={flagChoice} className="opacity-60" />
+      ) : imagined ? (
+        <TrainPicture color={imagined} className={said(index) ? undefined : 'opacity-60'} />
       ) : null
     ) : color ? (
       <TrainPicture color={color} />
@@ -1055,6 +1212,19 @@ function TremGame({
           </button>
         </span>
       )
+    if (hidden && flagRound && !flagWagon)
+      return (
+        <span key={index} role="listitem">
+          <button
+            type="button"
+            disabled={disabled || together}
+            aria-label={`Vagão ${index + 1}: no túnel${imagined ? `, imaginado ${nameOf(imagined)}` : ''}. Tocar troca a figura`}
+            onClick={() => imagine(index)}
+          >
+            {wagonShell(index, inside, true)}
+          </button>
+        </span>
+      )
     return (
       <span
         key={index}
@@ -1065,17 +1235,47 @@ function TremGame({
       </span>
     )
   }
+  const scissors = (index: number) =>
+    flagRound && index < visible - 1 ? (
+      <span key={`tesoura-${index}`} role="listitem" className="self-center">
+        <button
+          type="button"
+          disabled={disabled}
+          aria-label={`Cortar aqui, depois do vagão ${index + 1}`}
+          aria-pressed={cut === index + 1}
+          onClick={() => snip(index + 1)}
+          className={cn(
+            '-mx-2 flex h-12 w-11 items-center justify-center rounded-full',
+            cut === index + 1
+              ? cutRight
+                ? 'bg-emerald-300'
+                : 'fg-wrong bg-rose-200'
+              : 'bg-white/70 hover:bg-amber-100',
+          )}
+        >
+          <Scissors className="size-5 text-slate-700" aria-hidden="true" />
+        </button>
+      </span>
+    ) : null
   const tunnel = Array.from({ length: train.wagons - visible }, (_, i) => visible + i)
+  const tunnelBox =
+    'max-w-full rounded-t-[3rem] border-8 border-b-0 border-stone-500 bg-stone-800 px-3 pt-8 pb-1'
   return (
     <div className="flex flex-col items-center gap-6">
       <div className="flex flex-wrap items-end justify-center gap-2">
         <TrainFront className="size-16 text-sky-700" aria-hidden="true" />
         <div role="list" className="flex flex-wrap items-end gap-2" aria-label="Vagões à vista">
-          {config.beads.map((_, index) => wagon(index))}
+          {config.beads.flatMap((_, index) => [wagon(index), scissors(index)])}
         </div>
         {open ? (
           <div role="list" className="flex flex-wrap items-end gap-2" aria-label="Vagões do túnel">
             {tunnel.map(wagon)}
+          </div>
+        ) : flagRound ? (
+          <div role="list" aria-label={`Túnel com ${tunnel.length} vagões`} className={tunnelBox}>
+            <span className="flex flex-wrap items-end justify-center gap-2">
+              {tunnel.map(wagon)}
+            </span>
           </div>
         ) : (
           <button
@@ -1086,7 +1286,7 @@ function TremGame({
               setOpen(true)
               onSay('O túnel abriu! O trem continua igual.')
             }}
-            className="max-w-full rounded-t-[3rem] border-8 border-b-0 border-stone-500 bg-stone-800 px-3 pt-8 pb-1 disabled:opacity-100"
+            className={cn(tunnelBox, 'disabled:opacity-100')}
           >
             <span className="flex flex-wrap items-end justify-center gap-2" aria-hidden="true">
               {tunnel.map(wagon)}

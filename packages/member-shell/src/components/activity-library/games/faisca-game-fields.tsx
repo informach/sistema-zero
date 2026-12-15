@@ -25,6 +25,7 @@ export function FaiscaGameFields({
   marks,
   mode = 'play',
   onChange,
+  onDecide,
   onSay,
 }: Readonly<{
   id: string
@@ -34,6 +35,8 @@ export function FaiscaGameFields({
   marks: ReadonlySet<string>
   mode?: FaiscaGameMode
   onChange: (state: ActivityFaiscaGameState) => void
+  /** O botão que decide (Voar!, Pronto!, Medir com dois blocos): guarda e confere já. */
+  onDecide?: (state: ActivityFaiscaGameState) => void
   onSay: (text: string) => void
 }>) {
   const play = state.play
@@ -44,6 +47,7 @@ export function FaiscaGameFields({
     mode,
     onSay,
     onPlay: (next: FaiscaGamePlay) => onChange({ ...state, play: next }),
+    onDecide: (next: FaiscaGamePlay) => (onDecide ?? onChange)({ ...state, play: next }),
   }
   if (config.mechanic === 'ninhos' && play.mechanic === 'ninhos')
     return <NinhosGame {...common} config={config} play={play} />

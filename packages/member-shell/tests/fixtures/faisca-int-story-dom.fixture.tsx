@@ -4,6 +4,7 @@ import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
   type FaiscaGameConfig,
+  faiscaGameHasCheckButton,
 } from '@sistemazero/core/activity-games'
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
@@ -117,9 +118,11 @@ test('as rodadas 10 a 12 aparecem sem levar a solução para a tela', () => {
           onChange={() => undefined}
           onReset={() => undefined}
           onCheck={() => undefined}
+          onDecide={() => undefined}
         />,
       )
-      expect(html).toContain('Conferir')
+      // Como nos canvas: só os jogos de montar e arrumar têm o Conferir; os outros respondem no toque.
+      expect(html.includes('aria-label="Conferir"')).toBe(faiscaGameHasCheckButton(item.config))
       expect(html).not.toContain(item.solution.explanation)
       for (const reason of item.solution.card?.reasons ?? [])
         if (reason) expect(html).not.toContain(reason)

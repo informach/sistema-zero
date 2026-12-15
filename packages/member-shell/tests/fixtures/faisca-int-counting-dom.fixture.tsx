@@ -9,12 +9,19 @@ import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-game
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
-import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
+import {
+  FAISCA_PACE,
+  type FaiscaGameMode,
+} from '../../src/components/activity-library/games/faisca-game-kit'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
+// A viagem e o contar junto andam sozinhos: aqui, depressa.
+FAISCA_PACE.count = 5
+FAISCA_PACE.stop = 10
+const settle = () => act(async () => new Promise((resolve) => setTimeout(resolve, 200)))
 
 function round(game: number, index: number): FaiscaCatalogRound {
   const item = FAISCA_INTERMEDIARIO_ACTIVITIES.find((entry) => entry.number === game)?.rounds[index]
@@ -132,9 +139,18 @@ test('filhotes e ônibus: rodadas 1 e 2 só com toques', async () => {
   expect(label(bus.container, '[aria-label$="no ônibus"]')).toBe('3 pessoas no ônibus')
   await bus.tap('4')
   await bus.tap('Ver a viagem')
-  await bus.tap('Próxima parada')
+  await settle()
   expect(label(bus.container, '[aria-label$="no ônibus"]')).toBe('4 pessoas no ônibus')
-  expect(bus.said).toEqual(['Parada 1: entram 2.', 'Parada 2: saem 1.'])
+  // Como no canvas: a viagem anda sozinha e o Zappy conta junto quem ficou.
+  expect(bus.said).toEqual([
+    'Agora aperte Ver a viagem!',
+    'Parada 1: entram 2.',
+    'Parada 2: saem 1.',
+    '1',
+    '2',
+    '3',
+    '4',
+  ])
   expect(evaluateFaiscaGame(round(2, 0).config, round(2, 0).solution, bus.state())).toMatchObject({
     result: 'passed',
   })
@@ -190,7 +206,7 @@ test('os brinquedos do cartão mexem sem as cartas de resposta', async () => {
   }
   await chicks.tap('Minhoca 11')
   await chicks.tap('Filhote 1')
-  expect(chicks.said.at(-1)).toBe('Esse filhote já comeu. Escolha outro.')
+  expect(chicks.said.at(-1)).toBe('Esse filhote já comeu duas! Dê para outro.')
   noCards(chicks.container, [8, 10, 12])
   await chicks.unmount()
 
@@ -211,7 +227,7 @@ test('os brinquedos do cartão mexem sem as cartas de resposta', async () => {
   await train.tap('Abrir o túnel')
   for (const wagon of [2, 3, 5, 6, 8, 9]) await train.tap(`Vagão ${wagon}`)
   await train.tap('Vagão 1')
-  expect(train.said.slice(-2)).toEqual(['6', 'Esse vagão leva sol. Conte só lua.'])
+  expect(train.said.slice(-2)).toEqual(['6', 'Esse é sol. Conte só luas.'])
   expect(train.container.textContent).toContain('6')
   await train.unmount()
 

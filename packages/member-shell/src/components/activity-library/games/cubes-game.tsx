@@ -1,7 +1,7 @@
 'use client'
 
 import { RotateCcw, RotateCw, Ungroup } from 'lucide-react'
-import { type CSSProperties, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { AnswerCards, type FaiscaGameProps, GameButton } from './faisca-game-kit'
 
 const SIZE = 56
@@ -37,6 +37,18 @@ export function Cubos3dGame({
   const [angle, setAngle] = useState(-35)
   const [apart, setApart] = useState(false)
   const dragFrom = useRef<{ x: number; angle: number } | null>(null)
+  // Errou para menos: o jogo ajuda sozinho, como no canvas (gira para ver atrás ou separa).
+  const turnHelp = marks.has('ajuda-girar')
+  const splitHelp = marks.has('ajuda-separar')
+  useEffect(() => {
+    if (turnHelp) setAngle((value) => value + 180)
+  }, [turnHelp])
+  useEffect(() => {
+    if (!splitHelp) return
+    setApart(true)
+    const timer = setTimeout(() => onSay('Separei os cubinhos. Agora conte um por um.'), 2600)
+    return () => clearTimeout(timer)
+  }, [splitHelp, onSay])
   const spread = apart ? 1.7 : 1
   const target = config.target
   const taken = new Set(config.cubes.map(key))
