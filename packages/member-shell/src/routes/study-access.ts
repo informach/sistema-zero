@@ -7,6 +7,7 @@ import { type GatewayModule, publicAuthPost } from '../server/gateway'
 import { type AuthTokens, type SessionModule, SessionUnavailableError } from '../server/session'
 import type { StudyAccessClient } from '../server/study-access'
 
+const pinInput = z.string().regex(/^([0-9]{4}|[0-9]{6})$/)
 const profileInput = z.object({ profileId: z.string().uuid() })
 const redeemInput = z.object({
   code: z.string().min(1).max(30),
@@ -77,6 +78,18 @@ export function createStudyAccessRoutes({
     },
     studyDevice: { GET: async () => result(await study.recognize()) },
     studyGrants: {
+      PATCH: async (req: Request) => {
+        const denied = await requireParent(req)
+        if (denied) return denied
+        const parsed = profileInput
+          .extend({ pin: pinInput.nullable() })
+          .strict()
+          .safeParse(await req.json().catch(() => null))
+        if (!parsed.success) return error('INVALID_INPUT', 400)
+        return result(
+          await gateway.gatewayFetch('/auth/kids/pin', { method: 'POST', body: parsed.data }),
+        )
+      },
       GET: async (req: Request) => {
         const denied = await requireParent(req)
         if (denied) return denied
@@ -139,21 +152,34 @@ export function createStudyAccessRoutes({
       POST: async (req: Request) => {
         const stale = await rejectStalePage(req)
         if (stale) return stale
-        const parsed = profileInput.safeParse(await req.json().catch(() => null))
+        const parsed = profileInput
+          .extend({ pin: pinInput.optional() })
+          .safeParse(await req.json().catch(() => null))
         if (!parsed.success) return error('INVALID_INPUT', 400)
         const deviceToken = await study.getDeviceToken()
         if (!deviceToken) return error('DEVICE_NOT_READY', 409)
         // Confere ANTES de encerrar o adulto; a autorização não nasce desta troca.
         const device = await study.recognize(false)
         if (device.status !== 200) return error('SERVICE_UNAVAILABLE', 503)
-        if (!device.body.profiles.some((p) => p.id === parsed.data.profileId && p.available))
-          return error('STUDY_ACCESS_REQUIRED', 403)
-        if (!(await endSession())) return error('SESSION_REVOKE_FAILED', 503)
+        const target = device.body.profiles.find(
+          (p) => p.id === parsed.data.profileId && p.available,
+        )
+        if (!target) return error('STUDY_ACCESS_REQUIRED', 403)
+        if (target.pinRequired && !parsed.data.pin) return error('STUDY_PIN_REQUIRED', 403)
+        // Na troca entre alunos o Auth só revoga a sessão do aparelho depois de validar o PIN.
+        // Preserve os cookies anteriores se a entrada for recusada. Adultos sempre saem antes.
+        const switchingStudent =
+          target.pinRequired && (await session.getSession())?.kids?.kind === 'student'
+        if (!switchingStudent && !(await endSession())) return error('SESSION_REVOKE_FAILED', 503)
         const response = await publicAuthPost<{ tokens?: AuthTokens }>('/auth/kids/enter', {
           deviceToken,
           ...parsed.data,
         })
         if (response.status !== 200 || !response.body?.tokens) return result(response)
+        if (switchingStudent && !(await endSession())) {
+          await gateway.logoutRequest(response.body.tokens.refreshToken)
+          return error('SESSION_REVOKE_FAILED', 503)
+        }
         await session.setSessionCookies(response.body.tokens)
         return NextResponse.json({ ok: true })
       },

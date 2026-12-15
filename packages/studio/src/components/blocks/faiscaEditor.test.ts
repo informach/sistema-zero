@@ -5,12 +5,14 @@ import { registerExtensionBlocks } from '../../blockly/blocks'
 import {
   attachSnapFeedback,
   isUserSnap,
+  OVER_TRASH_CLASS,
   SNAP_BOUNCE_CLASS,
   SNAP_BOUNCE_MS,
   TRASH_NEAR_CLASS,
 } from '../../blockly/snapFeedback'
 import { cenaVivaBlocks } from '../../official-extensions/cena-viva/blocks'
 import { cenaDrawerCss } from '../../official-extensions/cena-viva/faisca'
+import { CENA_VENDO_CLASS } from '../../official-extensions/cena-viva/stageWorkspace'
 import {
   CENA_LIT_CLASS,
   CENA_STARTER_HAT,
@@ -67,6 +69,7 @@ describe('o encaixe da Faísca (L3, A3)', () => {
   function snapWorkspace() {
     const classes = new Set<string>()
     const trashClasses = new Set<string>()
+    const injectionClasses = new Set<string>()
     const listeners: ((event: Blockly.Events.Abstract) => void)[] = []
     const calls: string[] = []
     const trashcan = {
@@ -87,6 +90,12 @@ describe('o encaixe da Faísca (L3, A3)', () => {
         listeners.splice(listeners.indexOf(fn), 1),
       getBlockById: (id: string) => (id === 'andar' ? block : null),
       trashcan,
+      getInjectionDiv: () => ({
+        classList: {
+          toggle: (name: string, on: boolean) =>
+            on ? injectionClasses.add(name) : injectionClasses.delete(name),
+        },
+      }),
       getParentSvg: () => ({
         querySelector: () => ({
           classList: {
@@ -99,7 +108,7 @@ describe('o encaixe da Faísca (L3, A3)', () => {
     const fire = (event: object) => {
       for (const fn of [...listeners]) fn(event as Blockly.Events.Abstract)
     }
-    return { workspace, classes, trashClasses, trashcan, calls, fire, listeners }
+    return { workspace, classes, trashClasses, injectionClasses, trashcan, calls, fire, listeners }
   }
 
   const snap = (extra: object = {}) => ({
@@ -150,11 +159,15 @@ describe('o encaixe da Faísca (L3, A3)', () => {
     const detach = attachSnapFeedback(ws.workspace, { isMuted: () => true })
     ws.trashcan.onDragEnter()
     expect(ws.trashClasses.has(TRASH_NEAR_CLASS)).toBe(true)
+    // A injeção também sabe: o bloco por cima fica translúcido e a lixeira aparece.
+    expect(ws.injectionClasses.has(OVER_TRASH_CLASS)).toBe(true)
     ws.trashcan.onDragExit()
     expect(ws.trashClasses.has(TRASH_NEAR_CLASS)).toBe(false)
+    expect(ws.injectionClasses.has(OVER_TRASH_CLASS)).toBe(false)
     ws.trashcan.onDragEnter()
     ws.trashcan.onDrop()
     expect(ws.trashClasses.has(TRASH_NEAR_CLASS)).toBe(false)
+    expect(ws.injectionClasses.has(OVER_TRASH_CLASS)).toBe(false)
     expect(ws.calls).toEqual(['enter', 'exit', 'enter', 'drop'])
     detach()
     expect(ws.trashcan.onDragEnter).toBe(original)
@@ -166,6 +179,19 @@ describe('o encaixe da Faísca (L3, A3)', () => {
       `@media (prefers-reduced-motion:no-preference){[data-sz-faisca] .${SNAP_BOUNCE_CLASS}{`,
     )
     expect(css).toContain(`.blocklyTrash.${TRASH_NEAR_CLASS}`)
+    // O bloco arrastado (camada própria por cima de tudo) fica translúcido sobre a lixeira.
+    expect(css).toContain(
+      `[data-sz-faisca] .injectionDiv.${OVER_TRASH_CLASS} .blocklyBlockDragSurface{opacity:.4}`,
+    )
+    expect(css).toContain(
+      '@media (prefers-reduced-motion:no-preference){[data-sz-faisca] .blocklyBlockDragSurface{transition',
+    )
+  })
+
+  test('F7: com os programas de um personagem em destaque, os outros esmaecem', () => {
+    expect(cenaDrawerCss()).toContain(
+      `.injectionDiv.${CENA_VENDO_CLASS} .blocklyBlockCanvas>.blocklyDraggable:not(.sz-cv-ver){opacity:.4}`,
+    )
   })
 })
 

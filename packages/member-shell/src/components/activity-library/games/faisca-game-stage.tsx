@@ -2,11 +2,12 @@
 
 import type { ActivityInteractionView } from '@sistemazero/core/activity-attempts'
 import type { ActivityFaiscaGameState, FaiscaGameConfig } from '@sistemazero/core/activity-games'
-import { Check, Lightbulb, RotateCcw, Star } from 'lucide-react'
+import { ArrowLeft, Check, Lightbulb, RotateCcw, Star, ToyBrick } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
+import { FaiscaCardOptions } from './faisca-card'
 import { FaiscaGameFields } from './faisca-game-fields'
 import { GameButton } from './faisca-game-kit'
 
@@ -49,12 +50,17 @@ export function FaiscaGameStage({
   onCheck: () => void
 }>) {
   const [said, setSaid] = useState<string | null>(null)
+  const card = config.card
+  /** No cartão de desafio: a criança está no cartão ou testando no brinquedo. */
+  const [view, setView] = useState<'cartao' | 'brinquedo'>('cartao')
+  const toy = Boolean(card) && view === 'brinquedo'
+  const asked = toy && card ? card.toyPrompt : prompt
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
     if (result) setSaid(null)
   }, [result])
-  const balloon = said ?? (checked && result?.feedback ? result.feedback : prompt)
+  const balloon = said ?? (checked && result?.feedback && !toy ? result.feedback : asked)
   const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
   const locked = disabled || readOnly || passed
   return (
@@ -63,7 +69,7 @@ export function FaiscaGameStage({
         <button
           type="button"
           aria-label="Ouvir a pergunta de novo"
-          onClick={() => setSaid(prompt)}
+          onClick={() => setSaid(asked)}
           className="shrink-0 rounded-full"
         >
           <ZappyStill
@@ -88,18 +94,80 @@ export function FaiscaGameStage({
           passed && 'pointer-events-none',
         )}
       >
-        <FaiscaGameFields
-          id={stepId}
-          config={config}
-          state={state}
-          disabled={locked}
-          marks={marks}
-          onChange={(next) => {
-            setSaid(null)
-            onChange(next)
-          }}
-          onSay={setSaid}
-        />
+        {card ? (
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full bg-violet-100 px-4 py-1 text-base font-black text-violet-700">
+                {toy ? 'Brinquedo do cartão' : 'Cartão de desafio'}
+              </span>
+              {toy ? (
+                <GameButton
+                  label="Voltar ao cartão"
+                  tone="violet"
+                  onClick={() => setView('cartao')}
+                >
+                  <ArrowLeft className="size-6" aria-hidden="true" /> Voltar ao cartão
+                </GameButton>
+              ) : (
+                <GameButton
+                  label="Testar no brinquedo"
+                  tone="violet"
+                  disabled={locked}
+                  onClick={() => {
+                    setSaid(null)
+                    setView('brinquedo')
+                    if (!state.tested) {
+                      onChange({ ...state, tested: true })
+                      onHint()
+                    }
+                  }}
+                >
+                  <ToyBrick className="size-6" aria-hidden="true" /> Testar no brinquedo
+                </GameButton>
+              )}
+            </div>
+            <div data-fg-view={toy ? 'brinquedo' : 'cartao'}>
+              <FaiscaGameFields
+                id={stepId}
+                config={config}
+                state={state}
+                disabled={locked}
+                marks={toy ? new Set() : marks}
+                mode={toy ? 'toy' : 'still'}
+                onChange={(next) => {
+                  setSaid(null)
+                  onChange(next)
+                }}
+                onSay={setSaid}
+              />
+            </div>
+            {toy ? null : (
+              <FaiscaCardOptions
+                config={config}
+                choice={state.choice ?? null}
+                disabled={locked}
+                marks={marks}
+                onChoose={(choice) => {
+                  setSaid(null)
+                  onChange({ ...state, choice })
+                }}
+              />
+            )}
+          </div>
+        ) : (
+          <FaiscaGameFields
+            id={stepId}
+            config={config}
+            state={state}
+            disabled={locked}
+            marks={marks}
+            onChange={(next) => {
+              setSaid(null)
+              onChange(next)
+            }}
+            onSay={setSaid}
+          />
+        )}
         {passed ? (
           <div
             className="fg-celebrate pointer-events-none absolute inset-0 flex items-center justify-center"
@@ -137,6 +205,7 @@ export function FaiscaGameStage({
             disabled={disabled}
             onClick={() => {
               setSaid(null)
+              setView('cartao')
               onReset()
             }}
           >
@@ -145,7 +214,7 @@ export function FaiscaGameStage({
           <GameButton
             label="Conferir"
             tone="green"
-            disabled={!canCheck}
+            disabled={!canCheck || toy}
             onClick={onCheck}
             className="min-h-16 px-8 text-xl"
           >

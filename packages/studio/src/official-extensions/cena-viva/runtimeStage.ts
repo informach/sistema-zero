@@ -121,11 +121,13 @@ export const cenaStageShellSource = `
     if (STILL || !P.stageBox) return;
     var from = P.stageBox.getBoundingClientRect(), to = P.placar.getBoundingClientRect();
     var x = from.left + from.width / 2 - 28, y = from.top + from.height / 2 - 28;
-    var star = el('div', 'position:fixed;left:' + x + 'px;top:' + y + 'px;pointer-events:none;z-index:5', document.body);
+    var star = el('div', 'position:fixed;left:' + x + 'px;top:' + y + 'px;pointer-events:none;z-index:5', P.stageBox);
+    star.setAttribute('data-sz-cena-voo', '');
     star.innerHTML = starSvg(true, 56);
     var fly = animate(star, [{ transform: 'scale(1.5)' }, { transform: 'translate(' + (to.right - 50 - x) + 'px,' + (to.top - y) + 'px) scale(.6)', opacity: 0.5 }], 650);
     if (!fly) { star.remove(); return; }
     fly.onfinish = function () {
+      if (!star.isConnected) return;
       star.remove();
       if (P) animate(P.placar, [{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }], 300);
     };
@@ -139,6 +141,11 @@ export const cenaStageShellSource = `
     star.innerHTML = starSvg(true, '100%');
     animate(star, [{ transform: 'scale(0) rotate(-40deg)' }, { transform: 'scale(1.15) rotate(8deg)', offset: 0.6 }, { transform: 'scale(1)' }], 650);
     setTimeout(function () { big.remove(); }, 2200);
+  }
+  function clearParty() {
+    P.celebrate = 0;
+    P.stageBox.querySelectorAll('[data-sz-cena-festa],[data-sz-cena-voo]').forEach(function (e) { e.remove(); });
+    if (P.placar.getAnimations) P.placar.getAnimations().forEach(function (a) { a.cancel(); });
   }
   var FLAG_SVG = svg('<path d="M14 42V6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 8h20l-5 7 5 7H14" fill="#fff"/>', 40);
   var STOP_SVG = svg('<rect x="10" y="10" width="28" height="28" rx="5" fill="#fff"/>', 34);
@@ -156,9 +163,9 @@ export const cenaStageShellSource = `
   function bigButton(parent, label, colour, shadow, icon, onPress, name) {
     // O Explorador lê palavras curtas: o nome embaixo do botão (o rótulo acessível é o mesmo).
     var box = name ? el('span', 'display:flex;flex-direction:column;align-items:center;gap:4px;color:#cbd4e8;font-size:13px;font-weight:800', parent) : parent;
-    // Com o Começo na Faísca (três botões, sem nomes), 58 px: a barra cabe com as três estrelas.
-    var size = name ? 62 : P.guia ? 58 : 72;
-    var b = el('button', 'display:inline-flex;align-items:center;justify-content:center;width:' + size + 'px;height:' + size + 'px;border-radius:999px;border:0;cursor:pointer;background:' + colour + ';box-shadow:0 5px 0 ' + shadow + ';touch-action:manipulation', box);
+    // A Faísca reduz as margens, os botões e as estrelas conforme a largura da prévia.
+    var size = name ? '62px' : P.guia ? 'clamp(44px,14vw,58px)' : '72px';
+    var b = el('button', 'display:inline-flex;align-items:center;justify-content:center;width:' + size + ';height:' + size + ';border-radius:999px;border:0;cursor:pointer;background:' + colour + ';box-shadow:0 5px 0 ' + shadow + ';touch-action:manipulation', box);
     b.type = 'button';
     b.setAttribute('aria-label', label);
     b.innerHTML = icon;
@@ -182,7 +189,7 @@ export const cenaStageShellSource = `
     P.escolhido = isName(info.escolhido) && P.actors[info.escolhido] ? info.escolhido : (P.order[0] || '');
     P.parado = info.parado === true;
     stopSounds();
-    P.celebrate = 0;
+    clearParty();
     clearObservations();
     showLoop(null);
     setStars(info.stars || 0, info.counterControls ? info.initialStars : undefined);
@@ -230,6 +237,11 @@ export const cenaStageShellSource = `
     var row = ex ? el('div', 'display:flex;align-items:center;gap:8px', score) : score;
     P.placar = el('div', 'display:flex;gap:8px', row);
     P.placar.setAttribute('role', 'img');
+    if (guia && !ex) {
+      bar.style.padding = '0 min(3vw,20px)';
+      buttons.style.gap = 'min(2.5vw,14px)';
+      P.placar.style.gap = 'min(1vw,8px)';
+    }
     if (ex) {
       P.starNumber = el('span', 'color:#fff;font-weight:900;font-size:24px;min-width:1ch', row);
       P.starNumber.setAttribute('aria-hidden', 'true');
@@ -281,7 +293,8 @@ export const cenaStageShellSource = `
       a.dur = 0; a.jumpDur = 0; a.visible = true; a.size = 1; a.face = ''; a.frame = 1; a.trail = [];
     });
     P.light = P.info ? P.info.light !== false : true;
-    P.celebrate = 0;
+    if (P.info) P.scene = P.info.scene;
+    clearParty();
     stopSounds();
   }
 
@@ -291,7 +304,7 @@ export const cenaStageShellSource = `
       var up = typeof P.stars === 'number' && count > P.stars;
       P.stars = count;
       var html = '';
-      for (var i = 0; i < STATE_ICONS.maxStars; i++) html += starSvg(i < count);
+      for (var i = 0; i < STATE_ICONS.maxStars; i++) html += starSvg(i < count, P.guia && !P.explorador ? 'min(10vw,44px)' : 44);
       P.placar.innerHTML = html;
       P.placar.setAttribute('aria-label', 'Placar: ' + count + ' de ' + STATE_ICONS.maxStars + ' estrelas');
       if (P.starNumber) P.starNumber.textContent = String(count);
@@ -488,8 +501,7 @@ export const cenaStageShellSource = `
     recording: function (name, recordingName) { return recording(recordingName); },
     celebrate: function () {
       if (!P) return 0;
-      P.celebrate = now();
-      viewCelebrate();
+      if (!STILL) { P.celebrate = now(); viewCelebrate(); }
       bigStar();
       G.playFx('win');
       return 0;
@@ -514,6 +526,7 @@ export const cenaStageShellSource = `
     },
     dispose: function () {
       if (!P) return 0;
+      clearParty();
       cancelDrawReset();
       if (typeof P.stopLoop === 'function') P.stopLoop();
       viewDispose();

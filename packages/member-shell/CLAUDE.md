@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Ouvir redondo: `ZappyOuvirButton compacto` (15/12/2026)
+
+- `compacto` mostra só o alto-falante num círculo de 48 px (`size-12`); a palavra "Ouvir" (ou
+  "Parar", "Carregando…") fica `sr-only`, então o nome acessível não muda e os testes que acham o
+  botão por `{ name: 'Ouvir' }` seguem valendo. Usado no Início da Faísca (canvas de 15/12/2026).
+
 ## Pensa Faísca → Estúdio: "Fazer no Estúdio" (15/12/2026)
 
 - `lib/pensa-idea.ts`: `pensaIdeaStudioPath(boardId)` (`/estudio?projeto=ideia-<hex>&ideia=<quadro>`),

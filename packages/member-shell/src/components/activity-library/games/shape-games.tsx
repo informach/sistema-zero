@@ -1,28 +1,37 @@
 'use client'
 
 import {
+  FAISCA_CARD_LETTERS,
   type FAISCA_PATH_COMMANDS,
+  type FaiscaCard,
   type FaiscaCell,
+  type FaiscaGameConfigOf,
+  faiscaAssemblyCells,
   faiscaPlacedCells,
   faiscaRotateCells,
   faiscaTracePath,
 } from '@sistemazero/core/activity-games'
 import {
+  Apple,
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUp,
   Crown,
   Delete,
+  Flower2,
   House,
   Mountain,
   Play,
+  Plus,
   RotateCw,
+  Ruler,
   Undo2,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { BEAD_HEX } from './counting-games'
+import { TRAIL_HEX } from './faisca-card'
 import { AnswerCards, type FaiscaGameProps, GameButton, useFaiscaDrag } from './faisca-game-kit'
 
 const CELL = 44
@@ -142,29 +151,56 @@ const ARROWS: Record<PathCommand, { icon: typeof ArrowUp; label: string; key: st
   left: { icon: ArrowLeft, label: 'Para a esquerda', key: 'ArrowLeft' },
 }
 
+const WAYPOINT_ICON = {
+  maca: { icon: Apple, label: 'maçã', color: 'text-red-600' },
+  flor: { icon: Flower2, label: 'flor', color: 'text-pink-600' },
+} as const
+
+/** Letra da alternativa marcada em cada casa da malha (cartão de desafio). */
+function cardCellLetters(card: FaiscaCard | undefined): Map<string, string> {
+  const letters = new Map<string, string>()
+  for (const [index, option] of (card?.options ?? []).entries())
+    if (option.kind === 'casa')
+      letters.set(`${option.x},${option.y}`, FAISCA_CARD_LETTERS[index] ?? '')
+  return letters
+}
+
 export function CaminhoGame({
   config,
   play,
   disabled,
   marks,
+  mode = 'play',
   onPlay,
   onSay,
 }: FaiscaGameProps<'caminho'>) {
   const [step, setStep] = useState<number | null>(null)
-  const trace = faiscaTracePath(config, play.commands)
+  /** Só com setas prontas: depois de voar, o Zappy fica onde parou. */
+  const [landed, setLanded] = useState(false)
+  const given = config.given
+  const commands = given ?? play.commands
+  const trace = faiscaTracePath(config, commands)
+  const still = mode === 'still'
   useEffect(() => {
     if (step === null) return
     if (step >= trace.points.length - 1) {
       const timer = setTimeout(() => {
         setStep(null)
-        if (trace.blockedAt !== null) onSay('Opa! O Zappy bateu. Troque a seta vermelha.')
+        if (given) {
+          setLanded(true)
+          onSay(
+            trace.blockedAt !== null
+              ? 'Opa! O Zappy bateu.'
+              : 'O Zappy parou aqui. Qual letra é essa casa?',
+          )
+        } else if (trace.blockedAt !== null) onSay('Opa! O Zappy bateu. Troque a seta vermelha.')
         else if (!trace.reached) onSay('Ainda não chegou. Faltam setas.')
       }, 600)
       return () => clearTimeout(timer)
     }
     const timer = setTimeout(() => setStep(step + 1), 450)
     return () => clearTimeout(timer)
-  }, [step, trace, onSay])
+  }, [step, trace, onSay, given])
   const add = (command: PathCommand) => {
     if (play.commands.length >= config.maxCommands) {
       onSay('Não cabem mais setas.')
@@ -172,8 +208,20 @@ export function CaminhoGame({
     }
     onPlay({ ...play, commands: [...play.commands, command] })
   }
-  const zappy = trace.points[step ?? 0] ?? config.start
+  const end = trace.points.at(-1) ?? config.start
+  const zappy = given && landed && step === null ? end : (trace.points[step ?? 0] ?? config.start)
   const blocked = trace.blockedAt
+  /** O caminho já percorrido acende; com setas prontas, só depois de voar (senão entrega). */
+  const shown =
+    step !== null
+      ? trace.points.slice(0, step + 1)
+      : given
+        ? landed
+          ? trace.points
+          : [config.start]
+        : trace.points
+  const stops = config.waypoints ?? []
+  const letters = cardCellLetters(config.card)
   return (
     <div className="flex flex-col items-center gap-5">
       <div
@@ -189,15 +237,20 @@ export function CaminhoGame({
           const x = index % config.columns
           const y = Math.floor(index / config.columns)
           const rock = config.rocks.some((item) => item.x === x && item.y === y)
-          const home = config.home.x === x && config.home.y === y
-          const walked = trace.points.some((point) => point.x === x && point.y === y)
+          const home = config.home?.x === x && config.home?.y === y
+          const walked = shown.some((point) => point.x === x && point.y === y)
           const here = zappy.x === x && zappy.y === y
+          const stop = stops.find((item) => item.x === x && item.y === y)
+          const letter = letters.get(`${x},${y}`)
+          const Waypoint = stop ? WAYPOINT_ICON[stop.picture] : null
           return (
             <div
               key={`${x},${y}`}
               className={cn(
-                'flex aspect-square items-center justify-center rounded-xl bg-lime-100',
-                walked && step === null && 'bg-amber-100',
+                'relative flex aspect-square items-center justify-center rounded-xl bg-lime-100',
+                walked && step === null && !still && 'bg-amber-100',
+                letter && 'bg-violet-100',
+                stop && marks.has(`parada-${x},${y}`) && 'fg-wrong ring-4 ring-rose-400',
               )}
             >
               {rock ? (
@@ -206,11 +259,32 @@ export function CaminhoGame({
               {home ? (
                 <House className="size-[70%] max-w-8 text-rose-500" aria-label="casa" />
               ) : null}
+              {Waypoint && !here ? (
+                <span
+                  className={cn(
+                    'flex size-[80%] max-w-9 items-center justify-center rounded-full',
+                    walked && !still ? 'bg-amber-300 ring-2 ring-amber-500' : 'bg-white/70',
+                  )}
+                  role="img"
+                  aria-label={`${Waypoint.label}${walked && !still ? ', visitada' : ''}`}
+                >
+                  <Waypoint.icon className={cn('size-[75%]', Waypoint.color)} aria-hidden="true" />
+                </span>
+              ) : null}
+              {letter && !here ? (
+                <span
+                  className="flex size-[80%] max-w-9 items-center justify-center rounded-full bg-violet-500 text-base font-black text-white"
+                  role="img"
+                  aria-label={`casa ${letter}`}
+                >
+                  {letter}
+                </span>
+              ) : null}
               {here ? (
                 <span
                   className="fg-pop flex size-[80%] max-w-9 items-center justify-center rounded-full bg-sky-500 text-xs font-black text-white"
                   role="img"
-                  aria-label="Zappy"
+                  aria-label={letter ? `Zappy, na casa ${letter}` : 'Zappy'}
                 >
                   Z
                 </span>
@@ -219,8 +293,11 @@ export function CaminhoGame({
           )
         })}
       </div>
-      <ol className="flex min-h-12 flex-wrap justify-center gap-1" aria-label="Setas montadas">
-        {play.commands.map((command, index) => {
+      <ol
+        className="flex min-h-12 flex-wrap justify-center gap-1"
+        aria-label={given ? 'Setas prontas' : 'Setas montadas'}
+      >
+        {commands.map((command, index) => {
           const Icon = ARROWS[command].icon
           return (
             // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade do passo
@@ -228,6 +305,7 @@ export function CaminhoGame({
               <span
                 className={cn(
                   'flex size-11 items-center justify-center rounded-xl bg-white shadow',
+                  given && 'bg-sky-50 ring-2 ring-sky-200',
                   step === index + 1 && 'bg-amber-300',
                   (marks.has(`passo-${index}`) || (step === null && blocked === index)) &&
                     'fg-wrong bg-rose-300',
@@ -241,37 +319,46 @@ export function CaminhoGame({
           )
         })}
       </ol>
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {(Object.keys(ARROWS) as PathCommand[]).map((command) => {
-          const Icon = ARROWS[command].icon
-          return (
+      {still ? null : (
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {given
+            ? null
+            : (Object.keys(ARROWS) as PathCommand[]).map((command) => {
+                const Icon = ARROWS[command].icon
+                return (
+                  <GameButton
+                    key={command}
+                    label={ARROWS[command].label}
+                    disabled={disabled}
+                    onClick={() => add(command)}
+                  >
+                    <Icon className="size-7" aria-hidden="true" />
+                  </GameButton>
+                )
+              })}
+          {given ? null : (
             <GameButton
-              key={command}
-              label={ARROWS[command].label}
-              disabled={disabled}
-              onClick={() => add(command)}
+              label="Apagar a última seta"
+              tone="rose"
+              disabled={disabled || play.commands.length === 0}
+              onClick={() => onPlay({ ...play, commands: play.commands.slice(0, -1) })}
             >
-              <Icon className="size-7" aria-hidden="true" />
+              <Delete className="size-7" aria-hidden="true" />
             </GameButton>
-          )
-        })}
-        <GameButton
-          label="Apagar a última seta"
-          tone="rose"
-          disabled={disabled || play.commands.length === 0}
-          onClick={() => onPlay({ ...play, commands: play.commands.slice(0, -1) })}
-        >
-          <Delete className="size-7" aria-hidden="true" />
-        </GameButton>
-        <GameButton
-          label="Voar"
-          tone="green"
-          disabled={disabled || play.commands.length === 0 || step !== null}
-          onClick={() => setStep(0)}
-        >
-          <Play className="size-7" aria-hidden="true" /> Voar!
-        </GameButton>
-      </div>
+          )}
+          <GameButton
+            label="Voar"
+            tone="green"
+            disabled={disabled || commands.length === 0 || step !== null}
+            onClick={() => {
+              setLanded(false)
+              setStep(0)
+            }}
+          >
+            <Play className="size-7" aria-hidden="true" /> Voar!
+          </GameButton>
+        </div>
+      )}
     </div>
   )
 }
@@ -283,14 +370,20 @@ export function MontagemGame({
   play,
   disabled,
   marks,
+  mode = 'play',
   onPlay,
   onSay,
 }: FaiscaGameProps<'montagem'>) {
   const [selected, setSelected] = useState<string | null>(null)
   const [trayTurns, setTrayTurns] = useState<Record<string, number>>({})
-  const target = bounds(config.target)
-  const columns = target.width + 2
-  const rows = target.height + 2
+  const still = mode === 'still'
+  const blockedCells = config.blocked ?? []
+  // O quadro mostra o alvo e as casas ocupadas, com uma casa de folga em volta.
+  const frame = [...config.target, ...blockedCells]
+  const originX = Math.min(...frame.map(([x]) => x)) - 1
+  const originY = Math.min(...frame.map(([, y]) => y)) - 1
+  const columns = Math.max(...frame.map(([x]) => x)) - originX + 2
+  const rows = Math.max(...frame.map(([, y]) => y)) - originY + 2
   const poseOf = (id: string) => play.placed.find((pose) => pose.id === id)
   const pieceOf = (id: string) => config.pieces.find((piece) => piece.id === id)
   const turnsOf = (id: string) => poseOf(id)?.turns ?? trayTurns[id] ?? 0
@@ -339,140 +432,163 @@ export function MontagemGame({
       ),
     })
   }
-  const targetSet = new Set(config.target.map(([x, y]) => `${x + 1},${y + 1}`))
+  const targetSet = new Set(config.target.map(([x, y]) => `${x},${y}`))
+  const blockedSet = new Set(blockedCells.map(([x, y]) => `${x},${y}`))
+  // No brinquedo do cartão, o quadro acende quando a peça fecha o buraco.
+  const fits =
+    mode === 'toy' &&
+    play.placed.length > 0 &&
+    (() => {
+      const result = faiscaAssemblyCells(config, play.placed)
+      return !result.outside.length && !result.overlap.length && !result.holes.length
+    })()
   return (
     <div className="flex flex-col items-center gap-5">
       <div
-        className="relative grid gap-0 rounded-3xl bg-sky-50 p-2"
+        className={cn(
+          'relative grid gap-0 rounded-3xl bg-sky-50 p-2',
+          fits && 'ring-4 ring-emerald-400',
+        )}
         style={{ gridTemplateColumns: `repeat(${columns}, ${CELL}px)` }}
         role="group"
-        aria-label="Quadro"
+        aria-label={fits ? 'Quadro: a peça encaixou' : 'Quadro'}
       >
         {Array.from({ length: columns * rows }, (_, index) => {
-          const x = (index % columns) - 1
-          const y = Math.floor(index / columns) - 1
+          const x = (index % columns) + originX
+          const y = Math.floor(index / columns) + originY
           const key = `${x},${y}`
-          const inTarget = targetSet.has(`${x + 1},${y + 1}`)
+          const inTarget = targetSet.has(key)
+          const isBlocked = blockedSet.has(key)
           const count = occupied.get(key) ?? 0
+          const label = `Casa ${x - originX + 1}, ${y - originY + 1}${inTarget ? ', do contorno' : ''}${isBlocked ? ', ocupada' : ''}`
+          const look = cn(
+            'size-11 rounded-md',
+            inTarget ? 'border-2 border-dashed border-sky-400 bg-white' : 'bg-transparent',
+            isBlocked && 'border-2 border-stone-500 bg-stone-400',
+            count > 1 && 'bg-rose-300',
+            count === 1 && !inTarget && 'bg-amber-200',
+            marks.has(`celula-${key}`) && 'fg-wrong bg-rose-300',
+          )
+          if (still) return <div key={key} className={look} />
           return (
             <button
               key={key}
               type="button"
               data-fg-drop={key}
               disabled={disabled}
-              aria-label={`Casa ${x + 2}, ${y + 2}${inTarget ? ', do contorno' : ''}`}
+              aria-label={label}
               onClick={() => (selected ? place(selected, x, y) : undefined)}
-              className={cn(
-                'size-11 rounded-md',
-                inTarget ? 'border-2 border-dashed border-sky-400 bg-white' : 'bg-transparent',
-                count > 1 && 'bg-rose-300',
-                count === 1 && !inTarget && 'bg-amber-200',
-                marks.has(`celula-${key}`) && 'fg-wrong bg-rose-300',
-              )}
+              className={look}
             />
           )
         })}
-        {play.placed.map((pose) => {
-          const piece = pieceOf(pose.id)
-          if (!piece) return null
-          const cells = faiscaRotateCells(piece.cells, pose.turns)
-          const minX = Math.min(...faiscaPlacedCells(piece.cells, pose).map(([x]) => x))
-          const minY = Math.min(...faiscaPlacedCells(piece.cells, pose).map(([, y]) => y))
-          const handlers = drag.bind(pose.id, disabled)
-          return (
-            <button
-              key={pose.id}
-              type="button"
-              disabled={disabled}
-              aria-label={`Peça ${piece.id}: tocar escolhe, setas movem`}
-              aria-pressed={selected === pose.id}
-              {...handlers}
-              onClick={drag.tap(() =>
-                selected === pose.id ? rotate(pose.id) : setSelected(pose.id),
-              )}
-              onKeyDown={(event) => {
-                const delta = {
-                  ArrowUp: [0, -1],
-                  ArrowDown: [0, 1],
-                  ArrowLeft: [-1, 0],
-                  ArrowRight: [1, 0],
-                }[event.key]
-                if (!delta) return
-                event.preventDefault()
-                move(pose.id, delta[0] ?? 0, delta[1] ?? 0)
-              }}
-              className={cn(
-                'absolute touch-none opacity-90',
-                selected === pose.id && 'ring-4 ring-amber-300',
-              )}
-              style={{
-                left: 8 + (minX + 1) * CELL,
-                top: 8 + (minY + 1) * CELL,
-                transform: handlers.style?.transform,
-                zIndex: handlers.style?.zIndex,
-              }}
-            >
-              <Shape cells={cells} color={BEAD_HEX[piece.color]} />
-            </button>
-          )
-        })}
+        {still
+          ? null
+          : play.placed.map((pose) => {
+              const piece = pieceOf(pose.id)
+              if (!piece) return null
+              const cells = faiscaRotateCells(piece.cells, pose.turns)
+              const minX = Math.min(...faiscaPlacedCells(piece.cells, pose).map(([x]) => x))
+              const minY = Math.min(...faiscaPlacedCells(piece.cells, pose).map(([, y]) => y))
+              const handlers = drag.bind(pose.id, disabled)
+              return (
+                <button
+                  key={pose.id}
+                  type="button"
+                  disabled={disabled}
+                  aria-label={`Peça ${piece.id}: tocar escolhe, setas movem`}
+                  aria-pressed={selected === pose.id}
+                  {...handlers}
+                  onClick={drag.tap(() =>
+                    selected === pose.id ? rotate(pose.id) : setSelected(pose.id),
+                  )}
+                  onKeyDown={(event) => {
+                    const delta = {
+                      ArrowUp: [0, -1],
+                      ArrowDown: [0, 1],
+                      ArrowLeft: [-1, 0],
+                      ArrowRight: [1, 0],
+                    }[event.key]
+                    if (!delta) return
+                    event.preventDefault()
+                    move(pose.id, delta[0] ?? 0, delta[1] ?? 0)
+                  }}
+                  className={cn(
+                    'absolute touch-none opacity-90',
+                    selected === pose.id && 'ring-4 ring-amber-300',
+                  )}
+                  style={{
+                    left: 8 + (minX - originX) * CELL,
+                    top: 8 + (minY - originY) * CELL,
+                    transform: handlers.style?.transform,
+                    zIndex: handlers.style?.zIndex,
+                  }}
+                >
+                  <Shape cells={cells} color={BEAD_HEX[piece.color]} />
+                </button>
+              )
+            })}
       </div>
-      <div
-        className="flex flex-wrap items-end justify-center gap-4"
-        role="group"
-        aria-label="Peças para pôr"
-      >
-        {config.pieces
-          .filter((piece) => !poseOf(piece.id))
-          .map((piece) => (
-            <button
-              key={piece.id}
-              type="button"
-              disabled={disabled}
-              aria-label={`Peça ${piece.id}${selected === piece.id ? ', escolhida: toque numa casa' : ''}`}
-              aria-pressed={selected === piece.id}
-              {...drag.bind(piece.id, disabled)}
-              onClick={drag.tap(() => {
-                if (selected === piece.id) rotate(piece.id)
-                else {
-                  setSelected(piece.id)
-                  onSay('Agora toque numa casa do quadro.')
-                }
-              })}
-              className={cn(
-                'touch-none rounded-2xl p-2',
-                selected === piece.id && 'ring-4 ring-amber-300',
-              )}
-            >
-              <Shape
-                cells={faiscaRotateCells(piece.cells, trayTurns[piece.id] ?? 0)}
-                color={BEAD_HEX[piece.color]}
-              />
-            </button>
-          ))}
-      </div>
-      <div className="flex gap-2">
-        <GameButton
-          label="Girar a peça escolhida"
-          tone="amber"
-          disabled={disabled || !selected}
-          onClick={() => selected && rotate(selected)}
+      {still ? null : (
+        <div
+          className="flex flex-wrap items-end justify-center gap-4"
+          role="group"
+          aria-label="Peças para pôr"
         >
-          <RotateCw className="size-7" aria-hidden="true" />
-        </GameButton>
-        <GameButton
-          label="Devolver a peça escolhida"
-          tone="rose"
-          disabled={disabled || !selected || !poseOf(selected)}
-          onClick={() => {
-            if (!selected) return
-            onPlay({ ...play, placed: play.placed.filter((item) => item.id !== selected) })
-            setSelected(null)
-          }}
-        >
-          <Undo2 className="size-7" aria-hidden="true" />
-        </GameButton>
-      </div>
+          {config.pieces
+            .filter((piece) => !poseOf(piece.id))
+            .map((piece) => (
+              <button
+                key={piece.id}
+                type="button"
+                disabled={disabled}
+                aria-label={`Peça ${piece.id}${selected === piece.id ? ', escolhida: toque numa casa' : ''}`}
+                aria-pressed={selected === piece.id}
+                {...drag.bind(piece.id, disabled)}
+                onClick={drag.tap(() => {
+                  if (selected === piece.id) rotate(piece.id)
+                  else {
+                    setSelected(piece.id)
+                    onSay('Agora toque numa casa do quadro.')
+                  }
+                })}
+                className={cn(
+                  'touch-none rounded-2xl p-2',
+                  selected === piece.id && 'ring-4 ring-amber-300',
+                )}
+              >
+                <Shape
+                  cells={faiscaRotateCells(piece.cells, trayTurns[piece.id] ?? 0)}
+                  color={BEAD_HEX[piece.color]}
+                />
+              </button>
+            ))}
+        </div>
+      )}
+      {still ? null : (
+        <div className="flex gap-2">
+          <GameButton
+            label="Girar a peça escolhida"
+            tone="amber"
+            disabled={disabled || !selected}
+            onClick={() => selected && rotate(selected)}
+          >
+            <RotateCw className="size-7" aria-hidden="true" />
+          </GameButton>
+          <GameButton
+            label="Devolver a peça escolhida"
+            tone="rose"
+            disabled={disabled || !selected || !poseOf(selected)}
+            onClick={() => {
+              if (!selected) return
+              onPlay({ ...play, placed: play.placed.filter((item) => item.id !== selected) })
+              setSelected(null)
+            }}
+          >
+            <Undo2 className="size-7" aria-hidden="true" />
+          </GameButton>
+        </div>
+      )}
     </div>
   )
 }
@@ -480,8 +596,34 @@ export function MontagemGame({
 // ── 08 · Medir ───────────────────────────────────────────────────────────────────────────
 
 const SNAKE_HEX = { verde: '#22c55e', laranja: '#f97316' } as const
+/** Bloco pequeno (1) amarelo e grande (2) azul, como na bandeja. */
+const BLOCK_STYLE = {
+  1: { word: 'pequeno', plural: 'pequenos', hex: '#facc15', ink: '#713f12' },
+  2: { word: 'grande', plural: 'grandes', hex: '#3b82f6', ink: '#ffffff' },
+} as const
+const TAPE_NAME = ['de cima', 'de baixo'] as const
+const blockUnit = (value: number): 1 | 2 => (value === 2 ? 2 : 1)
 
-export function MedirGame({ config, play, disabled, marks, onPlay }: FaiscaGameProps<'medir'>) {
+export function MedirGame(props: FaiscaGameProps<'medir'>) {
+  const { config } = props
+  if (config.trails) return <TrailsMedir {...props} trails={config.trails} />
+  if (config.snakes && config.units)
+    return <UnitsMedir {...props} snakes={config.snakes} units={config.units} />
+  if (config.snakes) return <SnakesMedir {...props} snakes={config.snakes} />
+  return null
+}
+
+type Snakes = NonNullable<FaiscaGameConfigOf<'medir'>['snakes']>
+
+/** Básico: encostar as duas cobrinhas na parede e comparar. */
+function SnakesMedir({
+  config,
+  snakes,
+  play,
+  disabled,
+  marks,
+  onPlay,
+}: FaiscaGameProps<'medir'> & Readonly<{ snakes: Snakes }>) {
   const aligned = play.offsets[0] === 0 && play.offsets[1] === 0
   const askBigger = config.asks.includes('maior') && (config.askBeforeAligning || aligned)
   const setOffset = (index: 0 | 1, value: number) => {
@@ -495,7 +637,7 @@ export function MedirGame({ config, play, disabled, marks, onPlay }: FaiscaGameP
         className="flex w-full flex-col gap-3 rounded-3xl bg-amber-50 p-3 sm:w-auto"
         style={{ ['--fg-u' as string]: 'min(34px, calc((100vw - 5rem) / 17))' }}
       >
-        {config.snakes.map((snake, index) => {
+        {snakes.map((snake, index) => {
           const offset = play.offsets[index] ?? 0
           const slot = index as 0 | 1
           return (
@@ -547,7 +689,7 @@ export function MedirGame({ config, play, disabled, marks, onPlay }: FaiscaGameP
       </div>
       {askBigger ? (
         <div className="flex gap-4" role="group" aria-label="Qual cobrinha é maior?">
-          {config.snakes.map((snake) => (
+          {snakes.map((snake) => (
             <GameButton
               key={snake.id}
               label={`A cobrinha ${snake.color} é maior`}
@@ -575,6 +717,352 @@ export function MedirGame({ config, play, disabled, marks, onPlay }: FaiscaGameP
           onPick={(difference) => onPlay({ ...play, difference })}
         />
       ) : null}
+    </div>
+  )
+}
+
+/** Uma fileira de blocos de `unit` casas cada, numerados; os que passam de `limit` ficam vermelhos. */
+function Blocks({ count, unit, limit }: Readonly<{ count: number; unit: 1 | 2; limit?: number }>) {
+  const style = BLOCK_STYLE[unit]
+  return (
+    <>
+      {Array.from({ length: count }, (_, block) => {
+        const over = limit !== undefined && (block + 1) * unit > limit
+        return (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: blocos iguais, numerados pela posição
+            key={block}
+            className={cn(
+              'fg-pop flex h-10 shrink-0 items-center justify-center rounded-lg border-2 border-white text-sm font-black',
+            )}
+            style={{
+              width: `calc(${unit} * var(--fg-u))`,
+              background: over ? '#fb7185' : style.hex,
+              color: over ? '#ffffff' : style.ink,
+            }}
+          >
+            {block + 1}
+          </span>
+        )
+      })}
+    </>
+  )
+}
+
+/** Intermediário: medir com blocos pequenos e grandes (pôr os blocos ou ler os já postos). */
+function UnitsMedir({
+  config,
+  snakes,
+  units,
+  play,
+  disabled,
+  marks,
+  mode = 'play',
+  onPlay,
+}: FaiscaGameProps<'medir'> &
+  Readonly<{ snakes: Snakes; units: NonNullable<FaiscaGameConfigOf<'medir'>['units']> }>) {
+  const [inSmall, setInSmall] = useState(false)
+  const still = mode === 'still'
+  const span = Math.max(...snakes.map((snake) => snake.length)) + 2
+  const filled = play.filled ?? [0, 0]
+  const setFilled = (index: 0 | 1, value: number) => {
+    const unit = units[index]
+    const max = Math.floor(((snakes[index]?.length ?? 0) + 2) / unit)
+    const next = [...filled] as [number, number]
+    next[index] = Math.max(0, Math.min(max, value))
+    onPlay({ ...play, filled: next })
+  }
+  const drag = useFaiscaDrag((item, target) => {
+    const index = Number(item.replace('bloco-', ''))
+    if (target !== `fita-${index}` || (index !== 0 && index !== 1)) return
+    setFilled(index, filled[index] + 1)
+  })
+  const askBigger = config.asks.includes('maior')
+  return (
+    <div className="flex flex-col items-center gap-5">
+      <div
+        className="flex w-full flex-col gap-4 rounded-3xl bg-amber-50 p-3 sm:w-auto"
+        style={{ ['--fg-u' as string]: `min(40px, calc((100vw - 6rem) / ${span}))` }}
+      >
+        {snakes.map((snake, index) => {
+          const slot = index as 0 | 1
+          const unit = blockUnit(units[slot])
+          const style = BLOCK_STYLE[unit]
+          const count = filled[slot]
+          const tape = (
+            <div
+              className="relative flex h-14 items-center border-l-8 border-stone-600"
+              style={{ width: `calc(${span} * var(--fg-u))` }}
+            >
+              <span
+                className={cn(
+                  'absolute inset-y-1 left-0 rounded-r-full',
+                  config.fill ? 'border-4 border-dashed bg-white/60' : '',
+                )}
+                style={{
+                  width: `calc(${snake.length} * var(--fg-u))`,
+                  borderColor: SNAKE_HEX[snake.color],
+                  background: config.fill ? undefined : SNAKE_HEX[snake.color],
+                }}
+              />
+              <span className="relative flex items-center">
+                {config.fill ? (
+                  <Blocks count={count} unit={unit} limit={snake.length} />
+                ) : inSmall ? (
+                  <Blocks count={snake.length} unit={1} />
+                ) : (
+                  <Blocks count={snake.length / unit} unit={unit} />
+                )}
+              </span>
+            </div>
+          )
+          return (
+            <div
+              key={snake.id}
+              className={cn(
+                'flex flex-col items-start gap-2',
+                marks.has(`fita-${index}`) && 'fg-wrong',
+              )}
+            >
+              {config.fill ? (
+                <>
+                  {still ? (
+                    <div
+                      role="img"
+                      aria-label={`Fita ${TAPE_NAME[slot]}, ${count} blocos ${style.plural}`}
+                    >
+                      {tape}
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      data-fg-drop={`fita-${index}`}
+                      disabled={disabled || count === 0}
+                      aria-label={`Tirar o último bloco da fita ${TAPE_NAME[slot]} (${count} blocos ${style.plural})`}
+                      onClick={() => setFilled(slot, count - 1)}
+                      className="rounded-xl disabled:opacity-100"
+                    >
+                      {tape}
+                    </button>
+                  )}
+                  {still ? null : (
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        disabled={disabled}
+                        aria-label={`Pôr um bloco ${style.word} na fita ${TAPE_NAME[slot]}`}
+                        {...drag.bind(`bloco-${index}`, disabled)}
+                        onClick={drag.tap(() => setFilled(slot, count + 1))}
+                        className="flex min-h-14 touch-none items-center gap-2 rounded-2xl bg-white px-3 shadow-[0_4px_0_#e2e8f0] disabled:opacity-50"
+                      >
+                        <Plus className="size-6 text-slate-600" aria-hidden="true" />
+                        <span
+                          className="h-10 rounded-lg border-2 border-white"
+                          style={{ width: `calc(${unit} * 28px)`, background: style.hex }}
+                        />
+                      </button>
+                      <span
+                        className="flex min-w-12 items-center justify-center rounded-full bg-white px-3 py-1 text-2xl font-black text-slate-700"
+                        aria-hidden="true"
+                      >
+                        {count}
+                      </span>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <button
+                  type="button"
+                  disabled={disabled || !askBigger || mode === 'toy'}
+                  aria-label={`A cobrinha ${snake.color} é maior`}
+                  aria-pressed={play.bigger === snake.id}
+                  onClick={() => onPlay({ ...play, bigger: snake.id })}
+                  className={cn(
+                    'rounded-2xl p-1 disabled:opacity-100',
+                    play.bigger === snake.id && 'ring-4 ring-amber-300',
+                    marks.has(snake.id) && 'fg-wrong ring-4 ring-rose-400',
+                  )}
+                >
+                  {tape}
+                </button>
+              )}
+            </div>
+          )
+        })}
+      </div>
+      {!config.fill && !still ? (
+        <GameButton
+          label="Medir com pequenos"
+          tone="amber"
+          pressed={inSmall}
+          disabled={disabled}
+          onClick={() => setInSmall(!inSmall)}
+        >
+          <Ruler className="size-6" aria-hidden="true" />
+          <span
+            className="h-6 w-5 rounded border-2 border-white"
+            style={{ background: BLOCK_STYLE[1].hex }}
+          />
+        </GameButton>
+      ) : null}
+      {config.asks.includes('quantos') && config.options && mode === 'play' ? (
+        <AnswerCards
+          options={config.options}
+          value={play.count ?? null}
+          disabled={disabled}
+          marks={marks}
+          label={`Quantos blocos ${BLOCK_STYLE[blockUnit(units[1])].plural}?`}
+          onPick={(count) => onPlay({ ...play, count })}
+        />
+      ) : null}
+    </div>
+  )
+}
+
+type Trails = NonNullable<FaiscaGameConfigOf<'medir'>['trails']>
+const DOT = 26
+
+/** Cartão: os caminhos da formiga, cada um no seu quadrinho com a letra da alternativa. */
+function TrailsMedir({
+  config,
+  trails,
+  disabled,
+  mode = 'play',
+  onSay,
+}: FaiscaGameProps<'medir'> & Readonly<{ trails: Trails }>) {
+  const [lit, setLit] = useState<Record<string, number>>({})
+  const [active, setActive] = useState<string | null>(null)
+  const toy = mode === 'toy'
+  const points = trails.flatMap((trail) => trail.points)
+  const width = Math.max(...points.map((p) => p.x)) + 1
+  const height = Math.max(...points.map((p) => p.y)) + 1
+  const letterOf = (id: string, index: number) => {
+    const at = config.card?.options.findIndex(
+      (option) => option.kind === 'trilha' && option.id === id,
+    )
+    return FAISCA_CARD_LETTERS[at !== undefined && at >= 0 ? at : index] ?? ''
+  }
+  useEffect(() => {
+    if (!active) return
+    const trail = trails.find((item) => item.id === active)
+    const total = trail ? trail.points.length - 1 : 0
+    const shown = lit[active] ?? 0
+    if (shown >= total) {
+      onSay(`${total} pedacinhos.`)
+      setActive(null)
+      return
+    }
+    const timer = setTimeout(() => setLit({ ...lit, [active]: shown + 1 }), 350)
+    return () => clearTimeout(timer)
+  }, [active, lit, trails, onSay])
+  return (
+    <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {trails.map((trail, index) => {
+        const letter = letterOf(trail.id, index)
+        const shown = toy ? (lit[trail.id] ?? 0) : 0
+        const total = trail.points.length - 1
+        const drawing = (
+          <>
+            <span
+              className="absolute top-2 left-2 flex size-9 items-center justify-center rounded-full bg-violet-100 text-lg font-black text-violet-700"
+              aria-hidden="true"
+            >
+              {letter}
+            </span>
+            {toy && shown > 0 ? (
+              <span
+                className="absolute top-2 right-2 flex size-9 items-center justify-center rounded-full bg-amber-300 text-lg font-black text-amber-950"
+                aria-hidden="true"
+              >
+                {shown}
+              </span>
+            ) : null}
+            <svg
+              viewBox={`${-DOT / 2} ${-DOT / 2} ${width * DOT} ${height * DOT}`}
+              className="mt-8 h-auto w-full"
+              aria-hidden="true"
+            >
+              {Array.from({ length: width * height }, (_, dot) => (
+                <circle
+                  // biome-ignore lint/suspicious/noArrayIndexKey: pontos fixos da malha
+                  key={dot}
+                  cx={(dot % width) * DOT}
+                  cy={Math.floor(dot / width) * DOT}
+                  r={2.5}
+                  fill="#cbd5e1"
+                />
+              ))}
+              <polyline
+                points={trail.points.map((p) => `${p.x * DOT},${p.y * DOT}`).join(' ')}
+                fill="none"
+                stroke={TRAIL_HEX[trail.color]}
+                strokeWidth={toy ? 4 : 6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                opacity={toy && shown > 0 ? 0.35 : 1}
+              />
+              {trail.points.slice(1, shown + 1).map((p, segment) => {
+                const from = trail.points[segment] ?? p
+                return (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: o pedacinho é a sua posição no caminho
+                  <g key={segment} data-fg-lit={segment}>
+                    <line
+                      x1={from.x * DOT}
+                      y1={from.y * DOT}
+                      x2={p.x * DOT}
+                      y2={p.y * DOT}
+                      stroke={TRAIL_HEX[trail.color]}
+                      strokeWidth={8}
+                      strokeLinecap="round"
+                    />
+                    <text
+                      x={((from.x + p.x) / 2) * DOT}
+                      y={((from.y + p.y) / 2) * DOT - 6}
+                      textAnchor="middle"
+                      fontSize="11"
+                      fontWeight="900"
+                      fill="#0f172a"
+                    >
+                      {segment + 1}
+                    </text>
+                  </g>
+                )
+              })}
+              <circle
+                cx={(trail.points[0]?.x ?? 0) * DOT}
+                cy={(trail.points[0]?.y ?? 0) * DOT}
+                r={5}
+                fill="#0f172a"
+              />
+            </svg>
+          </>
+        )
+        const look = cn(
+          'relative flex min-h-28 flex-col items-center rounded-3xl border-4 border-violet-100 bg-white p-2',
+          toy && shown === total && 'border-amber-300',
+        )
+        if (!toy)
+          return (
+            <div key={trail.id} role="img" aria-label={`Caminho ${letter}`} className={look}>
+              {drawing}
+            </div>
+          )
+        return (
+          <button
+            key={trail.id}
+            type="button"
+            disabled={disabled || active !== null}
+            aria-label={`Caminho ${letter}: tocar conta os pedacinhos`}
+            onClick={() => {
+              setLit({ ...lit, [trail.id]: 0 })
+              setActive(trail.id)
+            }}
+            className={cn(look, 'disabled:opacity-100')}
+          >
+            {drawing}
+          </button>
+        )
+      })}
     </div>
   )
 }

@@ -116,3 +116,19 @@ test('o selo "No Estúdio": só os quadros com o projeto da ideia neste perfil',
     await pensaIdeaProjectsExisting([boardId], { namespace: `${namespace}-outro-perfil` }),
   ).toEqual([])
 })
+
+test('se outra aba guardar a ideia durante a consulta, a abertura preserva o projeto dela', async () => {
+  const namespace = crypto.randomUUID()
+  const result = await openCenaProjectFromPensaStory(story, {
+    boardId,
+    namespace,
+    existsInCloud: async () => {
+      await openCenaProjectFromPensaStory({ ...story, titulo: 'Outra aba' }, { boardId, namespace })
+      return false
+    },
+  })
+  expect(result.created).toBe(false)
+  expect((await loadProjectById(result.id, getProjectStorageScope(namespace)))?.name).toBe(
+    'Outra aba',
+  )
+})

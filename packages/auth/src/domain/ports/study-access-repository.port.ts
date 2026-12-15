@@ -7,6 +7,7 @@ export interface StudyGrant {
   profileId: string
   deviceId: string
   label: string
+  continuous?: boolean
   expiresAt: Date
   revokedAt: Date | null
   lastUsedAt: Date | null
@@ -27,6 +28,7 @@ export interface RecognizedStudyProfile {
   available: boolean
   expiresAt: string | null
   revoked: boolean
+  pinRequired?: boolean
   lastUsed: boolean
 }
 
@@ -49,6 +51,8 @@ export interface StudyPurgeResult {
 }
 
 export interface StudyAccessRepository {
+  hasPin(profileId: string): Promise<boolean>
+  setPinAsParent(authority: GuardianAuthorizationDecision, pin: string | null): Promise<void>
   forgetAsParent(actor: GuardianAuthorizationDecision['actor'], deviceHash: string): Promise<void>
   /** All authorizers for one guarded child; caller supplies its current authorization. */
   listProfileGrants(profileId: string): Promise<StudyGrant[]>
@@ -63,6 +67,7 @@ export interface StudyAccessRepository {
           profileId: string
           deviceHash: string
           label: string
+          continuous?: boolean
           expiresAt: Date
           now: Date
         },
@@ -71,7 +76,7 @@ export interface StudyAccessRepository {
     authority: GuardianAuthorizationDecision,
     grantId: string,
     input:
-      | { action: 'renew'; expiresAt: Date }
+      | { action: 'renew'; expiresAt: Date; continuous?: boolean }
       | { action: 'revoke' }
       | { action: 'rename'; label: string },
   ): Promise<boolean>
@@ -96,6 +101,7 @@ export interface StudyAccessRepository {
     profileId: string
     deviceHash: string
     label: string
+    continuous?: boolean
     expiresAt: Date
     now: Date
   }): Promise<StudyGrant | null>
@@ -107,6 +113,7 @@ export interface StudyAccessRepository {
     profileId: string,
     sessionId: string,
     now: Date,
+    pin?: string,
   ): Promise<StudyGrant | null>
   suspend(deviceHash: string, now: Date): Promise<void>
   /** Esquece o navegador da família do responsável; de outra família → `DeviceOtherFamilyError`. */

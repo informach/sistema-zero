@@ -194,9 +194,16 @@ export function cenaDrawerCss(): string {
     // O encaixe quica (A3): `translate` soma ao `transform` do SVG; sem movimento para quem pediu.
     '@keyframes sz-encaixe{0%{translate:0 0}35%{translate:0 -7px}65%{translate:0 2px}100%{translate:0 0}}',
     `@media (prefers-reduced-motion:no-preference){${scope} .sz-encaixe{animation:sz-encaixe 360ms ease-out}}`,
-    // A lixeira cresce e fica vermelha com um bloco por cima (A3).
-    `${scope} .blocklyTrash{transform-box:fill-box;transform-origin:center;transition:scale .15s ease-out,filter .15s ease-out}`,
-    `${scope} .blocklyTrash.sz-lixeira-perto{scale:1.2;filter:drop-shadow(0 0 6px rgb(220 38 38 / 0.85))}`,
+    // A lixeira brilha vermelha com um bloco por cima (A3). ⚠️ Sem `scale` no grupo: no SVG ele
+    // escala em volta da origem errada (as máscaras da tampa entram na caixa) e a lixeira saía do
+    // cartão, sumindo justo quando o bloco chegava (medido: de 96 para 186 px, fora do lugar).
+    `${scope} .blocklyTrash{transition:filter .15s ease-out}`,
+    `${scope} .blocklyTrash.sz-lixeira-perto{filter:drop-shadow(0 0 4px rgb(220 38 38)) drop-shadow(0 0 10px rgb(220 38 38 / 0.7))}`,
+    // O bloco arrastado mora numa camada por cima de tudo e cobria a lixeira: sobre ela, ele fica
+    // translúcido, e o cartão do canto (zoom e lixeira) acende junto.
+    `${scope} .injectionDiv.sz-sobre-lixeira .blocklyBlockDragSurface{opacity:.4}`,
+    `${scope} .injectionDiv.sz-sobre-lixeira .sz-dock-card{stroke:#dc2626;stroke-width:4px;filter:drop-shadow(0 0 8px rgb(220 38 38 / 0.6))}`,
+    `@media (prefers-reduced-motion:no-preference){${scope} .blocklyBlockDragSurface{transition:opacity .12s ease-out}}`,
     // O "Começar" fantasma da bancada vazia (F8): o chapéu tracejado que se põe com um toque.
     '.sz-cv-fantasma{position:absolute;z-index:10;display:flex;align-items:center;gap:12px;height:84px;min-width:168px;padding:0 20px 0 14px;border:3px dashed #e8a317;border-radius:22px 22px 22px 6px;background:rgb(232 163 23 / 0.16);cursor:pointer;font:inherit}',
     '.sz-cv-fantasma[hidden]{display:none}',
@@ -208,6 +215,7 @@ export function cenaDrawerCss(): string {
     // "Ver os blocos" (L2, cartão do escolhido): os programas do personagem brilham por 2 s.
     `:is(${scope},${ex}) .sz-cv-ver>.blocklyPath{stroke:#ffc02e!important;stroke-width:5px!important}`,
     `:is(${scope},${ex}) .sz-cv-ver{filter:drop-shadow(0 0 8px rgb(255 192 46 / 0.95))}`,
+    `:is(${scope},${ex}) .injectionDiv.sz-cv-vendo .blocklyBlockCanvas>.blocklyDraggable:not(.sz-cv-ver){opacity:.4}`,
     perDrawer,
   ].join('\n')
 }

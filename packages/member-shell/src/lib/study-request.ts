@@ -17,6 +17,8 @@ export const CONNECTION_ERROR = 'CONNECTION'
 
 const TOO_MANY_MESSAGE = 'Foram muitas tentativas. Aguarde 10 minutos e tente novamente.'
 const MESSAGES: Record<string, string> = {
+  STUDY_PIN_REQUIRED: 'Digite o PIN do seu perfil para entrar.',
+  STUDY_PIN_INVALID: 'Esse PIN não confere. Tente de novo ou peça ajuda ao responsável.',
   INVALID_INPUT: 'Não conseguimos validar esses dados. Recarregue a página e tente de novo.',
   VALIDATION_ERROR: 'Não conseguimos validar esses dados. Recarregue a página e tente de novo.',
   PROFILE_CREATION_CONFLICT:

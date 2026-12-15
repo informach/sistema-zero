@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Início da Faísca redesenhado (canvas de 15/12/2026, opção A "Novidade")
+
+- Canvas "Início da Faísca: estudo e proposta" (artifact 1Jamwjf1BodnZNW3cEGErw). Ordem:
+  cabeçalho (Ouvir de 56 px) → herói → as três portas → **Novidade** (um curso novo por vez, só
+  fora da primeira visita) → Suas criações → a faixa menta da família. A Faísca NÃO mostra mais
+  `UltimosLancamentos` nem a banda separada do aviso: `app/(app)/page.tsx` passa `novidade` e
+  `avisoFamilia` ao `FaiscaHome` e usa `KidsBand larga` (85rem).
+- **Herói** (`Retomar`): no computador, o Zappy com o balão e o Ouvir redondo dentro da coluna de
+  texto (46fr/54fr), o título, o botão amarelo grande (`FaiscaBotao amarelo grande`) e as
+  estrelas "para ganhar" embaixo; no tablet e no celular, uma pílula do Zappy sobre a arte e o
+  botão da largura toda no celular. Curso com as 3 estrelas: o botão diz "Rever".
+- **Portas** (`faisca-porta.tsx`): segurar 550 ms diz o nome pela voz do aparelho (e o toque que
+  vem depois não navega); o alto-falante ao lado do título só no `xl`.
+- **Suas criações**: miniatura 4:3 com a pílula colorida da ferramenta e o nome numa linha com o
+  Ouvir redondo (`textoLivre`: o nome é da criança). Sem criações, um cartão "Faça sua primeira
+  criação" leva ao Criar.
+- **Novidade**: o cartão inteiro é o link (`after:inset-0`), o Ouvir fica por cima (`z-10`) e o
+  "Ver" é desenho (`aria-hidden`).
+- **Família**: `FamilyWatchNotice variante="faisca"` é a faixa menta com o coração e o Ouvir; a
+  frase mantém "quanto tempo você usa" (ECA).
+- Testes: `tests/faisca-home.test.tsx` (ordem, primeira vez sem novidade, prateleira vazia,
+  Rever); fotos: `node tests/faisca-visual-browser.mjs inicio-retomar inicio-primeira-vez inicio-rever`.
+
 ## Pensa Faísca: "Fazer no Estúdio" (15/12/2026)
 
 - `/pensa` passa `studioIdeas` ao `PensaClient` só quando a criança tem a ferramenta `studio`, o

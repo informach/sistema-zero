@@ -195,10 +195,15 @@ export default async function HomePage() {
     band,
     excluirSlug: cursoDoDestaque(model.primary),
   })
+  // O Início da Faísca (15/12/2026) leva a novidade e o aviso da família DENTRO dele, numa régua
+  // mais larga; as outras faixas seguem com a lista de lançamentos e a faixa do aviso.
+  const faiscaInicio =
+    !arquiteto && visual !== 'explorador' && !jeitoDeProjeto(visual) && band === 'faisca'
+  const mostraAvisoFamilia = Boolean(user?.activeProfile) && band !== 'realizador'
   return (
     <>
       <FocusRefresh />
-      <KidsBand tone="creme">
+      <KidsBand tone="creme" larga={faiscaInicio}>
         <Suspense fallback={null}>
           <OwnContinuationNotice />
         </Suspense>
@@ -246,6 +251,8 @@ export default async function HomePage() {
               .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))}
             liveSlot={liveToday ? <LiveTodayCard live={liveToday} /> : null}
             pintaAvailable={pintaAvailable}
+            novidade={lancamentos[0] ?? null}
+            avisoFamilia={mostraAvisoFamilia ? <FamilyWatchNotice variante="faisca" /> : null}
           />
         ) : (
           <>
@@ -274,7 +281,7 @@ export default async function HomePage() {
             {primary}
           </>
         )}
-        <UltimosLancamentos courses={lancamentos} look={look} />
+        {faiscaInicio ? null : <UltimosLancamentos courses={lancamentos} look={look} />}
       </KidsBand>
       {/* As faixas da proposta visual levam a trilha para o Aprender; o Início fica no projeto. */}
       {tracks && !visual && !arquiteto && model.state !== 'start' ? (
@@ -303,7 +310,7 @@ export default async function HomePage() {
           }
         />
       </Suspense>
-      {user?.activeProfile && band !== 'realizador' ? (
+      {mostraAvisoFamilia && !faiscaInicio ? (
         <KidsBand tone="menta">
           <FamilyWatchNotice />
         </KidsBand>

@@ -1,8 +1,5 @@
-import { Puzzle } from 'lucide-react'
 import { notFound, redirect } from 'next/navigation'
-import { KidsBand } from '@/components/kids/kids-band'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
-import { activityBackTarget, activityOrigin } from '@/lib/activity-return'
+import { activityOrigin } from '@/lib/activity-return'
 import { getSession } from '@/server/session'
 import { ActivitySheet } from './activity-sheet'
 
@@ -30,27 +27,16 @@ export default async function AtividadePage({
   )
     notFound()
   const origin = activityOrigin(de)
+  // As bandas e o cabeçalho ficam na ficha: o jogo da Faísca abre em tela de jogo, na cor da ilha.
   return (
-    <>
-      <KidsBand tone="creme">
-        <KidsPageHeader
-          back={activityBackTarget(biblioteca, origin)}
-          eyebrow="Bibliotecas"
-          eyebrowIcon={Puzzle}
-          title="Atividade"
-        />
-      </KidsBand>
-      <KidsBand tone="ceu">
-        <ActivitySheet
-          key={`${session.id}:${activityId}:${revisao}`}
-          subjectKey={session.id}
-          activityId={activityId}
-          revisionId={revisao}
-          libraryId={biblioteca}
-          initialVariantId={variante ?? null}
-          from={origin}
-        />
-      </KidsBand>
-    </>
+    <ActivitySheet
+      key={`${session.id}:${activityId}:${revisao}`}
+      subjectKey={session.id}
+      activityId={activityId}
+      revisionId={revisao}
+      libraryId={biblioteca}
+      initialVariantId={variante ?? null}
+      from={origin}
+    />
   )
 }
