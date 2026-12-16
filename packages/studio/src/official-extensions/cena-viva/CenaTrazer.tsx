@@ -8,6 +8,7 @@ import {
 } from '../../components/assets/addCreationToProject'
 import { primeSpeech, speak, speechAvailable } from '../../core/deviceSpeech'
 import { normalizeSearchText } from '../../core/searchText'
+import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStoreApi } from '../../state/projectStore'
 import { type StudioMoldaCreationSummary, useStudioMoldaLibrary } from '../../studio/molda-library'
 import { type StudioPintaDrawingSummary, useStudioPintaLibrary } from '../../studio/pinta-library'
@@ -225,7 +226,11 @@ export function CenaTrazer(props: CenaTrazerProps): JSX.Element | null {
   }
 
   /** O nome do asset deste desenho no projeto, trazendo antes quando falta. */
-  const garantir = async (item: Item, signal: AbortSignal): Promise<string> => {
+  const garantir = async (
+    item: Item,
+    signal: AbortSignal,
+    atual: () => boolean,
+  ): Promise<string | null> => {
     const state = storeApi.getState()
     const ja = noProjeto(item.id)
     const cenario = filtro === 'cenarios'
@@ -238,17 +243,21 @@ export function CenaTrazer(props: CenaTrazerProps): JSX.Element | null {
     }
     if (item.fonte === 'molda') {
       let result = await (molda as NonNullable<typeof molda>).import(item.id, { signal })
+      if (!atual()) return null
       // A gaveta não pergunta: aceita a revisão do Molda como o modelo da aula faz.
-      if (!result.ok && result.code === 'needs-review' && result.review)
+      if (!result.ok && result.code === 'needs-review' && result.review) {
         result = await (molda as NonNullable<typeof molda>).import(item.id, {
           signal,
           acceptedReview: result.review.token,
         })
+        if (!atual()) return null
+      }
       if (!result.ok) throw new Error(result.error)
       const err = addMoldaCreationToProject(storeApi.getState(), result.asset)
       if (err) throw new Error(err)
     } else {
       const result = await (pinta as NonNullable<typeof pinta>).import(item.id, { signal })
+      if (!atual()) return null
       if (!result.ok) {
         if (result.code === 'not-found')
           setLista((atual) =>
@@ -280,13 +289,28 @@ export function CenaTrazer(props: CenaTrazerProps): JSX.Element | null {
     if (trazendo || !state.project || state.editingAccess !== 'author') return
     primeSpeech()
     const projectId = state.project.id
-    const signal = vida.controller.signal
+    // O adaptador pode resolver mesmo após o cancelamento. Conferir antes de cada
+    // aceite ou escrita, inclusive quando o novo perfil abre um projeto de mesmo id.
+    const scope = captureProjectStorageScope()
+    const signal = scope.signal
+      ? AbortSignal.any([vida.controller.signal, scope.signal])
+      : vida.controller.signal
+    const atual = () => {
+      const agora = storeApi.getState()
+      return (
+        vida.ativa &&
+        !signal.aborted &&
+        scope === captureProjectStorageScope() &&
+        agora.project?.id === projectId &&
+        agora.editingAccess === 'author'
+      )
+    }
     setTrazendo(item.id)
     setErro(null)
     setStatus(null)
     try {
-      const nome = await garantir(item, signal)
-      if (!vida.ativa || storeApi.getState().project?.id !== projectId) return
+      const nome = await garantir(item, signal, atual)
+      if (nome === null || !atual()) return
       if (!isCenaName(nome)) {
         setErro('Este desenho tem um nome que a cena não aceita. Troque o nome no Pinta.')
         return
@@ -310,7 +334,7 @@ export function CenaTrazer(props: CenaTrazerProps): JSX.Element | null {
             : `${falado} entrou no jogo. A gaveta fica aberta para trazer mais.`,
       )
     } catch (cause) {
-      if (vida.ativa && !signal.aborted)
+      if (atual())
         setErro(cause instanceof Error && cause.message ? cause.message : 'Não deu para trazer.')
     } finally {
       if (vida.ativa) setTrazendo(null)
