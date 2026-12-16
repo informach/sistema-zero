@@ -205,6 +205,16 @@ describe.skipIf(!baseUrl)('autoridade comercial atual — SQL próprio', () => {
         adultAccountIds: [own.accountId, partner.accountId].sort(),
       },
     })
+    // O segundo adulto de duas casas participa do Mural de ambas enquanto o vínculo durar.
+    const community = { op: 'adult_community_scope' as const, accountId: partner.accountId }
+    expect(await repo.answer(community, now)).toMatchObject({
+      accountId: partner.accountId,
+      familyIds: [partner.familyId, own.familyId].sort(),
+      validUntil: soon.toISOString(),
+    })
+    expect(await repo.answer({ ...community, accountId: former.accountId }, now)).toMatchObject({
+      familyIds: [former.familyId],
+    })
     // Sem manage_billing nesta família, ou em família alheia: nenhum adulto é revelado.
     expect(await repo.answer({ ...request, accountId: partner.accountId }, now)).toMatchObject({
       family: null,
