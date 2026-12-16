@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/core
 
+## A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026)
+
+`family-identity/parent-dashboard.ts`: `ParentChildBandsSchema` (`{bands: [{profileId, band}]}`,
+até 100, estrito; `band` nula quando não há faixa conhecida). É a resposta do
+`/members/parents/children-bands`, lida pelo member-shell (`getChildBandsReadonly`) para pintar a
+bolinha de cada criança no menu do Família.
+
 ## `cena-art`: a arte pronta da Cena Viva e do Pensa (15/12/2026)
 
 - `src/cena-art/index.ts` (subpath `@sistemazero/core/cena-art`): `CENA_READY_ART` (personagens e

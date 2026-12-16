@@ -1,7 +1,7 @@
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
-import { BookOpen, Laptop, Lock, Play } from 'lucide-react'
+import { BookOpen, Laptop, Lock, Play, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { cn } from '@/lib/cn'
@@ -92,6 +92,9 @@ export default async function CriarPage() {
   return (
     <>
       <PageBand
+        tone="criar"
+        icon={Sparkles}
+        kicker="Criar"
         title="Criar"
         lead="Suas ferramentas de criação. Cada uma guarda o que você já criou nela."
         actions={

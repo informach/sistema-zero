@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perfil da Sofia</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.chead{border-radius:20px;background:color-mix(in oklab,var(--inventor) 12%,white);padding:20px 24px;display:flex;align-items:center;gap:16px}
+.step{flex:1;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:var(--paper-2)}
+.step.on{background:color-mix(in oklab,var(--inventor) 14%,white);color:var(--inventor)}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a class="on" href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+    <div class="crumbs"><a href="Familia.dc.html">Minha família</a><span>/</span><span>Sofia</span></div>
+    <div class="chead">
+      <span class="av av-lg" style="background:var(--inventor)">S</span>
+      <div class="col" style="gap:4px;flex:1"><h1 style="font-size:32px">Sofia</h1><span class="small" style="color:var(--inventor);font-weight:800">Inventor · 11 e 12 anos · você é a responsável principal</span></div>
+      <a class="btn btn-s" href="EntregarAparelho.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Abrir o Kids da Sofia</a>
+    </div>
+    <nav class="tabs" aria-label="Partes da página da Sofia">
+      <a href="CriancaSemana.dc.html">Semana</a>
+      <a href="CriancaLimites.dc.html">Limites e aparelhos</a>
+      <a href="CriancaAutorizacoes.dc.html">Autorizações</a>
+      <a class="on" href="CriancaPerfil.dc.html" aria-current="page">Perfil</a>
+    </nav>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start">
+      <section class="card col" style="gap:16px" aria-labelledby="dados">
+        <div class="row" style="justify-content:space-between"><h2 id="dados">Dados da Sofia</h2><a class="btn btn-s btn-sm" href="#">Editar</a></div>
+        <div class="field"><label for="nome">Nome completo</label><div class="input" id="nome">Sofia Almeida Prado</div><span class="xs muted">Só a família e a equipe veem. Vai no certificado.</span></div>
+        <div class="field"><label for="apelido">Apelido público</label><div class="input" id="apelido">Estrela Rosa</div><span class="xs muted">É o que as outras crianças veem no Mural e no Clube.</span></div>
+        <div class="field"><label for="nasc">Data de nascimento</label><div class="input" id="nasc">8 de março de 2015</div></div>
+        <div class="field"><label for="voz">Falar em vez de escrever</label><div class="row" style="justify-content:space-between;gap:12px"><span class="small muted">Ligado: ela pode gravar a resposta nas aulas e nos recados.</span><button class="switch on" id="voz" aria-label="Falar em vez de escrever, ligado"></button></div></div>
+        <hr class="hr">
+        <div class="row" style="justify-content:space-between;gap:16px">
+          <div class="col" style="gap:2px"><b>Perfil público na comunidade kids</b><span class="small muted">Desligado: as outras crianças não abrem a página da Sofia. Os jogos aprovados continuam no Mural com o apelido.</span></div>
+          <button class="switch" aria-label="Perfil público, desligado"></button>
+        </div>
+      </section>
+
+      <div class="col" style="gap:24px">
+        <section class="card col" style="gap:14px" aria-labelledby="faixa">
+          <h2 id="faixa">Por que a Sofia está na faixa Inventor</h2>
+          <p class="small muted">A faixa vem da idade. Ela muda a forma das telas, o tamanho dos botões e o jeito de explicar no Kids. Não é nota nem nível.</p>
+          <div class="row" style="gap:10px">
+            <div class="step"><span class="xs" style="font-weight:800">Construtor</span><span class="xs muted">9 e 10 anos</span></div>
+            <div class="step on"><span class="xs" style="font-weight:800">Inventor · agora</span><span class="xs">11 e 12 anos</span></div>
+            <div class="step"><span class="xs" style="font-weight:800">Arquiteto</span><span class="xs muted">13 e 14 anos</span></div>
+          </div>
+          <p class="small">Ela passa para a faixa <b>Arquiteto</b> em 8 de março de 2028, quando fizer 13 anos.</p>
+          <a class="small" href="Bibliotecas.dc.html">Abrir o guia da faixa Inventor</a>
+        </section>
+
+        <section class="card col" style="gap:10px" aria-labelledby="escola">
+          <div class="row" style="justify-content:space-between"><h3 id="escola">Escola</h3><span class="tag t-nv">Sem escola ligada</span></div>
+          <p class="small muted">Se a escola da Sofia usa o Sistema Zero Escola, ela manda um bilhete com um código. Com ele, você liga o perfil da escola a este e decide o que a escola pode saber de casa.</p>
+          <a class="btn btn-s" href="Bilhete.dc.html" style="align-self:flex-start">Tenho um bilhete: usar o código</a>
+        </section>
+
+        <section class="card col" style="gap:10px" aria-labelledby="vaga">
+          <h3 id="vaga">De onde vem a vaga da Sofia</h3>
+          <div class="row" style="justify-content:space-between;gap:12px"><div class="col" style="gap:2px"><b class="small">Compra da família</b><span class="small muted">Uma das duas crianças incluídas no pacote. Vale enquanto a assinatura estiver ativa.</span></div><span class="tag t-ok">Em uso</span></div>
+          <a class="small" href="Compras.dc.html">Ver em Compras e assinatura</a>
+        </section>
+      </div>
+    </div>
+
+    <section class="card" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;border-color:#EBC9C5;box-shadow:none" aria-labelledby="excluir">
+      <div class="col" style="gap:10px">
+        <h2 id="excluir" style="color:var(--erro)">Excluir o perfil definitivamente</h2>
+        <p class="small">Apaga o perfil da Sofia e tudo o que ela fez aqui: cursos, criações, recados e registros. Fica só o registro mínimo de que a exclusão aconteceu.</p>
+        <div class="col" style="gap:6px">
+          <div class="row small" style="gap:8px;align-items:flex-start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:var(--ink-2);flex:none"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Só você pode pedir, porque é a responsável principal. O Rafael vê o pedido.</span></div>
+          <div class="row small" style="gap:8px;align-items:flex-start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:var(--ink-2);flex:none"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Antes, você confirma que é você com a senha ou um código no e-mail.</span></div>
+          <div class="row small" style="gap:8px;align-items:flex-start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:var(--ink-2);flex:none"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>O perfil fica fechado na hora. A exclusão acontece em 7 dias, e até lá você pode desistir em Minha família.</span></div>
+        </div>
+      </div>
+      <div class="flat col" style="gap:10px;justify-content:center">
+        <p class="small muted">Quer só parar por um tempo? Você pode pôr um limite de tempo ou não entregar o aparelho. Nada disso apaga o que ela fez.</p>
+        <a class="btn btn-d" href="Confirmar.dc.html" style="align-self:flex-start">Pedir a exclusão do perfil</a>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

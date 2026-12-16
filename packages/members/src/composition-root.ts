@@ -30,6 +30,7 @@ import { CenariosService } from './application/cenarios/cenarios.service'
 import { criarConferenciaDoMolda } from './application/cenarios/molda-dos-cenarios'
 import { PublicacoesDeCenariosService } from './application/cenarios/publicacoes.service'
 import { SendChallengeLifecycleService } from './application/challenge-lifecycle/send-challenge-lifecycle.service'
+import { GetGuardianChildBandsService } from './application/children-stats/get-guardian-child-bands.service'
 import { GetGuardianChildrenStatsService } from './application/children-stats/get-guardian-children-stats.service'
 import { ClassRankingService } from './application/class-ranking/class-ranking.service'
 import {
@@ -800,6 +801,13 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
         })
       : undefined
+  // Mesa da família: o envio só existe com estes quatro; sem eles, a tela não promete um dia.
+  const parentReportSends = Boolean(
+    parentReportAcceptanceSource &&
+      env.GATEWAY_URL &&
+      env.MEMBERS_HMAC_SECRET &&
+      env.KIDS_COMMUNITY_URL,
+  )
   const parentReportPrefs = new ParentReportPrefsService({
     identity: new LearningOwnIdentityService({
       regular: createOwnRegularSessionHttpGateway({
@@ -810,6 +818,9 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
     preferences: parentReports,
+    ...(parentReportSends
+      ? { schedule: { dow: env.PARENT_REPORT_DOW, hour: env.PARENT_REPORT_HOUR, clock } }
+      : {}),
   })
   // Auth S2S (nomes/flag-público das crianças) — reusado pelo report dos pais E pela
   // liga kids (rosto+nome dos colegas). `null` (dev/local sem envs) → ambos degradam.
@@ -823,6 +834,7 @@ export async function createApplication(env: Env): Promise<Application> {
         })
       : null
   const parentReportSender =
+    parentReportSends &&
     parentReportAcceptanceSource &&
     env.GATEWAY_URL &&
     env.MEMBERS_HMAC_SECRET &&
@@ -1212,6 +1224,17 @@ export async function createApplication(env: Env): Promise<Application> {
     logger,
   })
   const guardianChildrenStats = new GetGuardianChildrenStatsService(guardianDashboard)
+  // Mesa da família (15/12/2026): a faixa de cada criança para a moldura do Família.
+  const guardianChildBands = new GetGuardianChildBandsService({
+    authority: guardianAuthority,
+    bands: {
+      bandsOf: async (profileIds) => {
+        const views = await learnerBands.service.ofProfiles(profileIds)
+        return new Map([...views].map(([id, view]) => [id, view.band]))
+      },
+    },
+    clock,
+  })
   const guardianGames = new GetGuardianGamesService({
     authority: guardianAuthority,
     lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
@@ -2322,6 +2345,7 @@ export async function createApplication(env: Env): Promise<Application> {
       getLeague,
       getRankingLeaderboard,
       guardianChildrenStats,
+      guardianChildBands,
       parentReportPrefs,
       parentControls,
       usageTime,

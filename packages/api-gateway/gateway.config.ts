@@ -3224,6 +3224,18 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Mesa da família (15/12/2026): só a faixa de cada criança, para a moldura do Família (uma
+    // leitura por página). A mesma régua do children-stats: `read_progress` de cada perfil no Auth.
+    {
+      id: 'members-children-bands',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children-bands',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 240, windowMs: 60_000, by: 'principal' },
+    },
     // Preferência do REPORT semanal dos pais (opt-out) — mesma régua do
     // children-stats: keyada na CONTA; o BFF gateia atrás do portão de senha.
     {

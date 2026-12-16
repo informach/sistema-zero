@@ -23,6 +23,7 @@ import type { EquipAvatarService } from '../../../application/avatar/equip-avata
 import type { GetAvatarService } from '../../../application/avatar/get-avatar.service'
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { SetAvatarPhotoService } from '../../../application/avatar/set-avatar-photo.service'
+import type { GetGuardianChildBandsService } from '../../../application/children-stats/get-guardian-child-bands.service'
 import type { GetGuardianChildrenStatsService } from '../../../application/children-stats/get-guardian-children-stats.service'
 import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
@@ -258,6 +259,8 @@ export interface MembersRoutesDeps {
   getLeague: GetLeagueService
   getRankingLeaderboard: GetRankingLeaderboardService
   guardianChildrenStats?: GetGuardianChildrenStatsService
+  /** Mesa da família (15/12/2026): a faixa de cada criança para a moldura do Família. */
+  guardianChildBands?: GetGuardianChildBandsService
   parentReportPrefs: ParentReportPrefsService
   getAvatar: GetAvatarService
   buyAvatarPart: BuyAvatarPartService
@@ -1207,6 +1210,20 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           if (!deps.guardianChildrenStats) throw new ParentAuthorityUnavailableError()
           return deps.guardianChildrenStats.execute(
             actor,
+            query.profileIds?.split(',').map((id) => id.trim()) ?? [],
+          )
+        },
+        { query: ChildrenStatsQuery },
+      )
+      // Mesa da família (15/12/2026): só a faixa de cada criança, para a bolinha do menu do
+      // Família. Mesma régua do resumo: `read_progress` atual de cada perfil no Auth.
+      .get(
+        '/parents/children-bands',
+        async ({ headers, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.guardianChildBands) throw new ParentAuthorityUnavailableError()
+          return deps.guardianChildBands.execute(
+            parentActor(headers),
             query.profileIds?.split(',').map((id) => id.trim()) ?? [],
           )
         },

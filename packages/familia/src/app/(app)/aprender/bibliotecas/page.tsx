@@ -1,5 +1,6 @@
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
 import { ActivityLearningPanel } from '@sistemazero/member-shell/components/activity-library/activity-learning-panel'
+import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
@@ -48,7 +49,10 @@ export default async function LibrariesPage({
   return (
     <>
       <PageBand
-        title="Aprender"
+        tone="aprender"
+        icon={BookOpen}
+        kicker="Aprender"
+        title="Bibliotecas de atividades"
         lead={`Atividades em que a criança constrói ou completa parte de um jogo antes de jogar. ${LIBRARY_PROMISE} Aqui você consulta o guia e sugere uma atividade.`}
       >
         <LearnTabs current="bibliotecas" />

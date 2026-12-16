@@ -11,6 +11,7 @@ import {
 } from '../activity-manifests/schemas'
 import { FAISCA_BASICO_ACTIVITIES, type FaiscaCatalogActivity } from './catalog'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from './catalog-intermediario'
+import { faiscaPagina } from './paginas'
 
 export const FAISCA_BASICO_NAMESPACE = 'sistemazero.matematica.olimpica'
 export const FAISCA_BASICO_LIBRARY_KEY = 'matematica-faisca-basico'
@@ -152,7 +153,9 @@ function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Level) {
       })),
       skillsPracticed: ['raciocinar', 'testar'],
       curricularReferences: [],
-      startingInstructions: 'Ouça o Zappy, brinque e toque em Conferir.',
+      startingInstructions:
+        faiscaPagina(level.difficulty === 'basic' ? 'basico' : 'intermediario', activity.number)
+          ?.fala ?? 'Ouça o Zappy e brinque.',
       playtestProcedure: [],
       homeGuide: null,
       professionalGuide: null,

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estados: carregando, vazio, falha e avisos</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pat{display:flex;flex-direction:column;gap:14px}
+.when{font-size:14px;color:var(--ink-2)}
+.when b{color:var(--ink)}
+.sk{background:var(--paper-2);border-radius:10px}
+.stage{background:var(--paper);border-radius:18px;padding:20px;border:1px dashed var(--line-2)}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;background:#fff;padding:64px 72px 72px;display:flex;flex-direction:column;gap:40px">
+  <div class="col" style="gap:10px;max-width:900px">
+    <span class="kicker">Padrões transversais</span>
+    <h1 style="font-size:46px">Carregando, vazio, falha e avisos</h1>
+    <p class="muted" style="font-size:18px">Hoje cada parte que falha some de um jeito diferente. Aqui fica um padrão só. A regra que manda: falha de leitura nunca vira zero nem “sem limite”.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px">
+
+    <section class="pat" aria-labelledby="e1">
+      <h2 id="e1">1. Carregando</h2>
+      <p class="when"><b>Quando:</b> enquanto a parte busca os dados. O desenho tem o mesmo tamanho do cartão pronto, então nada pula quando chega.</p>
+      <div class="stage">
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="background:var(--paper-2);padding:16px 20px;display:flex;gap:14px;align-items:center"><span class="sk" style="width:44px;height:44px;border-radius:50%;background:var(--line)"></span><div class="col" style="gap:8px;flex:1"><span class="sk" style="height:16px;width:120px;background:var(--line)"></span><span class="sk" style="height:12px;width:180px;background:var(--line)"></span></div></div>
+          <div style="padding:18px 20px;display:flex;flex-direction:column;gap:12px"><span class="sk" style="height:84px"></span><div class="row"><span class="sk" style="height:26px;width:120px;border-radius:99px"></span><span class="sk" style="height:26px;width:160px;border-radius:99px"></span></div><span class="sk" style="height:10px"></span></div>
+        </div>
+        <p class="xs muted" style="margin-top:10px">Com “Menos movimento” ligado, os blocos não pulsam.</p>
+      </div>
+    </section>
+
+    <section class="pat" aria-labelledby="e2">
+      <h2 id="e2">2. Vazio com caminho</h2>
+      <p class="when"><b>Quando:</b> a leitura deu certo e não há nada ainda. Diz o que vai aparecer ali e oferece o próximo passo.</p>
+      <div class="stage">
+        <div class="card col" style="gap:12px;align-items:flex-start">
+          <span class="ico" style="background:var(--conta-50);color:var(--navy);width:48px;height:48px;border-radius:14px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <h3>Ainda não há recados.</h3>
+          <p class="muted small">Quando a equipe responder uma dúvida de aula, comentar uma entrega ou mandar um aviso, a conversa aparece aqui. Os recados do Theo e da Sofia também.</p>
+          <a class="btn btn-s btn-sm" href="Ajuda.dc.html">Mandar uma dúvida para a equipe</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pat" aria-labelledby="e3" style="grid-column:1 / -1">
+      <h2 id="e3">3. Falha parcial, que não é zero</h2>
+      <p class="when"><b>Quando:</b> uma leitura falhou e as outras deram certo. Só a parte que falhou avisa, no lugar dela, com “Tentar de novo”. O resto do cartão continua de pé.</p>
+      <div class="stage" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+        <div class="col" style="gap:8px">
+          <span class="tag t-er" style="align-self:flex-start">Falhou a leitura</span>
+          <div class="card" style="padding:0;overflow:hidden">
+            <div style="background:color-mix(in oklab,var(--explorador) 13%,white);padding:14px 18px;display:flex;align-items:center;gap:12px"><span class="av av-sm" style="background:var(--explorador)">T</span><b>Theo</b><span class="small" style="color:var(--explorador);font-weight:800">Explorador</span></div>
+            <div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+              <div class="row" style="flex-wrap:wrap;gap:8px"><span class="small muted" style="font-weight:800">Praticou</span><span class="tag" style="background:color-mix(in oklab,var(--explorador) 12%,white);color:var(--explorador)">Testar e corrigir · 3 vezes</span></div>
+              <div class="row" style="justify-content:space-between;background:var(--erro-50);border-radius:12px;padding:10px 12px;gap:10px"><span class="small" style="color:var(--erro);font-weight:800">Não deu para ler o tempo de uso agora.</span><button class="btn btn-s btn-sm">Tentar de novo</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="gap:8px">
+          <span class="tag t-ok" style="align-self:flex-start">Leitura certa: não há limite</span>
+          <div class="card" style="padding:0;overflow:hidden">
+            <div style="background:color-mix(in oklab,var(--explorador) 13%,white);padding:14px 18px;display:flex;align-items:center;gap:12px"><span class="av av-sm" style="background:var(--explorador)">T</span><b>Theo</b><span class="small" style="color:var(--explorador);font-weight:800">Explorador</span></div>
+            <div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+              <div class="row" style="flex-wrap:wrap;gap:8px"><span class="small muted" style="font-weight:800">Praticou</span><span class="tag" style="background:color-mix(in oklab,var(--explorador) 12%,white);color:var(--explorador)">Testar e corrigir · 3 vezes</span></div>
+              <div class="row" style="justify-content:space-between;background:var(--paper-2);border-radius:12px;padding:10px 12px;gap:10px"><span class="small">Hoje 54 min · <b>sem limite diário</b></span><a class="btn btn-q btn-sm" href="CriancaLimites.dc.html">Definir</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pat" aria-labelledby="e4">
+      <h2 id="e4">4. Recurso fechado</h2>
+      <p class="when"><b>Quando:</b> a pessoa abre algo que o plano dela não inclui. Só aparece para o que de fato não foi adquirido, nunca no meio de uma aula.</p>
+      <div class="stage">
+        <div class="card col" style="gap:12px;align-items:flex-start">
+          <span class="ico" style="background:var(--conta-50);color:var(--navy);width:48px;height:48px;border-radius:14px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+          <h3>Este curso faz parte do pacote da família</h3>
+          <p class="small muted">Todos os cursos, as bibliotecas, a Comunidade e as quatro ferramentas, para 2 adultos e 2 crianças. R$ 297 por mês. Cancela quando quiser, pela Conta.</p>
+          <div class="row"><a class="btn btn-p btn-sm" href="Pacote.dc.html">Ver o pacote</a><a class="btn btn-s btn-sm" href="Curso.dc.html">Voltar ao curso</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pat" aria-labelledby="e5">
+      <h2 id="e5">5. Salvo, com Desfazer</h2>
+      <p class="when"><b>Quando:</b> depois de qualquer mudança em limites, autorizações ou aparelhos. Fica 8 segundos e o foco do teclado alcança o “Desfazer”.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:12px">
+        <div role="status" class="row" style="background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px 12px 18px;justify-content:space-between;box-shadow:var(--sh)"><span class="row" style="gap:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--star)"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Limite do Theo salvo: 1 h 30 por dia.</span><button class="btn btn-sm" style="background:#fff;color:var(--navy)">Desfazer</button></div>
+        <div role="status" class="row" style="background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px 12px 18px;justify-content:space-between;box-shadow:var(--sh)"><span class="row" style="gap:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--star)"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sofia não aparece mais no ranking.</span><button class="btn btn-sm" style="background:#fff;color:var(--navy)">Desfazer</button></div>
+      </div>
+    </section>
+
+    <section class="pat" aria-labelledby="e6">
+      <h2 id="e6">6. Sucesso calmo</h2>
+      <p class="when"><b>Quando:</b> um fluxo terminou (aparelho autorizado, convite enviado, perfil criado). Sem festa: diz o que ficou pronto e o próximo passo.</p>
+      <div class="stage">
+        <div class="card col" style="gap:12px;align-items:flex-start">
+          <span class="ico" style="background:var(--ok-50);color:var(--ok);width:48px;height:48px;border-radius:14px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <h3>Acesso preparado</h3>
+          <p class="small muted">O tablet da sala já pode abrir o Kids do Theo até 15 de março. Se perder o tablet, encerre o acesso em Limites e aparelhos.</p>
+          <div class="row"><a class="btn btn-p btn-sm" href="EntregarAparelho.dc.html">Abrir o Kids do Theo</a><a class="btn btn-s btn-sm" href="CriancaLimites.dc.html">Voltar</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pat" aria-labelledby="e7">
+      <h2 id="e7">7. Equipe olhando a sua área</h2>
+      <p class="when"><b>Quando:</b> alguém do suporte entrou para ajudar. A faixa fica no topo de toda tela até a sessão acabar.</p>
+      <div class="stage col" style="gap:12px">
+        <div class="row" style="background:#FCE9D7;color:#6B3300;border-radius:12px;padding:12px 16px;gap:10px;justify-content:space-between"><span class="row" style="gap:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="small"><b>A equipe está vendo a sua área só para olhar.</b> Nada muda sem você.</span></span><span class="xs" style="font-weight:800">até 15:42</span></div>
+        <div class="row" style="background:var(--erro);color:#fff;border-radius:12px;padding:12px 16px;gap:10px;justify-content:space-between"><span class="row" style="gap:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span class="small"><b>A equipe pode fazer mudanças agora</b>, como você autorizou.</span></span><span class="xs" style="font-weight:800">até 15:42</span></div>
+      </div>
+    </section>
+
+    <section class="pat" aria-labelledby="e8">
+      <h2 id="e8">8. Página que não existe e erro</h2>
+      <p class="when"><b>Quando:</b> endereço errado (404) ou falha da página inteira. Tom adulto, sem culpa, com saída.</p>
+      <div class="stage" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+        <div class="card col" style="gap:10px"><span class="d" style="font-size:40px;font-weight:900;color:var(--navy)">404</span><h3>Esta página saiu do mapa.</h3><p class="small muted">O endereço pode ter mudado. O que você procurava deve estar no menu.</p><a class="btn btn-s btn-sm" href="Inicio.dc.html" style="align-self:flex-start">Ir para o Início</a></div>
+        <div class="card col" style="gap:10px"><span class="ico" style="background:var(--erro-50);color:var(--erro)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.5h.01"/></svg></span><h3>Esta página tropeçou.</h3><p class="small muted">Não foi nada que você fez. Tente de novo em alguns segundos.</p><button class="btn btn-p btn-sm" style="align-self:flex-start">Tentar de novo</button></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -152,9 +152,39 @@ html[data-sz-texto-maior="true"] {
   /* O Realizador não tem degrau: o botão e o cartão são chapados (redesenho de 12/12/2026). */
   --cta-degrau: transparent;
   --cta-tinta: var(--sz-familia-cta-ink);
-  /* O item ativo do menu: o fundo suave na cor da paleta, como no Realizador do Kids. */
-  --menu-ativo: var(--acao-tint);
-  --menu-ativo-tinta: var(--acao-texto);
+  /* O item ativo do menu: a pílula branca com a tinta marinho, sobre o trilho marinho (Mesa da
+     família, 15/12/2026). */
+  --menu-ativo: var(--pen-cartao);
+  --menu-ativo-tinta: var(--sz-familia-dark);
+
+  /* ── A MESA DA FAMÍLIA (canvas de 15/12/2026) ────────────────────────────────────────────────
+     O chão azul-acinzentado, a linha fria, a estrela do que é novo e um tom por parte da
+     plataforma. Nada disso segue a paleta: diz ONDE a pessoa está. Valores em
+     `@sistemazero/ui/system-familia.css`. */
+  --chao-2: var(--sz-familia-page-alt);
+  --linha-forte: var(--sz-familia-line-strong);
+  --estrela: var(--sz-familia-star);
+  --estrela-suave: var(--sz-familia-star-surface);
+  --ok: var(--pen-sucesso);
+  --ok-suave: var(--sz-familia-success-surface);
+  --atencao: var(--sz-familia-warning);
+  --atencao-suave: var(--sz-familia-warning-surface);
+  --erro: var(--sz-familia-danger);
+  --erro-suave: var(--sz-familia-danger-surface);
+  --parte-familia: var(--sz-familia-part-familia);
+  --parte-familia-suave: var(--sz-familia-part-familia-surface);
+  --parte-aprender: var(--sz-familia-part-aprender);
+  --parte-aprender-suave: var(--sz-familia-part-aprender-surface);
+  --parte-criar: var(--sz-familia-part-criar);
+  --parte-criar-suave: var(--sz-familia-part-criar-surface);
+  --parte-comunidade: var(--sz-familia-part-comunidade);
+  --parte-comunidade-suave: var(--sz-familia-part-comunidade-surface);
+  --parte-conta: var(--sz-familia-part-conta);
+  --parte-conta-suave: var(--sz-familia-part-conta-surface);
+  /* A sombra macia do cartão: a tinta a 6%, sem cor própria. */
+  --sombra-cartao:
+    0 1px 2px color-mix(in oklab, var(--pen-tinta) 6%, transparent),
+    0 4px 14px color-mix(in oklab, var(--pen-tinta) 6%, transparent);
   --rosa: var(--sz-community-pink);
   /* Acentos de identidade (o certinho, a Lenda, o certificado): não seguem a cor escolhida. Na
      página clara valem os tons fundos (4,5:1 sobre o fundo e o cartão); o `.sz-palco` troca pelos
@@ -713,7 +743,9 @@ main:has(.sz-aula-adulto) {
     /* A letra dos rótulos curtos (números de aula e de etapa, placares): a dos títulos. */
     --font-rotulo: var(--font-display);
     font-family: var(--font-sans);
-    line-height: 1.6;
+    /* A mesa (15/12/2026): o texto em 600, com linha de 1,5. */
+    font-weight: 600;
+    line-height: 1.5;
     @apply bg-background text-foreground;
   }
   a[href],
@@ -1134,19 +1166,24 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     --secondary-foreground: var(--texto-claro);
     --border: var(--linha-escura);
     --input: var(--legenda-clara);
-    --ring: var(--pen-acao);
+    /* No marinho, o link e o foco claros (a ação escura some no fundo). */
+    --link: var(--sz-familia-action-light);
+    --link-hover: var(--texto-claro);
+    --ring: var(--estrela);
     --degrau-claro: transparent;
     background-color: var(--escuro);
     color: var(--foreground);
   }
+  /* O sobretítulo da mesa: pequeno, em caixa alta e na tinta suave; o cabeçalho da parte o pinta
+     no tom dela (`sz-parte-*`). */
   .sz-kicker {
     font-family: var(--font-sans);
     font-weight: 800;
-    font-size: 0.85rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
     line-height: 1.25;
     text-transform: uppercase;
-    color: var(--acao-texto);
+    color: var(--muted-foreground);
   }
   /* O Arquipélago (pacote compilado à parte) é uma cena noturna: a raiz dele lê `--menta` e
      `--dourado` deste app e precisa dos tons vivos, como o palco. Os `--noite`/`--palco` que ele
@@ -1163,140 +1200,158 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-wrap: balance;
     color: var(--foreground);
   }
-  /* Escala de títulos do Realizador (12/12/2026): Nunito 800, com o h1 de 30 px na base de 16 px
-     (1,875, 1,625, 1,375, 1,125 e 1rem). */
+  /* A escala da mesa (15/12/2026), na base de 18 px: h1 de 36 px em 900, h2 de 23, h3 de 19 e h4
+     de 16. */
   .sz-h1 {
-    font-size: 1.875rem;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-size: 2rem;
+    font-weight: 900;
   }
   .sz-h1-sm {
-    font-size: 1.625rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    font-size: 1.6rem;
+    font-weight: 900;
   }
   .sz-h2 {
-    font-size: 1.375rem;
-    line-height: 1.25;
+    font-size: 1.3rem;
+    font-weight: 900;
   }
   .sz-h3 {
-    font-size: 1.125rem;
-    line-height: 1.3;
+    font-size: 1.06rem;
   }
   .sz-h4 {
-    font-size: 1rem;
-    line-height: 1.35;
+    font-size: 0.9rem;
   }
   .sz-lead {
     margin: 0;
-    font-size: 1.1rem;
-    line-height: 1.55;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
     color: var(--muted-foreground);
   }
   /* A FOLHA da bancada: o cartão branco com o degrau embaixo, o mesmo gesto do botão. No palco ele
      vira a carta escura, sem degrau (o token do degrau some lá dentro). */
+  /* O cartão da mesa: branco, linha fria de 1 px, cantos de 20 px e a sombra macia. No palco
+     marinho ele vira a carta, sem sombra. */
   .sz-card {
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border-radius: 20px;
     background: var(--card);
     color: var(--card-foreground);
-    box-shadow: 0 4px 0 var(--degrau-claro);
+    box-shadow: var(--sombra-cartao);
   }
   .sz-card-sm {
     border: 1px solid var(--border);
-    border-radius: 0.625rem;
+    border-radius: 14px;
     background: var(--card);
     color: var(--card-foreground);
-    box-shadow: 0 3px 0 var(--degrau-claro);
+  }
+  .sz-palco :is(.sz-card, .sz-card-sm) {
+    box-shadow: none;
+  }
+  /* A caixa rebaixada dentro do cartão (`.flat` da proposta): o chão mais fundo, sem linha. */
+  .sz-flat {
+    border-radius: 14px;
+    background: var(--chao-2);
   }
   /* Os cartões da sala ao vivo e da aula são do Kids: sem o degrau do Estúdio à noite. */
   .sz-aula-adulto .sz-card-sm {
     box-shadow: none;
   }
   .sz-soft {
-    border-radius: 0.8rem;
-    background: var(--secondary);
+    border-radius: 14px;
+    background: var(--chao-2);
   }
+  /* Os botões da mesa (15/12/2026): 44 px de alvo, cantos de 12 px e letra 800 de 15 px.
+     Primário na cor de ação da paleta (um por tela), secundário branco com a linha forte, quieto
+     só com a tinta da ação e o de perigo com a tinta do erro. */
   .sz-btn,
   .sz-btn-outline,
   .sz-btn-quiet,
-  .sz-btn-white {
+  .sz-btn-white,
+  .sz-btn-danger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.8rem;
-    padding: 0 1.3rem;
-    border: 0;
-    border-radius: 0.7rem;
+    gap: 0.45rem;
+    min-height: 2.45rem;
+    padding: 0 1rem;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
     font: inherit;
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.1;
     text-align: center;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     transition:
       background-color 0.15s ease,
-      color 0.15s ease,
-      transform 0.08s ease,
-      box-shadow 0.08s ease;
+      border-color 0.15s ease,
+      color 0.15s ease;
   }
-  /* O botão principal: chapado, na cor de ação da paleta (Realizador, 12/12/2026). Um por tela. */
   .sz-btn {
     background-color: var(--cta);
     color: var(--cta-tinta);
-    box-shadow: 0 4px 0 var(--cta-degrau);
   }
   .sz-btn:hover {
     background-color: var(--cta-hover);
     color: var(--cta-tinta);
   }
-  /* O secundário: na bancada, branco com contorno e degrau; no palco, só o contorno claro. */
-  .sz-btn-outline {
-    background-color: var(--card);
-    color: var(--foreground);
-    box-shadow: inset 0 0 0 1px var(--sz-familia-line);
+  .sz-btn-outline,
+  .sz-btn-white {
+    border-color: var(--linha-forte);
+    background-color: var(--pen-cartao);
+    color: var(--pen-tinta);
   }
-  .sz-btn-outline:hover {
-    background-color: var(--muted);
-    color: var(--foreground);
+  .sz-btn-outline:hover,
+  .sz-btn-white:hover {
+    border-color: var(--pen-tinta-suave);
+    color: var(--pen-tinta);
   }
   .sz-btn-quiet {
-    background-color: var(--muted);
-    color: var(--foreground);
+    padding-inline: 0.55rem;
+    background-color: transparent;
+    color: var(--link);
   }
   .sz-btn-quiet:hover {
-    background-color: color-mix(in oklab, var(--foreground) 9%, var(--muted));
-    color: var(--foreground);
+    background-color: color-mix(in oklab, var(--link) 8%, transparent);
+    color: var(--link-hover);
   }
-  .sz-btn-white {
-    background-color: var(--card);
-    color: var(--foreground);
-    box-shadow: inset 0 0 0 1px var(--sz-familia-line);
+  .sz-palco .sz-btn-quiet {
+    color: var(--texto-claro);
   }
-  .sz-btn-white:hover {
-    background-color: var(--muted);
-    color: var(--foreground);
+  .sz-btn-danger {
+    border-color: color-mix(in oklab, var(--erro) 35%, white);
+    background-color: var(--pen-cartao);
+    color: var(--erro);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    :is(.sz-btn, .sz-btn-outline, .sz-btn-white):active:not(:disabled, [aria-disabled="true"]) {
-      transform: translateY(1px);
-    }
+  .sz-btn-danger:hover {
+    background-color: var(--erro-suave);
+    color: var(--erro);
   }
   .sz-btn-sm {
-    min-height: 2.5rem;
-    padding: 0 0.9rem;
-    font-size: 0.9rem;
+    min-height: 2rem;
+    padding: 0 0.7rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
   }
-  :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white):disabled,
-  :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white)[aria-disabled="true"] {
+  :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-btn-danger):disabled,
+  :is(
+    .sz-btn,
+    .sz-btn-outline,
+    .sz-btn-quiet,
+    .sz-btn-white,
+    .sz-btn-danger
+  )[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
   }
-  :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-iconbtn) svg {
+  :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-btn-danger, .sz-iconbtn) svg {
     flex: none;
     width: 1.1em;
     height: 1.1em;
@@ -1306,10 +1361,10 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border: 2px solid var(--border);
-    border-radius: 0.6rem;
+    width: 2.45rem;
+    height: 2.45rem;
+    border: 1.5px solid var(--linha-forte);
+    border-radius: 12px;
     background: var(--card);
     color: var(--foreground);
     cursor: pointer;
@@ -1326,47 +1381,267 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
   .sz-link:hover {
     color: var(--link-hover);
   }
-  .sz-chip {
+  /* A ETIQUETA da mesa (`.tag` da proposta): pílula de 26 px com texto, nunca só cor. O
+     `sz-chip` é o nome antigo e segue valendo, com as mesmas variantes. */
+  .sz-chip,
+  .sz-tag {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    min-height: 1.7rem;
-    padding: 0 0.6rem;
+    gap: 0.35rem;
+    min-height: 1.45rem;
+    padding: 0 0.55rem;
     border-radius: 9999px;
-    background: var(--muted);
-    color: var(--muted-foreground);
-    font-size: 0.85rem;
-    font-weight: 700;
+    background: var(--chao-2);
+    color: var(--pen-tinta-suave);
+    font-size: 0.75rem;
+    font-weight: 800;
     line-height: 1.2;
     white-space: nowrap;
   }
-  .sz-chip svg {
+  :is(.sz-chip, .sz-tag) svg {
     flex: none;
     width: 1em;
     height: 1em;
   }
-  .sz-chip-ok {
-    background: var(--sucesso-tint);
-    color: var(--pen-ok-texto);
+  :is(.sz-chip-ok, .sz-tag-ok) {
+    background: var(--ok-suave);
+    color: var(--ok);
   }
-  .sz-chip-acao {
-    background: var(--acao-tint);
-    color: var(--acao-texto);
+  :is(.sz-chip-aviso, .sz-tag-atencao) {
+    background: var(--atencao-suave);
+    color: var(--atencao);
   }
-  .sz-chip-aviso {
-    background: var(--aviso-tint);
-    color: var(--aviso-texto);
+  .sz-tag-erro {
+    background: var(--erro-suave);
+    color: var(--erro);
   }
-  .sz-chip-novo {
-    background: var(--cta);
-    color: var(--cta-tinta);
+  :is(.sz-chip-acao, .sz-tag-azul) {
+    background: var(--parte-aprender-suave);
+    color: var(--parte-aprender);
   }
-  .sz-chip-escuro {
-    background: var(--topo);
-    color: var(--texto-claro);
+  :is(.sz-chip-escuro, .sz-tag-marinho) {
+    background: var(--parte-conta-suave);
+    color: var(--parte-conta);
+  }
+  :is(.sz-chip-novo, .sz-tag-estrela) {
+    background: var(--estrela);
+    color: var(--parte-conta);
   }
   .sz-palco .sz-chip-escuro {
     background: var(--carta-2);
+    color: var(--texto-claro);
+  }
+  /* O FILTRO (`.chip` da proposta): pílula de 36 px com contorno; a escolhida fica na tinta. */
+  .sz-filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.45rem;
+    padding: 0 0.8rem;
+    border: 1.5px solid var(--linha-forte);
+    border-radius: 9999px;
+    background: var(--pen-cartao);
+    color: var(--pen-tinta);
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .sz-filtro:hover {
+    border-color: var(--pen-tinta-suave);
+    color: var(--pen-tinta);
+  }
+  .sz-filtro:is(
+    [aria-current]:not([aria-current="false"]),
+    [aria-pressed="true"],
+    [data-on="true"]
+  ) {
+    border-color: var(--pen-tinta);
+    background: var(--pen-tinta);
+    color: var(--pen-cartao);
+  }
+  /* AS ABAS da página: o sublinhado de 3 px na tinta. */
+  .sz-abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sz-aba {
+    margin-bottom: -1px;
+    padding: 0.65rem 0.8rem;
+    border-bottom: 3px solid transparent;
+    color: var(--pen-tinta-suave);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .sz-aba:hover {
+    color: var(--pen-tinta);
+  }
+  .sz-aba:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+    border-color: var(--pen-tinta);
+    color: var(--pen-tinta);
+  }
+  /* O INTERRUPTOR (`role="switch"`): 44 por 26, verde quando ligado. */
+  .sz-switch {
+    position: relative;
+    flex: none;
+    width: 2.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--linha-forte);
+    cursor: pointer;
+  }
+  .sz-switch::after {
+    content: "";
+    position: absolute;
+    top: 0.17rem;
+    left: 0.17rem;
+    width: 1.11rem;
+    height: 1.11rem;
+    border-radius: 50%;
+    background: var(--pen-cartao);
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--pen-tinta) 25%, transparent);
+    transition: transform 0.15s ease;
+  }
+  .sz-switch[aria-checked="true"] {
+    background: var(--ok);
+  }
+  .sz-switch[aria-checked="true"]::after {
+    transform: translateX(1rem);
+  }
+  .sz-switch:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* A BARRA de progresso fina (8 px). */
+  .sz-barra {
+    height: 0.45rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--chao-2);
+  }
+  .sz-barra > i,
+  .sz-barra > span {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--parte, var(--primary));
+  }
+  /* A TABELA de produto: cabeçalho em caixa alta, linhas frias. */
+  .sz-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .sz-tabela th {
+    padding: 0.55rem 0.65rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--pen-tinta-suave);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .sz-tabela td {
+    padding: 0.8rem 0.65rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  /* O LADRILHO do ícone (40 px, cantos de 12) no tom da parte. */
+  .sz-ico {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 12px;
+    background: var(--parte-suave, var(--chao-2));
+    color: var(--parte, var(--pen-tinta));
+  }
+  .sz-ico svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  /* O ladrilho cheio (o cabeçalho da parte): a cor da parte com o ícone branco. */
+  .sz-ico-forte {
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: 14px;
+    background: var(--parte, var(--parte-conta));
+    color: var(--pen-cartao);
+  }
+  .sz-ico-forte svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  /* O CABEÇALHO DA PARTE (Mesa da família): a faixa tingida com o -50 da parte, o ladrilho e o
+     sobretítulo na cor dela (pranchas Aprender, Criar, Comunidade, Recados e Minha família). */
+  .sz-band-tone {
+    border-radius: 20px;
+    background: var(--parte-suave);
+    padding: 1.45rem 1.55rem;
+  }
+  .sz-band-tone .sz-kicker {
+    color: var(--parte);
+  }
+  /* O TOM DE CADA PARTE: quem está dentro lê `--parte` e `--parte-suave`. */
+  .sz-parte-familia {
+    --parte: var(--parte-familia);
+    --parte-suave: var(--parte-familia-suave);
+  }
+  .sz-parte-aprender {
+    --parte: var(--parte-aprender);
+    --parte-suave: var(--parte-aprender-suave);
+  }
+  .sz-parte-criar {
+    --parte: var(--parte-criar);
+    --parte-suave: var(--parte-criar-suave);
+  }
+  .sz-parte-comunidade {
+    --parte: var(--parte-comunidade);
+    --parte-suave: var(--parte-comunidade-suave);
+  }
+  .sz-parte-conta {
+    --parte: var(--parte-conta);
+    --parte-suave: var(--parte-conta-suave);
+  }
+  /* A PESSOA: a bolinha com a inicial, na cor da faixa da criança (`--faixa`, posta pelo
+     `ChildAvatar`) ou no marinho para o adulto. */
+  .sz-av {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--faixa, var(--parte-conta));
+    color: var(--pen-cartao);
+    font-size: 0.95rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .sz-av-sm {
+    width: 1.8rem;
+    height: 1.8rem;
+    font-size: 0.72rem;
+  }
+  .sz-av-lg {
+    width: 3.55rem;
+    height: 3.55rem;
+    font-size: 1.33rem;
+  }
+  .sz-av img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .sz-num {
     display: inline-flex;
@@ -1478,7 +1753,17 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
 
 /* Foco sempre visível e largo nas peças da pele adulta, na cor de ação (3:1 sobre o claro). Sobre
    o escuro (a barra do topo, as faixas `--topo`) a cor de ação clara é a que aparece. */
-:is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-iconbtn, .sz-link):focus-visible {
+:is(
+  .sz-btn,
+  .sz-btn-outline,
+  .sz-btn-quiet,
+  .sz-btn-white,
+  .sz-btn-danger,
+  .sz-iconbtn,
+  .sz-link,
+  .sz-filtro,
+  .sz-aba
+):focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }

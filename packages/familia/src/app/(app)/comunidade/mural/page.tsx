@@ -1,7 +1,7 @@
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
 import { pythonRemixCapabilities } from '@sistemazero/member-shell/lib/studio-python-remix'
-import { Plus, Trophy } from 'lucide-react'
+import { MessageCircle, Plus, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { SpaceViewClient } from '@/components/familia/community/space-view-client'
@@ -68,6 +68,8 @@ export default async function AdultShowcasePage({
   return (
     <>
       <PageBand
+        tone="comunidade"
+        icon={MessageCircle}
         kicker="Mural dos Criadores"
         title="Comunidade"
         lead={
@@ -168,6 +170,8 @@ async function FamilyMuralPage() {
     <>
       {regular ? <FamilyMuralSessionBoundary /> : null}
       <PageBand
+        tone="comunidade"
+        icon={MessageCircle}
         kicker="Mural dos Criadores"
         title="Comunidade"
         lead="As criações da sua família reunidas num só lugar."

@@ -41,12 +41,13 @@ export const PALETTE_TOKENS = [
 export type PaletteToken = (typeof PALETTE_TOKENS)[number]
 
 /**
- * Os 18 tokens que NÃO seguem a cor. Três famílias, cada uma por um motivo diferente:
+ * Os tokens que NÃO seguem a cor. Quatro famílias, cada uma por um motivo diferente:
  *
  * - **Constantes**: o cartão é branco e o texto sobre a ação é branco. Ponto.
  * - **Identidade**: as cores das ferramentas e os pontos de alegria. O Estúdio é azul em toda
  *   paleta; se ele virasse rosa junto com o tema, a criança perderia a única pista de cor que
  *   diz qual ferramenta ela está abrindo.
+ * - **Mesa da Família**: a moldura marinho, o chão e o tom de cada parte do app Família.
  * - **Estado**: sucesso, erro e aviso. ⚠️⚠️ No tema padrão dos adultos o verde de sucesso é
  *   IGUAL à ação verde, o que faz um `--success: var(--sz-action)` parecer certo e ser errado:
  *   sob a paleta rosa, o certinho da aula concluída e a resposta certa do quiz virariam rosa.
@@ -73,6 +74,37 @@ export const FIXED_TOKENS = {
   lilac: '#e5e0f7',
   'pink-surface': '#f8e4ee',
   'yellow-surface': '#fff3c4',
+
+  /*
+   * A MESA DA FAMÍLIA (proposta de 15/12/2026, canvas "Mesa da família"). Identidade da marca
+   * Família: a moldura marinho, a estrela e o tom de cada parte da plataforma. Não seguem a cor
+   * escolhida pela pessoa (ela continua mandando na ação), pelo mesmo motivo das ferramentas: a
+   * cor diz ONDE a pessoa está. O chão azul-acinzentado também é da marca: em toda paleta ele
+   * conversa com a moldura marinho.
+   */
+  'familia-chao': '#eef3fa',
+  'familia-chao-2': '#e3eaf4',
+  'familia-linha': '#d9e1ee',
+  'familia-linha-2': '#c3cedf',
+  'familia-marinho': '#012c73',
+  'familia-marinho-2': '#0a3a8c',
+  'familia-marinho-tinta': '#dce6fa',
+  'familia-marinho-suave': '#9fb4de',
+  'familia-estrela': '#fdb002',
+  'familia-estrela-suave': '#fff1cf',
+  'parte-familia': '#a64b00',
+  'parte-familia-suave': '#fce9d7',
+  'parte-aprender': '#0062d6',
+  'parte-aprender-suave': '#e6f0ff',
+  'parte-criar': '#b4235f',
+  'parte-criar-suave': '#fbe3ed',
+  'parte-comunidade': '#00727a',
+  'parte-comunidade-suave': '#ddf2f1',
+  'parte-conta': '#012c73',
+  'parte-conta-suave': '#e3e9f7',
+  'estado-ok-suave': '#dcf0e4',
+  'estado-erro': '#b42f27',
+  'estado-erro-suave': '#fbe4e2',
 } as const satisfies Record<string, string>
 export type FixedToken = keyof typeof FIXED_TOKENS
 

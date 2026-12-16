@@ -300,6 +300,7 @@ export function buildApp(
     guardianProgress?: Parameters<typeof createServer>[0]['guardianProgress']
     parentReportAcceptance?: Parameters<typeof createServer>[0]['parentReportAcceptance']
     guardianChildrenStats?: import('../src/application/children-stats/get-guardian-children-stats.service').GetGuardianChildrenStatsService
+    guardianChildBands?: import('../src/application/children-stats/get-guardian-child-bands.service').GetGuardianChildBandsService
     courseDownloads?: Parameters<typeof createCourseExecutionHttpFixture>[0]['downloads']
     parentCatalog?: Parameters<typeof createCourseExecutionHttpFixture>[0]['parentCatalog']
     getMemberToolUsage?: Parameters<typeof createServer>[0]['admin']['getMemberToolUsage']
@@ -1344,6 +1345,7 @@ export function buildApp(
         identities: authGateway,
       }),
       guardianChildrenStats: opts.guardianChildrenStats,
+      guardianChildBands: opts.guardianChildBands,
       parentReportPrefs: new ParentReportPrefsService({
         identity: {
           resolve: async () => {

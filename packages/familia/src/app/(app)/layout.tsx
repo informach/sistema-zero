@@ -10,7 +10,7 @@ import { PreferenciasDeUsoNoHtml } from '@/components/familia/account/como-prefi
 import { BandNamesProvider } from '@/components/familia/band-names-provider'
 import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
-import { familyHasChildren } from '@/server/family-children'
+import { readFrameChildren } from '@/server/family-children'
 import { getAvatarReadonly } from '@/server/members'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
@@ -29,7 +29,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // de cookie aqui LANÇA). Sem avatar, gateway fora ou access expirado → as iniciais.
   const ownAccount = isOwnAdultAccountSession(session)
   const parent = parentSessionOf(session)
-  const [avatar, gamification, acessoJogo, identity, bandCatalog, temCrianca] = await Promise.all([
+  const [avatar, gamification, acessoJogo, identity, bandCatalog, frame] = await Promise.all([
     getAvatarReadonly().catch(() => null),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
     shell.gateway
@@ -40,8 +40,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     ownAccount ? readPublicIdentityReadonly() : null,
     // As faixas como a autoria editou (nome, cor, ferramentas): as telas dos filhos e do Aprender.
     shell.members.ageBandsReadonly().catch(() => null),
-    // Com ou sem perfil de criança: o menu mostra Minha família só para quem tem filho.
-    familyHasChildren(session).catch(() => true),
+    // Com ou sem perfil de criança: o menu mostra Minha família só para quem tem filho, e o bloco
+    // "Crianças" com cada uma na cor da faixa (Mesa da família).
+    readFrameChildren(session).catch(() => ({ temCrianca: true, criancas: [] })),
   ])
   if (identity && identity.nickname === null) redirect('/boas-vindas')
   const acesso = AcessoSchema.safeParse(acessoJogo?.status === 200 ? acessoJogo.body : null)
@@ -54,32 +55,37 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       key={session.id}
       initial={gamification?.status === 200 ? (gamification.body ?? null) : null}
     >
-      <CommunityFrame
-        user={user}
-        arquipelagoLiberado={acesso.success && acesso.data.liberado}
-        temCrianca={temCrianca}
-        banner={
-          session.act ? (
-            <ImpersonationBanner
-              studentName={`${session.firstName} ${session.lastName}`.trim() || session.email}
-              actorName={actorLabel(session.act)}
-              mode={session.act.mode}
-              readonlyNote="Nada muda na conta sem a pessoa."
-            />
-          ) : null
-        }
-      >
-        {/* Toda página autenticada, inclusive o Início, usa a mesma sessão documental.
+      {/* As cores das faixas valem também na moldura: o bloco "Crianças" do menu as usa. */}
+      <BandNamesProvider catalog={bandCatalog}>
+        <CommunityFrame
+          user={user}
+          arquipelagoLiberado={acesso.success && acesso.data.liberado}
+          temCrianca={frame.temCrianca}
+          criancas={frame.criancas}
+          nickname={identity?.nickname ?? null}
+          banner={
+            session.act ? (
+              <ImpersonationBanner
+                studentName={`${session.firstName} ${session.lastName}`.trim() || session.email}
+                actorName={actorLabel(session.act)}
+                mode={session.act.mode}
+                readonlyNote="Nada muda na conta sem a pessoa."
+              />
+            ) : null
+          }
+        >
+          {/* Toda página autenticada, inclusive o Início, usa a mesma sessão documental.
             A guarda e as permissões de cada filho continuam sendo conferidas pelo Auth. */}
-        {parent ? <meta name="sz-session" content={parent.sessionId} /> : null}
-        {/* Outra aba entregou este aparelho à criança: esta sai da área adulta na hora. */}
-        <FamilyLockListener />
-        {/* "Como prefiro usar" (Realizador): a letra maior e o menos movimento da conta. */}
-        {ownAccount ? <PreferenciasDeUsoNoHtml viewerId={session.id} /> : null}
-        <PintaAccountSession audience="adult" session={session}>
-          <BandNamesProvider catalog={bandCatalog}>{children}</BandNamesProvider>
-        </PintaAccountSession>
-      </CommunityFrame>
+          {parent ? <meta name="sz-session" content={parent.sessionId} /> : null}
+          {/* Outra aba entregou este aparelho à criança: esta sai da área adulta na hora. */}
+          <FamilyLockListener />
+          {/* "Como prefiro usar" (Realizador): a letra maior e o menos movimento da conta. */}
+          {ownAccount ? <PreferenciasDeUsoNoHtml viewerId={session.id} /> : null}
+          <PintaAccountSession audience="adult" session={session}>
+            {children}
+          </PintaAccountSession>
+        </CommunityFrame>
+      </BandNamesProvider>
     </AdultGamificationProvider>
   )
 }

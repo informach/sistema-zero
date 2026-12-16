@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026)
+
+`GET /members/parents/children-bands?profileIds=a,b` (`GetGuardianChildBandsService`, em
+`application/children-stats/get-guardian-child-bands.service.ts`; borda `members-children-bands`):
+devolve `ParentChildBands` (`{bands: [{profileId, band}]}`) só com a faixa efetiva de cada perfil,
+sem o resumo da semana. Mesma régua do `children-stats`: `authorizeGuardianAction` com
+`read_progress` atual no Auth para cada perfil; o perfil que a pessoa não acompanha mais fica de
+fora, e a autoridade fora do ar derruba o pedido (nunca uma lista parcial). A faixa vem de
+`learnerBands.service.ofProfiles`. Sem o serviço composto, `ParentAuthorityUnavailableError`.
+Teste: `tests/integration/guardian-child-bands.test.ts`.
+
 
 ## Os selos da galeria do Pensa Faísca (15/12/2026, migration 0333)
 

@@ -142,6 +142,7 @@ export class GetGuardianDashboardService {
         coursesCompleted: facts.coursesCompleted,
         submissions: facts.submissionsCount,
       },
+      courses: facts.courses,
       week: facts.week,
       skills: facts.skills,
       learningTopics: facts.learningTopics,

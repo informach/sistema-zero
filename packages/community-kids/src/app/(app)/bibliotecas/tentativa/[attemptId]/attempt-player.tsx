@@ -13,7 +13,11 @@ import {
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { KidsBackButton } from '@/components/kids/back-button'
-import { faiscaGameMechanic, faiscaTelaDoJogo } from '@/components/kids/faisca/faisca-jogos'
+import {
+  FaiscaTelaDeJogo,
+  faiscaGameMechanic,
+  faiscaTelaDoJogo,
+} from '@/components/kids/faisca/faisca-jogos'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { usePlatformBand } from '@/components/kids/platform-supports'
@@ -94,19 +98,9 @@ export function AttemptPlayer({
     const back = origin ? libraryBack : { ...libraryBack, label: 'Voltar ao mapa da trilha' }
     const tela = faiscaTelaDoJogo(view, mechanic, {
       back,
-      origin,
       onExit: () => router.push(back.href),
     })
-    return (
-      <KidsBand
-        tone="branco"
-        className="bg-(--fg-ilha-clara)"
-        innerClassName="py-5 md:py-8"
-        style={tela.cores}
-      >
-        {player(tela.game)}
-      </KidsBand>
-    )
+    return <FaiscaTelaDeJogo cores={tela.cores}>{player(tela.game)}</FaiscaTelaDeJogo>
   }
   return (
     <KidsBand tone="creme">
