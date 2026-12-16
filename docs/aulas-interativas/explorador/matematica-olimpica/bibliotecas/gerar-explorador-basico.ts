@@ -103,12 +103,11 @@ const entry: Entrada = {
     observacao: `As ${oldCount} atividades da versão 1 saem da composição, mas não são apagadas: tentativas e direitos continuam.`,
   },
 }
-// No mesmo formato em que os scripts de produção (Python) gravam a composição.
-const compositionText = `${JSON.stringify(
+// No formato do Biome, como a composição da Faísca (o CI confere a formatação).
+const compositionText = format(
+  compositionTarget,
   composition.map((each, index) => (index === at ? entry : each)),
-  null,
-  2,
-)}\n`
+)
 
 const games = manifest.activities.length
 const missing = EXPLORADOR_BASICO_STOPS.filter(

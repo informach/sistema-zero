@@ -79,9 +79,7 @@
         "key": "mo.explorador.jogo.basic.18"
       }
     ],
-    "arquivos": [
-      "matematica-explorador-basico-04.json"
-    ],
+    "arquivos": ["matematica-explorador-basico-04.json"],
     "experienciasNovas": 0,
     "versaoDoConteudo": 2,
     "substitui": {
