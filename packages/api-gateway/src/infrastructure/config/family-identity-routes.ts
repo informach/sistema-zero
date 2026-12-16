@@ -105,6 +105,8 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
     route('auth-profile-consent-record', 'POST', '/auth/profiles/:profileId/consents', 20),
     route('auth-parent-profile-details-read', 'GET', '/auth/parents/profiles/:id/details', 120),
     route('auth-parent-profile-details-edit', 'PATCH', '/auth/parents/profiles/:id/details', 20),
+    // Mesa da família, lote 6 (16/12/2026): as últimas entradas da equipe na área da criança.
+    route('auth-parent-support-views', 'GET', '/auth/parents/profiles/:id/support-views', 60),
     route(
       'auth-parent-age-declaration-review',
       'GET',

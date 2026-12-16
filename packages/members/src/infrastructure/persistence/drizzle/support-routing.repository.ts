@@ -7,6 +7,7 @@ import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/s
 import type { HelpPendingReason, HelpQueueSummary } from '@sistemazero/core/support-routing'
 import { and, asc, desc, eq, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import type { StaffConversationTarget } from '../../../domain/conversations/learning-conversation'
+import type { GuardianActionAuthorization } from '../../../domain/guardians/guardian-action-authorization'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { captureLearningStorageWindow } from '../../../domain/learning/learning-storage-window'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
@@ -30,6 +31,10 @@ import {
   nextDeliveryAttempt,
   type StoredHelpRoute,
 } from '../../../domain/support-routing/support-route'
+import {
+  guardianConversationHeader,
+  readGuardianConversationContext,
+} from './conversation-lesson-context'
 import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
 import { withGuardianConversationWrite } from './guardian-learning-read'
@@ -42,6 +47,7 @@ import {
   helpRequests,
   helpRouteEvents,
   helpRoutes,
+  learningConversationMessages,
   learningConversations,
 } from './schema'
 import { withStaffConversationContext } from './staff-conversation-context'
@@ -315,6 +321,94 @@ export class DrizzleSupportRoutingRepository implements SupportRoutingRepository
         return work(tx, identity)
       }),
     )
+  }
+
+  async withdrawConversation(
+    conversationId: string,
+    expected: Readonly<{
+      lastMessageSequence: number
+      workflowStatus: 'waiting_teacher' | 'waiting_student' | 'resolved'
+    }>,
+    actor: HelpActor,
+    now: Date,
+    guardian: GuardianActionAuthorization,
+  ) {
+    if (actor.kind !== 'guardian' || actor.id !== guardian.actor.userId) throw helpErrors.notFound()
+    return withGuardianConversationWrite(this.db, guardian, this.clock, async (tx, identity) => {
+      // Conversa de outra criança (ou de outra família) não é achada: 404 sem revelar.
+      const row = await findOwnedLearningConversation(
+        tx,
+        identity,
+        { audience: 'kids', scopeKey: 'profile' },
+        conversationId,
+        true,
+      )
+      const [route] = await tx
+        .select()
+        .from(helpRoutes)
+        .where(eq(helpRoutes.conversationId, conversationId))
+      if (route && (route.subjectKind !== 'profile' || route.subjectId !== identity.profileId))
+        throw new LearningConflictError()
+      // A linha está travada: a resposta da equipe e a mensagem da criança esperam por nós.
+      if (
+        row.lastMessageSequence !== expected.lastMessageSequence ||
+        row.workflowStatus !== expected.workflowStatus
+      )
+        throw helpErrors.version()
+      if (!route || row.workflowStatus !== 'waiting_teacher') throw helpErrors.state()
+      const [replied] = await tx
+        .select({ id: learningConversationMessages.id })
+        .from(learningConversationMessages)
+        .where(
+          and(
+            eq(learningConversationMessages.conversationId, conversationId),
+            eq(learningConversationMessages.authorRole, 'teacher'),
+          ),
+        )
+        .limit(1)
+      if (replied) throw helpErrors.state()
+      // O evento se liga ao pedido entregue mais recente desta conversa (sem migration).
+      const [request] = await tx
+        .select()
+        .from(helpRequests)
+        .where(
+          and(
+            eq(helpRequests.profileId, identity.profileId),
+            eq(helpRequests.state, 'delivered'),
+            eq(helpRequests.conversationId, conversationId),
+          ),
+        )
+        .orderBy(desc(helpRequests.updatedAt), desc(helpRequests.id))
+        .limit(1)
+      if (!request) throw helpErrors.state()
+      qualifyHelpRequest(request, identity)
+      const [updated] = await tx
+        .update(learningConversations)
+        .set({ workflowStatus: 'resolved' })
+        .where(
+          and(
+            eq(learningConversations.id, conversationId),
+            eq(learningConversations.workflowStatus, 'waiting_teacher'),
+            eq(learningConversations.lastMessageSequence, expected.lastMessageSequence),
+          ),
+        )
+        .returning()
+      if (!updated) throw helpErrors.version()
+      await this.appendEvent(
+        tx,
+        request.id,
+        conversationId,
+        'canceled',
+        'guardian_withdrawn',
+        actor,
+        now,
+      )
+      const contexts = await readGuardianConversationContext(tx, [updated])
+      return {
+        conversation: guardianConversationHeader(updated, contexts.get(updated.id)),
+        route: toHelpRouteRecord(route),
+      }
+    })
   }
 
   /** Só sai de `route_pending`, com a versão esperada; texto restrito nunca vai ao evento. */

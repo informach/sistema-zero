@@ -5,6 +5,7 @@ import {
   ParentConsentChangesSchema,
   ParentConsentOverviewSchema,
   ParentConsentReviewSchema,
+  ParentSupportViewsSchema,
   RecordConsentCommandSchema,
 } from '@sistemazero/core/consents'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
@@ -232,6 +233,42 @@ export function createParentConsentOverviewRoute(
       request.signal.throwIfAborted()
       if (result.status !== 200) return upstreamError(result)
       const parsed = ParentConsentOverviewSchema.safeParse(result.body)
+      if (!parsed.success || parsed.data.profileId !== profileId.data) return unavailable()
+      return response(parsed.data)
+    },
+  }
+}
+
+/**
+ * As últimas entradas da equipe na área da criança (Mesa da família, lote 6, 16/12/2026): a Ajuda
+ * do Família mostra a última visita ao lado da autorização. Mesma sessão do documento e as mesmas
+ * recusas da leitura agregada; o Auth confere a guarda e o `manage_consents`. A resposta tem de ser
+ * da criança pedida e estrita (nunca e-mail nem id da equipe).
+ */
+export function createParentSupportViewsRoute(
+  session: Pick<SessionModule, 'getSession'>,
+  gateway: (path: string, options: CallOpts) => Promise<GatewayResponse>,
+) {
+  return {
+    GET: async (request: Request, context: RouteContext) => {
+      const parent = await readParentDocumentSession(session, request)
+      if (parent instanceof Response) return parent
+      const profileId = IdentityUuidSchema.safeParse((await context.params).id)
+      if (!profileId.success || [...new URL(request.url).searchParams.keys()].length)
+        return invalid()
+      let result: GatewayResponse
+      try {
+        result = await gateway(`/auth/parents/profiles/${profileId.data}/support-views`, {
+          signal: request.signal,
+          timeoutMs: 10_000,
+        })
+      } catch {
+        request.signal.throwIfAborted()
+        return unavailable()
+      }
+      request.signal.throwIfAborted()
+      if (result.status !== 200) return upstreamError(result)
+      const parsed = ParentSupportViewsSchema.safeParse(result.body)
       if (!parsed.success || parsed.data.profileId !== profileId.data) return unavailable()
       return response(parsed.data)
     },

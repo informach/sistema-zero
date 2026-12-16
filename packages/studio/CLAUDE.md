@@ -1,5 +1,41 @@
 # @sistemazero/studio
 
+## As janelas "Trazer do Pinta / do Molda" do Construtor ao Realizador (16/12/2026)
+
+Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq),
+a parte das outras faixas. Decisões dela: a janela única "só 13+"; o "mudou no Pinta" só quando o
+desenho do jogo ainda é diferente.
+- **A lógica de trazer saiu das janelas** (`components/assets/importers/`): `usePintaImporter`,
+  `useMoldaImporter` e `useTeamImporter` (lista, cancelamento por projeto, `add`, `busyId`, erro).
+  As janelas antigas usam os mesmos hooks e seguem com os testes de antes. O `add` do Pinta aceita
+  `{refresh}` ("Atualizar no jogo": troca a imagem, mantém o nome) e `{background}`; só fecha com
+  `closeAfterAdd`. As regras puras moram em `trazer/trazerModel.ts` (busca sem acento, ordem,
+  contagens, "mudou" = `drawing.updatedAt > asset.libRevision`, "Novo no Pinta" = fora do jogo e
+  das últimas 24 h, tamanho e data curtos).
+- **Construtor e Inventor** (`config.construtor`, o Inventor liga os dois): `trazer/TrazerPagina.tsx`
+  (sob demanda) TROCA o conteúdo da "Materiais do jogo" (sem modal por cima): Voltar e o caminho,
+  busca, Ordem, Grade/Lista, fichas com o número, prévia grande com a dica do tipo e um botão
+  ("Adicionar ao projeto", "Atualizar no jogo" ou "Usar como cenário"). Trazido, volta à aba certa
+  com "<nome> entrou no jogo." (`role=status`); o `pinta-cenario` fecha como antes. Inventor: lista
+  de saída, 6 por linha e "Nome no código". Esc e o fundo voltam aos materiais.
+- **Arquiteto, Visionário e Realizador** (`features.arquiteto`, desligado se faisca, explorador ou
+  construtor estiver ligado): `trazer/TrazerMateriais.tsx`, uma janela com as fontes que o host dá
+  (Pinta, Molda, Equipe), "Tamanho do projeto", filtros TIPO e USADO EM ("Este jogo" e "Fora deste
+  jogo": só o jogo aberto), grade de 7 (o "7 por linha" some quando a janela tira colunas), marcar
+  vários (Espaço, `/`, Ctrl+A nos visíveis, Enter) e trazer um por vez: erro num não para os
+  outros ("3 de 4 trazidos. Não deu certo: …"), o do projeto vira Atualizar, a revisão do Molda
+  pergunta na barra. Copiar o nome de código. Abre da "Materiais do jogo" e do trilho do Pro
+  (`ProAssetPaths`, só JavaScript).
+- Python, adultos, aulas sem faixa e Admin: as janelas de sempre.
+- ⚠️ O `Modal` tem `max-w-[640px]` na base e o `cn` só junta classes: janela mais larga precisa do
+  `!` (`max-w-[96vw]!`). Sem ele as duas janelas ficavam com 640 px (a prévia ia para cima).
+- ⚠️ O `accent-soft` do tema kids é um azul escuro: ficha escolhida é o azul chapado com texto claro.
+- Resumos com dados do cartão, opcionais: `StudioPintaDrawingSummary` ganhou `frames`, `width`,
+  `height`, `tiles`, `cols`, `rows` (o Pinta os preenche); `StudioMoldaCreationSummary`, `bytes`.
+- Testes: `trazer/trazerModel.test.ts`, `__tests__/TrazerJanelas.cases.tsx` (runner
+  `TrazerJanelas.test.tsx`), o caso do Arquiteto em `ProAssetPaths.test.tsx`, `config.test.ts`.
+  Playground: `?faixa=construtor|inventor|arquiteto`, "Mais opções" → Imagens → Trazer do Pinta.
+
 ## A gaveta "Trazer do Pinta / do Molda" da Cena Viva (Faísca e Explorador, 16/12/2026)
 
 Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq);
@@ -79,9 +115,19 @@ só" (o mesmo modelo do Arquipélago).
 - ⚠️ Todo import do Zappy passa pelo `art.ts` (reexporta `zappyArt.ts`): importar o `zappyArt`
   direto criava um pedaço a mais e o `initialBundleBudget` (Blocos e Ponte, 20 arquivos) reprovava.
 - **A figura do material** (`assetPicture.ts`, `cenaAssetPicture`): o Zappy mostra a pose 1, a
-  folha mostra só o 1º quadro, outra peça do Molda o ícone. Usada no painel de arrumação, no
-  seletor de ator do bloco, no `cenaActorPoseArt` (Trocar pose e centro do Andar) e no "Começar"
-  fantasma.
+  folha mostra só o 1º quadro, outra peça do Molda a MINIATURA do modelo. Usada no painel de
+  arrumação, no seletor de ator do bloco, no `cenaActorPoseArt` (Trocar pose e centro do Andar) e
+  no "Começar" fantasma.
+- **Miniatura das peças do Molda** (16/12/2026, pedido dela: "fica um cubo"): `cenaModelPicture`
+  (`assetPicture.ts`) devolve a imagem pronta de `miniaturasDosModelos` (`three/modelThumbnails.ts`)
+  e, sem ela, pede o desenho e mostra o `MOLDA_PIECE_ICON` enquanto isso (e para sempre sem WebGL 2).
+  Quando a miniatura fica pronta, `miniaturasDosModelos.aoFicarPronta(ouvinte)` avisa: o
+  `CenaArrumacao` redesenha e o `FieldActorPicker` redesenha os campos vivos (um `Set` de módulo,
+  assinado só com campo vivo). O three.js continua por `import()`. Teste:
+  `cena-viva/__tests__/modelPicture.test.ts`.
+- ⚠️ O `initialBundleBudget` da lista (380.000 bytes) conta o `core/deviceSpeech.ts` (a fala do
+  "Novo projeto"): o encaixe da voz do Zappy o levou a 380.013 e o CI reprovou. Ele foi enxugado
+  (o `stopSpeech` é a própria função, sem embrulho). Fala nova ali pesa na lista.
 - **Mesa 3D** (`runtimeView3D.ts`): toda peça do Molda gira para a câmera (`AZIMUTH`, num grupo
   próprio por fora do `fit`); sem isso o Zappy olhava para o lado e as asas ficavam de perfil.
   Peça com os clipes `parado` e `voar` anima pelo `models.animator`: `voar` enquanto anda,

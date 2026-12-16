@@ -138,6 +138,15 @@ export function creatorBandDeProjeto(band: AgeBand | null | undefined): boolean 
   return band === 'construtor' || band === 'inventor'
 }
 
+/**
+ * Arquiteto, Visionário e Realizador (13 anos ou mais): a janela única "Trazer materiais" do
+ * Estúdio, com as três fontes, filtros e marcar vários (canvas "Trazer do Pinta e do Molda:
+ * janelas por faixa", decisão dela de 16/12/2026: "Só 13+"). Adulto, sem faixa, fica de fora.
+ */
+export function creatorBandArquitetoMais(band: AgeBand | null | undefined): boolean {
+  return band === 'arquiteto' || band === 'visionario' || band === 'realizador'
+}
+
 export { type CreatorBandVisual, creatorBandVisual } from './band-visual'
 
 /** Pure projection. The host supplies the effective band and confirmed access preferences. */

@@ -216,8 +216,9 @@ export const ANNUAL_EXTRA: Item = {
 }
 
 /**
- * Criança extra mensal cotada numa base MENSAL vigente (coterminal, pró-rata), como o Catalog a
- * devolve: `coTerm` com a licença e a versão da base e a memória da proporção.
+ * Criança extra cotada numa base vigente (coterminal, pró-rata), como o Catalog a devolve: `coTerm`
+ * com a licença e a versão da base e a memória da proporção. Padrão: uma extra mensal numa base
+ * MENSAL; `item: ANNUAL_EXTRA` com uma base de 12 meses é a anual, e `count` cota várias extras.
  */
 export function cotermQuote(
   base: Readonly<{
@@ -231,12 +232,18 @@ export function cotermQuote(
     periodStart: '2026-11-11T15:00:00.000Z',
     periodEnd: '2026-12-11T15:00:00.000Z',
   },
+  options: Readonly<{ item?: Item; count?: number; extraProfiles?: number }> = {},
 ) {
-  const original = familyQuote([MONTHLY_EXTRA])
+  const item = options.item ?? MONTHLY_EXTRA
+  const original = familyQuote(Array.from({ length: options.count ?? 1 }, () => item))
   const component = original.components[0],
     line = original.snapshot.lines[0]
   if (!component || !line) throw new Error('Componente ausente.')
-  const term = { ...base, pricingMode: 'subscription' as const, extraProfiles: 0 }
+  const term = {
+    ...base,
+    pricingMode: item.monthly ? ('subscription' as const) : ('one_time' as const),
+    extraProfiles: options.extraProfiles ?? 0,
+  }
   const proration = prorateByRemainingDays({
     referenceCents: line.grossCents,
     referenceStart: base.periodStart,
@@ -244,20 +251,19 @@ export function cotermQuote(
     componentStart: original.snapshot.quotedAt,
   })
   const charged = proration.chargedCents
+  const total = charged * original.components.length
   const quote = FamilyPricingQuoteSchema.parse({
     ...original,
     snapshot: {
       ...original.snapshot,
-      lines: [
-        {
-          ...line,
-          discountCents: line.grossCents - charged,
-          netCents: charged,
-          newMoneyCents: charged,
-        },
-      ],
-      saleTotalCents: charged,
-      newMoneyChargedCents: charged,
+      lines: original.snapshot.lines.map((item) => ({
+        ...item,
+        discountCents: item.grossCents - charged,
+        netCents: charged,
+        newMoneyCents: charged,
+      })),
+      saleTotalCents: total,
+      newMoneyChargedCents: total,
     },
     eligibility: {
       ...original.eligibility,
@@ -272,14 +278,12 @@ export function cotermQuote(
         admittedProfiles: 2,
       },
     },
-    components: [
-      {
-        ...component,
-        coTerm: { licenseId: base.licenseId, licenseVersion: base.licenseVersion, proration },
-      },
-    ],
+    components: original.components.map((item) => ({
+      ...item,
+      coTerm: { licenseId: base.licenseId, licenseVersion: base.licenseVersion, proration },
+    })),
   })
-  return { original, line, base: term, licenseId: base.licenseId, charged, quote }
+  return { original, line, base: term, licenseId: base.licenseId, charged, proration, quote }
 }
 
 /** Cotação reservada como o Catalog (P1-04) a devolve, validada pelo schema do Core. */

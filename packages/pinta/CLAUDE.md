@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## Os números do cartão do Estúdio (16/12/2026)
+
+`listGalleryForStudio` (`export/studioLibrary.ts`) devolve, opcionais, `frames`/`width`/`height`
+(personagem: soma dos quadros e o quadro; cenário: o tamanho), `tiles` (peças) e `cols`/`rows`
+(mapa; o conjunto lê o mapa de dentro), por `galleryCardFacts`, só do registro: nada é desenhado
+nem exportado. Mapa regional não traz números. É o "Personagem · 4 quadros" das janelas "Trazer" do
+Estúdio. Teste: "traz os números do cartão" em `studioLibrary.test.ts`.
+
 ## Virada, lote V6 (07/12/2026)
 
 A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell

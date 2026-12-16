@@ -1,24 +1,10 @@
-import { type JSX, useEffect, useMemo, useState } from 'react'
-import { useShallow } from 'zustand/react/shallow'
-import type { ProjectAsset } from '#core'
+import { type JSX, useState } from 'react'
 import { Button, Modal } from '#ui'
-import { personalIdOf } from '../../asset-library/personalSync'
-import { isPythonProject } from '../../core/editableProject'
-import { projectUsesRaylib } from '../../core/raylibMediaPaths'
 import { normalizeSearchText } from '../../core/searchText'
-import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useT } from '../../studio/i18n'
-import {
-  type StudioTeamArtKind,
-  type StudioTeamArtSummary,
-  useStudioTeamLibrary,
-} from '../../studio/team-library'
-import {
-  addMoldaCreationToProject,
-  addPintaCreationToProject,
-  raylibReadyCreation,
-} from './addCreationToProject'
-import { creation3DNoteKey, creationBlockedFor3D, projectHas3DConsumer } from './has3DConsumer'
+import type { StudioTeamArtKind, StudioTeamArtSummary } from '../../studio/team-library'
+import { creation3DNoteKey, creationBlockedFor3D } from './has3DConsumer'
+import { useTeamImporter } from './importers/useTeamImporter'
 
 /**
  * Janela "Trazer da equipe" (Pensa em equipe, 14/10/2026): as artes que as colegas
@@ -75,134 +61,13 @@ const KIND_EMOJI: Record<StudioTeamArtKind, string> = {
   sky: '🌤️',
 }
 
-const EMPTY_ASSETS: ProjectAsset[] = []
-
-type LoadState =
-  | { phase: 'loading' }
-  | { phase: 'error' }
-  | { phase: 'ready'; items: StudioTeamArtSummary[] }
-
 export function TeamImportDialog({ onClose, onImported }: TeamImportDialogProps): JSX.Element {
   const t = useT()
-  const adapter = useStudioTeamLibrary()
-  const storeApi = useProjectStoreApi()
-  const { assets, has3D, raylib, projectId } = useProjectStore(
-    useShallow((s) => ({
-      assets: s.project?.assets ?? EMPTY_ASSETS,
-      projectId: s.project?.id,
-      has3D: projectHas3DConsumer(s.project),
-      raylib: !!s.project && isPythonProject(s.project) && projectUsesRaylib(s.project),
-    })),
-  )
-  const gate = { has3D, raylib }
-
-  const [load, setLoad] = useState<LoadState>({ phase: 'loading' })
-  const [reloadKey, setReloadKey] = useState(0)
   const [query, setQuery] = useState('')
-  const [busyId, setBusyId] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [notice, setNotice] = useState<string | null>(null)
-  const [review, setReview] = useState<{
-    item: StudioTeamArtSummary
-    token: string
-    losses: string[]
-  } | null>(null)
-
-  // A mesma guarda do "Trazer do Molda": um import que termina depois de a janela fechar ou
-  // de outro jogo abrir NÃO entrega nada (senão a arte cairia no jogo errado).
-  const owner = useMemo(
-    () => ({ adapter, projectId, storeApi, active: true, busy: false }),
-    [adapter, projectId, storeApi],
-  )
-  useEffect(() => {
-    owner.active = true
-    setBusyId(null)
-    setReview(null)
-    setError(null)
-    setNotice(null)
-    return () => {
-      owner.active = false
-    }
-  }, [owner])
-
-  useEffect(() => {
-    if (!adapter) return
-    // `reloadKey` re-dispara a listagem no "Tentar de novo".
-    void reloadKey
-    // StrictMode monta → limpa → monta: a flag descarta a resposta da montagem morta.
-    let cancelled = false
-    setLoad({ phase: 'loading' })
-    adapter
-      .list()
-      .then((items) => {
-        if (!cancelled) setLoad({ phase: 'ready', items })
-      })
-      .catch(() => {
-        if (!cancelled) setLoad({ phase: 'error' })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [adapter, reloadKey])
-
-  // Quais artes já estão NESTE jogo (o elo é o `libId personal:<id>` da criação da colega).
-  const inProject = new Set(assets.map((asset) => personalIdOf(asset)).filter(Boolean))
-
-  const removeCard = (id: string) =>
-    setLoad((current) =>
-      current.phase === 'ready'
-        ? { phase: 'ready', items: current.items.filter((item) => item.id !== id) }
-        : current,
-    )
-
+  const { gate, load, reload, busyId, error, notice, review, setReview, inProject, add } =
+    useTeamImporter({ onImported })
   const handleAdd = async (item: StudioTeamArtSummary, acceptedReview?: string): Promise<void> => {
-    if (!adapter || owner.busy || !owner.active) return
-    owner.busy = true
-    const current = () => owner.active && owner.storeApi.getState().project?.id === owner.projectId
-    const alreadyInGame = Boolean(item.assetId && inProject.has(item.assetId))
-    setBusyId(item.id)
-    setError(null)
-    setNotice(null)
-    setReview(null)
-    try {
-      const imported = await adapter.import(
-        item.id,
-        acceptedReview ? { acceptedReview } : undefined,
-      )
-      if (!current()) return
-      if (!imported.result.ok) {
-        const refusal = imported.result
-        if (refusal.code === 'needs-review' && 'review' in refusal && refusal.review) {
-          setReview({ item, ...refusal.review })
-          return
-        }
-        setError(refusal.error)
-        // A colega apagou a arte (ou a missão deixou de estar entregue) entre listar e trazer.
-        if (refusal.code === 'not-found') removeCard(item.id)
-        return
-      }
-      // Num projeto Raylib, o céu do Molda vira imagem panorâmica antes de entrar.
-      const molda =
-        imported.tool === 'molda' ? await raylibReadyCreation(imported.result.asset, raylib) : null
-      if (!current()) return
-      const state = owner.storeApi.getState()
-      // O MESMO caminho das janelas do Pinta e do Molda (atualiza no lugar se já está no jogo).
-      const err =
-        imported.tool === 'pinta'
-          ? addPintaCreationToProject(state, imported.result.asset)
-          : addMoldaCreationToProject(state, molda ?? imported.result.asset)
-      if (err) {
-        setError(err)
-        return
-      }
-      if (alreadyInGame) setNotice(t('teamImport.refreshed', { name: item.name }))
-      onImported?.()
-    } catch {
-      if (current()) setError(t('teamImport.importError'))
-    } finally {
-      owner.busy = false
-      if (current()) setBusyId(null)
-    }
+    await add(item, acceptedReview)
   }
 
   const visible = load.phase === 'ready' ? filterTeamArt(load.items, query) : []
@@ -292,12 +157,7 @@ export function TeamImportDialog({ onClose, onImported }: TeamImportDialogProps)
         {load.phase === 'error' ? (
           <div role="alert" className="flex flex-wrap items-center gap-2">
             <p className="text-sm text-sz-fg-soft">{t('teamImport.loadError')}</p>
-            <Button
-              variant="subtle"
-              size="sm"
-              className="min-h-11"
-              onClick={() => setReloadKey((k) => k + 1)}
-            >
+            <Button variant="subtle" size="sm" className="min-h-11" onClick={reload}>
               {t('teamImport.retry')}
             </Button>
           </div>

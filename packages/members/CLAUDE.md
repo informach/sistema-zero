@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/members
 
+## Recados: cancelar o pedido entregue, prévia, aula e vagas (16/12/2026, Mesa da família, lote 6, sem migration)
+
+- **Cancelar o pedido já entregue:** `POST /members/parents/children/:profileId/conversations/
+  :conversationId/withdraw` `{expected: {lastMessageSequence, workflowStatus}}`
+  (`GuardianHelpService.withdraw`, `SupportRoutingRepository.withdrawConversation`). Pede
+  `communicate` no Auth; conversa de outra criança = 404; `expected` diferente do guardado = 409
+  `HELP_VERSION_CONFLICT`; só cancela `waiting_teacher`, com rota e sem resposta da equipe (senão
+  409 `HELP_INVALID_STATE`). A conversa vira `resolved` (UPDATE condicional na sequência e no
+  estado: a corrida perde com 409) e grava o evento `canceled` (`actorKind: 'guardian'`, motivo
+  `guardian_withdrawn`) no ÚLTIMO pedido `delivered` da conversa: `help_route_events.request_id`
+  é NOT NULL, por isso não há evento sem pedido (os CHECKs já aceitavam `canceled` e `guardian`).
+  Perguntar de novo sobre a mesma aula REABRE a mesma conversa (o contexto é o mesmo).
+- **Lista dos recados do responsável:** cada resumo traz, opcionais, `lastMessagePreview`
+  (`left(body,140)`), `lastMessageRole`, `courseTitle`, `lessonId`, `lessonLabel` ("aula N"),
+  `lastMessageSequence` e `withdrawable` (`conversation-lesson-context.ts`, consultas uma por vez
+  na transação). "aula N" conta só as aulas publicadas, fora do arquivo, em módulo fora do
+  arquivo, pela ordem do módulo e da aula (`readLessonLabels`); aula fora do ar fica sem rótulo.
+- **Conversas do adulto:** a lista e a conversa trazem `lessonLabel` e `lessonTitle` quando a
+  conversa tem aula (`learning-conversation.repository.ts`).
+- **Vagas do perfil:** cada item da página `GET .../allocations` traz `startsAt` ("Desde").
+- **Catálogo adulto:** `lessonsCount` (aulas publicadas) também no `audience=adult`; o Kids não.
+- Testes: `tests/unit/guardian-help-withdraw.test.ts`,
+  `tests/integration/familia-mesa-lote6-catalog.test.ts` e, no Postgres (opt-in), o caso "lote 6"
+  de `tests/db/support-routing.test.ts`, `tests/db/conversation-lesson-context.test.ts` e a
+  conferência do `startsAt` em `tests/db/free-tool-reservation-policy.test.ts`.
+
 ## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4, migration 0336)
 
 - **Colunas** em `courses` (`0336_course_presenter`, gerada; nulas, sem padrão, sem reescrever a
@@ -8141,6 +8167,13 @@ faltava o caminho de volta: quem apagava sem querer só tinha como refazer à m�
   as grava e limpa só existem lá (o fake os reimplementa em JS).
 
 ## "Como fazer": a biblioteca de ajuda do Kids (26/09/2026, migration `0097`)
+
+- **Tipo do tutorial (16/12/2026, Mesa da família, lote 6):** `kind?: 'passo_a_passo' |
+  'pergunta'` no documento (core `HELP_TUTORIAL_KINDS`), no JSON do rascunho/publicado, sem coluna
+  e sem migration. `HelpDocumentSchema` declara o campo (sem isso o `normalize` apagaria). A lista
+  publicada (`HelpTutorialEntry.kind`) e o resumo do admin sempre trazem o tipo, com
+  `helpTutorialKindOf` (ausente = `passo_a_passo`). Vale para o Kids e o adulto. Testes: o último
+  caso de `tests/integration/help.test.ts` e o segundo de `tests/db/help.repository.test.ts`.
 
 ⭐⭐ Tutoriais curtos por tarefa, FORA dos cursos: `members.help_collections` e
 `members.help_tutorials` (`src/domain/help`, `application/help/help.service.ts`,

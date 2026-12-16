@@ -242,3 +242,50 @@ test('quem é da equipe vê a faixa de só leitura e os botões apagados, sem sa
   expect(calls.every((c) => c.method === 'GET')).toBe(true)
   await f.close()
 })
+
+// Mesa da família, lote 6 (16/12/2026): o tipo do tutorial (passo a passo ou pergunta).
+test('o tipo do tutorial: abre em passo a passo e salvar como pergunta manda o kind no rascunho', async () => {
+  const f = await mount()
+  const kind = document.querySelector('#t-kind') as HTMLSelectElement
+  expect(kind.value).toBe('passo_a_passo')
+  expect([...kind.options].map((o) => o.textContent)).toEqual(['Passo a passo', 'Pergunta'])
+
+  await act(async () => {
+    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set
+    setter?.call(kind, 'pergunta')
+    kind.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await act(async () => {
+    f.button('Salvar rascunho').click()
+  })
+  await act(async () => {})
+
+  const patch = calls.find((c) => c.method === 'PATCH')
+  expect((patch?.body?.draft as { kind?: string }).kind).toBe('pergunta')
+  expect((document.querySelector('#t-kind') as HTMLSelectElement).value).toBe('pergunta')
+  await f.close()
+})
+
+test('voltar para passo a passo tira o kind do documento (o padrão fica fora)', async () => {
+  current = tutorial({
+    draft: {
+      ...tutorial().draft,
+      kind: 'pergunta',
+    },
+  })
+  const f = await mount()
+  const kind = document.querySelector('#t-kind') as HTMLSelectElement
+  expect(kind.value).toBe('pergunta')
+  await act(async () => {
+    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set
+    setter?.call(kind, 'passo_a_passo')
+    kind.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await act(async () => {
+    f.button('Salvar rascunho').click()
+  })
+  await act(async () => {})
+  const patch = calls.find((c) => c.method === 'PATCH')
+  expect('kind' in (patch?.body?.draft as object)).toBe(false)
+  await f.close()
+})

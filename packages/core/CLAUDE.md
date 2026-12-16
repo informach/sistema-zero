@@ -1,5 +1,50 @@
 # CLAUDE.md — @sistemazero/core
 
+## Criança extra depois de assinar (16/12/2026, Mesa da família, lote 6)
+
+`commerce/family-order.ts`: `FamilyAccountExtraQuoteRequestSchema` (`{extras: 1..3}`),
+`FAMILY_EXTRA_REFUSAL_CODES`/`FamilyExtraRefusalCode` (os códigos 409 da recusa),
+`FamilyAccountExtraQuoteViewSchema` (`plano`, base com o fim e as extras, componentes com
+`remainingDays`/`referenceDays`, total, meios, `monthlyCents` e `joinsMonthly`) e
+`FamilyAccountExtraOrderRequestSchema` (chave, cotação, aceites 1..3, pagador sem e-mail, Pix ou
+cartão; sem família, licença nem crédito). A resposta do pedido é a
+`FamilyAccountSubscribeOrderViewSchema`. Todos estritos e novos: nada muda para os leitores antigos.
+Teste: `tests/family-extra-contracts.test.ts`.
+
+## Recados do responsável, aula da conversa e vagas (16/12/2026, Mesa da família, lote 6)
+
+- `support-routing`: `GuardianConversationSummarySchema` ganhou, OPCIONAIS, `lastMessagePreview`,
+  `lastMessageRole` (`student|teacher`), `courseTitle`, `lessonId`, `lessonLabel` (até 40, "aula
+  3"), `lastMessageSequence` e `withdrawable`. `GuardianConversationWithdrawCommandSchema`
+  (`{expected: {lastMessageSequence, workflowStatus}}`, estrito): o corpo do cancelamento do
+  pedido já entregue.
+- `conversations`: `lessonLabel` (até 40) e `lessonTitle`, opcionais e anuláveis, no resumo e na
+  vista da conversa do adulto.
+- `profile-admission/allocations`: cada vaga da página traz `startsAt?` (instante).
+- Teste: `tests/familia-mesa-lote6-recados.test.ts`.
+
+## Visitas da equipe, marcações das boas-vindas e números da anual (16/12/2026, Mesa da família, lote 6)
+
+- `consents`: `ParentSupportViewsSchema` (`{profileId, views: [{at, until, staffName}]}`, até
+  `PARENT_SUPPORT_VIEWS_MAX` = 5, estrito, `until >= at`, `staffName` anulável): a resposta de
+  `GET /auth/parents/profiles/:id/support-views`.
+- `family-membership`: `FamilyWelcomePurposesSchema` (1 a 3 de `FAMILY_WELCOME_PURPOSES`, na ordem,
+  sem repetir). `UpdateAdultPublicIdentitySchema.welcomePurposes?` (com `welcomeAudience` junto, os
+  dois têm de combinar por `welcomeAudienceForPurposes`) e `AdultPublicIdentityViewSchema
+  .welcomePurposes?` (opcional: o Auth só manda quando há marcações gravadas).
+- `family-commerce/package-board.ts`: `FAMILY_PACKAGE_ANNUAL_MONTHLY_CENTS` (anual / 12, para
+  baixo no centavo) e `FAMILY_PACKAGE_ANNUAL_SAVINGS_CENTS` (12 mensais menos a anual), calculados
+  de `FAMILY_PACKAGE_BOARD`; `FAMILY_PACKAGE_BOARD_TEXT` ganhou `capacidade` ("2 adultos e 2
+  crianças"), `anualPorMes` ("R$ 265,83 por mês") e `economiaNoAno` ("R$ 374 a menos no ano"). O
+  `inclui` não mudou (o funil lê). Testes: `tests/family-package-board.test.ts`, o bloco "lote 6"
+  de `tests/consents.test.ts` e o caso "lote 6" de `tests/family-membership.test.ts`.
+
+## `creatorBandArquitetoMais` (16/12/2026)
+
+`creator-tools/pedagogical-presentation.ts`: verdadeiro para arquiteto, visionario e realizador. O
+member-shell liga com ele o `features.arquiteto` do Estúdio (a janela "Trazer materiais"). Teste no
+`pedagogical-presentation.test.ts`.
+
 ## Jogadas no Mural da família (16/12/2026, Mesa da família, lote 5)
 
 `FamilyShowcaseItemSchema.playsCount` (inteiro ≥ 0, opcional): o Hub preenche em

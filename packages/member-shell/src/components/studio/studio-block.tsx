@@ -25,7 +25,11 @@ import { SchoolWallSend } from './school-wall-send'
 import { useLessonRuntime } from './use-lesson-runtime'
 
 import '@sistemazero/studio/styles.css'
-import { creatorBandDeProjeto, creatorBandIsInventor } from '@sistemazero/core/creator-tools'
+import {
+  creatorBandArquitetoMais,
+  creatorBandDeProjeto,
+  creatorBandIsInventor,
+} from '@sistemazero/core/creator-tools'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
@@ -1569,6 +1573,7 @@ function LessonStudioBlockView({
               explorador: cena.explorador,
               construtor: creatorBandDeProjeto(player?.creatorBand),
               inventor: creatorBandIsInventor(player?.creatorBand),
+              arquiteto: creatorBandArquitetoMais(player?.creatorBand),
             }}
             proRuntime={proRuntime}
             runtimeEnvironment={lessonRuntime.environment}

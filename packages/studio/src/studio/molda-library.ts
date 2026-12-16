@@ -36,6 +36,8 @@ export interface StudioMoldaCreationSummary {
   updatedAt: number
   /** JPEG/PNG data URL pequeno; null → a UI mostra o emoji do tipo. */
   thumbDataUrl: string | null
+  /** Tamanho guardado no Molda, quando o host traz (16/12/2026, janelas por faixa). */
+  bytes?: number
 }
 
 export type StudioMoldaImportResult =

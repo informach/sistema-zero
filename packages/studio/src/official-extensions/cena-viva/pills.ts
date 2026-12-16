@@ -13,6 +13,7 @@ import { FieldActorPicker } from '../../blockly/fields/FieldActorPicker'
 import { primeSpeech, speak, speechAvailable } from '../../core/deviceSpeech'
 import type { ProjectAsset } from '../../core/projectAssets'
 import { CENA_READY_ART, CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDataUrl } from './art'
+import { cenaModelPicture } from './assetPicture'
 import { CENA_BLOCKS, CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
 import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS, MOLDA_PIECE_ICON } from './icons'
 import { CENA_STARTER_ACTOR } from './stageGrid'
@@ -503,7 +504,12 @@ export function cenaActorPoseArt(
       48,
       `<g transform="translate(4 4)">${actorPicture(svgDataUrl(CENA_ZAPPY_POSES[pose === 2 ? 1 : 0]))}</g>`,
     )
-  if (asset.kind === 'model3d') return MOLDA_PIECE_ICON
+  if (asset.kind === 'model3d') {
+    const picture = cenaModelPicture(asset)
+    return picture === MOLDA_PIECE_ICON
+      ? MOLDA_PIECE_ICON
+      : svg(48, `<g transform="translate(4 4)">${actorPicture(picture)}</g>`)
+  }
   if (asset.kind !== 'image' || !asset.dataUrl) return null
   const { width, height } = asset
   const frameW = asset.sprite?.frameW

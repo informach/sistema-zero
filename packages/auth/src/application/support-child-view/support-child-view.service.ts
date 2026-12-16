@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto'
+import { PARENT_SUPPORT_VIEWS_MAX, type ParentSupportViews } from '@sistemazero/core/consents'
+import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import {
   SupportChildViewNotAllowedError,
@@ -16,6 +18,34 @@ import type { AuthTokenService, AuthTokens } from '../tokens/auth-token.service'
 export interface SupportChildViewAuthority {
   allowed(input: { accountUserId: string; profileId: string; now: Date }): Promise<{ ok: boolean }>
   guardedChildren(accountUserId: string, now: Date): Promise<{ id: string; name: string }[]>
+}
+
+/** Uma entrada da equipe na área da criança, como fica gravada (Mesa da família, lote 6). */
+export interface SupportChildViewEntry {
+  id: string
+  profileId: string
+  accountUserId: string
+  staffUserId: string
+  /** Primeiro nome do operador no momento da entrada; `null` quando não há. */
+  staffName: string | null
+  enteredAt: Date
+  expiresAt: Date
+}
+
+/** O registro durável das entradas e a leitura da família (guarda `manage_consents`). */
+export interface SupportChildViewLog {
+  record(entry: SupportChildViewEntry): Promise<void>
+  recentForParent(
+    actor: VerifiedActor,
+    profileId: string,
+    limit: number,
+  ): Promise<ParentSupportViews>
+}
+
+/** O nome que a família vê: o primeiro nome do operador, aparado, até 100 caracteres. */
+export function supportStaffName(firstName: string | null | undefined): string | null {
+  const name = firstName?.normalize('NFC').trim().replace(/\s+/gu, ' ').slice(0, 100).trim()
+  return name ? name : null
 }
 
 export interface SupportChildViewCommand {
@@ -40,6 +70,8 @@ export class SupportChildViewService {
   constructor(
     private readonly deps: {
       authority: SupportChildViewAuthority
+      /** Lote 6: cada entrada é gravada antes da sessão sair (falha fechada). */
+      log: SupportChildViewLog
       users: UserRepository
       profiles: ProfileRepository
       impersonationSessions: ImpersonationSessionValidator
@@ -109,6 +141,17 @@ export class SupportChildViewService {
     const profile = await this.deps.profiles.findById(cmd.profileId)
     if (!profile) throw new SupportChildViewNotAllowedError()
     const familyExpiresAt = new Date(Math.min(deadline.getTime(), now.getTime() + MAX_VIEW_MS))
+    // A família vê cada entrada (Ajuda do Família). Gravar ANTES de emitir: sem o registro, a
+    // equipe não entra. Uma emissão que falhe depois deixa a tentativa registrada, nunca o contrário.
+    await this.deps.log.record({
+      id: randomUUID(),
+      profileId: profile.id,
+      accountUserId: account.id,
+      staffUserId: actor.id,
+      staffName: supportStaffName(actor.firstName),
+      enteredAt: now,
+      expiresAt: familyExpiresAt,
+    })
     const tokens = await this.deps.authTokens.issueForUser(account, {
       userAgent: cmd.userAgent,
       ip: cmd.ip,
@@ -138,5 +181,13 @@ export class SupportChildViewService {
       ip: cmd.ip ?? null,
     })
     return { tokens }
+  }
+
+  /**
+   * As últimas entradas da equipe na área da criança, para a família (Mesa da família, lote 6). A
+   * guarda `manage_consents` e a sessão própria do responsável são conferidas pelo registro.
+   */
+  recentForParent(actor: VerifiedActor, profileId: string): Promise<ParentSupportViews> {
+    return this.deps.log.recentForParent(actor, profileId, PARENT_SUPPORT_VIEWS_MAX)
   }
 }

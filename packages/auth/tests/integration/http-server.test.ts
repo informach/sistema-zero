@@ -31,6 +31,7 @@ import { UpdateUserService } from '../../src/application/admin/update-user/updat
 import { AssuranceService } from '../../src/application/assurance/assurance.service'
 import { ConsentService } from '../../src/application/consents/consent.service'
 import { EnsureBuyerService } from '../../src/application/ensure-buyer/ensure-buyer.service'
+import { FamilyMembershipService } from '../../src/application/family/family-membership.service'
 import { GetMeService } from '../../src/application/get-me/get-me.service'
 import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
@@ -81,6 +82,7 @@ import { UpdateProfileDetailsService } from '../../src/application/profiles/upda
 import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { RegisterService } from '../../src/application/register/register.service'
 import { SessionStepUpService } from '../../src/application/session/session-step-up.service'
+import { SupportChildViewService } from '../../src/application/support-child-view/support-child-view.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import type { AccessIdentityRepository } from '../../src/domain/ports/access-identity-repository.port'
 import type { FamilyRepository } from '../../src/domain/ports/family-repository.port'
@@ -182,6 +184,7 @@ function buildApp(
     learnerLegacyAccessOrigin?: HttpDeps['learnerLegacyAccessOrigin']
     pensaParticipantFacts?: HttpDeps['pensaParticipantFacts']
     adultRemovalRecovery?: HttpDeps['adultRemovalRecovery']
+    supportChildView?: HttpDeps['supportChildView']
     /** A conferência da sessão Kids (no Auth real, o banco). Sem ela, todo token Kids cai. */
     validateKidsSession?: JoseTokenIssuerOptions['validateKidsSession']
   } = {},
@@ -392,6 +395,7 @@ function buildApp(
     adultRemovalFinalizations: opts.adultRemovalFinalizations as never,
     adultRemovalExecutionState: opts.adultRemovalExecutionState,
     adultRemovalRecovery: opts.adultRemovalRecovery,
+    ...(opts.supportChildView ? { supportChildView: opts.supportChildView } : {}),
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
       publish: unexpectedAssuranceCall,
@@ -5306,5 +5310,143 @@ describe('Sessão regular como portadora do responsável: login recente nos perf
       ).status,
     ).toBe(403)
     expect(messaging.sent).toHaveLength(1)
+  })
+})
+
+describe('Mesa da família, lote 6 (16/12/2026)', () => {
+  const now = new Date()
+  const userId = randomUUID(),
+    sessionId = randomUUID(),
+    profileId = randomUUID()
+  const actor = {
+    actorId: userId,
+    sessionId,
+    familyId: null,
+    kind: 'adult' as const,
+    effectiveProfileId: null,
+    supportCaseId: null,
+    authorizationVersion: 1,
+  }
+  const parent = {
+    'x-internal-token': INTERNAL_TOKEN,
+    'x-auth-user-id': userId,
+    'x-auth-user-email': 'responsavel@example.test',
+    'x-auth-user-role': 'customer',
+    'x-auth-user-status': 'active',
+    'x-auth-regular-session-id': sessionId,
+    'x-auth-session-auth-time': String(Math.floor(now.getTime() / 1000)),
+  }
+  const management = () =>
+    familyHttpManagement(async (id, sid) =>
+      id === userId && sid === sessionId
+        ? {
+            actor,
+            authenticatedAt: Math.floor(now.getTime() / 1000),
+            expiresAt: new Date(now.getTime() + 60_000).toISOString(),
+          }
+        : null,
+    )
+
+  test('visitas da equipe: só a sessão do responsável lê, com a criança pedida e até 5', async () => {
+    const calls: { actorId: string; profileId: string; limit: number }[] = []
+    const supportChildView = new SupportChildViewService({
+      authority: { allowed: unexpectedFamilyHttpCall, guardedChildren: unexpectedFamilyHttpCall },
+      log: {
+        record: unexpectedFamilyHttpCall,
+        recentForParent: async (parentActor, id, limit) => {
+          calls.push({ actorId: parentActor.actorId, profileId: id, limit })
+          return {
+            profileId: id,
+            views: [
+              {
+                at: '2026-12-16T12:00:00.000Z',
+                until: '2026-12-16T12:30:00.000Z',
+                staffName: 'Ana',
+              },
+            ],
+          }
+        },
+      },
+      users: {} as never,
+      profiles: {} as never,
+      impersonationSessions: {} as never,
+      refreshTokens: {} as never,
+      authTokens: {} as never,
+      logger: silentLogger,
+    })
+    const { app } = buildApp({ familyManagement: management(), supportChildView })
+    const path = `/auth/parents/profiles/${profileId}/support-views`
+    const read = (headers: Record<string, string>, target = path) =>
+      app.handle(new Request(`http://localhost${target}`, { headers }))
+    const ok = await read(parent)
+    expect(ok.status).toBe(200)
+    expect(ok.headers.get('cache-control')).toBe('private, no-store')
+    expect(await ok.json()).toEqual({
+      profileId,
+      views: [
+        { at: '2026-12-16T12:00:00.000Z', until: '2026-12-16T12:30:00.000Z', staffName: 'Ana' },
+      ],
+    })
+    expect(calls).toEqual([{ actorId: userId, profileId, limit: 5 }])
+    const { 'x-internal-token': _token, ...withoutToken } = parent
+    expect((await read(withoutToken)).status).toBe(401)
+    expect((await read({ ...parent, 'x-auth-impersonator-id': randomUUID() })).status).toBe(403)
+    expect((await read({ ...parent, 'x-auth-account-id': randomUUID() })).status).toBe(403)
+    expect((await read({ ...parent, 'x-auth-regular-session-id': randomUUID() })).status).toBe(401)
+    expect((await read(parent, '/auth/parents/profiles/nao-uuid/support-views')).status).toBe(400)
+    expect(calls).toHaveLength(1)
+  })
+
+  test('boas-vindas: a lista em ordem chega ao serviço; valor fora da lista ou repetido é 400', async () => {
+    const saved: unknown[] = []
+    const repository = {
+      savePublicIdentity: async (_actor: unknown, command: Record<string, unknown>) => {
+        saved.push(command)
+        return {
+          outcome: 'saved' as const,
+          view: {
+            nickname: 'Mari Criadora',
+            welcomeAudience: 'me_and_child_now' as const,
+            welcomePurposes: ['criar', 'acompanhar'] as const,
+            nicknameModerated: false,
+            version: 1,
+          },
+        }
+      },
+    }
+    const membership = new FamilyMembershipService(repository as never, new FakeMessagingClient(), {
+      familiaUrl: 'https://familia.example.invalid',
+      newId: randomUUID,
+    })
+    const { app } = buildApp({ familyManagement: { ...management(), membership } })
+    const put = (body: unknown) =>
+      app.handle(
+        new Request('http://localhost/auth/me/public-identity', {
+          method: 'PUT',
+          headers: { ...parent, 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        }),
+      )
+    const base = { expectedVersion: 0, requestId: randomUUID() }
+    const ok = await put({ ...base, welcomePurposes: ['criar', 'acompanhar'] })
+    expect(ok.status).toBe(200)
+    expect(((await ok.json()) as { welcomePurposes?: unknown }).welcomePurposes).toEqual([
+      'criar',
+      'acompanhar',
+    ])
+    expect(saved).toEqual([
+      expect.objectContaining({ userId, welcomePurposes: ['criar', 'acompanhar'] }),
+    ])
+    // Só a resposta antiga (o Família de antes) continua aceita.
+    expect((await put({ ...base, welcomeAudience: 'just_me' })).status).toBe(200)
+    expect(saved[1]).not.toHaveProperty('welcomePurposes')
+    for (const body of [
+      { ...base, welcomePurposes: ['jogar'] },
+      { ...base, welcomePurposes: ['criar', 'criar'] },
+      { ...base, welcomePurposes: [] },
+      { ...base, welcomePurposes: ['criar'], welcomeAudience: 'me_and_child_now' },
+    ])
+      expect((await put(body)).status).toBe(400)
+    expect(saved).toHaveLength(2)
   })
 })

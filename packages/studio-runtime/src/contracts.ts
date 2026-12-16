@@ -217,7 +217,7 @@ export const normalizeBuildPath = normalizeStudioProBuildPath
 function trustedDependencies(templateId: ProTemplateId, resolved?: StudioProRemoteDependencies) {
   const template = studioProTemplate(templateId)
   const dependencies: Record<string, string> = {}
-  const devDependencies: Record<string, string> = { vite: '8.1.6' }
+  const devDependencies: Record<string, string> = { vite: '8.1.7' }
   if (templateId === 'vanilla-vite' || template?.kitVersion) devDependencies.typescript = '5.9.3'
   if (template?.engine === 'phaser') dependencies.phaser = '3.90.0'
   if (templateId === 'react-ts') {
